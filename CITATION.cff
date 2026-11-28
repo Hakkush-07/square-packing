@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below when using these results or their Lean formalization."
+type: software
+title: Wasted space in square packing
+authors:
+  - given-names: Hakan
+    family-names: Karakuş
+version: "0.1.0"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: The cost of half a unit in square packing
+  authors:
+    - given-names: Hakan
+      family-names: Karakuş
+  year: 2026
+  notes: Unpublished manuscript.
