@@ -2,13 +2,15 @@
 
 *Hakan Karakuş*
 
+This paper settles the asymptotic growth rate of wasted space at half-integer side lengths $k+\tfrac{1}{2}$ by proving a lower bound of order $k^{3/5}$ that matches the known upper bound.
+
 Let $W(x)$ be the least area left uncovered when unit squares are packed into a square of side $x$. Each tile may rotate independently. Boundaries may touch and interiors are disjoint. At an integer side length, a grid covers the square exactly.
 
 **Half-integer theorem.** There is an absolute constant $c>0$ such that, for every integer $k\ge 1$,
 
-$$
-W\!\left(k+\tfrac12\right)\ge c\,k^{3/5}.
-$$
+```math
+W\left(k+\tfrac{1}{2}\right) \ge c k^{3/5}.
+```
 
 [Proof overview](docs/wasted-space.md) · [Full paper](paper/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean theorem](SquarePacking/WastedSpace.lean#L18)
 
@@ -31,7 +33,7 @@ The three theorems are in the `SquarePacking.WastedSpace` namespace. Write $\lVe
 | Statement | Lean declaration |
 | --- | --- |
 | One absolute $c>0$ gives $W(k+1/2)\ge c k^{3/5}$ for every $k\in\mathbb N$. | [halfInteger_three_fifths](SquarePacking/WastedSpace.lean#L18) |
-| For every real $x>0$, put $p=x\lVert x\rVert$. Then $W(x)\ge c\min\{p,p^{3/5}\}$ with one absolute $c>0$. The same constant works in the corresponding rectangle bound. | [uniformWaste_three_fifths](SquarePacking/WastedSpace.lean#L29) |
+| For every real $x>0$, put $p=x\lVert x\rVert$. Then $W(x)\ge c\min(p,p^{3/5})$ with one absolute $c>0$. The same constant works in the corresponding rectangle bound. | [uniformWaste_three_fifths](SquarePacking/WastedSpace.lean#L29) |
 | For each fixed $0<r<1$, there is a $c_r>0$ such that $W(k+r)\ge c_r k^{3/5}$ for all sufficiently large integers $k$. | [minimumWaste_fixed_fraction_three_fifths](SquarePacking/WastedSpace.lean#L41) |
 
 ## Paper
