@@ -23,3 +23,11 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf"
+  - type: unpublished
+    title: A counterexample to Nagamochi's scoring lemma and a new rectangle packing bound
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    doi: "10.48550/arXiv.2609.37410"
+    url: "https://arxiv.org/abs/2609.37410"
