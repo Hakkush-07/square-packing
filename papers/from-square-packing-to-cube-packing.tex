@@ -1,0 +1,816 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{float,placeins}
+\usepackage{fancyhdr,hyperref}
+
+\definecolor{ink}{HTML}{20334B}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{softblue}{HTML}{E9F1F7}
+\definecolor{gaporange}{HTML}{B66B2A}
+\newcommand{\papertitle}{From square packing to cube packing}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
+  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
+  pdfsubject={A finite transfer inequality for deletion thresholds in cube packing}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyhead[R]{\small\papertitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\cdel}[1]{c^{*}_{#1}}
+\newcommand{\Score}{\mathcal S}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
+\title{\bfseries\papertitle}
+\author{Hakan Karakuş}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many unit cubes can we remove from a \(k\times k\times k\) grid while
+the remaining cubes still require side length \(k\), even after arbitrary
+rotations? Write \(\cdel{3}(k)\) for this number and \(\cdel{2}(k)\) for
+its planar analogue. We prove
+\(\cdel{3}(k)\ge\lfloor(2\cdel{2}(k)+3)/3\rfloor\) for every integer
+\(k\ge2\). The planar deletion bound consequently gives
+\(\cdel{3}(k)=\Omega(k^{3/8})\). The proof cuts the packing near two
+opposite walls. A boundary cube either contributes a unit square to the
+cut or contributes at least \(5/6\) to a measure built from volume and
+section area. Counting these two possibilities transfers the planar bound.
+The local estimates use exact interval arithmetic. The transfer inequality
+and its asymptotic consequence are formalized in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Remove three cubes from the \(3\times3\times3\) grid. The remaining
+\(24\) have less volume than a cube of side \(2.9\). Can they be
+rearranged inside \emph{any} cube of side less than three? Six unit
+squares already require side three in the plane, by a theorem of Kearney
+and Shiu \cite[Theorem~1]{KearneyShiu}. We will deduce from this planar
+fact that the minimum side for the \(24\) cubes is exactly three.
+
+Let \(s_d(n)\) be the infimum of the side lengths of \(d\)-dimensional
+cubes containing \(n\) unit \(d\)-cubes with disjoint interiors. Each
+tile may translate and rotate independently, and boundaries may touch.
+Set \(s_d(0)=0\). For a positive integer \(k\), define
+\[
+  \cdel{d}(k)=
+  \max\{j\in\{0,\ldots,k^d\}\mid s_d(k^d-j)=k\}.
+\]
+The integer grid and the volume bound give \(s_d(k^d)=k\).
+By monotonicity, \(\cdel{d}(k)+1\) is the first number of deletions
+that permits a strictly smaller container.
+
+\begin{theorem}[Transfer of the deletion threshold]\label{thm:transfer}
+For every integer \(k\ge2\),
+\[
+  \boxed{\displaystyle
+  \cdel{3}(k)\ \ge\ \left\lfloor\frac{2\cdel{2}(k)+3}{3}\right\rfloor.}
+\]
+\end{theorem}
+
+For \(k=3\), the planar equality \(s_2(6)=3\) gives
+\(\cdel{2}(3)\ge3\), hence \(\cdel{3}(3)\ge3\) and \(s_3(24)=3\).
+Hosono gives a covering-measure proof of \(s_3(25)=s_3(26)=3\)
+\cite{Hosono}. At large \(k\), the same transfer applies to the planar
+lower bound \(\cdel{2}(k)=\Omega(k^{3/8})\) established in \cite{Shrinking}.
+
+\begin{corollary}\label{cor:growth}
+We have \(\cdel{3}(k)=\Omega(k^{3/8})\). In particular, for every fixed
+integer \(j\ge0\), \(s_3(k^3-j)=k\) for all sufficiently large \(k\).
+\end{corollary}
+\begin{proof}
+For an integer \(u\ge0\), \(\lfloor(2u+3)/3\rfloor\ge 2u/3\).
+If \(\cdel{2}(k)\ge Ck^{3/8}\) eventually, Theorem~\ref{thm:transfer}
+gives \(\cdel{3}(k)\ge(2C/3)k^{3/8}\) on the same range.
+Eventually this exceeds any fixed \(j\), and the definition gives the equality.
+\end{proof}
+
+\begin{samepage}
+The Square Packing Atlas asks whether the grid remains optimal after any
+fixed number of cubic deletions once \(k\) is large enough \cite[\S8]{Atlas}.
+Corollary~\ref{cor:growth} gives a quantitative answer. In the other
+direction, Karimi constructs packings in a strictly smaller cube after
+\(O(k^{3/2})\) deletions \cite{Karimi}. Determining the order of the cubic
+threshold remains a separate question.
+\par\end{samepage}
+
+The obstruction to a direct slicing argument is visible on a single tile.
+With a body diagonal vertical, its central section is a regular hexagon
+of area \(3\sqrt3/4>1\) that contains no unit square
+(Section~\ref{sec:square}). We use two horizontal planes near a wall.
+One plane supplies the squares to be counted. The other measures
+how much of each cube reaches into the interior. Section~\ref{sec:count}
+derives the transfer from these two measurements. Sections~\ref{sec:sections}
+and~\ref{sec:square} prove the single-cube estimates, and
+Appendix~\ref{app:cert} specifies the finite checks they use.
+
+\section{Counting near two opposite walls}\label{sec:count}
+
+For \(d=2,3\) put
+\[
+ M_d(k)=\max\{n\ge0\mid s_d(n)<k\},\qquad D_d(k)=k^d-M_d(k).
+\]
+Here the maximum ranges over integers. It exists by volume, and
+\(M_d(k)\) tiles fit at some side strictly below \(k\) by the definition
+of infimum. For \(M_d(k)<n\le k^d\) the grid fits \(n\) tiles at side
+\(k\), so \(D_d(k)=\cdel{d}(k)+1\).
+The inequality we will prove is
+\begin{equation}\label{eq:strict}
+                         3D_3(k)>2D_2(k)+1 .
+\end{equation}
+
+Fix \(k\ge3\) and place a packing of \(N\) unit cubes in a container
+\([0,x]^3\) with \(x<k\). We may suppose the \emph{closed} tiles are
+pairwise disjoint. Indeed, dilate the entire packing, including its
+container, by a factor \(\lambda>1\) with \(\lambda x<k\). In each
+enlarged tile keep the concentric unit cube. It lies in the interior
+of its enlarged tile. We continue to denote the new container side by
+\(x\). This separation permits us to add the areas of closed sections,
+even when a cutting plane contains a face.
+
+Write \(E_z=\{(u,v)\mid(u,v,z)\in E\}\). In the reference cube
+\([0,k]^3\) use the measure
+\begin{equation}\label{eq:measure}
+ \nu(E)=\vol(E\cap\{1\le z\le k-1\})
+              +\tfrac12\area(E_1)+\tfrac12\area(E_{k-1}).
+\end{equation}
+This is the three-dimensional counterpart of the area and half-weighted
+line lengths in the planar strip measure of \cite{Strip}. The total
+mass is \(k^2(k-1)\). On all packed tiles together the mass
+is at most \(x^2(k-2)+x^2<k^2(k-1)\). A cube is \emph{central} if
+its center height belongs to \([1,k-1]\). The other cubes form a lower
+and an upper boundary group. Select height \(r=7/8\) for the lower
+group and \(k-r\) for the upper one.
+
+\begin{proposition}[Local estimates]\label{prop:local}
+Every central cube has \(\nu\)-mass at least \(1\), and every boundary
+cube has mass at least \(1/2\). Each boundary cube has area at least
+\(1\) in its selected plane. If this section contains no unit square,
+the cube has \(\nu\)-mass at least \(5/6\).
+\end{proposition}
+
+An axis-parallel cube resting on the floor has mass exactly \(1/2\)
+because only its top face contributes to \eqref{eq:measure}. Its selected section
+is a unit square. A boundary cube that loses the square must therefore
+contribute at least \(1/3\) more than this example. We first show where
+that extra third enters the transfer.
+
+\begin{proof}[Counting proof of Theorem~\ref{thm:transfer} for \(k\ge3\)]
+Let \(F\) be the total number of boundary cubes, \(G\) the number whose
+selected section contains a unit square, and \(B=F-G\). On either
+selected plane, the sections from its group are disjoint, have area at
+least \(1\), and lie in a square of area \(x^2<k^2\). There are at most
+\(k^2-1\) such sections. Choosing one square from each section that
+contains one gives an actual planar packing at side \(x<k\). Thus
+\begin{equation}\label{eq:counts}
+                    F\le2(k^2-1),\qquad G\le2M_2(k).
+\end{equation}
+Adding the masses in Proposition~\ref{prop:local} gives
+\[
+ N-F+\tfrac12G+\tfrac56B< k^2(k-1).
+\]
+With \(D=k^3-N\), this reads \(D>k^2-F/2+B/3\).
+Using the first inequality of \eqref{eq:counts}, then using
+\(F=G+B\) and the second, gives
+\begin{equation}\label{eq:balance}
+                   D>1+\tfrac13 B,\qquad D>D_2(k)-\tfrac16 B .
+\end{equation}
+Add the first inequality to twice the second. The unknown number \(B\)
+cancels, leaving \(3D>1+2D_2(k)\). Taking \(N=M_3(k)\) proves
+\eqref{eq:strict}. Since \(D_3(k)\) is an integer,
+\(D_3(k)-1\ge\lfloor(2D_2(k)+1)/3\rfloor\), as required.
+\end{proof}
+
+\section{Sections and the mass of a cube}\label{sec:sections}
+
+Consider a lower boundary cube \(Q\) with center height \(z_0<1\).
+The distance from its center to a vertex is \(\sqrt3/2<1\), so \(Q\)
+lies below \(k-1\) for \(k\ge3\). Its mass in \eqref{eq:measure} is
+therefore the single-wall quantity
+\begin{equation}\label{eq:wall}
+ S(Q)=\vol(Q\cap\{z\ge1\})+\tfrac12\area(Q_1).
+\end{equation}
+Reflection in \(z=k/2\) gives the same formula at the upper wall.
+Figure~\ref{fig:cuts} shows which parts of a lower tile enter this
+quantity and which part is available to the planar packing.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.15cm,y=3.15cm,>=Stealth,font=\small]
+  \coordinate (P) at (.9,.1);
+  \coordinate (Q) at (1.7,.7);
+  \coordinate (R) at (1.1,1.5);
+  \coordinate (S) at (.3,.9);
+  \fill[softblue] (P)--(Q)--(R)--(S)--cycle;
+  \begin{scope}
+    \clip (P)--(Q)--(R)--(S)--cycle;
+    \fill[flowgreen!29] (.12,1) rectangle (1.83,1.6);
+  \end{scope}
+  \draw[ink!65] (.16,0)--(1.83,0);
+  \draw[ink,thick] (P)--(Q)--(R)--(S)--cycle;
+  \draw[gaporange,dashed] (.14,.875)--(1.83,.875);
+  \draw[flowgreen] (.14,1)--(1.83,1);
+  \draw[flowgreen,line width=1.3pt] (.433333,1)--(1.475,1);
+  \draw[gaporange,line width=1.6pt] (.44,.875)--(1.44,.875);
+  \draw[gaporange] (.44,.85)--(.44,.90) (1.44,.85)--(1.44,.90);
+  \node[left,ink] at (.14,0) {\(0\)};
+  \node[left,flowgreen] at (.14,1.045) {\(1\)};
+  \node[left,gaporange] at (.14,.83) {\(7/8\)};
+  \draw[flowgreen,->] (2.0,1.37)--(1.23,1.24);
+  \node[right] at (2.0,1.37) {volume above \(1\)};
+  \draw[flowgreen,->] (2.0,1.05)--(1.34,1.00);
+  \node[right] at (2.0,1.05) {scoring section};
+  \draw[gaporange,->] (2.0,.56)--(1.27,.86);
+  \node[right] at (2.0,.56) {unit square in the cut};
+\end{tikzpicture}
+\caption{Side view of a cube with one family of edges perpendicular to
+the page. It extends one unit in that direction. The marked segment
+at \(7/8\) has length one, so its product with the perpendicular interval
+is a unit square. The shaded cap and half the section area at height
+\(1\) give the boundary score.}
+\label{fig:cuts}
+\end{figure}
+
+\subsection{A horizontal section as a planar band}
+
+Permute and reverse the intrinsic coordinate axes of the cube so that the
+vertical unit vector in cube coordinates is \(\gamma=(a,b,c)\), where
+\(a\ge b\ge c\ge0\) and \(a^2+b^2+c^2=1\). Put \(t=b+c\), \(h=a+t\)
+and \(H=h/2\). The top and bottom vertices have heights \(z_0\pm H\).
+Write \(A(x)\) for the area of the section at depth \(x\) below the top.
+Central symmetry gives the same area at height \(x\) above the bottom.
+
+In coordinates \((u,v,w)\in[0,1]^3\) based at the bottom vertex, the
+equation of that section is \(au+bv+cw=x\). Its projection onto the
+\((v,w)\)-square is the band \(x-a\le bv+cw\le x\). Orthogonal projection
+multiplies area by \(a\), the first component of the unit normal. Define
+\[
+ T(y)=\area\{(v,w)\in[0,1]^2\mid bv+cw<y\}.
+\]
+The map \((v,w)\mapsto(1-v,1-w)\) exchanges the upper excluded tail
+with a lower one. Consequently, at every depth,
+\begin{equation}\label{eq:band}
+                     a A(x)=1-T(t-x)-T(x-a).
+\end{equation}
+Strict inequalities in \(T\) keep both edges of the band. In particular
+the formula also covers horizontal faces. For \(y\le0\), \(T(y)=0\).
+For \(y\ge0\), comparison with a strip of width \(y/b\) and with a
+right triangle of legs \(y/b,y/c\) gives
+\begin{equation}\label{eq:tail}
+      T(y)\le 1,\qquad T(y)\le y/b,\qquad T(y)\le y^2/(2bc).
+\end{equation}
+Each bound involving a denominator applies when that denominator is positive.
+
+\begin{lemma}[Section bounds]\label{lem:areas}
+For every sorted unit normal, the horizontal section area satisfies
+\begin{align}
+ A(x)&\ge1
+    &&\text{if } H-\tfrac18\le x\le\tfrac78, \label{eq:one}\\
+ A(x)&\ge\tfrac23
+    &&\text{if } h-1\le x\le1, \label{eq:two}\\
+ A(H-s)&\ge\frac{3}{3+8s}
+    &&\text{if } \tfrac18\le s\le\tfrac38,\quad H-s\ge\tfrac12.
+       \label{eq:caparea}
+\end{align}
+\end{lemma}
+\begin{proof}
+Substitute the upper bounds \eqref{eq:tail} for the two tails in
+\eqref{eq:band}. For \eqref{eq:one}, split the depth interval at its
+midpoint. The argument \(t-x\) is largest at the left end of each
+half and \(x-a\) at the right end. This gives two explicit inequalities
+in \(a,b,c\). For \eqref{eq:two}, reflection about \(H\) reduces to
+\(x\le H\), so the two arguments are at most \(1-a\) and \((t-a)/2\),
+in either order. For \eqref{eq:caparea}, divide the range of \(s\)
+into eight intervals of length \(1/32\). The resulting rational
+comparisons and their verification on the unit sphere are given in
+Appendix~\ref{app:area}.
+\end{proof}
+
+The floor gives \(H\le z_0\). In the selected plane \(z=r\) the
+height above the bottom is \(r-z_0+H\), which lies in
+\([H-1/8,7/8]\) when \(z_0\le1\). Equation~\eqref{eq:one} proves the
+selected-area assertion of Proposition~\ref{prop:local}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer} at \(k=2\)]
+For a cube in \([0,2]^3\) we have \(H\le z_0\le 2-H\).
+At height \(1\), the depth \(x=z_0+H-1\) therefore lies in \([h-1,1]\).
+By \eqref{eq:two} each such section has area at least \(2/3\). Six
+separated cubes in a container of side less than two would occupy
+area at least four in its middle reference plane \(z=1\), whose
+available area is strictly below four. Thus \(M_3(2)\le5\) and
+\(\cdel{3}(2)\ge2\). A single unit square fits below side two, so
+\(M_2(2)\ge1\) and \(\cdel{2}(2)\le2\). These bounds give the theorem.
+\end{proof}
+
+\subsection{The central mass and the half-unit boundary score}
+
+Let \(V(s)\) be the volume above height \(z_0+s\) for \(s\ge0\).
+Central symmetry gives \(V(0)=1/2\). We claim that
+\begin{equation}\label{eq:cap}
+                        V(s)\le\tfrac12 A(H-s).
+\end{equation}
+For \(0\le H-s\le1/2\), the bands for depths from \(0\) to \(H-s\)
+are nested since \(x-a\le0\) throughout this range by \(a\ge1/\sqrt3\).
+Their areas are bounded by \(A(H-s)\), so integrating over a depth
+at most \(1/2\) proves the claim. Above the top the volume is zero.
+If \(0\le s\le1/8\), equation~\eqref{eq:one} gives \(A(H-s)\ge1\)
+since \(H\le\sqrt3/2<7/8\).
+
+The range left to consider has \(s>1/8\) and \(H-s>1/2\), hence
+\(s<3/8\). Write \(m=3/(3+8s)\). Between offsets \(0\) and \(1/8\)
+the area is at least \(1\). Between \(1/8\) and \(s\) it is at least
+\(m\) by \eqref{eq:caparea}. Integration from the center gives
+\[
+ V(s)\le\tfrac12-\tfrac18-(s-\tfrac18)m
+       =\tfrac12m\le\tfrac12 A(H-s).
+\]
+This proves \eqref{eq:cap}. For a central cube, the caps lost below
+\(1\) and above \(k-1\) are each recovered by half the corresponding
+section area, using reflection for the lower one. Thus \(\nu(Q)\ge1\).
+
+For a lower boundary cube put \(x=z_0+H-1\), its top depth at the
+scoring plane, and \(V=\vol(Q\cap\{z\ge1\})\). Then \(h-1\le x\le H\).
+Every section has area at most \(1/a\) by \eqref{eq:band}. Subtracting
+the slab between \(z_0\) and \(1\) from the upper half of the cube gives
+\begin{equation}\label{eq:vol}
+                     2aV\ge\max\{0,\,2x-t\}.
+\end{equation}
+
+\begin{lemma}\label{lem:half}
+A unit cube above the floor with \(z_0\le1\) satisfies \(S(Q)\ge1/2\).
+\end{lemma}
+\begin{proof}
+Write \(\delta=1-a\). If \(b=0\), the vertical axis is a cube axis
+and the scoring plane meets the cube in a unit square. Suppose \(b>0\).
+We have \((1+b)\delta\le bt\), since
+\(\delta=(b^2+c^2)/(1+a)\), \(b^2+c^2\le bt\), and \(b\le a\).
+
+If \(t\le1\), the positive parts of \(t-x\) and \(x-a\) sum to at
+most \(\delta\). Indeed \(x\le H\) puts the first argument above the
+second, \(t-x\le\delta\), and when both are positive their sum is
+\(t-a\le\delta\). The linear tail bound and \(x\ge t-\delta\) give
+\[
+ 2aS(Q)\ge 1+2x-t-\delta/b
+           \ge1+t-2\delta-\delta/b\ge1-\delta=a.
+\]
+If \(t>1\), both arguments lie in \([0,\delta]\) and sum to \(t-a\).
+Their squares sum to at most \(\delta(t-a)\). Expanding
+\((a-b)(a-c)\ge0\) gives \(bc\ge a(t-a)\), and \(a>1/2\).
+The quadratic tail bounds sum to at most \(\delta(t-a)/(2bc)\le\delta\).
+Hence \(A(x)\ge1\) by \eqref{eq:band}, which gives the desired score.
+\end{proof}
+
+\section{A square in the cut or a score of five sixths}\label{sec:square}
+
+Place a cube with a vertical body diagonal and its center at height
+\(7/8\). Its lowest vertex is at \(7/8-\sqrt3/2>0\), so this is an
+admissible boundary cube. The selected plane passes through its center.
+In centered cube coordinates the vertices of its regular hexagonal
+section are the six permutations of \((1/2,-1/2,0)\). Their circumradius
+is \(1/\sqrt2\), giving area \(3\sqrt3/4\) and diameter \(\sqrt2\).
+A unit square would need two perpendicular diameters of this hexagon.
+Only opposite vertices realize the diameter, and their three lines
+are separated by \(60^\circ\). Thus the count by section area applies,
+but this cube supplies no square to the planar packing.
+
+\begin{theorem}[Boundary dichotomy]\label{thm:wall}
+Let \(Q\) be a unit cube contained in \(z\ge0\), with center height
+\(z_0<1\). Its horizontal section at height \(7/8\) contains a closed
+unit square, or \(S(Q)\ge5/6\).
+\end{theorem}
+
+\subsection{How far can an inscribed square move?}\label{sec:capacity}
+
+Use centered intrinsic coordinates \(p\in[-1/2,1/2]^3\).
+A horizontal plane at height \(z_0+q\) has equation \(\gamma\cdot p=q\).
+Choose orthonormal vectors \(v,w\) perpendicular to \(\gamma\).
+In coordinate \(i\), a unit square with these side directions has width
+\(L_i=|v_i|+|w_i|\). If all \(L_i\le1\), the possible square centers
+form the box \(\prod_i[-(1-L_i)/2,(1-L_i)/2]\).
+The linear functional \(\gamma\cdot p\) maps this box onto a full
+interval. Thus the square fits at every height with
+\begin{equation}\label{eq:capacity}
+ 2|q|\le C(v,w),\qquad C(v,w)=\sum_{i=1}^{3}\gamma_i(1-L_i).
+\end{equation}
+We call \(C(v,w)\) the capacity of these directions. A single lower
+bound \(K\le C(v,w)\) can certify a whole interval of center heights.
+
+Two choices of directions suffice. For the first, put \(R=\sqrt{1-c^2}\).
+The vectors \((-b,a,0)/R\) and \((-ac,-bc,1-c^2)/R\) are orthonormal
+in the section plane. The second vector is the normalized projection
+of the third cube axis. The widths of this square are
+\begin{equation}\label{eq:aligned}
+              ((b+ac)/R,\ (a+bc)/R,\ R).
+\end{equation}
+They are all at most one if \(2ac\le b(1-c^2)\). To see this, the
+first numerator is at most the second, and
+\((a+bc)^2-R^2=b(2ac-b(1-c^2))\).
+
+For the second square take a \emph{diagonal} parallel to the projection
+of \((0,1,1)\). Put \(R=\sqrt{1-t^2/2}\),
+\(e=(-at,1-bt,1-ct)\), and \(f=(b-c,-a,a)\).
+The vectors \(e,f\) are perpendicular in the section plane, each of
+length \(\sqrt2 R\). The sides of the square point along
+\((e+f)/(2R)\) and \((e-f)/(2R)\). Since
+\((|u+v|+|u-v|)/2=\max(|u|,|v|)\), its widths are
+\begin{equation}\label{eq:diagonal}
+ \frac{1}{R}
+  \bigl(\max(at,b-c),\ \max(1-bt,a),\ \max(1-ct,a)\bigr).
+\end{equation}
+Here \(1-bt\ge0\) follows from \(a^2+c^2\ge bc\), and
+\(R^2-a^2=(b-c)^2/2\). Since \(b-c\le a\le R\) and
+\(1-bt\le1-ct\), the conditions
+\begin{equation}\label{eq:diagfit}
+               t(1+2c^2)\le4c,\qquad 2a^2t^2\le2-t^2
+\end{equation}
+suffice. Squaring gives \(1-ct\le R\) and \(at\le R\), respectively.
+Both choices depend only on the orientation of the cube.
+
+\subsection{A score test that eliminates the center height}
+
+At height \(1\) the depth is \(x=z_0+H-1\). Combining
+\eqref{eq:band} and \eqref{eq:vol} gives
+\[
+   2aS(Q)\ge 1+2x-t-T(t-x)-T(x-a).
+\]
+For a trial depth \(y\) write \(L=(t-y)_+\), \(U=(y-a)_+\), with
+\(u_+=\max(0,u)\), and \(E=3(1+2y-t)-5a\). For \(b,c>0\) define
+the test \(\Score(y)\) by either inequality
+\begin{equation}\label{eq:scoretest}
+      3(L+U)\le bE \qquad\text{or}\qquad
+      3(L^2+U^2)\le2bcE .
+\end{equation}
+At \(y=x\), either suffices for \(S(Q)\ge5/6\), by \eqref{eq:tail}.
+The same implication holds at any \(y\le x\). Indeed, as the depth
+increases toward \(H\), the two arguments \(t-y,y-a\) move toward
+each other with fixed sum, the larger decreasing. Both the sum of their
+positive parts and the sum of the squared positive parts are
+nonincreasing. This follows by convexity of \(u_+\) and \(u_+^2\),
+since each new pair is a convex combination of the old pair and its
+interchange. The right sides in \eqref{eq:scoretest} increase.
+
+There are now two ways to cover all admissible center heights at once.
+The test \(\Score(h-1)\) suffices by the floor constraint \(z_0\ge H\).
+For example, at \(a=b=c=1/\sqrt3\), the quadratic test at \(h-1\)
+reduces to \(39\sqrt3\le68\). This certifies the score for the
+hexagonal example above.
+Alternatively, take feasible square directions with capacity at least
+\(K\). For these directions it suffices to prove
+\begin{equation}\label{eq:enough}
+ K\ge\tfrac74-h\qquad\text{and}\qquad
+ \left[\,K\ge\tfrac14\quad\text{or}\quad
+       \Score\bigl(H-\tfrac18+K/2\bigr)\,\right].
+\end{equation}
+Indeed, if \(z_0\le r\), then \(2(r-z_0)\le7/4-h\) and the square
+fits. If \(z_0>r\), it fits up to \(z_0=r+K/2\). A capacity of \(1/4\)
+takes us all the way to \(z_0=1\). For any remaining center height,
+\(x>H-1/8+K/2\), so the score test at the displayed endpoint applies.
+
+\subsection{Covering the orientations}\label{sec:cover}
+
+The order constraints reduce the orientation domain to \(0\le c\le b\) and
+\(2b^2+c^2\le1\), since \(a=\sqrt{1-b^2-c^2}\ge b\).
+Figure~\ref{fig:orientations} locates the region handled directly and the
+box used below to illustrate the finite check.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=6.5cm,y=6.5cm]
+  \path[fill=softblue] (0,0)--(.707107,0)--
+    plot[domain=0:35.26439,samples=40] ({cos(\x)/sqrt(2)},{sin(\x)})--cycle;
+  \path[fill=flowgreen!23] (0,0)--(.43589,0)
+    arc[start angle=0,end angle=45,radius=.43589]--cycle;
+  \draw[ink,thick] (0,0)--(.57735,.57735)--
+    plot[domain=35.26439:0,samples=40] ({cos(\x)/sqrt(2)},{sin(\x)});
+  \draw[flowgreen] (.43589,0) arc[start angle=0,end angle=45,radius=.43589];
+  \draw[ink,->] (0,0)--(.805,0) node[right] {\(b\)};
+  \draw[ink,->] (0,0)--(0,.635) node[above] {\(c\)};
+  \node[below left] at (0,0) {\(0\)};
+  \draw[ink] (.707107,0)--(.707107,-.012) node[below] {\(1/\sqrt2\)};
+  \node[above left] at (.38,.38) {\(c=b\)};
+  \node[flowgreen] at (.255,.082) {\(a\ge9/10\)};
+  \fill[gaporange!75] (.46875,.453125) rectangle (.484375,.46875);
+  \draw[ink] (.46875,.4375) rectangle (.5,.46875);
+  \coordinate (detail) at (.5,.452);
+ \end{scope}
+ \begin{scope}[shift={(7.4,1.02)},x=1.22cm,y=1.22cm]
+  \fill[gaporange!55] (0,1) rectangle (1,2);
+  \draw[ink] (0,0) rectangle (2,2);
+  \draw[ink!65] (1,0)--(1,2) (0,1)--(2,1);
+  \foreach \x/\v in {0/30,1/31,2/32}
+    \node[below,font=\footnotesize] at (\x,0) {\(\v/64\)};
+  \foreach \y/\v in {0/28,1/29,2/30}
+    \node[left,font=\footnotesize] at (0,\y) {\(\v/64\)};
+  \coordinate (inset) at (0,1.65);
+ \end{scope}
+ \draw[ink!55,thin,->] (detail)--(inset);
+\end{tikzpicture}
+\caption{Ordered directions satisfy \(0\le c\le b\) and
+\(2b^2+c^2\le1\). The sector at the origin admits the direct estimate
+for \(a\ge9/10\). The enlargement shows four children of a subdivision
+box. The shaded upper-left child is certified by \(867\le870\).}
+\label{fig:orientations}
+\end{figure}
+
+First suppose \(c=0\). The two side directions \((-b,a,0)\) and
+\((0,0,1)\) give capacity \(K=a+b-2ab\).
+Write \(s=a+b\), so \(1\le s\le\sqrt2<3/2\) and \(K=s+1-s^2\).
+It follows that \(K\ge1/4\) and \(K-(7/4-s)=1/4-(s-1)^2\ge0\).
+Thus the square fits at every admissible center height.
+
+There is also a range of orientations for which we can prove
+\eqref{eq:enough} directly. If \(a\ge9/10\), then
+\(t^2\le2(1-a^2)\le38/100\), so \(t\le5/8\), and \(c^2\le1/10\).
+Use the first square whenever \(2ac\le b(1-c^2)\). Otherwise
+\(b\le20c/9\), which implies \(t(1+2c^2)\le(29/9)(6/5)c\le4c\).
+Also \(2a^2t^2\le2t^2\le2-t^2\), so the second square has widths at
+most one by \eqref{eq:diagfit}. For either square, horizontality of
+its two sides gives \(aL_1\le bL_2+cL_3\) by the triangle inequality.
+Hence its capacity is at least \(h-2t=a-t\). This is at least \(1/4\)
+since \(a\ge9/10,\ t\le5/8\), and at least \(7/4-h\) since \(2a\ge7/4\).
+
+\begin{lemma}[Finite orientation check]\label{lem:cover}
+For \(a\ge b\ge c>0\) on the unit sphere with \(a<9/10\), either
+\(\Score(h-1)\) holds, or one of the squares \eqref{eq:aligned}
+and \eqref{eq:diagonal} has widths at most one and a capacity lower
+bound \(K\) satisfying \eqref{eq:enough}.
+\end{lemma}
+\begin{proof}
+Subdivide the unit square in the two coordinates \((b,c)\).
+On each closed box, the sphere equation bounds \(a\). For either
+square, its width inequalities and a lower bound for its capacity can
+be tested by polynomial comparisons. The exact comparisons and the
+integer witnesses are specified in Appendix~\ref{app:dichotomy}.
+Each successful comparison holds on the entire box. If all tests fail,
+bisect both coordinates. Starting from \([0,1]^2\), the test succeeds
+through depth \(12\), as verified by the Lean kernel. A parent box is the
+union of its four children, including their edges, so induction gives
+the assertion on the full orientation domain.
+\end{proof}
+
+One terminal box illustrates the precision of this check
+(Figure~\ref{fig:orientations}). Take
+\[
+       \frac{30}{64}\le b\le\frac{31}{64},
+       \qquad \frac{29}{64}\le c\le\frac{30}{64}.
+\]
+Here \(a\ge47/64\) because \(47^2+31^2+30^2=4070<64^2\).
+At \(y=h-1\), the arguments in \eqref{eq:scoretest} simplify to
+\(L=1-a\), \(U=(t-1)_+=0\), and \(E=a+3t-3\). Thus
+\(L\le17/64\) and \(E\ge32/64=1/2\).
+The quadratic test holds everywhere in this box because
+\[
+       3(17/64)^2\le 2(30/64)(29/64)(1/2),
+       \qquad\text{equivalently}\qquad 867\le870 .
+\]
+\begin{samepage}
+\begin{proof}[Proof of Theorem~\ref{thm:wall}]
+The cases \(c=0\) and \(a\ge9/10\) were settled above. For all other
+orientations apply Lemma~\ref{lem:cover}. The first alternative gives
+the score at the bottom endpoint. The second gives a square or the score
+by \eqref{eq:enough}. Reflection supplies the upper-wall statement.
+Together with Lemma~\ref{lem:half}, \eqref{eq:one} and \eqref{eq:cap},
+this proves Proposition~\ref{prop:local} and completes the transfer.
+\end{proof}
+\end{samepage}
+
+\FloatBarrier
+\appendix
+\section{Exact interval checks}\label{app:cert}
+
+All the finite checks below concern one cube. The section estimates use
+rational endpoints for \(a,b,c\). The square-or-score test uses two
+coordinates and integer polynomials. The same subdivisions apply for every \(k\).
+
+\subsection{Areas and cap compensation}\label{app:area}
+
+Start with intervals for \((a,b,c)\) in \([0,1]^3\), with lower
+endpoints \(a_-,b_-,c_-\) and upper endpoints \(a_+,b_+,c_+\).
+Discard a box if \(a_+<b_-\), \(b_+<c_-\), or the interval for
+\(a^2+b^2+c^2\) excludes \(1\). Write \(t_+=b_++c_+\).
+For a rational upper endpoint \(v\) of a tail argument, \eqref{eq:tail}
+gives the uniform upper bound
+\[
+ U(v)=
+ \begin{cases}
+ 0 & v\le0,\\
+ 1 & v>0,\ b_-=0,\\
+ v/b_- & v>0,\ b_->0,\ c_-=0,\\
+ \min\{v/b_-,v^2/(2b_-c_-)\} & v>0,\ c_->0,\ b_->0.
+ \end{cases}
+\]
+For \eqref{eq:one} and \eqref{eq:two}, first dispose of
+\(a\ge9/10\) analytically. Here \(t\le5/8\) and \(a-t\ge1/4\),
+so \([H-1/8,7/8]\subset[t,a]\), where \(A=1/a\). For the
+middle-plane bound the two tails are bounded by \(T(1-a)\) and
+\(T((t-a)/2)=0\). When \(a\ge9/10\), we have
+\(b^2\ge(1-a^2)/2\ge9(1-a)^2\), hence \(T(1-a)\le1/3\) by
+\eqref{eq:tail} if \(b>0\). If \(b=0\), then \(a=1\) and this tail
+vanishes. In either case the total is at most \(1-2a/3\).
+
+For a box outside these exclusions it suffices that
+\(\lambda a_+ + U(v)+U(w)\le1\) in each row of the following table.
+The first two rows split the depth range at \(h/4+3/8\). The last
+uses the symmetry described in Lemma~\ref{lem:areas}.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Range & \(\lambda\) & \(v\) & \(w\)\\
+\midrule
+First half of \eqref{eq:one} & \(1\) &
+\((t_+-a_-)/2+1/8\) & \((t_+-3a_-)/4+3/8\)\\
+Second half of \eqref{eq:one} & \(1\) &
+\((3t_+-a_-)/4-3/8\) & \(7/8-a_-\)\\
+Middle plane \eqref{eq:two} & \(2/3\) &
+\(1-a_-\) & \((t_+-a_-)/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The terminal test accepts an excluded box, a box with \(a_-\ge9/10\),
+or a box passing all three rows. Failure splits all three intervals at
+their midpoints. All paths close at or before depth \(7\).
+
+For \eqref{eq:caparea}, use a second subdivision with the same exclusion
+by order and norm. Put \(d=(4+j)/32\) for \(j=0,\ldots,7\) and suppose
+\(s\in[d,d+1/32]\). If \((a_++t_+)/2<1/2+d\), the hypothesis
+\(H-s\ge1/2\) is impossible on this box and height interval. Otherwise put
+\[
+ v=\min\{t_+-1/2,\ (t_+-a_-)/2+d+1/32\},\qquad
+ w=(t_+-a_-)/2-d .
+\]
+At depth \(H-s\) these bound the two tail arguments, using \(H-s\ge1/2\)
+for the first term in the minimum. Check
+\[
+                    3a_+\le(3+8d)\bigl(1-U(v)-U(w)\bigr).
+\]
+Then \eqref{eq:band} gives \(A(H-s)\ge3/(3+8d)\ge3/(3+8s)\).
+A box passes when each of its eight height intervals is excluded or
+satisfies this inequality. The same depth limit \(7\) covers the full
+domain. Both root equalities and the implications from their terminal
+tests are proved in \path{SquarePacking/CubePacking/SectionArea.lean}.
+
+\subsection{The two-dimensional dichotomy check}\label{app:dichotomy}
+
+For clarity, the following formulas are in physical units. The checker
+clears denominators in each comparison. On a box
+\([i/n,(i+1)/n]\times[j/n,(j+1)/n]\) for \((b,c)\), where \(n\) is
+a power of two, put \(d=128n\). Use the exact endpoints for \(b,c\)
+and enclose \(a\) by
+\[
+ a_-=\frac{\lfloor d\sqrt{(1-b_+^2-c_+^2)_+}\rfloor}{d},\qquad
+ a_+=\frac{\lfloor d\sqrt{(1-b_-^2-c_-^2)_+}\rfloor+1}{d}.
+\]
+The lower endpoint must satisfy \(a_-=0\) or
+\(a_-^2+b_+^2+c_+^2\le1\). The upper endpoint must satisfy
+\(1\le a_+^2+b_-^2+c_-^2\).
+These imply \(a_-\le a\le a_+\) for every admissible orientation.
+Tests for \(a_+<b_-\) and \(b_+<c_-\) close boxes outside the sorted
+domain. A box with \(a_-\ge9/10\) closes by Section~\ref{sec:cover}.
+
+To test a square, use its exact \(R\) from \eqref{eq:aligned} or
+\eqref{eq:diagonal} and put \(N=R\sum_i\gamma_iL_i\). The two
+expressions, in the order of those equations, are
+\begin{align*}
+ N_1&=2\{ab+c(1-c^2)\},\\
+ N_2&=a\max(at,b-c)+b\max(1-bt,a)+c\max(1-ct,a).
+\end{align*}
+The first identity uses \(a^2+b^2=1-c^2\).
+For fixed rational witnesses \(\rho,K\), the checker requires the width
+condition \(2ac\le b(1-c^2)\) or the two conditions \eqref{eq:diagfit},
+respectively. It also requires
+\[
+              \rho>0,\qquad \rho^2\le R^2,\qquad
+              K\le h,\qquad N\le(h-K)\rho .
+\]
+These imply \(K\le h-N/R=C(v,w)\). It remains to check
+\eqref{eq:enough}. For the two score endpoints, simplify before
+evaluating intervals. The quantities in the last three columns are
+\(8(t-y),8(y-a),8E\), respectively.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\(y\) & \(8(t-y)\) & \(8(y-a)\) & \(8E\)\\
+\midrule
+\(h-1\) & \(8(1-a)\) & \(8(t-1)\) & \(8(a+3t-3)\)\\
+\(H-1/8+K/2\) & \(4(t-a)+1-4K\) & \(4(t-a)-1+4K\) &
+ \(18-16a+24K\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If \(l,u\) are the positive parts of the first two scaled arguments
+and \(e=8E\), the comparisons in \eqref{eq:scoretest} become
+\(3(l+u)\le be\) and \(3(l^2+u^2)\le16bce\).
+
+Here is the choice of witnesses. For the first square take
+\(\rho=\lfloor d\sqrt{(1-c_+^2)_+}\rfloor/d\). For the second use
+\(\rho=\lfloor d\sqrt{(1-t_+^2/2)_+}\rfloor/d\).
+Let \(h_-=a_-+b_-+c_-\), \(t_-=b_-+c_-\), and use the upper numerators
+\begin{align*}
+ N_{1,+}&=2\{a_+b_++c_+(1-c_-^2)\},\\
+ N_{2,+}&=a_+\max(a_+t_+,(b_+-c_-)_+)
+       +b_+\max((1-b_-t_-)_+,a_+)\\
+       &\hspace{2.8em}{}+c_+\max((1-c_-t_-)_+,a_+).
+\end{align*}
+When \(\rho>0\), take \(K=h_--\lceil d N_{i,+}/\rho\rceil/d\).
+Rounding only proposes the witnesses. Each comparison is checked
+on its full interval by requiring the upper endpoint of the left side
+to be at most the lower endpoint of the right side. Addition,
+subtraction and maximum use the corresponding endpoint bounds.
+For multiplication the endpoints are the smallest and largest of the
+four endpoint products. After scaling \(a,b,c,\rho,K\) by \(d\),
+the homogeneous comparisons use integers throughout.
+
+A box closes by order, by \(a_-\ge9/10\), by the score at \(h-1\),
+or by a square passing its width, capacity and height tests. Otherwise
+we quarter it. The adaptive subdivision from \(i=j=0,\ n=1\) has
+maximum depth \(12\). Its \(9{,}472\) terminal boxes comprise \(348\)
+closed by order, \(33\) by the large-\(a\) estimate, \(1{,}978\) by score
+alone, \(4{,}831\) by the first square and \(2{,}282\) by the second.
+The proof uses the Boolean
+identity for coverage of the root and a separate soundness induction
+for all real points of every covered box.
+
+\section*{Formalization}
+\pdfbookmark[1]{Formalization}{formalization}
+The public statements are in \path{SquarePacking/CubePacking.lean}.
+The declarations below are relative to \path{SquarePacking.CubePacking}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:transfer}, finite transfer & \path{cStar_transfer}\\
+Corollary~\ref{cor:growth}, asymptotic lower bound & \path{cStar_three_eighths}\\
+Theorem~\ref{thm:wall}, all cube orientations & \path{UnitCube.square_or_five_sixths}\\
+Lemma~\ref{lem:cover}, root coverage & \path{Dichotomy.Box.covered}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formalization uses Lean~4.36.0. Lean's kernel evaluates the finite
+checks. The repository includes the \path{lake build} entry point,
+an axiom audit and an independent replay of the project modules.
+The finite example \(s_3(24)=3\) also uses the planar theorem of
+Kearney and Shiu \cite{KearneyShiu}. Source and verification commands
+are available in the \href{\repo}{Square Packing repository}.
+
+\section*{Acknowledgments}
+ChatGPT assisted in developing the mathematical argument. Codex assisted
+with the Lean formalization and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Atlas}
+E.~Daniel, \emph{Square Packing Atlas}, Open problems and conjectures,
+\S8, Neighbouring problems.
+\href{https://evand.github.io/square-packing/problems.html}{Open problems}.
+\bibitem{Hosono}
+H.~Hosono, \emph{Unit cubes in a cube: \(s_3(25)=s_3(26)=3\)}, 2026.
+\href{https://github.com/wand125/square-packing/tree/main/problems/cubes-in-cube/closed-measure}{Proof and verification files}.
+\bibitem{Strip}
+H.~Karakuş, \emph{A counterexample to Nagamochi's scoring lemma and a new
+rectangle packing bound}, 2026.
+\href{https://arxiv.org/abs/2609.37410}{arXiv:2609.37410}.
+\bibitem{Shrinking}
+H.~Karakuş, \emph{The cost of shrinking a perfectly tiled square}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}{Companion manuscript}.
+\bibitem{Karimi}
+M.~Karimi, \emph{Packing unit cubes in a cube of side just below an
+integer}, preprint, 2026.
+\href{https://www.preprints.org/manuscript/202611.0598}{Preprints.org, version 1}.
+\bibitem{KearneyShiu}
+M.~J.~Kearney and P.~Shiu, \emph{Efficient packing of unit squares in a
+square}, Electronic Journal of Combinatorics \textbf{9} (2002), R14.
+\href{https://doi.org/10.37236/1631}{doi:10.37236/1631}.
+\end{thebibliography}
+\end{document}

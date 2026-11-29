@@ -31,3 +31,10 @@ references:
     year: 2026
     doi: "10.48550/arXiv.2609.37410"
     url: "https://arxiv.org/abs/2609.37410"
+  - type: unpublished
+    title: From square packing to cube packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf"

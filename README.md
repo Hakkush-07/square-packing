@@ -2,7 +2,7 @@
 
 *Hakan Karakuş*
 
-Start with a $k\times k$ grid of unit squares. How much area must go to waste if the side grows by half a unit? How many tiles must come out before the side can shrink at all? A third result bounds the side needed for any nonsquare number of tiles from eight onwards. In all three problems the tiles may be rearranged and rotated independently. Their boundaries may touch and their interiors are disjoint.
+Start with a $k\times k$ grid of unit squares. How much area must go to waste if the side grows by half a unit? How many tiles must come out before the side can shrink at all? A strip measure bounds the side needed for any nonsquare number of tiles from eight onwards. A transfer theorem relates the number of deletions needed in a square to the number needed in a cube. All pieces may be moved and rotated independently. Their boundaries may touch and their interiors are disjoint.
 
 ## The cost of half a unit in square packing
 
@@ -50,9 +50,43 @@ Let $s(N)$ be the smallest side length of a square that can contain $N$ unit squ
 s(N)\ \ge\ \frac12+\sqrt{N-\lfloor\sqrt N\rfloor+\frac14}\ >\ \sqrt N.
 ```
 
-For an $a\times b$ rectangle, the measure counts ordinary area between heights $1$ and $b-1$, and half the length along each of those two lines. At heights $4/5$ and $b-4/5$, each point with integer abscissa strictly between $0$ and $a$ has mass $1/2$. A packing that fits in a rectangle strictly smaller in both directions can be enlarged slightly. Each tile interior then has mass greater than one, so the number of tiles is strictly less than the total mass. [Strip measure](SquarePacking/StripMeasure/Measure.lean#L29) · [Mass of one tile](SquarePacking/StripMeasure/Measure.lean#L77) · [Rectangle theorem](SquarePacking/StripMeasure/Rectangle.lean#L69)
+For an $a\times b$ rectangle with $a\ge2$ and $b\ge3$, the measure counts ordinary area between heights $1$ and $b-1$, and half the length along each of those two lines. At heights $4/5$ and $b-4/5$, each point with integer abscissa strictly between $0$ and $a$ has mass $1/2$. [Strip measure](SquarePacking/StripMeasure/Measure.lean#L29)
+
+![In a 4-by-4 square, the yellow band between heights 1 and 3 has area density 1. Its two horizontal navy lines have line density ½. Each dot at x = 1, 2, or 3 on the rows at heights 4/5 and 16/5 has mass ½.](docs/assets/strip-measure.svg)
+
+The $4\times4$ square has total mass $8+4+3=15$. If 15 unit squares fit in a smaller square, the packing could be enlarged slightly inside the $4\times4$ square. The 15 disjoint tile interiors would each have mass greater than one, so their combined mass would exceed 15. The grid gives the matching upper bound, hence $s(15)=4$. The same count gives the rectangle bound when the packing has width less than $a$ and height less than $b$. [Total mass](SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one tile](SquarePacking/StripMeasure/Measure.lean#L77) · [Rectangle theorem](SquarePacking/StripMeasure/Rectangle.lean#L69)
 
 [Paper](papers/strip-measure.pdf) · [arXiv](https://arxiv.org/abs/2609.37410) · [Lean theorems](SquarePacking/StripMeasure.lean)
+
+## From square packing to cube packing
+
+```math
+c_3^{\ast}(k) \ge \left\lfloor\frac{2c_2^{\ast}(k)+3}{3}\right\rfloor \qquad (k\ge2)
+```
+
+Here $c_2^{\ast}=c^{\ast}$ is the planar deletion threshold above. In three dimensions, $c_3^{\ast}(k)+1$ is the fewest cubes that must come out of a $k\times k\times k$ grid before the rest fit in a strictly smaller cube.
+
+```math
+c_3^{\ast}(k)=\Omega\left(k^{3/8}\right) \qquad (k\to\infty)
+```
+
+The transfer carries the planar lower bound $c_2^{\ast}(k)\ge Ck^{3/8}$ to a cubic lower bound with constant $2C/3$. Write $s_3(N)$ for the least side of a cube that holds $N$ unit cubes. For every fixed number $j$ of deletions, $s_3(k^3-j)=k$ for all sufficiently large $k$.
+
+```math
+s_3(k^3-3)=k \qquad (k\ge2)
+```
+
+For $k\ge3$, the planar equality $s(k^2-3)=k$ gives $c_2^{\ast}(k)\ge3$. Since $\lfloor(2\cdot3+3)/3\rfloor=3$, the transfer gives $c_3^{\ast}(k)\ge3$ as well.
+
+![Three corner squares fade from a 3-by-3 grid. The six remaining squares become cubes, two full layers of nine slide underneath, and all 24 settle into a cube of side three.](docs/assets/square-to-cube.gif)
+
+The stack shows how $6+9+9=24$ unit cubes fit at side three. The transfer from $s(6)=3$ proves that even after arbitrary rearrangement and rotation, those 24 cubes still require side three.
+
+The local Lean theorem takes the planar equality as its hypothesis. Kearney and Shiu proved the planar case $k=3$, and Bentz proved $k=4,5$. Evan Daniel’s Square Packing Atlas gives the family for $k\ge6$, with Hiroaki Hosono’s Lean verification of the covering certificate. [Planar results and references](https://evand.github.io/square-packing/k2m3/) · [External Lean proof](https://github.com/evand/square-packing/blob/main/lean/VALID7.md) · [Lean deduction for cubes](SquarePacking/CubePacking.lean#L64)
+
+At $k=2$, Hosono’s two-cube theorem gives $s_3(2)=2$. Five cubes therefore need at least side two, and the $2\times2\times2$ grid attains it. [Two-cube theorem](https://github.com/wand125/square-packing/blob/main/problems/cubes-n-dim/spectral/README.md)
+
+[Paper](papers/from-square-packing-to-cube-packing.pdf) · [LaTeX source](papers/from-square-packing-to-cube-packing.tex) · [Lean transfer theorem](SquarePacking/CubePacking.lean#L29) · [Lean asymptotic bound](SquarePacking/CubePacking.lean#L46)
 
 ## Theorems
 
@@ -60,7 +94,7 @@ For an $a\times b$ rectangle, the measure counts ordinary area between heights $
 import SquarePacking
 ```
 
-The three groups of results are in `SquarePacking.WastedSpace`, `SquarePacking.Deficiency`, and `SquarePacking.StripMeasure`. Write $\lVert x\rVert=\min_{n\in\mathbb Z}\lvert x-n\rvert$ for the distance to the nearest integer. Its Lean name is `SquarePacking.integerDistance`. [Packing model](SquarePacking/Geometry/Basic.lean#L29) · [Containment and disjointness](SquarePacking/Geometry/Basic.lean#L155) · [Definition of waste](SquarePacking/Geometry/Basic.lean#L241)
+The public theorems are in `SquarePacking.WastedSpace`, `SquarePacking.Deficiency`, `SquarePacking.StripMeasure`, and `SquarePacking.CubePacking`. Write $\lVert x\rVert=\min_{n\in\mathbb Z}\lvert x-n\rvert$ for the distance to the nearest integer. Its Lean name is `SquarePacking.integerDistance`. [Packing model](SquarePacking/Geometry/Basic.lean#L29) · [Containment and disjointness](SquarePacking/Geometry/Basic.lean#L155) · [Definition of waste](SquarePacking/Geometry/Basic.lean#L241)
 
 | Statement | Lean declaration |
 | --- | --- |
@@ -71,17 +105,20 @@ The three groups of results are in `SquarePacking.WastedSpace`, `SquarePacking.D
 | At each positive integer $k$, the left limit of $W(x)$ equals $c^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/Deficiency.lean#L32) |
 | For nonsquare $N\ge8$, $s(N)\ge\frac12+\sqrt{N-\lfloor\sqrt N\rfloor+\frac14}>\sqrt N$. | [minimumSide_lower](SquarePacking/StripMeasure.lean#L18) |
 | For every integer $k\ge2$, $s(k^2-1)=k$. | [minimumSide_sq_sub_one](SquarePacking/StripMeasure.lean#L70) |
+| For every integer $k\ge2$, $c_3^{\ast}(k)\ge\lfloor(2c_2^{\ast}(k)+3)/3\rfloor$. | [cStar_transfer](SquarePacking/CubePacking.lean#L29) |
+| For all sufficiently large $k$, $c_3^{\ast}(k)\ge c k^{3/8}$ for one absolute $c>0$. | [cStar_three_eighths](SquarePacking/CubePacking.lean#L46) |
+| For $k\ge3$, $s(k^2-3)=k$ implies $s_3(k^3-3)=k$. | [minimumSide_cube_sub_three_of_planar](SquarePacking/CubePacking.lean#L64) |
 
 ## Papers and citations
 
-For a mathematical result, cite the corresponding paper. The BibTeX keys are `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the deletion threshold, and `karakus2026stripmeasure` for the strip measure. [BibTeX for the papers](papers/citations.bib)
+For a mathematical result, cite the corresponding paper. The BibTeX keys are `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the planar deletion threshold, `karakus2026stripmeasure` for the strip measure, and `karakus2026cubetransfer` for the transfer to cubes. [BibTeX for the papers](papers/citations.bib)
 
 For the Lean formalization, cite *Square Packing* using GitHub’s **Cite this repository** button. [Software citation](CITATION.cff)
 
-To typeset the two manuscripts with LaTeX sources, run the following command from `papers/`.
+To typeset the manuscripts with LaTeX sources, run the following command from `papers/`.
 
 ```sh
-latexmk -pdf the-cost-of-half-a-unit-in-square-packing.tex the-cost-of-shrinking-a-perfectly-tiled-square.tex
+latexmk -pdf *.tex
 ```
 
 ## Verify the proofs
@@ -103,4 +140,4 @@ ChatGPT assisted in developing the mathematical argument. Codex assisted with th
 
 The Lean source, verification scripts, and build configuration are licensed under the [Apache License 2.0](LICENSE).
 
-Hakan Karakuş licenses the three manuscripts and their included sources, this README, the proof overview, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).
+Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the proof overview, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).

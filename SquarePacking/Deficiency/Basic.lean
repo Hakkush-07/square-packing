@@ -197,6 +197,12 @@ private theorem packingNumber_le_strict {k : ℕ} {x : ℝ} (hx : 0 ≤ x) (hxk 
   exact Nat.le_findGreatest (P := fun n => minimumSide n < k) hsize
     ((minimumSide_le_iff.mpr ⟨hx, packingNumber_attained x x⟩).trans_lt hxk)
 
+/-- A packing in a square of side strictly below an integer is counted by the strict maximum. -/
+theorem Packing.card_le_strictPackingNumber {ι : Type*} [Fintype ι] {k : ℕ} {x : ℝ}
+    (P : Packing ι x x) (hx : 0 ≤ x) (hxk : x < k) :
+    Fintype.card ι ≤ strictPackingNumber k :=
+  (P.card_le_packingNumber hx hx).trans (packingNumber_le_strict hx hxk)
+
 theorem packingNumber_left_plateau {k : ℕ} {x : ℝ}
     (hl : minimumSide (strictPackingNumber k) ≤ x) (hu : x < k) :
     packingNumber x x = strictPackingNumber k := by
