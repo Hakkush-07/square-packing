@@ -71,4 +71,4 @@ For $x=k+r$ with fixed $0<r<1$, the distance to the nearest integer stays equal 
 
 The linear branch is visible just above an integer. Take $x=k+1/k^2$ with $k\ge 3$. A grid of $k^2$ tiles fits, and $x^2<k^2+1$ rules out one more tile by area alone. Thus $W(x)=2/k+1/k^4$, while $p=1/k+1/k^4$. Here the waste is of order $p$.
 
-[Full paper](../paper/the-cost-of-half-a-unit-in-square-packing.pdf) · [Repository and verification commands](../README.md#verify-the-proofs)
+[Full paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Repository and verification commands](../README.md#verify-the-proofs)
