@@ -1,5 +1,30 @@
 import SquarePacking
 
+/-- info: 'SquarePacking.exists_phase_edge_flux_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.exists_phase_edge_flux_bound
+
+/-- info: 'SquarePacking.TransverseFlow.lintegral_transverse_density_interaction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.TransverseFlow.lintegral_transverse_density_interaction
+
+/-- info: 'SquarePacking.Fourier.diagonal_sinc_energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Fourier.diagonal_sinc_energy
+
+/-- info: 'SquarePacking.Fourier.diagonal_mass_le_moment' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Fourier.diagonal_mass_le_moment
+
+/-- info: 'SquarePacking.exists_diagonal_energy_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.exists_diagonal_energy_bound
+
 /-- info: 'SquarePacking.WastedSpace.halfInteger_three_fifths' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -104,15 +104,17 @@ theorem lintegral_jointLabel (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk : k < 1)
   simpa only [image_univ, hj.2.range_eq, Measure.restrict_univ, hdet,
     abs_of_pos (V.jointJacobian_pos H _)] using h.symm
 
-/-- The product estimate for transverse derivatives after a bound along each labelled path. -/
-theorem lintegral_weighted_product_le (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk : k < 1)
+/-- Interaction of transverse densities. The factor `1 + f²` is the numerator
+of the Jacobian of the two incoming labels. -/
+theorem lintegral_transverse_density_interaction (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk : k < 1)
     (hb : ∀ p, ‖f p‖ ≤ k) {X Y : Point → ℝ≥0∞} {Q P : ℝ → ℝ≥0∞}
     (hQ : Measurable Q) (hP : Measurable P)
     (hx : ∀ p, ENNReal.ofReal (V.jacobian p.2 (V.label p)) * X p ≤ Q (V.label p))
     (hy : ∀ p, ENNReal.ofReal (H.jacobian p.1 (H.label p.swap)) * Y p ≤ P (H.label p.swap)) :
-    ∫⁻ p, X p * Y p ≤ (∫⁻ a, Q a) * ∫⁻ b, P b := by
+    ∫⁻ p, ENNReal.ofReal (1 + f p ^ 2) * (X p * Y p) ≤ (∫⁻ a, Q a) * ∫⁻ b, P b := by
   let g (z : Point) := Q z.1 * P z.2
-  have h (p : Point) : X p * Y p ≤ ENNReal.ofReal (V.jointJacobian H p) * g (V.jointLabel H p) := by
+  have h (p : Point) : ENNReal.ofReal (1 + f p ^ 2) * (X p * Y p) ≤
+      ENNReal.ofReal (V.jointJacobian H p) * g (V.jointLabel H p) := by
     let j := V.jacobian p.2 (V.label p)
     let l := H.jacobian p.1 (H.label p.swap)
     let z := ENNReal.ofReal (1 / (j * l))
@@ -121,15 +123,32 @@ theorem lintegral_weighted_product_le (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk 
     have he : z * (ENNReal.ofReal j * ENNReal.ofReal l) = 1 := by
       rw [← ENNReal.ofReal_mul hj.le, ← ENNReal.ofReal_mul (by positivity : 0 ≤ 1 / (j * l)),
         one_div_mul_cancel (mul_pos hj hl).ne', ENNReal.ofReal_one]
+    have hdet : ENNReal.ofReal (V.jointJacobian H p) = ENNReal.ofReal (1 + f p ^ 2) * z := by
+      rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 1 + f p ^ 2)]
+      simp [jointJacobian, div_eq_mul_inv, j, l]
+    rw [hdet]
     calc
-      _ = (z * (ENNReal.ofReal j * ENNReal.ofReal l)) * (X p * Y p) := by rw [he, one_mul]
-      _ = z * ((ENNReal.ofReal j * X p) * (ENNReal.ofReal l * Y p)) := by ac_rfl
-      _ ≤ ENNReal.ofReal (V.jointJacobian H p) * g (V.jointLabel H p) := by
-        apply mul_le_mul _ (mul_le_mul (hx p) (hy p) bot_le bot_le) bot_le bot_le
-        exact ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right
-          (le_add_of_nonneg_right (sq_nonneg (f p))) (mul_pos hj hl).le)
+      _ = ENNReal.ofReal (1 + f p ^ 2) * ((z * (ENNReal.ofReal j * ENNReal.ofReal l)) *
+          (X p * Y p)) := by rw [he, one_mul]
+      _ = (ENNReal.ofReal (1 + f p ^ 2) * z) *
+          ((ENNReal.ofReal j * X p) * (ENNReal.ofReal l * Y p)) := by ac_rfl
+      _ ≤ _ := mul_le_mul_right (mul_le_mul (hx p) (hy p) bot_le bot_le) _
   exact (lintegral_mono h).trans_eq ((V.lintegral_jointLabel H hf hk hb g).trans
     (lintegral_prod_mul hQ.aemeasurable hP.aemeasurable))
+
+/-- Dropping the interaction weight bounds a product of transverse derivatives. -/
+theorem lintegral_weighted_product_le (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk : k < 1)
+    (hb : ∀ p, ‖f p‖ ≤ k) {X Y : Point → ℝ≥0∞} {Q P : ℝ → ℝ≥0∞}
+    (hQ : Measurable Q) (hP : Measurable P)
+    (hx : ∀ p, ENNReal.ofReal (V.jacobian p.2 (V.label p)) * X p ≤ Q (V.label p))
+    (hy : ∀ p, ENNReal.ofReal (H.jacobian p.1 (H.label p.swap)) * Y p ≤ P (H.label p.swap)) :
+    ∫⁻ p, X p * Y p ≤ (∫⁻ a, Q a) * ∫⁻ b, P b := by
+  apply le_trans _ (V.lintegral_transverse_density_interaction H hf hk hb hQ hP hx hy)
+  apply lintegral_mono
+  intro p
+  apply le_mul_of_one_le_left bot_le
+  rw [← ENNReal.ofReal_one]
+  exact ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right (sq_nonneg _))
 
 /-- Real-valued absolute derivative envelopes give the same product bound. -/
 theorem lintegral_product_le (hf : ContDiff ℝ 1 f) {k : ℝ≥0} (hk : k < 1)

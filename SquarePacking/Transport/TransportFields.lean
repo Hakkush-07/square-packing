@@ -22,6 +22,10 @@ namespace SquarePacking
 
 def saturationBump : ContDiffBump (0 : ℝ) := ⟨1, 2, by norm_num, by norm_num⟩
 
+/-- The smooth cutoff at scale `Λ` for the averaged tile inclination. -/
+def angularCutoff {ι : Type*} (tile : ι → UnitSquare) (Λ : ℝ) (p : Point) : ℝ :=
+  saturationBump (averagedInclination tile p / Λ)
+
 /-- Identity on $[-r,r]$ and constant on each of the two tails beyond $2r$. -/
 def smoothSaturation (r x : ℝ) : ℝ := ∫ t in 0..x, saturationBump (t / r)
 

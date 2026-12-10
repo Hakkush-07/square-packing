@@ -178,4 +178,21 @@ theorem rotated_modeMean_product {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) {M θ
   nlinarith only [mul_le_mul hu₁ hv₂ (abs_nonneg _) (by positivity : 0 ≤ 4 * |θ|),
     mul_le_mul_of_nonneg_left hu₂ (abs_nonneg θ)]
 
+/-- The negative of the exact diagonal Fourier response, after removing the
+phase of the center, is comparable to the squared inclination on either side of zero. -/
+theorem diagonal_sinc_energy {θ : ℝ} (hθ : |θ| ≤ 1 / 260) :
+    let ν := -(Real.sinc (Real.pi * (Real.cos θ + Real.sin θ)) *
+      Real.sinc (Real.pi * (Real.cos θ - Real.sin θ)))
+    θ ^ 2 / 2 ≤ ν ∧ ν ≤ 3 * θ ^ 2 / 2 := by
+  intro ν
+  have h := (rotated_modeMean_product (m := 1) (n := 1) (M := 1) (θ := θ)
+    (by decide) (by decide) (by norm_num) (by norm_num) (by linarith)).2.2.2.2
+  norm_num [modeMean_eq_sinc, rotatedFrequency, ← Complex.ofReal_mul, ← Complex.ofReal_pow,
+    ← Complex.ofReal_add, Complex.norm_real, Real.norm_eq_abs, ← sub_eq_add_neg] at h
+  have err : 130 * |θ| ^ 3 ≤ θ ^ 2 / 2 := by
+    nlinarith only [mul_le_mul_of_nonneg_right hθ (sq_nonneg |θ|), sq_abs θ]
+  dsimp [ν]
+  obtain ⟨lo, hi⟩ := abs_le.mp (h.trans err)
+  exact ⟨by linarith, by linarith⟩
+
 end SquarePacking.Fourier

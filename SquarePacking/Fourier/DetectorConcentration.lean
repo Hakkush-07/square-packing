@@ -63,7 +63,7 @@ namespace Packing
 
 variable {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
 
-private theorem mem_tile_of_density_ne_zero {T : ℝ} {p : Point} (h : P.normalizedDensity T p ≠ 0) :
+theorem mem_tile_of_density_ne_zero {T : ℝ} {p : Point} (h : P.normalizedDensity T p ≠ 0) :
     ∃ i, P.waste ^ 2 • p ∈ (P.tile i).openTile ∧ (P.tile i).inclination ≤ T / P.waste := by
   let x := P.waste ^ 2 • p
   change P.waste ^ 2 * P.weightDensity _ x ≠ 0 at h

@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.Fourier.IntegerUpperBound
+public import SquarePacking.Fourier.RealRigidity
 
 /-! # Sharp angular rigidity in integer rectangles -/
 
@@ -9,10 +9,9 @@ noncomputable section
 
 namespace SquarePacking
 
-/-- Proposition 3 for every finite packing in an integer rectangle with waste at least one. -/
+/-- The single-mode energy estimate restricted to integer rectangles. -/
 theorem exists_smallAngleRigidity : ∃ A > (0 : ℝ), SmallAngleRigidity A := by
-  obtain ⟨K, hK, rigid⟩ := smallAngleRigidity_of_fourier_upper
-  obtain ⟨U, hU, δ, hδ, upper⟩ := exists_fourierDetectorUpper K hK
-  exact rigid hU.le hδ upper
+  obtain ⟨A, hA, rigid⟩ := exists_realRectangleRigidity
+  exact ⟨A, hA, rigid.integer⟩
 
 end SquarePacking

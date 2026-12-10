@@ -169,19 +169,16 @@ theorem exists_pinwheel_outside_label_energy :
     simp [indicator, TransverseFlow.outsideSection, F.initial, hp.1, hp.2, L]
   · simp [indicator, hz p h]
 
-/-- The real-rectangle rigidity estimate already holds when the shorter side
-is at most the four-thirds power of the waste. -/
-theorem exists_realRigidity_of_short_side :
+/-- Projecting onto the shorter side bounds the small-angle energy at every cutoff. -/
+theorem exists_smallAngleEnergy_le_short_side :
     ∃ A > (0 : ℝ), ∀ (ι : Type u) [Fintype ι] {a b : ℝ} (P : Packing ι a b),
-      0 ≤ a → 0 ≤ b → 1 ≤ P.waste → min a b ≤ P.waste ^ (4 / 3 : ℝ) →
-      P.smallAngleEnergy (P.waste ^ (-(2 / 3) : ℝ)) ≤ A * P.waste ^ (5 / 3 : ℝ) := by
+      0 ≤ a → 0 ≤ b → ∀ {t : ℝ}, 0 ≤ t →
+      P.smallAngleEnergy t ≤ t * (A * P.waste) * min a b := by
   obtain ⟨A, hA, projection⟩ := exists_pinwheel_section_density_bound.{u}
   refine ⟨A, hA, ?_⟩
-  intro ι _ a b P ha hb hE hshort
+  intro ι _ a b P ha hb t ht
   let E := P.waste
-  let t := E ^ (-(2 / 3) : ℝ)
-  have hp : 0 < E := zero_lt_one.trans_le hE
-  have ht : 0 ≤ t := Real.rpow_nonneg hp.le _
+  have hE : 0 ≤ E := P.waste_nonneg ha hb
   have side (d : TransportDirection) : P.smallAngleEnergy t ≤ t * (A * E) * d.width a b := by
     let W := d.width a b
     have hW : 0 ≤ W := by cases d <;> assumption
@@ -218,10 +215,24 @@ theorem exists_realRigidity_of_short_side :
     rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ t * (A * E)),
       ENNReal.ofReal_le_ofReal_iff (by positivity : 0 ≤ t * (A * E) * W)] at h
     exact h
-  have hdim : P.smallAngleEnergy t ≤ t * (A * E) * min a b := by
-    rcases le_total a b with h | h
-    · rw [min_eq_left h]; exact side .vertical
-    · rw [min_eq_right h]; exact side .horizontal
+  rcases le_total a b with h | h
+  · rw [min_eq_left h]; exact side .vertical
+  · rw [min_eq_right h]; exact side .horizontal
+
+/-- The real-rectangle rigidity estimate already holds when the shorter side
+is at most the four-thirds power of the waste. -/
+theorem exists_realRigidity_of_short_side :
+    ∃ A > (0 : ℝ), ∀ (ι : Type u) [Fintype ι] {a b : ℝ} (P : Packing ι a b),
+      0 ≤ a → 0 ≤ b → 1 ≤ P.waste → min a b ≤ P.waste ^ (4 / 3 : ℝ) →
+      P.smallAngleEnergy (P.waste ^ (-(2 / 3) : ℝ)) ≤ A * P.waste ^ (5 / 3 : ℝ) := by
+  obtain ⟨A, hA, projection⟩ := exists_smallAngleEnergy_le_short_side.{u}
+  refine ⟨A, hA, ?_⟩
+  intro ι _ a b P ha hb hE hshort
+  let E := P.waste
+  let t := E ^ (-(2 / 3) : ℝ)
+  have hp : 0 < E := zero_lt_one.trans_le hE
+  have ht : 0 ≤ t := Real.rpow_nonneg hp.le _
+  have hdim := projection ι P ha hb ht
   apply (hdim.trans (mul_le_mul_of_nonneg_left hshort (by positivity : 0 ≤ t * (A * E)))).trans_eq
   calc
     _ = A * (E ^ (-(2 / 3) : ℝ) * E ^ (1 : ℝ) * E ^ (4 / 3 : ℝ)) := by

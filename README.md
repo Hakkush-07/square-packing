@@ -18,7 +18,9 @@ As $x$ grows, the wasted area rises until more tiles fit and the graph drops. Th
 
 Half-integer sides attain the worst-case order of growth. Roth and Vaughan proved a lower bound of order $k^{1/2}$ on this sequence in 1978. Chung and Graham’s Challenge 3 asks whether that exponent can be raised by a fixed $\varepsilon>0$. The theorem answers it with $\varepsilon=1/10$. [Roth and Vaughan](https://doi.org/10.1016/0097-3165(78)90005-5) · [Chung and Graham, §5](https://fanchung.ucsd.edu/wp/spacking.pdf#page=12)
 
-[Paper](papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [LaTeX source](papers/the-cost-of-half-a-unit-in-square-packing.tex) · [Proof overview](docs/wasted-space.md) · [Lean theorem](SquarePacking/WastedSpace.lean#L18)
+The revised proof uses the diagonal Fourier mode $e^{2\pi i(x+y)}$ to measure the squared tilt of nearly aligned tiles. It gives a single lower bound for rectangles of arbitrary real side lengths. [Small-angle estimate in Lean](SquarePacking/Fourier/DiagonalRigidity.lean#L194)
+
+[Paper](papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [LaTeX source](papers/the-cost-of-half-a-unit-in-square-packing.tex) · [Proof overview](docs/wasted-space.md) · [Lean theorem](SquarePacking/WastedSpace.lean#L32)
 
 ## The cost of shrinking a perfectly tiled square
 
@@ -34,7 +36,7 @@ After three deletions, the six remaining unit squares still need side $3$. After
 
 This threshold also measures the jump in wasted space. As $x$ approaches a positive integer $k$ from below, $W(x)$ tends to $c^{\ast}(k)+1$. At $k$ the grid fills the square and $W(k)=0$.
 
-A horizontal cut through opposite sides of a tile uses at least one unit of width. On a line of width strictly less than $k$, at most $k-1$ such cuts can fit side by side. The proof counts this deficit across many heights and uses the first paper’s estimates on tile inclinations to obtain $k\le C E^{8/3}$, where $E$ is the number of missing tiles. [Horizontal-chord count](SquarePacking/Deficiency/ChordCounting.lean#L162) · [Height estimate](SquarePacking/Deficiency/CompressionNecessity.lean#L112) · [Shared rigidity estimate](SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Deduction of the exponent](SquarePacking/Deficiency/Compression.lean#L82)
+A horizontal cut through opposite sides of a tile uses at least one unit of width. On a line of width strictly less than $k$, at most $k-1$ such cuts can fit side by side. Write $E$ for the number of missing tiles. For tiles tilted by at most $E^{-2/3}$, the single-mode estimate from the wasted-space proof bounds the sum of the squared angles by $C E^{5/3}$. Counting the missing width across heights then gives $k\le C' E^{8/3}$. [Horizontal-chord count](SquarePacking/Deficiency/ChordCounting.lean#L162) · [Height estimate](SquarePacking/Deficiency/CompressionNecessity.lean#L112) · [Shared rigidity estimate](SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Deduction of the exponent](SquarePacking/Deficiency/Compression.lean#L82)
 
 [Paper](papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf) · [LaTeX source](papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex) · [Lean lower bound](SquarePacking/Deficiency.lean#L23) · [Lean left-limit theorem](SquarePacking/Deficiency.lean#L32)
 
@@ -112,9 +114,9 @@ The public theorems are in `SquarePacking.WastedSpace`, `SquarePacking.Deficienc
 
 | Statement | Lean formalization |
 | --- | --- |
-| One absolute $c>0$ gives $W(k+1/2)\ge c k^{3/5}$ for every $k\in\mathbb N$. | [halfInteger_three_fifths](SquarePacking/WastedSpace.lean#L18) |
-| For every real $x>0$, put $p=x\lVert x\rVert$. Then $W(x)\ge c\min(p,p^{3/5})$ with one absolute $c>0$. The same constant works in the corresponding rectangle bound. | [uniformWaste_three_fifths](SquarePacking/WastedSpace.lean#L29) |
-| For each fixed $0<r<1$, there is a $c_r>0$ such that $W(k+r)\ge c_r k^{3/5}$ for all sufficiently large integers $k$. | [minimumWaste_fixed_fraction_three_fifths](SquarePacking/WastedSpace.lean#L41) |
+| One absolute $c>0$ gives $W(k+1/2)\ge c k^{3/5}$ for every $k\in\mathbb N$. | [halfInteger_three_fifths](SquarePacking/WastedSpace.lean#L32) |
+| For every real $x>0$, put $p=x\lVert x\rVert$. Then $W(x)\ge c\min(p,p^{3/5})$ with one absolute $c>0$. The same constant works in the corresponding rectangle bound. | [uniformWaste_three_fifths](SquarePacking/WastedSpace.lean#L19) |
+| For each fixed $0<r<1$, there is a $c_r>0$ such that $W(k+r)\ge c_r k^{3/5}$ for all sufficiently large integers $k$. | [minimumWaste_fixed_fraction_three_fifths](SquarePacking/WastedSpace.lean#L65) |
 | There is an absolute $c>0$ such that $c^{\ast}(k)\ge c k^{3/8}$ for all sufficiently large integers $k$. | [cStar_three_eighths](SquarePacking/Deficiency.lean#L23) |
 | At each positive integer $k$, the left limit of $W(x)$ equals $c^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/Deficiency.lean#L32) |
 | For nonsquare $N\ge8$, $s(N)\ge\frac12+\sqrt{N-\lfloor\sqrt N\rfloor+\frac14}>\sqrt N$. | [minimumSide_lower](SquarePacking/StripMeasure.lean#L18) |

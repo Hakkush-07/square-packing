@@ -18,9 +18,6 @@ open scoped ENNReal
 
 namespace SquarePacking
 
-def angularCutoff {ι : Type*} (tile : ι → UnitSquare) (Λ : ℝ) (p : Point) : ℝ :=
-  saturationBump (averagedInclination tile p / Λ)
-
 def tileCutoff {ι : Type*} (tile : ι → UnitSquare) (Λ : ℝ) : Point → ℝ :=
   tileField tile fun i => saturationBump ((tile i).inclination / Λ)
 
