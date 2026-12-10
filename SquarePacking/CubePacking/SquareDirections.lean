@@ -63,9 +63,11 @@ private theorem scaled_width {g e f : Point3} {r : ℝ} (hr : 0 < r)
 
 private abbrev HasWidths (g w : Point3) := ∃ F : SectionFrame g, ∀ i, F.width i = w i
 
-private theorem aligned_widths {a b c r : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (hunit : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hr : 0 < r) (hr₂ : r ^ 2 = 1 - c ^ 2) :
-    HasWidths ![a, b, c] ![(b + a * c) / r, (a + b * c) / r, r] := by
+/-- Coordinates of the first section frame, before any in-plane rotation. -/
+theorem exists_alignedFrame {a b c r : ℝ} (hunit : a ^ 2 + b ^ 2 + c ^ 2 = 1)
+    (hr : 0 < r) (hr₂ : r ^ 2 = 1 - c ^ 2) :
+    ∃ F : SectionFrame ![a, b, c], F.u = r⁻¹ • ![-b, a, 0] ∧
+      F.v = r⁻¹ • ![-(a * c), -(b * c), 1 - c ^ 2] := by
   let e : Point3 := ![-b, a, 0]
   let f : Point3 := ![-(a * c), -(b * c), 1 - c ^ 2]
   have h₁ : e ⬝ᵥ e = r ^ 2 := by
@@ -77,8 +79,16 @@ private theorem aligned_widths {a b c r : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc
   have h₄ : ![a, b, c] ⬝ᵥ e = 0 := by simp [e, dotProduct, Fin.sum_univ_three]; ring
   have h₅ : ![a, b, c] ⬝ᵥ f = 0 := by
     simp [f, dotProduct, Fin.sum_univ_three]; linear_combination -c * hunit
-  refine ⟨scaledFrame hr h₁ h₂ h₃ h₄ h₅, fun i => ?_⟩
-  rw [scaled_width]
+  exact ⟨scaledFrame hr h₁ h₂ h₃ h₄ h₅, rfl, rfl⟩
+
+private theorem aligned_widths {a b c r : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hunit : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hr : 0 < r) (hr₂ : r ^ 2 = 1 - c ^ 2) :
+    HasWidths ![a, b, c] ![(b + a * c) / r, (a + b * c) / r, r] := by
+  obtain ⟨F, hF, hG⟩ := exists_alignedFrame hunit hr hr₂
+  refine ⟨F, fun i => ?_⟩
+  rw [SectionFrame.width, hF, hG]
+  simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hr)]
+  rw [← mul_add, ← div_eq_inv_mul]
   fin_cases i
   · change (|-b| + |-(a * c)|) / r = _
     simp [abs_of_nonneg hb, abs_of_nonneg (mul_nonneg ha hc)]
@@ -147,11 +157,11 @@ def diagonalNumerator (a b c : ℝ) : ℝ :=
   a * max (a * (b + c)) (b - c) + b * max (1 - b * (b + c)) a +
     c * max (1 - c * (b + c)) a
 
-private theorem aligned_valid {a b c r : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a)
+private theorem aligned_valid {a b c r : ℝ} (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a)
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hr : 0 < r) (hr₂ : r ^ 2 = 1 - c ^ 2)
     (hw : 2 * a * c ≤ b * (1 - c ^ 2)) :
     Admissible ![a, b, c] r (2 * (a * b + c * (1 - c ^ 2))) := by
-  have hb := hc.le.trans hcb
+  have hb := hc.trans hcb
   have ha := hb.trans hba
   have hc₁ : c ≤ 1 := by nlinarith [sq_nonneg a, sq_nonneg b, sq_nonneg (c - 1)]
   have hr₁ : r ≤ 1 := by nlinarith [sq_nonneg c, sq_nonneg (r - 1)]
@@ -162,7 +172,7 @@ private theorem aligned_valid {a b c r : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba 
   have hA : (b + a * c) / r ≤ 1 := by
     refine (div_le_div_of_nonneg_right ?_ hr.le).trans hB
     nlinarith [mul_nonneg (sub_nonneg.mpr hba) (sub_nonneg.mpr hc₁)]
-  obtain ⟨F, hF⟩ := aligned_widths ha hb hc.le hu hr hr₂
+  obtain ⟨F, hF⟩ := aligned_widths ha hb hc hu hr hr₂
   refine ⟨F, ?_, ?_⟩
   · intro i
     rw [hF]; fin_cases i
@@ -174,13 +184,13 @@ private theorem aligned_valid {a b c r : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba 
     field_simp
     linear_combination c * hr₂ + c * hu
 
-private theorem diagonal_valid {a b c d : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a)
+private theorem diagonal_valid {a b c d : ℝ} (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a)
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hd : 0 < d) (hd₂ : d ^ 2 = 1 - (b + c) ^ 2 / 2)
     (hw₁ : (b + c) * (1 + 2 * c ^ 2) ≤ 4 * c) (hw₂ : 2 * (a * (b + c)) ^ 2 ≤ 2 - (b + c) ^ 2) :
     Admissible ![a, b, c] d (diagonalNumerator a b c) := by
-  have hb := hc.le.trans hcb
+  have hb := hc.trans hcb
   have ha := hb.trans hba
-  have hB := add_nonneg hb hc.le
+  have hB := add_nonneg hb hc
   have had : a ≤ d := (sq_le_sq₀ ha hd.le).mp (by nlinarith [sq_nonneg (b - c)])
   have hC : 1 - c * (b + c) ≤ d := by
     by_cases h : 0 ≤ 1 - c * (b + c)
@@ -188,7 +198,7 @@ private theorem diagonal_valid {a b c d : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba
       nlinarith [mul_le_mul_of_nonneg_left hw₁ hB]
     · linarith
   have hA : a * (b + c) ≤ d := (sq_le_sq₀ (mul_nonneg ha hB) hd.le).mp (by nlinarith)
-  obtain ⟨F, hF⟩ := diagonal_widths hc.le hcb hba hu hd hd₂
+  obtain ⟨F, hF⟩ := diagonal_widths hc hcb hba hu hd hd₂
   refine ⟨F, ?_, ?_⟩
   · intro i
     rw [hF]; fin_cases i
@@ -225,8 +235,8 @@ def DiagonalTest (a b c K r : ℝ) : Prop :=
     2 * (a * (b + c)) ^ 2 ≤ 2 - (b + c) ^ 2 ∧ 0 ≤ a + b + c - K ∧
     diagonalNumerator a b c ≤ (a + b + c - K) * r
 
-theorem AlignedTest.supports {a b c K r : ℝ} (H : AlignedTest a b c K r)
-    (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+theorem AlignedTest.supports_nonneg {a b c K r : ℝ} (H : AlignedTest a b c K r)
+    (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
     Supports ![a, b, c] K := by
   obtain ⟨hr, hr₂, hw, hK, hN⟩ := H
   let R := √(1 - c ^ 2)
@@ -236,8 +246,8 @@ theorem AlignedTest.supports {a b c K r : ℝ} (H : AlignedTest a b c K r)
   exact admissible_supports (aligned_valid hc hcb hba hu hR hR₂ hw) hR
     ((sq_le_sq₀ hr.le hR.le).mp (hr₂.trans_eq hR₂.symm)) hK hN
 
-theorem DiagonalTest.supports {a b c K r : ℝ} (H : DiagonalTest a b c K r)
-    (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+theorem DiagonalTest.supports_nonneg {a b c K r : ℝ} (H : DiagonalTest a b c K r)
+    (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
     Supports ![a, b, c] K := by
   obtain ⟨hr, hr₂, hw₁, hw₂, hK, hN⟩ := H
   let D := √(1 - (b + c) ^ 2 / 2)
@@ -271,33 +281,48 @@ private theorem flat_supports_of_frame {a b c r N : ℝ} (ha : 0 ≤ a) (hb : 0 
 
 /-- In the near-horizontal regime one of the same two frames fits the full
 parallelogram. The two smaller coordinate widths bound the first by horizontality. -/
-theorem supports_of_flat {a b c : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a)
+theorem supports_of_flat_nonneg {a b c : ℝ} (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a)
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (ha : 9 / 10 ≤ a) :
     Supports ![a, b, c] (a - b - c) ∧ 1 / 4 ≤ a - b - c ∧ 7 / 4 - (a + b + c) ≤ a - b - c := by
-  have hb := hc.le.trans hcb
+  have hb := hc.trans hcb
   have ha₀ := hb.trans hba
   have ha₁ : a ≤ 1 := by nlinarith [sq_nonneg b, sq_nonneg c, sq_nonneg (a - 1)]
   have hasq := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 9 / 10) ha 2
-  have hcsq : c ^ 2 ≤ 1 / 10 := by nlinarith [pow_le_pow_left₀ hc.le hcb 2]
-  have hB : 0 ≤ b + c := add_nonneg hb hc.le
+  have hcsq : c ^ 2 ≤ 1 / 10 := by nlinarith [pow_le_pow_left₀ hc hcb 2]
+  have hB : 0 ≤ b + c := add_nonneg hb hc
   have hBs : (b + c) ^ 2 ≤ 38 / 100 := by nlinarith [sq_nonneg (b - c)]
   have hB₁ : b + c ≤ 5 / 8 := by
     apply (sq_le_sq₀ hB (by norm_num : (0 : ℝ) ≤ 5 / 8)).mp; linarith
   refine ⟨?_, by linarith, by linarith⟩
   by_cases hw : 2 * a * c ≤ b * (1 - c ^ 2)
   · have hp : 0 < 1 - c ^ 2 := by linarith
-    exact flat_supports_of_frame ha₀ hb hc.le (aligned_valid hc hcb hba hu (Real.sqrt_pos.mpr hp)
+    exact flat_supports_of_frame ha₀ hb hc (aligned_valid hc hcb hba hu (Real.sqrt_pos.mpr hp)
       (Real.sq_sqrt hp.le) hw)
   · have hbc : b ≤ 20 / 9 * c := by
       nlinarith [mul_le_mul_of_nonneg_left (show 9 / 10 ≤ 1 - c ^ 2 by linarith) hb,
-        mul_le_mul_of_nonneg_right ha₁ hc.le]
+        mul_le_mul_of_nonneg_right ha₁ hc]
     have hw₁ : (b + c) * (1 + 2 * c ^ 2) ≤ 4 * c := by
       nlinarith [mul_le_mul_of_nonneg_left (show 1 + 2 * c ^ 2 ≤ 6 / 5 by linarith) hB]
     have habs : a * (b + c) ≤ b + c := by simpa using mul_le_mul_of_nonneg_right ha₁ hB
     have hw₂ : 2 * (a * (b + c)) ^ 2 ≤ 2 - (b + c) ^ 2 := by
       nlinarith [pow_le_pow_left₀ (mul_nonneg ha₀ hB) habs 2]
     have hp : 0 < 1 - (b + c) ^ 2 / 2 := by linarith
-    exact flat_supports_of_frame ha₀ hb hc.le (diagonal_valid hc hcb hba hu (Real.sqrt_pos.mpr hp)
+    exact flat_supports_of_frame ha₀ hb hc (diagonal_valid hc hcb hba hu (Real.sqrt_pos.mpr hp)
       (Real.sq_sqrt hp.le) hw₁ hw₂)
+
+theorem AlignedTest.supports {a b c K r : ℝ} (H : AlignedTest a b c K r)
+    (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+    Supports ![a, b, c] K :=
+  H.supports_nonneg hc.le hcb hba hu
+
+theorem DiagonalTest.supports {a b c K r : ℝ} (H : DiagonalTest a b c K r)
+    (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a) (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) :
+    Supports ![a, b, c] K :=
+  H.supports_nonneg hc.le hcb hba hu
+
+theorem supports_of_flat {a b c : ℝ} (hc : 0 < c) (hcb : c ≤ b) (hba : b ≤ a)
+    (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (ha : 9 / 10 ≤ a) :
+    Supports ![a, b, c] (a - b - c) ∧ 1 / 4 ≤ a - b - c ∧ 7 / 4 - (a + b + c) ≤ a - b - c :=
+  supports_of_flat_nonneg hc.le hcb hba hu ha
 
 end SquarePacking.CubePacking

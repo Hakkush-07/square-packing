@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{float,placeins}
+\usepackage{fancyhdr,hyperref}
+
+\definecolor{ink}{HTML}{20334B}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{softblue}{HTML}{E9F1F7}
+\definecolor{gaporange}{HTML}{B66B2A}
+\newcommand{\papertitle}{Twenty-two unit cubes require a cube of side three}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
+  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
+  pdfsubject={A twenty-one-point obstruction to packing twenty-two unit cubes}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyhead[R]{\small\papertitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Pset}{\mathcal P}
+\title{\bfseries\papertitle}
+\author{Hakan Karakuş}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Twenty-two independently oriented unit cubes require a cubical container of side three. The eight
+vertices, twelve edge midpoints, and centre of the central unit cube form a set of twenty-one
+points. Every closed unit cube contained in the side-three box meets one of these points. We prove
+this using an inner box in each rotated tile, a half-unit chord bound, and a four-point lemma for
+sections near a wall.
+\end{abstract}
+
+\section{Introduction}
+Remove five tiles from a $3\times3\times3$ grid. Can the remaining twenty-two unit cubes be moved
+and rotated into a smaller cube? Write $s_3(n)$ for the infimum of the side lengths that admit $n$
+closed unit cubes with disjoint interiors. The grid gives $s_3(22)\le3$. We prove the matching lower
+bound.
+\begin{theorem}\label{thm:main}
+$s_3(22)=3$. Consequently $s_3(n)=3$ for every $22\le n\le27$.
+\end{theorem}
+
+Friedman's catalogue records constructions below side three for $9$ through $14$ cubes
+\cite{Friedman}. Hosono proved $s_3(25)=s_3(26)=3$ by a counting measure \cite{Hosono}. The
+planar-to-cubic transfer in \cite{Transfer} gives $s_3(24)=3$ using Kearney and Shiu's $s_2(6)=3$
+\cite{Kearney}. The subsequent half-strip inequality gives $s_3(23)=3$ from the same planar theorem
+\cite{SixFace}. Our proof works directly with cubes. If $c_3^\ast(k)$ denotes the largest number of
+grid deletions for which side $k$ is still necessary, we obtain $c_3^\ast(3)\ge5$.
+
+Let $K=[1,2]^3$ and let $\Pset$ consist of the eight vertices, the twelve edge midpoints and the
+centre of $K$. These are the $21$ points shown in Figure~\ref{fig:marks}.
+\begin{theorem}[Twenty-one-point lemma]\label{thm:points}
+Every closed unit cube contained in $[0,3]^3$ contains a point of $\Pset$.
+\end{theorem}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x={(1.12cm,0cm)},y={(.47cm,.34cm)},z={(0cm,1.12cm)}]
+\foreach \a in {0,3}{\draw[gray!65] (0,\a,0)--(3,\a,0)--(3,\a,3)--(0,\a,3)--cycle;}
+\foreach \a in {0,3}{\foreach \b in {0,3}{\draw[gray!65] (\a,0,\b)--(\a,3,\b);}}
+\foreach \a in {1,2}{\draw[flowgreen,thick] (1,\a,1)--(2,\a,1)--(2,\a,2)--(1,\a,2)--cycle;}
+\foreach \a in {1,2}{\foreach \b in {1,2}{
+\draw[flowgreen,thick] (\a,1,\b)--(\a,2,\b);
+\fill[flowgreen] (1.5,\a,\b) circle[radius=1.8pt];
+\fill[flowgreen] (\a,1.5,\b) circle[radius=1.8pt];
+\fill[flowgreen] (\a,\b,1.5) circle[radius=1.8pt];
+\foreach \c in {1,2}{\fill[ink] (\a,\b,\c) circle[radius=1.8pt];}}}
+\fill[gaporange] (1.5,1.5,1.5) circle[radius=2.3pt];
+\end{tikzpicture}
+\caption{The central unit cube carries eight vertices (navy), twelve edge midpoints (green), and one
+centre (orange).}\label{fig:marks}
+\end{figure}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main}]
+If a packing fits in side $x<3$, dilate it by $3/x$. Each enlarged tile contains a concentric closed
+unit cube in its interior. These closed unit cubes are pairwise disjoint, so any points of $\Pset$
+they contain must be distinct. Theorem~\ref{thm:points} allows at most $21$ of them. The regular
+grid supplies the upper bound for every count up to $27$.
+\end{proof}
+
+\section{Where the tile meets the points}\label{sec:cases}
+Write the tile as $z+\C$, where $\C=R[-1/2,1/2]^3$ and $R=(r_{ij})\in O(3)$. Set
+$w_i=\sum_j|r_{ij}|$, $d_i=1-w_i/2$, and $h=1/\sqrt2$. The width of the tile in direction $i$ is
+$w_i$, so containment gives $w_i/2\le z_i\le3-w_i/2$. Call $z_i$ outer if it is outside $[1,2]$. By
+reflecting the container we may assume that every outer coordinate is below $1$, with $0<1-z_i\le
+d_i$.
+
+\paragraph{Three outer coordinates.} The displacement from $z$ to $(1,1,1)$ lies in
+$\prod_i[-d_i,d_i]$, which is contained in $\C$ by Lemma~\ref{lem:inner}.
+
+\paragraph{Two outer coordinates.} Suppose $z_1,z_2<1$. The chord on the line $(1,1,t)$ contains
+$(1,1,z_3)$ by Lemma~\ref{lem:inner} and has length at least $1/2$ by Lemma~\ref{lem:chord}. Since
+$z_3\in[1,2]$, the closed chord contains a point at height $1$, $3/2$, or $2$. All three are marked.
+
+\paragraph{One outer coordinate.} Suppose $z_1<1$. On the face $x_1=1$, the four edge midpoints form
+the square $J=\{(y,t): |y-3/2|+|t-3/2|\le1/2\}$ of side $h$ (Figure~\ref{fig:face}). If
+$(z_2,z_3)\in J$, rotate the tangential coordinates by $45^\circ$ to align its edges with the axes.
+This preserves $w_1$ and $d_1$. Relative to the centre projection, reflect each axis toward the
+nearest vertex. The four vertices are then precisely the four points of Lemma~\ref{lem:four}, with
+offsets $p,q\in[0,h/2]$ and $u=1-z_1$.
+
+Outside $J$ the projection lies in a right isosceles triangle with three marked vertices. Its
+hypotenuse is $h$, so its circumradius is $h/2$. Every point $p=\sum_i\lambda_i v_i$ in the triangle
+is within $h/2$ of a vertex, since for its circumcentre $b$ one has
+$\sum_i\lambda_i\|p-v_i\|^2=(h/2)^2-\|p-b\|^2$. The disk in Lemma~\ref{lem:cross} therefore contains
+a marked point.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=2.65]
+\fill[softblue] (0,.5)--(.5,1)--(1,.5)--(.5,0)--cycle;
+\fill[gaporange!14] (.5,1)--(1,1)--(1,.5)--cycle;
+\draw[ink,thick] (0,0) rectangle (1,1);
+\draw[flowgreen,thick] (0,.5)--(.5,1)--(1,.5)--(.5,0)--cycle;
+\draw[gaporange,dashed] (.75,.75) circle[radius=.353553];
+\foreach \x/\y in {0/0,0/1,1/0,1/1,0/.5,1/.5,.5/0,.5/1}{\fill[ink] (\x,\y) circle[radius=.021];}
+\node at (.45,.45) {$J$};
+\end{tikzpicture}
+\caption{A face of $K$. The four-point lemma handles the midpoint square $J$. The dashed
+circumcircle has radius $h/2$ and passes through the three marks of the shaded corner
+triangle.}\label{fig:face}
+\end{figure}
+
+\paragraph{No outer coordinates.} Centre $K$ at the origin and use its symmetries to write
+$z=(x,y,t)$ with $0\le t\le y\le x\le1/2$. The tile contains the ball of radius $1/2$ about $z$. If
+$x+y\le1/2$, then $x^2+y^2+t^2\le(x+y)^2\le1/4$, so the ball contains the central mark. Otherwise
+$0\le1/2-x\le\min(y,1/2-y)$, hence $(1/2-x)^2\le y(1/2-y)$. The squared distance to the edge
+midpoint $(1/2,1/2,0)$ is at most
+\[
+ y(1/2-y)+(1/2-y)^2+y^2=1/4-y(1/2-y)\le1/4.
+\]
+This completes the deduction of Theorem~\ref{thm:points} from the local lemmas.
+
+\section{An inner box in a rotated cube}
+Let $R=(r_{ij})\in O(3)$ and $\C=R[-1/2,1/2]^3$. Write $v_j$ for the $j$th column of $R$ and put
+\begin{equation}\label{eq:widths}
+ w_i=\sum_{j=1}^3|r_{ij}|,\qquad d_i=1-\frac{w_i}{2}.
+\end{equation}
+The coordinate width of $\C$ in direction $i$ is $w_i$, and $1\leq w_i\leq\sqrt3$. Membership in
+$\C$ is equivalent to $|v_j\cdot x|\leq1/2$ for $j=1,2,3$.
+
+This is Hosono’s cube-centre inequality \cite{Hosono,Register}. We include the zero-entry proof for
+completeness.
+\begin{lemma}[Inner box]\label{lem:inner}
+For every $R\in O(3)$,
+\[ \prod_{i=1}^3[-d_i,d_i]\subseteq\C. \]
+\end{lemma}
+\begin{proof}
+It suffices to show that $\sum_i|r_{ij}|(2-w_i)\leq1$ for each column $j$. Fix the column and
+reflect the ambient coordinates so that this column, denoted by $u$, has nonnegative entries. Denote
+the other columns by $v,w$. Since $\sum_i u_i^2=1$, the desired inequality is equivalent to
+\begin{equation}\label{eq:inner}
+ \sum_i u_i(|v_i|+|w_i|)\geq 2\left(\sum_i u_i-1\right).
+\end{equation}
+Hold $u$ fixed and rotate the orthonormal pair $v,w$ in $u^\perp$. The left side of
+\eqref{eq:inner}, as a function of the rotation angle, is a sum of weighted absolute values of
+sinusoids. On any interval where their signs are fixed, its second derivative is its negative, hence
+it is concave there. Its minimum is therefore attained at an angle with a zero entry in $v$ or $w$
+(if an entry is identically zero, this condition is automatic).
+
+By interchanging $v,w$ and permuting the ambient coordinates, assume $v_3=0$. Up to signs of the two
+remaining columns, the resulting frame has the form
+\[
+ u=(pq,pr,t),\quad v=(-r,q,0),\quad w=(-tq,-tr,p),
+ \qquad p^2+t^2=q^2+r^2=1,
+\]
+with $p,q,r,t\geq0$. Indeed, take $t=u_3$, $p=\sqrt{u_1^2+u_2^2}$ and, if $p>0$, $q=u_1/p$,
+$r=u_2/p$. The case $p=0$ is immediate. Substitution reduces \eqref{eq:inner} to
+\[ p(qr+t)\geq p(q+r)+t-1. \]
+This follows from $q+r-qr\leq1$, since $p(q+r-qr-t)\leq p(1-t)\leq1-t$. This proves the lemma.
+\end{proof}
+
+\section{Half-unit chords through the inner rectangle}
+\begin{lemma}[Half-unit chord]\label{lem:chord}
+For $|u|\leq d_1$ and $|v|\leq d_2$, the line $\{(u,v,z):z\in\R\}$ meets $\C$ in a closed interval
+of length at least $1/2$.
+\end{lemma}
+\begin{proof}
+The three constraints defining the interval are
+\[ |r_{1j}u+r_{2j}v+r_{3j}z|\leq\tfrac12\qquad(j=1,2,3). \]
+A constraint with $r_{3j}=0$ is automatically satisfied by Lemma~\ref{lem:inner}. Otherwise it
+specifies an interval of radius $1/(2|r_{3j}|)$. For distinct $j,k$ with $r_{3j}r_{3k}\neq0$, let
+$\ell$ be the remaining index. The cofactor identities for an orthogonal matrix bound the distance
+between the centres of these two intervals by
+\[ \frac{|r_{2\ell}|d_1+|r_{1\ell}|d_2}{|r_{3j}r_{3k}|}. \]
+Thus it suffices to prove, for every such choice of indices,
+\begin{equation}\label{eq:chord}
+ 2\bigl(|r_{2\ell}|d_1+|r_{1\ell}|d_2\bigr)
+ \leq |r_{3j}|+|r_{3k}|-|r_{3j}r_{3k}|.
+\end{equation}
+Indeed, \eqref{eq:chord} ensures that the upper endpoint of either interval is at least $1/2$ beyond
+the lower endpoint of the other. Each individual interval has length at least one. Taking the
+minimum of all upper endpoints and the maximum of all lower endpoints gives the asserted length. We
+prove \eqref{eq:chord} below.
+
+\medskip
+\noindent\textit{Normal form.} Put $a=|r_{1\ell}|$, $b=|r_{2\ell}|$, $c=|r_{3\ell}|$, $x=|r_{3j}|$,
+$y=|r_{3k}|$. Then
+\[ a^2+b^2=x^2+y^2=1-c^2=s^2. \]
+For $s>0$ write $a=sA$, $b=sB$, $x=sX$, $y=sY$, where
+\[ A^2+B^2=X^2+Y^2=1,\qquad A,B,X,Y\geq0. \]
+Reflect rows and change column signs so that column $\ell$ is $(sA,sB,c)^{\mathsf T}$ and the third
+entries of columns $j,k$ are nonnegative. An orthonormal basis of its perpendicular plane is
+\[ (-B,A,0)^{\mathsf T},\qquad (-Ac,-Bc,s)^{\mathsf T}. \]
+The coefficients of columns $j,k$ in this basis are determined up to the sign of the first basis
+vector. Interchanging $j,k$ if needed gives the following matrix, written in column order
+$j,k,\ell$:
+\begin{equation}\label{eq:normal}
+ R=\begin{pmatrix}
+ -AcX-BY&-AcY+BX&sA\\
+ -BcX+AY&-BcY-AX&sB\\
+ sX&sY&c
+ \end{pmatrix}.
+\end{equation}
+The inequalities under consideration are unchanged by these operations. For fixed $s,A,B$ this
+representation also allows $X,Y$ to vary freely on the first-quadrant unit circle. Continuity
+extends the matrix inequality from $s,c,A,B>0$ to the boundary cases.
+
+The first two row sums in \eqref{eq:normal} are
+\begin{align*}
+ w_1&=sA+AcX+BY+|AcY-BX|,\\
+ w_2&=sB+BcY+AX+|BcX-AY|.
+\end{align*}
+Using $|t|=-t+2\pos{t}$ and $A^2+B^2=1$, we have
+\[ Bw_1+Aw_2=2sAB+X+Y+2B\pos{AcY-BX}+2A\pos{BcX-AY}. \]
+Since $2(bd_1+ad_2)=2(a+b)-bw_1-aw_2$, inequality \eqref{eq:chord} is equivalent to
+\begin{equation}\label{eq:chordF}
+ A+B-sAB\leq F(X,Y),
+\end{equation}
+where
+\[ F(X,Y)=X+Y-\frac{sXY}{2}+B\pos{AcY-BX}+A\pos{BcX-AY}. \]
+
+\medskip
+\noindent\textit{Reduction to zero entries.} Set $X=\cos\theta$, $Y=\sin\theta$ for
+$0\le\theta\le\pi/2$. Since $X+Y-1=2XY/(1+X+Y)\ge XY/2$, we have $F\ge1$. On any interval of fixed
+signs the two positive parts are linear combinations of $\cos\theta,\sin\theta$. Thus
+\[
+ F''=-F+\tfrac32sXY\le-1+\tfrac34<0.
+\]
+A minimum occurs at an endpoint or a sign change.
+
+\medskip
+\noindent\textit{Endpoints.} If $X=0$ or $Y=0$, then $F=1+cAB$. Since $A+B-1\leq AB$ and $s+c\geq1$,
+we obtain $A+B-sAB\leq1+cAB$.
+
+\medskip
+\noindent\textit{Breakpoints.} Any other minimum occurs at a zero of one of the two expressions
+inside the positive parts. By \eqref{eq:normal}, this is a zero entry in one of the first two rows
+and one of columns $j,k$. Swapping the first two rows and interchanging $j,k$ preserve
+\eqref{eq:chord}, so we can assume this zero is in row 1, column $j$. Orthogonality now gives the
+absolute-value matrix in the form
+\begin{equation}\label{eq:zero}
+ |R|=\begin{pmatrix}0&p&q\\v&qw&pw\\w&qv&pv\end{pmatrix},
+ \qquad p^2+q^2=v^2+w^2=1,
+\end{equation}
+where the entries are nonnegative and the column order is still $j,k,\ell$. To see this, use the
+first row $(0,p,q)$ and note that the last two entries of each remaining row must be proportional,
+in absolute value, to $(q,p)$. Their row norms and mutual orthogonality give the stated
+coefficients. Substituting \eqref{eq:zero} into \eqref{eq:chord} yields, after dividing by $2qw$,
+\begin{equation}\label{eq:zeroineq}
+ \frac{1-v}{w}+\frac v2\le p+\frac{1-p}{q}.
+\end{equation}
+For $q,w>0$ the right side is at least one. On the left,
+\[
+ \frac{1-v}{w}+\frac v2=\frac{w}{1+v}+\frac v2
+ \le\frac{1}{1+v}+\frac v2\le1,
+\]
+where the last inequality is $v(1-v)\ge0$. The undivided inequality extends to $q=0$ or $w=0$ by
+continuity in \eqref{eq:zero}.
+
+These alternatives exhaust all minima of the continuous function $F$ on the quadrant. They prove
+\eqref{eq:chordF}, hence \eqref{eq:chord}, and the interval argument proves the lemma.
+\end{proof}
+
+\section{Four points in a section near a wall}
+The four-point argument also appears in the author's proof for nine and ten cubes \cite{Nine}. We
+use the full disk in the following estimate to treat the corner triangles in Figure~\ref{fig:face}.
+\begin{lemma}[Inner disk]\label{lem:cross}
+If $|u|\leq d_1$, then
+\[ \{(u,y,z):y^2+z^2\leq h^2/4\}\subseteq\C. \]
+\end{lemma}
+\begin{proof}
+Fix a column of $R$ and write $a$ for the absolute value of its first entry and $b=\sqrt{1-a^2}$.
+Its last two entries have Euclidean norm $b$, so their scalar product with $(y,z)$ has absolute
+value at most $bh/2$. The first row has norm one, hence $w_1\ge a+b$. Thus twice the absolute value
+of the intrinsic coordinate of any point of the disk is bounded by
+\[ a(2-a-b)+hb. \]
+This is at most one if $(h-a)b\leq(1-a)^2$. The left side is nonpositive when $a\geq h$. For $a<h$,
+use $b\leq1$ and $(1-a)^2-(h-a)=a^2-a+1-h\geq3/4-h>0$.
+\end{proof}
+
+\begin{lemma}[A wall inequality]\label{lem:wallmatrix}
+For distinct $j,k,\ell\in\{1,2,3\}$, use the notation $a,b,c,x,y$ of the proof of
+Lemma~\ref{lem:chord}. Then
+\begin{equation}\label{eq:wallmatrix}
+ (a^2+b^2)d_1+abh\leq\frac a2+\frac{b(x+y)}2-bhxy.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $s=0$ is immediate. Otherwise use the normal form \eqref{eq:normal}. Set
+$M=AcX+BY+|AcY-BX|$, so $w_1=sA+M$. On substituting into \eqref{eq:wallmatrix} and dividing by
+$s^2/2$, the desired inequality is equivalent to
+\begin{equation}\label{eq:walltarget}
+ A(s+s^{-1})+M+B(X+Y)-\sqrt2 BsXY\geq2+\sqrt2 AB.
+\end{equation}
+We bound the terms involving $X,Y$ uniformly. Put $\delta=\pos{\sqrt2s-1}$. We claim
+\begin{equation}\label{eq:wallaux}
+ M+B(X+Y)-\sqrt2 BsXY\geq2B-\delta\min(Ac,B/2).
+\end{equation}
+This is immediate when $B=0$. If $B>0$, divide by $B$ and put $\rho=Ac/B$ and $e=X+Y$. The
+expression on the left becomes
+\[ f(\rho)=\rho X+Y+|\rho Y-X|+e-\sqrt2sXY. \]
+At $\rho=0$ we have $f(0)=2e-\sqrt2sXY\geq2$, since $2(e-1)=4XY/(e+1)\geq\sqrt2XY$. If $X\geq Y$
+then $f$ is nondecreasing. Otherwise its minimum is attained at $\rho_0=X/Y$, where
+\[ f(\rho_0)=1/Y+e-\sqrt2sXY\geq2-\delta XY. \]
+Here the last inequality uses
+\[ 1/Y+e-2-XY=X(1-Y)+(1-Y)^2/Y\geq0. \]
+For $0\leq\rho\leq\rho_0$, linear interpolation between $0$ and $\rho_0$, together with
+$XY\leq\rho_0$, yields $f(\rho)\geq2-\delta\rho$. For all $\rho\geq0$, the minimum bound and
+$XY\leq1/2$ yield $f(\rho)\geq2-\delta/2$. For $\rho\geq\rho_0$ we also have
+$f(\rho)\geq2-\delta\rho_0\geq2-\delta\rho$. These arguments include $X=0$ by continuity. Hence
+$f(\rho)\geq2-\delta\min(\rho,1/2)$, proving \eqref{eq:wallaux}.
+
+We now bound the loss term. Since $A^2+B^2=1$,
+\[ \min(Ac,B/2)\leq AB\sqrt{c^2+1/4}. \]
+For $AB>0$, divide by $AB$ and bound the square of $\min(c/B,1/(2A))$ by the weighted average of the
+two squares with weights $B^2,A^2$. When $AB=0$, the minimum is zero. We also have
+\[ \delta\leq(\sqrt2-1)s^2,\qquad \sqrt{c^2+1/4}\leq\tfrac12+c^2. \]
+The first follows from $(\sqrt2-1)s^2-\sqrt2s+1=(1-s)(1-(\sqrt2-1)s)\geq0$. Since $s^2=1-c^2$ and
+$(1-c^2)(1/2+c^2)\leq9/16$, we conclude that
+\begin{equation}\label{eq:loss}
+ \delta\min(Ac,B/2)\leq \frac9{16}(\sqrt2-1)AB.
+\end{equation}
+Combining \eqref{eq:wallaux}, \eqref{eq:loss}, and $s+s^{-1}\geq2$, the left side of
+\eqref{eq:walltarget} is bounded below by $2(A+B)-\frac9{16}(\sqrt2-1)AB$. But
+\[ 2(A+B-1)=\frac{4AB}{A+B+1}\geq4(\sqrt2-1)AB. \]
+It follows that the left side is at least $2+\frac{55}{16}(\sqrt2-1)AB\geq2+\sqrt2 AB$, as
+$39\sqrt2\geq55$. This proves \eqref{eq:walltarget} and the lemma.
+\end{proof}
+
+\begin{lemma}[Four-point section]\label{lem:four}
+For $0\leq u\leq d_1$ and $0\leq p,q\leq h/2$, at least one of the four points
+\begin{equation}\label{eq:points}
+ P_{00}=(u,p,q),\quad P_{10}=(u,p-h,q),\quad
+ P_{01}=(u,p,q-h),\quad P_{11}=(u,p-h,q-h)
+\end{equation}
+belongs to $\C$.
+\end{lemma}
+\begin{proof}
+Suppose all four points are outside $\C$. Assign to each an intrinsic coordinate constraint
+$|v_j\cdot P|\leq1/2$ which it violates. Two points assigned the same constraint must violate it on
+the same side. Their Euclidean distance is at most $\sqrt2h=1$, whereas opposite strict violations
+imply distance greater than one. In particular, their connecting segment is disjoint from $\C$.
+
+The disk of Lemma~\ref{lem:cross} contains the diamond $|y|+|z|\le h/2$. Each of the three segments
+from $P_{00}$ to the other points meets $\C$. On either edge, set the varying coordinate equal to
+zero. On the diagonal the point with $y=0$ has $z=q-p$. Also, since $P_{00}\notin\C$, we have
+$p+q>h/2$. The segment $P_{10}P_{01}$ contains $(u,0,p+q-h)$, which lies in the inner diamond. Thus
+the only pairs that can be assigned the same constraint are $P_{10}P_{11}$ and $P_{01}P_{11}$. By
+the pigeonhole principle some pair is assigned the same constraint. Exchanging $y$ and $z$
+interchanges the two cases, so we may assume the pair is $P_{10},P_{11}$ and its assigned constraint
+is $\ell$. The points $P_{00},P_{01}$ must be assigned distinct constraints $j,k$, both different
+from $\ell$.
+
+
+
+Use the notation $a,b,c,x,y$ of Lemma~\ref{lem:wallmatrix}. Since both $P_{10}$ and $P_{11}$
+strictly violate the same signed constraint, so does the point $(u,p-h,0)$ on their segment. Hence
+\begin{equation}\label{eq:fail1}
+ au+b(h-p)>\tfrac12.
+\end{equation}
+The point $(u,p,0)$ lies in $\C$ by Lemma~\ref{lem:cross}. Thus the signed constraint violated at
+$P_{00}$ has strictly positive third coefficient, and the one violated at $P_{01}$ has strictly
+negative third coefficient. Denote the corresponding signed unit normals by $v'_j,v'_k$, with third
+coordinates $x,-y$, respectively. In particular $x,y>0$. The two violations read
+\begin{align*}
+ (v'_j)_1u+(v'_j)_2p+xq&>1/2,\\
+ (v'_k)_1u+(v'_k)_2p+y(h-q)&>1/2.
+\end{align*}
+Multiplying by $y,x$, respectively, and adding eliminates $q$. The first and second coordinates of
+$v'_j\times v'_k$ have absolute values $a,b$ respectively, because this cross product equals $\pm
+v_\ell$. Therefore
+\begin{equation}\label{eq:fail2}
+ bu+ap>\frac{x+y}{2}-hxy.
+\end{equation}
+Multiplying \eqref{eq:fail1} by $a$ and \eqref{eq:fail2} by $b$ and adding eliminates $p$:
+\[ (a^2+b^2)u+abh>\frac a2+\frac{b(x+y)}2-bhxy. \]
+At least one of $a,b$ is positive by \eqref{eq:fail1}, so the inequality is strict. Since $u\leq
+d_1$, it contradicts Lemma~\ref{lem:wallmatrix}.
+\end{proof}
+
+
+\section{Formal verification}
+The repository formalizes Theorems~\ref{thm:main} and~\ref{thm:points} in Lean~4. The model permits
+independent orthogonal orientations and boundary contacts. The geometric theorem states that every
+closed tile in the side-three container contains one of the $21$ marked points. The packing theorem
+uses separation in a strictly smaller container to count the tiles. The grid supplies the matching
+upper bound.
+
+The Lean proof of the matrix estimates uses two small rotations of opposite angles at a minimizing
+frame. When all six entries in the two moving columns are nonzero, the sum of the two perturbed
+objective values is strictly less than twice the minimum. This gives the same reduction to a zero
+entry as the concavity argument above. The wall inequality is checked by exact real arithmetic.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration in \texttt{SquarePacking.CubePacking}\\
+\midrule
+Twenty-one-point lemma & \texttt{TwentyTwo.twenty\_one\_point\_lemma}\\
+$s_3(22)=3$ & \texttt{minimumSide\_twenty\_two}\\
+$s_3(n)=3$, $22\le n\le27$ & \texttt{minimumSide\_eq\_three\_of\_twenty\_two\_le}\\
+$c_3^\ast(3)\ge5$ & \texttt{five\_le\_cStar\_three}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof sources and pinned build instructions are available in the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md}{higher-dimensional
+packing guide}.
+
+\section*{Acknowledgments}
+The author used ChatGPT to develop and check the mathematical argument and Codex for the Lean
+formalization and preparation of this manuscript.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Friedman} E.~Friedman, \emph{Cubes in Cubes}, Packing Center.
+\url{https://erich-friedman.github.io/packing/cubincub/}.
+\bibitem{Hosono} H.~Hosono, \emph{Unit cubes in a cube: $s_3(25)=s_3(26)=3$}, 2026.
+\href{https://github.com/wand125/square-packing/tree/main/problems/cubes-in-cube/closed-measure}{Proof
+and certificates}.
+\bibitem{Register} A.~Zarzuelo Urdiales and contributors, \emph{Polyhedra in Polyhedra: optimality
+register}, 2026.
+\href{https://github.com/alejandrozu/platonic-packing/blob/main/docs/OPTIMALITY.md}{Optimality
+register and cube-centre proof}.
+\bibitem{Kearney} M.~J.~Kearney and P.~Shiu, Efficient packing of unit squares in a square,
+\emph{Electronic Journal of Combinatorics} 9 (2002), R14.
+\href{https://doi.org/10.37236/1631}{doi:10.37236/1631}.
+\bibitem{Transfer} H.~Karakuş, \emph{From square packing to cube packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf}{Manuscript}.
+\bibitem{SixFace} H.~Karakuş, Six-face cube transfers, \emph{Square Packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/CubePacking/StrongTransfer.lean}{Lean
+theorems}.
+\bibitem{Nine} H.~Karakuş, \emph{An elementary proof of optimality for packing nine and ten cubes},
+unpublished manuscript, 2026.
+\end{thebibliography}
+\end{document}

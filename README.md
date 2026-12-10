@@ -2,7 +2,7 @@
 
 *Hakan Karakuş*
 
-Start with a $k\times k$ grid of unit squares. How much area must go to waste if the side grows by half a unit? How many tiles must come out before the side can shrink at all? A strip measure bounds the side needed for any nonsquare number of tiles from eight onwards. The deletion threshold in a square gives an explicit lower bound in a cube. In higher dimensions, the manuscript compares wasted volume directly with wasted area in the plane. All pieces may be moved and rotated independently. Their boundaries may touch and their interiors are disjoint.
+Start with a $k\times k$ grid of unit squares. How much area must go to waste if the side grows by half a unit? How many tiles must come out before the side can shrink at all? A strip measure bounds the side needed for any nonsquare number of tiles from eight onwards. In higher dimensions, planar packings give lower bounds on wasted volume and on the number of deletions needed to shrink a grid. All pieces may be moved and rotated independently. Their boundaries may touch and their interiors are disjoint.
 
 ## The cost of half a unit in square packing
 
@@ -60,49 +60,17 @@ The $4\times4$ square has total mass $8+4+3=15$. If 15 unit squares fit in a sma
 
 [Paper](papers/strip-measure.pdf) · [arXiv](https://arxiv.org/abs/2609.37410) · [Lean theorems](SquarePacking/StripMeasure.lean)
 
-## From square packing to cube packing
+<a name="from-square-packing-to-cube-packing"></a>
+<a name="from-square-packing-to-hypercube-packing"></a>
+
+## Cube and hypercube packing
 
 ```math
-c_3^{\ast}(k) \ge 1+\left\lfloor\frac{2}{3}c_2^{\ast}(k)\right\rfloor \qquad (k\ge2)
+\liminf_{k\to\infty}\frac{c_3^{\ast}(k)}{c_2^{\ast}(k)}\ge\frac{39}{28},
+\qquad s_d(k^d-1)=k \quad(d,k\ge2).
 ```
 
-Here $c_2^{\ast}=c^{\ast}$ is the planar deletion threshold above. In three dimensions, $c_3^{\ast}(k)+1$ is the fewest cubes that must come out of a $k\times k\times k$ grid before the rest fit in a strictly smaller cube.
-
-```math
-c_3^{\ast}(k)=\Omega\left(k^{3/8}\right) \qquad (k\to\infty)
-```
-
-The transfer carries the planar lower bound $c_2^{\ast}(k)\ge Ck^{3/8}$ to a cubic lower bound with constant $2C/3$. Write $s_3(N)$ for the least side of a cube that holds $N$ unit cubes. For every fixed number $j$ of deletions, $s_3(k^3-j)=k$ for all sufficiently large $k$.
-
-```math
-s_3(k^3-3)=k \qquad (k\ge2)
-```
-
-For $k\ge3$, the planar equality $s(k^2-3)=k$ gives $c_2^{\ast}(k)\ge3$. Since $\lfloor(2\cdot3+3)/3\rfloor=3$, the transfer gives $c_3^{\ast}(k)\ge3$ as well.
-
-![Three corner squares fade from a 3-by-3 grid. The six remaining squares become cubes, two full layers of nine slide underneath, and all 24 settle into a cube of side three.](docs/assets/square-to-cube.gif)
-
-The stack shows how $6+9+9=24$ unit cubes fit at side three. The transfer from $s(6)=3$ proves that even after arbitrary rearrangement and rotation, those 24 cubes still require side three.
-
-The local Lean theorem takes the planar equality as its hypothesis. Kearney and Shiu proved the planar case $k=3$, and Bentz proved $k=4,5$. Evan Daniel’s Square Packing Atlas gives the family for $k\ge6$, with Hiroaki Hosono’s Lean verification of the covering certificate. [Planar results and references](https://evand.github.io/square-packing/k2m3/) · [External Lean proof](https://github.com/evand/square-packing/blob/main/lean/VALID7.md) · [Lean deduction for cubes](SquarePacking/CubePacking.lean#L64)
-
-At $k=2$, Hosono’s two-cube theorem gives $s_3(2)=2$. Five cubes therefore need at least side two, and the $2\times2\times2$ grid attains it. [Two-cube theorem](https://github.com/wand125/square-packing/blob/main/problems/cubes-n-dim/spectral/README.md)
-
-[Paper](papers/from-square-packing-to-cube-packing.pdf) · [LaTeX source](papers/from-square-packing-to-cube-packing.tex) · [Lean transfer theorem](SquarePacking/CubePacking.lean#L29) · [Lean asymptotic bound](SquarePacking/CubePacking.lean#L46)
-
-## From square packing to hypercube packing
-
-```math
-s_d(k^d-1)=k \qquad (d,k\in\mathbb{Z}_{\ge 2})
-```
-
-Let $s_d(N)$ be the least side of a $d$-cube that contains $N$ unit $d$-cubes with disjoint interiors, and let $M_d(x)$ be the maximum number that fit at side $x$. Removing one tile from the regular grid gives $s_d(k^d-1)\le k$. The matching lower bound says that $M_d(x)\le k^d-2$ for every $0\le x<k$, even when the tiles can be translated and rotated independently.
-
-The paper also compares the wasted volume $W_d(x)=x^d-M_d(x)$ with the planar wasted area $W_2(x)$ by extracting unit squares from a slice near a square face of the container. This carries the planar $k^{3/5}$ lower bound at half-integers to every fixed dimension $d\ge2$. As $x$ approaches a positive integer $k$ from below, $W_d(x)$ tends to $c_d^{\ast}(k)+1$, the fewest deletions that permit a smaller side. Taking this limit and using the one-deletion theorem gives the bound on $c_d^{\ast}(k)$ in the table below.
-
-Lean verifies all three results for every integer dimension $d\ge2$, including the local wall estimates used to compare wasted volume. [Half-integer lower bound in arbitrary dimension](SquarePacking/HypercubePacking.lean#L147)
-
-[Paper](papers/from-square-packing-to-hypercube-packing.pdf) · [LaTeX source](papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](SquarePacking/HypercubePacking.lean)
+Here $c_d^{\ast}(k)+1$ is the fewest deletions that let a grid of $k^d$ unit hypercubes fit in a smaller box. Two finite inequalities compare the cubic and planar thresholds and give the asymptotic factor $39/28$ above. At side three a direct geometric proof gives $s_3(22)=3$. Even after five deletions, the remaining cubes still need the full side. In every dimension $d\ge2$, deleting just one tile still requires the full side length $k$. [Higher-dimensional results, animation and Lean proofs](docs/higher-dimensional-packing.md)
 
 ## Theorems
 
@@ -110,7 +78,7 @@ Lean verifies all three results for every integer dimension $d\ge2$, including t
 import SquarePacking
 ```
 
-The public theorems are in `SquarePacking.WastedSpace`, `SquarePacking.Deficiency`, `SquarePacking.StripMeasure`, `SquarePacking.CubePacking`, and `SquarePacking.HypercubePacking`. Write $\lVert x\rVert=\min_{n\in\mathbb Z}\lvert x-n\rvert$ for the distance to the nearest integer. Its Lean name is `SquarePacking.integerDistance`. [Packing model](SquarePacking/Geometry/Basic.lean#L29) · [Containment and disjointness](SquarePacking/Geometry/Basic.lean#L155) · [Definition of waste](SquarePacking/Geometry/Basic.lean#L241)
+The table lists the planar results in `SquarePacking.WastedSpace`, `SquarePacking.Deficiency`, and `SquarePacking.StripMeasure`. Write $\lVert x\rVert=\min_{n\in\mathbb Z}\lvert x-n\rvert$ for the distance to the nearest integer. Its Lean name is `SquarePacking.integerDistance`. [Packing model](SquarePacking/Geometry/Basic.lean#L29) · [Containment and disjointness](SquarePacking/Geometry/Basic.lean#L155) · [Definition of waste](SquarePacking/Geometry/Basic.lean#L241)
 
 | Statement | Lean formalization |
 | --- | --- |
@@ -121,19 +89,14 @@ The public theorems are in `SquarePacking.WastedSpace`, `SquarePacking.Deficienc
 | At each positive integer $k$, the left limit of $W(x)$ equals $c^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/Deficiency.lean#L32) |
 | For nonsquare $N\ge8$, $s(N)\ge\frac12+\sqrt{N-\lfloor\sqrt N\rfloor+\frac14}>\sqrt N$. | [minimumSide_lower](SquarePacking/StripMeasure.lean#L18) |
 | For every integer $k\ge2$, $s(k^2-1)=k$. | [minimumSide_sq_sub_one](SquarePacking/StripMeasure.lean#L70) |
-| For every integer $k\ge2$, $c_3^{\ast}(k)\ge\lfloor(2c_2^{\ast}(k)+3)/3\rfloor$. | [cStar_transfer](SquarePacking/CubePacking.lean#L29) |
-| For all sufficiently large $k$, $c_3^{\ast}(k)\ge c k^{3/8}$ for one absolute $c>0$. | [cStar_three_eighths](SquarePacking/CubePacking.lean#L46) |
-| For $k\ge3$, $s(k^2-3)=k$ implies $s_3(k^3-3)=k$. | [minimumSide_cube_sub_three_of_planar](SquarePacking/CubePacking.lean#L64) |
-| $s_d(k^d-1)=k$ for all integers $d,k\ge2$. | [minimumSide_pow_sub_one](SquarePacking/HypercubePacking/OneDeletion.lean#L100) · [Stronger side-two bound](SquarePacking/HypercubePacking/MiddleSection.lean#L179) |
-| For each integer $d\ge2$, there is a $C_d>0$ such that $W_d(x)\ge C_d W_2(x)$ for every real $x\ge1$. One may take $C_2=1$ and $C_3=1/3$. | [minimumWaste_transfer](SquarePacking/HypercubePacking.lean#L116) · [Planar identity](SquarePacking/HypercubePacking/Plane.lean#L138) · [Cubic coefficient](SquarePacking/HypercubePacking.lean#L53) |
-| For each integer $d\ge2$, there is an $a_d>0$ such that $c_d^{\ast}(k)\ge 1+\lfloor a_d c_2^{\ast}(k)\rfloor$ for every integer $k\ge2$. One may take $a_d=C_d/2$ in every dimension and $a_3=2/3$ in dimension three. | [cStar_transfer](SquarePacking/HypercubePacking.lean#L139) · [The choice of coefficient](SquarePacking/HypercubePacking.lean#L76) · [Cubic coefficient](SquarePacking/HypercubePacking.lean#L45) |
-| For all integers $d,k\ge1$, $\lim_{x\uparrow k}W_d(x)=c_d^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/HypercubePacking/Deficiency.lean#L141) |
+
+The higher-dimensional theorem tables cover [cubes in three dimensions](docs/higher-dimensional-packing.md#packing-cubes-in-three-dimensions) and [hypercubes in arbitrary dimension](docs/higher-dimensional-packing.md#packing-hypercubes-in-arbitrary-dimension).
 
 ## Papers and citations
 
-For a mathematical result, cite the corresponding paper. The BibTeX keys are `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the planar deletion threshold, `karakus2026stripmeasure` for the strip measure, `karakus2026cubetransfer` for the explicit cube inequality, and `karakus2026hypercubetransfer` for the arbitrary-dimensional results. [BibTeX for the papers](papers/citations.bib)
+The BibTeX keys are `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the planar deletion threshold, `karakus2026stripmeasure` for the strip measure, `karakus2026cubetransfer` for the $2/3$ cube transfer, `karakus2026hypercubetransfer` for the arbitrary-dimensional results, and `karakus2026twentytwocubes` for the 22-cube theorem. [BibTeX for the papers](papers/citations.bib)
 
-For the Lean formalization, cite *Square Packing* using GitHub’s **Cite this repository** button. [Software citation](CITATION.cff)
+For the six-face cube transfers or the Lean formalization, cite *Square Packing* using GitHub’s **Cite this repository** button. [Software citation](CITATION.cff) · [Six-face theorems](SquarePacking/CubePacking/StrongTransfer.lean)
 
 To typeset the manuscripts with LaTeX sources, run the following command from `papers/`.
 
@@ -152,7 +115,7 @@ lake env lean verification/Axioms.lean
 lake env bash verification/replay.sh
 ```
 
-The first command downloads precompiled mathlib dependencies. The build compiles the project from source. The axiom check verifies that the public results and the strip-measure estimates listed in the audit depend only on `propext`, `Classical.choice`, and `Quot.sound`. The last command runs Lean's kernel replay for each project module in a separate process. The root import `import SquarePacking` provides the Lean declarations linked in the theorem table. [Axiom checks](verification/Axioms.lean) · [Kernel replay](verification/replay.sh) · [Verification workflow](.github/workflows/verify.yml)
+The first command downloads precompiled mathlib dependencies. The build compiles the project from source. The axiom check verifies that the public results and the strip-measure estimates listed in the audit depend only on `propext`, `Classical.choice`, and `Quot.sound`. The last command runs Lean's kernel replay for each project module in a separate process. The root import `import SquarePacking` provides the declarations in all three theorem tables. [Axiom checks](verification/Axioms.lean) · [Kernel replay](verification/replay.sh) · [Verification workflow](.github/workflows/verify.yml)
 
 ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.
 
@@ -160,4 +123,4 @@ ChatGPT assisted in developing the mathematical argument. Codex assisted with th
 
 The Lean source, verification scripts, and build configuration are licensed under the [Apache License 2.0](LICENSE).
 
-Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the proof overview, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).
+Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the Markdown documents in `docs/`, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).

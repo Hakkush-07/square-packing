@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Square Packing when using the Lean formalization. For a mathematical result, cite the corresponding paper listed in references."
+message: "Cite Square Packing for the Lean formalization and the six-face cube transfers. For results with a paper, cite the corresponding entry in references."
 type: software
 title: Square Packing
 authors:
@@ -45,3 +45,10 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-hypercube-packing.pdf"
+  - type: unpublished
+    title: Twenty-two unit cubes require a cube of side three
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf"

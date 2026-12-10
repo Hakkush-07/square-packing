@@ -38,7 +38,7 @@ theorem volume_eq_lintegral_slice {S : Set Point3} (hS : MeasurableSet S) :
 
 namespace UnitCube
 
-private theorem section_finite (q : UnitCube) (z : ℝ) : volume (q.sectionAt z) ≠ ∞ := by
+theorem section_finite (q : UnitCube) (z : ℝ) : volume (q.sectionAt z) ≠ ∞ := by
   let R := max (|q.center 0| + 1) (|q.center 1| + 1)
   have hsub : q.sectionAt z ⊆ Icc (-R,-R) (R,R) := by
     intro p hp

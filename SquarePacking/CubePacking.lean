@@ -2,13 +2,13 @@ module
 
 public import SquarePacking.CubePacking.Dichotomy
 public import SquarePacking.CubePacking.SmallBox
-public import SquarePacking.Deficiency
+public import SquarePacking.CubePacking.StrongTransfer
+public import SquarePacking.CubePacking.TwentyTwo
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! # Transfer of the planar deletion threshold to cubes
 
-The finite transfer inequality holds at every integer side at least two.
-Together with the planar deletion bound, it gives a three-eighths lower bound for cubes.
+The finite transfer at integer sides at least two gives the three-eighths lower bound for cubes.
 -/
 
 @[expose] public section

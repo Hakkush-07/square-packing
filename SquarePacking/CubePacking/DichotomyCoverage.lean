@@ -25,7 +25,7 @@ private theorem scale_pos {q : Box} (hn : 0 < q.n) : 0 < (q.scale : ℝ) := by
   simp only [scale, Nat.cast_mul, Nat.cast_ofNat]
   positivity
 
-private theorem axis_bounds {q : Box} {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+theorem axis_bounds {q : Box} {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hrect : q.contains b c) (hok : q.boundsOK = true) :
     ((q.aLo : ℝ) ≤ a * q.scale ∧ a * q.scale ≤ q.aHi) ∧
     ((q.bLo : ℝ) ≤ b * q.scale ∧ b * q.scale ≤ q.bHi) ∧
@@ -106,7 +106,7 @@ private theorem terminal_sound {q : Box} {a b c : ℝ} (hc : 0 < c) (hcb : c ≤
   · exact Or.inr (Or.inr (accepted diagonal _ hdiag
       (fun h => (diagonal_sound hd h).supports hc hcb hba hu)))
 
-private theorem bisect {x : ℝ} {i n : ℕ} (hl : i ≤ x * n) (hu : x * n ≤ (i : ℝ) + 1) :
+theorem bisect {x : ℝ} {i n : ℕ} (hl : i ≤ x * n) (hu : x * n ≤ (i : ℝ) + 1) :
     ∃ side : Bool, ((2 * i + side.toNat : ℕ) : ℝ) ≤ x * (2 * n : ℕ) ∧
       x * (2 * n : ℕ) ≤ ((2 * i + side.toNat : ℕ) : ℝ) + 1 := by
   by_cases h : 2 * (x * n) ≤ 2 * i + 1
