@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{float,placeins}
+\usepackage{fancyhdr,hyperref}
+
+\definecolor{ink}{HTML}{20334B}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{softblue}{HTML}{E9F1F7}
+\definecolor{gaporange}{HTML}{B66B2A}
+\newcommand{\papertitle}{From square packing to hypercube packing}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
+  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
+  pdfsubject={One missing hypercube and the transfer of wasted volume and deletion thresholds}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyhead[R]{\small\papertitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\cdel}[1]{c^{*}_{#1}}
+\newcommand{\Score}{\mathcal S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
+\title{\bfseries\papertitle}
+\author{Hakan Karakuş}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $s_d(n)$ be the least side length of a $d$-dimensional cube containing $n$ unit $d$-cubes with arbitrary orientations and pairwise disjoint interiors. We prove that
+\[
+ s_d(k^d-1)=k\qquad(d,k\ge2).
+\]
+The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $c_d^*(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $c_d^*(k)+1\ge C_d(c_2^*(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $c_3^*(k)\ge1+\lfloor 2c_2^*(k)/3\rfloor$ using an existing finite, Lean-verified orientation certificate. No asymptotic estimate for planar deficiency is needed.
+\end{abstract}
+\noindent\textit{Keywords:} hypercube packing, square packing, deletion thresholds, sections of cubes, strip measure.\\
+\textit{MSC 2020:} 52C17, 52C15, 52A20.
+
+\section{Introduction}
+A regular $k\times\cdots\times k$ grid packs $k^d$ unit $d$-cubes into a cube of side $k$. Removing some tiles may make it possible to rearrange the remainder in a strictly smaller container. We investigate this phenomenon for arbitrary dimension, and ask how the obstruction to compression in the plane can be transferred to higher dimensions.
+
+For integers $d\ge2$ and $n\ge0$, let $s_d(n)$ be the infimum of side lengths of containers in which $n$ closed unit $d$-cubes can be packed with disjoint interiors; translations and orthogonal orientations of different tiles are independent. Put $s_d(0)=0$. For $n>0$, the infimum is attained by compactness of the space of bounded translations and orthogonal orientations. Let
+\[
+ M_d(x)=\max\{n\ge0:s_d(n)\le x\},\qquad W_d(x)=x^d-M_d(x)\quad(x\ge0).
+\]
+Here and below a maximum over counts is a maximum over nonnegative integers. Define the deficiency at an integer $k\ge2$ by
+\[
+ c_d^*(k)=\max\{j\in\{0,\dots,k^d\}:s_d(k^d-j)=k\}.
+\]
+Since $s_d(n)$ is nondecreasing in $n$ and $s_d(k^d)=k$, the set of such $j$ is an initial interval. Write
+\begin{equation}\label{eq:defD}
+ D_d(k)=c_d^*(k)+1=k^d-\max\{n:s_d(n)<k\}.
+\end{equation}
+Thus $D_d(k)$ is the smallest number of deletions permitting strict compression. The right-hand maximum is finite and realized by a packing at a side below $k$. Monotonicity and integer-valuedness of $M_d$ also give
+\begin{equation}\label{eq:leftlimit}
+ \lim_{x\uparrow k}W_d(x)=D_d(k).
+\end{equation}
+Indeed, $M_d(x)$ is constant and equal to the strict packing count for all $x<k$ sufficiently close to $k$.
+
+The planar problem has a substantial literature; see the survey and catalogue in \cite{Atlas}, and \cite{KearneyShiu,Strip} for lower bounds on $s_2(n)$. Friedman's cube-packing catalogue \cite{Friedman} records constructions in dimension three. The Square Packing Atlas \cite[Section 8]{Atlas} explicitly asks whether, for every fixed $j$, the equality $s_3(k^3-j)=k$ holds for all large $k$, and notes the absence of a printed proof of the single-deletion case in its survey. Our first result proves the single-deletion case for all dimensions and all integral side lengths.
+
+\begin{theorem}[One missing hypercube]\label{thm:one}
+For all integers $d,k\ge2$,
+\begin{equation}\label{eq:one}
+ \boxed{s_d(k^d-1)=k.}
+\end{equation}
+\end{theorem}
+
+Our proof extends the strip measure from \cite{Strip}. A boundary tile has bounded vertical extent, regardless of the dimension. This restriction yields a dimension-independent lower bound on the area of a particular section, while log-concavity of section areas controls the mass of central tiles. The case $k=2$ admits a stronger estimate, proved in Section~\ref{sec:measure}.
+
+\begin{theorem}[Wasted-volume transfer]\label{thm:waste}
+For each integer $d\ge2$, there exists $C_d>0$, depending only on $d$, such that
+\begin{equation}\label{eq:waste}
+ \boxed{W_d(x)\ge C_dW_2(x)\qquad(x\ge1).}
+\end{equation}
+Consequently, for all integers $k\ge2$,
+\begin{equation}\label{eq:transfer}
+ D_d(k)\ge C_dD_2(k).
+\end{equation}
+\end{theorem}
+
+This time the proof uses two-dimensional affine sections near a square face of the container. In contrast to a general hyperplane section, a two-dimensional section of a sufficiently wall-aligned tile can be shown to contain a unit square exactly. A compactness argument and a local estimate for empty gaps allow us to charge the remaining section area to the unused volume. The constants in Theorem~\ref{thm:waste} are not optimized or made explicit here.
+
+The deletion estimate with its integer offset is given in
+Corollary~\ref{cor:offset}. In dimension three the companion paper
+proves the explicit bound
+\begin{equation}\label{eq:main}
+ c_3^*(k)\ge1+\left\lfloor 2c_2^*(k)/3\right\rfloor\qquad(k\ge2).
+\end{equation}
+Its proof and the finite orientation certificate appear in \cite{Cube}.
+The arbitrary-dimensional results below hold independently of any growth
+estimate for the planar deficiency.
+
+\section{Sections of a unit hypercube}\label{sec:sections}
+Let $Q$ be a unit $d$-cube. Choose intrinsic coordinates so that its vertical unit normal has components
+\[
+ \gamma=(a,b_1,\ldots,b_{d-1}),\qquad a\ge b_i\ge0,\qquad a^2+\sum_i b_i^2=1.
+\]
+Write
+\[
+ t=\sum_i b_i,\quad h=a+t,\quad H=h/2,\quad \delta=1-a.
+\]
+The vertical extent is $h$, with $h\ge1$. If the cube lies above the floor and its center has height $z_0\le1$, then $H\le z_0\le1$. In particular,
+\begin{equation}\label{eq:wallnormal}
+ h\le2,\qquad 1=a^2+\sum_i b_i^2\le ah,\qquad a\ge\tfrac12.
+\end{equation}
+Let $A(u)$ be the $(d-1)$-dimensional volume of the horizontal section at depth $u$ from its lowest point, and let $f(s)=A(H+s)$ be the section volume at signed distance $s$ from its center; both are zero outside the support. We have $A(u)=A(h-u)$ and $f(s)=f(-s)$.
+
+\subsection{Projection and distribution formulas}
+Let $V_1,\ldots,V_{d-1}$ be independent uniform random variables on $[0,1]$, and set
+\[
+ T(y)=\mathbb P\left(\sum_i b_iV_i<y\right).
+\]
+Project a horizontal section onto the last $d-1$ intrinsic coordinates. This multiplies its volume by $a$, and the image is the intersection of the unit $(d-1)$-cube with the band $u-a\le\sum_i b_iv_i\le u$. Reflection of the intrinsic coordinates exchanges the upper and lower excluded regions. Therefore
+\begin{equation}\label{eq:band}
+ aA(u)=1-T(t-u)-T(u-a),\qquad 0\le u\le h.
+\end{equation}
+In particular, $A(u)\le1/a$. For $b=\max_i b_i>0$, conditioning on a variable with coefficient $b$ gives $T(y)\le y/b$ for $y\ge0$. For the three-dimensional specialization $(a,b,c)$, $b\ge c\ge0$, we also have the elementary triangle bound
+\begin{equation}\label{eq:tails}
+ T(y)\le1,\qquad T(y)\le y/b,\qquad T(y)\le y^2/(2bc)\quad(y\ge0),
+\end{equation}
+with zero denominators omitted.
+
+If $t>0$, the distribution defining $T$ is continuous, symmetric about $t/2$ and unimodal. To see unimodality, center the uniforms at zero; convolution with a symmetric uniform density preserves symmetric unimodality, since the derivative of the moving average of an even nonincreasing density is nonpositive on the positive half-line. Starting with any nonzero uniform summand proves the assertion. Thus $T$ is convex on $[0,t/2]$ and, because $T(t/2)=1/2$,
+\begin{equation}\label{eq:linear}
+ T(y)\le y/t\qquad(0\le y\le t/2).
+\end{equation}
+For $t>0$ let $U_0,\ldots,U_{d-1}$ be independent uniforms on $[-1/2,1/2]$ and put $Y=\sum_i b_iU_i$. The section profile $f$ is the density of $X=aU_0+Y$ (by slicing the unit-volume cube along the vertical direction). In particular,
+\begin{equation}\label{eq:prob}
+ af(s)=\mathbb P(s-a/2\le Y\le s+a/2).
+\end{equation}
+There is no ambiguity about interval endpoints here, because $Y$ is continuous. If $t=0$, $a=1$ and $A(u)=1$ for $u\in[0,1]$; this case will be understood separately.
+
+\subsection{A lower bound near the central section}
+\begin{lemma}[Near-central sections]\label{lem:nearcenter}
+If $a\ge1/2$, then $f(s)\ge1$ for every $|s|\le1/8$.
+\end{lemma}
+\begin{proof}
+Assume $t>0$. Every even, unimodal probability density on the line is a mixture of centered uniform densities: write the density by the layer-cake representation as a superposition of indicators of centered intervals, then normalize each indicator by its interval length. Hence $Y$ can be represented as a mixture of $\operatorname{Unif}[-R,R]$ for some positive random radius $R$. Comparing variances gives
+\begin{equation}\label{eq:variance}
+ \frac{\mathbb ER^2}{3}=\operatorname{Var}(Y)=\frac{1-a^2}{12},\qquad \mathbb ER^2=\frac{1-a^2}{4}.
+\end{equation}
+By symmetry suppose $s\ge0$, and write $p=a/2-s$, $q=a/2+s$. For a centered uniform on $[-r,r]$ the proportion outside $[-p,q]$ is
+\[
+ L(r)=\begin{cases}
+ 0,&r\le p,\\
+ \tfrac12(1-p/r),&p<r\le q,\\
+ 1-a/(2r),&r>q.
+ \end{cases}
+\]
+We prove $\mathbb E L(R)\le1-a$, which is equivalent to the result by \eqref{eq:prob}.
+
+If $1/2\le a\le2/3$, then $p\ge a/4$. In all three ranges,
+\begin{equation}\label{eq:majorant}
+ L(r)\le\frac14+\frac{r^2}{4a^2}.
+\end{equation}
+The first range is immediate. In the middle range, AM--GM gives
+\[
+ \frac{p}{2r}+\frac{r^2}{4a^2}\ge\frac34(p/a)^{2/3}\ge\frac14.
+\]
+In the last range the same inequality with $p$ replaced by $a$ gives a lower bound $3/4$, as required. Taking expectations in \eqref{eq:majorant} and using \eqref{eq:variance} gives
+\[
+ \mathbb E L(R)\le\frac3{16}+\frac1{16a^2}\le1-a.
+\]
+For the last inequality the difference $1-a-3/16-1/(16a^2)$ is concave and nonnegative at both endpoints of $[1/2,2/3]$.
+
+If $2/3\le a\le1$, then $p\ge5/24$. Maximizing $L(r)/r^2$ in the two nonzero ranges, or on the corresponding larger domains $r>0$, gives
+\[
+ L(r)\le\max\left\{\frac2{27p^2},\frac{16}{27a^2}\right\}r^2\le 2r^2.
+\]
+Indeed, the functions $(1-p/r)/(2r^2)$ and $(1-a/(2r))/r^2$ have maxima at $3p/2$ and $3a/4$, respectively. We obtain
+\[
+ \mathbb E L(R)\le\frac{1-a^2}{2}\le1-a.
+\]
+This completes the proof.
+\end{proof}
+
+\subsection{A selected section near a wall}
+\begin{lemma}[Boundary-section bound]\label{lem:area}
+If a unit $d$-cube lies in $z\ge0$ and has center height $z_0\le1$, then its section at height $7/8$ has $(d-1)$-volume at least one.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:wallnormal}, $a\ge1/2$ and $H\le z_0\le1$. If $H\ge3/4$, then $|7/8-z_0|\le1/8$ and Lemma~\ref{lem:nearcenter} applies. If $H<3/4$, the section profile is symmetric and unimodal (by Brunn--Minkowski, or by the density representation), so it suffices to examine the endpoints $z_0=H$ and $z_0=1$. The latter is again covered by Lemma~\ref{lem:nearcenter}.
+
+Suppose $z_0=H$. If $t=0$, the result is immediate. Otherwise $h<3/2$ and $ah\ge1$ give $a>2/3$ and $t<5/6$. Thus $T(t-7/8)=0$. Moreover $a^2+t^2\ge1$ and $a+t\ge1$, whence
+\[
+ (1-a)(1-t)=\frac{(1-a^2)(1-t^2)}{(1+a)(1+t)}\le\frac18.
+\]
+Here the two nonnegative numerator factors have sum at most one and the denominator is at least two. Rearranging gives $7/8-a\le(1-a)t$. The right side is less than $t/2$, so \eqref{eq:linear} yields $T(7/8-a)\le1-a$ (also if $7/8-a\le0$). Formula \eqref{eq:band} at depth $7/8$ now gives $aA(7/8)\ge a$.
+\end{proof}
+
+\subsection{A middle-section bound for a side-two container}
+\begin{lemma}[Middle plane]\label{lem:small}
+Every unit $d$-cube contained in $[0,2]^d$ has section volume at least $2/(1+\sqrt2)$ in the plane $z=1$.
+\end{lemma}
+\begin{proof}
+The center height lies in $[H,2-H]$, so the depth $u$ of the section lies in $[h-1,1]$. Necessarily $h\le2$ and $a\ge1/2$. By symmetry and unimodality we may use the endpoint $u=h-1$. If $h\ge7/4$, then $|u-H|=1-H\le1/8$ and Lemma~\ref{lem:nearcenter} gives the stronger bound $A(u)\ge1$. Otherwise $h<7/4$. The case $t=0$ is immediate. For $0<t\le1$, note that
+\[
+ \delta=1-a=\frac{\sum_i b_i^2}{1+a}\le\frac{at}{1+a}\le t/2.
+\]
+Since $t\ge\sqrt{1-a^2}$, formulas \eqref{eq:band} and \eqref{eq:linear} imply
+\[
+ A(h-1)=\frac{1-T(\delta)}a\ge\frac{1-\sqrt{(1-a)/(1+a)}}a
+ =\frac2{1+a+\sqrt{1-a^2}}\ge\frac2{1+\sqrt2}.
+\]
+For $t>1$ we have $0<t-1\le\delta\le1/2<t/2$. The two excluded tails in \eqref{eq:band} are at $\delta$ and $t-1$, so
+\[
+ aA(h-1)\ge1-\frac{\delta+t-1}{t}=\frac at.
+\]
+But $a\ge1/h$ and $h<7/4$ give $t=h-a<33/28$. Hence $A(h-1)>28/33>2/(1+\sqrt2)$.
+\end{proof}
+
+\section{A strip measure and the one-deletion theorem}\label{sec:measure}
+\subsection{Compensating for caps}
+\begin{lemma}[Cap compensation]\label{lem:cap}
+For every orientation of a unit $d$-cube and every $s\ge0$,
+\begin{equation}\label{eq:cap}
+ \int_s^\infty f(v)\,dv\le\tfrac12 f(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first show $f(0)\ge1$, without the restriction $a\ge1/2$. The profile is symmetric and log-concave by the Brunn--Minkowski theorem (the $(d-1)$st root of the section volume is concave on its support), hence $f(v)\le f(0)=M$. Its total integral is one and its second moment is $1/12$, as follows by taking the variance of a unit-normal linear combination of independent centered uniforms. Therefore
+\[
+ \frac1{12}=\mathbb E X^2=\int_0^\infty 2r\,\mathbb P(|X|>r)\,dr
+ \ge\int_0^{1/(2M)}2r(1-2Mr)\,dr=\frac1{12M^2}.
+\]
+This proves $M\ge1$ (the central-section inequality in codimension one). For $s,v\ge0$, log-concavity gives $f(s+v)f(0)\le f(s)f(v)$: increments of a concave function $\log f$ over intervals of fixed length are nonincreasing. If the left side vanishes the inequality is immediate; endpoint faces are harmless. Integrating in $v$, using symmetry and $\int_0^\infty f(v)\,dv=1/2$, gives \eqref{eq:cap}.
+\end{proof}
+
+\subsection{The boundary score}
+For a cube $Q$ above the floor with center height $z_0\le1$, set
+\begin{equation}\label{eq:wall}
+ S(Q)=\vol_d(Q\cap\{z\ge1\})+\tfrac12\vol_{d-1}(Q_1),
+\end{equation}
+where $Q_z$ denotes its section at height $z$. The section at $1$ has depth $y=z_0+H-1$ below the top, with $h-1\le y\le H$. Write $F(y)=\int_0^yA(u)\,du$. By symmetry and $A(u)\le1/a$ we have
+\begin{equation}\label{eq:vol}
+ 2aF(y)\ge 2y-t\qquad(0\le y\le H).
+\end{equation}
+Indeed, $F(H)=1/2$ and $F(H)-F(y)\le(H-y)/a$. Both $F$ and $A$ are nondecreasing up to $H$, and hence $S(Q)=F(y)+A(y)/2$ is minimized, for fixed orientation, when the cube rests on the floor.
+
+\begin{lemma}[Boundary score]\label{lem:half}
+Every cube as in \eqref{eq:wall} satisfies $S(Q)\ge1/2$.
+\end{lemma}
+\begin{proof}
+It suffices to consider depth $y=h-1=t-\delta$. If $t=0$, the section is a full face or a parallel translate of it, so $S(Q)\ge1/2$. Otherwise let $b=\max_i b_i>0$. Continuity and symmetry of the distribution defining $T$ imply $aA(v)=T(v)-T(v-a)$. By integrating at depth $t-\delta$ and using \eqref{eq:band},
+\begin{align*}
+ 2aS(Q)={}&2\int_0^{t-\delta}\bigl(T(v)-T(v-a)\bigr)\,dv\\
+ &+1-T(\delta)-T(t-1).
+\end{align*}
+Symmetry gives $\int_0^tT(v)\,dv=t/2$, and $T\le1$ implies $\int_0^{t-\delta}T(v)\,dv\ge t/2-\delta$.
+
+If $t\le1$, then $t-\delta\le a$ and the terms involving $T(v-a)$ and $T(t-1)$ vanish. Because $b_i\le b\le a$,
+\[
+ (1+b)\delta=\frac{1+b}{1+a}\sum_i b_i^2\le bt.
+\]
+By conditioning, $T(\delta)\le\delta/b$. It follows that
+\[
+ 2aS(Q)\ge1+t-2\delta-\delta/b\ge1-\delta=a.
+\]
+If $t>1$, then $t-1\le\delta\le1/2<t/2$, since $h\le2$. From \eqref{eq:linear},
+\begin{align*}
+ T(\delta)+T(t-1)+2\int_0^{t-1}T(v)\,dv
+ &\le\frac{\delta+(t-1)+(t-1)^2}{t}\\
+ &=\delta/t+t-1.
+\end{align*}
+Here the integral is exactly the correction $\int_0^{t-\delta}T(v-a)\,dv$. Thus
+\[
+ 2aS(Q)\ge2-2\delta-\delta/t\ge1-\delta=a,
+\]
+where $\delta(1+1/t)\le1$. This proves the lemma in both cases.
+\end{proof}
+
+\subsection{The global counting argument}
+Suppose $N$ unit $d$-cubes fit in a container of side $x<k$. By slightly enlarging the packing and its container by a common factor $\lambda>1$ with $\lambda x<k$, and then replacing every enlarged tile by its concentric unit tile, we may assume that the closed tiles are disjoint. Each new tile is strictly inside its enlarged copy; the operation avoids double counting faces in the singular part of the measure. Rename the new side $x$.
+
+For $k\ge3$ define a measure on $[0,k]^d$ by
+\begin{equation}\label{eq:measure}
+ \mu(E)=\vol_d(E\cap\{1\le z\le k-1\})
+ +\tfrac12\vol_{d-1}(E_1)+\tfrac12\vol_{d-1}(E_{k-1}).
+\end{equation}
+Its total mass is $k^{d-1}(k-1)$, whereas the mass of the packed tiles is at most $x^{d-1}(k-1)<k^{d-1}(k-1)$. Classify a tile as central if its center height is in $[1,k-1]$, and as lower or upper boundary otherwise. For a central cube each cap outside the slab is compensated by half the section volume at its base, by Lemma~\ref{lem:cap}. Thus its mass is at least one. A lower boundary cube has top height at most $2z_0<2\le k-1$, by containment above the floor, so its mass is exactly $S(Q)\ge1/2$. Reflection gives the same bound for upper boundary cubes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.95cm,font=\small,>=Stealth]
+ \fill[blue!9] (0,1) rectangle (4,4);
+ \draw[thick] (0,0) rectangle (4,5);
+ \draw[blue!65!black,very thick] (0,1)--(4,1) (0,4)--(4,4);
+ \draw[orange!80!black,dashed,thick] (0,.875)--(4,.875) (0,4.125)--(4,4.125);
+ \foreach \y/\lab in {0/0,1/1,4/{k-1},5/k}{\node[left] at (0,\y) {$\lab$};}
+ \draw[fill=white,rotate around={17:(1,.74)}] (.5,.24) rectangle (1.5,1.24);
+ \draw[fill=white,rotate around={-26:(2.7,.8)}] (2.2,.3) rectangle (3.2,1.3);
+ \draw[fill=white] (1.5,2.15) rectangle (2.5,3.15);
+ \draw[fill=white,rotate around={-15:(2.6,4.3)}] (2.1,3.8) rectangle (3.1,4.8);
+ \foreach \x/\y in {1/.74,2.7/.8,2/2.65,2.6/4.3}{\fill (\x,\y) circle (1.3pt);}
+ \node[anchor=west] at (4.18,4.55) {Upper boundary group};
+ \node[anchor=west,align=left,text=blue!65!black] at (4.18,3.2) {Central slab:\\volume density $1$};
+ \node[anchor=west,align=left,text=blue!65!black] at (4.18,2.1) {Slab faces:\\section weight $1/2$};
+ \node[anchor=west,align=left,text=orange!80!black] at (4.18,1.25) {Counting planes:\\$7/8$, $k-7/8$};
+ \node[anchor=west] at (4.18,.35) {Lower boundary group};
+\end{tikzpicture}
+\caption{Vertical schematic of the strip measure in any dimension. The two groups are determined by center height, and the dashed planes are used for counting boundary tiles.}
+\label{fig:measure}
+\end{figure}
+
+Let $L$ be the total number of boundary cubes. Lemma~\ref{lem:area} gives section volume at least one for each lower boundary cube in the plane $z=7/8$. The sections are disjoint and their total volume is strictly less than $k^{d-1}$. Reflection gives the analogous result for the upper group at $z=k-7/8$. Thus
+\begin{equation}\label{eq:boundF}
+ L\le2(k^{d-1}-1).
+\end{equation}
+Combining with the mass estimates gives
+\[
+ N-\frac L2<k^{d-1}(k-1),\qquad N<k^d-1.
+\]
+The ordinary grid supplies the upper bound $s_d(k^d-1)\le k$.
+
+\begin{proposition}[A stronger side-two bound]\label{prop:two}
+For every integer $d\ge2$,
+\begin{equation}\label{eq:smallcount}
+ c_d^*(2)\ge 2^d-\left\lceil(1+\sqrt2)2^{d-2}\right\rceil.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use disjoint closed cubes in a container of side $x<2$ as above. By Lemma~\ref{lem:small}, each tile has section volume at least $2/(1+\sqrt2)$ at $z=1$. Therefore
+\[
+ \frac{2N}{1+\sqrt2}\le x^{d-1}<2^{d-1},\qquad N<(1+\sqrt2)2^{d-2}.
+\]
+By integrality the strict packing count is at most $\lceil(1+\sqrt2)2^{d-2}\rceil-1$, and \eqref{eq:defD} gives the stated bound.
+\end{proof}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:one}]
+The strip argument proved the result for $k\ge3$. For $k=2$, the bound in \eqref{eq:smallcount} is at least one, since $(1+\sqrt2)2^{d-2}<2^d-1$ for all $d\ge2$. This completes the proof.
+\end{proof}
+In particular $s_3(5)=2$, $s_4(10)=2$, and $s_5(20)=2$ follow from the same middle-section estimate. These examples illustrate the strength of the argument at small side length; no assertion about their individual historical priority is needed.
+
+\section{Transfer by two-dimensional sections}\label{sec:generaltransfer}
+The preceding strip argument proves a single-deletion obstruction uniformly in the dimension. To transfer a possibly growing obstruction from planar packings, we need to extract actual unit squares from a higher-dimensional packing. Section volume alone is insufficient: even a section of a unit three-cube of area greater than one need not contain a unit square. We instead work near a square face of the container, where cubes that are not almost aligned with the surrounding walls can be charged to a definite local gap.
+
+\subsection{A two-direction fitting lemma}
+\begin{lemma}[Orthogonal fitting]\label{lem:fitting}
+Let $u,v$ be orthonormal vectors in $\R^d$, and let $P$ be a two-dimensional linear subspace. There are orthonormal vectors $e,f\in P$ such that
+\begin{equation}\label{eq:fit2d}
+ |u\cdot e|+|u\cdot f|\le1,\qquad |v\cdot e|+|v\cdot f|\le1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u',v'$ be the projections of $u,v$ onto $P$, and set $\alpha_0=|u'|$, $\beta_0=|v'|$. The Gram matrix of $u',v'$ is bounded above by the identity as a quadratic form. Positivity of the complementary Gram matrix gives
+\[
+ |u'\cdot v'|^2\le(1-\alpha_0^2)(1-\beta_0^2).
+\]
+If either projected length is at most $1/\sqrt2$, its width bound holds for every orthonormal basis of $P$ by Cauchy--Schwarz, and we align one basis vector with the other projection (arbitrary if zero). Otherwise define $\theta,\phi\in[0,\pi/4)$ by
+\[
+ \alpha_0(\cos\theta+\sin\theta)=\beta_0(\cos\phi+\sin\phi)=1.
+\]
+Let $\psi\in[0,\pi/2]$ be the deviation of the two projected lines from perpendicularity. The Gram inequality implies
+\[
+ \sin\psi\le\sqrt{\sin(2\theta)\sin(2\phi)}\le\sin(\theta+\phi),
+\]
+using $(1-\alpha_0^2)/\alpha_0^2=\sin(2\theta)$ and the analogous identity for $\phi$. The last inequality follows from $\sin^2(\theta+\phi)-\sin(2\theta)\sin(2\phi)=\sin^2(\theta-\phi)\ge0$. Hence $\psi\le\theta+\phi$. Orient the lines so the first is within angle $\theta$ of one basis direction and the second within angle $\phi$ of the perpendicular direction. Such a basis exists because the total allowed angular deviation is at least $\psi$. The two width bounds are then precisely \eqref{eq:fit2d}.
+\end{proof}
+
+\subsection{Good cubes near a square face}
+Fix $d\ge3$; the transfer result for $d=2$ is trivial. Let $e_1,\ldots,e_d$ be the standard coordinate basis, $P=\operatorname{span}(e_1,e_2)$, and choose a small tolerance
+\[
+ \varepsilon=\frac1{100d^2}.
+\]
+Let $x\ge1$ and consider any packing of unit $d$-cubes in $[0,x]^d$. We use affine planes
+\[
+ P_{\mathbf r}=\{z\in\R^d:z_j=r_j\ (3\le j\le d)\},\qquad
+ \mathbf r\in I=[1/4,3/4]^{d-2}.
+\]
+Call a tile $Q$ meeting $P_{\mathbf r}$ \emph{good} if, for each $j=3,\ldots,d$, it has a signed intrinsic axis $n_j$ satisfying $|n_j-e_j|\le\varepsilon$ and its minimum $j$th coordinate $m_j$ is at most $\varepsilon$. Since $\varepsilon$ is small, these signed intrinsic axes are distinct. Complete them to an orthonormal set of intrinsic axes $u,v,n_3,\ldots,n_d$. All other tiles meeting the plane are called bad.
+
+\begin{lemma}[Square extraction and excess area]\label{lem:good}
+Every good tile contains a unit square in $P_{\mathbf r}$. If
+\[
+ E(Q)=\sum_{j=3}^d|n_j-e_j|^2,
+\]
+then
+\begin{equation}\label{eq:goodarea}
+ \area(Q\cap P_{\mathbf r})\le1+2E(Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $p$ be the center of $Q$. Its width along $e_j$ is the sum of the absolute projections of all its intrinsic axes; the sum of the projections of the axes other than $n_j$ is at most $\sqrt{d-1}\varepsilon$ by Cauchy--Schwarz. Hence
+\[
+ \tfrac12\le p_j\le\tfrac12+\varepsilon(1+\sqrt d/2)\qquad(3\le j\le d).
+\]
+Seek a square center $q=p+\sum_{j=3}^d t_jn_j\in P_{\mathbf r}$. The equation for $\mathbf t$ is $B\mathbf t=\mathbf r-(p_3,\ldots,p_d)$, where $B_{ij}=e_i\cdot n_j$ for $3\le i,j\le d$. Its difference from the identity has maximum row sum at most $(d-2)\varepsilon<1$. The inverse bound from the geometric series gives
+\[
+ \|\mathbf t\|_\infty\le\frac{1/4+\varepsilon(1+\sqrt d/2)}{1-(d-2)\varepsilon}\le\tfrac13.
+\]
+By Lemma~\ref{lem:fitting} choose orthonormal square directions $e,f\in P$ satisfying the width bounds for $u,v$. The intrinsic offsets of $q$ along $u,v$ are zero. For each remaining axis $n_j$, the offset is $t_j$, and the half-width of the square along $n_j$ is at most $\sqrt2\varepsilon/2$. Since $1/3+\sqrt2\varepsilon/2\le1/2$, every intrinsic coordinate of the square lies in the allowable interval of length one. Thus the unit square is contained in $Q\cap P_{\mathbf r}$.
+
+For the area estimate, orthogonally project $P_{\mathbf r}$ onto the affine intrinsic $uv$-plane through $p$. In an orthonormal basis of $P$, the Gram matrix of this projection is $I_2-T^{\mathsf T}T$, where $T$ has rows given by the components of $n_j$ along $P$. The trace of $T^{\mathsf T}T$ is at most $E(Q)$, because $P$ is perpendicular to $e_j$. Thus the determinant of the Gram matrix is at least $1-E(Q)$. The image of the section is contained in the intrinsic unit square, so
+\[
+ \area(Q\cap P_{\mathbf r})\le(1-E(Q))^{-1/2}\le1+2E(Q),
+\]
+where $E(Q)\le(d-2)\varepsilon^2\le1/2$. This proves \eqref{eq:goodarea}.
+\end{proof}
+
+\subsection{Local rigidity at walls}\label{sec:rigidity}
+Let $\mathcal U=[0,x]^d\setminus\bigcup Q$ be the unused region (boundaries do not affect its volume), and fix $R_d=4+2\sqrt d$. For any tile $Q$ meeting $P_{\mathbf r}$, choose an arbitrary point $p_Q\in Q\cap P_{\mathbf r}$ and set
+\[
+ U(Q)=\vol_d(\mathcal U\cap B(p_Q,R_d)).
+\]
+The following compactness argument supplies a uniform local lower bound for bad tiles.
+
+\begin{lemma}[A bad tile forces a gap]\label{lem:bad}
+There exists $\eta_d>0$ such that $U(Q)\ge\eta_d$ for every bad tile, for all $x\ge1$, all packings, and all $\mathbf r\in I$.
+\end{lemma}
+\begin{proof}
+Suppose there is a sequence of counterexamples with $U(Q)\to0$. Translate each configuration so that its marked point $p_Q$ is the origin. The translated container is a product of intervals containing zero. After passage to a subsequence, all endpoints converge in the extended real line, and the relevant lower walls in coordinates $3,\ldots,d$ have limiting heights $-r_j$ with $r_j\in[1/4,3/4]$. Every limiting interval has length at least one (or is unbounded). Denote the limiting product by $K$.
+
+Only a bounded number of tiles meet $B(0,R_d)$: their centers lie in $B(0,R_d+\sqrt d/2)$ and the inscribed radius-$1/2$ balls of the tiles have disjoint interiors. Retain all tiles whose centers lie in $B(0,R_d+\sqrt d)$, including the marked tile. Their number is uniformly bounded. Choose a subsequence with constant number of retained tiles, label the marked tile first, and use compactness of centers and orthogonal matrices to obtain a limit of every retained tile. They lie in $K$ and have disjoint interiors. These limit tiles cover $K\cap B(0,R_d)$ locally: if a point in $\operatorname{int}(K)\cap B(0,R_d)$ were missed by the closed union, a small ball around it would lie outside all limit tiles and, for all large indices, inside the translated containers and outside all their tiles. Tiles not retained cannot meet $B(0,R_d)$, so this contradicts $U(Q)\to0$. Relative boundary points in the ball are also covered, by taking limits of interior points and using closedness of the finite union.
+
+Fix $j\in\{3,\ldots,d\}$. The marked limit tile contains zero. Choose interior points of that tile within distance $1/8$ of zero. Each such point has distance strictly between zero and one from the lower wall $z_j=-r_j$, and lies strictly inside all other coordinate bounds. Its projection onto that wall lies within distance $1$ of zero and in the relative interior of the wall. Almost every point of this wall patch belongs to a full facet of one of the retained limit tiles: coverage was just proved, and each tile contained in the supporting half-space meets the wall in an exposed face, which has $(d-1)$-volume zero unless it is a facet. The boundaries of the full facets have $(d-1)$-volume zero as well.
+
+Choose one of the above interior points of the marked tile whose projection belongs to the relative interior of such a facet (the inverse image of the exceptional null set under this coordinate projection is null). The tile supplying that facet has intrinsic normal $e_j$ up to sign and extends exactly one unit inward from the wall. It therefore contains the chosen point in its interior. As the limit tiles have disjoint interiors, it must be the marked tile. This holds for every $j$. The marked limit tile is thus seated on all relevant lower walls and has the required intrinsic axes exactly aligned with them.
+
+Returning to the approximating marked tiles, their signed axes and minimum heights converge to these exact alignments and wall contacts. For sufficiently large indices they satisfy the positive tolerance $\varepsilon$ in every coordinate, and are good. This contradicts their designation as bad.
+\end{proof}
+
+\subsection{Charging the excess section area of a good tile}
+\begin{lemma}[Empty gaps below nearly aligned faces]\label{lem:gap}
+There is a constant $A_d>0$ such that every good tile satisfies $E(Q)\le A_d U(Q)$.
+\end{lemma}
+\begin{proof}
+Fix a good tile and one of the relevant wall coordinates $j$. Write $n=n_j$, $a_j=n\cdot e_j$, and let $w_i$ be its other intrinsic axes. Define $\beta_i=w_i\cdot e_j$, $t_j'=\sum_i|\beta_i|$, and $H_j=m_j+t_j'$. We have
+\[
+ a_j\ge1-\varepsilon^2/2\ge1/2,\quad
+ H_j\le(1+\sqrt d)\varepsilon.
+\]
+Consider the facet of $Q$ with inward normal $n$, and its central subface $F$ of side $1/4$. Its heights above the wall range between $m_j$ and $H_j$, with average $m_j+t_j'/2$. The region consisting of the vertical segments from this subface down to the wall has volume
+\begin{equation}\label{eq:gapvol}
+ a_j4^{-(d-1)}(m_j+t_j'/2),
+\end{equation}
+since orthogonal projection onto the wall multiplies facet area by $a_j$. It lies in the container and in $B(p_Q,R_d)$: the subface is in $Q$, and the vertical displacement is at most $H_j<1$.
+
+We claim that the open segments below the subface are empty. For $y=p-\ell e_j$ with $p\in F$ and $0<\ell<p_j$, suppose another tile $Q'$ contains $y$. Choose a signed intrinsic unit axis $v'$ of $Q'$ with $v'\cdot e_j\ge1/\sqrt d$. Since $Q'$ lies above the wall, the distance from $y$ to the backward face along $v'$ is at most $y_j/(v'\cdot e_j)\le\sqrt d H_j$. Hence we can move forward from $y$ inside $Q'$ by length $3\sqrt d H_j$, as $4\sqrt d H_j<1$. Also $n\cdot v'\ge1/\sqrt d-\varepsilon\ge1/(2\sqrt d)$. The resulting point
+\[
+ y'=y+3\sqrt d H_jv'
+\]
+lies strictly on the inward side of the facet, because $n\cdot(y'-p)\ge-H_j+3H_j/2>0$. Its distance from $p$ is at most $(1+3\sqrt d)H_j<1/4$ by the choice of $\varepsilon$. All tangential intrinsic coordinates of $p$ are within $1/8$ of the facet center, so $y'$ is strictly inside $Q$, including the normal coordinate. Since $y'\in Q'$, this contradicts disjoint interiors (the interior of a full-dimensional closed cube is dense in it). No tile contains an interior point of the gap. The case $H_j=0$ needs no gap estimate, as then $n=e_j$.
+
+The gap volume \eqref{eq:gapvol} is at least $4^{-d}t_j'$. Furthermore
+\[
+ |n_j-e_j|^2=2(1-a_j)\le2\sqrt{1-a_j^2}\le2t_j'.
+\]
+Thus $|n_j-e_j|^2\le2\cdot4^d U(Q)$. Summing over $j$ proves the lemma with $A_d=2(d-2)4^d$. We do not need the gaps corresponding to different walls to be disjoint.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.12,font=\small,>=Stealth]
+ \draw[thick] (-.1,0)--(7.8,0);
+ \begin{scope}[shift={(1.85,1.45)},rotate=12]
+ \draw[thick,fill=blue!7] (-1.15,-1.15) rectangle (1.15,1.15);
+ \draw[very thick,blue!70!black] (-.2875,-1.15)--(.2875,-1.15);
+ \coordinate (a) at (-.2875,-1.15);\coordinate (b) at (.2875,-1.15);
+ \draw[->,thick] (0,-1.15)--(0,-.25) node[above] {$n$};
+ \end{scope}
+ \path[fill=orange!40] (a)--(b)--(b|-0,0)--(a|-0,0)--cycle;
+ \draw[dashed] (a)--(a|-0,0) (b)--(b|-0,0);
+ \draw[->,orange!85!black] (4.1,.52)--(1.98,.15);
+ \node[anchor=west,text=orange!85!black,align=left] at (4.15,.55) {Empty region below\\central subface};
+ \node at (1.85,1.77) {$Q$};
+ \draw[->] (3.8,.1)--(3.8,1.0) node[above] {$e_j$};
+ \node[anchor=west] at (4.05,2.0) {Tile tilted slightly from the wall};
+ \node[anchor=west] at (4.05,1.55) {The gap is too thin for a second tile};
+ \node[anchor=west] at (4.05,1.1) {to enter without crossing the facet.};
+\end{tikzpicture}
+\caption{Schematic in a two-dimensional cross-section of the gap used in Lemma~\ref{lem:gap}. In dimension $d$ the central subface has dimension $d-1$.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Proof of the transfer theorem}
+We now combine the preceding local lemmas. Fix $x\ge1$, and choose a packing of $M_d(x)$ tiles at this side length. Let $W=W_d(x)=\vol_d(\mathcal U)$. Fubini's theorem gives a plane $P_{\mathbf r}$ with $\mathbf r\in I$ for which the uncovered area of the square $[0,x]^d\cap P_{\mathbf r}$ is at most $2^{d-2}W$, the average upper bound over $I$. We may choose the plane so that intersections of different tiles have zero planar area; this holds for almost every $\mathbf r$ by Fubini, since each pair has zero common $d$-volume.
+
+Write $G$ for the number of good tiles meeting this plane. By Lemma~\ref{lem:good}, each good tile supplies an exact unit square; these squares have disjoint interiors. Thus $G\le M_2(x)$. By Lemmas~\ref{lem:good} and \ref{lem:gap}, each good tile contributes section area at most $1+2A_dU(Q)$. A section of any tile has area at most $d$, since the tile is contained in the ball of radius $\sqrt d/2$ about its center and hence its planar section lies in a square of side $\sqrt d$. By Lemma~\ref{lem:bad}, the section area of a bad tile is therefore at most $dU(Q)/\eta_d$.
+
+The neighborhoods $B(p_Q,R_d)$ have bounded overlap independently of the packing and $x$. Indeed, for any point in such a neighborhood, the center of $Q$ is at distance at most $R_d+\sqrt d/2$. The disjoint inscribed radius-$1/2$ balls centered at those centers all lie within a ball of radius $R_d+\sqrt d/2+1/2$, so at most
+\[
+ J_d=\left\lceil(2R_d+\sqrt d+1)^d\right\rceil
+\]
+of these neighborhoods can cover any given point. In particular, $\sum_Q U(Q)\le J_dW$. Summing the section areas and the uncovered area gives
+\begin{align*}
+ x^2 &\le G+\max(2A_d,d/\eta_d)\sum_Q U(Q)+2^{d-2}W\\
+ &\le M_2(x)+\left(2^{d-2}+J_d\max(2A_d,d/\eta_d)\right)W.
+\end{align*}
+Subtracting $M_2(x)$ proves \eqref{eq:waste} with
+\[
+ C_d=\left(2^{d-2}+J_d\max(2A_d,d/\eta_d)\right)^{-1}.
+\]
+This constant depends only on $d$ and is strictly positive. We take $C_2=1$. Taking left limits in \eqref{eq:waste} using \eqref{eq:leftlimit} proves \eqref{eq:transfer}. This completes Theorem~\ref{thm:waste}.
+
+\begin{corollary}[A transfer with a deletion offset]\label{cor:offset}
+For each $d\ge2$, there exists $a_d>0$ such that for every integer $k\ge2$,
+\begin{equation}\label{eq:offset}
+ c_d^*(k)\ge1+\lfloor a_dc_2^*(k)\rfloor.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Set $a_d=C_d/2$. By Theorems~\ref{thm:one} and \ref{thm:waste}, $D=D_d(k)\ge2$ and $D\ge C_d(c_2^*(k)+1)$. Thus $a_dc_2^*(k)<D/2\le D-1$. Integrality gives $\lfloor a_dc_2^*(k)\rfloor\le D-2$, which is exactly \eqref{eq:offset}.
+\end{proof}
+
+\paragraph{A direct comparison in dimension three.}
+The cubic dichotomy in \cite{Cube} also gives $W_3(x)\ge W_2(x)/3$ for every real $x\ge1$.
+To see this, fix a packing of $N$ cubes at side $x$. Choose $y>x$ close enough that
+$M_2(y)=M_2(x)$. Such a choice is possible since the least side for
+$M_2(x)+1$ squares is attained and exceeds $x$. Separate the closed cubes
+within the enlarged container as in Section~\ref{sec:measure}.
+Use the volume above height one and half the area in the plane at height one.
+The container has total score $y^2(y-1/2)$, and cap compensation gives score at
+least one for each tile whose center is at height at least one.
+Let $L$ count the remaining tiles. Each has section area at least one at height $7/8$,
+so $L\le y^2$. If $G$ of these sections contain a unit square, then $G\le M_2(x)$.
+These $G$ tiles score at least $1/2$, and the cubic dichotomy gives at least $5/6$
+for the other $L-G$ tiles. Consequently
+\[
+ N\le y^2(y-1/2)+L/6+G/3\le y^3-\bigl(y^2-M_2(x)\bigr)/3.
+\]
+Letting $y\downarrow x$ proves the comparison.
+
+\section{Consequences and further questions}
+\begin{corollary}[Finite exact values]\label{cor:finite}
+For integers $d,k\ge2$ and $0\le j\le k^d$, the following implications hold:
+\begin{align*}
+ &j=1\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
+ &1+\lfloor a_dc_2^*(k)\rfloor\ge j\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
+ &1+\lfloor 2c_2^*(k)/3\rfloor\ge j\quad\Longrightarrow\quad s_3(k^3-j)=k\qquad(d=3).
+\end{align*}
+\end{corollary}
+The first assertion is unconditional; the second and third follow from the transfer inequalities. In particular, the planar result $s_2(6)=3$ \cite{KearneyShiu} implies $s_3(24)=3$. More generally, all known planar lower bounds on deficiency immediately give corresponding bounds in dimension three through the explicit coefficient. No specific planar bound is used to prove the transfer itself.
+
+\begin{corollary}[Transfer of growth]\label{cor:growth}
+If $c_2^*(k)\to\infty$, then for every fixed $d\ge2$ and every fixed integer $j\ge0$,
+\[
+ s_d(k^d-j)=k\quad\text{for all sufficiently large }k.
+\]
+More generally, if $c_2^*(k)=\Omega(g(k))$ for a nonnegative function $g$, then $c_d^*(k)=\Omega_d(g(k))$ for each fixed $d$. Any planar lower bound on $W_2(x)$ likewise transfers to $W_d(x)$ up to a positive constant depending only on $d$.
+\end{corollary}
+\begin{proof}
+The first two assertions follow from Corollary~\ref{cor:offset} and the last one is Theorem~\ref{thm:waste}.
+\end{proof}
+Several natural questions remain. Can the dimension-dependent constant in \eqref{eq:waste} be made effective and large enough to yield further finite exact values? Can the coefficient $2/3$ in the three-dimensional transfer be improved or obtained without a finite certificate? Is there a corresponding comparison of $W_d$ and $W_m$ for $d>m>2$? The proof of Theorem~\ref{thm:waste} relies on the two-direction fitting lemma, so a transfer directly between higher dimensions would need additional geometric ideas. Finally, the present lower bounds do not determine the optimal growth rates in higher dimensions; constructing packings that approach the lower bounds is a separate problem.
+
+\section*{Formalization}
+Lean verifies the one-deletion theorem and both transfers in dimensions two and three.
+In every dimension it verifies the left limit of wasted volume, the strip count,
+the choice of a planar slice, and the deduction of Corollary~\ref{cor:offset}
+from the two main theorems. The general single-tile section estimates and the
+local wall-gap estimates remain to be formalized. \cite{Repo}
+
+\section*{Acknowledgments}
+ChatGPT assisted in developing and explaining the mathematical arguments.
+Codex assisted with the Lean formalization and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KearneyShiu} M.~J. Kearney and P. Shiu, Efficient packing of unit squares in a square, \emph{Electron. J. Combin.} \textbf{9} (2002), R14. \href{https://doi.org/10.37236/1631}{doi:10.37236/1631}.
+\bibitem{Atlas} E. Daniel, \emph{Square Packing Atlas}, Open problems and conjectures, Section 8, \url{https://evand.github.io/square-packing/problems.html}.
+\bibitem{Friedman} E. Friedman, \emph{Cubes in Cubes}, \url{https://erich-friedman.github.io/packing/cubincub/}.
+\bibitem{Strip} H. Karaku\c{s}, A counterexample to Nagamochi's scoring lemma and a new rectangle packing bound, 2026, \href{https://arxiv.org/abs/2609.37410}{arXiv:2609.37410}.
+\bibitem{Cube} H. Karaku\c{s}, \emph{From square packing to cube packing},
+2026, \href{\repo/blob/main/papers/from-square-packing-to-cube-packing.pdf}{manuscript and proof}.
+\bibitem{Repo} H. Karaku\c{s}, \emph{Square Packing}, Lean formalization and original manuscript of the dimension-transfer theorem, \url{\repo}.
+\end{thebibliography}
+\end{document}

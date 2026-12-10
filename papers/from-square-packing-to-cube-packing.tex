@@ -62,7 +62,8 @@ its planar analogue. We prove
 opposite walls. A boundary cube either contributes a unit square to the
 cut or contributes at least \(5/6\) to a measure built from volume and
 section area. Counting these two possibilities transfers the planar bound.
-The local estimates use exact interval arithmetic. The transfer inequality
+The two counting-plane estimates follow from a tail bound for two uniform variables.
+The cap estimate and the square-or-score dichotomy use exact interval arithmetic. The transfer inequality
 and its asymptotic consequence are formalized in Lean.
 \end{abstract}
 
@@ -301,16 +302,49 @@ For every sorted unit normal, the horizontal section area satisfies
 \end{align}
 \end{lemma}
 \begin{proof}
-Substitute the upper bounds \eqref{eq:tail} for the two tails in
-\eqref{eq:band}. For \eqref{eq:one}, split the depth interval at its
-midpoint. The argument \(t-x\) is largest at the left end of each
-half and \(x-a\) at the right end. This gives two explicit inequalities
-in \(a,b,c\). For \eqref{eq:two}, reflection about \(H\) reduces to
-\(x\le H\), so the two arguments are at most \(1-a\) and \((t-a)/2\),
-in either order. For \eqref{eq:caparea}, divide the range of \(s\)
-into eight intervals of length \(1/32\). The resulting rational
-comparisons and their verification on the unit sphere are given in
-Appendix~\ref{app:area}.
+Put \(\delta=1-a\). When \(t>0\), the lower tail satisfies
+\begin{equation}\label{eq:half-tail}
+       T(y)\le y/t \qquad (0\le y\le t/2).
+\end{equation}
+For \(y<c\), the triangle bound in \eqref{eq:tail} gives this
+since \(y(b+c)\le 2bc\). For \(y\ge c\), the cut-off region and
+its reflection about \(((2y-c)/(2b),1/2)\) lie in the rectangle
+\([0,(2y-c)/b]\times[0,1]\) on opposite sides of the cutting line.
+Thus \(T(y)\le(2y-c)/(2b)\le y/t\). If \(t=0\), the section is a full
+unit square throughout both depth ranges.
+
+Suppose \(0<t\le1\). Since \(2a^2+t^2\le2\), Cauchy--Schwarz gives
+\(\sqrt2\,a+t\le2\) and hence \(h\le1+1/\sqrt2\).
+It follows that \(H-at\ge h(2-h)/4\ge1/8\).
+Also \(a^2+t^2\ge1\) gives
+\[
+ (1-a)(1-t)=\frac{(1-a^2)(1-t^2)}{(1+a)(1+t)}\le\frac18.
+\]
+The numerator is at most \(1/4\) and the denominator is at least two.
+Consequently \(at\le x\le a+\delta t\) in \eqref{eq:one}.
+The positive parts of \(t-x\) and \(x-a\) sum to at most
+\(\delta t\): each is bounded by \(\delta t\), and when both are
+positive their sum is \(t-a\le\delta t\). As \(a\ge1/\sqrt3\),
+\eqref{eq:half-tail} bounds the sum of the tails by \(\delta\).
+
+On the larger middle-plane interval \(h-1\le x\le1\), the same positive
+parts sum to at most \(\delta\). Here
+\((1+a)\delta=b^2+c^2\le at\), so \(\delta\le t/2\).
+Since \(t^2\ge1-a^2\),
+\[
+ \delta/t\le\sqrt{(1-a)/(1+a)}\le1-2a/3 .
+\]
+The last inequality follows by squaring: the difference of squares
+multiplied by \(1+a\) is \(2a(3-4a+2a^2)/9\).
+Equations~\eqref{eq:band} and~\eqref{eq:half-tail} now give \eqref{eq:two}.
+
+If \(t>1\), the interval in \eqref{eq:one} lies in \([h-1,1]\)
+because \(h\le\sqrt3<7/4\). On this larger interval both tail arguments
+lie between zero and \(\delta\), and their sum is \(t-a\).
+Since \((a-b)(a-c)\ge0\), we have \(bc\ge a(t-a)\). The triangle bound
+gives \(T(t-x)+T(x-a)\le\delta(t-a)/(2bc)\le\delta/(2a)\le\delta\).
+This completes the first two estimates. The cap estimate \eqref{eq:caparea}
+follows from the eight depth intervals in Appendix~\ref{app:area}.
 \end{proof}
 
 The floor gives \(H\le z_0\). In the selected plane \(z=r\) the
@@ -610,7 +644,7 @@ All the finite checks below concern one cube. The section estimates use
 rational endpoints for \(a,b,c\). The square-or-score test uses two
 coordinates and integer polynomials. The same subdivisions apply for every \(k\).
 
-\subsection{Areas and cap compensation}\label{app:area}
+\subsection{Cap compensation}\label{app:area}
 
 Start with intervals for \((a,b,c)\) in \([0,1]^3\), with lower
 endpoints \(a_-,b_-,c_-\) and upper endpoints \(a_+,b_+,c_+\).
@@ -627,40 +661,7 @@ gives the uniform upper bound
  \min\{v/b_-,v^2/(2b_-c_-)\} & v>0,\ c_->0,\ b_->0.
  \end{cases}
 \]
-For \eqref{eq:one} and \eqref{eq:two}, first dispose of
-\(a\ge9/10\) analytically. Here \(t\le5/8\) and \(a-t\ge1/4\),
-so \([H-1/8,7/8]\subset[t,a]\), where \(A=1/a\). For the
-middle-plane bound the two tails are bounded by \(T(1-a)\) and
-\(T((t-a)/2)=0\). When \(a\ge9/10\), we have
-\(b^2\ge(1-a^2)/2\ge9(1-a)^2\), hence \(T(1-a)\le1/3\) by
-\eqref{eq:tail} if \(b>0\). If \(b=0\), then \(a=1\) and this tail
-vanishes. In either case the total is at most \(1-2a/3\).
-
-For a box outside these exclusions it suffices that
-\(\lambda a_+ + U(v)+U(w)\le1\) in each row of the following table.
-The first two rows split the depth range at \(h/4+3/8\). The last
-uses the symmetry described in Lemma~\ref{lem:areas}.
-\begin{center}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}lcll@{}}
-\toprule
-Range & \(\lambda\) & \(v\) & \(w\)\\
-\midrule
-First half of \eqref{eq:one} & \(1\) &
-\((t_+-a_-)/2+1/8\) & \((t_+-3a_-)/4+3/8\)\\
-Second half of \eqref{eq:one} & \(1\) &
-\((3t_+-a_-)/4-3/8\) & \(7/8-a_-\)\\
-Middle plane \eqref{eq:two} & \(2/3\) &
-\(1-a_-\) & \((t_+-a_-)/2\)\\
-\bottomrule
-\end{tabular}
-\end{center}
-The terminal test accepts an excluded box, a box with \(a_-\ge9/10\),
-or a box passing all three rows. Failure splits all three intervals at
-their midpoints. All paths close at or before depth \(7\).
-
-For \eqref{eq:caparea}, use a second subdivision with the same exclusion
-by order and norm. Put \(d=(4+j)/32\) for \(j=0,\ldots,7\) and suppose
+For \eqref{eq:caparea} use the following height intervals. Put \(d=(4+j)/32\) for \(j=0,\ldots,7\) and suppose
 \(s\in[d,d+1/32]\). If \((a_++t_+)/2<1/2+d\), the hypothesis
 \(H-s\ge1/2\) is impossible on this box and height interval. Otherwise put
 \[
@@ -674,9 +675,9 @@ for the first term in the minimum. Check
 \]
 Then \eqref{eq:band} gives \(A(H-s)\ge3/(3+8d)\ge3/(3+8s)\).
 A box passes when each of its eight height intervals is excluded or
-satisfies this inequality. The same depth limit \(7\) covers the full
-domain. Both root equalities and the implications from their terminal
-tests are proved in \path{SquarePacking/CubePacking/SectionArea.lean}.
+satisfies this inequality. A box that fails the test is split into eight children at the coordinate
+midpoints. All paths close by depth \(7\). The coverage of the root and
+the implication from its terminal tests are proved in \path{SquarePacking/CubePacking/SectionArea.lean}.
 
 \subsection{The two-dimensional dichotomy check}\label{app:dichotomy}
 
@@ -780,7 +781,9 @@ Lemma~\ref{lem:cover}, root coverage & \path{Dichotomy.Box.covered}\\
 The formalization uses Lean~4.36.0. Lean's kernel evaluates the finite
 checks. The repository includes the \path{lake build} entry point,
 an axiom audit and an independent replay of the project modules.
-The finite example \(s_3(24)=3\) also uses the planar theorem of
+The analytic estimates for the counting planes in \path{CubePacking/AnalyticSections.lean}
+use the geometric tail bound \path{uniformTail_half}. The finite example \(s_3(24)=3\)
+also uses the planar theorem of
 Kearney and Shiu \cite{KearneyShiu}. Source and verification commands
 are available in the \href{\repo}{Square Packing repository}.
 

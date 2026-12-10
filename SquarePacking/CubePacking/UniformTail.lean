@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.SectionArea
+public import SquarePacking.CubePacking.AnalyticSections
 public import SquarePacking.Geometry.Basic
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Measure.Haar.Unique
@@ -104,11 +104,63 @@ theorem uniformTail_bounds {b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) :
       _ = _ := by rw [real_rect (by positivity) (by norm_num), mul_one]
   quadratic _ := fun ht hb hc => uniformTail_quadratic ht hb hc
 
+/-- Up to the median, the area cut off by a line is at most its height divided
+by the full height. Above the first vertex the cut and its reflection occupy
+disjoint parts of a rectangle of width `(2*y-c)/b`. -/
+theorem uniformTail_half {b c : ℝ} (hc : 0 ≤ c) (hcb : c ≤ b) :
+    SectionArea.HalfTail (uniformTail b c) (b + c) := by
+  intro y hy hm ht
+  have hb : 0 < b := by linarith
+  by_cases hcy : y < c
+  · have hc' := hy.trans_lt hcy
+    apply (uniformTail_quadratic hy hb hc').trans
+    rw [div_le_div_iff₀ (by positivity) ht]
+    have h : y * (b + c) ≤ 2 * b * c := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hcy.le) ht.le, mul_nonneg hc (sub_nonneg.mpr hcb)]
+    nlinarith [mul_nonneg hy (sub_nonneg.mpr h)]
+  · let w := (2 * y - c) / b
+    let v : SquarePacking.Point := (w, 1)
+    let S := tailRegion b c y
+    let T := rect w 1
+    have hw : 0 ≤ w := div_nonneg (by linarith) hb.le
+    have he : b * w = 2 * y - c := mul_div_cancel₀ _ hb.ne'
+    have hS : S ⊆ T := by
+      rintro p ⟨⟨h₁, h₂⟩, hp⟩
+      change b * p.1 + c * p.2 < y at hp
+      exact ⟨⟨h₁.1, (le_div_iff₀ hb).mpr (by nlinarith [mul_nonneg hc h₂.1])⟩, h₂⟩
+    let reflect (p : SquarePacking.Point) := v - p
+    have hR : reflect ⁻¹' S ⊆ T := by
+      intro p hp
+      obtain ⟨⟨a, b'⟩, ⟨c', d⟩⟩ := hS hp
+      dsimp [reflect, v] at a b' c' d
+      exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+    have hd : Disjoint S (reflect ⁻¹' S) := by
+      apply Set.disjoint_left.mpr
+      rintro p ⟨_, h₁⟩ ⟨_, h₂⟩
+      change b * p.1 + c * p.2 < y at h₁
+      change b * (w - p.1) + c * (1 - p.2) < y at h₂
+      linarith
+    have hmp : MeasurePreserving reflect volume volume := measurePreserving_planar_reflection v
+    have href : volume.real (reflect ⁻¹' S) = volume.real S := by
+      rw [measureReal_def, measureReal_def,
+        hmp.measure_preimage (measurableSet_tailRegion ..).nullMeasurableSet]
+    have hT : volume T ≠ ∞ := rect_finite _ _
+    have h := measureReal_mono (μ := volume) (union_subset hS hR) hT
+    rw [measureReal_union' hd (measurableSet_tailRegion ..)
+      ((measure_mono hS).trans_lt hT.lt_top).ne ((measure_mono hR).trans_lt hT.lt_top).ne,
+      href, show volume.real T = w * 1 from real_rect hw zero_le_one] at h
+    change volume.real S ≤ _
+    apply (show volume.real S ≤ w / 2 by linarith).trans
+    rw [le_div_iff₀ ht]
+    apply (mul_le_mul_iff_right₀ hb).mp
+    nlinarith only [congrArg (· * (b + c)) he, mul_nonneg hc (sub_nonneg.mpr hm)]
+
 /-- The certified bound on the two actual tails, throughout the range of section heights. -/
 theorem uniformTail_section_le {a b c x : ℝ} (hc : 0 ≤ c) (hcb : c ≤ b) (hba : b ≤ a)
     (hu : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hl : (a + b + c) / 2 - 1 / 8 ≤ x) (hx : x ≤ 7 / 8) :
     a + uniformTail b c (b + c - x) + uniformTail b c (x - a) ≤ 1 :=
-  SectionArea.tails_le hc hcb hba hu (uniformTail_bounds (hc.trans hcb) hc) hl hx
+  SectionArea.selected_section_tails hc hcb hba hu (uniformTail_bounds (hc.trans hcb) hc)
+    (uniformTail_half hc hcb) hl hx
 
 /-- Projection of the section onto the two intrinsic coordinates with vertical components
 `b,c`. Membership means that the first intrinsic coordinate can be chosen in `[0,1]`. -/

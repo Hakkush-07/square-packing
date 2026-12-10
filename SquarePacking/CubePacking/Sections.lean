@@ -42,7 +42,7 @@ def UnitCube.centralScore (q : UnitCube) (k : ℕ) : ℝ :=
   volume.real (q.closedTile ∩ centralSlab k) +
     (volume.real (q.sectionAt 1) + volume.real (q.sectionAt (k - 1 : ℝ))) / 2
 
-private theorem sum_volumeReal_le {α ι : Type*} [MeasureSpace α] [Fintype ι]
+theorem sum_volumeReal_le {α ι : Type*} [MeasureSpace α] [Fintype ι]
     {S : ι → Set α} {T : Set α} (hT : volume T ≠ ∞)
     (hm : ∀ i, MeasurableSet (S i)) (hd : Pairwise fun i j => Disjoint (S i) (S j))
     (hs : ∀ i, S i ⊆ T) : ∑ i, volume.real (S i) ≤ volume.real T := by
@@ -68,20 +68,23 @@ theorem sum_sectionArea_le [Fintype ι] (P : Packing ι x) (hx : 0 ≤ x)
     (fun i j hij => (hd hij).preimage (atHeight z)) (fun i => P.sectionAt_subset i z)
   simpa [measureReal_def, hT, ENNReal.toReal_ofReal (mul_nonneg hx hx), pow_two] using h
 
-/-- Inscribed squares on a fixed plane form a packing in the very same planar model
-that defines the two-dimensional deletion threshold. -/
+/-- Choose one inscribed square in each tile on a fixed plane. -/
+def inscribedSquares (P : Packing ι x)
+    (hd : Pairwise fun i j => Disjoint (P.tile i).closedTile (P.tile j).closedTile)
+    (z : ℝ) (h : ∀ i, (P.tile i).containsSquareAt z) : SquarePacking.Packing ι x x := by
+  classical
+  choose tile ht using h
+  exact ⟨tile, fun i => (ht i).trans (P.sectionAt_subset i z), fun i j hij =>
+    ((hd hij).preimage (atHeight z)).mono
+      ((tile i).openTile_subset_closedTile.trans (ht i))
+      ((tile j).openTile_subset_closedTile.trans (ht j))⟩
+
 theorem card_le_planar_strictPackingNumber [Fintype ι] {k : ℕ} (P : Packing ι x)
     (hx : 0 ≤ x) (hxk : x < k)
     (hd : Pairwise fun i j => Disjoint (P.tile i).closedTile (P.tile j).closedTile)
     (z : ℝ) (h : ∀ i, (P.tile i).containsSquareAt z) :
-    Fintype.card ι ≤ SquarePacking.strictPackingNumber k := by
-  choose tile ht using h
-  let squares : SquarePacking.Packing ι x x :=
-    ⟨tile, fun i => (ht i).trans (P.sectionAt_subset i z), fun i j hij =>
-      ((hd hij).preimage (atHeight z)).mono
-        ((tile i).openTile_subset_closedTile.trans (ht i))
-        ((tile j).openTile_subset_closedTile.trans (ht j))⟩
-  exact squares.card_le_strictPackingNumber hx hxk
+    Fintype.card ι ≤ SquarePacking.strictPackingNumber k :=
+  (P.inscribedSquares hd z h).card_le_strictPackingNumber hx hxk
 
 theorem sum_centralScore_lt [Fintype ι] {k : ℕ} (hk : 2 ≤ k)
     (P : Packing ι x) (hx : 0 ≤ x) (hxk : x < k)

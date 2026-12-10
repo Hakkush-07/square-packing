@@ -22,20 +22,20 @@ open Set MeasureTheory
 namespace SquarePacking.CubePacking
 
 /-- The remaining score estimates at a wall, with the selected section at distance `7/8`. -/
-structure BoundaryEstimates (q : UnitCube) (k : ℕ) (z : ℝ) : Prop where
+structure BoundaryEstimates (q : UnitCube) (k : ℕ) (z : ℝ) (η : ℝ := 1 / 3) : Prop where
   half_le : 1 / 2 ≤ q.centralScore k
-  square_or_score : q.containsSquareAt z ∨ 5 / 6 ≤ q.centralScore k
+  square_or_score : q.containsSquareAt z ∨ 1 / 2 + η ≤ q.centralScore k
 
 /-- The geometric hypotheses of the transfer for a single side length. -/
-structure LocalEstimates (k : ℕ) : Prop where
+structure LocalEstimates (k : ℕ) (η : ℝ := 1 / 3) : Prop where
   central (q : UnitCube) (h : q.closedTile ⊆ container k)
     (hl : 1 ≤ q.center 2) (hu : q.center 2 ≤ (k : ℝ) - 1) : 1 ≤ q.centralScore k
   lower (q : UnitCube) (h : q.closedTile ⊆ container k)
-    (hl : q.center 2 < 1) : BoundaryEstimates q k (7 / 8)
+    (hl : q.center 2 < 1) : BoundaryEstimates q k (7 / 8) η
 
-theorem LocalEstimates.upper {k : ℕ} (H : LocalEstimates k) (q : UnitCube)
+theorem LocalEstimates.upper {k : ℕ} {η : ℝ} (H : LocalEstimates k η) (q : UnitCube)
     (h : q.closedTile ⊆ container k) (hu : (k : ℝ) - 1 < q.center 2) :
-    BoundaryEstimates q k (k - 7 / 8 : ℝ) := by
+    BoundaryEstimates q k (k - 7 / 8 : ℝ) η := by
   have hc : (q.reflect k).center 2 < 1 := by change (k : ℝ) - q.center 2 < 1; linarith
   obtain ⟨hs, hcases⟩ := H.lower (q.reflect k) (q.reflect_contained h) hc
   rw [q.centralScore_reflect] at hs hcases
@@ -76,7 +76,8 @@ theorem BoundaryDichotomy.localEstimates (H : BoundaryDichotomy) {k : ℕ} (hk :
     have hf (p : Point3) (hp : p ∈ q.closedTile) : 0 ≤ p 2 := (h hp).1 2
     constructor <;> rw [q.centralScore_eq_boundaryScore hk hc]
     · exact q.half_le_boundaryScore hf hc.le
-    · exact H.atWall q hf hc
+    · convert H.atWall q hf hc using 2
+      norm_num
 
 private theorem boundary_counts {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ}
     (P : Packing ι x) (hx : 0 ≤ x) (hxk : x < k)
@@ -111,13 +112,13 @@ private theorem boundary_counts {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ}
     linarith
   · exact_mod_cast (show g.card ≤ SquarePacking.strictPackingNumber k by simpa using hg)
 
-/-- Every separated packing in a smaller box satisfies the strict deficit inequality.
-The coefficients arise by charging six units to a central cube, three to a boundary
-cube containing a square, and five to every other boundary cube. -/
-theorem Packing.strict_count_bound {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ} (hk : 3 ≤ k)
-    (H : LocalEstimates k) (P : Packing ι x) (hx : 0 ≤ x) (hxk : x < k)
+/-- A boundary tile without a unit square pays an additional score `η`.
+Counting both boundary layers transfers twice that gain to the strict deficit. -/
+theorem Packing.strict_count_bound_of_penalty {ι : Type*} [Fintype ι] {x η : ℝ} {k : ℕ}
+    (hk : 3 ≤ k) (hη : 0 ≤ η) (hη' : η ≤ 1 / 2) (H : LocalEstimates k η)
+    (P : Packing ι x) (hx : 0 ≤ x) (hxk : x < k)
     (hd : Pairwise fun i j => Disjoint (P.tile i).closedTile (P.tile j).closedTile) :
-    3 * Fintype.card ι + 2 * SquarePacking.packingDeficiency k + 1 < 3 * k ^ 3 := by
+    1 + 2 * η * SquarePacking.cStar k < (k : ℝ) ^ 3 - Fintype.card ι := by
   classical
   let low (i : ι) := (P.tile i).center 2 < 1
   let high (i : ι) := (k : ℝ) - 1 < (P.tile i).center 2
@@ -132,9 +133,9 @@ theorem Packing.strict_count_bound {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ}
   obtain ⟨hU, hJ⟩ := boundary_counts P hx hxk hd high w
     (fun i hi => (P.tile i).one_le_upper_section_area (hbox i) (le_of_lt hi))
   have hkr : (3 : ℝ) ≤ k := by exact_mod_cast hk
-  have charge (i : ι) : (6 : ℝ) ≤ 6 * (P.tile i).centralScore k +
-      ((if low i then 1 else 0) + (if high i then 1 else 0)) +
-      2 * ((if low i ∧ (P.tile i).containsSquareAt z then 1 else 0) +
+  have charge (i : ι) : (1 : ℝ) ≤ (P.tile i).centralScore k +
+      (1 / 2 - η) * ((if low i then 1 else 0) + (if high i then 1 else 0)) +
+      η * ((if low i ∧ (P.tile i).containsSquareAt z then 1 else 0) +
         (if high i ∧ (P.tile i).containsSquareAt w then 1 else 0)) := by
     by_cases l : low i
     · have u : ¬ high i := by dsimp [high, low] at *; linarith
@@ -156,8 +157,41 @@ theorem Packing.strict_count_bound {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ}
   have hD : (SquarePacking.packingDeficiency k : ℝ) + SquarePacking.strictPackingNumber k =
       (k : ℝ) ^ 2 := by
     exact_mod_cast Nat.sub_add_cancel (SquarePacking.strictPackingNumber_le_sq k)
-  exact_mod_cast (show (3 : ℝ) * Fintype.card ι + 2 * SquarePacking.packingDeficiency k + 1 <
-    3 * (k : ℝ) ^ 3 by linarith only [hsum, hmass, hL, hU, hG, hJ, hD])
+  rw [SquarePacking.packingDeficiency_eq_cStar_add_one (by omega), Nat.cast_add, Nat.cast_one] at hD
+  have hnear := mul_le_mul_of_nonneg_left (add_le_add hL hU) (sub_nonneg.mpr hη')
+  have hgood := mul_le_mul_of_nonneg_left (add_le_add hG hJ) hη
+  nlinarith only [hsum, hmass, hnear, hgood, congrArg (η * ·) hD]
+
+/-- One deletion still requires the full side for `k ≥ 3`. Only the baseline strip mass
+and the counting planes enter this argument. -/
+theorem minimumSide_cube_sub_one_of_strip {k : ℕ} (hk : 3 ≤ k) :
+    minimumSide (k ^ 3 - 1) = k := by
+  have H : LocalEstimates k 0 := by
+    refine ⟨fun q _ hl hu => q.one_le_centralScore hl hu, ?_⟩
+    intro q h hc
+    have hf (p : Point3) (hp : p ∈ q.closedTile) : 0 ≤ p 2 := (h hp).1 2
+    have hm := q.half_le_boundaryScore hf hc.le
+    rw [← q.centralScore_eq_boundaryScore hk hc] at hm
+    exact ⟨hm, Or.inr (by simpa using hm)⟩
+  obtain ⟨x, ⟨hx, ⟨P⟩⟩, hxk⟩ :=
+    minimumSide_lt_iff.mp (minimumSide_strictPackingNumber (show 0 < k by omega))
+  obtain ⟨_, hy, hyk, Q, hd⟩ := P.exists_closed_disjoint hx hxk
+  have h := Q.strict_count_bound_of_penalty hk le_rfl (by norm_num) H hy hyk hd
+  simp only [mul_zero, zero_mul, add_zero, Fintype.card_fin] at h
+  have hn : strictPackingNumber k + 1 < k ^ 3 := by
+    exact_mod_cast (show (strictPackingNumber k : ℝ) + 1 < (k : ℝ) ^ 3 by linarith)
+  apply (minimumSide_eq_integer_iff (by omega) (Nat.sub_le ..)).mpr
+  omega
+
+/-- At score `5/6` the gain over a boundary square is `1/3`. -/
+theorem Packing.strict_count_bound {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ} (hk : 3 ≤ k)
+    (H : LocalEstimates k) (P : Packing ι x) (hx : 0 ≤ x) (hxk : x < k)
+    (hd : Pairwise fun i j => Disjoint (P.tile i).closedTile (P.tile j).closedTile) :
+    3 * Fintype.card ι + 2 * SquarePacking.packingDeficiency k + 1 < 3 * k ^ 3 := by
+  have h := P.strict_count_bound_of_penalty hk (by norm_num) (by norm_num) H hx hxk hd
+  rw [SquarePacking.packingDeficiency_eq_cStar_add_one (by omega)]
+  exact_mod_cast (show (3 : ℝ) * Fintype.card ι + 2 * (SquarePacking.cStar k + 1 : ℝ) + 1 <
+    3 * (k : ℝ) ^ 3 by linarith)
 
 /-- Proposition 2.1, applied to a packing realizing the largest strict cube count. -/
 theorem strict_deficiency_transfer_of_local {k : ℕ} (hk : 3 ≤ k) (H : LocalEstimates k) :

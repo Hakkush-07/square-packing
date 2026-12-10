@@ -62,8 +62,8 @@ theorem two_thirds_le_midplane_area (q : UnitCube) (hQ : q.closedTile ⊆ contai
   apply q.le_sectionArea_of_band hQ
   intro a b c hc hcb hba hunit hlo hhi
   let x := 1 - q.center 2 + (a + b + c) / 2
-  have htail := SectionArea.midplane_tails_le hc hcb hba hunit
-    (uniformTail_bounds (hc.trans hcb) hc) (x := x)
+  have htail := SectionArea.middle_section_tails hc hcb hba hunit
+    (uniformTail_bounds (hc.trans hcb) hc) (uniformTail_half hc hcb) (x := x)
     (by dsimp [x]; linarith) (by dsimp [x]; linarith)
   linarith [one_le_band_add_tails a b c x]
 

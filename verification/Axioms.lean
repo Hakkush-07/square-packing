@@ -138,3 +138,183 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.minimumSide_cube_sub_three_of_planar
+
+/-- info: 'SquarePacking.CubePacking.uniformTail_half' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.uniformTail_half
+
+/-- info: 'SquarePacking.CubePacking.SectionArea.selected_section_tails' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SectionArea.selected_section_tails
+
+/-- info: 'SquarePacking.CubePacking.SectionArea.middle_section_tails' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SectionArea.middle_section_tails
+
+/-- info: 'SquarePacking.CubePacking.Packing.strict_count_bound_of_penalty' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Packing.strict_count_bound_of_penalty
+
+/-- info: 'SquarePacking.HypercubePacking.nonempty_packing_two_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.nonempty_packing_two_iff
+
+/-- info: 'SquarePacking.HypercubePacking.tendsto_minimumWaste_left_cStar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.tendsto_minimumWaste_left_cStar
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.wall_orientation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.wall_orientation
+
+/-- info: 'SquarePacking.HypercubePacking.SectionProfile.near_central_tail' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.SectionProfile.near_central_tail
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_strip' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_strip
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_middle' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_middle
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_sq_sub_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_sq_sub_one
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_cube_sub_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_cube_sub_one
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_three_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_three_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.exists_faceSection_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.exists_faceSection_le
+
+/-- info: 'SquarePacking.HypercubePacking.orthogonal_fitting' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.orthogonal_fitting
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.exists_inscribed_square_of_two_axes' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.exists_inscribed_square_of_two_axes
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.sum_localWaste_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.sum_localWaste_le
+
+/-- info: 'SquarePacking.HypercubePacking.waste_transfer_of_local_wall_estimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.waste_transfer_of_local_wall_estimates
+
+/-- info: 'SquarePacking.HypercubePacking.deficiency_transfer_of_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.deficiency_transfer_of_waste
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_transfer_of_waste_and_one_deletion' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_transfer_of_waste_and_one_deletion
+
+/-- info: 'SquarePacking.HypercubePacking.SectionProfile.one_le_peak' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.SectionProfile.one_le_peak
+
+/-- info: 'SquarePacking.HypercubePacking.SectionProfile.cap_compensation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.SectionProfile.cap_compensation
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.segment_subset_of_wall_interior' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.segment_subset_of_wall_interior
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.height_variance' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.height_variance
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.map_height_eq_withDensity' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.map_height_eq_withDensity
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.secondMoment_sectionDensity' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.secondMoment_sectionDensity
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.centralScore_one_of_logConcave' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.centralScore_one_of_logConcave
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_sections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_pow_sub_one_of_sections
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_transfer_of_local_estimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_transfer_of_local_estimates
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_two' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_two
+
+/-- info: 'SquarePacking.HypercubePacking.minimumWaste_three_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumWaste_three_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_two_floor_half' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_two_floor_half
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.faceSection_area_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.faceSection_area_le
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.faceSection_area_le_dimension' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.faceSection_area_le_dimension
+
+/-- info: 'SquarePacking.HypercubePacking.localFaceEstimates_of_gaps' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.localFaceEstimates_of_gaps
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.exists_inscribed_square_near_face' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.exists_inscribed_square_near_face
