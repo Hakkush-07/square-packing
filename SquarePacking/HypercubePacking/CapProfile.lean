@@ -80,18 +80,25 @@ theorem shift_mul_le {f : ℝ → ℝ} (hn : ∀ x, 0 ≤ f x) (hm : AntitoneOn 
   · rw [le_antisymm (le_of_not_gt hf) (hn _), zero_mul]
     exact mul_nonneg (hn _) (hn _)
 
-/-- Integrating the ratio inequality compensates a cap by half the section at its base. -/
-theorem cap_compensation {f : ℝ → ℝ} (hf : Integrable f) (hn : ∀ x, 0 ≤ f x)
-    (hm : AntitoneOn f (Ici 0))
-    (hl : ConcaveOn ℝ {x | 0 ≤ x ∧ 0 < f x} (fun x => Real.log (f x)))
+/-- Integrating the shift inequality compensates a cap by half the section at its base. -/
+theorem cap_compensation_of_shift {f : ℝ → ℝ} (hf : Integrable f) (hn : ∀ x, 0 ≤ f x)
+    (shift : ∀ {s v : ℝ}, 0 ≤ s → 0 ≤ v → f (s + v) * f 0 ≤ f s * f v)
     (hpeak : 1 ≤ f 0) (hhalf : ∫ v in Ici 0, f v = 1 / 2) {s : ℝ} (hs : 0 ≤ s) :
     ∫ v in Ici 0, f (s+v) ≤ f s / 2 := by
   have hi : Integrable (fun v => f (s+v)) :=
     ((measurePreserving_add_left volume s).integrable_comp hf.aestronglyMeasurable).mpr hf
   have h := setIntegral_mono_on (hi.integrableOn.mul_const (f 0)) (hf.integrableOn.const_mul (f s))
-    measurableSet_Ici fun v hv => shift_mul_le hn hm hl hs hv
+    measurableSet_Ici fun _ hv => shift hs hv
   rw [integral_mul_const,integral_const_mul,hhalf] at h
   have h₀ : 0 ≤ ∫ v in Ici 0, f (s+v) := integral_nonneg fun _ => hn _
   nlinarith only [h, mul_nonneg h₀ (sub_nonneg.mpr hpeak)]
+
+/-- Cap compensation for a nonincreasing log-concave profile. -/
+theorem cap_compensation {f : ℝ → ℝ} (hf : Integrable f) (hn : ∀ x, 0 ≤ f x)
+    (hm : AntitoneOn f (Ici 0))
+    (hl : ConcaveOn ℝ {x | 0 ≤ x ∧ 0 < f x} (fun x => Real.log (f x)))
+    (hpeak : 1 ≤ f 0) (hhalf : ∫ v in Ici 0, f v = 1 / 2) {s : ℝ} (hs : 0 ≤ s) :
+    ∫ v in Ici 0, f (s+v) ≤ f s / 2 :=
+  cap_compensation_of_shift hf hn (fun hs hv => shift_mul_le hn hm hl hs hv) hpeak hhalf hs
 
 end SquarePacking.HypercubePacking.SectionProfile

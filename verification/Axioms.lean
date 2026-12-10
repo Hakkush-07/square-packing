@@ -343,3 +343,123 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.HypercubePacking.UnitCube.exists_inscribed_square_near_face
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_pow_sub_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_pow_sub_one
+
+/-- info: 'SquarePacking.HypercubePacking.stripEstimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.stripEstimates
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_two_pow_sub_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_two_pow_sub_one
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.one_le_boundary_section' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.one_le_boundary_section
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.primitive_le_half_boundary' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.primitive_le_half_boundary
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.one_le_nearCentral' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.one_le_nearCentral
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.cap_le_half_section' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.cap_le_half_section
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.normal_mul_sectionArea' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.normal_mul_sectionArea
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_transfer_of_minimumWaste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_transfer_of_minimumWaste
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_transfer_of_local_wall_estimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_transfer_of_local_wall_estimates
+
+/-- info: 'SquarePacking.HypercubePacking.minimumWaste_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumWaste_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.deficiency_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.deficiency_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.exists_localFaceEstimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.exists_localFaceEstimates
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.fit_of_wall_heights' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.fit_of_wall_heights
+
+/-- info: 'SquarePacking.HypercubePacking.uniform_local_wall_gap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.uniform_local_wall_gap
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.wallHeight_le_localWaste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.wallHeight_le_localWaste
+
+/-- info: 'SquarePacking.HypercubePacking.UnitCube.middle_section_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.UnitCube.middle_section_lower
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_two_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_two_lower
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_two_ceil' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_two_ceil
+
+/-- info: 'SquarePacking.HypercubePacking.halfInteger_three_fifths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.halfInteger_three_fifths
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_three_eighths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_three_eighths
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_growth_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_growth_transfer
+
+/-- info: 'SquarePacking.HypercubePacking.minimumSide_pow_sub_eventually' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumSide_pow_sub_eventually

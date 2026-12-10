@@ -21,7 +21,7 @@ namespace SquarePacking.HypercubePacking.SectionProfile
 def outsideFraction (a p r : ℝ) : ℝ :=
   if r ≤ p then 0 else if r ≤ a - p then (1 - p/r) / 2 else 1 - a/(2*r)
 
-private theorem small_width_majorant {a p r : ℝ} (ha : 0 < a) (hp : a / 4 ≤ p) :
+theorem small_width_majorant {a p r : ℝ} (ha : 0 < a) (hp : a / 4 ≤ p) :
     outsideFraction a p r ≤ 1 / 4 + r ^ 2 / (4 * a ^ 2) := by
   unfold outsideFraction
   split_ifs with h h'
@@ -40,7 +40,7 @@ private theorem small_width_majorant {a p r : ℝ} (ha : 0 < a) (hp : a / 4 ≤ 
     field_simp
     nlinarith only [mul_nonneg (sq_nonneg (r-a)) (show 0 ≤ r+2*a by linarith)]
 
-private theorem large_width_majorant {a p r : ℝ} (ha : 2 / 3 ≤ a) (hp : 5 / 24 ≤ p) :
+theorem large_width_majorant {a p r : ℝ} (ha : 2 / 3 ≤ a) (hp : 5 / 24 ≤ p) :
     outsideFraction a p r ≤ 2 * r ^ 2 := by
   unfold outsideFraction
   split_ifs with h h'

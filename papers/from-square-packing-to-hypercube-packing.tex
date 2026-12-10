@@ -569,11 +569,14 @@ The first two assertions follow from Corollary~\ref{cor:offset} and the last one
 Several natural questions remain. Can the dimension-dependent constant in \eqref{eq:waste} be made effective and large enough to yield further finite exact values? Can the coefficient $2/3$ in the three-dimensional transfer be improved or obtained without a finite certificate? Is there a corresponding comparison of $W_d$ and $W_m$ for $d>m>2$? The proof of Theorem~\ref{thm:waste} relies on the two-direction fitting lemma, so a transfer directly between higher dimensions would need additional geometric ideas. Finally, the present lower bounds do not determine the optimal growth rates in higher dimensions; constructing packings that approach the lower bounds is a separate problem.
 
 \section*{Formalization}
-Lean verifies the one-deletion theorem and both transfers in dimensions two and three.
-In every dimension it verifies the left limit of wasted volume, the strip count,
-the choice of a planar slice, and the deduction of Corollary~\ref{cor:offset}
-from the two main theorems. The general single-tile section estimates and the
-local wall-gap estimates remain to be formalized. \cite{Repo}
+Lean verifies Theorems~\ref{thm:one} and~\ref{thm:waste}, the side-two
+bound in Proposition~\ref{prop:two}, and the deletion offset in
+Corollary~\ref{cor:offset} for every integer dimension $d\ge2$.
+In the formal proof of the waste transfer, a rectangular slab of unused
+volume beneath a nearly seated facet bounds its height. For the other
+tiles meeting the slice, compactness gives a uniform positive lower bound
+on the unused volume near a wall. The repository also verifies the explicit
+cubic coefficient in~\eqref{eq:main} \cite{Repo}.
 
 \section*{Acknowledgments}
 ChatGPT assisted in developing and explaining the mathematical arguments.

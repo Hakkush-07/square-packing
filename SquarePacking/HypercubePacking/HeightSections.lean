@@ -142,7 +142,7 @@ theorem secondMoment_sectionDensity :
 /-- The real volume of a section at signed displacement from the center. -/
 abbrev sectionArea (s : ℝ) : ℝ := (q.sectionDensity s).toReal
 
-private theorem integrable_sectionArea : Integrable q.sectionArea := by
+theorem integrable_sectionArea : Integrable q.sectionArea := by
   by_contra h
   have hmass := q.integral_sectionDensity
   rw [integral_undef h] at hmass
@@ -161,11 +161,9 @@ theorem volumeReal_height_mem {S : Set ℝ} (hS : MeasurableSet S) :
     (ae_restrict_of_ae q.sectionDensity_ae_finite)]
   exact h
 
-/-- The cap bound for the actual tile follows from the shape of its own
-section profile. Normalization, symmetry and its moment are supplied by the tile. -/
-theorem cap_le_of_logConcave (hm : AntitoneOn q.sectionArea (Ici 0))
-    (hl : ConcaveOn ℝ {s | 0 ≤ s ∧ 0 < q.sectionArea s} (fun s => Real.log (q.sectionArea s)))
-    {s : ℝ} (hs : 0 ≤ s) : ∫ v in Ici 0, q.sectionArea (s + v) ≤ q.sectionArea s / 2 := by
+/-- The variance and total mass force a unimodal section profile to peak at one or higher. -/
+theorem one_le_sectionArea_zero_of_antitone (hm : AntitoneOn q.sectionArea (Ici 0)) :
+    1 ≤ q.sectionArea 0 := by
   have h₂ : Integrable (fun v => v ^ 2 * (q.sectionDensity v).toReal) := by
     by_contra h
     have := q.secondMoment_sectionDensity
@@ -176,18 +174,21 @@ theorem cap_le_of_logConcave (hm : AntitoneOn q.sectionArea (Ici 0))
     · exact hm le_rfl hv hv
     · simpa only [sectionArea, q.sectionDensity_neg] using
         hm le_rfl (neg_nonneg.mpr hv) (neg_nonneg.mpr hv)
-  have hpeak := SectionProfile.one_le_peak q.integrable_sectionArea h₂
+  exact SectionProfile.one_le_peak q.integrable_sectionArea h₂
     (fun _ => ENNReal.toReal_nonneg) hmax
     q.integral_sectionDensity q.secondMoment_sectionDensity
-  exact SectionProfile.cap_compensation q.integrable_sectionArea
-    (fun _ => ENNReal.toReal_nonneg) hm hl hpeak q.integral_sectionDensity_half hs
 
-/-- A central tile pays its whole unit in the strip count once its section
-profile is known to be log-concave and decreasing away from the center. -/
-theorem centralScore_one_of_logConcave {k : ℕ} (hlow : 1 ≤ q.center 0)
+/-- Cap compensation for a tile from its profile's monotonicity and log-concavity. -/
+theorem cap_le_of_logConcave (hm : AntitoneOn q.sectionArea (Ici 0))
+    (hl : ConcaveOn ℝ {s | 0 ≤ s ∧ 0 < q.sectionArea s} (fun s => Real.log (q.sectionArea s)))
+    {s : ℝ} (hs : 0 ≤ s) : ∫ v in Ici 0, q.sectionArea (s + v) ≤ q.sectionArea s / 2 :=
+  SectionProfile.cap_compensation q.integrable_sectionArea (fun _ => ENNReal.toReal_nonneg)
+    hm hl (q.one_le_sectionArea_zero_of_antitone hm) q.integral_sectionDensity_half hs
+
+/-- Each cap compensated by its base section gives the full central strip score. -/
+theorem centralScore_one_of_cap {k : ℕ} (hlow : 1 ≤ q.center 0)
     (hhigh : q.center 0 ≤ (k : ℝ) - 1)
-    (hm : AntitoneOn q.sectionArea (Ici 0))
-    (hl : ConcaveOn ℝ {s | 0 ≤ s ∧ 0 < q.sectionArea s} (fun s => Real.log (q.sectionArea s))) :
+    (cap : ∀ {s : ℝ}, 0 ≤ s → ∫ v in Ici 0, q.sectionArea (s + v) ≤ q.sectionArea s / 2) :
     1 ≤ q.centralScore k := by
   let a := 1 - q.center 0
   let b := (k : ℝ) - 1 - q.center 0
@@ -199,7 +200,7 @@ theorem centralScore_one_of_logConcave {k : ℕ} (hlow : 1 ≤ q.center 0)
     have he : (fun u : ℝ => s + u) ⁻¹' Ici s = Ici 0 := by ext u; simp
     rw [he, integral_Ici_eq_integral_Ioi] at h
     rw [← integral_Ici_eq_integral_Ioi, ← h, ← integral_Ici_eq_integral_Ioi]
-    exact q.cap_le_of_logConcave hm hl hs
+    exact cap hs
   have hneg (v : ℝ) : q.sectionArea (-v) = q.sectionArea v :=
     congrArg ENNReal.toReal (q.sectionDensity_neg v)
   have hlcap := upper (-a) (neg_nonneg.mpr ha)
@@ -227,5 +228,13 @@ theorem centralScore_one_of_logConcave {k : ℕ} (hlow : 1 ≤ q.center 0)
   rw [harea] at hlcap hucap
   unfold centralScore
   linarith only [hwhole, hsplit, hlcap, hucap, hslab]
+
+/-- Central strip score from the log-concavity criterion. -/
+theorem centralScore_one_of_logConcave {k : ℕ} (hlow : 1 ≤ q.center 0)
+    (hhigh : q.center 0 ≤ (k : ℝ) - 1)
+    (hm : AntitoneOn q.sectionArea (Ici 0))
+    (hl : ConcaveOn ℝ {s | 0 ≤ s ∧ 0 < q.sectionArea s} (fun s => Real.log (q.sectionArea s))) :
+    1 ≤ q.centralScore k :=
+  q.centralScore_one_of_cap hlow hhigh (q.cap_le_of_logConcave hm hl)
 
 end SquarePacking.HypercubePacking.UnitCube

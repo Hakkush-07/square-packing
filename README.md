@@ -100,9 +100,9 @@ Let $s_d(N)$ be the least side of a $d$-cube that contains $N$ unit $d$-cubes wi
 
 The paper also compares the wasted volume $W_d(x)=x^d-M_d(x)$ with the planar wasted area $W_2(x)$ by extracting unit squares from a slice near a square face of the container. This carries the planar $k^{3/5}$ lower bound at half-integers to every fixed dimension $d\ge2$. As $x$ approaches a positive integer $k$ from below, $W_d(x)$ tends to $c_d^{\ast}(k)+1$, the fewest deletions that permit a smaller side. Taking this limit and using the one-deletion theorem gives the bound on $c_d^{\ast}(k)$ in the table below.
 
-The paper proves all three results for every $d\ge2$. Lean verifies them in dimensions two and three.
+Lean verifies all three results for every integer dimension $d\ge2$, including the local wall estimates used to compare wasted volume. [Half-integer lower bound in arbitrary dimension](SquarePacking/HypercubePacking.lean#L147)
 
-[Paper](papers/from-square-packing-to-hypercube-packing.pdf) · [LaTeX source](papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](SquarePacking/HypercubePacking.lean) · [Theorem statements and proof status](#theorems)
+[Paper](papers/from-square-packing-to-hypercube-packing.pdf) · [LaTeX source](papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](SquarePacking/HypercubePacking.lean)
 
 ## Theorems
 
@@ -124,9 +124,9 @@ The public theorems are in `SquarePacking.WastedSpace`, `SquarePacking.Deficienc
 | For every integer $k\ge2$, $c_3^{\ast}(k)\ge\lfloor(2c_2^{\ast}(k)+3)/3\rfloor$. | [cStar_transfer](SquarePacking/CubePacking.lean#L29) |
 | For all sufficiently large $k$, $c_3^{\ast}(k)\ge c k^{3/8}$ for one absolute $c>0$. | [cStar_three_eighths](SquarePacking/CubePacking.lean#L46) |
 | For $k\ge3$, $s(k^2-3)=k$ implies $s_3(k^3-3)=k$. | [minimumSide_cube_sub_three_of_planar](SquarePacking/CubePacking.lean#L64) |
-| $s_d(k^d-1)=k$ for all integers $d,k\ge2$. | [Planar proof](SquarePacking/HypercubePacking.lean#L28) · [Cubic proof](SquarePacking/HypercubePacking.lean#L34) · [General deduction assuming single-tile section bounds](SquarePacking/HypercubePacking.lean#L63) |
-| For each integer $d\ge2$, there is a $C_d>0$ such that $W_d(x)\ge C_d W_2(x)$ for every real $x\ge1$. One may take $C_2=1$ and $C_3=1/3$. | [Planar identity](SquarePacking/HypercubePacking/Plane.lean#L138) · [Cubic bound](SquarePacking/HypercubePacking.lean#L51) · [General deduction assuming local wall estimates](SquarePacking/HypercubePacking/FaceTransfer.lean#L176) |
-| For each integer $d\ge2$, there is an $a_d>0$ such that $c_d^{\ast}(k)\ge 1+\lfloor a_d c_2^{\ast}(k)\rfloor$ for every integer $k\ge2$. One may take $a_d=C_d/2$ in every dimension and $a_3=2/3$ in dimension three. | [Planar bound](SquarePacking/HypercubePacking.lean#L57) · [Cubic bound](SquarePacking/HypercubePacking.lean#L43) · [General deduction from waste transfer and one deletion](SquarePacking/HypercubePacking/Transfer.lean#L30) |
+| $s_d(k^d-1)=k$ for all integers $d,k\ge2$. | [minimumSide_pow_sub_one](SquarePacking/HypercubePacking/OneDeletion.lean#L100) · [Stronger side-two bound](SquarePacking/HypercubePacking/MiddleSection.lean#L179) |
+| For each integer $d\ge2$, there is a $C_d>0$ such that $W_d(x)\ge C_d W_2(x)$ for every real $x\ge1$. One may take $C_2=1$ and $C_3=1/3$. | [minimumWaste_transfer](SquarePacking/HypercubePacking.lean#L116) · [Planar identity](SquarePacking/HypercubePacking/Plane.lean#L138) · [Cubic coefficient](SquarePacking/HypercubePacking.lean#L53) |
+| For each integer $d\ge2$, there is an $a_d>0$ such that $c_d^{\ast}(k)\ge 1+\lfloor a_d c_2^{\ast}(k)\rfloor$ for every integer $k\ge2$. One may take $a_d=C_d/2$ in every dimension and $a_3=2/3$ in dimension three. | [cStar_transfer](SquarePacking/HypercubePacking.lean#L139) · [The choice of coefficient](SquarePacking/HypercubePacking.lean#L76) · [Cubic coefficient](SquarePacking/HypercubePacking.lean#L45) |
 | For all integers $d,k\ge1$, $\lim_{x\uparrow k}W_d(x)=c_d^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/HypercubePacking/Deficiency.lean#L141) |
 
 ## Papers and citations
