@@ -53,7 +53,8 @@ namespace Packing
 
 /-- The unsmoothed angular field, zero on gaps. The axis-aligned exterior grid
 also has zero angular flux in this direction. -/
-def angularComponent {n : ℕ} {s : ℝ} (P : Packing 3 (Fin n) s) (j : Fin 3) (x : Point 3) : ℝ :=
+@[expose] def angularComponent {n : ℕ} {s : ℝ} (P : Packing 3 (Fin n) s) (j : Fin 3)
+    (x : Point 3) : ℝ :=
   ∑ i, (P.tile i).openTile.indicator (fun _ => (P.tile i).faceFlux (UnitCube.angularWeight 0) j) x
 
 private theorem angular_integrable {n : ℕ} {s : ℝ} (P : Packing 3 (Fin n) s) (j : Fin 3) :

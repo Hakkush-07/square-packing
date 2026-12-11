@@ -66,7 +66,7 @@ theorem det_normalTensor (q : UnitCube 3) (w : Euclidean 3 → ℝ) :
     _ = (q.normalMatrix.det * q.normalMatrix.det) * ∏ j, w (q.faceNormal j) := by ring
     _ = _ := by rw [h, one_mul]
 
-private theorem vanishes_off_axis (q : UnitCube 3) {a j : Fin 3}
+theorem vanishes_off_axis (q : UnitCube 3) {a j : Fin 3}
     (h : |q.heightRow a j| = 1) :
     (∀ i ≠ a, q.heightRow i j = 0) ∧ (∀ l ≠ j, q.heightRow a l = 0) := by
   have hsq : q.heightRow a j ^ 2 = 1 := by rw [← sq_abs, h]; norm_num

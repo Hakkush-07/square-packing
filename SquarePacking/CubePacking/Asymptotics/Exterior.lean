@@ -167,6 +167,15 @@ private theorem closedTile_avoids_interior (c : Cell) (L : ℝ) {p : Point 3}
     norm_num at hc
     linarith [(abs_le.mp hc).1]
 
+/-- The interior of an exterior cell is disjoint from each tile of the packing. -/
+theorem Cell.disjoint_interior_tile {n : ℕ} {L : ℝ} (c : Cell) (P : Packing 3 (Fin n) L)
+    (i : Fin n) : Disjoint (P.tile i).openTile (c.tile L).openTile := by
+  have hi := interior_mono (P.contained i)
+  rw [(P.tile i).interior_closedTile, container, ← pi_univ_Icc, interior_pi_set finite_univ] at hi
+  simp only [interior_Icc] at hi
+  exact Set.disjoint_left.mpr fun x hx hc =>
+    closedTile_avoids_interior c L ((c.tile L).openTile_subset_closedTile hc) (hi hx)
+
 /-- Adding all exterior cubes to any finite packing leaves exactly its original
 uncovered volume in the whole of three-dimensional space. -/
 theorem volumeReal_extended_uncovered {L : ℝ} (hL : 0 ≤ L) {n : ℕ} (P : Packing 3 (Fin n) L) :

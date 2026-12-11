@@ -768,3 +768,97 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.HypercubePacking.cStar_ratio_three_fifths_of_local_conservation
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.classify_packing_junction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.classify_packing_junction
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.testFlux_eq_zero_of_zero_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.testFlux_eq_zero_of_zero_waste
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.uniform_testFlux_of_small_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.uniform_testFlux_of_small_waste
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq_testFlux' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq_testFlux
+
+/-- info: 'SquarePacking.HypercubePacking.small_angular_divergence_of_small_local_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.small_angular_divergence_of_small_local_waste
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.face_matching_at_contact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.face_matching_at_contact
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.local_conservation_at_face_contact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.local_conservation_at_face_contact
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.octant_tilt_product_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.octant_tilt_product_le
+/-- info: 'SquarePacking.HypercubePacking.Junction.volume_swept_face_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.volume_swept_face_le
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.volume_exposed_heights_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.volume_exposed_heights_le
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.opposing_faces_at_relative_interiors' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.opposing_faces_at_relative_interiors
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.SeparatingPlane.contactGraph_connected' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.SeparatingPlane.contactGraph_connected
+
+/-- info: 'SquarePacking.HypercubePacking.Junction.SeparatingPlane.separating_normals_at_contacts' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Junction.SeparatingPlane.separating_normals_at_contacts
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.chord_count_in_direction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.chord_count_in_direction
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.waste_of_common_axis' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.waste_of_common_axis
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.halfInteger_waste_of_common_axis' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.halfInteger_waste_of_common_axis
+
+/-- info: 'SquarePacking.HypercubePacking.Packing.strict_count_of_common_axis' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.Packing.strict_count_of_common_axis
+
+/-- info: 'SquarePacking.HypercubePacking.small_ratioKernel_divergence' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.small_ratioKernel_divergence
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_ratio_of_linear_window' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_ratio_of_linear_window

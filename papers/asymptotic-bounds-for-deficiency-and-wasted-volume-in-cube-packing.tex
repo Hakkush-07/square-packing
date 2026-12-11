@@ -529,6 +529,8 @@ This is the desired three-dimensional counting inequality. To see the exponent, 
 The coefficients of the last two terms are respectively $A^{5/2}$ and $A^{7/4}$. Choosing $A$ smaller than a sufficiently small absolute constant makes these two terms together smaller than the left side after including the implicit constant. The first three terms are of strictly smaller order for such bounded $A$. Thus for sufficiently large $k$, $D\le A k^{13/12}$ is impossible. We have proved $D\gtrsim k^{13/12}$ for every strict compression. Applying this to the smallest possible deletion count $D=c_3^*(k)+1$ and reducing the constant proves Theorem~\ref{thm:def}. \qed
 
 \section{Locally axial packings}\label{sec:axial}
+If every cube has an edge parallel to one fixed container axis, almost every line in that direction meets the tiles in disjoint unit intervals. At most $\lfloor L\rfloor$ such intervals fit on a line of length $L$. Integrating over the perpendicular square gives $N\le \lfloor L\rfloor L^2$. At a half-integer side the waste is at least $L^2/2$, and fitting below an integer $k$ requires at least $k^2$ deletions.
+
 \begin{proposition}[Mixed locally axial packings]\label{prop:axial}
 Suppose every cube of a packing strictly below side $k$ has at least one intrinsic axis parallel to a container axis. The choice of that axis may differ between cubes. Then $D=k^3-N\gtrsim k^{7/6}$.
 \end{proposition}
@@ -587,10 +589,14 @@ Theorems~\ref{thm:def} and~\ref{thm:waste} concern different regimes. Just below
 
 The gap between the lower and upper exponents for half-integer waste is $8/5-3/2=1/10$. What is the order of growth of $W_3(k+1/2)$? For cubic deficiency the corresponding exponents are $13/12$ and $11/8$. It would also be interesting to establish an analogue of Theorem~\ref{thm:conservation} in dimension four and higher. The junction classification and the estimates for rotations about coordinate axes use the geometry of three-dimensional orthogonal frames.
 
-\paragraph{Acknowledgment and draft status.}
-ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel’s formalization of Ryu’s planar construction. Lean also verifies the complete-chord projection formula~\eqref{eq:J}, the count on selected lines~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}. It deduces divergence of the cubic-to-planar deficiency ratio from local conservation for one angular weight, and the lower exponents from the stated phase and energy estimates. The geometric proof of local conservation, including Lemma~\ref{lem:mixed}, and the compensated-integrability argument for the selected-line estimates still await formalization. The new analytic lower bounds are presented for independent review.
-
 \clearpage
+\paragraph{Acknowledgment and draft status.}
+ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel's formalization of Ryu's planar construction. It also verifies the common-axis count in Section~\ref{sec:axial}, the complete-chord projection formula~\eqref{eq:J}, the selected-line count~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}.
+
+For the local conservation argument, Lean proves the junction classification (Lemma~\ref{lem:junction}) and exact cancellation on a tiled neighborhood. For a fixed smoothing kernel the angular divergence tends uniformly to zero with the local waste, including at container walls. At an interior contact of two faces, the normal mismatch and the tested flux are each bounded linearly by the nearby waste. Lean also verifies the area cost of an exposed gap in a mixed slice and the connectedness of the transverse contact graph for two distinct frames.
+
+The formal deduction of ratio divergence still assumes a linear conservation estimate at all junctions. Its proof requires the remaining single-frame and two-frame arguments in Section~\ref{sec:conservation}, including the full mixed-slice estimate (Lemma~\ref{lem:mixed}). The stronger lower exponents also use phase transport and compensated integrability. The new analytic lower bounds are presented for independent review.
+
 \begin{thebibliography}{9}
 \bibitem{bui}
 H.~D. Bui, \emph{Square packing with $O(x^{0.6})$ wasted area}, preprint, 2025, revised 2026. \href{https://arxiv.org/abs/2508.04603v2}{arXiv:2508.04603v2}.

@@ -13,7 +13,7 @@ open MeasureTheory Set
 
 namespace SquarePacking.HypercubePacking
 
-private theorem integral_affine_symmetric (b u r : ℝ) :
+theorem integral_affine_symmetric (b u r : ℝ) :
     (∫ x in -r..r, b + u * x) = 2 * r * b := by
   have hi : IntervalIntegrable (fun x : ℝ => u * x) volume (-r) r :=
     (continuous_const.mul continuous_id).intervalIntegrable ..

@@ -64,8 +64,8 @@ theorem openTile_inWallChart (q : UnitCube (m + 1)) (i : Fin (m + 1)) (o : Point
     (q.inWallChart i o).openTile = wallChart i o ⁻¹' q.openTile := by
   ext p; simp [mem_openTile, q.coord_inWallChart]
 
-theorem wallHeight_inWallChart (q : UnitCube (m + 1)) (i j : Fin (m + 1)) (o : Point (m + 1))
-    (ho : o i = 0) : (q.inWallChart i o).wallHeight 0 j = q.wallHeight i j := by
+theorem heightRow_zero_inWallChart (q : UnitCube (m + 1)) (i : Fin (m + 1)) (o : Point (m + 1)) :
+    (q.inWallChart i o).heightRow 0 = q.heightRow i := by
   have he : (fun k : Fin (m + 1) => (Pi.single 0 (1:ℝ) : Point (m + 1)) (Equiv.swap 0 i k)) =
       Pi.single i 1 := by
     funext k
@@ -73,9 +73,12 @@ theorem wallHeight_inWallChart (q : UnitCube (m + 1)) (i j : Fin (m + 1)) (o : P
       exact ⟨fun h => (Equiv.swap 0 i).injective (h.trans (Equiv.swap_apply_right 0 i).symm),
         fun h => h ▸ Equiv.swap_apply_right 0 i⟩
     simp [Pi.single_apply,hh]
-  have h : (q.inWallChart i o).heightRow 0 = q.heightRow i := by
-    rw [heightRow,q.frame_inWallChart,he]; rfl
-  simp only [wallHeight,h]
+  rw [heightRow, q.frame_inWallChart, he]
+  rfl
+
+theorem wallHeight_inWallChart (q : UnitCube (m + 1)) (i j : Fin (m + 1)) (o : Point (m + 1))
+    (ho : o i = 0) : (q.inWallChart i o).wallHeight 0 j = q.wallHeight i j := by
+  simp only [wallHeight, heightRow_zero_inWallChart]
   simp [inWallChart,ho]
 
 theorem abs_displacement_le {q : UnitCube d} {p : Point d} (hp : p ∈ q.closedTile) (k : Fin d) :
