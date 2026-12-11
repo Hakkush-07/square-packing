@@ -2,7 +2,10 @@
 set -euo pipefail
 
 # Use the pinned leanchecker's exact-module routine in a fresh process for each file.
-find SquarePacking.lean SquarePacking -type f -name '*.lean' | LC_ALL=C sort |
+{
+  find SquarePacking.lean SquarePacking -type f -name '*.lean'
+  (cd vendor/evand && find Sqpack -type f -name '*.lean')
+} | LC_ALL=C sort |
   while IFS= read -r source_file; do
     module_name=${source_file%.lean}
     module_name=${module_name//\//.}

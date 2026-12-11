@@ -72,6 +72,8 @@ The $4\times4$ square has total mass $8+4+3=15$. If 15 unit squares fit in a sma
 
 Here $c_d^{\ast}(k)+1$ is the fewest deletions that let a grid of $k^d$ unit hypercubes fit in a smaller box. Two finite inequalities compare the cubic and planar thresholds and give the asymptotic factor $39/28$ above. At side three a direct geometric proof gives $s_3(22)=3$. Even after five deletions, the remaining cubes still need the full side. In every dimension $d\ge2$, deleting just one tile still requires the full side length $k$. [Higher-dimensional results, animation and Lean proofs](docs/higher-dimensional-packing.md)
 
+A working manuscript gives an argument that the ratio $c_3^{\ast}(k)/c_2^{\ast}(k)$ tends to infinity and bounds half-integer cubic waste between $k^{3/2}$ and $k^{8/5}$ up to constant factors. Lean verifies the finite shell inequalities and $c_3^{\ast}(k)=O(k^{7/5})$, using Ryu’s planar staircase construction as formalized by Evan Daniel. The analytic inputs for the new lower exponents remain open in the formalization. [Cubic asymptotic bounds and manuscript](docs/higher-dimensional-packing.md#asymptotic-bounds-in-three-dimensions)
+
 ## Theorems
 
 ```lean
@@ -94,7 +96,7 @@ The higher-dimensional theorem tables cover [cubes in three dimensions](docs/hig
 
 ## Papers and citations
 
-The BibTeX keys are `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the planar deletion threshold, `karakus2026stripmeasure` for the strip measure, `karakus2026cubetransfer` for the $2/3$ cube transfer, `karakus2026hypercubetransfer` for the arbitrary-dimensional results, and `karakus2026twentytwocubes` for the 22-cube theorem. [BibTeX for the papers](papers/citations.bib)
+The planar papers use the BibTeX keys `karakus2026halfunit` for half-integer waste, `karakus2026shrinking` for the deletion threshold, and `karakus2026stripmeasure` for the strip measure. The higher-dimensional papers use `karakus2026cubetransfer` for the $2/3$ cube transfer, `karakus2026hypercubetransfer` for the arbitrary-dimensional results, `karakus2026twentytwocubes` for the 22-cube theorem, and `karakus2026cubeasymptotics` for cubic deficiency and wasted volume. [BibTeX for the papers](papers/citations.bib)
 
 For the six-face cube transfers or the Lean formalization, cite *Square Packing* using GitHub’s **Cite this repository** button. [Software citation](CITATION.cff) · [Six-face theorems](SquarePacking/CubePacking/StrongTransfer.lean)
 
@@ -115,12 +117,12 @@ lake env lean verification/Axioms.lean
 lake env bash verification/replay.sh
 ```
 
-The first command downloads precompiled mathlib dependencies. The build compiles the project from source. The axiom check verifies that the public results and the strip-measure estimates listed in the audit depend only on `propext`, `Classical.choice`, and `Quot.sound`. The last command runs Lean's kernel replay for each project module in a separate process. The root import `import SquarePacking` provides the declarations in all three theorem tables. [Axiom checks](verification/Axioms.lean) · [Kernel replay](verification/replay.sh) · [Verification workflow](.github/workflows/verify.yml)
+The first command downloads precompiled mathlib dependencies. The build compiles the project from source. The audit checks that the listed declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. The final command replays each project module and each vendored planar staircase module through Lean’s kernel. The root import `import SquarePacking` provides the planar, cubic, and hypercube theorems. [Axiom checks](verification/Axioms.lean) · [Kernel replay](verification/replay.sh) · [Verification workflow](.github/workflows/verify.yml)
 
 ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.
 
 ## Licenses
 
-The Lean source, verification scripts, and build configuration are licensed under the [Apache License 2.0](LICENSE).
+The original Lean source, verification scripts, and build configuration use the Apache License 2.0. Evan Daniel’s planar staircase formalization in `vendor/evand/` retains its MIT license. [Apache License 2.0](LICENSE) · [Third-party source and license](vendor/evand/README.md)
 
 Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the Markdown documents in `docs/`, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).

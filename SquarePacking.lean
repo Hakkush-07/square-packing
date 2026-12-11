@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.CubePacking
+public import SquarePacking.CubePacking.Asymptotics
 public import SquarePacking.Deficiency
 public import SquarePacking.Fourier.IntegerUpperBound
 public import SquarePacking.HypercubePacking

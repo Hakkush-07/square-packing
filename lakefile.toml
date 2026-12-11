@@ -20,3 +20,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "SquarePacking"
+
+[[lean_lib]]
+name = "Sqpack"
+srcDir = "vendor/evand"
+leanOptions = { weak.linter.mathlibStandardSet = false }

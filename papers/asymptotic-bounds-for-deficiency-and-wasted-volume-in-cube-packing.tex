@@ -1,0 +1,610 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asymptotic bounds for deficiency and wasted volume in cube packing},pdfauthor={Hakan Karakuş},pdfsubject={Working manuscript for mathematical review}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cstar}{c_3^*}
+\title{Asymptotic bounds for deficiency\\and wasted volume in cube packing}
+\author{Hakan Karaku\c{s}\\[2pt]\small Department of Mathematics, Bo\u{g}azi\c{c}i University}
+\date{December 2026\\[3pt]\small Working manuscript for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many unit cubes must be removed from a $k\times k\times k$ grid before the rest can fit in a smaller cube? For independently rotated cubes we propose the lower bound $c_3^*(k)\gtrsim k^{13/12}$ for the deletion threshold and $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume at side $L$. Both proofs use a local conservation estimate for fluxes determined by face normals. A count of complete chords already shows that cubic deficiency grows polynomially faster than planar deficiency. The exponent $13/12$ also uses Serre's compensated-integrability inequality. In the other direction, adding a shell of unit thickness transfers planar constructions to cubes, giving $c_3^*(k)=O(k^{11/8})$ and $W_3(L)=O(L^{8/5})$.
+\end{abstract}
+
+\section{Introduction}
+Let $s_d(N)$ be the minimum side length of a $d$-dimensional cube containing $N$ unit $d$-cubes with pairwise disjoint interiors. The tiles can be translated and rotated independently. Write
+\[
+ M_d(L)=\max\{N:s_d(N)\le L\},\qquad W_d(L)=L^d-M_d(L),
+\]
+and, for an integer $k\ge2$, define
+\[
+ c_d^*(k)=\max\{c\in\{0,\ldots,k^d-1\}:s_d(k^d-c)=k\}.
+\]
+Write $D_d(k)=c_d^*(k)+1$ for the smallest number of deletions that allows strict compression. Equivalently, $D_d(k)$ is $k^d$ minus the largest number of unit $d$-cubes that fit at some side strictly less than $k$. Volume bounds the number of tiles, and for a fixed number the admissible poses in a bounded container form a compact set.
+
+In dimension three, the author's earlier work, formalized in Lean \cite{repo}, gives $c_3^*(k)\gtrsim k^{3/8}$ and $W_3(L)\ge W_2(L)/3$ for $L\ge1$. Counting near the six faces of the container gives $\liminf_{k\to\infty}c_3^*(k)/c_2^*(k)\ge39/28$. How much faster can cubic deficiency grow than planar deficiency? The following bounds use the orientations of cubes throughout the container.
+
+\begin{theorem}[Deficiency]\label{thm:def}
+There are absolute constants $C>0$ and $k_0$ such that
+\[
+ c_3^*(k)\ge Ck^{13/12}\qquad(k\ge k_0).
+\]
+\end{theorem}
+\begin{theorem}[Wasted volume]\label{thm:waste}
+There is an absolute constant $C>0$ such that, for $L\ge1$,
+\[
+ W_3(L)\ge C L^{3/2}\dist(L,\Z).
+\]
+In particular, $W_3(k+1/2)\gtrsim k^{3/2}$.
+\end{theorem}
+The one-deletion theorem $s_2(k^2-1)=k$ \cite{repo} gives $c_2^*(k)\ge1$ for $k\ge2$. Ryu's planar constructions give $c_2^*(k)=O(k^{2/5})$, an estimate formalized in Lean by Daniel \cite{daniel}. Ryu's sharper construction gives $c_2^*(k)=O(k^{3/8})$ \cite{ryu}.
+\begin{corollary}[Cubic and planar deficiency]\label{cor:ratio}
+The ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, Theorem~\ref{thm:def} gives $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
+\end{corollary}
+A shorter proof of divergence uses the linear lower bound $D_3(k)\gtrsim k$ from Proposition~\ref{prop:linear} and the planar upper bound. Each cube carries a flux whose normal trace depends only on the normal of the face. Neighboring cubes can rotate about that normal while preserving the trace. Sections~\ref{sec:junction}--\ref{sec:conservation} quantify this conservation in nearly tiled regions. A complete-chord count then gives the linear bound. Periodic phase transport gives Theorem~\ref{thm:waste}, and Sections~\ref{sec:tensor}--\ref{sec:def} use positive semidefinite tensors and compensated integrability to prove Theorem~\ref{thm:def}. If each tile has an edge parallel to a container axis, strict compression requires $\Omega(k^{7/6})$ deletions even when the choice of axis varies from tile to tile (Proposition~\ref{prop:axial}).
+
+Karimi's construction \cite{karimi} gives the upper bound $c_3^*(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. The resulting bounds are
+\[
+ k^{13/12}\lesssim c_3^*(k)\lesssim k^{11/8},
+ \qquad
+ k^{3/2}\lesssim W_3(k+\tfrac12)\lesssim k^{8/5}.
+\]
+The shell supplies the upper bounds independently of the local conservation theorem.
+
+Throughout, $X\lesssim Y$ means $X\le C Y$ with an absolute constant unless a dependence is indicated. The constants may depend on fixed smoothing kernels and fixed numerical cutoffs, but not on the side length, the number of tiles, or their poses. We use $X\asymp Y$ for two-sided comparison. For an individual packing, $D$ denotes its uncovered volume in the specified container; for an integer container of side $k$, $D=k^3-N$.
+
+\section{Local junctions in exact tilings}\label{sec:junction}
+An orientation frame is the unordered set of three unoriented orthogonal lines parallel to the edges of a cube. It can be represented by an orthogonal matrix, with signed permutations of its columns representing the same frame.
+
+\begin{lemma}[Junction classification]\label{lem:junction}
+Let finitely many cubes with disjoint interiors cover a neighborhood of a point $p\in\R^3$. Among the cubes containing $p$, there are at most two distinct orientation frames. If there are two, they share an axis $v$, and the two groups of tangent cones occupy the two half-spaces separated by the plane through $p$ perpendicular to $v$.
+\end{lemma}
+\begin{proof}
+Translate $p$ to the origin and replace each incident cube by its tangent cone. For sufficiently small neighborhoods these cones give the same partition as the cubes. Each cone is a product of full lines or half-lines in its intrinsic frame. The cones cover $\R^3$ and have disjoint interiors.
+
+For any unoriented axis $v$ occurring in the frames, let $U_v$ be the union of the cones whose frames contain $v$. The set $U_v$ is invariant under translation along $v$. To see this first on generic parallel lines, such a line can cross a boundary face of a cone with frame containing $v$ only through a plane normal to $v$; the neighboring cone on the other side of a positive-area portion of that plane also has this axis. Lines passing through intersections of distinct boundary planes can be discarded, and the conclusion extends to the closed union by approximation. In particular its interior is invariant as well.
+
+If $v,w$ are distinct nonorthogonal axes, $U_v$ and $U_w$ have disjoint interiors. Their open projections onto the line perpendicular to $\operatorname{span}(v,w)$ must be disjoint: otherwise a complete $v$-parallel line in the interior of $U_v$ and a complete $w$-parallel line in the interior of $U_w$ would meet in the same affine plane. These projections are nonempty open cones in one dimension, so they lie on opposite sides of the origin. Thus $U_v$ and $U_w$ lie in opposite closed half-spaces bounded by $\operatorname{span}(v,w)$.
+
+Consider two incident frames, using coordinates in which the first is the standard frame. Its cone contains a signed coordinate octant, say with signs $\sigma_i\in\{-1,1\}$. If a vector $w$ from the second frame has all three coordinates nonzero, apply the preceding separation to $e_i,w$ for $i=1,2,3$. For the signed octant to lie on one side of each plane, the two nonzero coefficients of each plane normal, after incorporating the octant signs, must have the same sign. Equivalently,
+\[
+ (\sigma_1w_1)(\sigma_2w_2)<0,\quad
+ (\sigma_2w_2)(\sigma_3w_3)<0,\quad
+ (\sigma_3w_3)(\sigma_1w_1)<0,
+\]
+which is impossible. Thus every column of the relative orthogonal matrix has a zero entry. Such a $3\times3$ matrix has a column supported on one coordinate: if all columns had support of size two, two different supports would intersect in exactly one coordinate, contradicting orthogonality, and identical supports cannot give rank three.
+
+The frames therefore share an axis $v$. If they differ, choose nonparallel, nonorthogonal transverse axes, one from each. They span $v^\perp$, so the half-space separation above applies to the two frames. A third frame, if distinct from both, would have to share $v$ as well. Indeed, an axis in either transverse frame is neither parallel nor orthogonal to any axis in the other transverse frame, so sharing a transverse axis with one and an axis with the other would either be impossible or force equality with one of the frames. Three nonempty groups with disjoint interiors cannot lie pairwise on opposite sides of the same plane. Thus there are at most two frames. In the two-frame case their cones fill the two half-spaces because together they tile all of $\R^3$.
+\end{proof}
+
+\section{Quantitative face-normal conservation}\label{sec:conservation}
+Let $\mathcal Q$ be any locally finite packing of unit cubes in $\R^3$ and let $U=\R^3\setminus\bigcup_{Q\in\mathcal Q}Q$ be its uncovered set. All fields defined on cube interiors are extended by zero on $U$; their values on boundaries are immaterial. For an odd Lipschitz function $\psi:S^2\to\R$, set
+\begin{equation}\label{eq:flux}
+ F_\psi(Q)=\sum_{j=1}^3\psi(v_j)v_j,
+\end{equation}
+where $v_1,v_2,v_3$ are any signed intrinsic orthonormal axes of $Q$. This is independent of the signs and ordering. Its normal component on a face of outward unit normal $n$ is $\psi(n)$.
+
+\begin{theorem}[Local conservation]\label{thm:conservation}
+For every $r>0$ there are constants $R>r$ and $C_r$ with the following property. For every packing $\mathcal Q$, every $p\in\R^3$, every odd Lipschitz $\psi$, and every $\chi\in C_c^1(B(p,r))$,
+\begin{equation}\label{eq:local}
+ \left|\int F_\psi\cdot\nabla\chi\right|
+ \le C_r\bigl(\|\psi\|_\infty+\Lip(\psi)\bigr)
+ \|\chi\|_{C^1}\,|U\cap B(p,R)|.
+\end{equation}
+\end{theorem}
+The proof is given below in detail. We use the following consequence repeatedly. Fix a nonnegative smooth compactly supported convolution kernel $\varphi$ of integral one, and suppose the total waste $D=|U|$ is finite. Then
+\begin{equation}\label{eq:smoothed}
+ \|\operatorname{div}(\varphi*F_\psi)\|_1
+ \lesssim (\|\psi\|_\infty+\Lip(\psi))D.
+\end{equation}
+In fact the integrand at $p$ is bounded by the right side of \eqref{eq:local} with $|U\cap B(p,R)|$ in place of $D$; integrate by Fubini. The same argument, with the test function multiplied by a fixed bounded $C^1$ function $P$, yields
+\begin{equation}\label{eq:weighted-div}
+ \|\varphi*(P\,\operatorname{div}F_\psi)\|_1
+ \lesssim \|P\|_{C^1}(\|\psi\|_\infty+\Lip(\psi))D.
+\end{equation}
+This weighted version is important: it is not a consequence of multiplying an already smoothed divergence by $P$.
+
+\subsection{Reduction to a sequence approaching a tiling}
+We prove Theorem~\ref{thm:conservation} by contradiction. Translate $p$ to zero, normalize both norms on the right of \eqref{eq:local} to be at most one, and fix $R=r+4$. If the estimate fails, there is a sequence of packings, functions and tests for which the quotient of the left side by the local waste $w=|U\cap B(0,R)|$ diverges. The numerator is bounded uniformly, so $w\to0$. When $w=0$, the integral is zero because the opposite face traces cancel almost everywhere; thus only positive $w$ need be considered.
+
+The centers of distinct unit cubes are at least one apart, by their inscribed balls. A bounded neighborhood therefore meets a bounded number of cubes. Passing to a subsequence of all the relevant centers and frames gives a limiting packing. The limit covers $B(0,R)$: on compact subsets the indicators converge almost everywhere away from the finitely many limiting faces, and any uncovered point would belong to an open subset of positive volume. We work in small neighborhoods of the points of this limiting tiling. All $O(w)$ estimates below are uniform along the subsequence, with constants allowed to depend on the fixed limiting geometry. They hold for all normalized $\psi$ and tests, not just for a fixed choice of them.
+
+We first record a common geometric estimate. If two limiting cubes share a positive-area face patch, choose a closed rectangle strictly inside the patch, avoiding the other faces of the incident cubes. The corresponding faces of the approximating cubes can be written as affine graphs $f,g$ over this rectangle in a fixed local coordinate system. For sufficiently late members of the sequence, the gap between the graphs is uncovered and $f\le g$. Indeed the other finitely many cubes stay away from a sufficiently small neighborhood of this smaller patch, and the transverse inequalities of the two cubes hold strictly there. The integral of $g-f$ is at most $w$. A nonnegative affine function on a fixed rectangle has all its coefficients bounded by a constant times its integral (the integral is the area times its value at the center, which bounds its slopes). Thus corresponding face normals, signed in the same direction, and plane offsets agree up to $O(w)$. We refer to this estimate as \emph{face matching}.
+
+\subsection{Two distinct limiting frames}
+Fix a point of the limiting tiling. In a sufficiently small box about it only incident cubes occur, with the nonincident faces bounded away. If two distinct frames occur, Lemma~\ref{lem:junction} supplies a common normal $v$ and a separating plane. On the plane, the incident cubes in each half-space give a partition into sectors of a small disk. Each sector has nonempty angular interior, and the boundaries of the two partitions cannot have the same ray because the transverse frames differ.
+
+Make a bipartite graph of the incident cubes, joining cubes on opposite sides when their planar sectors have positive-area intersection. This graph is connected: as one traverses a circle around the junction, a sector change on either side occurs while the sector on the other side is unchanged, linking the old and new sectors. A partition with a single sector is included in this argument. Face matching along these contacts gives a common approximating normal $v'$ and offset $b'$ for all separating faces, up to $O(w)$. The cubes within either side are connected by positive-area transverse face contacts (again by traversing the sectors). Along such a contact, the transverse face normals agree up to $O(w)$, and the separating normals already do. The cross product of these two normals determines the remaining axis, so the full frames agree within each group up to $O(w)$.
+
+Choose a representative flux $F_-$ and $F_+$ for the two groups. In a smaller fixed box the true flux is $O(w)$ in $L^1$ from the field taking these two constant values on the two sides of $v'\cdot x=b'$. To verify this, the frame errors cost $O(w)$, the face-position errors are confined to a slab of thickness $O(w)$, and the holes have volume at most $w$. The normal jump of the comparison field is $O(w)$, since $F_-\cdot v'$ and $F_+\cdot v'$ both equal $\psi(v')+O(w)$. Integration by parts for this single plane proves the local estimate $|\int F_\psi\cdot\nabla\chi|\lesssim w\|\chi\|_{C^1}$ for tests supported in the smaller box.
+
+\subsection{A single limiting frame: the octant graph}\label{sec:octants}
+Suppose all incident limiting cubes have the same frame. Use coordinates of this frame and put the junction at zero. In a small box, each of the eight coordinate octants belongs to exactly one cube, and a cube may occupy more than one octant. Index the octants by $\sigma\in\{0,1\}^3$. Label the approximating rotations $R_\sigma$ consistently, choosing them in $SO(3)$ and close to the common limiting frame. Repeated cube labels mean identical rotations. Rotate coordinates by the inverse of $R_{000}$ (which converges to the identity in our local coordinates) so that $R_{000}=I$. All fixed local boxes can be chosen with sufficient margins for this change of coordinates.
+
+Whenever $\sigma$ and $\sigma'$ differ only at position $i$, the limiting cubes are either identical or share a positive-area face patch perpendicular to $e_i$. Face matching implies
+\begin{equation}\label{eq:edge}
+ R_\sigma e_i=R_{\sigma'}e_i+O(w).
+\end{equation}
+Let $A_i$ denote a rotation about $e_i$ by angle $\theta_i\to0$, chosen so that $R_{e_i}=A_i+O(w)$; this follows from \eqref{eq:edge} at the origin vertex of the graph. Here $e_i$ in a subscript is the binary label with one nonzero entry. Write $t_i=|\theta_i|$.
+
+At the label $e_i+e_j$, its $i$th and $j$th columns agree with $A_je_i$ and $A_ie_j$, respectively, up to $O(w)$. Their scalar product is $O(w)$ by orthogonality. For different coordinate axes the scalar product is, up to sign, $\sin\theta_i\sin\theta_j$. Hence
+\begin{equation}\label{eq:products}
+ t_it_j\lesssim w\qquad(i\ne j).
+\end{equation}
+Also $\|A_iA_j-A_jA_i\|\lesssim t_it_j$, as follows by expanding $(I+(A_i-I))(I+(A_j-I))$. Two approximately matching columns determine the third by the cross product. Applying this first to the two-bit labels and then using \eqref{eq:edge} at the three-bit label proves
+\begin{equation}\label{eq:factor}
+ R_\sigma=A_1^{\sigma_1}A_2^{\sigma_2}A_3^{\sigma_3}+O(w),
+\end{equation}
+where the order of the three factors may be changed at cost $O(w)$. If a cube occupies two octants differing at position $j$, this formula gives $t_j=O(w)$.
+
+Let $F_\sigma=F_\psi(R_\sigma)$. The map from an orthogonal frame to this vector is Lipschitz, uniformly for the normalized weights. For labels differing at position $i$, their flux difference is $O(t_i+w)$, and its scalar product with $R_\sigma e_i$ is $O(w)$ by \eqref{eq:edge} and the face trace formula. By \eqref{eq:factor}, $R_\sigma e_i-e_i=O(\sum_{j\ne i}t_j+w)$. Using \eqref{eq:products} shows that the $i$th component of the flux changes only by $O(w)$ across this edge. Moving along the octant graph then gives, for any two labels,
+\begin{equation}\label{eq:component}
+ |(F_\sigma-F_\tau)\cdot e_i|
+ \lesssim w+\sum_{\substack{j\ne i\\\sigma_j\ne\tau_j}}t_j.
+\end{equation}
+
+\subsection{Mixed slices at a single-frame junction}
+Choose nested fixed boxes around the junction, with the smaller box $B=(-r_0,r_0)^3$ containing the support of the local test and a larger box in which all the preceding descriptions by incident octants hold. Constants in this subsection may depend on $r_0$ and the limiting junction. Choose $r_0$ small enough that the nonincident cubes and the inactive faces of incident cubes remain outside the larger box.
+
+For $j\in\{1,2,3\}$, call a height $u$ mixed if the section of $B$ by $x_j=u$ meets interiors of cubes carrying both values of the label $\sigma_j$. Denote the set of such heights by $M_j$. Give each cube that spans several octants any one of its octant labels.
+
+\begin{lemma}[Mixed slices]\label{lem:mixed}
+At a junction with a single limiting frame, let $t_j=|\theta_j|$ be the angle of the rotation $A_j$ in \eqref{eq:factor}. Then the set of mixed heights satisfies
+\begin{equation}\label{eq:mixed}
+ t_j |M_j|\lesssim w.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $|M_j|\le2r_0$, it suffices to consider $t_j$ greater than a sufficiently large fixed multiple of $w$. Then no incident cube spans both values of the $j$th label by \eqref{eq:factor}. All its active faces normal to approximately $e_j$ are graphs in the $j$-coordinate whose slopes are $O(\sum_{\ell\ne j}t_\ell+w)$ by \eqref{eq:factor}. Exclude the intervals of heights swept out by these graphs over the transverse square of $B$ (enlarged by an arbitrarily small fixed factor if necessary). There are at most finitely many such graphs, with a uniform bound on their number. The excluded intervals have total length $O(\sum_{\ell\ne j}t_\ell+w)$, so by \eqref{eq:products} their contribution to the left of \eqref{eq:mixed} is $O(w)$.
+
+At any remaining height, the approximately $e_j$-normal constraint for each cube is either satisfied throughout the transverse square or fails throughout it. Call a cube active in the former case. Its other faces converge uniformly, for heights in the box, to the lines bounding its transverse limiting sector. In particular an active cube contains a fixed small square strictly inside each of the coordinate quadrants belonging to its transverse limiting sector. It misses a fixed smaller interior core of every quadrant not belonging to it. This uses only convergence and the fixed margins at inactive faces; the assertions hold uniformly at the remaining heights. Two active cubes cannot have a common limiting quadrant, because then their sections would overlap in its interior core. If a quadrant is missing, the uncovered sectional area is at least a fixed positive constant.
+
+Otherwise the active sectors partition all four transverse quadrants. If the height is mixed, two sectors with different $j$-labels are adjacent along a coordinate ray. Choose a rectangular neighborhood of a subsegment of that ray, bounded away from the junction and the box boundary. In that neighborhood the two sections have a single facing line each, all other transverse constraints are inactive, and no other active sector enters the neighborhood. These assertions follow from the fixed limiting sector geometry, and the finite choices of sector pairs allow uniform patch sizes.
+
+The direction of each facing line differs by $O(w)$ from its appropriate coordinate direction rotated by $\sigma_j\theta_j$ in $e_j^\perp$. Indeed, if $\ell\ne j$ and $m$ is the third index, \eqref{eq:factor}, with factors ordered suitably, gives
+\[
+ P_{e_j^\perp}R_\sigma e_\ell
+ =\cos(\sigma_m\theta_m)A_j^{\sigma_j}e_\ell+O(w).
+\]
+The cosine is bounded away from zero; the cross terms involving both of the other rotations are $O(w)$ by \eqref{eq:products}. Consequently the slope difference of the two facing lines, in coordinates along the selected ray, is bounded below by a positive constant times $t_j$, provided $t_j$ is larger than a suitable multiple of $w$. The gap between the lines is a nonnegative affine function over a fixed interval and hence has integral at least a constant times its absolute slope. By the patch choice, this gap is uncovered. The sectional waste is therefore $\gtrsim t_j$ at every remaining mixed height, including the missing-quadrant case since $t_j=o(1)$. Integrating over heights proves \eqref{eq:mixed}.
+\end{proof}
+
+\subsection{Completing the local estimate}
+For each $i$, integrate $F_\psi\cdot e_i\,\partial_i\chi$ along lines parallel to $e_i$ inside $B$. On a line that meets cube interiors in $B$, subtract the constant $i$th flux component of one cube meeting the line, using for example the first such cube in a fixed enumeration. The integral of this constant against $\partial_i\chi$ vanishes. For almost every covered point of that line, \eqref{eq:component} bounds the remaining component by
+\[
+ C\left(w+\sum_{j\ne i}t_j\one_{M_j}(x_j)\right).
+\]
+Indeed the $j$-coordinate is constant along the line, and a differing $j$-label implies a mixed slice. Lines meeting no cube contribute zero. On uncovered points the difference is bounded by a fixed constant. Integrating and applying \eqref{eq:mixed} yields
+\[
+ \left|\int_B (F_\psi\cdot e_i)\partial_i\chi\right|
+ \lesssim\|\chi\|_{C^1}\left(w+\sum_{j\ne i}t_j|M_j|\right)
+ \lesssim w\|\chi\|_{C^1}.
+\]
+Sum over $i$. This proves the local estimate at a single-frame junction, including points in face interiors, edges, or cube interiors by allowing repeated octant labels.
+
+Finally cover the closed ball containing the test supports by finitely many smaller neighborhoods of the two types just considered, and fix a smooth partition of unity subordinate to them. For all sufficiently late members of the sequence the local bounds apply, with constants independent of the normalized weights and tests. Applying them to the test multiplied by each partition function gives a bound $Cw$ for the original integral, contradicting the diverging quotient. This proves Theorem~\ref{thm:conservation}. \qed
+
+\section{Angular rigidity and complete chords}\label{sec:angular}
+\subsection{Exterior completions}\label{sec:exterior}
+To use global flux estimates without introducing a boundary term in the angular fields, extend the packing to all of $\R^3$ by axis-aligned unit cubes outside its container $[0,L]^3$. For integer $L$ use the ordinary grid. For general $L>0$ the following construction provides an exact exterior tiling.
+
+Write $I_-=(-\infty,0]$, $I_+=[L,\infty)$, $J_-=(-\infty,L]$, and $J_+=[0,\infty)$. For each sign $\sigma\in\{-,+\}$ use the three orthants
+\begin{equation}\label{eq:orthants}
+ I_\sigma\times J_\sigma\times J_{-\sigma},\quad
+ J_{-\sigma}\times I_\sigma\times J_\sigma,\quad
+ J_\sigma\times J_{-\sigma}\times I_\sigma,
+\end{equation}
+as well as $I_\sigma^3$ for each of the two signs. The eight orthants partition the exterior up to boundaries. Indeed, a point with exactly one exterior coordinate belongs to that coordinate's face orthant. With two exterior coordinates it belongs to exactly one of their face orthants, according to their signs. With three exterior coordinates, equal signs give a corner orthant, and otherwise the cyclically consecutive equal signs determine its unique face orthant. Tile each orthant by axis-aligned cubes using its vertex as grid origin. The total uncovered volume of the extended packing is precisely $D=L^3-N$.
+
+\subsection{A first-moment estimate}
+Fix a container coordinate direction $e$. For an individual cube put
+\[
+ \alpha_e(Q)=\arccos\bigl(\max_j|e\cdot v_j|\bigr).
+\]
+The odd Lipschitz weight $\psi_e(n)=(e\cdot n)\sqrt{1-(e\cdot n)^2}$ vanishes on the coordinate axes and is Lipschitz since the square root equals $|e\times n|$. Its associated field satisfies
+\[
+ F_{\psi_e}(Q)\cdot e=\sum_j(e\cdot v_j)^2\sqrt{1-(e\cdot v_j)^2}
+ \ge\tfrac13\sin\alpha_e(Q)\gtrsim\alpha_e(Q).
+\]
+The field vanishes on all exterior cubes and has bounded support. Using \eqref{eq:smoothed} and integrating by parts against $x\cdot e$ gives
+\begin{equation}\label{eq:angular}
+ \sum_Q\alpha_e(Q)\lesssim\int F_{\psi_e}\cdot e
+ =-\int (x\cdot e)\operatorname{div}(\varphi*F_{\psi_e})(x)\,dx
+ \lesssim L D\qquad(L\ge1).
+\end{equation}
+The convolution has integral one, and its support is in a fixed enlargement of the container. All sums from now on are over the original interior cubes.
+
+\subsection{Complete chords}
+Fix a coordinate direction and write the absolute entries of the corresponding rotation-matrix row in decreasing order as $a\ge b\ge c\ge0$. A complete chord is a line segment crossing the two opposite faces normal to the dominant intrinsic axis, without exiting through a lateral face. The chord length is $1/a$. Its transverse projection domain has area
+\begin{equation}\label{eq:J}
+ J=a(1-b/a)(1-c/a).
+\end{equation}
+Indeed, entry points on one face must also exit through the opposite face; their two intrinsic tangential coordinates have allowable lengths $1-b/a$ and $1-c/a$. Orthogonal projection onto the plane perpendicular to the container direction contributes a factor $a$. Ties in the dominant axis cause no difficulty; a zero factor gives zero complete-chord measure.
+
+\begin{proposition}[Linear deficiency]\label{prop:linear}
+If $N$ unit cubes fit in a cube of side strictly less than an integer $k\ge2$, then
+\begin{equation}\label{eq:linear}
+ D=k^3-N\gtrsim k.
+\end{equation}
+In particular $D_3(k)\gtrsim k$.
+\end{proposition}
+\begin{proof}
+Place the smaller container in $[0,k]^3$ with parallel walls. Almost every line parallel to $e$ meets at most $k-1$ complete chords, since their interiors are disjoint, each has length at least one, and all lie in an interval of length less than $k$. Integrating over the transverse square gives $\sum_Q J(Q)\le(k-1)k^2$. Thus
+\[
+ k^2\le D+\sum_Q(1-J(Q))\lesssim D+\sum_Q\alpha_e(Q)\lesssim kD.
+\]
+The middle inequality uses $1-J\le1-a+b+c\lesssim\alpha_e$. The last is the first-moment estimate \eqref{eq:angular} at side $k$. Minimizing $D$ over strict compressions gives the claim for $D_3(k)$.
+\end{proof}
+
+Since $c_3^*(k)=D_3(k)-1$, Proposition~\ref{prop:linear} and the planar bound $c_2^*(k)=O(k^{2/5})$ \cite{daniel} give
+\[
+ \frac{c_3^*(k)}{c_2^*(k)}\gtrsim k^{3/5}.
+\]
+This proves the divergence in Corollary~\ref{cor:ratio} using only the local conservation estimate and the chord count. To obtain the stronger exponent in Theorem~\ref{thm:def}, we use separately the complete-chord excess volume $J(1/a-1)\lesssim\alpha_e^2$ and the partial-chord volume $1-J/a\lesssim\alpha_e$.
+
+\section{Phase transport and wasted volume}\label{sec:phase}
+Fix a container axis $e=e_i$ and write $x_i=x\cdot e_i$. Choose a small fixed $\tau_0>0$, and let $\chi_\tau(\alpha)$, for $0<\tau\le\tau_0$, be a nonnegative smooth angular cutoff equal to one for $\alpha\le\tau$, zero for $\alpha\ge2\tau$, with derivative bounded by $C/\tau$. Take $2\tau_0<\pi/4$. Thus at most one intrinsic axis of a cube can have inclination less than $2\tau_0$ to $e$.
+
+For cubes with such an axis, orient it as $v$ with $v\cdot e>0$, put $\alpha=\arccos(v\cdot e)$, and define
+\[
+ r_Q(x)=v\cdot(x-c_Q)+\tfrac12,\qquad
+ F_\tau(Q)=\chi_\tau(\alpha)v,
+\]
+where $c_Q$ is the center of $Q$. On all other cubes use the zero field. This is a field of the form \eqref{eq:flux} with normal weight
+\[
+ \psi(n)=\operatorname{sgn}(e\cdot n)\chi_\tau(\arccos|e\cdot n|).
+\]
+The norm in Theorem~\ref{thm:conservation} is $O(1/\tau)$, because angular distance on the sphere is Lipschitz in the Euclidean distance. For a smooth period-one function $P$, real or complex valued, introduce the tilewise field
+\[
+ G_\tau(x)=F_\tau(Q)P(x_i-r_Q(x)),\quad x\in Q,
+\]
+with the convention that it vanishes when the cutoff vanishes. The distributional divergence satisfies
+\begin{equation}\label{eq:phase-identity}
+ \operatorname{div}G_\tau
+ =P(x_i)\operatorname{div}F_\tau+H_\tau,
+ \qquad
+ H_\tau|_Q=\chi_\tau(\alpha)(\cos\alpha-1)P'(x_i-r_Q(x)).
+\end{equation}
+Indeed $r_Q$ equals zero and one on the two faces perpendicular to $v$, so the period-one trace on these faces is $P(x_i)$. On the lateral faces both normal fluxes vanish. The interior divergence is the displayed $H_\tau$ by differentiation. The identity follows by summing the integration-by-parts formula on cubes; all sums are locally finite.
+
+For each fixed $P$ with bounded $C^1$ norm, \eqref{eq:weighted-div}, \eqref{eq:angular}, and $1-\cos\alpha\lesssim\alpha^2\lesssim\tau\alpha$ on the support of the cutoff give
+\begin{equation}\label{eq:phase-div}
+ \|\operatorname{div}(\varphi*G_\tau)\|_1
+ \lesssim D/\tau+\sum_{\alpha\le2\tau}\alpha^2
+ \lesssim D/\tau+L\tau D.
+\end{equation}
+There is no contribution to $H_\tau$ from exterior axis-aligned cubes.
+
+\subsection{Bad grid phases in an integer container}
+Take the exterior grid aligned with the integer container $[0,k]^3$ and use $P(u)=1-\cos(2\pi u)$. Then $G_\tau$ vanishes in the exterior, and $G_\tau\cdot e\ge0$. Integration by parts, with the support of the convolution in a fixed enlargement of the container, gives
+\begin{equation}\label{eq:phase-moment}
+ \int G_\tau\cdot e\lesssim k(D/\tau+k\tau D).
+\end{equation}
+For any cube with $\alpha\le\tau$, its phase argument is
+\[
+ x_i-r_Q(x)=c_{Q,i}-\tfrac12+(e-v)\cdot(x-c_Q).
+\]
+The last term has magnitude at most $C\tau$. For sufficiently small fixed $\tau_0$, if $\dist(c_{Q,i},\Z+1/2)\ge1/8$, the phase argument remains a fixed positive distance from $\Z$ throughout the cube. Such a cube contributes at least a fixed positive constant to the left side of \eqref{eq:phase-moment}. Taking $\tau=\tau_0 k^{-1/2}$ proves the following lemma.
+\begin{lemma}[Phase count]\label{lem:phase-count}
+The number of cubes satisfying both $\alpha_{e_i}(Q)\le\tau_0 k^{-1/2}$ and $\dist(c_{Q,i},\Z+1/2)\ge1/8$ is $O(k^{3/2}D)$, in each coordinate direction $i$.
+\end{lemma}
+
+\subsection{Noninteger containers: proof of Theorem~\ref{thm:waste}}
+Use the explicit exterior tiling \eqref{eq:orthants} and take $P(u)=e^{2\pi iu}-1$. The field $G_\tau$ need not have compact support, but its divergence does: outside the container the tiling is exact and the exterior fields are constant on each tile, with matching normal traces. Moreover, the distributional divergence has total mass
+\begin{equation}\label{eq:boundary-phase}
+ \int \operatorname{div}G_\tau=L^2(e^{2\pi iL}-1).
+\end{equation}
+Here and below the integral of a compactly supported distribution means its action on a test function identically one near its support. To check \eqref{eq:boundary-phase}, integrate along coordinate lines in direction $e$. On the exterior, $G_\tau=e\,P(x_i-r_Q)$ and is constant along each tile. If a line has its transverse coordinates in $(0,L)^2$, the two exterior rays have coordinate grids anchored at 0 and $L$, respectively; the flux difference is $e^{2\pi iL}-1$. If the transverse point lies outside the square, the entire line stays in the exterior tiling. Consecutive intervals along it have a common endpoint and both have length one, so their phases agree and the flux difference is zero. Exceptional lines on boundaries can be omitted. Equivalently, apply the divergence theorem to a large box containing the container in its interior: the two transverse pairs of faces have zero exterior flux, and the longitudinal faces give just this difference integrated over the transverse square. This proves the identity for any of the three directions.
+
+Convolution preserves the total mass in \eqref{eq:boundary-phase}. Thus \eqref{eq:phase-div} yields
+\[
+ L^2|e^{2\pi iL}-1|\lesssim D/\tau+L\tau D.
+\]
+With $\tau=\tau_0 L^{-1/2}$, the right side is $O(L^{1/2}D)$. Finally $|e^{2\pi iL}-1|=2|\sin\pi L|\gtrsim\dist(L,\Z)$. This gives the claimed bound for every packing; taking an optimal packing proves Theorem~\ref{thm:waste}. \qed
+
+\section{Compensated integrability and angular energy}\label{sec:tensor}
+We now work in an integer container with an exterior integer grid. For a unit vector $v$ let
+\[
+ \beta(v)=\sqrt{1-\max_i|e_i\cdot v|^2}=\min_i|e_i\times v|.
+\]
+It is an even Lipschitz function. For a cube write
+\[
+ b_Q=\max_j\beta(v_j),\qquad \eta_Q=\min_j\beta(v_j).
+\]
+The number $\eta_Q$ measures the deviation from having at least one intrinsic axis parallel to a container axis. Choose a closest axis pair for each cube (ties are resolved arbitrarily), and give the cube the type $i$ of its corresponding container direction $e_i$. In particular, for type-$i$ cubes, $\sin\alpha_{e_i}\le\eta_Q$. For every direction $e_i$, $\alpha_{e_i}\lesssim b_Q$: when $b_Q$ is small, the three intrinsic axes are close to distinct coordinate axes by orthogonality, and when it is bounded below the inequality is trivial.
+
+\subsection{The determinant estimate in three dimensions}
+We use the following compactly supported version of Serre's compensated-integrability inequality \cite[Theorem 2.2]{serre}: if $A$ is a smooth compactly supported symmetric positive semidefinite $d\times d$ tensor on $\R^d$, then
+\begin{equation}\label{eq:serre}
+ \int_{\R^d}(\det A)^{1/(d-1)}\lesssim_d
+ \|\Div A\|_1^{d/(d-1)}.
+\end{equation}
+The divergence is taken row by row. This form follows by applying the bounded-domain theorem on a ball containing the support, where the boundary trace vanishes.
+
+Define on each cube the tensor
+\[
+ T(Q)=\sum_{j=1}^3\beta(v_j)v_j\otimes v_j.
+\]
+The $i$th row is the face-normal flux with odd Lipschitz weight $\psi(n)=\beta(n)n_i$. The field vanishes on exterior cubes. Choose once and for all a nonnegative smooth compactly supported product kernel $\varphi$ of integral one, positive and bounded below on $[-2,2]^3$. By \eqref{eq:smoothed}, $\|\Div(\varphi*T)\|_1\lesssim D$. Hence \eqref{eq:serre} for $d=3$ gives
+\[
+ \int\sqrt{\det(\varphi*T)}\lesssim D^{3/2}.
+\]
+For $x\in Q$, the kernel is bounded below on $x-Q$, so $\varphi*T(x)\succeq cT(Q)$ in the positive semidefinite order. Determinant is monotone in this order, by the min-max principle. Since each cube has volume one and the cube interiors are disjoint,
+\[
+ \sum_Q\sqrt{\det T(Q)}\lesssim D^{3/2}.
+\]
+The two largest of the three numbers $\beta(v_j)$ are comparable. In fact if the two smaller ones are small, their axes are near distinct coordinate directions, and the third axis, being their cross product up to sign, is within $O(\beta(v_1)+\beta(v_2))$ of the remaining coordinate direction. Otherwise the middle value is bounded below and comparability is immediate. As the eigenvalues of $T(Q)$ are exactly these three numbers, we obtain
+\begin{equation}\label{eq:det-energy}
+ \sum_Q b_Q\sqrt{\eta_Q}\lesssim D^{3/2},
+ \qquad \sum_Q\eta_Q^{3/2}\lesssim D^{3/2}.
+\end{equation}
+
+\subsection{A nearly planar angular tensor}\label{sec:planar-tensor}
+For definiteness consider type-$3$ cubes, using $z=x_3$ and writing $x,y$ for the other coordinates. Fix a sufficiently small absolute constant $\epsilon>0$. Let $\chi$ be a nonnegative Lipschitz function equal to one on $[0,1]$, zero on $[2,\infty)$, and bounded by one. For $0<s\le2$ set
+\[
+ q_s(n)=\min\{s,|n_xn_y|\}\chi\bigl(|n_z|/(\epsilon s)\bigr),
+ \qquad T_s(Q)=\sum_j q_s(v_j)v_j\otimes v_j.
+\]
+The weights $q_s$ are even and uniformly Lipschitz in $s$: the factor of size at most $s$ cancels the $1/s$ from the cutoff derivative. Thus each row of $T_s$ has a uniformly Lipschitz normal weight, and the field is zero on exterior cubes. We have
+\begin{equation}\label{eq:Ts-div}
+ \|\Div(\varphi*T_s)\|_1\lesssim D.
+\end{equation}
+We need two properties of this tensor.
+
+\begin{lemma}[Planar energy on nearly axial cubes]\label{lem:energy-block}
+There is an absolute $\epsilon_1>0$, chosen smaller than $\epsilon/2$, such that on a type-$3$ cube with $b_Q\le s$ and $\eta_Q\le\epsilon_1 b_Q$, the horizontal block $B_s(Q)=(T_s(Q))_{xy}$ satisfies
+\[
+ \det B_s(Q)\gtrsim b_Q^2.
+\]
+\end{lemma}
+\begin{proof}
+For $b_Q=0$ there is nothing to prove. Otherwise one axis lies within $O(\eta_Q)$ of $e_z$, after signing, and its two orthogonal companions have $z$-components of absolute value at most $\eta_Q$. By a rotation of size $O(\eta_Q)$ the first axis can be moved exactly to $e_z$, leaving an orthonormal pair in the horizontal plane. The two planar axes have common inclination parameter $b'=\sin\theta$, with $0\le\theta\le\pi/4$ after relabeling and signing. Lipschitz continuity of $\beta$ implies $|b'-b_Q|\lesssim\eta_Q$. In the planar frame each horizontal axis has $|n_xn_y|=\sin\theta\cos\theta\ge b'/\sqrt2$. Returning to the original frame changes this product by $O(\eta_Q)$. Choosing $\epsilon_1$ sufficiently small gives $|n_xn_y|\gtrsim b_Q$ for both approximately horizontal axes. Their cutoff is one since $|n_z|\le\eta_Q\le\epsilon s$, and $b_Q\le s$, so each has weight $\gtrsim b_Q$. The two horizontal projections have determinant in absolute value equal to the $z$-component of the near-vertical axis, bounded below by a positive constant. The sum of the two weighted rank-one horizontal tensors therefore has determinant $\gtrsim b_Q^2$. Adding the remaining positive semidefinite contribution cannot decrease it.
+\end{proof}
+
+\begin{lemma}[Transverse leakage]\label{lem:leakage}
+For all orientations and $0<s\le2$,
+\begin{equation}\label{eq:leakage}
+ \|(T_{s,xz},T_{s,yz})\|_{L^1(\R^3)}\lesssim\sqrt{s}\,D^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to prove for an intrinsic axis $n$ with $|n_z|\le2\epsilon s$ the pointwise inequality
+\begin{equation}\label{eq:triple}
+ |n_xn_yn_z|\lesssim\sqrt{s}\left(\prod_{j=1}^3\beta(v_j)\right)^{1/2}.
+\end{equation}
+Suppose first that $b_Q$ is smaller than a fixed absolute constant, say $1/4$. Relabel the axes so the diagonal of the rotation matrix has entries of absolute value near one. Each off-diagonal entry $R_{ij}$ has absolute value at most both $\beta(v_j)$ (by the column norm) and $\beta(v_i)$ (by the row norm, since the same diagonal entry occurs in row $i$). The cutoff implies $n$ cannot be the near-vertical axis when $\epsilon$ is sufficiently small. Its $z$-component is therefore an off-diagonal entry, as is one of its $x,y$ components. The square of the $z$-component is at most $2\epsilon s\,\beta(v_z)$; the square of the other off-diagonal entry is at most the product of the two remaining $\beta$ values. The diagonal component has absolute value at most one. This gives \eqref{eq:triple}.
+
+If $b_Q\ge1/4$, the two largest $\beta$ values are bounded below by the comparability proved above. Each intrinsic axis has at least one coordinate of magnitude at most $\eta_Q$: for the axis attaining the minimum use one of its transverse components; for the other axes use the component along its closest coordinate axis, bounded by orthogonality. Thus the left side of \eqref{eq:triple} is at most $\min\{\eta_Q,2\epsilon s\}\le\sqrt{2\epsilon s\eta_Q}$. This again proves \eqref{eq:triple}. Since $q_s(n)\le|n_xn_y|$, each cross-block entry is bounded by the sum of these triple products over the three axes. Sum over unit-volume cubes and use the determinant estimate preceding \eqref{eq:det-energy} to obtain \eqref{eq:leakage}.
+\end{proof}
+
+\subsection{Smoothing in the longitudinal direction}\label{sec:smoothing}
+Assume $D>0$ and choose the longitudinal smoothing length
+\[
+ \ell_s=\max\{1,\sqrt{Ds}\}.
+\]
+Let $\rho$ be a nonnegative smooth function of integral one supported in $[-2,2]$, bounded below on $[-1,1]$, and write $\rho_\ell(u)=\ell^{-1}\rho(u/\ell)$. Convolve $\varphi*T_s$ in the $z$ direction with $\rho_{\ell_s}$ and take its horizontal $2\times2$ block, denoted by $A_s$. All the resulting tensors are smooth, compactly supported and positive semidefinite. The horizontal divergence is obtained by subtracting the $z$ derivative of the two mixed entries from the corresponding components of the full divergence. Thus \eqref{eq:Ts-div} and \eqref{eq:leakage} imply
+\begin{equation}\label{eq:div2}
+ \|\Div_{xy}A_s\|_1\lesssim D+\ell_s^{-1}\sqrt{s}D^{3/2}\lesssim D.
+\end{equation}
+At each $z$, apply \eqref{eq:serre} with $d=2$ to the horizontal tensor:
+\begin{equation}\label{eq:serre2}
+ \int_{\R^2}\det A_s(x,y,z)\,dx\,dy\lesssim g_s(z)^2,
+ \quad g_s(z)=\int_{\R^2}|\Div_{xy}A_s(x,y,z)|\,dx\,dy.
+\end{equation}
+We will need a bound for an envelope of $g_s$, not just for $g_s$ itself. Define
+\[
+ g_s^*(z)=\sup_{|u-z|\le3\ell_s}g_s(u).
+\]
+Then
+\begin{equation}\label{eq:envelope}
+ \int_{\R}g_s^*(z)\,dz\lesssim D.
+\end{equation}
+To prove this, put $\widetilde T_s=\varphi*T_s$ and let $f_1(z)$ be the horizontal integral of the magnitude of its full divergence, and $f_2(z)$ the horizontal integral of the magnitude of its two mixed entries. We have $g_s\le\rho_{\ell_s}*f_1+|\rho_{\ell_s}'|*f_2$. The envelopes of these two kernels under translations of size at most $3\ell_s$ have $L^1$ norms $O(1)$ and $O(1/\ell_s)$ respectively, by scaling and compact support. Using the two global bounds again proves \eqref{eq:envelope}.
+
+Fix a small threshold $\delta>0$, and use the scales $s_m=2^m\delta$ for $0\le m\le M$, where $M$ is the first index with $s_M\ge1$. For $m=0$ include all $b_Q\le\delta$, and for $m\ge1$ the class $s_m/2<b_Q\le s_m$. Call a cube eligible at scale $s_m$ for the horizontal estimate if it has type 3, belongs to the corresponding class, and satisfies $\eta_Q\le\epsilon_1 b_Q$. By \eqref{eq:envelope} and Markov's inequality, there is a measurable set $G_z\subset[0,k]$ of length at least $3k/4$ on which, simultaneously for all these scales,
+\begin{equation}\label{eq:good-set}
+ g_{s_m}^*(z)\le C 2^{m/4}D/k.
+\end{equation}
+Indeed, choose the constant $C$ so the sum of the excluded lengths, at most a fixed multiple of $k\sum_{m\ge0}2^{-m/4}/C$, is at most $k/4$.
+
+\begin{proposition}[Angular energy on good slices]\label{prop:slice-energy}
+For each scale $s_m$,
+\begin{equation}\label{eq:energy-scale}
+ \sum_{\substack{Q\ \mathrm{eligible\ at}\ s_m\\Q\cap\{z\in G_z\}\ne\varnothing}}b_Q^2
+ \lesssim\ell_{s_m}2^{m/4}D^2/k.
+\end{equation}
+The analogous bound holds for either other type, with a good set in its corresponding coordinate direction.
+\end{proposition}
+\begin{proof}
+Decompose $A_s$ into the smoothed contributions of individual cubes. For $s=s_m$, the contribution of an eligible cube dominates $cB_s(Q)/\ell_s$ on the cylinder with transverse square of fixed side, say $1/2$, centered at the cube center's projection and with $|z-c_{Q,z}|\le\ell_s/2$. In fact the product kernel $\varphi$ gives a fixed lower bound for the convolution of that cube's indicator when the argument lies within these transverse distances and within $1/2$ in the longitudinal coordinate of its center. The additional kernel, integrated over a fixed interval in the longitudinal direction, then gives a lower bound $c/\ell_s$ for $|z-c_{Q,z}|\le\ell_s/2$ (since $\ell_s\ge1$). By Lemma~\ref{lem:energy-block}, the determinant of this individual contribution integrated over the cylinder is $\gtrsim b_Q^2/\ell_s$.
+
+The determinant on positive semidefinite $2\times2$ matrices is superadditive: for $A,B\succeq0$, $\det(A+B)=\det A+\det B+\operatorname{tr}(\operatorname{adj}(A)B)\ge\det A+\det B$. Thus these contributions may be summed even when their cylinders overlap. If a cube meets the good set, every height of its cylinder is within $3\ell_s$ of a point in $G_z$, since the cube has coordinate half-width at most $\sqrt3/2$. At these heights \eqref{eq:good-set} bounds $g_s$. By integrating \eqref{eq:serre2} over the union of these cylinder heights, and using $\int g_s\lesssim D$, we obtain
+\[
+ \ell_s^{-1}\sum b_Q^2\lesssim (2^{m/4}D/k)\int g_s\lesssim 2^{m/4}D^2/k.
+\]
+This proves the proposition.
+\end{proof}
+
+\section{Proof of the deficiency bound}\label{sec:def}
+We consider a packing of $N$ unit cubes strictly below integer side $k$, placed inside $[0,k]^3$, and put $D=k^3-N$. By \eqref{eq:linear}, $D\gtrsim k$. We will prove that in fact $D\gtrsim k^{13/12}$.
+
+Set $\delta=k^{-7/12}$. For sufficiently large $k$, this choice has two properties: $D\delta\ge1$, and every cube with $b_Q\le\delta$ has $\alpha_{e_i}(Q)\le\tau_0 k^{-1/2}$ in all three coordinate directions. The first property follows from the preliminary linear bound and the second from $\alpha_{e_i}\lesssim b_Q$. In particular the smoothing lengths in Proposition~\ref{prop:slice-energy} equal $\sqrt{Ds_m}$ for every scale. We retain the scale notation $s_m$ below to make the optimization transparent.
+
+\subsection{Counting on selected lines}
+Use the good sets $G_y,G_z$ constructed in Section~\ref{sec:smoothing} for types 2 and 3. Put
+\[
+ H=\bigcup_{j=0}^{k-1}[j+1/4,j+3/4],
+ \qquad E=(H\cap G_y)\times(H\cap G_z).
+\]
+Since $|H|=k/2$ and each good set has length at least $3k/4$, $|E|\ge k^2/16$. Count chords parallel to $e_x$ only over this transverse set.
+
+On almost every selected line the sum of the number of complete chords, their total length excess above one per chord, the total partial-chord length, and the uncovered length in the integer container equals $k$. The number of complete chords is at most $k-1$, since the actual packing fits in a cube of side strictly less than $k$. Integrating over $E$ gives
+\begin{equation}\label{eq:count-selected}
+ k^2/16\le D+\sum_Q \mathcal E_Q+\sum_Q\mathcal P_Q,
+\end{equation}
+where $\mathcal E_Q$ and $\mathcal P_Q$ are respectively the complete-chord excess volume and partial-chord volume of the cube on the selected lines. Only cubes meeting such lines need be counted. By the estimates following \eqref{eq:linear},
+\begin{equation}\label{eq:local-chords}
+ \mathcal E_Q\lesssim b_Q^2,\qquad \mathcal P_Q\lesssim b_Q.
+\end{equation}
+For type 1, we have the sharper estimates with $\eta_Q$ in place of $b_Q$, since the closest axis pair uses $e_x$.
+
+\begin{lemma}[Small angles and grid phases]\label{lem:marked}
+Among the cubes with $b_Q\le\delta$, only $O(k^{3/2}D)$ can have nonzero partial-chord volume on the selected lines.
+\end{lemma}
+\begin{proof}
+For a cube with $b_Q\le\delta$ and both transverse center coordinates at distance less than $1/8$ from $\Z+1/2$, every line with transverse coordinates in $H\times H$ that meets the cube has transverse offsets of magnitude at most $3/8$ from the center. In fact, for sufficiently small $\delta$, the coordinate half-widths of the cube are at most $1/2+C\delta$; the middle half of any neighboring integer interval is at distance at least $5/8$ from the corresponding center coordinate. Hence only the middle halves of the same intervals can occur. Choose the intrinsic axes to agree with the coordinate directions up to $O(\delta)$. The two intersections of such a line with the faces normal to the near-$e_x$ intrinsic axis have longitudinal offsets bounded by $1/2+C\delta$ from the center, and their intrinsic transverse coordinates have absolute values at most $3/8+C\delta<1/2$. Thus these two points lie on the actual faces, not merely on their extended planes, and the entire chord is complete.
+
+It follows that every small-angle cube with nonzero $\mathcal P_Q$ has a bad grid phase in at least one transverse coordinate. By the chosen size of $\delta$, Lemma~\ref{lem:phase-count} applies in both directions. The union of the two exceptional families has cardinality $B\lesssim k^{3/2}D$.
+\end{proof}
+We call these potentially exceptional small-angle cubes marked, allowing the family to include all small-angle cubes with either transverse phase bad.
+
+\subsection{Estimating the chord costs}
+Divide the cubes into the following disjoint classes, always retaining only those relevant to the selected lines.
+
+\paragraph{Large inclinations, type 1 or not nearly planar.}
+For $b_Q>\delta$ and $\eta_Q>\epsilon_1 b_Q$, \eqref{eq:det-energy} bounds the sum of the full chord costs in \eqref{eq:local-chords} by
+\[
+ \sum b_Q\lesssim \delta^{-1/2}\sum b_Q\sqrt{\eta_Q}\lesssim D^{3/2}\delta^{-1/2}.
+\]
+For type 1 with $b_Q>\delta$, the chord costs are bounded by $C\eta_Q$, and $\eta_Q\le b_Q\sqrt{\eta_Q}/\sqrt{b_Q}$, since $\eta_Q\le b_Q$. These cubes can be charged to the same bound, counting a cube only once.
+
+\paragraph{Large inclinations, nearly planar types 2 and 3.}
+Consider one class with $s_m/2<b_Q\le s_m$, $m\ge1$, and $\eta_Q\le\epsilon_1 b_Q$. If it is of type 3 and meets a selected line, its longitudinal extent meets $G_z$; similarly type 2 meets $G_y$. Proposition~\ref{prop:slice-energy} and $\ell_{s_m}=\sqrt{Ds_m}$ give, for each type,
+\[
+ \sum b_Q\lesssim s_m^{-1}\sum b_Q^2
+ \lesssim \frac{2^{m/4}D^{5/2}}{k\sqrt{s_m}}.
+\]
+The same upper bound controls the sum of the two chord costs since $b_Q\le1$. Summing the geometrically decreasing factors $2^{m/4}s_m^{-1/2}=2^{-m/4}\delta^{-1/2}$ gives
+\begin{equation}\label{eq:large-cost}
+ \sum(\mathcal E_Q+\mathcal P_Q)\lesssim D^{5/2}/(k\sqrt\delta).
+\end{equation}
+
+\paragraph{Small inclinations, nearly planar types 2 and 3.}
+At scale $s_0=\delta$, Proposition~\ref{prop:slice-energy} bounds the total angular energy of relevant cubes in these classes by $CD^{5/2}\sqrt\delta/k$. This bounds the complete-chord excess directly. Only marked cubes contribute partial chords; Cauchy--Schwarz and Lemma~\ref{lem:marked} give
+\begin{equation}\label{eq:small-cost}
+ \sum \mathcal P_Q\lesssim
+ \left(\frac{D^{5/2}\sqrt\delta}{k}\,k^{3/2}D\right)^{1/2}
+ =k^{1/4}D^{7/4}\delta^{1/4}.
+\end{equation}
+The excess bound is at most the right side of \eqref{eq:large-cost} because $\delta\le1$.
+
+\paragraph{Remaining small inclinations.}
+For small-angle type-1 cubes and small-angle cubes with $\eta_Q>\epsilon_1 b_Q$, we have $\mathcal E_Q\lesssim\eta_Q^2$ and $\mathcal P_Q\lesssim\eta_Q$; in the second class this uses $b_Q\le\eta_Q/\epsilon_1$. The complete-chord excess is at most $CD^{3/2}$ by \eqref{eq:det-energy}, since $0\le\eta_Q\le1$. For the partial chords, apply H\"older's inequality only to the marked cubes:
+\begin{equation}\label{eq:small-balanced}
+ \sum_{\mathrm{marked}}\eta_Q\le
+ \left(\sum_Q\eta_Q^{3/2}\right)^{2/3}B^{1/3}
+ \lesssim k^{1/2}D^{4/3}.
+\end{equation}
+
+\subsection{The master inequality}
+Inserting all these bounds in \eqref{eq:count-selected}, and absorbing the term $D^{3/2}$ into $D^{3/2}\delta^{-1/2}$, gives
+\begin{equation}\label{eq:master}
+ k^2\lesssim D+D^{3/2}\delta^{-1/2}+k^{1/2}D^{4/3}
+       +\frac{D^{5/2}}{k\sqrt\delta}+k^{1/4}D^{7/4}\delta^{1/4}.
+\end{equation}
+This is the desired three-dimensional counting inequality. To see the exponent, take $\delta=k^{-7/12}$ as above and suppose $D=A k^{13/12}$. The powers of $k$ on the right of \eqref{eq:master}, in order, are
+\[
+ \frac{13}{12},\qquad\frac{23}{12},\qquad\frac{35}{18},\qquad2,\qquad2.
+\]
+The coefficients of the last two terms are respectively $A^{5/2}$ and $A^{7/4}$. Choosing $A$ smaller than a sufficiently small absolute constant makes these two terms together smaller than the left side after including the implicit constant. The first three terms are of strictly smaller order for such bounded $A$. Thus for sufficiently large $k$, $D\le A k^{13/12}$ is impossible. We have proved $D\gtrsim k^{13/12}$ for every strict compression. Applying this to the smallest possible deletion count $D=c_3^*(k)+1$ and reducing the constant proves Theorem~\ref{thm:def}. \qed
+
+\section{Locally axial packings}\label{sec:axial}
+\begin{proposition}[Mixed locally axial packings]\label{prop:axial}
+Suppose every cube of a packing strictly below side $k$ has at least one intrinsic axis parallel to a container axis. The choice of that axis may differ between cubes. Then $D=k^3-N\gtrsim k^{7/6}$.
+\end{proposition}
+\begin{proof}
+In the notation of Section~\ref{sec:tensor}, every $\eta_Q=0$. For type 3 use the weight $q(n)=|n_xn_y|$, without a cutoff. On a locally axial cube the mixed entries $T_{xz},T_{yz}$ vanish exactly: for type 3 the nonzero weights belong to the horizontal axes, and for types 1 and 2 the weights are zero. Axis-aligned cubes have zero weights regardless of their assigned type. The horizontal block has determinant $\gtrsim b_Q^2$ for type 3, just as in Lemma~\ref{lem:energy-block}. Repeat the proof of Proposition~\ref{prop:slice-energy} using fixed longitudinal smoothing length one and a single good-set threshold $CD/k$. There is a good set of length at least $3k/4$ on which the relevant type-3 energy is bounded by $CD^2/k$, and analogously for type 2.
+
+Use these two sets in the selected-line count \eqref{eq:count-selected}. Type-1 cubes contribute no chord cost. Take the small-angle threshold $\delta=c_0 k^{-1/2}$ with a sufficiently small fixed $c_0>0$ so Lemma~\ref{lem:phase-count} applies to all small-angle cubes. Large inclinations cost at most $CD^2/(k\delta)\lesssim D^2/\sqrt k$ by the single energy bound. The excess of small angles costs at most $CD^2/k$, and their partial chords, by the marked-cube count and Cauchy--Schwarz, cost at most $Ck^{1/4}D^{3/2}$. Hence
+\[
+ k^2\lesssim D+D^2/\sqrt k+k^{1/4}D^{3/2}.
+\]
+The first two terms are of smaller order than $k^2$ if $D=O(k^{7/6})$, and the final term implies the stated lower bound by choosing the implied constant sufficiently small.
+\end{proof}
+
+\section{Upper bounds from a unit-thick shell}\label{sec:shell}
+Place an optimally packed cube of side $L$ in one corner of a cube of side $L+1$. Planar packings fill most of the volume added along its three exposed faces. Write $\{L\}=L-\lfloor L\rfloor$ for the fractional part.
+
+\begin{proposition}[Shell inequalities]\label{prop:shell}
+For every real $L\ge1$,
+\begin{equation}\label{eq:shell-waste}
+ W_3(L+1)\le W_3(L)+3W_2(L)+3\{L\}.
+\end{equation}
+For every integer $k\ge2$, the minimum strict deletion counts satisfy
+\begin{equation}\label{eq:shell-def}
+ D_3(k+1)\le D_3(k)+3D_2(k)+3.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cut each coordinate interval $[0,L+1]$ at $L$. The eight boxes have disjoint interiors. Keep the $M_3(L)$ cubes in $[0,L]^3$. In each of the three $L\times L\times1$ face slabs, extrude a packing of $M_2(L)$ unit squares through the unit thickness. Each resulting tile is a unit cube, and its interior projects into the interior of its base square. Place $\lfloor L\rfloor$ unit cubes in each of the three $L\times1\times1$ edge boxes and one unit cube in the corner. This gives
+\[
+ M_3(L+1)\ge M_3(L)+3M_2(L)+3\lfloor L\rfloor+1.
+\]
+Subtract the count from $(L+1)^3=L^3+3L^2+3L+1$ to obtain \eqref{eq:shell-waste}.
+
+For $d=2,3$, let $m$ be the largest number of unit $d$-cubes that fit at some side strictly below $k$. A packing of $m$ cubes fits at a side $s<k$, so $M_d(L)=m$ for $s\le L<k$. It follows that $\lim_{L\uparrow k} W_d(L)=k^d-m=D_d(k)$. Taking left limits in \eqref{eq:shell-waste} gives \eqref{eq:shell-def}, since $\{L\}\to1$ as $L\uparrow k$.
+\end{proof}
+
+\begin{corollary}[Constructive upper bounds]\label{cor:shell-upper}
+As $L\to\infty$ through the reals, $W_3(L)=O(L^{8/5})$. If $c_2^*(k)=O(k^\alpha)$ for some $\alpha\ge0$, then $c_3^*(k)=O(k^{1+\alpha})$. In particular, the planar upper exponents $2/5$ and $3/8$ give cubic upper exponents $7/5$ and $11/8$, respectively.
+\end{corollary}
+\begin{proof}
+Bui \cite{bui} and McClenagan \cite{mcclenagan} independently constructed planar packings with $W_2(t)=O(t^{3/5})$. For $L\ge1$, write $L=r+n$ with $1\le r<2$ and $n$ a nonnegative integer. Iterating \eqref{eq:shell-waste} gives
+\[
+ W_3(L)\le W_3(r)+3\sum_{j=0}^{n-1}\bigl(W_2(r+j)+\{r\}\bigr).
+\]
+Here $W_3(r)\le r^3<8$ and $\{r\}<1$. Enlarging the constant in the planar upper bound to cover bounded $t\ge1$, the sum is $O(L\cdot L^{3/5})$, uniformly in $r$.
+
+Likewise, iteration of \eqref{eq:shell-def} gives
+\[
+ D_3(k)\le D_3(2)+3\sum_{j=2}^{k-1}\bigl(D_2(j)+1\bigr).
+\]
+Since $D_2(j)=c_2^*(j)+1$, the sum is $O(k^{1+\alpha})$. Apply first the planar estimate with $\alpha=2/5$ formalized by Daniel \cite{daniel}, and then Ryu's estimate with $\alpha=3/8$ \cite{ryu}.
+\end{proof}
+
+\section{Further questions}
+Theorems~\ref{thm:def} and~\ref{thm:waste} concern different regimes. Just below an integer the wasted volume tends to the first deletion count $D_3(k)$. At half-integer sides the factor $\dist(L,\Z)$ in Theorem~\ref{thm:waste} equals $1/2$, while it tends to zero on approach to an integer.
+
+The gap between the lower and upper exponents for half-integer waste is $8/5-3/2=1/10$. What is the order of growth of $W_3(k+1/2)$? For cubic deficiency the corresponding exponents are $13/12$ and $11/8$. It would also be interesting to establish an analogue of Theorem~\ref{thm:conservation} in dimension four and higher. The junction classification and the estimates for rotations about coordinate axes use the geometry of three-dimensional orthogonal frames.
+
+\paragraph{Acknowledgment and draft status.}
+ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel’s formalization of Ryu’s planar construction. Lean also verifies the complete-chord projection formula~\eqref{eq:J}, the count on selected lines~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}. It deduces divergence of the cubic-to-planar deficiency ratio from local conservation for one angular weight, and the lower exponents from the stated phase and energy estimates. The geometric proof of local conservation, including Lemma~\ref{lem:mixed}, and the compensated-integrability argument for the selected-line estimates still await formalization. The new analytic lower bounds are presented for independent review.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bui}
+H.~D. Bui, \emph{Square packing with $O(x^{0.6})$ wasted area}, preprint, 2025, revised 2026. \href{https://arxiv.org/abs/2508.04603v2}{arXiv:2508.04603v2}.
+\bibitem{daniel}
+E. Daniel, \emph{Short of a Square}, Square Packing Atlas, 2026. Documentation of planar deficiency constructions, their sources and Lean formalizations. \url{https://evand.github.io/square-packing/k2c/}.
+\bibitem{repo}
+H. Karaku\c{s}, \emph{Square packing: Cube and hypercube packing}, repository documentation and Lean formalizations, 2026. \href{https://github.com/Hakkush-07/square-packing/blob/3def015a210ec538e16992b05a89ee3e58f86678/docs/higher-dimensional-packing.md}{Repository at commit \texttt{3def015}}.
+\bibitem{karimi}
+M. Karimi, \emph{Packing unit cubes in a cube of side just below an integer}, preprint, November 2026. \url{https://www.preprints.org/manuscript/202611.0598}.
+\bibitem{mcclenagan}
+R. McClenagan, \emph{Optimally packing a large square by unit squares}, preprint, 2026. \href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484}.
+\bibitem{ryu}
+S. Ryu, \emph{Packing $k^2-c$ unit squares: an upper bound of order $k^{3/8}$ for the deficiency}, preprint, version 1.1, October 2026. \href{https://doi.org/10.5281/zenodo.23278927}{doi:10.5281/zenodo.23278927}. \href{https://github.com/squarepacker/k2-minus-c-upper/blob/5742311db220b4bd8e825167aeae689a1bd65ce9/paper/paper.tex}{Versioned manuscript}.
+\bibitem{serre}
+D. Serre, Compensated integrability. Applications to the Vlasov--Poisson equation and other models in mathematical physics, \emph{J. Math. Pures Appl.} \textbf{127} (2019), 67--88. \href{https://doi.org/10.1016/j.matpur.2018.06.025}{doi:10.1016/j.matpur.2018.06.025}; \href{https://arxiv.org/abs/1803.02641}{arXiv:1803.02641}.
+\end{thebibliography}
+\end{document}

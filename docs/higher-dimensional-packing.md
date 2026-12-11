@@ -73,6 +73,48 @@ At $k=2$ the earlier three-deletion equality $s_3(5)=2$ follows directly from th
 
 The paper *From square packing to cube packing* proves the earlier $2/3$ transfer and its three-deletion consequence. The six-face bounds above are documented here with their Lean proofs. [Paper](../papers/from-square-packing-to-cube-packing.pdf) · [LaTeX source](../papers/from-square-packing-to-cube-packing.tex) · [Three-deletion implication](../SquarePacking/CubePacking.lean#L64)
 
+## Asymptotic bounds in three dimensions
+
+How much more does it cost to shrink a cubic grid than a square grid? A working manuscript gives a proof that $c_3^{\ast}(k)/c_2^{\ast}(k)\to\infty$. Lean verifies the shell construction and parts of the lower-bound argument. The analytic lower bounds are presented for independent review. For unrestricted rotations the proposed ranges, as $k\to\infty$, are
+
+```math
+\begin{aligned}
+k^{13/12} &\lesssim c_3^{\ast}(k) \lesssim k^{11/8},\\
+k^{3/2} &\lesssim W_3(k+\tfrac12) \lesssim k^{8/5}.
+\end{aligned}
+```
+
+The lower bounds use a flux whose normal component on a tile face depends only on the normal of that face. The manuscript estimates how much flux can fail to cancel across gaps between cubes. Following a period-one phase from one wall to the opposite wall gives $W_3(L)\gtrsim L^{3/2}\operatorname{dist}(L,\mathbb Z)$ for every real $L\ge1$. [Manuscript](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) · [LaTeX source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
+
+Counting lines that cross two opposite faces of a tile gives the linear bound $c_3^{\ast}(k)+1\gtrsim k$. Together with the Lean-checked planar upper bound $c_2^{\ast}(k)=O(k^{2/5})$, this already gives $c_3^{\ast}(k)/c_2^{\ast}(k)\gtrsim k^{3/5}$. The full deficiency argument uses Serre’s compensated-integrability inequality and gives a ratio of order at least $k^{17/24}$ with Ryu’s planar upper bound. If each tile has an edge parallel to a container axis, possibly a different axis for each tile, strict compression requires $\Omega(k^{7/6})$ deletions. [Planar deficiency estimates in Lean](https://evand.github.io/square-packing/k2c/) · [Ryu’s construction](https://doi.org/10.5281/zenodo.23278927)
+
+The upper bounds follow from a construction. Enlarge a cube of side $L$ to side $L+1$ while keeping one corner fixed. Pack each of the three new face slabs by extruding a planar packing through one unit of thickness. Fill each edge box with $\lfloor L\rfloor$ cubes and the corner with one cube. Writing $D_d(k)=c_d^{\ast}(k)+1$, the resulting count and its left limit at an integer give
+
+```math
+\begin{aligned}
+W_3(L+1)&\le W_3(L)+3W_2(L)+3(L-\lfloor L\rfloor) &&(L\ge0),\\
+D_3(k+1)&\le D_3(k)+3D_2(k)+3 &&(k\ge1).
+\end{aligned}
+```
+
+Summing the first inequality gives $W_3(L)=O(L^{8/5})$ from the planar waste exponent $3/5$. Summing the second gives $c_3^{\ast}(k)=O(k^{11/8})$ using Ryu’s planar exponent $3/8$, or $O(k^{7/5})$ using the Lean-checked planar exponent $2/5$. Both improve the exponent in Karimi’s $O(k^{3/2})$ construction. [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484) · [Ryu](https://doi.org/10.5281/zenodo.23278927) · [Karimi](https://www.preprints.org/manuscript/202611.0598)
+
+### Lean verification of the cubic asymptotics
+
+| Result | What Lean verifies |
+| --- | --- |
+| The shell inequalities for $M_3$, $W_3$, and $D_3$ | An explicit packing by rotated slabs, edge rows, and a corner cube proves the finite recurrences. [Construction and count](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L169) |
+| Cubic upper exponents | A planar upper exponent $a\ge0$ gives cubic exponent $1+a$, both for waste at arbitrary real sides and for the strict deletion count. The port of Daniel’s staircase proof discharges the planar $2/5$ input, so $c_3^{\ast}(k)=O(k^{7/5})$ is unconditional here. The $11/8$ deficiency and $8/5$ waste upper bounds still have planar hypotheses. [Verified cubic $7/5$ bound](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) · [Waste](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L44) · [Deficiency](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L94) |
+| Complete chords of one rotated cube | If $a$ is the largest absolute coordinate of the vertical in the tile frame and $b,c$ are the other two, the projected area is $a(1-b/a)(1-c/a)$. Lean also bounds the volume in partial chords and the excess length of complete chords. [Projection formula](../SquarePacking/CubePacking/Asymptotics/CompleteChords.lean#L249) · [Chord costs](../SquarePacking/CubePacking/Asymptotics/CompleteChords.lean#L261) |
+| Counting selected lines | At most $k-1$ complete chords meet each vertical line of a strict packing. Two transverse sets of length at least $3k/4$ give a selected area of at least $k^2/16$ after intersection with the middle halves. Its area is bounded by the integer-box waste plus the partial-chord and excess-length contributions on those lines. [Selected area](../SquarePacking/CubePacking/Asymptotics/SelectedChords.lean#L70) · [Counting inequality](../SquarePacking/CubePacking/Asymptotics/SelectedChords.lean#L188) |
+| Linear deficiency and the cubic-to-planar ratio | Given local conservation for a single angular weight, convolution, integration by parts, and the chord count give linear deficiency. The verified planar staircase then gives a ratio of at least a constant times $k^{3/5}$. [Chord count](../SquarePacking/CubePacking/Asymptotics/ChordCount.lean#L45) · [Angular first moment](../SquarePacking/CubePacking/Asymptotics/AngularMoment.lean) · [Ratio bound](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L120) |
+| Boundary phase and wasted volume | The exterior cubes preserve the uncovered volume. Their opposite traces have integrated difference $L^2(e^{2\pi iL}-1)$. Given the bound on the transported phase, Lean proves $W_3(L)\gtrsim L^{3/2}\operatorname{dist}(L,\mathbb Z)$ and its half-integer specialization. [Exterior grid](../SquarePacking/CubePacking/Asymptotics/Exterior.lean) · [Tilewise transport](../SquarePacking/CubePacking/Asymptotics/TilePhase.lean) · [Phase optimization](../SquarePacking/CubePacking/Asymptotics/PhaseBound.lean#L58) |
+| Tensor and deficiency estimates | Lean verifies the tile tensor’s determinant, positivity, and vanishing mixed entries for locally axial tiles. The selected-line estimates imply the $13/12$ and $7/6$ lower exponents. Combining the first with the respective planar upper bounds gives the ratio exponents $41/60$ and $17/24$. [Tile tensor](../SquarePacking/CubePacking/Asymptotics/NormalTensor.lean) · [Counting estimates](../SquarePacking/CubePacking/Asymptotics/CountingBounds.lean#L111) · [Ratio estimates](../SquarePacking/CubePacking/Asymptotics/Consequences.lean#L84) |
+
+Lean also checks how the volume between two affine faces bounds their offset and slopes, and the common-axis criterion for a relative orthogonal frame. [Face matching and frame geometry](../SquarePacking/CubePacking/Asymptotics/FaceMatching.lean)
+
+For the qualitative conclusion $c_3^{\ast}(k)/c_2^{\ast}(k)\to\infty$, the remaining hypothesis is a local geometric inequality. For each translate of one smoothing kernel, it bounds the angular flux tested against the kernel’s gradient by the uncovered volume in a fixed surrounding window. Lean carries that estimate through to divergence of the ratio, including the planar construction. The $3/2$ wasted-volume bound also needs control of transported phases. The $13/12$ and locally axial $7/6$ deletion bounds need the compensated-integrability and energy estimates that bound the chord contributions in Sections 6–8. [Local hypothesis](../SquarePacking/CubePacking/Asymptotics/LocalConservation.lean#L22) · [Ratio implication](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L100)
+
 ## Packing hypercubes in arbitrary dimension
 
 ```math

@@ -52,3 +52,10 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf"
+  - type: unpublished
+    title: Asymptotic bounds for deficiency and wasted volume in cube packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf"
