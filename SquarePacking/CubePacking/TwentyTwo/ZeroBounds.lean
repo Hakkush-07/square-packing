@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.TwentyTwo.Frame
+public import SquarePacking.CubePacking.TwentyTwo.WallScalar
 
 /-! # The inner-box and chord estimates at a zero entry -/
 
@@ -41,30 +41,57 @@ theorem zero_inner {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
   nlinarith only [mul_nonneg hp hq, mul_nonneg (abs_nonneg (R i l)) hprod,
     congrArg (fun z : ℝ => |R i l| * |R i m| * z) hv]
 
-private theorem unit_pair {v w : ℝ} (hv : 0 ≤ v) (hw : 0 ≤ w) (hv1 : v ≤ 1)
-    (hw1 : w ≤ 1) (hs : v ^ 2 + w ^ 2 = 1) : 1 - v ≤ w * (1 - v / 2) := by
-  have h1 : (1 - v) * (1 + v) ≤ w := by nlinarith only [hs, mul_nonneg hw (sub_nonneg.mpr hw1)]
-  have h2 : 1 ≤ (1 - v / 2) * (1 + v) := by nlinarith only [mul_nonneg hv (sub_nonneg.mpr hv1)]
-  have hh := mul_le_mul_of_nonneg_left h2 hw
-  apply le_of_mul_le_mul_right (a := 1 + v) _ (by linarith)
-  nlinarith only [h1, hh]
+/-- The sharp length in the inner-box chord estimate. -/
+def sharpLength : ℝ := 2 * (rootTwo - 1)
+
+theorem sharp_bounds : 207 / 250 ≤ sharpLength ∧ sharpLength ≤ 83 / 100 := by
+  unfold sharpLength
+  constructor <;> by_contra! h
+  · nlinarith only [root_sq, root_pos, h, sq_nonneg (rootTwo - 707 / 500),
+      mul_self_le_mul_self root_pos.le (show rootTwo ≤ 707 / 500 by linarith)]
+  · nlinarith only [root_sq, h, sq_nonneg (rootTwo - 283 / 200)]
+
+theorem sharp_factor {t : ℝ} (ht : t ≤ rootTwo) : sharpLength * (t + 1) ≤ 2 := by
+  unfold sharpLength
+  nlinarith only [root_sq, mul_le_mul_of_nonneg_left ht (sub_nonneg.mpr root_bounds.1)]
+
+private theorem sharp_pair {v w : ℝ} (hv : 0 ≤ v) (hw : 0 ≤ w) (hs : v ^ 2 + w ^ 2 = 1) :
+    1 - v ≤ w * (1 - sharpLength * v) := by
+  have hl : 1 ≤ v + w := by
+    apply (sq_le_sq₀ zero_le_one (add_nonneg hv hw)).mp
+    nlinarith only [hs, mul_nonneg hv hw]
+  have hu : v + w ≤ rootTwo := by
+    apply (sq_le_sq₀ (add_nonneg hv hw) root_pos.le).mp
+    nlinarith only [root_sq, hs, sq_nonneg (v - w)]
+  have h := mul_le_mul_of_nonneg_right (sharp_factor hu) (sub_nonneg.mpr hl)
+  nlinarith only [h, congrArg (fun z : ℝ => sharpLength * z) hs]
 
 /-- A zero in either of the rows whose margins occur in the chord estimate. -/
-theorem zero_chord_side {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
+theorem zero_chord_side_sharp {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
     (hik : i ≠ k) (hkt : k ≠ t) (hti : t ≠ i) (hjl : j ≠ l) (hlm : l ≠ m) (hmj : m ≠ j)
     (hz : R i j = 0) :
     2 * (|R k m| * margin R i + |R i m| * margin R k) ≤
-      |R t j| + |R t l| - |R t j| * |R t l| := by
+      |R t j| + |R t l| - 2 * sharpLength * |R t j| * |R t l| := by
   obtain ⟨e₁, e₂, e₃, e₄, _, hv⟩ := zero_form h hik hkt hti hjl hlm hmj hz
   unfold margin width
   rw [sum_three hjl hlm hmj, sum_three hjl hlm hmj, e₁, e₂, e₃, hz, abs_zero, zero_add]
   have hq := abs_nonneg (R i m)
   have hw := abs_nonneg (R t j)
-  have he := unit_pair (abs_nonneg (R k j)) hw (h.entry_le k j) (h.entry_le t j) hv
+  have he := sharp_pair (abs_nonneg (R k j)) hw hv
   have hpq := mul_nonneg (sub_nonneg.mpr (h.entry_le i l)) (sub_nonneg.mpr (h.entry_le i m))
   have hp := (zero_form h hik hkt hti hjl hlm hmj hz).2.2.2.2.1
   nlinarith only [mul_le_mul_of_nonneg_left he hq, mul_nonneg hw hpq,
     congrArg (fun z : ℝ => |R t j| * z) hp]
+
+theorem zero_chord_side {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
+    (hik : i ≠ k) (hkt : k ≠ t) (hti : t ≠ i) (hjl : j ≠ l) (hlm : l ≠ m) (hmj : m ≠ j)
+    (hz : R i j = 0) :
+    2 * (|R k m| * margin R i + |R i m| * margin R k) ≤
+      |R t j| + |R t l| - |R t j| * |R t l| := by
+  have he := zero_chord_side_sharp h hik hkt hti hjl hlm hmj hz
+  nlinarith only [he, mul_le_mul_of_nonneg_right sharp_bounds.1
+    (mul_nonneg (abs_nonneg (R t j)) (abs_nonneg (R t l))),
+    mul_nonneg (abs_nonneg (R t j)) (abs_nonneg (R t l))]
 
 /-- A zero in the row parallel to the chord. -/
 theorem zero_chord_axis {R : Mat} (h : IsFrame R) {i k t j l m : Axis}

@@ -53,9 +53,8 @@ theorem total_weight : ∑ m : Mark, codeWeight m.val = 56 := by decide +kernel
 def tileWeight (q : UnitCube) : ℕ := by
   classical exact ∑ m : Mark, if point m ∈ q.closedTile then codeWeight m.val else 0
 
-/-- The remaining geometric assertion is that every tile in the side-three
-container contains weight at least three. The count then gives every side in
-the interval from nineteen to twenty-seven. -/
+/-- A weight of at least three on each tile implies the entire interval.
+The required covering inequality is proved in Nineteen.lean. -/
 theorem minimumSide_eq_three_of_mark_cover
     (cover : ∀ q : UnitCube, q.closedTile ⊆ container 3 → 3 ≤ tileWeight q)
     {n : ℕ} (hlo : 19 ≤ n) (hhi : n ≤ 27) : minimumSide n = 3 := by

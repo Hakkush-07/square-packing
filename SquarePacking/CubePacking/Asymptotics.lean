@@ -11,5 +11,6 @@ public import SquarePacking.CubePacking.Asymptotics.TilePhase
 public import SquarePacking.CubePacking.Asymptotics.Staircase
 public import SquarePacking.CubePacking.Asymptotics.TwoFrameContacts
 public import SquarePacking.CubePacking.Asymptotics.WindowCriterion
+public import SquarePacking.CubePacking.CubicWaste
 
-/-! # Cubic shell bounds, local face-normal conservation, exterior phase, and deletion estimates -/
+/-! # Cubic wasted volume, local face-normal conservation, exterior phase, and deletion estimates -/

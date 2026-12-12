@@ -75,9 +75,10 @@ private theorem compact_frames (R : Mat) :
 
 /-- Minimize with the third column fixed. Small opposite rotations of the first two
 columns contradict minimality at a frame with six nonzero entries. -/
-theorem reduce_to_zero (R : Mat) (hr : IsFrame R) (w : Axis → ℝ) {b : ℝ} (hb : 0 ≤ b)
+theorem reduce_to_zero_of_min (R : Mat) (hr : IsFrame R) (w : Axis → ℝ) {b : ℝ} (hb : 0 ≤ b)
     (hgap : ∀ M : Mat, IsFrame M → (∀ i, M i 2 = R i 2) →
-      (∀ i, M i 0 ≠ 0 ∧ M i 1 ≠ 0) → 4 * b * |M 2 0| * |M 2 1| < linearScore M w) :
+      score M w b ≤ score R w b → (∀ i, M i 0 ≠ 0 ∧ M i 1 ≠ 0) →
+      4 * b * |M 2 0| * |M 2 1| < linearScore M w) :
     ∃ M : Mat, IsFrame M ∧ (∀ i, M i 2 = R i 2) ∧ score M w b ≤ score R w b ∧
       ∃ i, M i 0 = 0 ∨ M i 1 = 0 := by
   classical
@@ -87,7 +88,7 @@ theorem reduce_to_zero (R : Mat) (hr : IsFrame R) (w : Axis → ℝ) {b : ℝ} (
   obtain ⟨M, hm, hmin⟩ := (compact_frames R).exists_isMinOn ⟨R, hrS⟩ hc.continuousOn
   refine ⟨M, hm.1, hm.2, hmin hrS, ?_⟩
   by_contra! hn
-  have hg := hgap M hm.1 hm.2 hn
+  have hg := hgap M hm.1 hm.2 (hmin hrS) hn
   let f := fun i : Axis => min |M i 0| |M i 1|
   let m := Finset.univ.inf' Finset.univ_nonempty f
   have hmpos : 0 < m := (Finset.lt_inf'_iff _).mpr fun i _ =>
@@ -142,5 +143,12 @@ theorem reduce_to_zero (R : Mat) (hr : IsFrame R) (w : Axis → ℝ) {b : ℝ} (
   have hstrict := mul_pos (sub_pos.mpr hcu) (sub_pos.mpr hh)
   nlinarith only [hstrict, hpmin, hnmin, hlin,
     congrArg (fun z : ℝ => b * z) hprod, congrArg (fun z : ℝ => b * |M 2 0| * |M 2 1| * z) hcs]
+
+theorem reduce_to_zero (R : Mat) (hr : IsFrame R) (w : Axis → ℝ) {b : ℝ} (hb : 0 ≤ b)
+    (hgap : ∀ M : Mat, IsFrame M → (∀ i, M i 2 = R i 2) →
+      (∀ i, M i 0 ≠ 0 ∧ M i 1 ≠ 0) → 4 * b * |M 2 0| * |M 2 1| < linearScore M w) :
+    ∃ M : Mat, IsFrame M ∧ (∀ i, M i 2 = R i 2) ∧ score M w b ≤ score R w b ∧
+      ∃ i, M i 0 = 0 ∨ M i 1 = 0 :=
+  reduce_to_zero_of_min R hr w hb (fun M hm he _ => hgap M hm he)
 
 end SquarePacking.CubePacking.TwentyTwo

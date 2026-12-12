@@ -68,9 +68,12 @@ private theorem turn_inside {R : Mat} {u p q : ℝ} (h : Inside (turn * R) u p q
   change _ = (∑ k, turn 0 k * R k j) * u + (∑ k, turn 1 k * R k j) * p + (∑ k, turn 2 k * R k j) * q
   simp [turn, Fin.sum_univ_three]; ring
 
-private theorem diamond_marks {R : Mat} (hr : IsFrame R) {x y z : ℝ}
+/-- The four edge midpoints on the near face. -/
+theorem diamond_edges {R : Mat} (hr : IsFrame R) {x y z : ℝ}
     (hux : 0 ≤ x - 1 / 2) (hud : x - 1 / 2 ≤ margin R 0) (hz : 0 ≤ z) (hzy : z ≤ y)
-    (hyz : y + z ≤ 1 / 2) : captures R x y z := by
+    (hyz : y + z ≤ 1 / 2) :
+    Inside R (x - 1 / 2) (y - 1 / 2) z ∨ Inside R (x - 1 / 2) y (z + 1 / 2) ∨
+    Inside R (x - 1 / 2) y (z - 1 / 2) ∨ Inside R (x - 1 / 2) (y + 1 / 2) z := by
   let p := halfDiagonal * (1 / 2 - y - z)
   let q := halfDiagonal * (1 / 2 - y + z)
   have hp : 0 ≤ p := mul_nonneg half_pos.le (by linarith)
@@ -83,14 +86,27 @@ private theorem diamond_marks {R : Mat} (hr : IsFrame R) {x y z : ℝ}
   have hy := congrArg (fun t : ℝ => y * t) half_sq
   have hz' := congrArg (fun t : ℝ => z * t) half_sq
   rcases hh with h | h | h | h
+  · left
+    convert turn_inside h using 1 <;> dsimp [p, q] <;> nlinarith only [half_sq, hy, hz']
+  · right; left
+    convert turn_inside h using 1 <;> dsimp [p, q] <;> nlinarith only [half_sq, hy, hz']
+  · right; right; left
+    convert turn_inside h using 1 <;> dsimp [p, q] <;> nlinarith only [half_sq, hy, hz']
+  · right; right; right
+    convert turn_inside h using 1 <;> dsimp [p, q] <;> nlinarith only [half_sq, hy, hz']
+
+private theorem diamond_marks {R : Mat} (hr : IsFrame R) {x y z : ℝ}
+    (hux : 0 ≤ x - 1 / 2) (hud : x - 1 / 2 ≤ margin R 0) (hz : 0 ≤ z) (hzy : z ≤ y)
+    (hyz : y + z ≤ 1 / 2) : captures R x y z := by
+  rcases diamond_edges hr hux hud hz hzy hyz with h | h | h | h
   · apply use_digits 2 2 1 (by decide)
-    convert turn_inside h using 1 <;> dsimp [offset, p, q] <;> nlinarith only [half_sq, hy, hz']
+    simpa [offset] using h
   · apply use_digits 2 1 0 (by decide)
-    convert turn_inside h using 1 <;> dsimp [offset, p, q] <;> nlinarith only [half_sq, hy, hz']
+    simpa [offset, sub_neg_eq_add] using h
   · apply use_digits 2 1 2 (by decide)
-    convert turn_inside h using 1 <;> dsimp [offset, p, q] <;> nlinarith only [half_sq, hy, hz']
+    simpa [offset] using h
   · apply use_digits 2 0 1 (by decide)
-    convert turn_inside h using 1 <;> dsimp [offset, p, q] <;> nlinarith only [half_sq, hy, hz']
+    simpa [offset, sub_neg_eq_add] using h
 
 private theorem central_marks {R : Mat} (hr : IsFrame R) {x y z : ℝ} (hz : 0 ≤ z)
     (hzy : z ≤ y) (hyx : y ≤ x) (hx : x ≤ 1 / 2) : captures R x y z := by
