@@ -22,13 +22,16 @@ namespace SquarePacking
 
 variable {ι : Type*} {a b : ℕ}
 
-private theorem chordWeight_defect (P : Packing ι a b) (i : ι)
-    (hw : (P.tile i).chordWeight b ≠ 0) {p : Point} (hp : p ∈ (P.tile i).openTile) :
-    p.1 ∈ TransportDirection.vertical.defectiveSection P.gridCompletion p.2 (1 / 2) := by
-  classical
-  let q := P.tile i
+/-- A charged tile has defective vertical phase throughout its interior in any
+disjoint completion containing that tile. -/
+theorem chordWeight_defect_of_mem {κ : Type*} (tile : κ → UnitSquare)
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (i : κ) {m : ℕ} (hw : (tile i).chordWeight m ≠ 0) {p : Point}
+    (hp : p ∈ (tile i).openTile) :
+    p.1 ∈ TransportDirection.vertical.defectiveSection tile p.2 (1 / 2) := by
+  let q := tile i
   obtain ⟨ht, y, hy, hc, hl⟩ : q.inclination ≤ 1 / 16 ∧
-      ∃ y ∈ middleHeights b, y ∉ q.chordBand ∧ 0 < q.chordLength y := by
+      ∃ y ∈ middleHeights m, y ∉ q.chordBand ∧ 0 < q.chordLength y := by
     by_contra h
     exact hw (ite_eq_right h)
   obtain ⟨n, hn⟩ := q.exists_near_height_of_chord_off_band hc hl
@@ -47,27 +50,30 @@ private theorem chordWeight_defect (P : Packing ι a b) (i : ι)
     unfold integerDistance
     linarith
   have hcan :
-      p ∈ (TransportDirection.vertical.sectionTile (P.gridCompletion (Sum.inl i))).openTile :=
+      p ∈ (TransportDirection.vertical.sectionTile (tile i)).openTile :=
     q.openTile_canonical.symm ▸ hp
-  have hphase := TransportDirection.vertical.phase_on_interior P.gridCompletion
-    P.gridCompletion_disjoint hcan
+  have hphase := TransportDirection.vertical.phase_on_interior tile
+    hd hcan
   have hcut : q.inclination ≤ slopeCutoffAngle := by
     unfold slopeCutoffAngle
     linarith [Real.two_le_pi]
-  change (1 / 2 : ℝ) ≤ ‖TransportDirection.vertical.phase P.gridCompletion p - 1‖
-  rw [hphase, ite_eq_left (show (P.gridCompletion (Sum.inl i)).inclination ≤ slopeCutoffAngle
+  change (1 / 2 : ℝ) ≤ ‖TransportDirection.vertical.phase tile p - 1‖
+  rw [hphase, ite_eq_left (show (tile i).inclination ≤ slopeCutoffAngle
     from hcut)]
   change 1 / 2 ≤ boundaryPhaseDefect z
   linarith [(boundaryPhaseDefect_bounds z).1]
 
 /-- A uniform bound on defective section lengths controls the total charged inclination. -/
-theorem Packing.sum_chordWeight_le [Fintype ι] (P : Packing ι a b) {B : ℝ} (hB : 0 ≤ B)
-    (hwidth : ∀ y, volume (TransportDirection.vertical.defectiveSection P.gridCompletion y
-      (1 / 2)) ≤ ENNReal.ofReal B) (hrow : Integrable (lineInclination P.gridCompletion Prod.snd)) :
-    ∑ i, (P.tile i).chordWeight b ≤ (∫ y, lineInclination P.gridCompletion Prod.snd y) * B := by
+theorem Packing.sum_chordWeight_le_of_sections {κ : Type*} {a b : ℝ} {m : ℕ} [Fintype ι]
+    (P : Packing ι a b) (ext : κ → UnitSquare) (D : ℝ → Set ℝ) {B : ℝ} (hB : 0 ≤ B)
+    (hwidth : ∀ y, volume (D y) ≤ ENNReal.ofReal B)
+    (hsub : ∀ i, (P.tile i).chordWeight m ≠ 0 → ∀ {p}, p ∈ (P.tile i).openTile → p.1 ∈ D p.2)
+    (hrow : Integrable (lineInclination (Sum.elim P.tile ext) Prod.snd)) :
+    ∑ i, (P.tile i).chordWeight m ≤
+      (∫ y, lineInclination (Sum.elim P.tile ext) Prod.snd y) * B := by
   classical
-  let β := lineInclination P.gridCompletion Prod.snd
-  let w (i : ι) := (P.tile i).chordWeight b
+  let β := lineInclination (Sum.elim P.tile ext) Prod.snd
+  let w (i : ι) := (P.tile i).chordWeight m
   let F (y : ℝ) := ∑ i, w i * (P.tile i).chordLength y
   have hiF : Integrable F := integrable_finsetSum _ fun i _ =>
     (P.tile i).integrable_chordLength.const_mul _
@@ -76,14 +82,13 @@ theorem Packing.sum_chordWeight_le [Fintype ι] (P : Packing ι a b) {B : ℝ} (
       (w i)), integral_const_mul, UnitSquare.integral_chordLength, mul_one]
   have hpt (y : ℝ) : F y ≤ β y * B := by
     let s := Finset.univ.filter (fun i => w i ≠ 0 ∧ ((P.tile i).chordSection y).Nonempty)
-    let D := TransportDirection.vertical.defectiveSection P.gridCompletion y (1 / 2)
     have hs {i : ι} (hi : i ∈ s) := (Finset.mem_filter.mp hi).2
-    have hfin : volume D ≠ ⊤ := ((hwidth y).trans_lt ENNReal.ofReal_lt_top).ne
+    have hfin : volume (D y) ≠ ⊤ := ((hwidth y).trans_lt ENNReal.ofReal_lt_top).ne
     have hlen := P.sum_chordLength_le_measure s y hfin fun i hi x hx =>
-      chordWeight_defect P i (hs hi).1 (p := (x, y)) hx
+      hsub i (hs hi).1 (p := (x, y)) hx
     have hwβ (i : ι) (hi : i ∈ s) : w i ≤ β y := by
       obtain ⟨x, hx⟩ := (hs hi).2
-      have h := inclination_le_lineInclination P.gridCompletion Prod.snd (i := Sum.inl i)
+      have h := inclination_le_lineInclination (Sum.elim P.tile ext) Prod.snd (i := Sum.inl i)
         (p := (x, y)) ((P.tile i).openTile_subset_closedTile hx)
       change _ ≤ β y at h
       dsimp only [w, UnitSquare.chordWeight]
@@ -107,6 +112,15 @@ theorem Packing.sum_chordWeight_le [Fintype ι] (P : Packing ι a b) {B : ℝ} (
           (ENNReal.toReal_ofReal hB))) (lineInclination_nonneg _ _ _)
   have h := integral_mono hiF (hrow.mul_const B) hpt
   rwa [hf, integral_mul_const] at h
+
+/-- The integer-grid completion bounds the charged inclinations in a compressed packing. -/
+theorem Packing.sum_chordWeight_le [Fintype ι] (P : Packing ι a b) {B : ℝ} (hB : 0 ≤ B)
+    (hwidth : ∀ y, volume (TransportDirection.vertical.defectiveSection P.gridCompletion y
+      (1 / 2)) ≤ ENNReal.ofReal B) (hrow : Integrable (lineInclination P.gridCompletion Prod.snd)) :
+    ∑ i, (P.tile i).chordWeight b ≤ (∫ y, lineInclination P.gridCompletion Prod.snd y) * B :=
+  P.sum_chordWeight_le_of_sections (fun z : ExteriorIndex a b => gridSquare z.val) _ hB hwidth
+    (fun i hw _ hp => chordWeight_defect_of_mem P.gridCompletion P.gridCompletion_disjoint
+      (Sum.inl i) hw hp) hrow
 
 /-- The small-angle height bound holds uniformly over strictly compressed integer rectangles. -/
 theorem exists_smallAngleNecessity : ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧

@@ -2,8 +2,13 @@ module
 
 public import SquarePacking.CubePacking
 public import SquarePacking.CubePacking.Asymptotics
+public import SquarePacking.CubePacking.GridPhases
+public import SquarePacking.CubePacking.NineteenMarks
 public import SquarePacking.Deficiency
 public import SquarePacking.Fourier.IntegerUpperBound
 public import SquarePacking.HypercubePacking
+public import SquarePacking.HypercubePacking.DimensionLimit
 public import SquarePacking.StripMeasure
 public import SquarePacking.WastedSpace
+public import SquarePacking.WastedSpace.AboveInteger
+public import SquarePacking.WastedSpace.BelowInteger

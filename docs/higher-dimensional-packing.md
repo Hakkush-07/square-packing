@@ -61,6 +61,26 @@ To build the direct proof on its own, run
 lake build SquarePacking.CubePacking.TwentyTwo
 ```
 
+### Weighted marks and parallel planes
+
+The proposed improvement to $s_3(19)=3$ uses 43 marks of total integer weight 56. Lean checks both numbers and proves that a three-unit weight bound on each tile would force $s_3(n)=3$ throughout $19\le n\le27$.
+
+![Eight cubes disappear from a 3-by-3-by-3 grid. A transparent unit cube moves through the 43 marks, highlighting the ones it contains. The final count compares the 57 units of weight needed by 19 cubes with the 56 available.](assets/nineteen-cubes.gif)
+
+The gold marks show two ways a tile can collect weight three, $2+1$ and $1+1+1$. A packing below side three can be moved to the side-three box with disjoint closed tiles. Nineteen such tiles would require weight at least 57. Lean also verifies the two transverse disk estimates, with radii $393/1000$ and $437/1000$, and the rectangular section estimate. The chord and orientation checks and the case analysis that assigns three units to each tile remain to be formalized. [Weighted marks and counting theorem](../SquarePacking/CubePacking/NineteenMarks.lean#L59) · [Disk estimates](../SquarePacking/CubePacking/NineteenSections.lean#L101) · [Rectangular section](../SquarePacking/CubePacking/NineteenSections.lean#L225)
+
+A separate draft uses weighted horizontal planes at five container sizes. If each tile receives section area of weighted sum at least one, then a packing below side $k$ has at most $k^2\sum_z w_z$ tiles. The exact budgets give the following proposed intervals. [Counting theorem](../SquarePacking/CubePacking/WeightedSections.lean) · [Plane weights](../SquarePacking/CubePacking/GridPlanes.lean#L17)
+
+| Side $k$ | Exact budget $k^2\sum_z w_z$ | Proposed range with $s_3(n)=k$ |
+| --- | ---: | --- |
+| 4 | 57.9392 | $58\le n\le64$ |
+| 5 | 117.8950 | $118\le n\le125$ |
+| 6 | 208.9152 | $209\le n\le216$ |
+| 7 | 334.9052 | $335\le n\le343$ |
+| 8 | 503.9104 | $504\le n\le512$ |
+
+Lean checks all five budgets and proves the single-tile bound at every height when the second-largest absolute vertical edge component is at most $1/1000$. At each phase two successive planes miss at most one thin strip in the projected square. For larger inclinations Lean proves that the rational test on a box of parameters bounds every orientation and height in that box. The supplied C++ search terminates on 4,420,155 boxes across the five sides. A Lean certificate that covers the remaining parameter range is still needed for the five exact intervals. [Nearly level cubes](../SquarePacking/CubePacking/GridPhases.lean#L213) · [Rational box test](../SquarePacking/CubePacking/GridPlanes.lean#L215) · [Remaining condition](../SquarePacking/CubePacking/GridPhases.lean#L234)
+
 ### The earlier planar transfer at side three
 
 ![Six squares left in a 3-by-3 grid become cubes. Two full layers of nine slide underneath, giving 24 cubes in a box of side three.](assets/square-to-cube.gif)
@@ -118,6 +138,8 @@ Summing the first inequality gives $W_3(L)=O(L^{8/5})$ from the planar waste exp
 
 For $c_3^{\ast}(k)/c_2^{\ast}(k)\to\infty$, the missing step is a uniform bound $Cw$ at multiple-face junctions. Lean fixes a smooth kernel of mass one supported on $[-2,2]^3$ and a surrounding window of radius six in the maximum norm. Compactness gives a threshold $\delta(\varepsilon)$ for this kernel at every window location. The ratio argument needs $\delta(\varepsilon)$ proportional to $\varepsilon$. This is where the single-frame mixed-slice estimate and the two-frame junction argument in Section 3 enter. The $3/2$ wasted-volume bound also needs control of transported phases. The $13/12$ and locally axial $7/6$ deletion bounds need the compensated-integrability and energy estimates that bound the chord contributions in Sections 6–8. [Uniform small-waste estimate for this kernel](../SquarePacking/CubePacking/Asymptotics/WindowCriterion.lean#L57) · [Ratio from the linear estimate in the same window](../SquarePacking/CubePacking/Asymptotics/WindowCriterion.lean#L66)
 
+A further draft uses local conservation to propose $W_3(L)\gtrsim k^{11/10}$ for every $k-1/2\le L<k$, and hence $c_3^{\ast}(k)\gtrsim k^{11/10}$. Its small-angle and compensated-integrability estimates still need Lean proofs. A separate construction uses Ryu’s geometric lemmas to propose leading constants below $25.75$ for $D_2(k)/k^{3/8}$ and $38.62$ for $D_3(k)/k^{11/8}$ in the limit superior. Those constants also remain to be verified.
+
 ## Packing hypercubes in arbitrary dimension
 
 ```math
@@ -135,6 +157,14 @@ The transfer to higher dimensions uses a two-dimensional slice near a square fac
 | For each $d\ge2$ there is an $a_d>0$ such that $c_d^{\ast}(k)\ge1+\lfloor a_dc_2^{\ast}(k)\rfloor$ for every $k\ge2$. One may take $a_d=C_d/2$, and $a_3=2/3$ works in this finite bound. | [cStar_transfer](../SquarePacking/HypercubePacking.lean#L139) · [Choice of coefficient](../SquarePacking/HypercubePacking.lean#L76) · [Dimension three](../SquarePacking/HypercubePacking.lean#L45) |
 | $\lim_{x\uparrow k}W_d(x)=c_d^{\ast}(k)+1$ for all integers $d,k\ge1$. | [tendsto_minimumWaste_left_cStar](../SquarePacking/HypercubePacking/Deficiency.lean#L141) |
 
+For each fixed $d\ge2$, the new planar estimate also gives $W_d(k-\delta)\ge c_d k^{3/8}$ for all sufficiently large $k$ and every $0<\delta\le1/2$. [Uniform bound below an integer](../SquarePacking/HypercubePacking.lean#L199)
+
 In each fixed dimension $d\ge2$ these comparisons give $W_d(k+\tfrac12)=\Omega_d(k^{3/5})$ and $c_d^{\ast}(k)=\Omega_d(k^{3/8})$. In particular, removing any fixed number of tiles still requires side $k$ for all sufficiently large $k$. [Half-integer bound](../SquarePacking/HypercubePacking.lean#L147) · [Deletion growth](../SquarePacking/HypercubePacking.lean#L176) · [Fixed deletions](../SquarePacking/HypercubePacking.lean#L186)
 
-The proofs in arbitrary dimension appear in *From square packing to hypercube packing*. [Paper](../papers/from-square-packing-to-hypercube-packing.pdf) · [LaTeX source](../papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](../SquarePacking/HypercubePacking.lean) · [Repository verification instructions](../README.md#verify-the-proofs)
+### Growth as the dimension increases
+
+Fix an integer $k\ge2$ and let $A_d(k)$ be the largest number of unit $d$-cubes that fit at some side strictly below $k$. Products multiply the counts, so Fekete’s lemma gives a limit $\rho_k=\lim_{d\to\infty}A_d(k)^{1/d}$. Every individual dimension supplies a lower bound $A_d(k)^{1/d}\le\rho_k$. The same limit-existence result holds for optimal counts at every fixed real side $x\ge1$. [Product of rotated packings](../SquarePacking/HypercubePacking/Product.lean) · [Growth-rate theorems](../SquarePacking/HypercubePacking/DimensionLimit.lean#L90)
+
+At side two, Lean also proves $\rho_2=1$ if and only if $s_d(2)=2$ in every positive dimension. The draft’s quantitative estimates $A_d(2)\le2^d e^{-d/500}$ and $A_d(k)\le k^d e^{-\eta_k\sqrt d}$ for fixed $k\ge2$ still require its simultaneous-section and concentration arguments. [Side-two characterization](../SquarePacking/HypercubePacking/DimensionLimit.lean#L104)
+
+The dimension-transfer and deletion proofs appear in *From square packing to hypercube packing*. [Paper](../papers/from-square-packing-to-hypercube-packing.pdf) · [LaTeX source](../papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](../SquarePacking/HypercubePacking.lean) · [Repository verification instructions](../README.md#verify-the-proofs)

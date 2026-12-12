@@ -54,6 +54,24 @@ Every packing therefore has $E\gtrsim\min\{P,P^{3/5}\}$. For a square put $p=x\l
 
 The linear branch is visible just above an integer. At $x=k+1/k^2$ with $k\ge3$, the grid of $k^2$ squares fits, and area alone rules out one more tile. Thus $W(x)=2/k+1/k^4$, while $p=1/k+1/k^4$.
 
+## Approaching an integer from below
+
+One absolute constant $c>0$ works for every sufficiently large integer $k$ and every shortfall in the half-interval below it.
+
+$$
+W(k-\delta)\ge c k^{3/8},\qquad 0<\delta\le\tfrac12.
+$$
+
+A horizontal section of width $k-\delta$ can contain at most $k-1$ central chords of unit tiles. This leaves at least $1-\delta\ge\tfrac12$ to account for on each tested line. Measuring waste in the actual container preserves this half-unit even when $\delta$ depends on $k$. The proof also gives $W(a,b)\gtrsim\max\{b^{3/8},b/a\}$ for integer heights $b$ sufficiently large and widths $a\ge1$ within half a unit strictly below an integer. [Square and rectangle bounds](../SquarePacking/WastedSpace/BelowInteger.lean#L132) · [Phase estimate on real sections](../SquarePacking/Transport/RealSectionDefect.lean)
+
+For a prescribed count $n=k^2-m$, $0\le m\le k$, the verified consequence is $s(n)^2-n\ge\min\{m,c k^{3/8}\}$. The full proposed profile for $W(k-\delta)$ also has terms $k^{6/11}\delta^{3/11}$ and $k^{3/5}\delta^{2/5}$. Proving that profile requires the other two lower bounds and a matching packing construction. [Prescribed-count theorem](../SquarePacking/WastedSpace/BelowInteger.lean#L198)
+
+## Adding squares to a grid
+
+At side $k+\varepsilon$, remove the interval $[0,\varepsilon)$ from each coordinate period and assign density $1/(1-\varepsilon)$ on the remainder. The product of these two densities integrates to exactly $k^2$ on the container. For $0<\varepsilon\le\tfrac12$, its absolute error against uniform area on any rotated unit tile is at most $24\varepsilon$. These two facts are verified in Lean. [Periodic test](../SquarePacking/WastedSpace/AboveInteger.lean#L71) · [Tile estimate](../SquarePacking/WastedSpace/AboveInteger.lean#L100)
+
+The proposed lower bound for extra tiles is $s(k^2+m)-k\gtrsim m^{3/8}k^{-5/8}$. Lean proves it with constant $1/3$ when $k^{3/5}\le m\le k$ by area. For small $m$, including one extra square, the draft uses a signed tile estimate of order $\varepsilon\theta^2$ and a cutoff for large inclinations. Both steps remain to be formalized. [Verified range for extra squares](../SquarePacking/WastedSpace/AboveInteger.lean#L160)
+
 ## The paper and the Lean proof
 
 Both proofs use one diagonal mode and the energy estimate above. The paper integrates the phase error over a strip. Lean verifies the edge-flux bound separately and obtains the phase predictions using the November proof’s regularized fields, with an estimate for the characteristics it discards. It bounds the interaction of the two transported densities in incoming coordinates. For Fourier cancellation it uses centered primitives on the rectangle and bounds the cubic remainder in the tile response. The November proof used a product of Fejér kernels and a four-copy construction at half-integer sides. [Revised paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean phase predictions](../SquarePacking/Transport/RealPrediction.lean#L151) · [Transverse density bound](../SquarePacking/Transport/JointFlow.lean#L109) · [November version](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) · [Verification commands](../README.md#verify-the-proofs)

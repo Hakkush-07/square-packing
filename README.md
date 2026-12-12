@@ -36,7 +36,7 @@ After three deletions, the six remaining unit squares still need side $3$. After
 
 This threshold also measures the jump in wasted space. As $x$ approaches a positive integer $k$ from below, $W(x)$ tends to $c^{\ast}(k)+1$. At $k$ the grid fills the square and $W(k)=0$.
 
-A horizontal cut through opposite sides of a tile uses at least one unit of width. On a line of width strictly less than $k$, at most $k-1$ such cuts can fit side by side. Write $E$ for the number of missing tiles. For tiles tilted by at most $E^{-2/3}$, the single-mode estimate from the wasted-space proof bounds the sum of the squared angles by $C E^{5/3}$. Counting the missing width across heights then gives $k\le C' E^{8/3}$. [Horizontal-chord count](SquarePacking/Deficiency/ChordCounting.lean#L162) · [Height estimate](SquarePacking/Deficiency/CompressionNecessity.lean#L112) · [Shared rigidity estimate](SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Deduction of the exponent](SquarePacking/Deficiency/Compression.lean#L82)
+A horizontal cut through opposite sides of a tile uses at least one unit of width. On a line of width strictly less than $k$, at most $k-1$ such cuts can fit side by side. Write $E$ for the number of missing tiles. For tiles tilted by at most $E^{-2/3}$, the single-mode estimate from the wasted-space proof bounds the sum of the squared angles by $C E^{5/3}$. Counting the missing width across heights then gives $k\le C' E^{8/3}$. [Horizontal-chord count](SquarePacking/Deficiency/ChordCounting.lean#L214) · [Height estimate](SquarePacking/Deficiency/CompressionNecessity.lean#L126) · [Shared rigidity estimate](SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Deduction of the exponent](SquarePacking/Deficiency/Compression.lean#L82)
 
 [Paper](papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf) · [LaTeX source](papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex) · [Lean lower bound](SquarePacking/Deficiency.lean#L23) · [Lean left-limit theorem](SquarePacking/Deficiency.lean#L32)
 
@@ -86,6 +86,7 @@ The table lists the planar results in `SquarePacking.WastedSpace`, `SquarePackin
 | --- | --- |
 | One absolute $c>0$ gives $W(k+1/2)\ge c k^{3/5}$ for every $k\in\mathbb N$. | [halfInteger_three_fifths](SquarePacking/WastedSpace.lean#L32) |
 | For every real $x>0$, put $p=x\lVert x\rVert$. Then $W(x)\ge c\min(p,p^{3/5})$ with one absolute $c>0$. The same constant works in the corresponding rectangle bound. | [uniformWaste_three_fifths](SquarePacking/WastedSpace.lean#L19) |
+| For all sufficiently large integers $k$, $W(k-\delta)\ge c k^{3/8}$ uniformly over $0<\delta\le\tfrac12$. | [minimumWaste_below_integer_three_eighths](SquarePacking/WastedSpace/BelowInteger.lean#L132) · [Proof overview](docs/wasted-space.md#approaching-an-integer-from-below) |
 | For each fixed $0<r<1$, there is a $c_r>0$ such that $W(k+r)\ge c_r k^{3/5}$ for all sufficiently large integers $k$. | [minimumWaste_fixed_fraction_three_fifths](SquarePacking/WastedSpace.lean#L65) |
 | There is an absolute $c>0$ such that $c^{\ast}(k)\ge c k^{3/8}$ for all sufficiently large integers $k$. | [cStar_three_eighths](SquarePacking/Deficiency.lean#L23) |
 | At each positive integer $k$, the left limit of $W(x)$ equals $c^{\ast}(k)+1$. | [tendsto_minimumWaste_left_cStar](SquarePacking/Deficiency.lean#L32) |

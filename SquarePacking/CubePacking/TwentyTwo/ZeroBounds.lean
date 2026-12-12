@@ -8,7 +8,7 @@ public import SquarePacking.CubePacking.TwentyTwo.Frame
 noncomputable section
 namespace SquarePacking.CubePacking.TwentyTwo
 
-private theorem zero_form {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
+theorem zero_form {R : Mat} (h : IsFrame R) {i k t j l m : Axis}
     (hik : i ≠ k) (hkt : k ≠ t) (hti : t ≠ i) (hjl : j ≠ l) (hlm : l ≠ m) (hmj : m ≠ j)
     (hz : R i j = 0) :
     |R k l| = |R i m| * |R t j| ∧ |R k m| = |R i l| * |R t j| ∧

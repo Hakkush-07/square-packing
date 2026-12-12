@@ -129,14 +129,12 @@ private theorem integral_chordLength_height (i : ι) :
 
 end Packing
 
-private theorem missing_chord {a b n : ℕ} (P : Packing (Fin n) a b)
-    (hc : P.StrictlyCompressed) (y : ℝ) :
-    1 ≤ ((a : ℝ) - ∑ i, (P.tile i).chordLength y) +
+private theorem missing_chord {a b : ℝ} {k n : ℕ} (P : Packing (Fin n) a b)
+    (hwidth : ∀ y, ∑ i, (P.tile i).chordLength y < k) (y : ℝ) :
+    a - (k - 1 : ℝ) ≤ (a - ∑ i, (P.tile i).chordLength y) +
       (∑ i, (P.tile i).inclination ^ 2 * (P.tile i).chordLength y) +
       ∑ i, (P.tile i).endLength y := by
   classical
-  obtain ⟨x, hx, hxa, htiles⟩ := hc
-  let Q : Packing (Fin n) x b := ⟨P.tile, htiles, P.disjoint⟩
   let s := Finset.univ.filter (fun i => y ∈ (P.tile i).chordBand)
   have hs : (s.card : ℝ) ≤ ∑ i, (P.tile i).chordLength y := calc
     _ = ∑ i ∈ s, (1 : ℝ) := by simp
@@ -144,9 +142,9 @@ private theorem missing_chord {a b n : ℕ} (P : Packing (Fin n) a b)
       (P.tile i).one_le_chordLength_on_band (Finset.mem_filter.mp hi).2
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
       fun i _ _ => (P.tile i).chordLength_nonneg y
-  have hlt : (s.card : ℝ) < a := (hs.trans (Q.sum_chordLength_le_width hx.le y)).trans_lt hxa
-  have hcard : (s.card : ℝ) + 1 ≤ a := by
-    exact_mod_cast Nat.succ_le_of_lt (show s.card < a by exact_mod_cast hlt)
+  have hlt : (s.card : ℝ) < k := hs.trans_lt (hwidth y)
+  have hcard : (s.card : ℝ) + 1 ≤ k := by
+    exact_mod_cast Nat.succ_le_of_lt (show s.card < k by exact_mod_cast hlt)
   have hi (i : Fin n) : (P.tile i).chordLength y ≤
       (if y ∈ (P.tile i).chordBand then (1 : ℝ) else 0) +
       (P.tile i).inclination ^ 2 * (P.tile i).chordLength y + (P.tile i).endLength y := by
@@ -158,17 +156,21 @@ private theorem missing_chord {a b n : ℕ} (P : Packing (Fin n) a b)
   change _ ≤ (s.card : ℝ) + _ + _ at ht
   linarith
 
-/-- The integrated chord count before charging small angles to the defective phase. -/
-theorem Packing.height_le_chordWeight {a b n : ℕ} (P : Packing (Fin n) a b)
-    (hc : P.StrictlyCompressed) :
-    (b : ℝ) / 2 ≤ P.waste + 257 * P.angularEnergy + 2 * ∑ i, (P.tile i).chordWeight b := by
-  let H := middleHeights b
+/-- On each middle half-interval, at most `k - 1` central chords fit.
+The gap is measured in the actual rectangle of real sides `a, b`. -/
+theorem Packing.height_le_chordWeight_of_width {a b : ℝ} {k m n : ℕ}
+    (P : Packing (Fin n) a b) (ha : 0 ≤ a) (hm : (m : ℝ) ≤ b)
+    (hwidth : ∀ y, ∑ i, (P.tile i).chordLength y < k) :
+    (m / 2 : ℝ) * (a - (k - 1 : ℝ)) ≤
+      P.waste + 257 * P.angularEnergy + 2 * ∑ i, (P.tile i).chordWeight m := by
+  let H := middleHeights m
   let J := Icc (0 : ℝ) b
-  let gap (y : ℝ) := (a : ℝ) - ∑ i, (P.tile i).chordLength y
+  let gap (y : ℝ) := a - ∑ i, (P.tile i).chordLength y
+  have hb : 0 ≤ b := (Nat.cast_nonneg m).trans hm
   let excess (y : ℝ) := ∑ i, (P.tile i).inclination ^ 2 * (P.tile i).chordLength y
   let ends (y : ℝ) := ∑ i, (P.tile i).endLength y
   have hj : volume J ≠ ⊤ := measure_Icc_lt_top.ne
-  have hsub : H ⊆ J := middleHeights_subset b
+  have hsub : H ⊆ J := (middleHeights_subset m).trans (Icc_subset_Icc le_rfl hm)
   have hi := integrable_finsetSum Finset.univ (fun i _ => (P.tile i).integrable_chordLength)
   have hig : IntegrableOn gap J := (integrableOn_const hj).sub hi.integrableOn
   have hie : Integrable excess := integrable_finsetSum Finset.univ fun i _ =>
@@ -177,13 +179,13 @@ theorem Packing.height_le_chordWeight {a b n : ℕ} (P : Packing (Fin n) a b)
     (P.tile i).integrable_endLength
   have hg : (∫ y in H, gap y) ≤ P.waste := calc
     _ ≤ ∫ y in J, gap y := setIntegral_mono_set hig (ae_of_all _ fun y =>
-      sub_nonneg.mpr (P.sum_chordLength_le_width (by positivity) y)) (ae_of_all _ hsub)
+      sub_nonneg.mpr (P.sum_chordLength_le_width ha y)) (ae_of_all _ hsub)
     _ = _ := by
       dsimp only [gap, J]
       rw [integral_sub (integrableOn_const hj) hi.integrableOn, integral_finsetSum _ (fun i _ =>
         (P.tile i).integrable_chordLength.integrableOn), setIntegral_const]
       simp [J, P.integral_chordLength_height, measureReal_def, Real.volume_Icc, Packing.waste,
-        mul_comm]
+        ENNReal.toReal_ofReal hb, mul_comm]
   have he : (∫ y in H, excess y) ≤ P.angularEnergy := calc
     _ ≤ ∫ y, excess y := setIntegral_le_integral hie (ae_of_all _ fun y => Finset.sum_nonneg
       fun i _ => mul_nonneg (sq_nonneg _) ((P.tile i).chordLength_nonneg y))
@@ -191,21 +193,30 @@ theorem Packing.height_le_chordWeight {a b n : ℕ} (P : Packing (Fin n) a b)
       simp only [excess, integral_finsetSum _ (fun i _ =>
         (P.tile i).integrable_chordLength.const_mul ((P.tile i).inclination ^ 2)),
         integral_const_mul, UnitSquare.integral_chordLength, mul_one, angularEnergy]
-  have hz : (∫ y in H, ends y) ≤ 256 * P.angularEnergy + 2 * ∑ i, (P.tile i).chordWeight b := by
+  have hz : (∫ y in H, ends y) ≤ 256 * P.angularEnergy + 2 * ∑ i, (P.tile i).chordWeight m := by
     rw [show (∫ y in H, ends y) = ∑ i, ∫ y in H, (P.tile i).endLength y from
       integral_finsetSum _ (fun i _ => (P.tile i).integrable_endLength.integrableOn)]
     simpa only [Finset.sum_add_distrib, ← Finset.mul_sum, angularEnergy] using
-      Finset.sum_le_sum (s := Finset.univ) (fun i _ => (P.tile i).integral_middle_endLength b)
-  have h := setIntegral_mono_on (f := fun _ : ℝ => (1 : ℝ))
+      Finset.sum_le_sum (s := Finset.univ) (fun i _ => (P.tile i).integral_middle_endLength m)
+  have h := setIntegral_mono_on (f := fun _ : ℝ => a - (k - 1 : ℝ))
     (g := fun y => gap y + excess y + ends y) (integrableOn_const ((measure_mono hsub).trans_lt
       hj.lt_top).ne) (((hig.mono_set hsub).add hie.integrableOn).add hiz.integrableOn)
-    (measurableSet_middleHeights b) (fun y _ => missing_chord P hc y)
-  rw [setIntegral_const, smul_eq_mul, mul_one, measureReal_middleHeights] at h
+    (measurableSet_middleHeights m) (fun y _ => missing_chord P hwidth y)
+  rw [setIntegral_const, smul_eq_mul, measureReal_middleHeights] at h
   change _ ≤ ∫ x in H, (gap + excess) x + ends x at h
   rw [integral_add ((hig.mono_set hsub).add hie.integrableOn) hiz.integrableOn] at h
   simp only [Pi.add_apply] at h
   rw [integral_add (hig.mono_set hsub) hie.integrableOn] at h
   change _ ≤ (∫ y in H, gap y) + (∫ y in H, excess y) + ∫ y in H, ends y at h
   linarith
+
+/-- The integer-rectangle form, obtained by counting in the narrower packing. -/
+theorem Packing.height_le_chordWeight {a b n : ℕ} (P : Packing (Fin n) a b)
+    (hc : P.StrictlyCompressed) :
+    (b : ℝ) / 2 ≤ P.waste + 257 * P.angularEnergy + 2 * ∑ i, (P.tile i).chordWeight b := by
+  obtain ⟨x, hx, hxa, htiles⟩ := hc
+  let Q : Packing (Fin n) x b := ⟨P.tile, htiles, P.disjoint⟩
+  simpa using P.height_le_chordWeight_of_width (k := a) (m := b) (Nat.cast_nonneg _) le_rfl
+    (fun y => (Q.sum_chordLength_le_width hx.le y).trans_lt hxa)
 
 end SquarePacking

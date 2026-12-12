@@ -13,8 +13,8 @@ public import SquarePacking.CubePacking
 public import SquarePacking.CubePacking.WastedVolume
 public import SquarePacking.StripMeasure
 public import SquarePacking.WastedSpace
+public import SquarePacking.WastedSpace.BelowInteger
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-
 /-! # Hypercube packing
 
 The orthogonal-frame model agrees with the angle model in the plane and
@@ -193,5 +193,20 @@ theorem minimumSide_pow_sub_eventually {d : ℕ} (hd : 2 ≤ d) (j : ℕ) :
   filter_upwards [eventually_ge_atTop (j + 1), hg.eventually_ge_atTop (j : ℝ), hb] with k hk hj h
   apply (le_cStar_iff (by omega) ((show j ≤ k by omega).trans (Nat.le_pow (by omega : 0 < d)))).mp
   exact_mod_cast hj.trans h
+
+/-- A fixed dimension has a uniform waste floor throughout each half-unit interval
+immediately below a sufficiently large integer. -/
+theorem minimumWaste_below_integer_three_eighths {d : ℕ} (hd : 2 ≤ d) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
+      c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ minimumWaste d (k - δ) := by
+  obtain ⟨C, hC, transfer⟩ := minimumWaste_transfer hd
+  obtain ⟨b, hb, planar⟩ := WastedSpace.minimumWaste_below_integer_three_eighths
+  refine ⟨C * b, mul_pos hC hb, ?_⟩
+  filter_upwards [planar, eventually_ge_atTop 2] with k hk hk'
+  intro δ hδ hhalf
+  have hx : 1 ≤ (k : ℝ) - δ := by linarith [show (2 : ℝ) ≤ k by exact_mod_cast hk']
+  have h := transfer _ hx
+  rw [minimumWaste_two _ (by linarith)] at h
+  exact (mul_assoc ..).le.trans ((mul_le_mul_of_nonneg_left (hk δ hδ hhalf) hC.le).trans h)
 
 end SquarePacking.HypercubePacking

@@ -862,3 +862,143 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.HypercubePacking.cStar_ratio_of_linear_window
+
+/-- info: 'SquarePacking.WastedSpace.minimumRectWaste_below_integer_three_eighths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumRectWaste_below_integer_three_eighths
+
+/-- info: 'SquarePacking.WastedSpace.minimumWaste_below_integer_three_eighths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumWaste_below_integer_three_eighths
+
+/-- info: 'SquarePacking.WastedSpace.minimumRectWaste_below_integer_aspect_ratio' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumRectWaste_below_integer_aspect_ratio
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_area_excess_below_square' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_area_excess_below_square
+
+/-- info: 'SquarePacking.WastedSpace.integral_extraSquareTest' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.integral_extraSquareTest
+
+/-- info: 'SquarePacking.WastedSpace.integral_abs_extraSquareTest_tile' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.integral_abs_extraSquareTest_tile
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_of_many_additions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_of_many_additions
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.inside_disk_393' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.inside_disk_393
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.inside_disk_437' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.inside_disk_437
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.inside_rectangle' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.inside_rectangle
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.mark_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.mark_count
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.total_weight' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.total_weight
+
+/-- info: 'SquarePacking.CubePacking.Nineteen.minimumSide_eq_three_of_mark_cover' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Nineteen.minimumSide_eq_three_of_mark_cover
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.costs' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.costs
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.phase_weight_bound' depends on axioms:
+    [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.phase_weight_bound
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.axis_band_mass' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.axis_band_mass
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.minimumSide_eq_of_tilted_bands' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.minimumSide_eq_of_tilted_bands
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.band_mass_of_box' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.band_mass_of_box
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.phase_pair_area' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.phase_pair_area
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.small_tilt_band_mass' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.small_tilt_band_mass
+
+/-- info: 'SquarePacking.CubePacking.GridPlanes.minimumSide_eq_of_large_tilt_boxes' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.GridPlanes.minimumSide_eq_of_large_tilt_boxes
+
+/-- info: 'SquarePacking.CubePacking.rationalBandLower_le_sectionBand' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.rationalBandLower_le_sectionBand
+
+/-- info: 'SquarePacking.CubePacking.sectionBand_lower_of_tail_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.sectionBand_lower_of_tail_bounds
+
+/-- info: 'SquarePacking.HypercubePacking.minimumWaste_add_dim_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumWaste_add_dim_le
+
+/-- info: 'SquarePacking.HypercubePacking.strictPackingNumber_growth_rate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.strictPackingNumber_growth_rate
+
+/-- info: 'SquarePacking.HypercubePacking.growth_rate_below_two' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.growth_rate_below_two
+
+/-- info: 'SquarePacking.HypercubePacking.packingNumber_growth_rate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.packingNumber_growth_rate
+
+/-- info: 'SquarePacking.HypercubePacking.minimumWaste_below_integer_three_eighths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.minimumWaste_below_integer_three_eighths
