@@ -22,6 +22,52 @@ theorem TransportDirection.measurableSet_defectiveSection {ι : Type*} (d : Tran
   ((((d.measurable_phase tile hd).comp (measurable_id.prodMk measurable_const)).sub
     measurable_const).norm)
 
+/-- On a surviving trajectory at a defective endpoint, at least half
+the phase discrepancy must come from integrated drift. The occupation
+estimate turns this lower bound into a width estimate for the section. -/
+theorem CostControlledFlow.defective_width {ι : Type*} {tile : ι → UnitSquare}
+    {d : TransportDirection} {K τ t₀ : ℝ} {F : TransverseFlow (d.velocity tile (K * τ)) t₀}
+    (H : CostControlledFlow d tile K τ F)
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    {m E Q y : ℝ} (hm : 0 < m) (hE : 0 ≤ E) (hQ : 0 ≤ Q)
+    (mass : ∫⁻ p, phaseDriftDensity tile (K * τ) p = ENNReal.ofReal E + ENNReal.ofReal Q)
+    {D : Set ℝ} (hD : MeasurableSet D) (hdef : D ⊆ d.defectiveSection tile y (m + m))
+    (drift : ∀ l ∈ F.survivingLabels d tile τ, F.position y l ∈ D →
+      ‖d.phase tile (F.sectionPath l y) - 1‖ₑ ≤ ENNReal.ofReal m + ENNReal.ofReal (2 * Real.pi) *
+        ∫⁻ s in Iic y, phaseDriftDensity tile (K * τ) (d.physical (F.sectionPath l s))) :
+    volume (D ∩ F.position y '' F.survivingLabels d tile τ) ≤
+      ENNReal.ofReal (2 * Real.pi * 4 / m * (E + Q)) := by
+  let : Countable ι := countable_tiles tile hd
+  let G := F.position y '' F.survivingLabels d tile τ
+  let ρ := phaseDriftDensity tile (K * τ)
+  let I (x : ℝ) := ∫⁻ s in Iic y, ρ (d.physical (F.sectionPath (F.label (x, y)) s))
+  have hG : MeasurableSet G :=
+    (F.sectionEquiv y).toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr
+      (F.measurableSet_survivingLabels ((d.contDiff_velocity tile hd _).of_le (by simp)) d tile τ)
+  have hρ := measurable_phaseDriftDensity tile hd (K * τ)
+  have hocc : ∫⁻ x in G, I x ≤ 4 * (ENNReal.ofReal E + ENNReal.ofReal Q) :=
+    (H.occupation_surviving hd y hρ).trans (mul_le_mul_right
+      ((d.lintegral_sections_le ρ hρ y).trans_eq mass) _)
+  have hpt (x : ℝ) (hx : x ∈ D ∩ G) : ENNReal.ofReal m ≤ ENNReal.ofReal (2 * Real.pi) * I x := by
+    obtain ⟨hxD, l, hl, rfl⟩ := hx
+    have h : ENNReal.ofReal (m + m) ≤ ‖d.phase tile (F.sectionPath l y) - 1‖ₑ := by
+      rw [← ofReal_norm]
+      exact ENNReal.ofReal_le_ofReal (hdef hxD)
+    rw [ENNReal.ofReal_add hm.le hm.le] at h
+    simpa only [I, F.label_position] using
+      ENNReal.le_of_add_le_add_left ENNReal.ofReal_ne_top (h.trans (drift l hl hxD))
+  have hmass : volume (D ∩ G) * ENNReal.ofReal m ≤
+      ENNReal.ofReal (2 * Real.pi) * (4 * (ENNReal.ofReal E + ENNReal.ofReal Q)) := calc
+    _ = ∫⁻ _x in D ∩ G, ENNReal.ofReal m := by simp [mul_comm]
+    _ ≤ ∫⁻ x in D ∩ G, ENNReal.ofReal (2 * Real.pi) * I x := setLIntegral_mono' (hD.inter hG) hpt
+    _ ≤ ∫⁻ x in G, ENNReal.ofReal (2 * Real.pi) * I x := lintegral_mono_set inter_subset_right
+    _ ≤ _ := by rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]; exact mul_le_mul_right hocc _
+  rw [show 2 * Real.pi * 4 / m * (E + Q) = (2 * Real.pi * (4 * (E + Q))) / m by ring,
+    ENNReal.ofReal_div_of_pos hm, ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * Real.pi),
+    ENNReal.ofReal_mul (by norm_num : 0 ≤ (4 : ℝ)), ENNReal.ofReal_add hE hQ]
+  exact (ENNReal.le_div_iff_mul_le (Or.inl (ENNReal.ofReal_pos.mpr hm).ne')
+    (Or.inl ENNReal.ofReal_ne_top)).mpr (by simpa using hmass)
+
 universe u
 
 /-- The phase-defective width estimate of §3. The boundary trace convention gives it on
@@ -56,45 +102,18 @@ theorem exists_phaseDefect_section_bound {η : ℝ} (hη : 0 < η) :
   let tile := P.gridCompletion
   let G := F.position y '' F.survivingLabels d tile τ
   let D := d.defectiveSection tile y η
-  let ρ := phaseDriftDensity tile (K * τ)
-  let I (x : ℝ) := ∫⁻ s in Iic y, ρ (d.physical (F.sectionPath (F.label (x, y)) s))
   let E := P.waste
   let Q := P.smallAngleEnergy (K * τ)
   have hE : 0 ≤ E := P.waste_nonneg (by positivity) (by positivity)
   have hQ : 0 ≤ Q := P.smallAngleEnergy_nonneg _
   have hD := d.measurableSet_defectiveSection tile P.gridCompletion_disjoint y η
-  have hG : MeasurableSet G :=
-    (F.sectionEquiv y).toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr
-      (F.measurableSet_survivingLabels ((d.contDiff_velocity tile P.gridCompletion_disjoint _).of_le
-        (by simp)) d tile τ)
-  have hρ := measurable_phaseDriftDensity tile P.gridCompletion_disjoint (K * τ)
-  have hocc : ∫⁻ x in G, I x ≤ 4 * (ENNReal.ofReal E + ENNReal.ofReal Q) := by
-    apply (H.occupation_surviving P.gridCompletion_disjoint y hρ).trans
-    exact mul_le_mul_right ((d.lintegral_sections_le ρ hρ y).trans_eq
-      (P.lintegral_phaseDriftDensity _)) _
-  have hpt (x : ℝ) (hx : x ∈ D ∩ G) : ENNReal.ofReal m ≤ ENNReal.ofReal (2 * Real.pi) * I x := by
-    obtain ⟨hxD, l, hl, rfl⟩ := hx
-    have h := (hphase P H hK hτ (by linarith) hcut hl y).1
-    have hv' : ENNReal.ofReal η ≤ ‖d.phase tile (F.sectionPath l y) - 1‖ₑ := by
-      rw [← ofReal_norm]
-      exact ENNReal.ofReal_le_ofReal hxD
-    have hh := hv'.trans (h.trans (add_le_add (ENNReal.ofReal_le_ofReal her) le_rfl))
-    have he : ENNReal.ofReal η = ENNReal.ofReal m + ENNReal.ofReal m := by
-      rw [← ENNReal.ofReal_add hm.le hm.le, show m + m = η by dsimp [m]; ring]
-    rw [he] at hh
-    simpa only [I, F.label_position] using ENNReal.le_of_add_le_add_left ENNReal.ofReal_ne_top hh
-  have hmass : volume (D ∩ G) * ENNReal.ofReal m ≤
-      ENNReal.ofReal (2 * Real.pi) * (4 * (ENNReal.ofReal E + ENNReal.ofReal Q)) := calc
-    _ = ∫⁻ _x in D ∩ G, ENNReal.ofReal m := by simp [mul_comm]
-    _ ≤ ∫⁻ x in D ∩ G, ENNReal.ofReal (2 * Real.pi) * I x := setLIntegral_mono' (hD.inter hG) hpt
-    _ ≤ ∫⁻ x in G, ENNReal.ofReal (2 * Real.pi) * I x := lintegral_mono_set inter_subset_right
-    _ ≤ _ := by rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]; exact mul_le_mul_right hocc _
   have hgood : volume (D ∩ G) ≤ ENNReal.ofReal (L * (E + Q)) := by
-    rw [show L * (E + Q) = (2 * Real.pi * (4 * (E + Q))) / m by dsimp [L]; ring,
-      ENNReal.ofReal_div_of_pos hm, ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * Real.pi),
-      ENNReal.ofReal_mul (by norm_num : 0 ≤ (4 : ℝ)), ENNReal.ofReal_add hE hQ]
-    exact (ENNReal.le_div_iff_mul_le (Or.inl (ENNReal.ofReal_pos.mpr hm).ne')
-      (Or.inl ENNReal.ofReal_ne_top)).mpr (by simpa using hmass)
+    apply H.defective_width P.gridCompletion_disjoint hm hE hQ
+      (P.lintegral_phaseDriftDensity _) hD
+    · rw [show m + m = η by dsimp [m]; ring]
+    · intro l hl _
+      exact (hphase P H hK hτ (by linarith) hcut hl y).1.trans
+        (add_le_add (ENNReal.ofReal_le_ofReal her) le_rfl)
   have hexc : volume Gᶜ ≤ B * ENNReal.ofReal E / ENNReal.ofReal τ := by
     simpa only [G, ← image_compl_eq (F.bijective y)] using himg y
   have hEτ : E ≤ E / τ := (le_div_iff₀ hτ).mpr (mul_le_of_le_one_right hE hτ₁)

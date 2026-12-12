@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Transverse.Sound
+public import SquarePacking.CubePacking.SideThree.Transverse.Test
 
 /-! # Simultaneous misses of the two vertical chords on a face -/
 

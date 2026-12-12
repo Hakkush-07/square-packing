@@ -1,13 +1,16 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.Owners
-public import SquarePacking.CubePacking.Seventeen.Patch.Cover
-public import SquarePacking.CubePacking.Seventeen.Patch.Long
+public import SquarePacking.CubePacking.SideThree.Patch.Cover
+public import SquarePacking.CubePacking.SideThree.Patch.Long
 
 /-! # A corner tile missing a fifth point contains the extended tip -/
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open TwentyTwo Patch
@@ -24,7 +27,8 @@ theorem radial_fifth (s : View) (v : Vertex) (i k : Direction) :
     simpa only [radial, ite_eq_right he] using radial_edge (cornerAt s v) (permute s i) k
 
 /-- Move the longitudinal axis to the last position and apply the long chord. -/
-theorem Patch.Window.extend_at {R : Mat} {x y z : ℝ} (h : Window R x y z)
+theorem Patch.Window.extend_at [Patch.Oblique.Certificate]
+    {R : Mat} {x y z : ℝ} (h : Window R x y z)
     (k : Direction) (hn : ¬Inside R (x - if 0 = k then 1 / 5 else 1 / 2)
       (y - if 1 = k then 1 / 5 else 1 / 2) (z - if 2 = k then 1 / 5 else 1 / 2)) :
     Inside R (x - if 0 = k then 257 / 250 else 1 / 2)
@@ -35,7 +39,8 @@ theorem Patch.Window.extend_at {R : Mat} {x y z : ℝ} (h : Window R x y z)
   · exact inside_yz.mp (h.yz_swap.extension (fun t => hn (inside_yz.mp t)))
   · exact h.extension hn
 
-theorem extendCorner (s : View) (v : Vertex) (j : Direction) (q : UnitCube)
+theorem extendCorner [Patch.Oblique.Certificate]
+    (s : View) (v : Vertex) (j : Direction) (q : UnitCube)
     (hq : q.closedTile ⊆ container 3) (hn : mids q = ∅) (h : AtSlot q (some (cornerAt s v)))
     (hf : fifth s v j ∉ q.closedTile) : probe s v j (66 / 125) ∈ q.closedTile := by
   obtain ⟨C,he⟩ := corner_chart h.2

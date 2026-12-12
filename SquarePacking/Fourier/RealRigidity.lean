@@ -1,8 +1,6 @@
 module
 
 public import SquarePacking.Fourier.DiagonalRigidity
-public import SquarePacking.Fourier.UpperBound
-public import SquarePacking.Fourier.RealDetectorLower
 
 /-! # Sharp angular rigidity in real rectangles -/
 

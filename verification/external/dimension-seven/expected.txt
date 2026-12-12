@@ -1,0 +1,8 @@
+Allocation passed 4729500 leaves
+piece 1: cumulative 337709 nodes, depth 35, spectral 3, quadratic 168852
+piece 2: cumulative 824588 nodes, depth 35, spectral 1809, quadratic 410486
+piece 3: cumulative 1639341 nodes, depth 35, spectral 21737, quadratic 797935
+piece 4: cumulative 3293240 nodes, depth 35, spectral 194298, quadratic 1452324
+piece 5: cumulative 6402995 nodes, depth 35, spectral 780592, quadratic 2420908
+piece 6: cumulative 11628302 nodes, depth 38, spectral 2021210, quadratic 3792944
+All seven-dimensional simplex checks passed.

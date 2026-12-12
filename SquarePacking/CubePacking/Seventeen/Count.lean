@@ -1,14 +1,19 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Weight
+public import SquarePacking.CubePacking.SideThree.Weight
 
-/-! # Counting marks in the normalized packing -/
+/-! # Counting marks in a normalized packing of seventeen tiles -/
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Finset
+
+abbrev Tile := Fin 17
 
 /-- The normalized packing supplied by strict compression. -/
 structure Room where
@@ -41,7 +46,7 @@ theorem edge_budget : ∑ i, (mids (P.tile i)).card ≤ 12 :=
 def excess (t : Tile) := (light (P.tile t)).card - (if t ∈ P.off then 3 else 1)
 def extraMid (t : Tile) := (mids (P.tile t)).card - 1
 
-theorem accounts :
+theorem accounts [Orientation.Cover] :
     17 + 2 * P.off.card + ∑ t, P.excess t ≤ 30 ∧
     P.active.card + ∑ t, P.extraMid t ≤ 12 ∧ P.active.card + P.off.card = 17 := by
   have he : ∀ t, (light (P.tile t)).card =
@@ -68,7 +73,7 @@ theorem accounts :
     simpa [← sum_filter, -mem_active] using hq
   · simp [active, Tile]
 
-theorem off_five_or_six : P.off.card = 5 ∨ P.off.card = 6 := by
+theorem off_five_or_six [Orientation.Cover] : P.off.card = 5 ∨ P.off.card = 6 := by
   obtain ⟨_, _, _⟩ := P.accounts
   omega
 

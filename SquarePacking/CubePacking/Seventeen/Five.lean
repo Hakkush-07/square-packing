@@ -6,13 +6,17 @@ public import SquarePacking.CubePacking.Seventeen.Bridge
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.Owners
 
 open Atom
 
 variable {P : Room} {D : Diagram P false} (O : Owners D)
 
-theorem valid_square (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
+theorem valid_square [Orientation.Cover] [Patch.Oblique.Certificate]
+    (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
     (hij : i ≠ j) : Valid O.truth (square v i j) := by
   have hk : ∀ i j, i ≠ j → third i j ≠ i := by decide +kernel
   have step (a : Atom) (l : List Atom) : (∃ b ∈ a :: l, O.truth b) ↔
@@ -47,7 +51,8 @@ theorem valid_square (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Di
   · rintro ⟨f, b, t, m, x, n⟩
     exact (O.two_face G v i j hij (O.two_exact t m) x (O.directed_wings n)).2 b f
 
-theorem reject (O : Owners D) (h : CornerPatch) (motion : MotionTest)
+theorem reject [FaceTest.Cover] [Orientation.Cover] [Patch.Oblique.Certificate]
+    (O : Owners D) (h : CornerPatch) (motion : MotionTest)
     (G : FiveGeometry) : False := by
   apply no_assignment false O.truth
   refine valid_append (D.valid_initial (fun _ => Iff.rfl) Iff.rfl (fun _ => Iff.rfl)) ?_

@@ -21,15 +21,7 @@ theorem exists_pinwheel_directional_prediction :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ}
       (P : Packing ι a b), 0 ≤ a → 0 ≤ b → ∀ (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R →
       R / P.waste ≤ δ → ∀ d : TransportDirection,
-      let E := P.waste
-      let tile := P.pinwheelCompletion
-      let r := K * (R / E)
-      ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile r) s) (G : Set Point),
-        d.ExteriorSection tile s ∧ MeasurableSet G ∧
-        (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
-        (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
-          ‖d.phase tile (d.scaledSection (E ^ 2) p) - F.scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-            ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E)) := by
+      P.DirectionalPhasePrediction P.pinwheelCompletion C K T R d := by
   obtain ⟨K, δ, B, hK, hδ, hB, hv, hc, flow⟩ := exists_edgeAvoiding_flow.{u}
   obtain ⟨A, hA, phase⟩ := exists_pinwheel_phase_prediction.{u}
   obtain ⟨D, hD, row⟩ := exists_pinwheel_section_density_bound.{u}
@@ -37,7 +29,10 @@ theorem exists_pinwheel_directional_prediction :
   obtain ⟨O, hO, outside⟩ := exists_pinwheel_outside_label_energy.{u}
   let C := D * B.toReal + O + N * A * K + 16 * Real.pi * D
   refine ⟨C, K, min δ 1, by dsimp [C]; positivity, hK, lt_min hδ zero_lt_one, ?_⟩
-  intro ι _ a b P ha hb T R hE hT hR hδR d E tile r
+  intro ι _ a b P ha hb T R hE hT hR hδR d
+  let tile := P.pinwheelCompletion
+  unfold Packing.DirectionalPhasePrediction
+  intro E r
   let τ := R / E
   let t := T / E
   let L := E ^ 2
@@ -152,31 +147,10 @@ theorem exists_pinwheel_simultaneous_prediction :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ}
       (P : Packing ι a b), 0 ≤ a → 0 ≤ b → ∀ (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R →
       R / P.waste ≤ δ →
-      let E := P.waste
-      let tile := P.pinwheelCompletion
-      let r := K * (R / E)
-      ∃ (s : TransportDirection → ℝ)
-        (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d)) (G : Set Point),
-        (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧ MeasurableSet G ∧
-        (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
-        ∀ d : TransportDirection,
-          (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
-            ‖d.phase tile (d.scaledSection (E ^ 2) p) -
-              (F d).scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-                ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E)) := by
+      P.SimultaneousPhasePrediction P.pinwheelCompletion C K T R := by
   obtain ⟨A, K, δ, hA, hK, hδ, bound⟩ := exists_pinwheel_directional_prediction.{u}
   refine ⟨2 * A, K, δ, by positivity, hK, hδ, ?_⟩
-  intro ι _ a b P ha hb T R hE hT hR hδR E tile r
-  choose s F G ext mG bad good using bound ι P ha hb T R hE hT hR hδR
-  refine ⟨s, F, G .vertical ∩ G .horizontal, ext, (mG _).inter (mG _), ?_, ?_⟩
-  · rw [compl_inter]
-    apply (lintegral_union_le _ _ _).trans ((add_le_add (bad _) (bad _)).trans ?_)
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-    exact ENNReal.ofReal_le_ofReal (le_of_eq (by ring))
-  · intro d
-    have hsub : G .vertical ∩ G .horizontal ⊆ G d := by cases d <;> simp
-    apply (lintegral_mono_set hsub).trans ((good d).trans (ENNReal.ofReal_le_ofReal ?_))
-    gcongr
-    linarith
+  intro ι _ a b P ha hb T R hE hT hR hδR
+  exact P.simultaneous_of_directional hA hE hT hR (bound ι P ha hb T R hE hT hR hδR)
 
 end SquarePacking

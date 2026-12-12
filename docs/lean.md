@@ -1,0 +1,47 @@
+# Navigating the Lean library
+
+[Results](../README.md) · [Build and verify](verification.md) · [All imports](../SquarePacking.lean)
+
+For formalized results, the [subject pages](../README.md#results) link to the relevant declarations. Start with a theorem to see its hypotheses, then follow the imports to the proof. A module name also gives a Lake target. For example, the two finite six-face bounds can be checked on their own.
+
+```sh
+lake build SquarePacking.CubePacking.SixFace
+lake exe checkSixFace
+```
+
+## Where the theorems live
+
+| Question | Start with | Proof ingredients |
+|---|---|---|
+| How much area is wasted? | [WastedSpace](../SquarePacking/WastedSpace.lean) | [Geometry](../SquarePacking/Geometry/), [Transport](../SquarePacking/Transport/) and [Fourier](../SquarePacking/Fourier/) are shared with the deletion argument. See the [proof guide](wasted-space.md). |
+| What is the sharp half-integer minimum? | [Half-integers](../SquarePacking/Finite/HalfIntegers.lean) | [Measure bound](../SquarePacking/Finite/Measure.lean), [periodic regions](../SquarePacking/Finite/Periodic.lean), [rectangles](../SquarePacking/Finite/Rectangles.lean) and [enlargement](../SquarePacking/Finite/Envelope.lean) |
+| When does beating the grid cost more than five? | [Grid](../SquarePacking/Finite/Grid.lean) | [Local certificates and cited bounds](../SquarePacking/Finite/Endpoints.lean) |
+| Which tiles prevent local compression? | [Göbel packings](../SquarePacking/Finite/Goebel.lean) | [Diagonal chords](../SquarePacking/Finite/Goebel/Segment.lean) and [staircase rows](../SquarePacking/Finite/Goebel/Elbow.lean) |
+| When can a square grid shrink? | [Deficiency](../SquarePacking/Deficiency.lean) | [Compression](../SquarePacking/Deficiency/Compression.lean) and [chord counting](../SquarePacking/Deficiency/ChordCounting.lean). |
+| What does the strip measure imply? | [StripMeasure](../SquarePacking/StripMeasure.lean) | A separate [planar measure argument](../SquarePacking/StripMeasure/). |
+| Which cube counts force a given side? | [CubePacking.Finite](../SquarePacking/CubePacking/Finite.lean) | [Common geometry](../SquarePacking/CubePacking/Geometry/), [side-three estimates](../SquarePacking/CubePacking/SideThree/) and [weighted planes](../SquarePacking/CubePacking/GridCover.lean). Each count has its own [build target](verification.md#checking-a-side-three-result-on-its-own). |
+| How do planar bounds transfer to cubes? | [CubePacking](../SquarePacking/CubePacking.lean) | Two independent finite arguments, detailed below. |
+| What happens at large cubic side lengths? | [CubePacking.Asymptotics](../SquarePacking/CubePacking/Asymptotics.lean) | [Direct construction](../SquarePacking/CubePacking/CubicWaste.lean), [shells](../SquarePacking/CubePacking/Asymptotics/Shell.lean) and [analytic estimates](../results/cubic-asymptotics.md#lean-verification-of-the-cubic-asymptotics). |
+| Which results hold in other dimensions? | [HypercubePacking](../SquarePacking/HypercubePacking.lean) | [One deletion](../SquarePacking/HypercubePacking/OneDeletion.lean), [common ball](../SquarePacking/HypercubePacking/CommonBall.lean), [dimension seven](../SquarePacking/HypercubePacking/Seven.lean) and [growth in dimension](../SquarePacking/HypercubePacking/DimensionLimit.lean). |
+| Which point sets meet every tile? | [Piercing](../SquarePacking/Piercing.lean) | [Finite weights](../SquarePacking/Piercing/Finite.lean), [limiting density](../SquarePacking/Piercing/Density.lean) and [sharp planar theorem](../SquarePacking/Piercing/Planar.lean). |
+
+## Checking the finite square results
+
+`lake build SquarePacking.Finite` builds the [three branches](../SquarePacking/Finite.lean) together. For a smaller build choose `SquarePacking.Finite.Goebel`, `SquarePacking.Finite.Grid` or `SquarePacking.Finite.HalfIntegers`. The Göbel proof uses only the geometric hypotheses on the selected tiles. The half-integer theorem takes six board certificates and one periodic density hypothesis. The grid comparison uses the endpoint table and a separate set of cited bounds. The [verification guide](verification.md#finite-squares-and-half-integer-rectangles) explains how to check the external inputs.
+
+## Following the two cube transfers
+
+Both arguments use the [geometry of plane sections](../SquarePacking/CubePacking/Sections/). They count different layers of a packing.
+
+- **Two opposite faces.** [Dichotomy](../SquarePacking/CubePacking/Dichotomy.lean) gives a geometric alternative for one tile at a wall. [Transfer](../SquarePacking/CubePacking/Transfer.lean) turns it into a deletion bound. [WastedVolume](../SquarePacking/CubePacking/WastedVolume.lean) uses the same alternative at real side lengths.
+- **Six faces.** [SixFace](../SquarePacking/CubePacking/SixFace.lean) combines the wall inequalities and [corner count](../SquarePacking/CubePacking/SixFace/Counting.lean). A [planar obstruction with $j\ge2$ deletions](../SquarePacking/CubePacking/SixFace.lean#L76) yields a cubic obstruction with $j+1$ deletions.
+
+For instance, the six-face [certificate checker](../SquarePacking/CubePacking/SixFace/Certificate.lean) uses [rational arithmetic](../SquarePacking/CubePacking/SixFace/Arithmetic.lean) to check a subdivision of the orientation domain. [Soundness](../SquarePacking/CubePacking/SixFace/Soundness.lean) proves why the tests cover the geometric alternatives. The [compiled checker](../verification/external/six-face/README.md) evaluates the tests on the supplied trees. The [two-face program](../verification/external/two-face/README.md) subdivides its own boxes. Both checker results appear as explicit hypotheses. The [verification guide](verification.md#external-computation) also explains the side-three cover classes, which have no global instances.
+
+## Adding or moving a proof
+
+Use a short topic module for the theorem statements. Put intermediate proofs in its subdirectory. Import a shared lemma from the smallest module that provides it. For example, the [general fixed-deletion theorem](../SquarePacking/HypercubePacking.lean#L180) applies in every dimension from two onwards, including dimension three.
+
+1. Connect the new module to [SquarePacking.lean](../SquarePacking.lean) through its topic. Run `lean --run verification/Imports.lean` to check the source graph.
+2. Build the affected topic. For a new public claim, record the exact hypotheses in [Signatures.lean](../verification/Signatures.lean) and check the dependencies in [Axioms.lean](../verification/Axioms.lean).
+3. Update the subject page, including declaration links. If the proof uses external computation, document the mathematical input, how the program tests it and how to reproduce the check.

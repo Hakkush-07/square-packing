@@ -1,12 +1,13 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Patch.Long
-public import SquarePacking.CubePacking.Seventeen.Incidence
-public import SquarePacking.CubePacking.Seventeen.Patch.Oblique
+public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Wing
 
 /-! # From the oblique and vertical chords to the three short segments -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.EdgeSegments
 
 open TwentyTwo
@@ -15,18 +16,6 @@ noncomputable section
 open Nineteen Patch
 
 variable {R : Mat} {x y z t u v : ℝ}
-
-private theorem interval {a b : ℝ} (ha : Inside R u v a) (hb : Inside R u v b)
-    (ht : a ≤ t) (ht' : t ≤ b) : Inside R u v t := by
-  intro j
-  have h₁ := abs_le.mp (ha j)
-  have h₂ := abs_le.mp (hb j)
-  rw [abs_le]
-  rcases le_total 0 (R 2 j) with hp | hp
-  · constructor <;> linarith only [h₁.1, h₂.2, mul_le_mul_of_nonneg_left ht hp,
-      mul_le_mul_of_nonneg_left ht' hp]
-  · constructor <;> linarith only [h₁.2, h₂.1, mul_le_mul_of_nonpos_left ht hp,
-      mul_le_mul_of_nonpos_left ht' hp]
 
 def Offset (R : Mat) (i : Axis) (x : ℝ) : Prop := |x| ≤ margin R i ∨ |x| ≤ 1 / 5
 
@@ -46,7 +35,8 @@ theorem short (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : Offset R 1 v)
     linarith only [sq_within (abs_le.mp h).1 (abs_le.mp h).2,
       sq_within (abs_le.mp ht).1 (abs_le.mp ht).2]
 
-theorem outer_line (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : Offset R 1 v)
+theorem outer_line [Patch.Oblique.Certificate]
+    (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : Offset R 1 v)
     (hz : 0 ≤ z) (hz' : z ≤ 1 / 2) (hm : ¬ Inside R u v (z - 3 / 5))
     (ht : |t| ≤ 93 / 500) : Inside R u v (z - t) := by
   have h₁ : 0 ≤ z + 57 / 250 := by linarith
@@ -59,30 +49,22 @@ theorem outer_line (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : Offset R 1 v
   exact interval (short hr hu hv (t := -(3 / 10)) (by norm_num)) tip
     (by linarith [(abs_le.mp ht).2]) (by linarith [(abs_le.mp ht).1])
 
-private theorem base_high (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : |v| ≤ margin R 1)
-    (hn : 0 ≤ v) (hz : 0 ≤ z) (hz' : z ≤ 3 / 10)
+private theorem central_line [Patch.Oblique.Certificate]
+    (hr : IsFrame R) (hu : |u| ≤ margin R 0) (hv : |v| ≤ margin R 1)
+    (hn : -(1 / 10) ≤ v) (hz : 0 ≤ z) (hz' : z ≤ 3 / 10)
     (hm : ¬ Inside R u (v - 1 / 10) (z - 3 / 5)) (ht : |t| ≤ 7 / 40) :
     Inside R u v (z - t) := by
-  have hv' := (abs_of_nonneg hn).symm.trans_le hv
+  have hi := (abs_le.mp hv).2
+  have hlo : -(3 / 10) ≤ z - t := by linarith [(abs_le.mp ht).2]
+  have hhi : z - t ≤ 7 / 10 := by linarith [(abs_le.mp ht).1]
+  refine (middle_or_shift hr hu (by linarith) hi hlo hhi).resolve_right ?_
+  intro miss
   have hoff : Offset R 1 (v - 1 / 10) := by
-    left
-    rw [abs_le]
-    constructor <;> linarith [margin_tenth hr 1]
-  rcases le_total (z - t) 0 with h | h
-  · exact boxZ hr hu hv (by rw [abs_le]; constructor <;> linarith [(abs_le.mp ht).2])
-  by_contra miss
-  have hl : z - t ≤ 1 / 2 := by linarith [(abs_le.mp ht).1]
-  have hh := (sharp_chord_hits hr hu hv h (show z - t ≤ 31 / 40 by linarith)
-    (by linarith only [sharp_bounds.1])).resolve_left miss
-  have ob := Oblique.hit hr hu hn hv' h hl miss
-  have top : Inside R u (v - 1 / 10) (z - t - 31 / 40) := by
-    intro j
-    have a := abs_le.mp (hh j)
-    have b := abs_le.mp (ob j)
-    rw [abs_le]
-    constructor <;> linarith only [a.1, a.2, b.1, b.2]
-  exact hm (interval top (short hr hu hoff (t := 0) (by norm_num))
-    (by linarith [(abs_le.mp ht).1]) (by linarith))
+    rcases le_total 0 v with h₀ | h₀
+    · exact .inl (by rw [abs_le]; constructor <;> linarith [(hr.margin_bounds 1).1])
+    · exact .inr (by rw [abs_le]; constructor <;> linarith)
+  have hc := short hr hu hoff (t := 0) (by norm_num)
+  exact hm (interval miss hc (by linarith [(abs_le.mp ht).1]) (by linarith))
 
 /-- The central edge and its two translates, in reflected coordinates. -/
 structure Lines (R : Mat) (x y z : ℝ) : Prop where
@@ -114,7 +96,7 @@ theorem height (hz : z ≤ 1 / 2) (miss : ¬ OtherShifts R x y z) : z < 3 / 10 :
   refine ⟨short o.frame a d hn, inside_xy.mp ?_⟩
   exact short (o.frame.reindex _ _) (swap (by decide) b) (c.imp_left (swap (by decide))) hn
 
-theorem large (hz : z ≤ 3 / 10)
+theorem large [Patch.Oblique.Certificate] (hz : z ≤ 3 / 10)
     (hm : ¬ Inside R (x - 3 / 5) (y - 1 / 2) (z - 3 / 5))
     (hn : ¬ Inside R (x - 1 / 2) (y - 3 / 5) (z - 3 / 5)) :
     Lines R x y z := by
@@ -126,19 +108,10 @@ theorem large (hz : z ≤ 3 / 10)
   refine ⟨?_, fun t ht => inside_xy.mp (outer_line r b' c' o.pos h
     (fun he => hm (inside_xy.mp he)) ht), fun t ht => outer_line o.frame a d o.pos h hn ht⟩
   intro t ht
-  rcases le_total (1 / 2) x with hx | hx
-  · apply inside_xy.mp
-    exact base_high r b' (swap (by decide) a) (by linarith) o.pos hz
-      (fun he => hm (inside_xy.mp (by rwa [show x - 1 / 2 - 1 / 10 = x - 3 / 5 by ring] at he)))
-      ht
-  apply inside_ball o.frame
-  have h₁ := sq_within (x := x - 1 / 2) (r := 1 / 10)
-    (by linarith only [hy,o.yx]) (by linarith)
-  have h₂ := sq_within (x := y - 1 / 2) (r := 1 / 10)
-    (by linarith) (by linarith only [hx,o.yx])
-  have h₃ := sq_within (x := z - t) (r := 19 / 40)
-    (by linarith only [o.pos, (abs_le.mp ht).2]) (by linarith only [hz, (abs_le.mp ht).1])
-  linarith only [h₁,h₂,h₃]
+  apply inside_xy.mp
+  exact central_line r b' (swap (by decide) a) (by linarith only [hy, o.yx]) o.pos hz
+    (fun he => hm (inside_xy.mp (by rwa [show x - 1 / 2 - 1 / 10 = x - 3 / 5 by ring] at he)))
+    ht
 
 end
 

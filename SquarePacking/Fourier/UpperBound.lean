@@ -123,14 +123,9 @@ theorem exists_fourierDetectorUpper_of_completion (K : ℝ) (hK : 0 < K) :
       simpa only [B, L, E, mul_assoc] using estimate hE hR₀.le (Nat.cast_pos.mpr hM₀)
         hΛ hh (energy _ P (zero_le_one.trans ha) (zero_le_one.trans hb))))
   intro j hj l hl hj₀ hl₀ ψ
-  have freq {i : ℤ} (hi : i ∈ Fourier.frequencies M) (hi₀ : i ≠ 0) :
-      1 ≤ |(i : ℝ)| ∧ |(i : ℝ)| ≤ M := by
-    obtain ⟨hl', hu'⟩ := Finset.mem_Ioo.mp hi
-    exact ⟨by exact_mod_cast Int.one_le_abs hi₀, abs_le.mpr
-      ⟨by exact_mod_cast hl'.le, by exact_mod_cast hu'.le⟩⟩
-  have hfreq := freq hj hj₀
-  have hfreq' := freq hl hl₀
   exact modeBounds P Q hE hK hR₀ hΛ.le hh hwidth hsmall s F ext j l M
-    hfreq.1 hfreq'.1 hfreq.2 hfreq'.2 (hcut.trans (by norm_num))
+    (by exact_mod_cast Int.one_le_abs hj₀) (by exact_mod_cast Int.one_le_abs hl₀)
+    (Fourier.abs_le_of_mem_frequencies hj) (Fourier.abs_le_of_mem_frequencies hl)
+    (hcut.trans (by norm_num))
 
 end SquarePacking

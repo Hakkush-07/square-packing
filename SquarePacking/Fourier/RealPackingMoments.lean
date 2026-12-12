@@ -93,11 +93,9 @@ theorem exists_real_detector_bound_of_derivatives :
   apply detector_bound_of_cutoff_moments P κ mZ hZ (zero_lt_one.trans_le hE) hM
     (show 0 ≤ V + A + 8 * B by positivity)
   intro m hm n hn hm₀ hn₀ ψ
-  have freq {j : ℤ} (h : j ∈ frequencies M) : |(j : ℝ)| ≤ M := by
-    obtain ⟨hl, hu⟩ := Finset.mem_Ioo.mp h
-    exact abs_le.mpr ⟨by exact_mod_cast hl.le, by exact_mod_cast hu.le⟩
   obtain ⟨cs, hx, inc, cost⟩ := deriv m hm n hn hm₀ hn₀
   have bound (p : Point) : ‖ψ p‖ ≤ 1 := norm_averagedInverseMode_le κ hZ m n _
-  exact moment P Q ha hb hE hm₀ hn₀ (freq hm) (freq hn) hΛ hΛ₁ hcut hS hB cs bound hx inc cost
+  exact moment P Q ha hb hE hm₀ hn₀ (abs_le_of_mem_frequencies hm) (abs_le_of_mem_frequencies hn)
+    hΛ hΛ₁ hcut hS hB cs bound hx inc cost
 
 end SquarePacking.Fourier

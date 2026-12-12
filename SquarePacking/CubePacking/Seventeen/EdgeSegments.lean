@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Lines
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 /-- Move along the edge by t and outwards on face f by r. -/
@@ -62,7 +65,8 @@ end EdgeSegments
 
 /-- With just one light mark, an edge tile covers the central segment of length
 7/20 and the parallel segment of length 93/250 on each incident face. -/
-theorem edgeSegments (q : UnitCube) (s : View) (v : Vertex) (i : Direction) (f : Face)
+theorem edgeSegments [EdgeSegments.Cover] [Patch.Oblique.Certificate]
+    (q : UnitCube) (s : View) (v : Vertex) (i : Direction) (f : Face)
     (hq : q.closedTile ⊆ container 3) (hl : (light q).card = 1)
     (rep : represents q s (.inr (v, i))) (hi : incident (edge v i) f) :
     segments s (edge v i) f ⊆ q.closedTile := by

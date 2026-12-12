@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.Count
+public import SquarePacking.CubePacking.Seventeen.Views
 
 /-! # Labelling the tiles off the edges
 

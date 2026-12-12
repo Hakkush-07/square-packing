@@ -79,22 +79,4 @@ theorem tendsto_cStar_ratio_of_bounds {p q : ℝ} (hpq : q < p)
   exact tendsto_atTop_mono' atTop h ((tendsto_const_mul_atTop_of_pos hb).mpr
     ((tendsto_rpow_atTop (sub_pos.mpr hpq)).comp tendsto_natCast_atTop_atTop))
 
-/-- The two quantitative ratio exponents in the manuscript. Each implication names
-the planar construction it needs through its upper exponent. -/
-theorem cStar_ratio_exponents_of_counting {A : ℝ} (hA : 0 < A) (count : CubicCountingEstimate A) :
-    ((fun k : ℕ => (SquarePacking.cStar k : ℝ)) =O[atTop] (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ)) →
-      ∃ b > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
-        b * (k : ℝ) ^ (41 / 60 : ℝ) ≤ (cStar 3 k : ℝ) / (cStar 2 k : ℝ)) ∧
-    ((fun k : ℕ => (SquarePacking.cStar k : ℝ)) =O[atTop] (fun k : ℕ => (k : ℝ) ^ (3 / 8 : ℝ)) →
-      ∃ b > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
-        b * (k : ℝ) ^ (17 / 24 : ℝ) ≤ (cStar 3 k : ℝ) / (cStar 2 k : ℝ)) := by
-  have lower := cStar_three_thirteen_twelfths_of_counting hA count
-  constructor
-  · intro upper
-    simpa only [show (13 / 12 : ℝ) - 2 / 5 = 41 / 60 by norm_num] using
-      cStar_ratio_of_bounds lower upper
-  · intro upper
-    simpa only [show (13 / 12 : ℝ) - 3 / 8 = 17 / 24 by norm_num] using
-      cStar_ratio_of_bounds lower upper
-
 end SquarePacking.HypercubePacking

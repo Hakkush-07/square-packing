@@ -7,6 +7,9 @@ public import SquarePacking.CubePacking.Seventeen.Extend
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 theorem convex_tile (q : UnitCube) : Convex ℝ q.closedTile := by
@@ -32,7 +35,8 @@ private theorem avoids {e g : Edge} (ne : e ≠ g) (hg : wings D.view g (O.tile 
     avoidsWings D.view g (O.tile e) :=
   fun f hf t r ht hr hp => Set.disjoint_left.mp (O.apart ne) hp (hg f hf t r ht hr)
 
-private theorem has_tip (h : CornerPatch) {v i} (a : O.aims v i) (hn : ¬ D.free (other v i)) :
+private theorem has_tip [Orientation.Cover]
+    (h : CornerPatch) {v i} (a : O.aims v i) (hn : ¬ D.free (other v i)) :
     tip D.view v i (O.tile (edge v i)) :=
   ⟨P.inside _, O.only _, a.1, a.2, D.avoids_patch h (O.active _) hn⟩
 
@@ -49,7 +53,8 @@ theorem split_corner (h : CornerPatch) (motion : MotionTest) (v : Vertex) (a : �
   · exact .inr (motion _ _ _ _ (P.inside _) hw hl (a i).1.1 hp)
   · exact .inl (fun j ne => hb hp j ne _ (by simp))
 
-private theorem reach (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
+private theorem reach [Orientation.Cover] [Patch.Oblique.Certificate]
+    (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
     (hij : i ≠ j) (a : O.aims v i) (hn : ¬ D.free (other v i)) (hblock : excluded D (other v i) j) :
     beyond D.view v (third i j) ∈ (O.tile (edge v i)).closedTile := by
   have tip := O.has_tip h a hn
@@ -64,7 +69,8 @@ private theorem reach (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : D
   · have ne : ∀ i j, i ≠ j → i ≠ third i j := by decide +kernel
     exact hb tip.2.2.2.2 _ (ne i j hij) _ (by simp)
 
-theorem cross_pair (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
+theorem cross_pair [Orientation.Cover] [Patch.Oblique.Certificate]
+    (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction)
     (hij : i ≠ j) (a : O.aims v i) (b : O.aims v j)
     (hn : ¬ D.free (other v i)) (hm : ¬ D.free (other v j))
     (p : excluded D (other v i) j) (q : excluded D (other v j) i) : False := by
@@ -74,7 +80,8 @@ theorem cross_pair (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Dire
   rw [he j i] at h₂
   exact Set.disjoint_left.mp (O.apart (diff (v := v) (u := v) hij)) h₁ h₂
 
-private theorem preparation (h : CornerPatch) (v : Vertex) (i j : Direction) (hij : i ≠ j)
+private theorem preparation [Orientation.Cover]
+    (h : CornerPatch) (v : Vertex) (i j : Direction) (hij : i ≠ j)
     (b : O.assignedTo (edge v i) (side v (third i j))) (hv : ¬ D.free v)
     (hu : ¬ D.free (other v i))
     (d : wings D.view (edge (other v j) i) (O.tile (edge (other v j) i))) :
@@ -83,14 +90,16 @@ private theorem preparation (h : CornerPatch) (v : Vertex) (i j : Direction) (hi
   exact ⟨P.inside _, O.only _, b, D.avoids_patch h (O.active _) hv,
     D.avoids_patch h (O.active _) hu, O.avoids (hop _ _ _ hij) d⟩
 
-theorem near_relay (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction) (hij : i ≠ j)
+theorem near_relay [Orientation.Cover]
+    (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction) (hij : i ≠ j)
     (b : O.assignedTo (edge v i) (side v (third i j))) (hv : ¬ D.free v)
     (hu : ¬ D.free (other v i))
     (d : wings D.view (edge (other v j) i) (O.tile (edge (other v j) i)))
     (n : wings D.view (edge v j) (O.tile (edge v j))) : O.guards v i :=
   G.near D.view v i j _ hij (O.preparation h v i j hij b hv hu d) (O.avoids (diff hij) n)
 
-theorem far_relay (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction) (hij : i ≠ j)
+theorem far_relay [Orientation.Cover]
+    (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direction) (hij : i ≠ j)
     (b : O.assignedTo (edge v i) (side v (third i j))) (hv : ¬ D.free v)
     (hu : ¬ D.free (other v i))
     (d : wings D.view (edge (other v j) i) (O.tile (edge (other v j) i)))
@@ -105,7 +114,7 @@ theorem far_relay (h : CornerPatch) (G : FiveGeometry) (v : Vertex) (i j : Direc
   have hc := h _ _ (P.inside t) (P.mem_off.mp t.property) hp.2 hp.1
   exact (O.apartOff _ t).mono_right (convexHull_min (Set.insert_subset hx hc) (convex_tile _))
 
-theorem two_face (G : FiveGeometry) (v : Vertex) (i j : Direction)
+theorem two_face [Orientation.Cover] (G : FiveGeometry) (v : Vertex) (i j : Direction)
     (hij : i ≠ j) (hl : (light (O.tile (edge v i))).card = 2)
     (hx : onFace (O.tile (edge v i)) (faceAt D.view (side v (third i j))))
     (hn : wings D.view (edge v j) (O.tile (edge v j))) :

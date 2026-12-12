@@ -107,14 +107,6 @@ theorem tendsto_cStar_ratio_of_local_conservation {φ : Point 3 → ℝ} (smooth
   tendsto_cStar_ratio_of_smoothed_conservation (mul_pos hB hvol) hR smooth compact mass radius
     (smoothed_conservation_of_local smooth compact hK hKfin hB.le bound)
 
-/-- With the planar input discharged, the quantitative ratio only needs the
-five-term selected-line estimate in dimension three. -/
-theorem cStar_ratio_forty_one_sixtieths_of_counting {A : ℝ} (hA : 0 < A)
-    (h : CubicCountingEstimate A) :
-    ∃ b > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
-      b * (k : ℝ) ^ (41 / 60 : ℝ) ≤ (cStar 3 k : ℝ) / (cStar 2 k : ℝ) :=
-  (cStar_ratio_exponents_of_counting hA h).1 cStar_isBigO_two_fifths
-
 /-- The short argument gives a quantitative ratio with exponent 3/5 using only
 the local angular estimate and the verified planar staircase. -/
 theorem cStar_ratio_three_fifths_of_local_conservation {φ : Point 3 → ℝ}

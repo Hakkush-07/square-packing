@@ -5,6 +5,9 @@ public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Bound
 /-! # The edge segments when the smaller transverse coordinate is below 2/5 -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.EdgeSegments
 
 open TwentyTwo Transverse
@@ -20,7 +23,7 @@ private theorem cancellation {a b c : ℝ} {f : Bool} (ha : 0 ≤ signOf f * a)
   rw [abs_le] at h₁ h₂ ⊢
   cases f <;> norm_num [signOf] at ha hb <;> constructor <;> linarith
 
-theorem small (h : Evidence R u y z)
+theorem small [EdgeSegments.Cover] (h : Evidence R u y z)
     (shift : (437 / 1000 : ℝ) ^ 2 < (y - 1 / 2) ^ 2 + (z - 3 / 5) ^ 2)
     (hp : p ∈ Set.Icc (0 : ℝ) (1 / 10)) (hq : q ∈ Set.Icc (0 : ℝ) (1 / 10))
     (ht : |t| ≤ 93 / 500) : Inside R (u - p) (y - 1 / 2 - q) (z - t) := by

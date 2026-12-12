@@ -2,7 +2,6 @@ module
 
 public import SquarePacking.Fourier.Rectangle
 public import SquarePacking.Fourier.RotatedFrequency
-public import SquarePacking.Transport.SectionGeometry
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Analysis.Calculus.Deriv.Prod
 

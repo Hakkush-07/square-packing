@@ -1,0 +1,245 @@
+# Packing unit squares
+
+[All results](../README.md#results) · [Theorems](#theorems) · [Proof guide](../docs/wasted-space.md) · [Related problems](related-problems.md) · [Verification](#verification) · [Reproduce the proofs](../docs/verification.md)
+
+A square of integer side $k$ holds exactly $k^2$ unit squares. How much area must go unused if we add half a unit to the side? How many tiles must we remove before the side can shrink at all?
+
+Tiles may rotate and translate independently. Their interiors must be disjoint, and their boundaries may touch. Write $P(x)$ for the maximum number of tiles in a square of side $x$, $W(a,b)$ for the least uncovered area in an $a\times b$ rectangle, $W(x)=W(x,x)=x^2-P(x)$, and $s(n)$ for the least square side that holds $n$ tiles. Let $c^\ast(k)$ be the largest number of deletions that still force side $k$. Then $D(k)=c^\ast(k)+1$ is the first count that permits a smaller square.
+
+## Theorems
+
+### Growth and compression
+
+Write $\lVert x\rVert$ for distance to the nearest integer and $A=\max(a\lVert b\rVert,b\lVert a\rVert)$. The signs $\lesssim$ and $\gtrsim$ allow constant factors. A subscript permits dependence on that parameter.
+
+| Question | Result |
+| --- | --- |
+| [Half-integer sides](#the-cost-of-half-a-unit-in-square-packing) | $W(k+1/2)=\Theta(k^{3/5})$. More generally $W(k+r)=\Theta_r(k^{3/5})$ for each fixed $0<r<1$. |
+| Real rectangles | $W(a,b)\gtrsim\min(A,A^{3/5})$ for all $a,b>0$. In a square $A=x\lVert x\rVert$. |
+| [Shrinking the grid](#the-cost-of-shrinking-a-perfectly-tiled-square) | $c^\ast(k)=\Theta(k^{3/8})$. For every integer $k\ge1$, $\lim_{x\uparrow k}W(x)=D(k)$ and $W(k)=0$. |
+| Narrowing one side | If $N$ unit squares fit in width strictly below $a$ at height $b$, then $ab-N\gtrsim b^{3/8}$ for positive integers $a,b$. |
+| A shortfall of at most half a unit | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for large integers $k$ and $0<\delta\le1/2$. |
+
+The two sharp orders combine lower bounds proved here with upper constructions by [Bui](https://arxiv.org/abs/2508.04603v2) or [McClenagan](https://arxiv.org/abs/2602.01484) for waste and [Ryu](https://doi.org/10.5281/zenodo.23278927) for deletions. [Further estimates near an integer](#approaching-an-integer-from-below) include working drafts.
+
+### Finite bounds and local optimality
+
+| Question | Result |
+| --- | --- |
+| [Sharp half-integer minimum](#how-little-can-half-a-unit-cost) | $\min_{k\in\mathbb Z,\,k\ge6} W(k+1/2)=25/4$, attained at $k=6$ with $P(6.5)=36$. |
+| [Half-integer rectangles](#half-integer-rectangles) | For $k,\ell\ge12$, $W(k+1/2,\ell+1/2)$ is at least $25/4$ for equal parity and $23/4$ for opposite parity. For $k,\ell\ge16$ the latter improves to $27/4$. |
+| [Increasing the side](#half-integer-rectangles) | $s(k^2+k-5)>L+1/(84L)$ for $L=k+1/2$, $k\ge16$. |
+| [Beating the grid](#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
+| [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $s(93)>9.9$, giving $W(9.9)\ge6.01$. |
+| [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
+| [One deletion](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for every integer $k\ge2$. |
+| Nonsquare counts | $s(N)\ge\tfrac12+\sqrt{N-\lfloor\sqrt N\rfloor+\tfrac14}>\sqrt N$ for nonsquare integers $N\ge8$. |
+| Shrinking both sides | For $a\ge2$, $b\ge3$, a packing in width $<a$ and height $<b$ has $N<a(b-1)+\lceil a\rceil-1$. If $a,b\ge3$ the bound with $a,b$ interchanged also applies. |
+
+## The cost of half a unit in square packing
+
+```math
+W(k+\tfrac12)=\Theta(k^{3/5}).
+```
+
+Keeping the grid leaves $k+1/4$ units of area unused. Rearranging and tilting the tiles reduces that loss to order $k^{3/5}$. Half-integer sides still attain the worst-case order over all side lengths.
+
+![A yellow square holds navy unit squares as the side increases from 2 to 4. The graph traces the rising waste and the drops when more tiles fit.](../docs/assets/packing-sweep.gif)
+
+The moving dot leaves a small yellow square at each half-integer, $2.5$ and $3.5$. The last tilted arrangement is [Walter Trump’s packing of eleven squares](https://trump.de/square-packing/index.htm).
+
+[Roth and Vaughan](https://doi.org/10.1016/0097-3165(78)90005-5) proved a lower bound of order $k^{1/2}$ on this sequence in 1978. [Chung and Graham’s Challenge 3](https://fanchung.ucsd.edu/wp/spacking.pdf#page=12) asks whether one can raise the exponent by a fixed $\varepsilon>0$. The lower bound here gives $\varepsilon=1/10$.
+
+The proof tracks the two coordinates of the grid modulo one. A half-unit shift reverses the corresponding phase. Gaps and tilted squares must account for the change between opposite walls. The diagonal Fourier mode $e^{2\pi i(x+y)}$ measures the squared inclinations of nearly aligned tiles. For waste $E\ge1$, the sum of $\theta_Q^2$ over tiles with inclination at most $E^{-2/3}$ is $O(E^{5/3})$.
+
+The [earlier proof](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) used Fejér kernels and a four-copy construction at half-integers. The present proof uses one mode for all real rectangles. It retains the estimates for predicting the two phases and bounding their interaction.
+
+[Paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [LaTeX source](../papers/the-cost-of-half-a-unit-in-square-packing.tex) · [Proof overview](../docs/wasted-space.md) · [Half-integer theorem](../SquarePacking/WastedSpace.lean#L32)
+
+## How little can half a unit cost?
+
+```math
+W(6.5)=\frac{25}{4}=\min_{k\in\mathbb Z,\,k\ge6} W(k+\tfrac12).
+```
+
+At side $6.5$ the ordinary $6\times6$ grid is optimal. No larger half-integer square wastes less. The starting point is sharp too. For $0\le k<6$ the grid alone leaves $k+1/4<25/4$.
+
+The **computer-assisted proof** excludes the first count that would violate the bound. For integers $k\ge6$ the three formulations are equivalent.
+
+```math
+W(k+\tfrac12)\ge\frac{25}{4}
+\quad\Longleftrightarrow\quad P(k+\tfrac12)\le k^2+k-6
+\quad\Longleftrightarrow\quad s(k^2+k-5)>k+\tfrac12.
+```
+
+Give the board a nonnegative density such that every unit square in it captures mass at least one. Counting disjoint interiors bounds the number of tiles by the total mass. At $6.5$ the certificate has mass $36.99998999997$. Six individual measures handle $6\le k\le11$. The rest follow from one pattern repeated along the walls.
+
+### Half-integer rectangles
+
+The four corners supply a fixed saving. Each extra unit of wall has mass exactly equal to its area, so the saving persists as either side grows. A tile can meet at most two adjacent wall bands. This reduces every board to two local checks, one near a corner and one beside a periodic wall.
+
+| Board sides $k+1/2,\ell+1/2$ | Saving in mass | Upper bound on tile count |
+| --- | ---: | --- |
+| $k,\ell\ge12$ | $5.2518716919$ | $k\ell+\lceil(k+\ell)/2\rceil-6$ |
+| $k,\ell\ge16$ | $5.7503345627171875$ | $k\ell+\lfloor(k+\ell)/2\rfloor-6$ |
+
+For a square, both savings force the same integer bound. The finer measure also tolerates a small enlargement. With $L=k+1/2$ and $k\ge16$, moving each tile separately back inside the original board gives
+
+```math
+s(k^2+k-5)>L+\frac1{84L}.
+```
+
+The paper’s appendix gives an independent argument by slicing. With waste $E$ on a square of side $L$, it proves $L\lVert L\rVert\le E+400E^2/\sqrt3$ without computation. This suffices for the same $25/4$ bound once $k\ge12750$.
+
+[Paper](../papers/how-little-can-half-a-unit-cost.pdf) · [LaTeX source](../papers/how-little-can-half-a-unit-cost.tex) · [Exact minimum in Lean](../SquarePacking/Finite/HalfIntegers.lean#L68) · [External checks](../verification/external/square-packing/README.md)
+
+## The cost of shrinking a perfectly tiled square
+
+```math
+c^\ast(k)=\Theta(k^{3/8}).
+```
+
+![Four tiles fade one by one from a 3-by-3 grid. The center tile turns and the four corner tiles slide inward as the boundary shrinks.](../docs/assets/shrinking-square.gif)
+
+After three deletions, [the remaining six squares still need side three](https://doi.org/10.37236/1631). After the fourth, [five fit at side $2+1/\sqrt2$](https://erich-friedman.github.io/papers/squares/squares.html). Thus $c^\ast(3)=3$ and the jump in waste has size $D(3)=4$. In general the largest feasible count stabilizes just below $k$, so the uncovered area tends to $D(k)$ from the left.
+
+A horizontal cut through opposite sides of a tile uses at least one unit of width. In width strictly below an integer $a$, at most $a-1$ such chords fit side by side. In an integer rectangle of height $b$, counting the missing width across heights and applying the same small-angle estimate gives $b\lesssim E^{8/3}$, where $E=ab-N$ counts the tiles missing from the original grid.
+
+**Working estimate for the constant.** A refinement of [Ryu’s construction](https://doi.org/10.5281/zenodo.23278927) proposes
+
+```math
+\limsup_{k\to\infty}\frac{D(k)}{k^{3/8}}
+\le \frac{32}{3}\,2^{5/8}6^{1/4}<25.75.
+```
+
+The argument balances the ends of two tilted strips by lifting them symmetrically. It uses Ryu’s geometric lemmas and requires separate checks of wall clearances and integer rounding. This is an asymptotic proposal with no explicit starting value of $k$.
+
+[Paper](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf) · [LaTeX source](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex) · [Lower bound](../SquarePacking/Deficiency.lean#L23) · [Left limit](../SquarePacking/Deficiency.lean#L32) · [Cubic consequences](cubic-asymptotics.md)
+
+## When can a packing beat the grid?
+
+For $6\le x<10$ put $k=\lfloor x\rfloor$. **Every packing with more than $k^2$ tiles wastes strictly more than five units of area.** Thus
+
+```math
+W(x)\le5\quad\Longleftrightarrow\quad x\le\sqrt{k^2+5}.
+```
+
+On the right-hand interval $P(x)=k^2$. The theorem leaves open whether the grid stays optimal farther to the right.
+
+For each $k=6,7,8,9$ it suffices to consider $k^2<n\le(k+1)^2-5$. The last count requires side at least $k+1$. At each earlier count a lower bound $L_n$ for $s(n)$ gives $L_n^2-n>5$. The closest case is $n=65$, where $8.366602^2-65=5.000029026404$. This deduction uses twelve local measures and [32 cited lower bounds](../verification/external/square-packing/data/survey.csv) from the [Squares Project](https://squaremath.org/frontier.html). The half-integer minimum uses no survey inputs.
+
+### Fifteen strict side bounds
+
+Each entry gives $s(n)>L$ for independently rotating tiles. The [rational measures](../verification/external/square-packing/data/finite/) include cases used in both proofs. Some re-establish sufficient thresholds where stronger bounds were already known. The [source notes](../verification/external/square-packing/PROVENANCE.md) credit the starting measures and explain the changes.
+
+| $n$ | $L$ | $n$ | $L$ | $n$ | $L$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 37 | 6.5 | 66 | 8.445 | 85 | 9.5 |
+| 42 | 6.8729 | 67 | 8.5 | 93 | 9.9 |
+| 50 | 7.4375 | 74 | 8.8882 | 104 | 10.45 |
+| 51 | 7.5 | 83 | 9.383 | 105 | 10.5 |
+| 65 | 8.366602 | 84 | 9.45 | 127 | 11.5 |
+
+The rows for $50,66,84,104$ give $s(k^2+k-6)>k+7/16$ for $7\le k\le10$. Strictness matters at $9.9$. Since $s(93)>9.9$, at most 92 squares fit and $W(9.9)\ge6.01$.
+
+[Finite measures](../papers/how-little-can-half-a-unit-cost.pdf#page=3) · [Grid proof](../papers/how-little-can-half-a-unit-cost.pdf#page=7) · [Lean comparison](../SquarePacking/Finite/Grid.lean) · [All 47 inputs](../verification/external/square-packing/inputs.txt)
+
+## Minimum side lengths from the strip measure
+
+```math
+s(k^2-1)=k \qquad (k\ge2).
+```
+
+In an $a\times b$ rectangle with $a\ge2$ and $b\ge3$, count ordinary area between heights $1$ and $b-1$, and half the length along each of those lines. At heights $4/5$ and $b-4/5$, give mass $1/2$ to each point with integer abscissa strictly between $0$ and $a$.
+
+![A 4-by-4 square with a yellow band between heights 1 and 3. Two navy lines have line density one half. Six marked points at heights 4/5 and 16/5 each have mass one half.](../docs/assets/strip-measure.svg)
+
+This square has total mass $8+4+3=15$. If 15 unit squares fit in a smaller square, we could enlarge the entire packing slightly within the $4\times4$ square. Each of the 15 disjoint enlarged interiors would have mass greater than one, exceeding the available mass. The grid attains $s(15)=4$. The general rectangle count gives both square results in the table, with a separate center argument for $s(3)=2$.
+
+[Paper](../papers/strip-measure.pdf) · [arXiv](https://arxiv.org/abs/2609.37410) · [Strip measure](../SquarePacking/StripMeasure/Measure.lean#L29) · [Rectangle theorem](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Related covering measures](related-problems.md#covering-measures)
+
+## Local optimality of staircase packings
+
+In [Göbel’s packing of 65 squares](https://squaremath.org/cases/65.html), keep just thirteen tiles. Four at each end constrain two vertices, and the segment joining the vertices must cross five tilted squares through opposite sides. These requirements force side at least $5+5/\sqrt2$ even if the other 52 tiles are removed. Each retained center may move by up to $1/25$ and each orientation by up to $2^\circ$. The container may translate freely.
+
+More generally, let $a,b$ be positive integers with $a-1<b/\sqrt2<a+1$. The four corner staircases and a central tilted grid give
+
+```math
+N=2a(a+1)+b^2,\qquad S=a+1+b/\sqrt2.
+```
+
+Except for $(a,b)=(1,2)$, a choice of $2a+b$ tiles prevents a local decrease of $S$ with the same tolerances. Adding $j$ top and right layers extends the obstruction to $2a+b+2j$ tiles at side $S+j$. In particular fifteen tiles suffice for the 82-square arrangement.
+
+The 65-square arrangement still allows a row to slide. This result concerns a neighborhood of the given packing and does not determine $s(65)$ or $s(82)$. In the exceptional eight-square case a continuous motion reduces the side from $2+\sqrt2$ to $3$.
+
+[Paper and diagram](../papers/thirteen-squares-that-prevent-compression.pdf) · [LaTeX source](../papers/thirteen-squares-that-prevent-compression.tex) · [Lean proof](../SquarePacking/Finite/Goebel.lean#L155)
+
+## Approaching an integer from below
+
+The cost $W(k-\delta)$ uses the area of the **smaller** square. Even a shortfall that tends to zero leaves a uniform lower bound of order $k^{3/8}$. How large must the shortfall become before it changes this order?
+
+For large integers $k$ and $0<\delta\le1/2$, define
+
+```math
+F(k,\delta)=\max\left\{k^{3/8},\ k^{6/11}\delta^{3/11},\ k^{3/5}\delta^{2/5}\right\}.
+```
+
+| Setting | Proved lower bound | Proposed order in the working draft |
+| --- | --- | --- |
+| Square of side $k-\delta$ | $W(k-\delta)\gtrsim k^{3/8}$ | $F(k,\delta)$ |
+| Area excess $s(n)^2-n$ for $n=k^2-m$, $1\le m\le k$ | $\min(m,c k^{3/8})$ for an absolute $c>0$ | $\min(m,\max(k^{3/8},(km)^{3/11},k^{1/5}m^{2/5}))$ |
+| Rectangle of large integer height $b$ and width $1\le a=k-\delta\le b$ | $W(a,b)\gtrsim\max(b^{3/8},b/a)$ | $\max(F(b,\delta),b/a,b\sqrt{\delta/a})$ |
+
+The three terms of $F$ exchange dominance at $\delta=k^{-5/8}$ and $\delta=k^{-3/7}$. The [uniform lower bound](../docs/wasted-space.md#approaching-an-integer-from-below) comes from counting chords in the actual container. The two further lower estimates use a signed periodic test and a diagonal Fourier estimate restricted to selected strips. The upper construction packs under shallow sloping roofs and joins two tilted bands. These further arguments remain under review.
+
+The prescribed-count prediction comes from inverting the waste estimate. For instance $m=\lfloor\sqrt k\rfloor$ would give $s(n)-\sqrt n\asymp k^{-13/22}$. Taking a left limit in the rectangle prediction would give deletion cost of order $\max(b^{3/8},b/k)$ to narrow a $k\times b$ grid with fixed height $b$ and $2\le k\le b$.
+
+## Adding squares to a grid
+
+Let $k\ge1$ be an integer and $0<\delta\le1/2$. These working arguments concern the area wasted in an enlarged container and the smallest enlargement that can accommodate extra tiles.
+
+| Question | Proposed estimate | Argument |
+| --- | --- | --- |
+| Enlarging one side | $W(a,k+\delta)\gtrsim\min(a\delta,a^{3/5})$ for $a>0$ | Count complete crossings with their sign and control the errors along the paths. |
+| Enlarging a square | $W(k+\delta)\asymp\min(k\delta,k^{3/5})$ | Combine the signed lower estimate with the grid and the general upper constructions. See also [Gerko, Theorem 3](https://hexagonmath.org/2611.01452v1). |
+| Adding $1\le m\le k$ tiles | $s(k^2+m)-k\gtrsim m^{3/8}k^{-5/8}$ | A periodic product test with a one-sided estimate for tilted tiles. |
+| A second argument for extra tiles | $m\lesssim\sqrt\delta\,E^2$ if $k^2+m$ tiles fit at side $k+\delta$ with waste $E$ and $m\ge1$ | Average translated lattices with unequal exclusion widths in the two coordinates. |
+| Keeping one side integral | $m\lesssim\delta E^2$ if $ab+m$ tiles fit in $a\times(b+\delta)$ with $a,b,m$ positive integers and $E=a\delta-m$ | Use the same lattice argument with one unrestricted coordinate. |
+
+For $\delta=o(k^{-2/5})$, the signed crossing argument gives proposed bounds between $(1-o(1))k\delta$ and $(2+o(1))k\delta$. Complete normal crossings shorten the displacement by a factor $\cos\theta$, while gaps lengthen it. This distinction disappears when one only measures distance to the nearest integer.
+
+For a single extra square the product test predicts $s(k^2+1)-k\gtrsim k^{-5/8}$. Its weight has integral exactly $k^2$ on the enlarged square. The draft needs a signed loss at most $C\delta\theta^2$ on each tile of inclination $\theta$ and a separate estimate for large tilts. The lattice argument gives the weaker exponent $-4/5$ independently of the Fourier estimate. It also predicts $W(k+\delta)\sim2k\delta$ for $\delta=o(k^{-2/3})$.
+
+[Proof guide for extra tiles](../docs/wasted-space.md#adding-squares-to-a-grid) · [Rotated lattice repairs](related-problems.md#repairing-a-rotated-lattice)
+
+<a id="lean-coverage"></a>
+
+## Verification
+
+```lean
+import SquarePacking
+```
+
+The [packing model](../SquarePacking/Geometry/Basic.lean#L29) defines [containment and disjointness](../SquarePacking/Geometry/Basic.lean#L155) and [minimum waste](../SquarePacking/Geometry/Basic.lean#L241). The [threshold definitions](../SquarePacking/Deficiency/Basic.lean#L149) distinguish the final deletion count that forces side $k$ from the first that allows compression. The Lean name for $\lVert x\rVert$ is `SquarePacking.integerDistance`.
+
+The [finite checker](../verification/external/square-packing/README.md) verifies the rational measures, periodic arrays and wall envelope. The [paper](../papers/how-little-can-half-a-unit-cost.pdf) derives the corresponding coverage and shift estimates. Lean takes those estimates as hypotheses and proves the geometric and counting deductions. Only the grid comparison also needs the [cited bounds](../SquarePacking/Finite/Endpoints.lean). The slicing appendix is a paper proof.
+
+The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external checks. Lean selects the row, proves the obstruction with extra layers and fixes the two endpoint tiles at equality. The full packing construction, further rigidity, sliding and the exceptional motion are in the paper.
+
+| Formal result | Lean declarations and proofs |
+| --- | --- |
+| Real rectangles and squares, lower bounds only | [uniformWaste_three_fifths](../SquarePacking/WastedSpace.lean#L19) · [halfInteger_three_fifths](../SquarePacking/WastedSpace.lean#L32) · [minimumWaste_fixed_fraction_three_fifths](../SquarePacking/WastedSpace.lean#L65) |
+| Sharp half-integer minimum from six certificates and the periodic field | [Measure bound](../SquarePacking/Finite/Measure.lean#L69) · [Half-integer theorem](../SquarePacking/Finite/HalfIntegers.lean#L35) · [Sharpness](../SquarePacking/Finite/HalfIntegers.lean#L54) |
+| Rectangle waste and enlargement from field and envelope estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain](../SquarePacking/Finite/Envelope.lean#L45) |
+| Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L74) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L50) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L87) |
+| Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L155) · [Layers](../SquarePacking/Finite/Goebel.lean#L168) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L178) |
+| Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L194) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
+| Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L214) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L126) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |
+| Deletion lower bound and exact left limit | [cStar_three_eighths](../SquarePacking/Deficiency.lean#L23) · [Count stabilization](../SquarePacking/Deficiency/Basic.lean#L206) · [tendsto_minimumWaste_left_cStar](../SquarePacking/Deficiency.lean#L32) |
+| Deletion upper bound $O(k^{2/5})$ using Evan Daniel’s formalization of Ryu’s staircase | [cStar_isBigO_two_fifths](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L53) · [Source and attribution](../vendor/evand/README.md) |
+| Strip measure and rectangle bounds | [Total mass](../SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one enlarged tile](../SquarePacking/StripMeasure/Measure.lean#L77) · [One direction](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Both directions](../SquarePacking/StripMeasure/Rectangle.lean#L90) |
+| Minimum sides | [minimumSide_lower](../SquarePacking/StripMeasure.lean#L18) · [minimumSide_sq_sub_one](../SquarePacking/StripMeasure.lean#L70) · [Three squares](../SquarePacking/StripMeasure/SmallBox.lean#L89) |
+| Lower bounds below an integer, including the prescribed-count bound for $0\le m\le k$ | [Square](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Height](../SquarePacking/WastedSpace/BelowInteger.lean#L107) · [Aspect ratio](../SquarePacking/WastedSpace/BelowInteger.lean#L149) · [Prescribed count](../SquarePacking/WastedSpace/BelowInteger.lean#L192) |
+| Extra tiles | [Integral of the product test](../SquarePacking/WastedSpace/AboveInteger.lean#L71) · [Absolute tile error at most $24\delta$](../SquarePacking/WastedSpace/AboveInteger.lean#L100) · [Lower bound with constant $1/3$ for $k^{3/5}\le m\le k$ by area](../SquarePacking/WastedSpace/AboveInteger.lean#L160) |
+
+The matching $3/8$ upper exponent for deletions uses Ryu’s external result. The complete proposed profiles near integers, the small-addition estimate and the lattice discrepancy estimates remain outside the verified statements.

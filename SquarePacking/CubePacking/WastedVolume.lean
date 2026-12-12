@@ -59,7 +59,8 @@ private theorem Packing.sum_boundaryScore_le {ι : Type*} [Fintype ι] {x : ℝ}
   simp only [UnitCube.boundaryScore, Finset.sum_add_distrib, ← Finset.sum_div]
   linarith
 
-private theorem Packing.one_wall_count {ι : Type*} [Fintype ι] {x : ℝ} (P : Packing ι x)
+private theorem Packing.one_wall_count (cover : Dichotomy.Covered)
+    {ι : Type*} [Fintype ι] {x : ℝ} (P : Packing ι x)
     (hx : 1 ≤ x) (hd : Pairwise fun i j => Disjoint (P.tile i).closedTile (P.tile j).closedTile) :
     (x ^ 2 - SquarePacking.packingNumber x x) / 3 ≤ x ^ 3 - Fintype.card ι := by
   classical
@@ -87,7 +88,7 @@ private theorem Packing.one_wall_count {ι : Type*} [Fintype ι] {x : ℝ} (P : 
       by_cases hg : (P.tile i).containsSquareAt (7 / 8)
       · simp [good, h, hg]
         linarith [(P.tile i).half_le_boundaryScore hf h.le]
-      · have hscore := (boundaryDichotomy.atWall (P.tile i) hf h).resolve_left hg
+      · have hscore := ((boundaryDichotomy cover).atWall (P.tile i) hf h).resolve_left hg
         simp [good, h, hg]
         linarith
     · simpa [good, h] using (P.tile i).one_le_boundaryScore (le_of_not_gt h)
@@ -99,7 +100,7 @@ private theorem Packing.one_wall_count {ι : Type*} [Fintype ι] {x : ℝ} (P : 
 
 /-- For every real side at least one, the wasted volume in a cube is at least
 one third of the wasted area in the corresponding square. -/
-theorem minimumWaste_three_transfer {x : ℝ} (hx : 1 ≤ x) :
+theorem minimumWaste_three_transfer (cover : Dichotomy.Covered) {x : ℝ} (hx : 1 ≤ x) :
     SquarePacking.minimumWaste x / 3 ≤ HypercubePacking.minimumWaste 3 x := by
   let M := SquarePacking.packingNumber x x
   let n := HypercubePacking.packingNumber 3 x
@@ -123,7 +124,7 @@ theorem minimumWaste_three_transfer {x : ℝ} (hx : 1 ≤ x) :
       have hfeas := (SquarePacking.nonempty_packing_iff hy₀ hy₀).mpr
         (show M + 1 ≤ SquarePacking.packingNumber y y by omega)
       exact hy.2.not_ge (SquarePacking.minimumSide_le_iff.mpr ⟨hy₀, hfeas⟩)
-    have h := Q'.one_wall_count (hx.trans hy.1.le) hd
+    have h := Q'.one_wall_count cover (hx.trans hy.1.le) hd
     simp only [Fintype.card_fin] at h
     have hr : (SquarePacking.packingNumber y y : ℝ) ≤ M := by exact_mod_cast hcount
     nlinarith only [hr, h]

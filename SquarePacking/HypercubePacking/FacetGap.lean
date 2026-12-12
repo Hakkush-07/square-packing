@@ -1,6 +1,8 @@
 module
 
+import Mathlib.MeasureTheory.Measure.Real
 public import SquarePacking.HypercubePacking.WallFrame
+public import SquarePacking.HypercubePacking.LocalWaste
 
 /-! # An empty slab under a nearly aligned facet
 

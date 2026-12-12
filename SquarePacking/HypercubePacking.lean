@@ -9,12 +9,13 @@ public import SquarePacking.HypercubePacking.SectionProfile
 public import SquarePacking.HypercubePacking.Strip
 public import SquarePacking.HypercubePacking.Transfer
 public import SquarePacking.HypercubePacking.WallRigidity
-public import SquarePacking.CubePacking
+public import SquarePacking.CubePacking.Transfer
 public import SquarePacking.CubePacking.WastedVolume
-public import SquarePacking.StripMeasure
+public import SquarePacking.Deficiency
 public import SquarePacking.WastedSpace
 public import SquarePacking.WastedSpace.BelowInteger
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
 /-! # Hypercube packing
 
 The orthogonal-frame model agrees with the angle model in the plane and
@@ -26,34 +27,27 @@ noncomputable section
 
 namespace SquarePacking.HypercubePacking
 
-/-- One deletion from any square grid of side at least two, in the general model. -/
-theorem minimumSide_sq_sub_one {k : ℕ} (hk : 2 ≤ k) : minimumSide 2 (k^2 - 1) = k := by
-  rw [minimumSide_two]
-  exact StripMeasure.minimumSide_sq_sub_one hk
+/-- The general one-deletion theorem in the plane. -/
+theorem minimumSide_sq_sub_one {k : ℕ} (hk : 2 ≤ k) : minimumSide 2 (k^2 - 1) = k :=
+  minimumSide_pow_sub_one le_rfl hk
 
-/-- One deletion from a cube grid. The small box is handled by its middle plane,
-and all larger boxes by the strip estimates. -/
-theorem minimumSide_cube_sub_one {k : ℕ} (hk : 2 ≤ k) : minimumSide 3 (k^3 - 1) = k := by
-  rcases eq_or_lt_of_le hk with rfl | h
-  · change CubePacking.minimumSide (2^3 - 1) = 2
-    apply (CubePacking.minimumSide_eq_integer_iff (by decide : 0 < 2) (by decide)).mpr
-    have h := CubePacking.strictPackingNumber_two_le
-    omega
-  · exact CubePacking.minimumSide_cube_sub_one_of_strip h
+/-- The general one-deletion theorem in dimension three. -/
+theorem minimumSide_cube_sub_one {k : ℕ} (hk : 2 ≤ k) : minimumSide 3 (k^3 - 1) = k :=
+  minimumSide_pow_sub_one (by decide) hk
 
 /-- The explicit dimension-three coefficient in the hypercube model. -/
-theorem cStar_three_transfer {k : ℕ} (hk : 2 ≤ k) :
+theorem cStar_three_transfer (cover : CubePacking.Dichotomy.Covered) {k : ℕ} (hk : 2 ≤ k) :
     1 + 2 * cStar 2 k / 3 ≤ cStar 3 k := by
   rw [cStar_two (by omega : 0 < k)]
   change 1 + 2 * SquarePacking.cStar k / 3 ≤ CubePacking.cStar k
-  have h := CubePacking.cStar_transfer hk
+  have h := CubePacking.cStar_transfer cover hk
   omega
 
 /-- The wasted-volume comparison in dimension three holds at every real side. -/
-theorem minimumWaste_three_transfer {x : ℝ} (hx : 1 ≤ x) :
+theorem minimumWaste_three_transfer (cover : CubePacking.Dichotomy.Covered) {x : ℝ} (hx : 1 ≤ x) :
     minimumWaste 2 x / 3 ≤ minimumWaste 3 x := by
   rw [minimumWaste_two x (by linarith)]
-  exact CubePacking.minimumWaste_three_transfer hx
+  exact CubePacking.minimumWaste_three_transfer cover hx
 
 /-- At dimension two the deletion comparison follows already from one deletion. -/
 theorem cStar_two_floor_half {k : ℕ} (hk : 2 ≤ k) : 1 + cStar 2 k / 2 ≤ cStar 2 k := by
@@ -187,12 +181,12 @@ theorem minimumSide_pow_sub_eventually {d : ℕ} (hd : 2 ≤ d) (j : ℕ) :
     ∀ᶠ k : ℕ in atTop, minimumSide d (k ^ d - j) = k := by
   let : NeZero d := ⟨by omega⟩
   obtain ⟨c, hc, hb⟩ := cStar_three_eighths hd
-  have hg : Tendsto (fun k : ℕ => c * (k : ℝ) ^ (3 / 8 : ℝ)) atTop atTop :=
-    (tendsto_const_mul_atTop_of_pos hc).mpr
-      ((tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop)
-  filter_upwards [eventually_ge_atTop (j + 1), hg.eventually_ge_atTop (j : ℝ), hb] with k hk hj h
+  have hg : Tendsto (fun k => (cStar d k : ℝ)) atTop atTop :=
+    tendsto_atTop_mono' atTop hb ((tendsto_const_mul_atTop_of_pos hc).mpr
+      ((tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop))
+  filter_upwards [eventually_ge_atTop (j + 1), hg.eventually_ge_atTop (j : ℝ)] with k hk hj
   apply (le_cStar_iff (by omega) ((show j ≤ k by omega).trans (Nat.le_pow (by omega : 0 < d)))).mp
-  exact_mod_cast hj.trans h
+  exact_mod_cast hj
 
 /-- A fixed dimension has a uniform waste floor throughout each half-unit interval
 immediately below a sufficiently large integer. -/

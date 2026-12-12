@@ -6,7 +6,12 @@ public import SquarePacking.CubePacking.Seventeen.FaceTest.Cases
 /-! # The simultaneous chord test in an arbitrary orthogonal frame -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.FaceTest
+
+variable [FaceTest.Cover]
 
 open TwentyTwo Transverse
 

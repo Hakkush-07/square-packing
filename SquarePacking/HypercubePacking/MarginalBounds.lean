@@ -100,8 +100,7 @@ theorem exists_density {a : Point m} (ha : a ≠ 0) :
         intro w hw
         let p := Fin.cons (α := fun _ : Fin (m+1) => ℝ) (q.center 0+x/σ) w
         have hp : p ∈ q.closedTile := hw
-        have hh := q.height_displacement 0 (q.coord p)
-        rw [UnitCube.coord, q.frame.symm_apply_apply] at hh
+        have hh := q.height_from_coord 0 p
         change q.center 0+x/σ-q.center 0 = ∑ i, q.heightRow 0 i * q.coord p i at hh
         apply hx.not_ge
         have h : x = ∑ i, a i * q.coord p i := by rw [hlin, ← hh]; field_simp; ring

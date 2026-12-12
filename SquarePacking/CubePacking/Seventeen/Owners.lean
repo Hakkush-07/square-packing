@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.Six
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Atom Finset
@@ -63,7 +66,7 @@ namespace Owners
 
 variable {D : Diagram P false} (O : Owners D)
 
-theorem exists_owners (D : Diagram P false) : Nonempty (Owners D) := by
+theorem exists_owners [Orientation.Cover] (D : Diagram P false) : Nonempty (Owners D) := by
   obtain ⟨f, hf, hm⟩ := P.twelve_owners D.size
   exact ⟨⟨f ∘ edgeAt D.view, hf.comp (edge_injective D.view), fun e => mem_mids.mp (hm _)⟩⟩
 
@@ -72,7 +75,7 @@ def tile (e : Edge) := P.tile (O.owner e)
 theorem active (e : Edge) : O.owner e ∈ P.active :=
   P.mem_active.mpr ⟨_, mem_mids.mpr (O.hits e)⟩
 
-theorem only (e : Edge) :
+theorem only [Orientation.Cover] (e : Edge) :
     mids (O.tile e) = {edgeAt D.view e} := by
   ext d
   have hm : edgeAt D.view e ∈ mids (O.tile e) := mem_mids.mpr (O.hits e)

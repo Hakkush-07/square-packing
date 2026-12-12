@@ -1,0 +1,11 @@
+innerFW: passed 561 nodes
+passed 0: 1960925 nodes depth 43
+passed 1: 5305 nodes depth 21
+shield: passed 264537 nodes depth 29
+fork: passed 66748 boxes, 33828 assignments, depth 21
+junction: 99 slope nodes, 1730075 orientation nodes, depth 42
+mixed mode 0: cumulative 4067532 boxes, 55404783 assignments, depth 31
+mixed mode 1: cumulative 4194202 boxes, 57393020 assignments, depth 31
+mixed mode 2: cumulative 4267628 boxes, 57620389 assignments, depth 31
+mixed mode 3: cumulative 4334128 boxes, 57739254 assignments, depth 31
+mixed: passed 4334128 boxes, 57739254 assignments, depth 31

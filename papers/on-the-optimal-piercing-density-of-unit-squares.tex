@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{squarepacking}
+
+\paperdetails{On the optimal piercing density of unit squares}
+  {Sharp asymptotic bounds for piercing rotated unit squares and rigidity of the periodic minimizer}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many points in a square of side $L$ suffice to meet the interior of every
+unit square it contains, in every orientation? We prove that the minimum is
+$(2/\sqrt3)L^2+O(L)$, confirming a conjecture of Ba\v{s}i\'c and Slivkov\'a.
+If boundary contacts count, the unit triangular lattice is the unique
+periodic minimizer up to isometry. If interior hits are required, the
+same infimum is never attained by a periodic set. The lower bound
+combines an average over moving squares with a constraint on the two
+empty circumdisks at a long Delaunay edge. Lean verifies the finite bounds, the closed
+periodic minimum and its rigidity, and the strict lower bound for periodic
+interior hits.
+\end{abstract}
+
+\section{Introduction}
+
+A point set \emph{pierces} a family of sets if it meets every member.
+In a square of side $L$, let $\tau_2(L)$ be the minimum number of points
+that pierce all closed unit squares contained in it. Write $\tau_2^\circ(L)$
+when each unit square must contain a point in its interior. We allow all
+orientations. Taking the closure of an open square inside the closed
+container keeps it inside, so the second number is also the piercing
+number for open unit squares.
+
+There is a direct connection with packing. If $N$ unit squares in the container
+have disjoint interiors, a point can lie in at most one of those interiors. Thus
+$N\le\tau_2^\circ(L)$. The grid gives $\lfloor L\rfloor^2$ packed squares
+and the area bound gives $N\le L^2$. How much is lost by using piercing
+alone to bound a packing?
+
+Ba\v{s}i\'c and Slivkov\'a~\cite{basic} gave a triangular grid construction
+and conjectured in their Section~6 that the leading constant in the
+resulting upper bound is sharp. In their notation the question is whether
+$\pi(U_n)\sim 2n^2/\sqrt3$, where $\pi(U_n)=\tau_2^\circ(n)$. We prove
+this for real side lengths with a linear bound on the error. Write
+$r_+=\max(r,0)$.
+
+\begin{theorem}[Finite squares]\label{thm:finite}
+For every real $L\ge1$,
+\[
+ \frac{2}{\sqrt3}(L-\sqrt2)_+^2
+ \ \le\ \tau_2(L)\ \le\ \tau_2^\circ(L)
+ \le\ \left\lfloor\frac{2L^2}{\sqrt3}\right\rfloor .
+\]
+In particular, both piercing numbers are $(2/\sqrt3)L^2+O(L)$.
+\end{theorem}
+
+Thus the ratio of the piercing bound to the maximum packing size tends to
+$2/\sqrt3$. To explain this factor, consider a locally finite point set $X$
+in the plane, periodic under a full-rank lattice of translations. Its density is
+$N/V$, where $N$ is the number of distinct points modulo the lattice and
+$V$ is the area of a fundamental parallelogram. Put
+\[
+ \Lambda=\mathbb Z(1,0)+\mathbb Z(1/2,\sqrt3/2).
+\]
+
+\begin{theorem}[Periodic sets]\label{thm:periodic}
+Every periodic set meeting all closed unit squares has density at least
+$2/\sqrt3$. Equality holds precisely for the isometric images of $\Lambda$.
+For open unit squares the infimum over periodic sets is $2/\sqrt3$, and
+every such piercing set has strictly larger density.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.47]
+\foreach \j in {-1,0,1}{
+ \foreach \i in {0,...,7}{
+  \pgfmathsetmacro{\xx}{\i+mod(abs(\j),2)/2}
+  \pgfmathsetmacro{\yy}{.8660254*\j}
+  \ifnum\i<7 \draw[ink!26] (\xx,\yy)--++(1,0);\fi
+  \ifnum\j<1
+   \ifdim\xx pt<7.1pt \draw[ink!26] (\xx,\yy)--++(.5,.8660254);\fi
+   \ifdim\xx pt>.1pt \draw[ink!26] (\xx,\yy)--++(-.5,.8660254);\fi
+  \fi
+ }}
+\foreach \x/\y/\theta in {1.24/.22/19,3.52/-.375/43}{
+ \begin{scope}[shift={(\x,\y)},rotate=\theta]
+ \filldraw[draw=flowgreen,fill=flowgreen!11,thick]
+   (-.5,-.5)--(.5,-.5)--(.5,.5)--(-.5,.5)--cycle;
+ \end{scope}
+}
+\filldraw[draw=gaporange,fill=gaporange!10,thick,dashed] (6,-.5) rectangle (7,.5);
+\foreach \j in {-1,0,1}{
+ \foreach \i in {0,...,7}{
+  \fill[ink] ({\i+mod(abs(\j),2)/2},{.8660254*\j}) circle (.045);
+ }}
+\end{tikzpicture}
+\caption{The unit triangular lattice. The two tilted squares contain lattice
+points in their interiors. The square on the right meets the lattice only
+at the midpoints of two opposite sides.}
+\label{fig:lattice}
+\end{figure}
+
+Dumitrescu and Tkadlec~\cite{dt} ask about hitting all congruent copies
+of a family of shapes. Section~\ref{sec:disks} answers the single-square
+case of their Question~4 using densities in large disks.
+
+\paragraph{Outline of the proof.}
+Count the points, edges and faces of a Delaunay triangulation captured by a
+moving unit square. Euler's formula turns this count into an inequality
+for the mean overlaps of the vertices of each triangle. A triangle with
+sides slightly longer than one can contribute too little. The two empty
+circumdisks on either side of a long edge then give a way to transfer part
+of the contribution of one triangle to its neighbour. Section~\ref{sec:global}
+reduces the density bound and its equality case to a single triangle
+inequality. Sections~\ref{sec:overlap}--\ref{sec:large} prove that inequality.
+
+\section{The lattice and the finite bounds}\label{sec:finite}
+
+\begin{lemma}\label{lem:lattice}
+Every closed unit square meets $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Take a unit equilateral lattice triangle containing the centre of the square.
+Use coordinates along the sides of the square with the centre at the origin.
+If all three vertices were outside, assign to each a signed coordinate
+inequality it violates. Opposite violations are impossible because the
+triangle has diameter one. A single direction would put the whole triangle
+strictly on one side of a line through the origin. With two directions,
+we may take them to be $x>1/2$ and $y>1/2$. Since both occur, the diameter
+bound gives $x,y>-1/2$ at every vertex. Hence all three vertices satisfy
+$x+y>0$, again excluding the origin from their convex hull.
+\end{proof}
+
+The cell of $\Lambda$ has area $\sqrt3/2$. The open square
+$(0,1)\times(-1/2,1/2)$ misses $\Lambda$, as in Figure~\ref{fig:lattice}.
+For $0<\lambda<1$, the lattice $\lambda\Lambda$ meets every closed square
+of side $\lambda$, so it meets the interior of every unit square. Its
+density $2/(\sqrt3\,\lambda^2)$ approaches $2/\sqrt3$ as $\lambda\uparrow1$.
+Thus the lower bound and rigidity for closed squares will also settle the
+open case of Theorem~\ref{thm:periodic}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite} from Theorem~\ref{thm:periodic}]
+Translate $\lambda\Lambda$ uniformly over a fundamental cell. The expected
+number of points in $[0,L]^2$ is $2L^2/(\sqrt3\,\lambda^2)$, by integrating
+the indicator of the box over the translates of the cell. Some translate
+uses at most this many points, and those inside the box pierce all the
+required interiors. Let $\lambda\uparrow1$ and use integrality.
+
+The middle inequality is immediate. For the lower bound we may assume
+$L>\sqrt2$. Repeat a minimum closed piercing set with horizontal and
+vertical periods $L-\sqrt2$. Each unit square fits in one of the repeated
+boxes. In each coordinate round its minimum down to a multiple of
+$L-\sqrt2$ and use the width bound $\sqrt2$. Discarding duplicate
+points can only reduce the density, so
+$2/\sqrt3\le\tau_2(L)/(L-\sqrt2)^2$.
+\end{proof}
+
+\section{Two constraints on a Delaunay triangulation}\label{sec:global}
+
+Let $X$ be a periodic set piercing all closed unit squares. Keep the
+notation $N,V$ of Section~1. Passing to an integer multiple of the period
+lattice if necessary, we may suppose every nonzero period in this lattice
+has length greater than four. This multiplies $N$ and $V$ by the same
+index. Every point of the plane is within $1/\sqrt2$ of $X$, as seen by
+centring a unit square there.
+
+Use the Euclidean Delaunay triangulation of $X$. To recall the construction,
+the Voronoi cells are bounded convex polygons, each contained in the disk
+of radius $1/\sqrt2$ about its site. At each Voronoi vertex take the
+polygon spanned by its nearest sites, and triangulate it by a fan from its
+lexicographically least vertex. The usual Voronoi duality
+\cite[Chapter~9]{berg} applies locally. Indeed, on a compact region the
+distance bound restricts the relevant sites to a bounded neighbourhood,
+which contains only finitely many points of $X$. The fan rule commutes with
+translations and deals with all cocircular ties.
+
+Every triangle $T$ has an empty open circumdisk and hence circumradius at
+most $1/\sqrt2$. Throughout, sums over faces or edges use one representative
+per translation orbit. The angles about each vertex sum to $2\pi$, so there
+are $2N$ triangles per period. Their areas sum to $V$.
+
+\subsection{A moving square}
+
+For a closed unit square containing $k$ sites, let $e$ count triangulation
+edges with both endpoints present and $m$ count triangles with all three
+vertices present. Then
+\begin{equation}\label{eq:euler}
+ e-m\le k-1.
+\end{equation}
+Indeed, each bounded face of the induced plane graph lies inside the convex
+hull of the selected sites, hence inside the square. All triangulation
+vertices in its closure are therefore selected. Every triangle filling
+the face has all its edges in the graph, so the face is a single triangle.
+Euler's formula now gives $k-e+m$ equal to the number of components,
+which is at least one since the square is pierced.
+
+For a segment of length $t$ let $g(t)$ be the area of the set of centres of
+unit squares containing both endpoints, averaged uniformly over orientations.
+Define $f(T)$ analogously for the three vertices of a triangle. For sides
+$a\le b\le c$ set
+\[
+ S(T)=g(a)+g(b)+g(c)-2f(T).
+\]
+Integrate \eqref{eq:euler} over centres in a half-open period cell and
+average over orientations. For any one vertex, edge or face orbit, summing
+over its translates unfolds the cell integral into the corresponding
+integral over the plane. Each vertex contributes one and each edge belongs
+to two triangles. Consequently
+\begin{equation}\label{eq:square-average}
+ \sum_T S(T)\le 2(N-V).
+\end{equation}
+
+Why do we need a second constraint? On a unit equilateral triangle
+$A+S=1-\sqrt3/4$, where $A$ denotes area. This would be the right lower
+bound to sum over all triangles. But if the sides grow to $1+\varepsilon$,
+then $S=1-2A+O(\varepsilon^{3/2})$ by the overlap calculation in
+Section~\ref{sec:overlap}. The area grows to first order, so $A+S$ falls
+below the desired bound. We must use information from adjacent triangles.
+
+\newpage
+\subsection{The two disks at a long edge}
+
+Consider an edge of length $t>1$ and the angles $\alpha,\alpha'$ opposite
+it in its two triangles. Put
+\[
+ K(t,z)=\tfrac12\left(tz+\sqrt{t^2z^2+t^2-1}-1\right).
+\]
+We claim that
+\begin{equation}\label{eq:long-edge}
+ K(t,\cot\alpha)+K(t,\cot\alpha')\le0 .
+\end{equation}
+Place the endpoints at $(\pm t/2,0)$, with $\alpha$ above the edge.
+The corresponding circumcentre has signed height $p=(t/2)\cot\alpha$,
+possibly negative. Testing $x=\pm1/2$ shows that the open circumdisk
+contains the entire region
+\[
+ |x|\le\tfrac12,\qquad 0\le y<d(p),
+ \qquad d(p)=p+\sqrt{p^2+(t^2-1)/4}.
+\]
+Similarly the other disk covers downwards to depth $d(p')$ for
+$p'=(t/2)\cot\alpha'$. If $d(p)+d(p')>1$, a closed unit square would fit
+inside the union of these two empty open disks. This is impossible, and
+$d(p)=\tfrac12+K(t,\cot\alpha)$ gives \eqref{eq:long-edge}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.05,>=Stealth]
+\pgfmathsetmacro{\ra}{sqrt(.56*.56+.16*.16)}
+\pgfmathsetmacro{\rb}{sqrt(.56*.56+.10*.10)}
+\pgfmathsetmacro{\da}{.16+sqrt(.56*.56+.16*.16-.25)}
+\pgfmathsetmacro{\db}{.10+sqrt(.56*.56+.10*.10-.25)}
+\fill[flowgreen!8] (0,.16) circle (\ra);
+\fill[ink!8,opacity=.65] (0,-.10) circle (\rb);
+\fill[gaporange!13] (-.5,-\db) rectangle (.5,\da);
+\draw[flowgreen,thick] (0,.16) circle (\ra);
+\draw[ink,thick] (0,-.10) circle (\rb);
+\draw[ink] (-.56,0)--(.56,0);
+\draw[dashed,gaporange] (-.5,-\db) rectangle (.5,\da);
+\fill[ink] (-.56,0) circle(.014) (.56,0) circle(.014);
+\fill[flowgreen] (0,.16) circle(.012) node[right]{\small $p$};
+\fill[ink] (0,-.1) circle(.012) node[right]{\small $-p'$};
+\draw[thin,dotted] (.5,\da)--(.84,\da) (.5,-\db)--(.84,-\db) (.56,0)--(.84,0);
+\draw[<->,gaporange] (.76,0)--(.76,\da) node[midway,right]{\small $d(p)$};
+\draw[<->,gaporange] (.76,-\db)--(.76,0) node[midway,right]{\small $d(p')$};
+\draw[thin,dotted] (-.56,-.06)--(-.56,-.87) (.56,-.06)--(.56,-.87);
+\draw[<->,ink] (-.56,-.80)--(.56,-.80) node[midway,fill=white]{\small $t>1$};
+\end{tikzpicture}
+\caption{The two disks cover the shaded rectangle of width one, apart
+from its horizontal ends. Its height $d(p)+d(p')$ cannot exceed one.}
+\label{fig:edge}
+\end{figure}
+
+For each side of length $t$ in a triangle $T$, write $\alpha_t$ for its
+opposite angle. If $t>1$, put $K_t=K(t,\cot\alpha_t)$. Assign the charge
+\[
+ P_t=\begin{cases}
+ 1/80 & 1<t\le1.2,\quad K_t\ge .028,\\
+ -1/80 & 1<t\le1.2,\quad K_t\le-.028,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Every terminating decimal in the proof denotes an exact rational. Put
+$P(T)=\sum_t P_t$, with sides counted with multiplicity.
+Each positive charge forces a negative one across the same edge by
+\eqref{eq:long-edge}. Therefore
+\begin{equation}\label{eq:correction}
+ \sum_T P(T)\le0.
+\end{equation}
+
+\subsection{Reduction to a single triangle}
+
+\begin{lemma}\label{lem:sharp-triangle}
+For every triangle $T$ of area $A$ and circumradius at most $1/\sqrt2$,
+\[
+ A+S(T)+P(T)\ge 1-\frac{\sqrt3}4 .
+\]
+Equality holds precisely for the equilateral triangle of side one.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic} assuming Lemma~\ref{lem:sharp-triangle}]
+Sum over the $2N$ triangles. By \eqref{eq:square-average}
+and \eqref{eq:correction},
+\[
+  2N\left(1-\frac{\sqrt3}4\right)\le V+2(N-V),
+  \qquad\text{so}\qquad \frac NV\ge\frac2{\sqrt3}.
+\]
+At equality every triangle is equilateral of side one. Fixing one of them
+determines the triangle across each edge uniquely. The face adjacency
+graph is connected, since one may join interior points by a polygonal path
+avoiding vertices and crossing only finitely many edges. Propagating
+across edges therefore gives the regular triangular tiling, whose vertex
+set is an isometric image of $\Lambda$. Lemma~\ref{lem:lattice} and the
+open-square example following it complete the proof.
+\end{proof}
+
+\section{Overlap estimates and short sides}\label{sec:overlap}
+
+We now prove Lemma~\ref{lem:sharp-triangle}. Throughout, $a\le b\le c$
+are the sides of $T$. The circumradius bound gives $c\le\sqrt2$ and
+$abc\le2\sqrt2 A$. We abbreviate $S(T)$ and $P(T)$ to $S$ and $P$.
+
+\subsection{Pair and triple overlaps}
+
+For coordinate widths $W,H$ in a given orientation, the contribution to
+$f(T)$ is $(1-W)_+(1-H)_+$. The maximal area of a triangle in a rectangle
+is half its area, as can be seen by moving each vertex in turn to a corner
+without decreasing area. Thus $2A\le WH$. When $W,H\le1$,
+\[
+ (1-W)(1-H)\le(1-\sqrt{WH})^2\le(1-\sqrt{2A})^2.
+\]
+Also, a square containing all three vertices contains the longest side.
+It follows that
+\begin{equation}\label{eq:f-upper}
+ f(T)\le F(A):=(1-\sqrt{2A})_+^2,
+ \qquad f(T)\le g(c).
+\end{equation}
+We average over a full turn of a labelled orthonormal frame. By symmetry
+the absolute displacements of a fixed edge of length $t$ have the law of
+$(t\cos\theta,t\sin\theta)$ for $\theta$ uniform on $[0,\pi/2]$. Thus
+\[
+ g(t)=\frac2\pi\int_0^{\pi/2}
+ (1-t\cos\theta)_+(1-t\sin\theta)_+\,d\theta .
+\]
+It is nonincreasing and convex. For each angle the integrand is a
+decreasing convex quadratic up to its first zero, followed by zero.
+
+
+\subsection{Acute triangles}
+
+For acute $T$ we claim that
+\begin{equation}\label{eq:hand-acute}
+ S\ge1-2A
+ \quad\text{if}\quad c\le1
+ \quad\text{or}\quad
+ \bigl[c>1\ \text{ and }\ 4A\ge c(1+\tfrac12\sqrt{c^2-1})\bigr].
+\end{equation}
+In generic square coordinates the middle horizontal vertex is vertically
+extreme, since otherwise its incident edges have negative dot product.
+After reflections and translation write the vertices as
+$(0,0),(p,H),(W,q)$. For the absolute displacements $(u_i,v_i)$ of
+the three edges, $\sum u_i=2W$, $\sum v_i=2H$ and
+$\sum u_i v_i=WH+pq=2WH-2A$. Thus
+\[
+ \sum_i(1-u_i)(1-v_i)-2(1-W)(1-H)=1-2A.
+\]
+If $c\le1$ there is no truncation, so $S=1-2A$ exactly.
+For the equilateral triangle of side $1+\varepsilon$, truncation is
+possible only when some edge makes an angle at most
+$\arccos(1/(1+\varepsilon))=O(\sqrt\varepsilon)$ with a coordinate axis.
+Each affected product changes by $O(\varepsilon)$. This proves the
+expansion used after \eqref{eq:square-average}.
+
+For general $c>1$, truncating the individual
+factors gives a gain $(u_i-1)(1-v_i)$ for each $u_i>1$,
+since $u_i^2+v_i^2\le2$, and likewise with coordinates exchanged.
+The only possible loss occurs when exactly one width exceeds one,
+say $W>1\ge H$. Charge this loss to the edge spanning $W$, of length $t$.
+Since $H\ge 2A/W$, its loss is at most $(W-1)(2-4A/t)_+$.
+
+For a fixed edge of length $t>1$, on orientations with $u_i>1$
+the mean of $v_i$ weighted by $u_i-1$ is at most $\sqrt{t^2-1}/2$.
+Indeed, setting $v=t\sin\theta$ gives the decreasing weight
+$1-1/\sqrt{t^2-v^2}$ on $[0,\sqrt{t^2-1}]$. Pairing points
+symmetric about the midpoint gives the asserted bound on the mean.
+Since $t(1+\sqrt{t^2-1}/2)$ increases with $t$, our hypothesis gives
+\[
+ (2-4A/t)_+\le 1-\tfrac12\sqrt{t^2-1}.
+\]
+Thus the mean gain for this edge covers the loss assigned to it. Summing
+over the three edges and both coordinates proves \eqref{eq:hand-acute}.
+
+\subsection{The case of sides at most one}
+Suppose $c\le1$, so $P=0$. In the acute case,
+\[
+ A+S=1-A\ge1-\sqrt3\,c^2/4\ge1-\sqrt3/4.
+\]
+Indeed, the altitude to $c$ is at most $\sqrt3\,c/2$ since $a,b\le c$.
+Equality throughout holds precisely when $a=b=c=1$. For a right or obtuse triangle,
+$a^2+b^2\le c^2$ and $S\ge g(a)+g(b)-g(c)$. Using convexity and
+$g(t)=1-(4t-t^2)/\pi$ up to one,
+\[
+ A+S\ge A+2g(c/\sqrt2)-g(c)
+ =A+1-4(\sqrt2-1)c/\pi > A+1-.528c .
+\]
+The right side exceeds $1-\sqrt3/4$ if $c\le.82$ or $A\ge.095$.
+It remains to consider $c>.82$ and $A<.095$. Using $a+b\le\sqrt2 c$,
+$abc\le2\sqrt2 A$ and
+$4(a+b)-a^2-b^2=4-(2-a-b)^2+2ab$ gives
+\[
+ A+S\ge 1-\frac{(2-c)^2-(2-\sqrt2 c)^2}{\pi}
+       +A\left(1-\frac{4\sqrt2}{\pi c}\right)>.66 ,
+\]
+since the numerator of the first fraction is at most $4(\sqrt2-1)^2$.
+
+\section{Reduction to area and longest side}\label{sec:reduce}
+
+\subsection{Eliminating the two shorter sides}
+
+Henceforth $c>1$. Write $x=c^2-1\in(0,1]$, $G(x)=g(\sqrt{1+x})$,
+$g_1=g(1)=1-3/\pi$. Direct integration gives
+\[
+ \pi\big(g(t)-g_1\big)=1-t^2+
+ \begin{cases}
+  2(1-t)^2,&t\le1,\\
+  4(z-\arctan z),\quad z=\sqrt{t^2-1},&1<t\le\sqrt2.
+ \end{cases}
+\]
+We claim
+\begin{equation}\label{eq:eliminate}
+ \pi\big(g(a)+g(b)-2g_1\big)
+ \ge 2-a^2-b^2+\frac{(b^2-a^2)^2}{2c^2}
+ =\frac{3-x}2-\frac{8A^2}{1+x}.
+\end{equation}
+The equality is Heron's formula. If $b\le1$ use
+$(b^2-a^2)/(2c)\le b-a\le1-a$. For $b>1$ we may replace
+$a$ by $\min(a,1)$ in comparing the remainder terms, increasing
+the required remainder and decreasing the available one.
+Let $w=b-a$, $z=\sqrt{b^2-1}$. Then
+\[
+ \left(\frac{b^2-a^2}{2c}\right)^2-(1-a)^2
+ \le \left(w-\frac{w^2}{2b}\right)^2-(1-a)^2
+ \le 2w\left(b-1-\frac{w^2}{2b}\right)_+
+ \le \frac43\sqrt{\frac{2b}3}(b-1)^{3/2}.
+\]
+The last step evaluates the maximum at $w=\sqrt{2b(b-1)/3}$.
+On the other hand, Jensen's inequality
+with density $3u^2$ on $[0,1]$ gives
+\[
+ 2(z-\arctan z)=2z^3\int_0^1\frac{u^2}{1+z^2u^2}\,du
+ \ge\frac{2z^3}{3(1+3z^2/5)}
+ \ge\frac43\sqrt{\frac{2b}3}(b-1)^{3/2}.
+\]
+For the last inequality use $z\le1$ and $(1+b)^3\ge8b$. This proves \eqref{eq:eliminate}.
+
+We use two bounds, according to which estimate for $f$ in
+\eqref{eq:f-upper} is more effective. Define
+\begin{align*}
+ B(x,A)&=A+2g_1+\frac1\pi\left(\frac{3-x}2-\frac{8A^2}{1+x}\right),\\
+ L(x,A)&=B(x,A)-G(x),\qquad R(x,A)=B(x,A)+G(x)-2F(A).
+\end{align*}
+By \eqref{eq:f-upper} and \eqref{eq:eliminate},
+$A+S\ge\max(L,R)$. The function $B$ is jointly concave since
+$A^2/(1+x)$ is convex. Also $F$ and $G$ are convex, the latter
+by composition of the nonincreasing convex function $g$ with a
+concave function. Thus $L$ is jointly concave, as is $R$ if $G$
+is replaced by any affine lower bound.
+
+\subsection{When a long edge carries a charge}
+
+Use the functions
+\[
+ H(x)=\tfrac14\sqrt{(1+x)(3-x)},\quad
+ m(x)=.396+.121x,\quad p(x)=.415+.145x.
+\]
+Here $H$ is the area with $a=b=1$. For $1<t\le1.2$
+write $y=t^2-1$. We have
+\begin{equation}\label{eq:threshold}
+ A\ge p(y)\ \Longrightarrow\ P_t=1/80,\qquad
+ A\ge m(y)\ \Longrightarrow\ P_t\ge0.
+\end{equation}
+Indeed, with altitude $2A/t$ to that edge, its signed circumcentre
+height above the edge is at least $A/t-t^3/(16A)$, attained for
+a centred altitude. To obtain $K_t\ge d-1/2$ it suffices that
+this height be at least $d/2-y/(8d)$, by the disk formula.
+For $(d,A)=(.528,p(y))$ and $(.472,m(y))$ check
+\[
+ 16A^2-(1+y)^2-(8d-2y/d)A(1+y/2)>0 .
+\]
+All coefficients are positive on expansion. This suffices by
+$t\le1+y/2$ and $0\le y\le .44$, with strict inequality also
+excluding a negative charge at the second threshold.
+
+A negative charge requires $t\cot\alpha_t\le d-y/(4d)$ with
+$d=.472$, by inverting the same disk formula. Thus the smallest angle,
+at most $\pi/3$, cannot carry a negative charge. If there are two
+negative charges, they occur at $b$ and $c$, and we claim that
+\begin{equation}\label{eq:double}
+ A<.39.
+\end{equation}
+Indeed, put $y=b^2-1$, $v=d-y/(4d)$ and $q=\cot\alpha_b$.
+Since the middle angle is acute, $0<q\le v/b\le d<1$.
+Heron's formula and $4Aq=a^2+c^2-b^2$ give
+\[
+ 4A\big[b^2q-A(1+q^2)\big]=(b^2-a^2)(c^2-b^2)\ge0 .
+\]
+Since $q/(1+q^2)$ is increasing up to one,
+\[
+ A\le\frac{b^2q}{1+q^2}\le\frac{b^3v}{1+y+v^2}
+ \le\frac{(1+y)(1+y/2)v}{1+y+v^2}<.39.
+\]
+For the last inequality, the coefficients in ascending powers of $y$ of
+$.39(1+y+v^2)-(1+y)(1+y/2)v$ exceed
+$.0048,.0166,.6679,.2648$, respectively.
+
+\section{The endpoint estimates}\label{sec:endpoints}
+
+For $c>1$ we seek a strict inequality. Since $1-\sqrt3/4<.567$,
+it suffices to show $A+S>.567$ when there are no negative charges,
+$A+S>.580$ for one negative charge and $A+S>.592$ for two.
+If we can count a positive charge and there are no negative ones,
+$A+S>.555$ suffices. We first handle small areas and the possibility
+of two negative charges, then use concavity up to $A=H(x)$.
+
+\subsection{Small areas and two negative charges}
+
+Write $E=.10+.25x$ and $D=\min(.31+.28x,.45)$.
+For $t\le\sqrt2$ the two factors in the integral for $g(t)$ cannot
+both be negative before truncation. Thus $g(t)\ge1-(4t-t^2)/\pi$.
+If $A\le E$, then $g(a)+g(b)\ge2-(4+2ab)/\pi$ by
+$4(a+b)-a^2-b^2\le4+2ab$. Since $abc\le2\sqrt2 A$
+and $G(x)\le g_1(1-x)$ by convexity,
+\begin{align*}
+ A+S&\ge 2-4/\pi-g_1(2-c^2)-(4\sqrt2/(\pi c)-1)E\\
+ &>.7267-.0451(2-c^2)-(1.801/c-1)(.25c^2-.15)>.593 .
+\end{align*}
+The final inequality follows by substituting $1/c\ge16/9-64c/81$
+in the positive term $.27015/c$ and minimizing the quadratic.
+Even two negative charges are therefore harmless.
+
+We use $3.14159<\pi<3.14160$ throughout the numerical estimates.
+For the next checks, $G(0)<.0451$, $G(.25)<.013$, $G(.5)<.009$
+and $G(1)=0$. The second follows by the alternating series for
+$\arctan(1/2)$ through the negative seventh-degree term, the third
+by the chord from $.25$ to $1$. Direct substitution gives
+\[
+ \begin{array}{lcccc}
+ \toprule
+ &x=0&x=.25&x=.5&x=1\\\midrule
+ L(x,E) &>.596&&&>.602\\
+ L(x,D) &>.587&&>.585&>.600\\
+ L(x,.29+.30x)&>.598&>.608&&\\
+ L(x,.39)&&>.594&&>.604\\\bottomrule
+ \end{array}
+\]
+All uses between consecutive entries of each row follow by joint
+concavity, with the break of $D$ at $.5$ included.
+
+If two charges are negative, \eqref{eq:double} gives $A<.39$. For $x\ge.25$ and
+$E\le A<.39$ the first and last rows give $L>.594$.
+For $x\le.25$ the first and third rows give $L>.596$ up to
+$A=.29+.30x$. Beyond that,
+\[
+ 4A\ge\sqrt{1+x}(1+\sqrt x/2)>1+x .
+\]
+For the first inequality note that
+$(1+x/2)(1+\sqrt{x}/2)\le 1+5x/8+\sqrt{x}/2<1.16+1.2x$
+by $\sqrt{x}\le1/2$ and the negative discriminant of the resulting quadratic in $\sqrt{x}$.
+Thus the triangle is acute since right or obtuse triangles have
+$4A\le c^2$. By \eqref{eq:hand-acute}, $A+S\ge1-A>.61$.
+This settles the double charge. In all remaining cases at most one
+charge is negative, so the first two rows suffice throughout $E\le A\le D$.
+
+\subsection{Intermediate areas}
+
+Replacing $G$ by the indicated affine minorant in $R$ gives these strict lower bounds at both endpoints of each interval.
+\[
+\begin{array}{cccccc}
+ \toprule
+ x &\text{minorant of }G &R(x,D)&R(x,m)&R(x,p)&R(x,H)\\\midrule
+ {}[0,.11]&.042-.169x&.584&.580&.568&.555\\
+ {}[.11,.25]&.0346-.099x&.587&.580&.568&.555\\
+ {}[.25,.44]&.0196-.038x&.590&.582&.569&.560\\
+ {}[.44,.50]&0&.588&.584&.570&.569\\
+ {}[.50,1]&0&.588&.585&.569&.573\\\bottomrule
+\end{array}
+\]
+Concavity extends the bounds across each row. The functions $D,m,p$
+are affine there, $B(x,H)=H+2g_1$ and $H-2F(H)$ is concave by composition.
+For the first three minorants round down the tangents at
+$x=(1/4)^2,(2/5)^2,(3/5)^2$, respectively, using
+$G'(x)=-(1-\sqrt x)^2/(\pi(1+x))$. The alternating upper bound on $\arctan z$ through $z^{13}/13$
+suffices for the tangent intercepts.
+
+Both tables can be reproduced with the bound
+\[
+ B(x,A)\ge A+2+\frac{(3-x)/2-8A^2/(1+x)-6}{3.14159}.
+\]
+For $A=H$ use $B(x,H)=H+2g_1$ instead. Round each square root in $H$
+and $\sqrt{2A}$ down to nine decimal places by squaring. Using the rounded
+$H$ in $F(H)$ is safe since $F$ is nonincreasing. At $x=0$ in the first
+row even $H>.433$ suffices, since
+$.433+2(.045)+.042-2(1-.930)^2>.555$.
+
+
+Suppose $D\le A\le H$. If a charge is negative, \eqref{eq:threshold}
+gives $A\le m(x)$, since $m$ increases. Concavity in $A$ and the first
+two numerical columns give $R>.580$, as required. Otherwise, for
+$x\ge.44$ the first and last columns give $R>.567$.
+For $x\le.44$ we have $D\le p\le H$, the latter by concavity of
+$H$ and the endpoint values. Up to $A=p(x)$ use the first and third
+columns for $R>.567$. Above it use $R>.555$ from the third and last
+columns and add the charge $1/80$ from $c$ by \eqref{eq:threshold}.
+All these bounds are strictly sufficient.
+
+\section{Large areas and completion of the proof}\label{sec:large}
+
+Finally let $A>H(x)$. The triangle is acute since $4H(x)\ge c^2$.
+Every length $1<t\le1.2$ has positive charge, since $H$ is increasing
+and $H(y)\ge p(y)$ for $0\le y\le.44$. Compare
+\[
+ J(A)+g(a)+g(b)+g(c),\qquad J(A)=A-2F(A),
+\]
+a lower bound for $A+S$, to its value $R(x,H)$ at $a=b=1$.
+
+\paragraph{Raising a short side to one.}
+If $a<1$, then $b>1$ since the area with $a,b\le1$ is at most $H$,
+by the altitude to $c$. Increasing $a$ to one with $b,c$ fixed
+can only decrease this lower bound. To check this, the angle opposite
+$c$ decreases and the triangle stays acute. We have
+\[
+ \frac{\partial A}{\partial a}
+ =\frac a2\cot\alpha_a\le\frac{2c^2-a^2}{2\sqrt{4c^2-a^2}}
+ \le\frac c2-\frac{3a^2}{16c}.
+\]
+The first inequality sets $b=c$, since
+$\cos\alpha_a=(b^2+c^2-a^2)/(2bc)$ increases in $b$ in the acute
+range. The second follows by squaring.
+Now $J'(A)=\max(1,4/\sqrt{2A}-3)$. For $c\le1.2$ it is at most
+$1.30$, and otherwise at most $1.084$, using $H(.44)=.48$.
+In either case $J'(A)\,\partial A/\partial a<(4-2a)/\pi=-g'(a)$,
+as seen by using $c=1.2,\sqrt2$ respectively in the upper bound
+and checking $a=1$ where the difference is smallest.
+
+\paragraph{Increasing the sides from one.}
+It remains to compare when $1\le a\le b\le c$. Increase $b$ from
+one with $a=1$, then increase $a$ from one. Throughout the first step
+$\partial A/\partial b=(b/2)\cot\alpha_b\ge b/(2\sqrt{4b^2-1})>1/4$,
+by setting $c=b$ to maximize the angle opposite $b$. On the second
+step $\alpha_a\le\pi/3$, hence $\partial A/\partial a>1/4$.
+Since $J'\ge1$, each increased side $t$ changes the lower bound by
+at least
+\[
+ g(t)-g_1+(t-1)/4 .
+\]
+For $t>1.2$ this is positive since $g_1<.0451$ and $g(t)\ge0$. For $1<t\le1.2$ it exceeds $-1/80$
+and is covered by that side's positive charge. Indeed the tangent to
+$g$ at $t_0=\sqrt{10}/3$ has $g(t_0)>.024$ and
+$-.27<g'(t_0)<-.25$ by the explicit formula with $z=1/3$.
+Adding $(t-1)/4$ to this tangent gives a decreasing affine function,
+whose value at $1.2$ is greater than $.024-.27(.15)+.05>g_1-1/80$.
+It follows that the full score is at least $R(x,H)+P_c$,
+where $P_c$ counts the chosen longest side once. The last column gives
+$R(x,H)>.567$ for $x\ge.44$ and $R(x,H)>.555$ otherwise, in which
+case $P_c=1/80$. This finishes the proof of
+Lemma~\ref{lem:sharp-triangle}.\hfill$\square$
+
+\section{Density in large disks}\label{sec:disks}
+
+For arbitrary point sets the density bound persists, but now the optimum
+for interior hits can be attained. Write $B_r$ for the closed disk of
+radius $r$ centred at the origin.
+
+\begin{corollary}\label{cor:disk}
+If a locally finite set $X$ meets every closed unit square in the plane,
+then
+\[
+ \liminf_{r\to\infty}\frac{|X\cap B_r|}{\pi r^2}\ge\frac2{\sqrt3}.
+\]
+There are sets of density $2/\sqrt3$ for either convention, even when the
+density is required to exist as a limit.
+\end{corollary}
+
+\begin{proof}
+For $r>L/\sqrt2$, integrate the number of points of $X$ in an
+axis-parallel square of side $L$ over all centres in $B_{r-L/\sqrt2}$.
+Every such square is contained in $B_r$ and contains at least $\tau_2(L)$
+points. Each point contributes at most $L^2$ to the integral. Thus
+\[
+ L^2 |X\cap B_r|\ge\pi(r-L/\sqrt2)^2\tau_2(L).
+\]
+Let $r\to\infty$ first and then $L\to\infty$ in Theorem~\ref{thm:finite}.
+For closed squares the lattice $\Lambda$ attains the bound.
+
+For open squares we give a nonperiodic construction. For each integer
+$j\ge0$, consider the annulus $j^2\le |x|\le(j+1)^2$.
+Enlarge it by one unit on both sides, truncating the inner radius at
+zero. In this enlarged annulus keep the points of a translate of
+$\lambda_j\Lambda$, where $\lambda_j=(j+1)/(j+2)$. Choose the translate
+so that the count is at most the area of the enlarged annulus times
+$2/(\sqrt3\,\lambda_j^2)$, by the averaging argument of
+Section~\ref{sec:finite}. The union is locally finite and pierces every
+open unit square. Indeed, the annulus containing its centre, after
+enlargement, contains the entire square.
+
+Only indices $j\le\sqrt{r+1}$ contribute in $B_r$. The original annuli
+through this index have total area $\pi r^2+O(r^{3/2})$. For each $j$
+the enlargement adds $O((j+1)^2)$ in area, and the factor
+$\lambda_j^{-2}=1+O(1/(j+1))$ adds the same order to the estimate since
+the original area is $O((j+1)^3)$. Summing gives
+$|X\cap B_r|\le (2/\sqrt3)\pi r^2+O(r^{3/2})$ for the constructed set.
+The lower bound now proves convergence.
+\end{proof}
+
+
+\section*{Formalization}
+
+The Lean~4 proofs use Mathlib. The
+\href{https://github.com/Hakkush-07/square-packing}{Square Packing repository}
+collects the main results in
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Piercing/Planar.lean}{\path{SquarePacking/Piercing/Planar.lean}}.
+All names below are relative to the namespace
+\texttt{SquarePacking.Piercing.Planar}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical statement\\
+\midrule
+\texttt{density\_eq} & The sharp planar density\\
+\texttt{finite\_bounds} & Both finite counts in Theorem~\ref{thm:finite}\\
+\texttt{tendsto\_interior} & The integer limit for open squares\\
+\texttt{triangular\_of\_eq} & Rigidity of the periodic minimizer\\
+\texttt{strict\_cost\_of\_interior} & Strictness for periodic interior hits\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof of \texttt{Face.sharp} includes the endpoint estimates in
+Lemma~\ref{lem:sharp-triangle}. In the global argument Lean constructs
+the periodic faces directly. It counts two faces per site by assigning
+each triangle to its middle vertex in lexicographic order. Disjoint
+interiors give $\sum_T A(T)\le V$, which suffices for the proof.
+A finite graph argument using signed crossings proves \eqref{eq:euler}.
+The scaled-lattice argument for the open periodic infimum and the
+large-disk corollary, including the annular construction, are given here
+as mathematical proofs only.
+
+\section*{Acknowledgments}
+
+ChatGPT assisted in developing and explaining the mathematical arguments.
+Codex assisted with the Lean formalization and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{basic}
+B.~Ba\v{s}i\'c and A.~Slivkov\'a,
+On optimal piercing of a square,
+\emph{Discrete Appl. Math.} \textbf{247} (2018), 242--251.
+\href{https://doi.org/10.1016/j.dam.2018.03.048}{doi:10.1016/j.dam.2018.03.048}.
+
+\bibitem{berg}
+M.~de Berg, O.~Cheong, M.~van Kreveld and M.~Overmars,
+\emph{Computational Geometry: Algorithms and Applications},
+3rd ed., Springer, Berlin, 2008.
+
+\bibitem{dt}
+A.~Dumitrescu and J.~Tkadlec,
+Piercing all translates of a set of axis-parallel rectangles,
+\emph{Electron. J. Combin.} \textbf{31} (2024), no.~1, P1.33.
+\href{https://doi.org/10.37236/12041}{doi:10.37236/12041}.
+\href{https://arxiv.org/abs/2106.07459}{arXiv:2106.07459}.
+\end{thebibliography}
+\end{document}

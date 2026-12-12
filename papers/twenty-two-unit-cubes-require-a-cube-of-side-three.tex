@@ -1,52 +1,17 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype,booktabs,xcolor,tikz}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
 \usepackage{float,placeins}
-\usepackage{fancyhdr,hyperref}
+\usepackage{squarepacking}
+\paperdetails{Twenty-two unit cubes require a cube of side three}
+  {A twenty-one-point obstruction to packing twenty-two unit cubes}
 
-\definecolor{ink}{HTML}{20334B}
-\definecolor{flowgreen}{HTML}{26766B}
-\definecolor{softblue}{HTML}{E9F1F7}
-\definecolor{gaporange}{HTML}{B66B2A}
-\newcommand{\papertitle}{Twenty-two unit cubes require a cube of side three}
-\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
-  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
-  pdfsubject={A twenty-one-point obstruction to packing twenty-two unit cubes}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Hakan Karakuş}
-\fancyhead[R]{\small\papertitle}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{2pt plus .5pt}
-\setlength{\parindent}{1em}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
-\setlength{\intextsep}{11pt plus 3pt minus 3pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
-\raggedbottom
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\R}{\mathbb R}
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\pos}[1]{\left(#1\right)_+}
 \newcommand{\C}{\mathcal C}
 \newcommand{\Pset}{\mathcal P}
-\title{\bfseries\papertitle}
-\author{Hakan Karakuş}
-\date{}
+
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,8 +34,7 @@ $s_3(22)=3$. Consequently $s_3(n)=3$ for every $22\le n\le27$.
 Friedman's catalogue records constructions below side three for $9$ through $14$ cubes
 \cite{Friedman}. Hosono proved $s_3(25)=s_3(26)=3$ by a counting measure \cite{Hosono}. The
 planar-to-cubic transfer in \cite{Transfer} gives $s_3(24)=3$ using Kearney and Shiu's $s_2(6)=3$
-\cite{Kearney}. The subsequent half-strip inequality gives $s_3(23)=3$ from the same planar theorem
-\cite{SixFace}. Our proof works directly with cubes. If $c_3^\ast(k)$ denotes the largest number of
+\cite{Kearney}. The half-strip inequality in the same paper gives $s_3(23)=3$ from that planar theorem. Our proof works directly with cubes. If $c_3^\ast(k)$ denotes the largest number of
 grid deletions for which side $k$ is still necessary, we obtain $c_3^\ast(3)\ge5$.
 
 Let $K=[1,2]^3$ and let $\Pset$ consist of the eight vertices, the twelve edge midpoints and the
@@ -432,14 +396,15 @@ Statement & Lean declaration in \texttt{SquarePacking.CubePacking}\\
 \midrule
 Twenty-one-point lemma & \texttt{TwentyTwo.twenty\_one\_point\_lemma}\\
 $s_3(22)=3$ & \texttt{minimumSide\_twenty\_two}\\
-$s_3(n)=3$, $22\le n\le27$ & \texttt{minimumSide\_eq\_three\_of\_twenty\_two\_le}\\
-$c_3^\ast(3)\ge5$ & \texttt{five\_le\_cStar\_three}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The proof sources and pinned build instructions are available in the
-\href{https://github.com/Hakkush-07/square-packing/blob/main/docs/higher-dimensional-packing.md}{higher-dimensional
-packing guide}.
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/results/finite-cube-packing.md}{finite cube packing guide}
+also describes the weighted argument for nineteen cubes and the
+computer-assisted proof for seventeen. The point set here gives an
+independent proof using only the twenty-one-point lemma and separation.
+For the pinned build instructions see the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/docs/verification.md}{verification guide}.
 
 \section*{Acknowledgments}
 The author used ChatGPT to develop and check the mathematical argument and Codex for the Lean
@@ -460,9 +425,6 @@ register and cube-centre proof}.
 \href{https://doi.org/10.37236/1631}{doi:10.37236/1631}.
 \bibitem{Transfer} H.~Karakuş, \emph{From square packing to cube packing}, 2026.
 \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf}{Manuscript}.
-\bibitem{SixFace} H.~Karakuş, Six-face cube transfers, \emph{Square Packing}, 2026.
-\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/CubePacking/StrongTransfer.lean}{Lean
-theorems}.
 \bibitem{Nine} H.~Karakuş, \emph{An elementary proof of optimality for packing nine and ten cubes},
 unpublished manuscript, 2026.
 \end{thebibliography}

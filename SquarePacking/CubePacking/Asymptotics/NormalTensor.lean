@@ -13,7 +13,6 @@ public section
 noncomputable section
 
 open Matrix
-open scoped RealInnerProductSpace
 
 namespace SquarePacking.HypercubePacking.UnitCube
 
@@ -28,12 +27,7 @@ theorem normalMatrix_orthogonal (q : UnitCube 3) :
   apply Matrix.ext
   intro j l
   rw [Matrix.mul_apply, Matrix.one_apply]
-  change (∑ u, q.heightRow u j * q.heightRow u l) = _
-  have h := q.orientation.inner_map_map (EuclideanSpace.single l (1 : ℝ))
-    (EuclideanSpace.single j (1 : ℝ))
-  change ⟪q.faceNormal l, q.faceNormal j⟫ = _ at h
-  rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_single_right] at h
-  simpa [dotProduct, faceNormal_apply, eq_comm] using h
+  exact q.heightColumns_inner j l
 
 /-- The symmetric tensor with a prescribed scalar weight on each positive face normal. -/
 def normalTensor (q : UnitCube 3) (w : Euclidean 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=

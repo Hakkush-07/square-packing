@@ -1,7 +1,7 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.FaceTest.Test
-public import SquarePacking.CubePacking.Seventeen.Transverse.Cases
+public import SquarePacking.CubePacking.SideThree.Transverse.Cases
 
 /-! # Interpolation of the face certificates over each region -/
 

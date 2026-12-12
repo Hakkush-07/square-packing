@@ -1,7 +1,6 @@
 module
 
 public import SquarePacking.Fourier.PackingMoments
-public import SquarePacking.Fourier.DetectorConcentration
 
 /-! # The diagonal character detects small inclinations
 

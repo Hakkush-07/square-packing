@@ -1,42 +1,11 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype}
-\usepackage{booktabs}
-\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
-\usepackage{fancyhdr}
-\usepackage{hyperref}
+\usepackage{squarepacking}
+\paperdetails{The cost of shrinking a perfectly tiled square}
+  {A three-eighths lower bound for the deletion threshold in square packing}
+\date{Revised December 10, 2026}
 
-\definecolor{ink}{HTML}{20334B}
-\definecolor{flowgreen}{HTML}{26766B}
-\definecolor{softblue}{HTML}{E9F1F7}
-\definecolor{gaporange}{HTML}{B66B2A}
-\newcommand{\papertitle}{The cost of shrinking a perfectly tiled square}
-\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
-  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
-  pdfsubject={A three-eighths lower bound for the deletion threshold in square packing}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Hakan Karakuş}
-\fancyhead[R]{\small\papertitle}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{2pt plus .5pt}
-\setlength{\parindent}{1em}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
-\setlength{\intextsep}{11pt plus 3pt minus 3pt}
-\raggedbottom
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\A}{\mathcal A}
@@ -44,10 +13,6 @@
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\cs}{c^{*}}
-
-\title{\bfseries\papertitle}
-\author{Hakan Karakuş}
-\date{Revised December 10, 2026}
 
 \begin{document}
 \maketitle

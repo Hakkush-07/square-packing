@@ -203,14 +203,11 @@ theorem exists_detector_bound_of_derivatives :
   have hA : 0 ≤ P.angularEnergy := Finset.sum_nonneg fun _ _ => sq_nonneg _
   let D := K * (1 + S) * P.waste / Λ + 260 * M * Λ * P.angularEnergy + B
   have hD : 0 ≤ D := by dsimp [D]; positivity
-  have fbound {j : ℤ} (hj : j ∈ frequencies M) : |(j : ℝ)| ≤ M := by
-    obtain ⟨hl, hu⟩ := Finset.mem_Ioo.mp hj
-    apply abs_le.mpr
-    exact ⟨by exact_mod_cast hl.le, by exact_mod_cast hu.le⟩
   apply detector_bound_of_cutoff_moments P κ mZ hZ hE hM hD
   intro m hm n hn hm₀ hn₀ ψ
   obtain ⟨cs, hS', hder⟩ := deriv m hm n hn hm₀ hn₀
-  have h := geom _ P hm₀ hn₀ (fbound hm) (fbound hn) hΛ hΛ₁ hcut hS cs
+  have h := geom _ P hm₀ hn₀ (abs_le_of_mem_frequencies hm) (abs_le_of_mem_frequencies hn)
+    hΛ hΛ₁ hcut hS cs
     (fun p => norm_averagedInverseMode_le κ hZ m n _) hS'
   have bd : ‖P.cutoffModeMoment Λ m n ψ‖ₑ ≤ ENNReal.ofReal D := by
     apply h.trans

@@ -1,18 +1,13 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,margin=27mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Asymptotic bounds for deficiency and wasted volume in cube packing},pdfauthor={Hakan Karakuş},pdfsubject={Working manuscript for mathematical review}}
+\documentclass[11pt,a4paper]{article}
+\usepackage{enumitem,tikz}
+\usepackage[sectionnumbers]{squarepacking}
+\paperdetails[Deficiency and wasted volume in cube packing]{Asymptotic bounds for deficiency and wasted volume in cube packing}
+  {Working manuscript for mathematical review}
+\author{Hakan Karakuş\\[2pt]\small Department of Mathematics, Bo\u{g}azi\c{c}i University}
 \allowdisplaybreaks[2]
-\setlength{\emergencystretch}{2em}
 \setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\date{December 2026\\[3pt]\small Working manuscript for review}
+
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\dist}{\operatorname{dist}}
@@ -22,13 +17,13 @@
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\cstar}{c_3^*}
-\title{Asymptotic bounds for deficiency\\and wasted volume in cube packing}
-\author{Hakan Karaku\c{s}\\[2pt]\small Department of Mathematics, Bo\u{g}azi\c{c}i University}
-\date{December 2026\\[3pt]\small Working manuscript for review}
+
 \begin{document}
 \maketitle
 \begin{abstract}
-How many unit cubes must be removed from a $k\times k\times k$ grid before the rest can fit in a smaller cube? For independently rotated cubes we propose the lower bound $c_3^*(k)\gtrsim k^{13/12}$ for the deletion threshold and $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume at side $L$. Both proofs use a local conservation estimate for fluxes determined by face normals. A count of complete chords already shows that cubic deficiency grows polynomially faster than planar deficiency. The exponent $13/12$ also uses Serre's compensated-integrability inequality. In the other direction, adding a shell of unit thickness transfers planar constructions to cubes, giving $c_3^*(k)=O(k^{11/8})$ and $W_3(L)=O(L^{8/5})$.
+We construct packings of rectangular boxes with side lengths in $[N,2N]$ by unit cubes, leaving volume $O(N^{3/2})$ uncovered. Tilted columns of adjustable height fit between parallel walls, and integer cuts reduce the two ends to smaller copies of the same problem. A separate shell construction transfers planar deletion bounds to cubes, giving $c_3^*(k)=O(k^{11/8})$ with Ryu's planar estimate.
+
+For independently rotated cubes we propose the lower bounds $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume and $c_3^*(k)\gtrsim k^{13/12}$ for the deletion threshold. Both arguments use a local conservation estimate for fluxes determined by face normals. The second also uses Serre's compensated-integrability inequality. The construction at exponent $3/2$ is verified in Lean. The analytic lower bounds remain under review.
 \end{abstract}
 
 \section{Introduction}
@@ -42,7 +37,15 @@ and, for an integer $k\ge2$, define
 \]
 Write $D_d(k)=c_d^*(k)+1$ for the smallest number of deletions that allows strict compression. Equivalently, $D_d(k)$ is $k^d$ minus the largest number of unit $d$-cubes that fit at some side strictly less than $k$. Volume bounds the number of tiles, and for a fixed number the admissible poses in a bounded container form a compact set.
 
-In dimension three, the author's earlier work, formalized in Lean \cite{repo}, gives $c_3^*(k)\gtrsim k^{3/8}$ and $W_3(L)\ge W_2(L)/3$ for $L\ge1$. Counting near the six faces of the container gives $\liminf_{k\to\infty}c_3^*(k)/c_2^*(k)\ge39/28$. How much faster can cubic deficiency grow than planar deficiency? The following bounds use the orientations of cubes throughout the container.
+First consider real side lengths. An integer side admits a perfect tiling. At every other side the following construction bounds the space left over, even when the three lengths differ.
+
+\begin{theorem}[Direct construction]\label{thm:direct}
+For $N\ge1$, every rectangular box with side lengths in $[N,2N]$ admits a packing with uncovered volume at most $C N^{3/2}$ for an absolute constant $C$. Each unit cube has an edge parallel to some coordinate axis. In particular, $W_3(L)=O(L^{3/2})$ for all real $L\ge1$.
+\end{theorem}
+
+The choice of axis can vary from tile to tile. This matters at a half-integer side $L$, where any one direction common to all tiles and parallel to a container axis forces waste of at least $L^2/2$. Section~\ref{sec:direct} proves Theorem~\ref{thm:direct} independently of the lower-bound arguments. Readers interested in the construction can go directly there.
+
+The finite transfer inequalities in \cite{repo} compare the deletion thresholds at each integer $k$, and the same section method gives $W_3(L)\ge W_2(L)/3$ for $L\ge1$. To estimate the growth of $c_3^*(k)$ directly, we study the geometry of the entire packing. How much faster can cubic deficiency grow than planar deficiency? We propose the following two lower bounds. Both depend on the quantitative conservation argument in Section~\ref{sec:conservation}, whose status we detail at the end of the paper.
 
 \begin{theorem}[Deficiency]\label{thm:def}
 There are absolute constants $C>0$ and $k_0$ such that
@@ -59,17 +62,15 @@ In particular, $W_3(k+1/2)\gtrsim k^{3/2}$.
 \end{theorem}
 The one-deletion theorem $s_2(k^2-1)=k$ \cite{repo} gives $c_2^*(k)\ge1$ for $k\ge2$. Ryu's planar constructions give $c_2^*(k)=O(k^{2/5})$, an estimate formalized in Lean by Daniel \cite{daniel}. Ryu's sharper construction gives $c_2^*(k)=O(k^{3/8})$ \cite{ryu}.
 \begin{corollary}[Cubic and planar deficiency]\label{cor:ratio}
-The ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, Theorem~\ref{thm:def} gives $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
+Under Theorem~\ref{thm:def}, the ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, the lower bound is $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
 \end{corollary}
 A shorter proof of divergence uses the linear lower bound $D_3(k)\gtrsim k$ from Proposition~\ref{prop:linear} and the planar upper bound. Each cube carries a flux whose normal trace depends only on the normal of the face. Neighboring cubes can rotate about that normal while preserving the trace. Sections~\ref{sec:junction}--\ref{sec:conservation} quantify this conservation in nearly tiled regions. A complete-chord count then gives the linear bound. Periodic phase transport gives Theorem~\ref{thm:waste}, and Sections~\ref{sec:tensor}--\ref{sec:def} use positive semidefinite tensors and compensated integrability to prove Theorem~\ref{thm:def}. If each tile has an edge parallel to a container axis, strict compression requires $\Omega(k^{7/6})$ deletions even when the choice of axis varies from tile to tile (Proposition~\ref{prop:axial}).
 
-Karimi's construction \cite{karimi} gives the upper bound $c_3^*(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. The resulting bounds are
+Karimi's construction \cite{karimi} gives the upper bound $c_3^*(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. With Ryu's planar estimate this gives $c_3^*(k)=O(k^{11/8})$. For wasted volume the shell gives $O(L^{8/5})$, which Theorem~\ref{thm:direct} improves. Together with the proposed lower bound in Theorem~\ref{thm:waste}, the direct construction would give
 \[
- k^{13/12}\lesssim c_3^*(k)\lesssim k^{11/8},
- \qquad
- k^{3/2}\lesssim W_3(k+\tfrac12)\lesssim k^{8/5}.
+ W_3(k+r)\asymp_r k^{3/2}\qquad(0<r<1\text{ fixed}).
 \]
-The shell supplies the upper bounds independently of the local conservation theorem.
+The upper bounds use no local conservation estimate.
 
 Throughout, $X\lesssim Y$ means $X\le C Y$ with an absolute constant unless a dependence is indicated. The constants may depend on fixed smoothing kernels and fixed numerical cutoffs, but not on the side length, the number of tiles, or their poses. We use $X\asymp Y$ for two-sided comparison. For an individual packing, $D$ denotes its uncovered volume in the specified container; for an integer container of side $k$, $D=k^3-N$.
 
@@ -567,8 +568,8 @@ Subtract the count from $(L+1)^3=L^3+3L^2+3L+1$ to obtain \eqref{eq:shell-waste}
 For $d=2,3$, let $m$ be the largest number of unit $d$-cubes that fit at some side strictly below $k$. A packing of $m$ cubes fits at a side $s<k$, so $M_d(L)=m$ for $s\le L<k$. It follows that $\lim_{L\uparrow k} W_d(L)=k^d-m=D_d(k)$. Taking left limits in \eqref{eq:shell-waste} gives \eqref{eq:shell-def}, since $\{L\}\to1$ as $L\uparrow k$.
 \end{proof}
 
-\begin{corollary}[Constructive upper bounds]\label{cor:shell-upper}
-As $L\to\infty$ through the reals, $W_3(L)=O(L^{8/5})$. If $c_2^*(k)=O(k^\alpha)$ for some $\alpha\ge0$, then $c_3^*(k)=O(k^{1+\alpha})$. In particular, the planar upper exponents $2/5$ and $3/8$ give cubic upper exponents $7/5$ and $11/8$, respectively.
+\begin{corollary}[Bounds from the shell]\label{cor:shell-upper}
+The shell alone gives $W_3(L)=O(L^{8/5})$, a weaker estimate than Theorem~\ref{thm:direct}. If $c_2^*(k)=O(k^\alpha)$ for some $\alpha\ge0$, then $c_3^*(k)=O(k^{1+\alpha})$. In particular, the planar upper exponents $2/5$ and $3/8$ give cubic upper exponents $7/5$ and $11/8$, respectively.
 \end{corollary}
 \begin{proof}
 Bui \cite{bui} and McClenagan \cite{mcclenagan} independently constructed planar packings with $W_2(t)=O(t^{3/5})$. For $L\ge1$, write $L=r+n$ with $1\le r<2$ and $n$ a nonnegative integer. Iterating \eqref{eq:shell-waste} gives
@@ -584,14 +585,162 @@ Likewise, iteration of \eqref{eq:shell-def} gives
 Since $D_2(j)=c_2^*(j)+1$, the sum is $O(k^{1+\alpha})$. Apply first the planar estimate with $\alpha=2/5$ formalized by Daniel \cite{daniel}, and then Ryu's estimate with $\alpha=3/8$ \cite{ryu}.
 \end{proof}
 
+\section{The direct construction for boxes}\label{sec:direct}
+
+In this section the cost of a packing is the volume left uncovered, or the area left uncovered for a planar strip. We require each cube to have an edge parallel to a coordinate axis. We will extrude planar squares in different directions, using only translations, reflections and coordinate permutations to assemble the pieces.
+
+We first allow a single sloping face. In coordinates $(x,y,z)$, the face is $y=g(x)$ and the $x,z$ lengths are integers. Remove an integer grid from below, leaving a height close to $H$, a small fixed fraction of $N$. Slice in unit steps in $x$. In each slice, the remaining height is almost constant, so we can pack squares in the $yz$ plane and extrude each through one unit of $x$.
+
+The slices have different heights, yet their side walls must line up. We use a family of parallel sloping strips. Inside each strip, the height where we change from ordinary rows to tilted columns can vary from slice to slice. The cost is $O(N^2/\sqrt H)$. This leaves two ends, each with two sloping faces. By cutting these ends at integer coordinates, we recover smaller copies of the one-face problem with total cost small enough to close the induction.
+
+\subsection{A strip with an adjustable height}
+Let $H$ be a large positive integer and $m$ an integer with $m\ge10H$. Write $r=\lceil 2m/H\rceil$. Choose an acute angle $\theta$ and set $c=\cos\theta$, $s=\sin\theta$, $t=\tan\theta$, $q=1-c$ so that
+\[
+ m q-s=r,\qquad 2/H\le q\le 3/H .
+\]
+Indeed $mq-\sqrt{2q-q^2}$ is below $r$ at $2/H$ and above it at $3/H$. Put $W=m+t$. The two identities that make the construction work are
+\[
+ \boxed{\,W-t=m,\qquad Wc=m-r\,}.
+\]
+Thus both counts are integers, and $0<t\le3/\sqrt H$ for large $H$.
+
+\begin{lemma}\label{lem:strip}
+For any $H\le g\le 2H$ and any $a\in\mathbb R$, the strip
+\[
+ 0\le y\le g,\qquad a\le z-ty\le a+W
+\]
+admits a packing of unit squares of cost $O(W/\sqrt H)$, uniformly in $g,a,m$.
+\end{lemma}
+\begin{proof}
+Set $M=\lceil g\rceil$ and
+\[
+ J=\left\lfloor\frac{g-Mc-s}{q}\right\rfloor .
+\]
+Here $0\le J<M$ since $Mq\ge Hq\ge2$ and $g\le M$. Our choice ensures
+\[
+ 0\le g-J-(M-J)c-s<q .
+\]
+In the first $J$ rows $u\le y\le u+1$ place $m$ ordinary unit squares side by side, starting at $z=a+t(u+1)$, for $u=0,\ldots,J-1$. They fit because $W=m+t$. The cost is $Jt=O(\sqrt H)=O(W/\sqrt H)$.
+
+Above $J$ use $m-r$ columns with unit directions $(c,s),(-s,c)$ in the $(y,z)$ plane. Column $j$, for $0\le j<m-r$, starts at
+\[
+ (J+s,\ a+j/c+t(J+s)).
+\]
+It consists of $M-J$ squares along the first direction, each of width one in the second direction. Its $y$ range is $[J,J+s+(M-J)c]$. Its $z-ty$ range is $[a+j/c,a+(j+1)/c]$, since the two directions change $z-ty$ by $0$ and $1/c$ respectively. The columns therefore have disjoint interiors and fit exactly across the strip by $Wc=m-r$. The cost above $J$ is
+\[
+ W(g-J)-(m-r)(M-J)<W(s+q)=O(W/\sqrt H).
+\]
+This proves the estimate.
+\end{proof}
+
+The change of packing at $J$ is important. Using only tilted columns would leave an unfilled height of order one in general. Varying the integer $J$ changes the top of the columns in steps of $q=O(H^{-1})$ while leaving both side walls fixed. Every slice may therefore choose its own $J$.
+
+\subsection{One sloping face}\label{sec:roof}
+For an integer $N\ge1$ consider the regions
+\[
+ \Omega=\{0\le x\le X,\quad 0\le y\le g(x),\quad 0\le z\le Z\},
+ \qquad X,Z\in\mathbb N,
+\]
+where $g$ is affine, $|g'|\le 6/\sqrt N$, and $X,Z,g(x)$ all lie in $[N/4,2N]$. Let $A(N)$ be the supremum of their minimum packing costs under the axis restriction of Theorem~\ref{thm:direct}.
+\begin{lemma}\label{lem:one}
+There is an absolute constant $C$ such that $A(N)\le C N^{3/2}$ for all $N$.
+\end{lemma}
+\begin{proof}
+Use strong induction. Fix $K=10^6$ and set $H=\lfloor N/K\rfloor$. We work above an absolute threshold large enough that $H\ge1000\sqrt N$ and all strip estimates apply. For bounded $N$ use the volume bound and increase $C$.
+
+\paragraph{Removing the integer part.}
+Cut at $y=\lfloor\min g\rfloor-H$ and fill everything below by a grid. Reset the origin at the cut. The remaining height is $H+u(x)$ with
+\[
+ 0\le u(x)\le 1+12\sqrt N,\qquad |u'|\le 6/\sqrt N .
+\]
+Use the strip of Lemma~\ref{lem:strip} with $m=Z-2H\ge10H$ and $a=H$. Its walls are
+\[
+ H+ty\le z\le H+W+ty.
+\]
+They lie in $[0,Z]$ since $y\le 2H$ and $t(2H+1)<H$. In every unit slice $i\le x\le i+1$, take the minimum of $H+u$ on that interval as the height in Lemma~\ref{lem:strip} and extrude the packing through the slice. The total cost inside the walls is
+\[
+ O\left(\frac{XW}{\sqrt H}+\frac{XW}{\sqrt N}\right)=O_K(N^{3/2}).
+\]
+The second term accounts for rounding the roof down to the minimum in each slice.
+
+\paragraph{The two ends.}
+Reflect $z$ at the upper end by $z\mapsto Z-z$. Each end has the form
+\[
+ 0\le x\le X,\qquad 0\le y\le H+u(x),\qquad 0\le z\le H+v(y),
+\]
+where $v(y)=ty$ or $v(y)=-t(1+y)$. Thus $|u|,|v|\le 16\sqrt N$ and $|v'|\le3/\sqrt H$. We shall subdivide each end into regions with only one sloping face. Keeping the two other lengths integral makes it possible to apply the same induction hypothesis.
+
+\paragraph{Cutting an end.}
+At each step the remaining region is given by
+\[
+ 0\le x\le X,\qquad H-D\le y\le H+u(x),\qquad H-D\le z\le H+v(y).
+\]
+Start with $D=H$. While $D\ge100\sqrt N$, put $d=\lfloor D/2\rfloor$. First cut at $y=H-d$, then cut the upper part at $z=H-d$. Both cuts are below the corresponding roofs since $d>16\sqrt N$.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.87,>=stealth,font=\small]
+\fill[flowgreen!13] (0,0)--(2.5,0)--(2.5,3.6)--(0,3)--cycle;
+\fill[gaporange!20] (2.5,0)--(5.3,0)--(5.3,1.7)--(2.5,1.7)--cycle;
+\fill[ink!9] (2.5,1.7)--(5.3,1.7)--(5.3,4.272)--(2.5,3.6)--cycle;
+\draw[ink,thick] (0,0)--(5.3,0)--(5.3,4.272)--(0,3)--cycle;
+\draw[ink,dashed] (2.5,0)--(2.5,3.6) (2.5,1.7)--(5.3,1.7);
+\node[flowgreen,align=center] at (1.25,1.5){I\\height in $z$};
+\node[gaporange!75!black,align=center] at (3.9,.82){II\\height in $y$};
+\node[ink] at (3.9,2.75){Repeat};
+\node[anchor=north] at (2.5,0){$H-d$};
+\node[anchor=east] at (0,1.7){$H-d$};
+\draw[->,ink] (5.4,0)--(6.15,0) node[right]{$y$};
+\draw[->,ink] (0,3.1)--(0,3.85) node[above]{$z$};
+\draw[->,ink] (7,3.9) node[right]{$y=H+u(x)$} -- (5.35,3.15);
+\node[rotate=13.5] at (2.8,4.13){$z=H+v(y)$};
+\end{tikzpicture}
+
+\caption{Section at fixed $x$. Region I has a roof depending on $y$, and region II has a roof depending on $x$.}
+\end{figure}
+\begin{enumerate}
+\item In region I, $H-D\le y\le H-d$. The $z$ height is $D+v(y)$.
+\item In region II, $H-d\le y\le H+u(x)$ and $H-D\le z\le H-d$. The $y$ height is $d+u(x)$.
+\end{enumerate}
+The remainder is the same two-face region with $D$ replaced by $d$.
+For both removed regions split the $x$ interval into $\lfloor X/D\rfloor$ intervals of integer length in $[D,2D]$, appending the remainder to the final one. This is possible since $X\ge H$. After translating and permuting coordinates, each piece is in the class defining $A(D)$. The two integer lengths are $D-d$ and the length of its $x$ interval. Indeed, $0.49D\le d\le D/2$ and $16\sqrt N\le0.16D$, so
+\[
+ 0.84D\le D+v(y)\le1.16D,\qquad 0.33D\le d+u(x)\le0.66D .
+\]
+Both slopes have magnitude at most $6/\sqrt D$.
+
+At termination translate the lower corner of the remainder to the origin. Both heights are at most $116\sqrt N$, with slopes of magnitude at most one. In each unit $x$-slice take as many full unit $y$-rows as the minimum height in the slice permits. In each retained row take as many grid cubes as the minimum $z$-height permits. At each rounding the lost thickness is at most two, including variation of the roof. The cost is at most $4X\cdot116\sqrt N=O(N^{3/2})$ per end.
+
+\paragraph{Closing the induction.}
+There are at most $4X/D\le8N/D$ pieces at scale $D$ over both ends. Summing the induction bounds gives
+\[
+ \sum_D\frac{8N}{D} C D^{3/2}
+ \le \frac{8 C N\sqrt H}{1-2^{-1/2}}
+ \le \frac12 C N^{3/2}.
+\]
+The final inequality uses $H\le N/K$. All other costs are at most $C_K N^{3/2}$ with $C_K$ independent of the inductive constant. Choose $C\ge 2C_K$ large enough also for the bounded cases. This proves Lemma~\ref{lem:one}.
+\end{proof}
+
+\subsection{Removing the integer length conditions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:direct}]
+First let $N$ be a power of two and allow side lengths in $[N/2,2N]$.
+Write $B_f(N)$ for the supremum of the minimum costs among these boxes with exactly $f$ nonintegral lengths, still requiring a coordinate-parallel edge in every tile.
+For $f\le1$, apply Lemma~\ref{lem:one} with a constant roof in the possibly nonintegral direction.
+
+Proceed by induction on $f=2,3$. For $N\ge4$, split each side into two lengths in $[N/4,N]$, at least one of them integral. For a length $\ell\in[N/2,N]$ cut at $\lfloor\ell/2\rfloor$, and for $\ell\in[N,2N]$ cut at $\lceil\ell/2\rceil$. Each nonintegral length has only one nonintegral child. At most $2^{3-f}$ of the eight boxes still have $f$ nonintegral lengths. For the others use the previous cases at scale $N/2$. Thus
+\[
+ B_f(N)\le 2^{3-f}B_f(N/2)+O(N^{3/2}).
+\]
+After division by $N^{3/2}$ the multiplier is $2^{3/2-f}<1$. Iteration gives $B_f(N)=O(N^{3/2})$, using volume at the two smallest scales. For any real $N\ge1$, the least dyadic scale $M\ge N$ satisfies $N\le M<2N$ and $[N,2N]\subset[M/2,2M]$. Applying the dyadic estimate proves the theorem.
+\end{proof}
+
 \section{Further questions}
 Theorems~\ref{thm:def} and~\ref{thm:waste} concern different regimes. Just below an integer the wasted volume tends to the first deletion count $D_3(k)$. At half-integer sides the factor $\dist(L,\Z)$ in Theorem~\ref{thm:waste} equals $1/2$, while it tends to zero on approach to an integer.
 
-The gap between the lower and upper exponents for half-integer waste is $8/5-3/2=1/10$. What is the order of growth of $W_3(k+1/2)$? For cubic deficiency the corresponding exponents are $13/12$ and $11/8$. It would also be interesting to establish an analogue of Theorem~\ref{thm:conservation} in dimension four and higher. The junction classification and the estimates for rotations about coordinate axes use the geometry of three-dimensional orthogonal frames.
+The direct construction gives the exponent $3/2$ at every real side. A proof of the boundary phase estimate in Section~\ref{sec:phase} independent of quantitative conservation would be especially useful. It would settle the matching lower exponent at every fixed nonzero fractional part. How does the minimum waste depend jointly on $k$ and a shortfall $\delta$ tending to zero in $L=k-\delta$? For cubic deficiency the proposed lower exponent $13/12$ and the shell upper exponent $11/8$ still leave a gap. It would also be interesting to establish an analogue of Theorem~\ref{thm:conservation} in dimension four and higher. The junction classification and the estimates for rotations about coordinate axes use the geometry of three-dimensional orthogonal frames.
 
 \clearpage
 \paragraph{Acknowledgment and draft status.}
-ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel's formalization of Ryu's planar construction. It also verifies the common-axis count in Section~\ref{sec:axial}, the complete-chord projection formula~\eqref{eq:J}, the selected-line count~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}.
+ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies Theorem~\ref{thm:direct} in \path{SquarePacking.CubePacking.CubicWaste}, including the coordinate-parallel edge condition. It verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel's formalization of Ryu's planar construction. It also verifies the common-axis count in Section~\ref{sec:axial}, the complete-chord projection formula~\eqref{eq:J}, the selected-line count~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}.
 
 For the local conservation argument, Lean proves the junction classification (Lemma~\ref{lem:junction}) and exact cancellation on a tiled neighborhood. For a fixed smoothing kernel the angular divergence tends uniformly to zero with the local waste, including at container walls. At an interior contact of two faces, the normal mismatch and the tested flux are each bounded linearly by the nearby waste. Lean also verifies the area cost of an exposed gap in a mixed slice and the connectedness of the transverse contact graph for two distinct frames.
 
@@ -603,7 +752,9 @@ H.~D. Bui, \emph{Square packing with $O(x^{0.6})$ wasted area}, preprint, 2025, 
 \bibitem{daniel}
 E. Daniel, \emph{Short of a Square}, Square Packing Atlas, 2026. Documentation of planar deficiency constructions, their sources and Lean formalizations. \url{https://evand.github.io/square-packing/k2c/}.
 \bibitem{repo}
-H. Karaku\c{s}, \emph{Square packing: Cube and hypercube packing}, repository documentation and Lean formalizations, 2026. \href{https://github.com/Hakkush-07/square-packing/blob/3def015a210ec538e16992b05a89ee3e58f86678/docs/higher-dimensional-packing.md}{Repository at commit \texttt{3def015}}.
+H. Karaku\c{s}, \emph{From square packing to cube packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf}{Companion manuscript}
+and \href{https://github.com/Hakkush-07/square-packing}{Lean proofs}.
 \bibitem{karimi}
 M. Karimi, \emph{Packing unit cubes in a cube of side just below an integer}, preprint, November 2026. \url{https://www.preprints.org/manuscript/202611.0598}.
 \bibitem{mcclenagan}

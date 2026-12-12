@@ -1,0 +1,9 @@
+signs -1 -1 -1: 219919 nodes
+signs -1 -1  1: 386049 nodes
+signs -1  1 -1: 122633 nodes
+signs -1  1  1: 84567 nodes
+signs  1 -1 -1: 370151 nodes
+signs  1 -1  1: 306303 nodes
+signs  1  1 -1: 301447 nodes
+signs  1  1  1: 1050621 nodes
+moving: passed 2841690 nodes, maximum depth 36

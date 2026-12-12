@@ -21,9 +21,7 @@ private theorem floor_coord (hf : ∀ p ∈ q.closedTile, 0 ≤ p 0) {p : Point 
   obtain ⟨v,hv,he,hmin⟩ := q.exists_lowest_vertex 0
   have h₀ := hf v hv
   have h₁ := hmin p hp
-  have hh := q.height_displacement 0 (q.coord p)
-  rw [coord,q.frame.symm_apply_apply] at hh
-  change p 0 - q.center 0 = ∑ i, q.heightRow 0 i * q.coord p i at hh
+  have hh := q.height_from_coord 0 p
   have nonneg (i : Fin (m + 1)) : 0 ≤ q.heightRow 0 i * q.coord p i + |q.heightRow 0 i|/2 := by
     have h := mul_le_mul_of_nonneg_left (mem_closedTile.mp hp i) (abs_nonneg (q.heightRow 0 i))
     have h' := neg_abs_le (q.heightRow 0 i*q.coord p i)
@@ -33,10 +31,6 @@ private theorem floor_coord (hf : ∀ p ∈ q.closedTile, 0 ≤ p 0) {p : Point 
     rw [Finset.sum_add_distrib, ← Finset.sum_div]; linarith
   have hj := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => nonneg i).mp hsum j (Finset.mem_univ _)
   linarith
-
-private theorem frame_add (q : UnitCube (m + 1)) (p v : Point (m + 1)) (t : ℝ) :
-    q.coord (p + t • v) = q.coord p + t • q.frame v := by
-  simp only [coord,show p + t • v - q.center = (p - q.center) + t • v by abel,map_add,map_smul]
 
 /-- A wall patch with relative interior belongs to a full facet. The normal is
 an intrinsic unit axis, including its sign, in every dimension. -/
@@ -66,7 +60,7 @@ theorem aligned_of_wall_interior (hf : ∀ p ∈ q.closedTile, 0 ≤ p 0)
     change Fin.cons (α := fun _ : Fin (m+1) => ℝ) 0 (g t) ∈ q.closedTile at htile
     rw [heq] at htile
     have h := floor_coord hf htile (by simp [hz,hv]) j
-    rw [frame_add,Pi.add_apply,Pi.smul_apply,smul_eq_mul] at h
+    rw [coord_add_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul] at h
     have h₀ := floor_coord hf hp hz j
     have he : q.heightRow 0 j * (t * q.frame v j) = 0 := by linarith
     exact (mul_eq_zero.mp ((mul_eq_zero.mp he).resolve_left hj)).resolve_left (ne_of_gt htpos)
@@ -96,7 +90,7 @@ theorem segment_subset_of_wall_interior (hf : ∀ p ∈ q.closedTile, 0 ≤ p 0)
   obtain ⟨j,hj,hrest⟩ := aligned_of_wall_interior hf hwall
   apply mem_closedTile.mpr
   intro k
-  rw [frame_add,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  rw [coord_add_smul,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
   change |q.coord p k + t*q.heightRow 0 k| ≤ _
   by_cases he : k = j
   · subst k

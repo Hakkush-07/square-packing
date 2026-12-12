@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{How little can half a unit cost?}
+  {Sharp finite bounds for wasted area in square and rectangular packings}
+\newcommand{\half}{\tfrac12}
+\newcommand{\case}[1]{\href{https://squaremath.org/cases/#1.html}{#1}}
+\newcommand{\cert}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\repo}[2]{\href{https://github.com/Hakkush-07/square-packing/tree/main/#1}{#2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A square of side $6.5$ holds exactly 36 unit squares, leaving $25/4$
+units of area uncovered. We prove that no square of side $7.5,8.5,\ldots$
+can waste less. Six finite measures handle the small boards. A single
+corner pattern with periodic walls handles the rest, including rectangles
+of unequal half-integer sides. A finer pattern gives a quantitative
+increase in the excluded side length. We also determine exactly when
+waste at most five is possible for sides from six up to ten. The proofs
+use integer checks on rational data and allow independent rotations.
+\end{abstract}
+
+\section{The minimum over half-integers}
+Write $P(x)$ for the largest number of closed unit squares with disjoint
+interiors that fit in a square of side $x$. Let $W(x)=x^2-P(x)$ and
+$s(n)=\min\{x:P(x)\ge n\}$. Angles and centers range over compact sets
+for bounded boards. Containment and disjointness of interiors are closed
+conditions, so the minimum is attained.
+
+The asymptotic lower bound $W(k+\half)\gg k^{3/5}$ \cite{halfunit}
+ensures that the waste eventually exceeds any fixed constant. It leaves
+a finite question with no evident cutoff. Starting at $6.5$, can a
+larger half-integer board ever waste less than the ordinary grid on the
+first board?
+
+\begin{theorem}\label{main}
+For every integer $k\ge6$,
+\[
+ W(k+\half)\ge\frac{25}{4},\qquad
+ P(k+\half)\le k^2+k-6,\qquad s(k^2+k-5)>k+\half .
+\]
+These assertions are equivalent. Both the constant and the starting
+index in the waste bound are sharp.
+\end{theorem}
+
+Indeed, the grid gives $W(k+\half)\le k+1/4$. Thus equality follows
+at $k=6$ once the bound is proved, and every $0\le k<6$ falls strictly
+below it. The important numerical observation is that the possible
+values of the waste differ by integers. A saving of just over $21/4$
+in a suitable measure suffices to force waste at least $25/4$.
+
+\section{One density for a family of boards}
+Give the board a nonnegative integrable density. If every legal tile
+has mass at least one, then a packing of $N$ tiles satisfies
+\[
+ N\le\sum_{Q}\mu(Q)\le\mu(\text{board}).
+\]
+The last inequality uses absolute continuity, since tiles can share
+edges. This approach builds on the measures of Hosono \cite{hosono}
+and de Winter \cite{winter}. Our main construction separates the cost
+of four corners from the length of the walls.
+
+\begin{theorem}\label{rect}
+Let $a=k+\half$, $b=\ell+\half$ for integers $k,\ell$. The number of
+unit squares in an $a$ by $b$ rectangle satisfies
+\[
+ \begin{array}{ll}
+ N\le k\ell+\lceil(k+\ell)/2\rceil-6 & (k,\ell\ge12),\\[2pt]
+ N\le k\ell+\lfloor(k+\ell)/2\rfloor-6 & (k,\ell\ge16).
+ \end{array}
+\]
+For equal parities the waste is at least $25/4$. For opposite parities
+the two bounds give $23/4$ and $27/4$, respectively.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.374cm,y=.374cm,line join=round,baseline=(current bounding box.center)]
+\fill[softblue] (0,0) rectangle (18.5,13.5);
+\fill[white] (5.25,5.25) rectangle (13.25,8.25);
+\foreach \x in {0,13.25} \foreach \y in {0,8.25}{
+ \draw[flowgreen,fill=flowgreen!19] (\x,\y) rectangle ++(5.25,5.25);
+ \node[flowgreen] at (\x+2.625,\y+2.625) {$C$};}
+\foreach \x in {5.25,6.25,...,13.25}{
+ \draw[ink!55,thin] (\x,0) -- ++(0,5.25) (\x,8.25) -- ++(0,5.25);}
+\foreach \y in {5.25,6.25,...,8.25}{
+ \draw[ink!55,thin] (0,\y) -- ++(5.25,0) (13.25,\y) -- ++(5.25,0);}
+\draw[ink!55] (5.25,5.25) rectangle (13.25,8.25);
+\draw[ink,thick] (0,0) rectangle (18.5,13.5);
+\draw[gaporange,densely dashed,very thick] (0,6.75) -- (6.75,6.75) -- (6.75,0);
+\node[ink] at (9.25,6.75) {$1$};
+\draw[ink,<->] (0,-.75) -- node[below] {$T$} (5.25,-.75);
+\draw[ink,<->] (5.25,-.75) -- node[below] {$p$} (13.25,-.75);
+\draw[ink,<->] (19.25,5.25) -- node[right] {$r$} (19.25,8.25);
+\end{tikzpicture}\hspace{4mm}
+\begin{minipage}[c]{.38\linewidth}
+\small
+The four corners contain the same array $C$ in inward coordinates.
+Each blue strip repeats a unit period of the wall array. The central
+rectangle has density one.
+
+\medskip
+The dashed outline marks one corner supplement. It extends $3/2$
+beyond the corner in both directions, far enough to cover any tile
+meeting the two adjacent wall bands.
+\end{minipage}
+\caption{The coarser construction on an $18.5$ by $13.5$ board.
+Only the number of wall periods changes with the two side lengths.}
+\end{figure}
+
+\paragraph{The arrays.}
+For mesh size $1/K$ use the file \texttt{field8.txt} or
+\texttt{field16.txt} in the \repo{verification/external/square-packing/data}{certificate data}.
+Divide entries by $D=10^{10}$. The first $m=KT$ rows form a symmetric
+$m$ by $m$ corner array $C$. The next $m$ rows give a wall array of
+width $K$, with each row invariant under reversal. Depth is measured
+inward from the wall, and the first period starts at the end of the
+corner. The gaps $p=a-2T$, $r=b-2T$ are integers at least two.
+Add density $\beta$ on each corner square of side $R=T+3/2$, counting
+overlaps with multiplicity.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$K$ & $m$ & $T$ & $\beta$ & Sum of corner entries & Saving $\sigma$\\
+\midrule
+8 & 42 & $21/4$ & 0.0007 & $16\,779\,288\,529\,296$ & $5.2518716919$\\
+16 & 116 & $29/4$ & 0.00056 & $130\,770\,025\,879\,861$ & $5.7503345627171875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mass $m_C$ of a corner is its tabulated sum divided by $K^2D$.
+Direct summation gives mass $T$ for a wall period. Thus
+\[
+ \mu(\text{board})=4m_C+2T(p+r)+pr+4R^2\beta=ab-\sigma,
+ \qquad \sigma=4(T^2-m_C-R^2\beta).
+\]
+All decimals here and below denote exact rationals.
+
+\paragraph{Reduction to two local tests.}
+A tile projects to length at most $\sqrt2$ on either axis. It cannot
+meet opposite bands of depth $T$, and outside all bands it has mass at
+least one. If it meets two adjacent bands, its two inward coordinates
+are bounded by $T+\sqrt2<R$ and its center coordinates by
+$T+1/\sqrt2<T+3/4$. Keep just this corner's supplement, the corner and
+its two adjoining wall patterns, with density one in the central region.
+This gives a fixed test independent of the side lengths.
+
+For a tile meeting just one band, drop all supplements and extend that
+wall periodically. Beyond depth $T$ continue with density one.
+The last row for $K=8$ and the last three rows for $K=16$ have density
+at least one. Thus only tiles whose minimum depth is below $41/8$ or
+$113/16$, respectively, need testing.
+
+The checks in Sections~\ref{boxes} and~\ref{small} give unit mass in
+both tests. Since $ab=k\ell+(k+\ell)/2+1/4$, the strict comparisons
+$\sigma>21/4$ and $\sigma>23/4$ give Theorem~\ref{rect} by integrality.
+Taking $k=\ell$ settles Theorem~\ref{main} for $k\ge12$.
+
+\section{Fifteen finite measures}\label{finite}
+For each row of Table~\ref{finite-table} the data specify rectangles
+with rational endpoints and masses in a square frame of side $F$.
+Center the board of side $L$ in this frame. For each rectangle of
+mass $w$, distribute $w/8$ uniformly on each of its eight images under
+the frame symmetries, counting repetitions. Add the resulting densities.
+The tabulated total includes any mass outside the board.
+
+The coverage test of Section~\ref{boxes} applies to each row. Since
+the total mass is strictly less than $n$, we have $s(n)>L$. In
+particular the six rows with $n=37,51,67,85,105,127$ exclude
+$k^2+k-5$ tiles for $k=6,\ldots,11$. This completes the proof of
+Theorem~\ref{main}. The six checks use only the local measures.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Excluded side $L$ & Frame $F$ & Orbits & Total mass\\
+\midrule
+\cert{37} & 6.5 & 6.5 & 613 & 36.99998999997\\
+42 & 6.8729 & 6.8725 & 977 & 41.99999\\
+50 & 7.4375 & 7.4375 & 553 & 49.99998999989\\
+\cert{51} & 7.5 & 7.5 & 908 & 50.99999\\
+65 & 8.366602 & 8.364912948 & 787 & 64.9999999\\
+66 & 8.445 & 8.445 & 715 & 65.99999000013\\
+\cert{67} & 8.5 & 8.50008201 & 536 & 66.9999999\\
+74 & 8.8882 & 8.8882 & 505 & 73.999999\\
+83 & 9.383 & 9.380625 & 728 & 82.9999999\\
+84 & 9.45 & 9.45 & 817 & 83.99998999982\\
+\cert{85} & 9.5 & 9.5 & 840 & 84.9999989991\\
+93 & 9.9 & 9.9 & 501 & 92.9999989996\\
+104 & 10.45 & 10.45 & 737 & 103.99998999992\\
+\cert{105} & 10.5 & 10.4997 & 735 & 104.999999\\
+\cert{127} & 11.5 & 11.5 & 1131 & 126.9999900006\\
+\bottomrule
+\end{tabular}
+\caption{Local certificates. A bold count marks one of the six small
+half-integer boards. Every row gives a strict inequality $s(n)>L$.}
+\label{finite-table}
+\end{table}
+
+\paragraph{Finding the measures.}
+The most delicate features of a successful measure often come in
+parallel bands a unit apart. One can adjust a board while preserving
+these alignments by shifting coordinates periodically. For instance,
+on the side-$6.4975$ starting board for $n=37$, let $r=0.4975$,
+$\delta=0.0025$ and set
+\[
+ f(t)=t+\frac{\delta}{2}
+ \left(1+\frac{\sin(2\pi(t-r/2))}{\sin(\pi r)}\right).
+\]
+This increasing map has $f(0)=0$, $f(6+r)=6.5$ and $f(t+1)=f(t)+1$.
+After moving the endpoints, one can optimize the weights by linear
+programming on a growing list of difficult placements. A final orbit on
+$[2.27,2.44]\times[1.30,1.46]$ corrects two families of tilted placements.
+The \repo{verification/external/square-packing}{source notes} record
+the starting measures and modifications. The verification works directly
+with the final rational data, independently of the search.
+
+\begin{corollary}\label{four}
+For $7\le k\le10$ we have $s(k^2+k-6)>k+7/16$. Also $W(9.9)\ge6.01$.
+\end{corollary}
+\begin{proof}
+Use the rows for $50,66,84,104$. The first endpoint is $119/16$.
+The last claim uses $s(93)>9.9$, so at most 92 tiles fit at that side.
+\end{proof}
+
+\section{Certifying every placement}\label{boxes}
+We explain how a finite calculation proves the assertions for a
+continuum of centers and angles. The integer checker adapts de Winter's
+method \cite{winter}. Square symmetry and diagonal reflection reduce
+the finite boards to one quadrant of centers and $0\le\theta\le\pi/4$.
+Transposition of the corner or reflection along a wall likewise reverses
+tilt. Put
+\[
+ q=\tan(\theta/2),\qquad H(q)=\frac{1+2q-q^2}{2(1+q^2)}.
+\]
+Here $H$ is the tile half-width in either coordinate and is increasing
+on $[0,\sqrt2-1]$. For a parameter bin clipped to $[u,v]$ in this
+interval, use the following center boxes, rounded outwards.
+\[
+\begin{array}{ll}
+ \text{Finite board} & [(F-L)/2+H(u),F/2]^2,\\
+ \text{Corner} & [H(u),T+3/4]^2,\\
+ \text{Wall} & [H(u),y_*+H(v)]\times[1,2].
+\end{array}
+\]
+In the wall case the first coordinate is depth, $y_*$ is $41/8$ or
+$113/16$, and an integral translation puts the other coordinate in
+$[1,2]$.
+
+\paragraph{A common inner polygon.}
+The initial bins have radius $1/400$ and centers $j/200$ for
+$j=0,\ldots,83$. At a wall start at $j=2$, so the first bin starts
+at $0.0075$, overlapping Section~\ref{small}. For a bin of radius
+$1/(2b')$ centered at $a'/b'$, the nominal edge direction is
+\[
+ \frac{(b'^2-a'^2,2a'b')}{b'^2+a'^2}.
+\]
+Since $|(2\arctan q)'|\le2$, the angular error is at most $1/b'$.
+In nominal coordinates the octagon $O$ given by
+\[
+ |x|+\varepsilon|y|\le\half,\qquad |y|+\varepsilon|x|\le\half,
+ \qquad \varepsilon=\lceil10^7/b'\rceil/10^7
+\]
+lies in every centered tile in the bin. Indeed the absolute sine of
+the error is at most $\varepsilon$ and its absolute cosine at most one.
+
+\paragraph{From three centers to a triangle.}
+Split a box along a diagonal. For a constant-density rectangle $A$
+and the three vertices $z_i$ of one triangle, take lower bounds $v_i$
+for the square roots of the masses contributed by $A$ to $z_i+O$.
+Drop $A$ if any bound is zero. For barycentric weights $\lambda_i$,
+convexity gives
+\[
+ \sum_i\lambda_i\big(A\cap(z_i+O)\big)
+ \subseteq A\cap\left(\sum_i\lambda_i z_i+O\right).
+\]
+By the planar Brunn--Minkowski inequality, the contribution throughout
+the triangle is at least $(\lambda^\top v)^2$. On summing we obtain
+$G=\sum_A vv^\top$. For any rational vector $w$, positive
+semidefiniteness gives
+\[
+ \lambda^\top G\lambda
+ \ge 2\lambda^\top Gw-w^\top Gw
+ \ge 2\min_i(Gw)_i-w^\top Gw.
+\]
+Both triangles must pass. A rectangle contained for every center and
+angle of a box can be counted in full once, removed and its mass
+inherited by every descendant. An unresolved box is bisected in space
+or its parameter bin trisected. The three new midpoints are
+$(3a'+j)/(3b')$ for $j=-1,0,1$.
+
+\paragraph{Rounding.}
+Floating point proposes polygon vertices, trial vectors and subdivisions.
+The clipping test retains only points satisfying the integer half-plane
+inequalities. The convex hull of these points lies in the required
+intersection. Coordinates use spacing $2^{-30}$, rounded inward for
+clipping and outward for full containment. Densities, masses and
+square roots of masses round down with steps $2^{-32}$, $2^{-48}$ and
+$2^{-24}$. Every accepted nonempty leaf must account for at least
+$2^{48}$ units of mass $2^{-48}$. Unresolved leaves fail the check.
+Both corner traversals use all 84 bins on the final arrays.
+
+\section{The periodic wall near zero tilt}\label{small}
+Some upright tiles have mass exactly one. A strictly smaller inner
+polygon can lose this equality, however small its angular bin. We
+therefore estimate the change in mass divided by the sine of the tilt.
+
+Let $h=1/K$ and let $r_i(x)$ be the one-periodic row density for
+$ih\le y<(i+1)h$. Set $r_{-1}=0$, $r_i=1$ for $i\ge m$, and put
+\[
+ \bar r_i=\int_0^1 r_i(x)\,dx,\qquad
+ E_i=h\sum_{j=i}^{i+K-1}\bar r_j-1 .
+\]
+The checker verifies $E_i\ge0$ at every row $0\le i<m$. Interpolation
+in bottom height gives the upright case. Now take $0<q\le1/100$, put
+$s=\sin\theta$, $c=\cos\theta$, $d=1-c=sq$ and note $s+d<h$.
+
+\paragraph{Three horizontal regions.}
+From the lowest vertex $(x,b_0)$ take the edge vectors $(c,s)$ and
+$(-s,c)$. At height $b_0+u$, $s\le u\le c$, the section starts at
+$x-su/c$ and has length $1/c$. Besides a full period it covers length
+$d/c$ starting at the same phase. This extra interval lies in
+$[x-s,x]$ since $su\ge s^2\ge d$. Use its minimum row density there.
+At $u=st$ and $u=c+st$ for $0\le t\le1$ the caps contain, respectively,
+\[
+ [x,x+ct],\qquad [x-s+ct,x-s+c].
+\]
+Replacing $c$ by one in these intervals overestimates their mass by
+at most $dt$ and $d$ times the respective row maxima.
+
+\paragraph{Crossing a row boundary.}
+Write $b_0=ih-s\lambda$ with $-q\le\lambda\le1$ and $e=x+\lambda$.
+At $i=0$ require $\lambda\le0$. Put
+\[
+ J_i(x,e)=\int_x^{x+1}
+ \big((e-u)_+r_{i-1}(u)-(u-e)_+r_i(u)\big)\,du,\qquad
+ M_i=\max(\|r_{i-1}\|_\infty,\|r_i\|_\infty).
+\]
+For the tile mass $M$ we claim
+\begin{align*}
+ (M-1)/s\ \ge\ & E_i/s+J_i(x,e)-J_{i+K}(x-s,e-s+q)\\
+ &-d(M_i/2+M_{i+K})
+   +q\sum_{j=i}^{i+K-1}\ell_j\min_{[x-s,x]}r_j ,
+\end{align*}
+where $\ell_i=\ell_{i+K-1}=h-s-d$ and the other $\ell_j=h$.
+
+Start with one horizontal period throughout $[ih,ih+1]$. For
+$0\le\lambda\le1$ the ideal lower cap adds the prefix $[x,x+t]$ in
+row $i-1$ when $t<\lambda$ and removes the suffix $[x+t,x+1]$ in
+row $i$ when $t>\lambda$. Integrating in $t$ gives $sJ_i(x,e)$.
+For $\lambda<0$ the lost $-s\lambda$ full periods in row $i$ are
+already included. At the top the complementary suffix starts at phase
+$x-s$, with $b_0+c=ih+1-s(\lambda+q)$. This gives the negative
+$J_{i+K}$ term, including the extra loss if $\lambda+q>1$. Integrating
+the two cap errors gives the terms involving $M_i$ and $M_{i+K}$.
+The middle band meets row $j$ in length at least $\ell_j$, and
+$d/(sc)=q/c\ge q$, proving the claim.
+
+Between $ih+d$ and $(i+1)h-s$ each cap stays within one row. The actual
+cap masses are constant as $b_0$ varies, and the middle-band estimate
+using row minima is affine. Its two endpoint bounds therefore suffice.
+Beyond $(m-1)h$ the density is at least one.
+
+\paragraph{Checking the inequality.}
+For fixed $x$, $J_i$ is nondecreasing in $e$ by pointwise comparison.
+For fixed $e$ it is nonincreasing in $x$, since the integrand at
+$u+1$ never exceeds its value at $u$. For a box in $(x,e,q)$ take
+the largest $x$ and smallest $e$ for the positive term, the smallest
+$x-s$ and largest $e-s+q$ for the negative term. Both $s$ and $s-q$
+increase in this range. Use row minima over an enlarged interval
+and round the remaining terms down in the complete bound.
+
+The program \texttt{wall.cpp} bisects boxes starting with $1\le x\le2$,
+$1-q_{\max}\le e\le3$, $0\le q\le q_{\max}$, where $q_{\max}$ is
+$1/100$ rounded up on the $2^{-24}$ mesh. It evaluates $J_i$ by exact
+first moments of step functions. A box passes when the lower bound,
+in units of $1/(2\cdot2^{48}D)$, is nonnegative.
+
+\section{How far can we enlarge a square?}
+On a square the finer density saves more than $23/4$ units of mass.
+This leaves over half a unit of slack before the first excluded count.
+We can spend part of it on the boundary of a larger board.
+
+\begin{theorem}\label{gain}
+For $L=k+\half$ with $k\ge16$,
+\[
+ s(k^2+k-5)>L+\frac1{84L}.
+\]
+\end{theorem}
+\begin{proof}
+Put $d=1/(84L)$. Place the fine density on the concentric square
+of side $L$ inside a board of side $L+d$, extending by zero. In a
+packing on the larger board clamp each center to the nearest legal
+center in the smaller board at its original orientation. Move first
+horizontally and then vertically. Each shift has length at most $d/2$.
+The moved tiles need only serve as individual tests for the density.
+We count mass against the total budget on the original disjoint tiles.
+
+For any one wall the original centers requiring a shift have normal
+coordinates in an interval of length at most
+$(\sqrt2-1+d)/2<0.21$. The inscribed disks give center separation
+at least one. Hence their tangential coordinates are separated by
+more than $\sqrt{1-0.21^2}>0.977$ and span at most $L+d-1$.
+There are at most $1+(L+d-1)/0.977<1.025L$ such shifts.
+
+For any horizontal shift of length $t$ that brings the leftmost
+vertex to the left wall from outside, the new part of each horizontal
+chord has length at most $t$. It lies within depth $\sqrt2$ of that wall.
+At height $y$ take the maximum base density over the first 23 normal
+cells plus $2\beta$ for the at most two supplements meeting this band.
+Extend this envelope by zero off the smaller board.
+
+The vertical projection has length at most $\sqrt2<23/16$. The
+integral of the envelope on any interval of length $23/16$ is at most
+\[
+ B=\frac{649050539567}{32000000000}<20.3.
+\]
+Indeed the integral is affine between mesh crossings, so the checker
+sums runs of 23 cells. No run meets both end corners, and three periods
+suffice to realize every interior phase. Symmetry gives the same estimate
+at each wall. A shift of length $t$ gains at most $Bt$ in mass,
+hence at most $20.3d/2$ for the shifts used here.
+Every clamped tile has mass at least one. Summing gives
+\[
+ N\le L^2-\sigma+4(1.025L)(20.3d/2)<L^2-21/4=k^2+k-5.
+\]
+Attainment of the minimum gives strictness.
+\end{proof}
+
+\section{When can a packing beat the grid?}
+The same finite measures give information away from half-integers.
+We combine twelve of them with 32 previously reported bounds.
+
+\begin{theorem}\label{grid}
+Let $6\le x<10$ and $k=\lfloor x\rfloor$. Every packing of $n>k^2$
+unit squares leaves $x^2-n>5$. Consequently
+\[
+ W(x)\le5\quad\Longleftrightarrow\quad x\le\sqrt{k^2+5}.
+\]
+Whenever these conditions hold, the grid is optimal.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rr rr rr rr}
+\toprule
+\multicolumn{2}{c}{$6\le x<7$}&\multicolumn{2}{c}{$7\le x<8$}&
+\multicolumn{2}{c}{$8\le x<9$}&\multicolumn{2}{c}{$9\le x<10$}\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+$n$ & $L_n$ & $n$ & $L_n$ & $n$ & $L_n$ & $n$ & $L_n$\\
+\midrule
+\cert{37} & 6.5 & \cert{50} & 7.4375 & \cert{65} & 8.366602 & \case{82} & 9.345977\\
+\case{38} & 6.5779 & \cert{51} & 7.5 & \cert{66} & 8.445 & \cert{83} & 9.383\\
+\case{39} & 6.66347001 & \case{52} & 7.56275 & \cert{67} & 8.5 & \cert{84} & 9.45\\
+\case{40} & 6.73536 & \case{53} & 7.63799749 & \case{68} & 8.545746 & \cert{85} & 9.5\\
+\case{41} & 6.80288 & \case{54} & 7.696753 & \case{69} & 8.639218 & \case{86} & 9.541668\\
+\cert{42} & 6.8729 & \case{55} & 7.7466858 & \case{70} & 8.676378 & \case{87} & 9.594155\\
+\case{43} & 6.9429 & \case{56} & 7.82104907 & \case{71} & 8.733938 & \case{88} & 9.649803\\
+\case{44} & 7 & \case{57} & 7.88733431 & \case{72} & 8.7784 & \case{89} & 9.700798\\
+ &  & \case{58} & 7.951759 & \case{73} & 8.833119 & \case{90} & 9.793158\\
+ &  & \case{59} & 8 & \cert{74} & 8.8882 & \case{91} & 9.802112\\
+ &  &  &  & \case{75} & 8.953065 & \case{92} & 9.873258\\
+ &  &  &  & \case{76} & 9 & \cert{93} & 9.9\\
+ &  &  &  &  &  & \case{94} & 9.97225\\
+ &  &  &  &  &  & \case{95} & 10\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds $s(n)\ge L_n$. Bold counts use local certificates.
+Other counts link to the corresponding case records \cite{survey}.}
+\label{grid-table}
+\end{table}
+
+\begin{proof}
+The last row in each column pair is $n=(k+1)^2-5$ with $L_n=k+1$.
+It rules out that count and all larger counts. For each intervening
+integer $k^2<n<(k+1)^2-5$, squaring the listed rational gives
+\[
+ x^2-n\ge L_n^2-n\ge5.000029026404>5.
+\]
+The smallest margin occurs at $n=65$. Thus waste at most five forces
+$P(x)=k^2$, since the grid always fits. Conversely, if $x^2\le k^2+5$
+the grid itself leaves at most five.
+\end{proof}
+
+The nonlocal entries in Table~\ref{grid-table} are credited to de Winter,
+Khalili and Gharabaghi, Hosono, and Greff in the
+\repo{verification/external/square-packing/data}{survey extract}.
+The theorem uses those inequalities as inputs. None of the preceding
+results requires them.
+
+\section{Reproduction and scope}
+From the repository root, the command
+\begin{center}
+\texttt{bash verification/external/square-packing/verify.sh}
+\end{center}
+checks the finite measures, the two periodic fields and the envelope.
+It needs Python 3.10 or later and a C++17 compiler supporting signed
+128-bit integers and the undefined-behavior sanitizer. It requires no
+solver. The \repo{verification/external/square-packing}{replay instructions}
+also give commands for individual cases.
+
+The \repo{SquarePacking/Finite}{Lean formalization} proves the counting
+argument, the reduction to local regions, the implications of the
+mass budgets, the clamping and shift count, and the grid deduction.
+It takes the finite measures, the assembled density properties and
+the single-shift estimate as explicit hypotheses. The checker and
+the mathematical interpretation of its arrays supply those inputs.
+The comparison of the two endpoint tables checks agreement on the
+sides, counts and provenance flags. The original proofs of the cited
+inequalities are outside that comparison.
+
+\appendix
+\section{A direct estimate by slicing}
+For comparison, a purely geometric argument gives an explicit estimate
+of square-root order, as in Roth and Vaughan \cite{rv}. It is weaker
+asymptotically than \cite{halfunit} but controls the angular distribution
+of the tiles directly.
+
+\begin{proposition}
+For a packing of $N$ unit squares in side $L$ put $E=L^2-N$.
+Let $t_i\in[0,\pi/4]$ be the angle of tile $i$ from its nearest
+axis-parallel orientation. Writing $\|L\|$ for distance to the nearest
+integer, we have
+\[
+ \left(\sum_i t_i^2\right)^{1/2}\le20E,\qquad
+ L\|L\|\le E+\frac{400}{\sqrt3}E^2 .
+\]
+\end{proposition}
+
+\paragraph{Variation on a line.}
+In direction $\phi$ modulo $\pi$, take the parallel lines at signed
+perpendicular coordinate $y$. Read each line's tile labels $t_i$ in
+order, with a zero at each board endpoint. Ignore lines along sides
+or through vertices. Let $V_\phi$ be the integral over $y$ of the
+total variation of these lists and $V$ its directional mean.
+
+For $a>0$ let $N_a$ be the number of tiles with label above $a$. The
+two perpendicular projection lengths of their union have product at
+least its area $N_a$. A line meeting this union has at least two jumps
+after thresholding at $a$. Average over perpendicular directions and
+integrate over $a$. Each difference of labels is the integral of the
+absolute difference of their threshold indicators, giving
+\[
+ V\ge2\int_0^\infty\sqrt{N_a}\,da\ge2\left(\sum_i t_i^2\right)^{1/2}.
+\]
+The last step is the triangle inequality for the integral of the vector
+of indicators.
+
+\paragraph{Cost of a jump.}
+For a pair of tiles, or a tile and a specified wall, let $\ell$ be the
+measure of the set of $y$ on which they are consecutive and $\Delta$
+their absolute label difference. On the common projection interval
+the gap $g(y)$ is nonnegative, convex and piecewise affine. The right
+endpoint of a convex section is concave, the left endpoint convex,
+and the order cannot reverse in the interior. For a wall use its
+supporting line over the projection of that wall.
+
+Each affine piece has slope of magnitude at least $\Delta$. The slope
+is a difference of tangents of edge directions measured from the same
+normal coordinate. On $(-\pi/2,\pi/2)$ the tangent has derivative at
+least one, and distance from $(\pi/2)\mathbb Z$ is 1-Lipschitz.
+Convexity now bounds the length of $\{g<z\}$ by $2z/\Delta$ for
+$\Delta>0$. Even on a disconnected visible set, integration of
+$(\ell-2z/\Delta)_+$ gives a gap area at least $\Delta\ell^2/4$.
+
+Put $D_0=1.46$, $\rho=0.68$. Call a tile pair close if the center
+distance is at most $D_0$, and a tile and wall close if the center
+is within $D_0-1/\sqrt2$ of the wall. Every other gap has length at
+least $h_0=D_0-\sqrt2$. Let $\Lambda$ sum $\Delta$ over all close
+pairs, and $A,B$ be the mean variations from close and remaining
+pairs. Weighted Cauchy--Schwarz on the close gaps and
+$\Delta\le\pi/4$ on the rest give, after averaging,
+\[
+ V=A+B,\qquad E\ge\frac{A^2}{4\Lambda}+\frac{4h_0}{\pi}B,
+\]
+omitting the first term when $\Lambda=0$.
+
+\paragraph{Counting even hidden pairs.}
+On each line keep tiles with centers within perpendicular distance
+$\rho/2$. Their projected centers lie inside the tiles by the inscribed
+disks, and are separated along the line by at least
+$d_0=\sqrt{1-\rho^2}>D_0/2$. A close pair kept together must therefore
+be consecutive in the shorter list. Deleting entries cannot increase
+the variation.
+
+Count a close wall pair if the tile is kept and the direction is within
+$\pi/6$ of the wall normal. No kept tile can lie farther toward that
+wall, since its center would be at distance at most
+\[
+ D_0-1/\sqrt2-d_0\cos(\pi/6)+\rho\sin(\pi/6)<1/2
+\]
+from the wall. Thus these pairs use only the two endpoint jumps,
+with at most one wall per end. Both endpoints have label zero,
+irrespective of which wall the line actually hits.
+
+For two centers at distance $r\le D_0$ the mean measure of lines
+keeping both is
+\[
+ \frac2\pi\int_0^{\pi/2}(\rho-r\sin u)_+\,du
+ \ge\frac{\rho^2}{\pi D_0}>\frac1{10},
+\]
+by comparison with $(\rho-D_0u)_+$. The corresponding mean for a
+close wall pair is $\rho/3>1/10$. Hence $\Lambda\le10V$. When $V>0$,
+put $v=A/V$. Since $4h_0/\pi>1/20$,
+\[
+ E\ge V\left(\frac{v^2}{40}+\frac{1-v}{20}\right)\ge V/40.
+\]
+Together with the first variation estimate this proves the angular bound.
+
+\paragraph{Detecting the fractional part.}
+Choose a function $f$ of period one, equal to $1$ and $-1$ on the
+two half-periods, phased so that $\int_0^L f=\|L\|$. On a tile at
+tilt $t>0$ put $c=\cos t$, $s=\sin t$. Its integral of $f(x)$ is
+$(cs)^{-1}$ times the integral of $f(x_0+u+v)$ on $[0,c]\times[0,s]$.
+Complementing either interval in a period reverses the sign.
+Complement the first interval, and the second if $s>1/2$.
+The absolute tile integral is bounded by
+\[
+ \frac{1-c}{c}\min\left(1,\frac{1-s}{s}\right)\le\frac{t^2}{\sqrt3}.
+\]
+Indeed $1-c\le t^2/2$, and $c\ge\sqrt3/2$ for $s\le1/2$.
+For $s\ge1/2$ use that $(1-s)/(sc)=\sqrt{(1-s)/(1+s)}/s$ decreases.
+The integral vanishes at zero tilt. The uncovered area contributes at
+most $E$, proving the second inequality.
+
+At $L=k+\half$ a waste below $25/4$ would be at most $21/4$ by
+integrality. Thus $L\le21/2+22050/\sqrt3<12750$, giving the claimed
+waste bound independently for $k\ge12750$.
+
+\section*{Acknowledgments}
+The certificates build on work of Hiroaki Hosono and Joost de Winter.
+ChatGPT assisted in developing the mathematical arguments. Codex assisted
+with the Lean formalization, the replay and the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{halfunit}
+H.~Karakuş, \emph{The cost of half a unit in square packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf}{Manuscript}.
+\bibitem{hosono}
+H.~Hosono, \emph{Square packing}.
+\href{https://github.com/wand125/square-packing}{Measures and verification code}.
+\bibitem{winter}
+J.~de Winter, \emph{Square packing}.
+\href{https://github.com/JoostdeWinter/square-packing/tree/b09cd76055950deb581c9c1d03b86df9ed32e38f/attachments}{Certificates and integer checker, revision b09cd76}.
+\bibitem{survey}
+J.~Levy and contributors, \emph{The Squares Project}.
+\href{https://squaremath.org/frontier.html}{Frontier survey and case records}.
+\bibitem{rv}
+K.~F.~Roth and R.~C.~Vaughan, \emph{Inefficiency in packing squares with
+unit squares}, J. Combin. Theory Ser. A \textbf{24} (1978), 170--186.
+\href{https://doi.org/10.1016/0097-3165(78)90005-5}{doi:10.1016/0097-3165(78)90005-5}.
+\end{thebibliography}
+\end{document}

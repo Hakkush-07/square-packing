@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.Owners
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.Owners
 
 open Atom Finset
@@ -73,7 +76,7 @@ theorem heavy_cost {e : Edge} (he : O.heavy e) : 2 ≤ P.excess (O.owner e) := b
 theorem complete_heavy {v i} (h : O.complete v i) : O.heavy (edge v i) :=
   ⟨v, i, rfl, h⟩
 
-theorem one_triple {v i u j} (a : O.complete v i) (b : O.complete u j) :
+theorem one_triple [Orientation.Cover] {v i u j} (a : O.complete v i) (b : O.complete u j) :
     triple v i = triple u j := by
   have total := P.five_extra D.size
   by_cases he : edge v i = edge u j
@@ -100,7 +103,7 @@ theorem one_triple {v i u j} (a : O.complete v i) (b : O.complete u j) :
     have hb := O.heavy_cost (O.complete_heavy b)
     omega
 
-theorem two_exact {e : Edge} (ha : O.truth hasTriple) (he : O.two e) :
+theorem two_exact [Orientation.Cover] {e : Edge} (ha : O.truth hasTriple) (he : O.two e) :
     (light (O.tile e)).card = 2 := by
   obtain ⟨d, hd⟩ := ha
   have hne : d ≠ e := by rintro rfl; exact he.2 hd

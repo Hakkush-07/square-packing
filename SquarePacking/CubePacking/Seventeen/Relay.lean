@@ -9,6 +9,9 @@ to a relay across four different owners uses only disjointness. -/
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Atom
@@ -52,13 +55,10 @@ from the central coordinate plane. -/
 def extended (s : View) (v : Vertex) (j : Direction) :=
   convexHull ℝ (insert (probe s v j (66 / 125)) (patch (cornerAt s v)))
 
-/-- Each input concerns a single cube. The larger forbidden regions come
-from convexity of a neighbouring cube, proved separately in Bridge. -/
-structure FiveGeometry : Prop extends RoleGeometry where
+/-- Four single-cube implications for the propagation of fifth points and
+the exclusions involving a second face centre. -/
+structure Propagation : Prop where
   four : FourPoint
-  cross (s : View) (v : Vertex) (i j : Direction) (q : UnitCube) :
-    i ≠ j → tip s v i q → Large s v i q →
-    Disjoint q.closedTile (extended s (other v i) j) → beyond s v (third i j) ∈ q.closedTile
   near (s : View) (v : Vertex) (i j : Direction) (q : UnitCube) :
     i ≠ j → faceCase s v i j q → avoidsWings s (edge v j) q → fifth s v i ∈ q.closedTile
   far (s : View) (v : Vertex) (i j : Direction) (q : UnitCube) :
@@ -73,6 +73,12 @@ structure FiveGeometry : Prop extends RoleGeometry where
       (Disjoint q.closedTile
         (convexHull ℝ {midpoint s (edge u j), facePoint (faceAt s (side u i))}) →
         ¬onFace q (faceAt s (side (other v j) j)))
+
+/-- The remaining geometry for the case with five tiles missing the edge midpoints. -/
+structure FiveGeometry : Prop extends RoleGeometry, Propagation where
+  cross (s : View) (v : Vertex) (i j : Direction) (q : UnitCube) :
+    i ≠ j → tip s v i q → Large s v i q →
+    Disjoint q.closedTile (extended s (other v i) j) → beyond s v (third i j) ∈ q.closedTile
 
 namespace Owners
 
@@ -96,7 +102,7 @@ theorem misses {v : Vertex} (hn : ¬D.free v) (e : Edge) (i : Direction) :
     location D.view (.inr (v, i)) ∉ (O.tile e).closedTile :=
   fun h => hn (D.toSlots.free_of_shift (O.active e) (i := permute D.view i) h)
 
-theorem relay (four : FourPoint) {v i j} (hij : i ≠ j)
+theorem relay [Orientation.Cover] (four : FourPoint) {v i j} (hij : i ≠ j)
     (ha : O.assignedTo (edge v i) (side v (third i j))) (hv : ¬D.free v)
     (hu : ¬D.free (other v i) ∨ ∃ l, l ≠ i ∧ O.aims (other v i) l)
     (ho : O.guards (other v j) i) (hf : O.guards (other v i) j)

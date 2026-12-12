@@ -1,11 +1,14 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.FaceTest.Exclude
-public import SquarePacking.CubePacking.Seventeen.FaceTest.Verified
+public import SquarePacking.CubePacking.Seventeen.FaceTest.Certificate
 
 /-! # The two other columns cannot violate the nearer chord -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.FaceTest
 
 open TwentyTwo Transverse
@@ -17,10 +20,13 @@ variable (r : Rotation)
 
 def limit := 9 / 10 - (|r.x 0| + |r.x 1| + |r.x 2|) / 2
 
+variable [FaceTest.Cover]
+
 theorem base {u : ℝ} (hu : |u| ≤ 2 / 5) (hw : |u| ≤ limit r) :
     r.B * |u| + r.A / 10 ≤ r.gap := by
   by_contra! he
-  apply exclude r ⟨abs_nonneg _, hu⟩ (y := 0) ⟨le_rfl, by norm_num⟩ (fun _ => hw) checked0
+  have tree : ∃ t, check ⟨true, false, false, true, true⟩ t root := FaceTest.Cover.checked 0
+  apply exclude r ⟨abs_nonneg _, hu⟩ (y := 0) ⟨le_rfl, by norm_num⟩ (fun _ => hw) tree
   · norm_num [far, bit, distance, signOf]
     linarith only [he]
   · simp
@@ -30,10 +36,10 @@ private theorem choices (k l : Bool) :
     (∃ t, check ⟨false,true,false,k,l⟩ t root) ∧
     (∃ t, check ⟨false,false,true,k,l⟩ t root) := by
   cases k <;> cases l
-  · exact ⟨checked4,checked8,checked12⟩
-  · exact ⟨checked3,checked7,checked11⟩
-  · exact ⟨checked2,checked6,checked10⟩
-  · exact ⟨checked1,checked5,checked9⟩
+  · exact ⟨FaceTest.Cover.checked 4, FaceTest.Cover.checked 8, FaceTest.Cover.checked 12⟩
+  · exact ⟨FaceTest.Cover.checked 3, FaceTest.Cover.checked 7, FaceTest.Cover.checked 11⟩
+  · exact ⟨FaceTest.Cover.checked 2, FaceTest.Cover.checked 6, FaceTest.Cover.checked 10⟩
+  · exact ⟨FaceTest.Cover.checked 1, FaceTest.Cover.checked 5, FaceTest.Cover.checked 9⟩
 
 theorem pair {u y : ℝ} (hu : |u| ≤ 2 / 5) (hw : |u| ≤ limit r ∨ |u| ≤ 1 / 5)
     (hy : y ∈ Set.Icc (0 : ℝ) (207 / 500)) (hf : r.gap < r.B * u + r.A * (207 / 500 - y))

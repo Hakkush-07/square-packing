@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Square Packing for the Lean formalization and the six-face cube transfers. For results with a paper, cite the corresponding entry in references."
+message: "Cite Square Packing for the Lean formalization and verification code. For a result with a paper, cite the corresponding entry in references."
 type: software
 title: Square Packing
 authors:
@@ -16,6 +16,20 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
+  - type: unpublished
+    title: How little can half a unit cost?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/how-little-can-half-a-unit-cost.pdf"
+  - type: unpublished
+    title: Thirteen squares that prevent compression
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/thirteen-squares-that-prevent-compression.pdf"
   - type: unpublished
     title: The cost of shrinking a perfectly tiled square
     authors:
@@ -59,3 +73,10 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf"
+  - type: unpublished
+    title: On the optimal piercing density of unit squares
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/on-the-optimal-piercing-density-of-unit-squares.pdf"

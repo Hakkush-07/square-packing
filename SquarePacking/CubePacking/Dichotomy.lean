@@ -1,8 +1,7 @@
 module
 
-public import SquarePacking.CubePacking.DichotomyCoverage
-public import SquarePacking.CubePacking.DichotomyVerified
-public import SquarePacking.CubePacking.Transfer
+public import SquarePacking.CubePacking.Dichotomy.Coverage
+public import SquarePacking.CubePacking.Transfer.Counting
 
 /-! # The square-or-score dichotomy at the boundary of a cube packing -/
 
@@ -12,7 +11,7 @@ namespace SquarePacking.CubePacking
 
 /-- A cube at the lower wall contains a unit square at height `7/8`, or its
 boundary score is at least `5/6`, in the sorted positive orientation. -/
-theorem boundaryDichotomy : BoundaryDichotomy := by
+theorem boundaryDichotomy (cover : Dichotomy.Covered) : BoundaryDichotomy := by
   intro q hs hc hf ht
   let a := q.verticalRow 0
   let b := q.verticalRow 1
@@ -39,7 +38,7 @@ theorem boundaryDichotomy : BoundaryDichotomy := by
       mul_one, zero_add]
       using And.intro hb.le ⟨hba.trans ha₁, hc'.le, hcb.trans (hba.trans ha₁)⟩
   have outcome := Dichotomy.Box.cover_sound hc' hcb hba hu
-    (q := .root) (by decide) hroot Dichotomy.Box.covered
+    (q := .root) (by decide) hroot (show Dichotomy.Box.cover 12 .root = true from cover)
   have useCapacity (k : ℝ) (H : Supports ![a, b, c] k) (hp : 7 / 4 - (a + b + c) ≤ k)
       (hm : 1 / 4 ≤ k ∨ ScoreTest a b c ((a + b + c) / 2 - 1 / 8 + k / 2)) :
       q.containsSquareAt (7 / 8) ∨ 5 / 6 ≤ q.boundaryScore := by
@@ -66,8 +65,9 @@ theorem boundaryDichotomy : BoundaryDichotomy := by
 
 /-- A unit cube above the floor with center below height one satisfies the dichotomy
 at height `7/8` for every orientation. -/
-theorem UnitCube.square_or_five_sixths (q : UnitCube) (hf : ∀ p ∈ q.closedTile, 0 ≤ p 2)
+theorem UnitCube.square_or_five_sixths (q : UnitCube) (cover : Dichotomy.Covered)
+    (hf : ∀ p ∈ q.closedTile, 0 ≤ p 2)
     (hc : q.center 2 < 1) : q.containsSquareAt (7 / 8) ∨ 5 / 6 ≤ q.boundaryScore :=
-  boundaryDichotomy.atWall q hf hc
+  (boundaryDichotomy cover).atWall q hf hc
 
 end SquarePacking.CubePacking

@@ -1,7 +1,7 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Verified
-public import SquarePacking.CubePacking.Seventeen.Transverse.Exclude
+public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Certificate
+public import SquarePacking.CubePacking.SideThree.Transverse.Exclude
 
 /-! # Separating the face miss from a short-segment miss -/
 
@@ -86,15 +86,8 @@ theorem exclude {u y z : ℝ} (cen : Centre (500 * u) (500 * y) (500 * z))
     {d : Test} (cert : ∃ t : Tree, check d t root)
     (hc : 0 < endpoint r d u y) (hf : 0 < front r u y) : False := by
   obtain ⟨t, ht⟩ := cert
-  obtain ⟨a, ha, _, hA, hB⟩ := r.ab.parameter
-  obtain ⟨b, hb, _, hU, hW⟩ := r.uw.parameter
-  obtain ⟨g, hg, _, hc', hs'⟩ := r.cs.parameter
-  have rootmem : root.has a b g := by
-    have hit {x : ℝ} (h : x ∈ Set.Icc (0 : ℝ) 1) : Range.Contains ⟨0, scale⟩ x := by
-      norm_num [Range.Contains, scale]
-      constructor <;> linarith [h.1, h.2]
-    exact ⟨hit ha, hit hb, hit hg⟩
-  obtain ⟨m, hp, he⟩ := sound t ht rootmem ⟨hA, hB, hU, hW, hc', hs'⟩ cen
+  obtain ⟨a, b, g, rootmem, angles⟩ := r.exists_angles
+  obtain ⟨m, hp, he⟩ := sound t ht rootmem angles cen
   change eval (form d m r.first r.second r.third) _ _ _ ≤ _ at he
   rw [form_eq] at he
   have pos : 0 < m.chord * (10 * endpoint r d u y) + m.face * (10 * front r u y) := by

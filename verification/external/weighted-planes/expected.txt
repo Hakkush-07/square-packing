@@ -1,0 +1,10 @@
+side 4, cost 579392/10000, minimum phase sum 10598/10000
+passed 846033 leaves, 841086 by area, max depth 42
+side 5, cost 1178950/10000, minimum phase sum 10480/10000
+passed 950007 leaves, 937668 by area, max depth 43
+side 6, cost 2089152/10000, minimum phase sum 10397/10000
+passed 426519 leaves, 421871 by area, max depth 43
+side 7, cost 3349052/10000, minimum phase sum 10229/10000
+passed 1095400 leaves, 1076998 by area, max depth 44
+side 8, cost 5039104/10000, minimum phase sum 10107/10000
+passed 1102196 leaves, 1090062 by area, max depth 45

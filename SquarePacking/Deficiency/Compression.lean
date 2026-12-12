@@ -1,7 +1,6 @@
 module
 
 public import SquarePacking.Deficiency.Basic
-public import SquarePacking.Geometry.AngularEnergy
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-! # Strict compression and the three-eighths exponent
@@ -78,6 +77,24 @@ def SmallAngleNecessity (C C₁ δ : ℝ) : Prop :=
     ∀ t, 0 < t → t ≤ δ → (b : ℝ) ≤ C * (P.waste ^ 2 + P.waste ^ 2 / t +
       P.waste * P.smallAngleEnergy (C₁ * t))
 
+/-- The same height scale controls both the quadratic waste and the
+product of the waste with the small-angle energy bound. -/
+theorem compression_height_powers {E : ℝ} (hE : 1 ≤ E) :
+    E * E ^ (5 / 3 : ℝ) = E ^ (8 / 3 : ℝ) ∧ E ^ 2 ≤ E ^ (8 / 3 : ℝ) := by
+  constructor
+  · rw [show (8 / 3 : ℝ) = 1 + 5 / 3 by norm_num,
+      Real.rpow_add (zero_lt_one.trans_le hE), Real.rpow_one]
+  · simpa using Real.rpow_le_rpow_of_exponent_le hE (by norm_num : (2 : ℝ) ≤ 8 / 3)
+
+/-- Invert the height bound for either an integer grid or a real rectangle. -/
+theorem three_eighths_of_height_bound {C E b : ℝ} (hC : 0 < C) (hE : 0 ≤ E)
+    (hb : 0 ≤ b) (h : b ≤ C * E ^ (8 / 3 : ℝ)) :
+    (C ^ (3 / 8 : ℝ))⁻¹ * b ^ (3 / 8 : ℝ) ≤ E := by
+  have hr := Real.rpow_le_rpow hb h (by norm_num : (0 : ℝ) ≤ 3 / 8)
+  rw [Real.mul_rpow hC.le (Real.rpow_nonneg hE _), ← Real.rpow_mul hE,
+    show (8 / 3 : ℝ) * (3 / 8) = 1 by norm_num, Real.rpow_one] at hr
+  exact (inv_mul_le_iff₀ (Real.rpow_pos_of_pos hC _)).mpr hr
+
 /-- The energy estimates give $D_x(a,b) ≥ c b^{3/8}$ for positive integer rectangles. -/
 theorem horizontalDeficiency_lower_of_energy {C C₁ δ A : ℝ} (hC : 0 < C) (hC₁ : 0 < C₁)
     (hδ : 0 < δ) (hA : 0 < A) (hN : SmallAngleNecessity C C₁ δ) (hR : SmallAngleRigidity A) :
@@ -96,10 +113,7 @@ theorem horizontalDeficiency_lower_of_energy {C C₁ δ A : ℝ} (hC : 0 < C) (h
   obtain ⟨htpos, hδ', hcut⟩ := energy_cutoff_admissible hE hC₁ hδ
   have hang := (P.monotone_smallAngleEnergy hcut).trans (hR P hE)
   have hnec := hN ha hb P hP (m * u) htpos hδ'
-  have ht : E * E ^ (5 / 3 : ℝ) = E ^ (8 / 3 : ℝ) := by
-    rw [show (8 / 3 : ℝ) = 1 + 5 / 3 by norm_num, Real.rpow_add hpos, Real.rpow_one]
-  have hs : E ^ 2 ≤ E ^ (8 / 3 : ℝ) := by
-    simpa using Real.rpow_le_rpow_of_exponent_le hE (by norm_num : (2 : ℝ) ≤ 8 / 3)
+  obtain ⟨ht, hs⟩ := compression_height_powers hE
   have hdiv : E ^ 2 / (m * u) = (1 / m) * E ^ (8 / 3 : ℝ) := by
     calc
       _ = E * (E / (m * u)) := by ring
@@ -108,14 +122,11 @@ theorem horizontalDeficiency_lower_of_energy {C C₁ δ A : ℝ} (hC : 0 < C) (h
     _ ≤ C * (E ^ 2 + E ^ 2 / (m * u) + E * P.smallAngleEnergy (C₁ * (m * u))) := hnec
     _ ≤ C * (E ^ (8 / 3 : ℝ) + E ^ 2 / (m * u) + E * (A * E ^ (5 / 3 : ℝ))) := by gcongr
     _ = _ := by rw [hdiv]; dsimp [D]; linear_combination C * A * ht
-  have hh := Real.rpow_le_rpow (Nat.cast_nonneg b) hheight (by norm_num : (0 : ℝ) ≤ 3 / 8)
-  rw [Real.mul_rpow hD.le (Real.rpow_nonneg hpos.le _), ← Real.rpow_mul hpos.le,
-    show (8 / 3 : ℝ) * (3 / 8) = 1 by norm_num, Real.rpow_one] at hh
   have hEeq : (horizontalDeficiency a b : ℝ) = E := by
     rw [horizontalDeficiency, Nat.cast_sub (compressedPackingNumber_le a b)]
     simp only [E, Packing.waste, Nat.cast_mul, Fintype.card_fin]
-  rw [hEeq, inv_mul_eq_div, div_le_iff₀ (Real.rpow_pos_of_pos hD _), mul_comm E]
-  exact hh
+  rw [hEeq]
+  exact three_eighths_of_height_bound hD hpos.le (Nat.cast_nonneg b) hheight
 
 /-- Transfer a positive-power deficiency bound to the deletion threshold. -/
 theorem cStar_lower_of_horizontalDeficiency {p c : ℝ} (hp : 0 < p) (hc : 0 < c)

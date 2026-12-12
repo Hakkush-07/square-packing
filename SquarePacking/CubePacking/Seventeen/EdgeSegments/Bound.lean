@@ -1,12 +1,17 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Sound
-public import SquarePacking.CubePacking.Seventeen.Transverse.Chord
+public import SquarePacking.CubePacking.SideThree.Transverse.Chord
 
 /-! # Bounding the two columns other than the missed face column -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.EdgeSegments
+
+variable [EdgeSegments.Cover]
 
 open TwentyTwo Transverse
 
@@ -53,14 +58,18 @@ private theorem bound (r : Rotation) (cen : Centre (500 * u) (500 * y) (500 * z)
   fin_cases i
   · exact hi rfl
   · rcases le_total 0 (r.y 1) with h | h
-    · exact reject _ _ checked0 (by simpa [signOf] using (abs_of_nonpos h₁).symm)
+    · exact reject false true (EdgeSegments.Cover.checked 0)
+        (by simpa [signOf] using (abs_of_nonpos h₁).symm)
         (by simpa [signOf] using (abs_of_nonneg h).symm)
-    · exact reject _ _ checked1 (by simpa [signOf] using (abs_of_nonpos h₁).symm)
+    · exact reject false false (EdgeSegments.Cover.checked 1)
+        (by simpa [signOf] using (abs_of_nonpos h₁).symm)
         (by simpa [signOf] using (abs_of_nonpos h).symm)
   · rcases le_total 0 (r.x 2) with h | h
-    · exact reject _ _ checked2 (by simpa [signOf] using (abs_of_nonneg h).symm)
+    · exact reject true false (EdgeSegments.Cover.checked 2)
+        (by simpa [signOf] using (abs_of_nonneg h).symm)
         (by simpa [signOf] using (abs_of_nonpos g₂).symm)
-    · exact reject _ _ checked3 (by simpa [signOf] using (abs_of_nonpos h).symm)
+    · exact reject false false (EdgeSegments.Cover.checked 3)
+        (by simpa [signOf] using (abs_of_nonpos h).symm)
         (by simpa [signOf] using (abs_of_nonpos g₂).symm)
 
 def col (R : Mat) (i : Axis) := total (R 0 i) (R 1 i) (R 2 i)
@@ -120,9 +129,7 @@ private theorem positive (ha : 0 ≤ R 2 0) (hb : 0 ≤ R 2 1) (hc : 0 ≤ R 2 2
 theorem other_column {j l : Axis} (hlj : l ≠ j)
     (hx : R 0 l ≠ 0) (hf : 1 / 2 < col R l u y z) :
     col R j u (3 / 5 - y) (z + 93 / 500) ≤ 1 / 2 := by
-  obtain ⟨k, hjk, hkl⟩ : ∃ k : Axis, j ≠ k ∧ k ≠ l := by
-    revert hlj
-    fin_cases j <;> fin_cases l <;> decide
+  obtain ⟨k, hjk, hkl⟩ := remaining_axis hlj
   have signs (t : ℝ) : ∃ d : ℝ, |d| = 1 ∧ 0 ≤ d * t := by
     rcases le_total 0 t with he | he
     · exact ⟨1, abs_one, by simpa⟩

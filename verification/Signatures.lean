@@ -1,0 +1,343 @@
+import SquarePacking
+
+/- Check that the main results are usable with exactly the advertised inputs.
+   An axiom audit alone would allow a theorem to acquire an extra hypothesis. -/
+
+open Filter
+
+namespace SquarePacking
+
+example : ∃ c > (0 : ℝ), ∀ k : ℕ,
+    c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
+  WastedSpace.halfInteger_three_fifths
+
+example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+    c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar k : ℝ) :=
+  Deficiency.cStar_three_eighths
+
+example {k : ℕ} (hk : 2 ≤ k) : minimumSide (k ^ 2 - 1) = k :=
+  StripMeasure.minimumSide_sq_sub_one hk
+
+namespace Finite
+
+example (h : BoardCertificate 37 (6 + 1 / 2)) : minimumWaste (6 + 1 / 2) = 25 / 4 :=
+  minimumWaste_six_and_half h
+
+example (small : SmallBoards) (field : HalfIntegerField) {k : ℕ} (hk : 6 ≤ k) :
+    25 / 4 ≤ minimumWaste (k + 1 / 2) :=
+  minimumWaste_half_integer small field hk
+
+example (small : SmallBoards) (field : HalfIntegerField) :
+    IsLeast {w : ℝ | ∃ k : ℕ, 6 ≤ k ∧ minimumWaste (k + 1 / 2) = w} (25 / 4) :=
+  isLeast_half_integer small field
+
+example (field : HalfIntegerField) {k l : ℕ} (hk : 12 ≤ k) (hl : 12 ≤ l) :
+    packingNumber (k + 1 / 2) (l + 1 / 2) ≤ k * l + (k + l + 1) / 2 - 6 :=
+  rectangle_half_integer field hk hl
+
+example (field : FineField) {k l : ℕ} (hk : 16 ≤ k) (hl : 16 ≤ l) :
+    packingNumber (k + 1 / 2) (l + 1 / 2) ≤ k * l + (k + l) / 2 - 6 :=
+  rectangle_fine field hk hl
+
+example (field : WallEnvelope) {k : ℕ} (hk : 16 ≤ k) :
+    (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) :=
+  minimumSide_half_integer_gain field hk
+
+example (h : Certificates) {k : ℕ} (lo : 7 ≤ k) (hi : k ≤ 10) :
+    (k : ℝ) + 7 / 16 < minimumSide (k ^ 2 + k - 6) :=
+  minimumSide_seven_sixteenths h lo hi
+
+example (h : Certificates) (cited : CitedBounds) {x : ℝ} {n : ℕ}
+    (lo : 6 ≤ x) (hi : x < 10) (more : ⌊x⌋₊ ^ 2 < n) (fit : minimumSide n ≤ x) :
+    5 < x ^ 2 - n :=
+  five_lt_of_beats_grid h cited lo hi more fit
+
+example (h : Certificates) (cited : CitedBounds) {x : ℝ} (lo : 6 ≤ x) (hi : x < 10) :
+    minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((⌊x⌋₊ : ℝ) ^ 2 + 5) :=
+  minimumWaste_le_five_iff h cited lo hi
+
+end Finite
+
+example {L : ℝ} (h : Goebel.Selection 2 1 5 0 ⟨3, by decide⟩ L) :
+    5 + 5 * (√2 / 2) ≤ L :=
+  Goebel.thirteen_tiles h
+
+example {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
+    (lo : (a : ℝ) - 1 < b * (√2 / 2)) (hi : b * (√2 / 2) < (a : ℝ) + 1)
+    (exc : a ≠ 1 ∨ b ≠ 2) :
+    ∃ i j : ℕ, ∃ r : Fin b, i + j + 1 = a ∧
+      ∀ (k : ℕ) (L : ℝ), Goebel.Selection i j b k r L →
+        a + (1 : ℝ) + b * (√2 / 2) + k ≤ L :=
+  Goebel.staircase_obstruction ha hb lo hi exc
+
+namespace CubePacking
+
+example (cover : Dichotomy.Covered) {k : ℕ} (hk : 2 ≤ k) :
+    (2 * SquarePacking.cStar k + 3) / 3 ≤ cStar k :=
+  cStar_transfer cover hk
+
+example (cover : Dichotomy.Covered) {x : ℝ} (hx : 1 ≤ x) :
+    SquarePacking.minimumWaste x / 3 ≤ HypercubePacking.minimumWaste 3 x :=
+  minimumWaste_three_transfer cover hx
+
+example (cover : SixFace.Replay .halfStrip) {k : ℕ} (hk : 2 ≤ k) :
+    (75 * SquarePacking.cStar k + 44) / 62 ≤ cStar k :=
+  cStar_transfer_halfStrip cover hk
+
+example (cover : SixFace.Replay .onePlane) {k : ℕ} (hk : 2 ≤ k) :
+    19500 * (SquarePacking.cStar k + 1) < 14000 * (cStar k + 1) + 34391 :=
+  cStar_transfer_onePlane cover hk
+
+example (cover : SixFace.Replay .halfStrip) {k j : ℕ} (hk : 2 ≤ k) (hj : 2 ≤ j) (hjk : j ≤ k ^ 2)
+    (hp : SquarePacking.minimumSide (k ^ 2 - j) = k) : minimumSide (k ^ 3 - (j + 1)) = k :=
+  minimumSide_cube_sub_succ_of_planar cover hk hj hjk hp
+
+example {n : ℕ} (lo : 2 ≤ n) (hi : n ≤ 8) : minimumSide n = 2 :=
+  minimumSide_eq_two_of_le_eight lo hi
+
+example : strictPackingNumber 2 = 1 ∧ cStar 2 = 6 :=
+  ⟨strictPackingNumber_two_eq_one, cStar_two_eq_six⟩
+
+example {n : ℕ} (lo : 9 ≤ n) (hi : n ≤ 10) : minimumSide n = 2 + 1 / Real.sqrt 2 :=
+  minimumSide_nine_ten lo hi
+
+example {m : ℕ} (hm : 1 ≤ m) : 2 + ((m : ℝ) - 1) / Real.sqrt 2 ≤ minimumSide (m ^ 3 + 1) :=
+  minimumSide_grid_succ_lower hm
+
+example : 2.708 ≤ minimumSide 12 ∧ 2 + Real.sqrt 2 ≤ minimumSide 28 ∧
+    2 + 3 / Real.sqrt 2 ≤ minimumSide 65 :=
+  ⟨minimumSide_twelve_lower, minimumSide_twenty_eight_lower, minimumSide_sixty_five_lower⟩
+
+example : minimumSide 22 = 3 := minimumSide_twenty_two
+section
+open Seventeen
+variable [Orientation.Cover]
+
+example : minimumSide 19 = 3 := minimumSide_nineteen
+
+example {n : ℕ} (lo : 19 ≤ n) (hi : n ≤ 27) : minimumSide n = 3 :=
+  minimumSide_eq_three_of_nineteen_le lo hi
+
+-- The animation uses a second cover, with the centre included.
+example : minimumSide 19 = 3 :=
+  Nineteen.minimumSide_eq_three_of_mark_cover Nineteen.mark_cover (by decide) (by decide)
+
+variable [EdgeSegments.Cover] [FaceTest.Cover] [Patch.Oblique.Certificate]
+  [Patch.Triangle.Cover] [Transverse.Cover]
+
+example : Seventeen.MotionTest → Seventeen.FiveGeometry → minimumSide 17 = 3 :=
+  minimumSide_seventeen_of_geometry
+
+example {n : ℕ} (lo : 17 ≤ n) (hi : n ≤ 27)
+    (motion : Seventeen.MotionTest) (five : Seventeen.FiveGeometry) : minimumSide n = 3 :=
+  minimumSide_eq_three_of_seventeen_le_of_geometry motion five lo hi
+
+-- The coordinates and the four groups of geometric inputs used for external checks.
+example : Seventeen.Normalized.Motion → Seventeen.Normalized.Cross →
+    Seventeen.RoleGeometry → Seventeen.Propagation → minimumSide 17 = 3 :=
+  minimumSide_seventeen_of_normalized
+
+end
+
+open GridPlanes
+
+example {k n : ℕ} (hk : 4 ≤ k) (hk' : k ≤ 8) (hn : firstCount k ≤ n) (hmax : n ≤ k ^ 3) :
+    Covered k (initialBox k) → minimumSide n = k :=
+  minimumSide_eq_of_cover hk hk' hn hmax
+
+example {k : ℕ} (hk : 4 ≤ k) (hk' : k ≤ 8) :
+    Covered k (initialBox k) → k ^ 3 - firstCount k ≤ cStar k :=
+  cStar_lower_of_cover hk hk'
+
+example : [4, 5, 6, 7, 8].map firstCount = [58, 118, 209, 335, 504] := by decide
+
+end CubePacking
+
+namespace HypercubePacking
+
+example (cover : CubePacking.Dichotomy.Covered) {k : ℕ} (hk : 2 ≤ k) :
+    1 + 2 * cStar 2 k / 3 ≤ cStar 3 k :=
+  cStar_three_transfer cover hk
+
+example (cover : CubePacking.Dichotomy.Covered) {x : ℝ} (hx : 1 ≤ x) :
+    minimumWaste 2 x / 3 ≤ minimumWaste 3 x :=
+  minimumWaste_three_transfer cover hx
+
+example {d : ℕ} {ι : Type*} [Fintype ι] {x L : ℝ}
+    (P : Packing d ι x) (hx : 0 ≤ x) (hlt : x < L) (marks : Finset (Point d))
+    (cover : ∀ q : UnitCube d, q.closedTile ⊆ container d L → ∃ p ∈ marks, p ∈ q.closedTile) :
+    Fintype.card ι ≤ marks.card :=
+  Piercing.card_le_of_finset P hx hlt marks cover
+
+example {d k : ℕ} (hd : 2 ≤ d) (hk : 2 ≤ k) : minimumSide d (k ^ d - 1) = k :=
+  minimumSide_pow_sub_one hd hk
+
+example {d : ℕ} (hd : 2 ≤ d) :
+    ∃ C > (0 : ℝ), ∀ x : ℝ, 1 ≤ x → C * minimumWaste 2 x ≤ minimumWaste d x :=
+  minimumWaste_transfer hd
+
+example {d : ℕ} (hd : 2 ≤ d) :
+    ∃ a > (0 : ℝ), ∀ k : ℕ, 2 ≤ k → 1 + ⌊a * (cStar 2 k : ℝ)⌋₊ ≤ cStar d k :=
+  cStar_transfer hd
+
+example {d : ℕ} (hd : 2 ≤ d) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar d k : ℝ) :=
+  cStar_three_eighths hd
+
+example {d : ℕ} (hd : 2 ≤ d) (j : ℕ) :
+    ∀ᶠ k : ℕ in atTop, minimumSide d (k ^ d - j) = k :=
+  minimumSide_pow_sub_eventually hd j
+
+example : (38 : ℝ) / 25 ≤ ⨅ n : ℕ, minimumSide (n + 1) 2 :=
+  inf_minimumSide_two_cubes
+
+example (a : Seven.AllocationCover) (s : Seven.SimplexCover) {d : ℕ}
+    (hd : d ≤ 7) (q : UnitCube d) (hq : q.closedTile ⊆ container d 2) :
+    (fun _ => 1) ∈ q.closedTile :=
+  UnitCube.center_mem_of_dimension_le_seven a s hd q hq
+
+example (a : Seven.AllocationCover) (s : Seven.SimplexCover)
+    {d n : ℕ} [NeZero d] (hd : d ≤ 7) (hn : 2 ≤ n) (hn' : n ≤ 2 ^ d) :
+    minimumSide d n = 2 :=
+  minimumSide_two_of_dimension_le_seven a s hd hn hn'
+
+example : Seven.AllocationCover → Seven.SimplexCover → minimumSide 7 2 = 2 :=
+  minimumSide_seven_two
+
+example {L : ℝ} (hL : 1 ≤ L) : minimumWaste 3 L ≤ 65536000000 * L ^ (3 / 2 : ℝ) :=
+  minimumWaste_three_upper hL
+
+end HypercubePacking
+
+namespace Piercing
+open scoped ENNReal Topology
+
+example {d n : ℕ} [NeZero d] {L : ℝ} (h : HypercubePacking.minimumSide d n < L) :
+    (n : ℝ≥0∞) ≤ fractionalNumber d L ∧ fractionalNumber d L ≤ closedNumber d L ∧
+    closedNumber d L ≤ interiorNumber d L :=
+  ⟨le_fractionalNumber_of_minimumSide_lt h, fractionalNumber_le_closedNumber d L,
+    closedNumber_le_interiorNumber d L⟩
+
+example {d n : ℕ} [NeZero d] {L : ℝ} (h : HypercubePacking.minimumSide d n < L) (e : ℕ) :
+    n * closedNumber e L ≤ closedNumber (d + e) L :=
+  mul_closedNumber_le h e
+
+example (d : ℕ) {L : ℝ} (hl : 1 ≤ L) :
+    Tendsto (closedNumber d) (𝓝[>] L) (𝓝 (interiorNumber d L)) :=
+  tendsto_closedNumber_right d (zero_le_one.trans hl)
+
+example : closedNumber 3 2 = 1 ∧ interiorNumber 3 2 = 8 := by
+  refine ⟨closedNumber_eq_one (.inr rfl) (by norm_num) le_rfl, ?_⟩
+  simpa using interiorNumber_eq_grid (d := 3) (m := 2) (.inr rfl) (by decide) (by decide)
+
+example {L : ℝ} (hl : 2 < L) (hu : L ≤ 2 + 1 / Real.sqrt 2) :
+    closedNumber 3 L = 8 := closedNumber_three_eq_eight hl hu
+
+example {L : ℝ} (hl : 2 + 1 / Real.sqrt 2 < L) :
+    11 ≤ closedNumber 3 L := eleven_le_closedNumber hl
+
+example (q : HypercubePacking.UnitCube 3)
+    (hq : q.closedTile ⊆ HypercubePacking.container 3 2.708) :
+    ∃ k, Eleven.mark k ∈ q.closedTile := Eleven.hit q hq
+
+example {L : ℝ} (hl : 1 ≤ L) (hu : L ≤ 2.708) :
+    closedNumber 3 L = if L ≤ 2 then 1 else if L ≤ 2 + 1 / Real.sqrt 2 then 8 else 11 :=
+  closedNumber_three_initial hl hu
+
+example {L : ℝ} (hl : 2 + 1 / Real.sqrt 2 < L) (hu : L ≤ 2.708) :
+    closedNumber 3 L = 11 := closedNumber_three_eq_eleven hl hu
+
+example : closedNumber 3 (2 + 1 / Real.sqrt 2) = 8 ∧
+    interiorNumber 3 (2 + 1 / Real.sqrt 2) = 11 :=
+  ⟨closedNumber_three_eq_eight (lt_add_of_pos_right _ Jump.radius_pos) le_rfl,
+    interiorNumber_three_endpoint⟩
+
+example {L : ℝ} (hl : 2 + 1 / Real.sqrt 2 ≤ L) (hu : L < 2.708) :
+    interiorNumber 3 L = 11 := interiorNumber_three_eq_eleven hl hu
+
+example {d m : ℕ} {L : ℝ} (hd : 2 ≤ d) (hm : 2 ≤ m) (hl : (m : ℝ) + 1 / Real.sqrt 2 < L) :
+    m ^ d < closedNumber d L := grid_lt_closedNumber hd hm hl
+
+example {m : ℕ} {L : ℝ} (hm : 2 ≤ m) (hl : (m : ℝ) + 1 / Real.sqrt 2 < L) :
+    m ^ 3 + 3 * (m - 1) ≤ closedNumber 3 L := closedNumber_three_first_step hm hl
+
+example {m : ℕ} {L : ℝ} (hm : 2 ≤ m) (hl : (m : ℝ) + 2 * Real.sqrt 2 / 3 < L) :
+    m ^ 3 + 3 * m ≤ closedNumber 3 L := closedNumber_three_second_step hm hl
+
+example (cover : CubePacking.Seventeen.Orientation.Cover) : fractionalNumber 3 3 ≤ 18 :=
+  fractionalNumber_three_le_eighteen cover
+
+example : closedNumber 3 3 ≤ 21 ∧ interiorNumber 3 3 = 27 := by
+  refine ⟨closedNumber_three_le_twenty_one, ?_⟩
+  simpa using interiorNumber_eq_grid (d := 3) (m := 3) (.inr rfl) (by decide) (by decide)
+
+example (d : ℕ) : Tendsto (fun L : ℝ => (closedNumber d L : ℝ) / L ^ d) atTop (𝓝 (density d)) :=
+  tendsto_closed_density d
+
+example (d : ℕ) : Tendsto (fun L : ℝ => (interiorNumber d L : ℝ) / L ^ d)
+    atTop (𝓝 (density d)) :=
+  tendsto_interior_density d
+
+example (d : ℕ) : density d = ⨅ P : PeriodicCover d, P.cost :=
+  density_eq_inf_periodic d
+
+namespace Planar
+
+open Real
+
+example (q : HypercubePacking.UnitCube 2) : ∃ m n : ℤ, triangularPoint m n ∈ q.closedTile :=
+  triangular_hit q
+
+example : density 1 < density 2 ∧ 1.000019 ≤ density 2 ∧ density 2 ≤ 2 / √3 :=
+  ⟨density_one_lt_two, density_lower, density_upper⟩
+
+example {L : ℝ} (hl : 1 ≤ L) :
+    2 / √3 * (max (L - √2) 0) ^ 2 ≤ closedNumber 2 L ∧
+    closedNumber 2 L ≤ interiorNumber 2 L ∧ interiorNumber 2 L ≤ ⌊(2 / √3) * L ^ 2⌋₊ :=
+  finite_bounds hl
+
+example {d : ℕ} {L : ℝ} (hd : 2 ≤ d) (hl : 1 < L) :
+    ((⌈L⌉₊ - 1 : ℕ) : ℝ) ^ (d - 2) * (2 / √3) * (max (L - √2) 0) ^ 2 ≤
+      (closedNumber d L : ℝ) :=
+  product_lower_numeric hd hl
+
+example (T : Face) : 1 - √3 / 4 ≤ T.score ∧
+    (T.score = 1 - √3 / 4 ↔ T.a = 1 ∧ T.b = 1 ∧ T.c = 1) := T.sharp
+
+example {P : PeriodicCover 2} {r : ℝ} (hr : 4 < r) (hp : P.GridCell r)
+    {x : HypercubePacking.Point 2} (hx : x ∈ marked P) :
+    ∃ y, 0 < distanceSq x y ∧ SharesEmptyCircle (marked P) x y :=
+  incident_chord (wide_of_grid hr hp) hx
+
+example {P : PeriodicCover 2} (hw : Wide P) {R : Frame} {o : HypercubePacking.Point 2}
+    {t p : ℝ} (ht : 0 < t) (h : EmptyCircumdisk (localMarks P R o) t p) :
+    ∃ z ∈ localMarks P R o, ∃ w ∈ localMarks P R o, 0 < z 1 ∧ w 1 < 0 ∧
+      EmptyCircumdisk (localMarks P R o) t (chordHeight t z) ∧
+      EmptyCircumdisk (localMarks P R o) t (-chordHeight t w) :=
+  paired_neighbours hw ht h
+
+example (P : PeriodicCover 2) (M : Mesh P) (he : M.InducedEuler) : 2 / √3 ≤ P.cost :=
+  M.cost_lower he
+
+example {P : PeriodicCover 2} {r : ℝ} (hr : 4 < r) (hp : P.GridCell r) :
+    ∃ M : Mesh P, M.FiniteEuler :=
+  periodic_triangulation hr hp
+
+example : density 2 = 2 / √3 := density_eq
+
+example :
+    Tendsto (fun n : ℕ => (interiorNumber 2 n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 (2 / √3)) :=
+  tendsto_interior
+
+example {P : PeriodicCover 2} (eq : P.cost = 2 / √3) : IsTriangular (marked P) :=
+  triangular_of_eq eq
+
+example {P : PeriodicCover 2}
+    (hit : ∀ q : HypercubePacking.UnitCube 2, ∃ p ∈ marked P, p ∈ q.openTile) :
+    2 / √3 < P.cost :=
+  strict_cost_of_interior hit
+
+end Planar
+
+end Piercing
+end SquarePacking

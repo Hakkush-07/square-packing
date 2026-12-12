@@ -1,0 +1,179 @@
+# Cubic waste and strict compression
+
+[All results](../README.md#results) · [Finite cube packings](finite-cube-packing.md) · [Hypercubes](hypercube-packing.md) · [Lean coverage](#lean-verification-of-the-cubic-asymptotics) · [Verification](../docs/verification.md)
+
+How much volume must go unused at a given side length? How many cubes must come out of a full grid before the rest fit in a smaller box? The answers measure two different costs. Tiles may rotate independently, with disjoint interiors.
+
+- At side $L$ let $M_d(L)$ be the maximum number of unit $d$-cubes that fit. The waste is $W_d(L)=L^d-M_d(L)$. At an integer it vanishes.
+- The first number of deletions that permits compression is $D_d(k)=c_d^{\ast}(k)+1=\lim_{L\uparrow k}W_d(L)$. For $n$ tiles packed at $L<k$, the deletion count $k^d-n$ includes both the uncovered volume $L^d-n$ and the volume removed by shrinking the box.
+
+Write $c_i=c_i^{\ast}(k)$ and $D_i=D_i(k)$. The symbols $\lesssim$ and $\gtrsim$ allow constant factors.
+
+| Question | Mathematical result | Status and proof |
+| --- | --- | --- |
+| [How much volume must go unused?](#wasted-volume-at-real-side-lengths) | $W_3(L)\lesssim L^{3/2}$ for every $L\ge1$, with a construction for rectangular boxes as well. | Direct construction, verified in Lean. |
+| [Is this order sharp?](#phase-transport-at-nonintegral-sides) | $W_3(k+r)=\Theta_r(k^{3/2})$ for each fixed $0<r<1$, including $r=1/2$. | The working manuscript gives the lower-bound argument. The phase estimate remains under review. |
+| [How much does strict compression cost?](#local-conservation-and-the-deletion-count) | The working manuscript gives $k^{13/12}\lesssim c_3\lesssim k^{11/8}$. | The lower argument uses conservation and counting estimates under review. The upper bound uses [shells](#the-shell-construction-and-strict-compression) and Ryu’s construction. |
+| [What do the newer estimates give?](#further-draft-bounds) | $k^{8/7}\lesssim c_3\lesssim k^{14/11}$ | Separate draft arguments. The lower bound uses local conservation. The upper construction is independent of it. |
+| [What transfers from the plane?](#packing-cubes-in-three-dimensions) | $W_3(L)\ge W_2(L)/3$ for $L\ge1$. A planar obstruction with $j\ge2$ deletions gives a cubic obstruction with $j+1$ deletions. | Lean reductions with [external orientation checks](../docs/verification.md#finite-transfers-from-the-plane). |
+
+The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) treats finite deletion bounds. The [working manuscript on cubic asymptotics](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) contains the direct construction and the analytic arguments under review. [Transfer source](../papers/from-square-packing-to-cube-packing.tex) · [Asymptotics source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
+
+## Wasted volume at real side lengths
+
+For $N\ge1$, every rectangular box with three lengths in $[N,2N]$ admits a packing with waste at most $CN^{3/2}$. Lean uses the unoptimized constant $C=65\,536\,000\,000$. In particular,
+
+```math
+W_3(L)\le C L^{3/2}\quad(L\ge1),\qquad
+W_3(k+r)\le C k^{3/2}\quad(k\ge1,\ 0\le r\le1).
+```
+
+The second estimate holds even if the fractional part varies with $k$. [Box theorem](../SquarePacking/CubePacking/CubicWaste.lean#L36) · [Pointwise bound](../SquarePacking/CubePacking/CubicWaste.lean#L82) · [Asymptotic bound](../SquarePacking/CubePacking/CubicWaste.lean#L87) · [Uniform estimate](../SquarePacking/CubePacking/CubicWaste.lean#L97) · [Half-integers](../SquarePacking/CubePacking/CubicWaste.lean#L104)
+
+**Adjusting the height.** Section 10 of the [manuscript](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) first allows a sloping roof. Take unit-thick slices across it, each with a slightly different usable height. In a strip with fixed sloping walls, start with ordinary rows and finish with tilted columns. Changing one row from tilted to ordinary raises the top by $1-\cos\theta$. At height scale $H$ this step is between $2/H$ and $3/H$, and both arrangements fit an integer number of tiles across the strip. Each slice can now adjust its height without moving the walls. [Choosing the tilt](../SquarePacking/CubePacking/CubicWaste/Tilt.lean#L41) · [Adjustable strip](../SquarePacking/CubePacking/CubicWaste/Strip.lean#L79)
+
+The two ends have opposite slopes. Counting them together cancels the slope terms. Integer cuts split off smaller pieces with one sloping face, and a grid fills the final narrow ends. A second subdivision removes the requirement that two lengths be integers. This proof uses no planar packing bound. [End regions](../SquarePacking/CubePacking/CubicWaste/Subdivision.lean#L149) · [One sloping face](../SquarePacking/CubePacking/CubicWaste/Roof.lean#L152) · [Real side lengths](../SquarePacking/CubePacking/CubicWaste/Boxes.lean#L142)
+
+### One common axis and locally axial packings
+
+In the construction, every tile has an edge parallel to some container axis. This is called **locally axial**. The choice of axis may vary from tile to tile. If all $n$ tiles share a single container direction, each line in that direction cuts at most $\lfloor L\rfloor$ whole unit lengths of tile interior. Integration gives
+
+```math
+n\le\lfloor L\rfloor L^2.
+```
+
+Consequently at half-integer sides the common direction forces waste at least $L^2/2$. At any side below a positive integer $k$ it requires at least $k^2$ deletions from the grid. [Locally axial construction](../SquarePacking/CubePacking/CubicWaste.lean#L74) · [Common-axis count](../SquarePacking/CubePacking/Asymptotics/CommonAxis.lean#L46) · [Half-integer waste](../SquarePacking/CubePacking/Asymptotics/CommonAxis.lean#L68) · [Strict deletions](../SquarePacking/CubePacking/Asymptotics/CommonAxis.lean#L80)
+
+## The shell construction and strict compression
+
+Adding a shell to a cube of side $L$ gives a recurrence. Pack three new face slabs by extruding planar packings through one unit of thickness. Fill each of the three edge boxes with $\lfloor L\rfloor$ tiles and the corner with one more. The count, its waste equivalent and the left limit at an integer give
+
+```math
+\begin{aligned}
+M_3(L+1)&\ge M_3(L)+3M_2(L)+3\lfloor L\rfloor+1 &&(L\ge0),\\
+W_3(L+1)&\le W_3(L)+3W_2(L)+3(L-\lfloor L\rfloor) &&(L\ge0),\\
+D_3(k+1)&\le D_3(k)+3D_2(k)+3 &&(k\ge1).
+\end{aligned}
+```
+
+Summing yields a cubic upper exponent $1+a$ from the corresponding planar exponent $a\ge0$. [Construction](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L169) · [Waste recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L184) · [Deletion recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194) · [Summation for waste](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L44) · [Summation for deletions](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L94)
+
+- The [planar staircase](https://evand.github.io/square-packing/k2c/) formalized by Evan Daniel supplies $a=2/5$. Lean therefore proves [$c_3=O(k^{7/5})$](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) unconditionally.
+- [Ryu’s planar bound](https://doi.org/10.5281/zenodo.23278927) supplies $a=3/8$ and gives [$c_3=O(k^{11/8})$](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L145). Lean verifies the implication with the planar estimate as a hypothesis. Both deletion bounds improve the exponent in [Karimi’s $O(k^{3/2})$ construction](https://www.preprints.org/manuscript/202611.0598).
+- The planar waste exponent $3/5$ of [Bui](https://arxiv.org/abs/2508.04603v2) and [McClenagan](https://arxiv.org/abs/2602.01484) gives $W_3(L)=O(L^{8/5})$ by shells. The direct construction above improves this to $O(L^{3/2})$.
+
+## Lower bounds in the working manuscript
+
+The upper bounds above are independent of the following arguments. The [manuscript](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) proposes analytic estimates for packings with small gaps. Lean verifies several geometric steps and the conclusions **given the indicated analytic hypotheses**.
+
+### Phase transport at nonintegral sides
+
+The claim in Section 5 is
+
+```math
+W_3(L)\gtrsim L^{3/2}\operatorname{dist}(L,\mathbb Z)\qquad (L\ge1).
+```
+
+A period-one phase passes through the packing. On opposite exterior faces its integrated difference is $L^2(e^{2\pi iL}-1)$. Let $w=L^3-n$ be the waste of a particular packing. The missing estimate bounds the magnitude of that difference by $A(w/\tau+L\tau w)$ uniformly over all packings and all sufficiently small positive cutoffs $\tau$. Choosing $\tau$ proportional to $L^{-1/2}$ gives the claimed lower bound. [Exterior grid](../SquarePacking/CubePacking/Asymptotics/Exterior.lean) · [Transport in a tile](../SquarePacking/CubePacking/Asymptotics/TilePhase.lean) · [CubicPhaseBalance](../SquarePacking/CubePacking/Asymptotics/PhaseBound.lean#L18) · [Optimization](../SquarePacking/CubePacking/Asymptotics/PhaseBound.lean#L58)
+
+With that estimate, the direct construction would give $W_3(k+r)=\Theta_r(k^{3/2})$ for every fixed $0<r<1$, including $r=1/2$. The lower constant can deteriorate near an integer. [From the lower bound](../SquarePacking/CubePacking/CubicWaste.lean#L114) · [From phase balance](../SquarePacking/CubePacking/CubicWaste.lean#L151) · [Half-integers](../SquarePacking/CubePacking/CubicWaste.lean#L158)
+
+### Local conservation and the deletion count
+
+For an odd Lipschitz weight $\psi$ and a tile with orthonormal axes $v_1,v_2,v_3$, set $F_\psi=\sum_j\psi(v_j)v_j$ on the tile and zero in gaps. Its normal component on a face depends only on the face normal. The proposed local conservation theorem bounds the tested flux $\left|\int F_\psi\cdot\nabla\chi\right|$ by a constant times the waste in a larger neighbourhood, with factors for the norms of $\psi$ and the test function $\chi$.
+
+One angular weight and one fixed smoothing kernel would suffice for a linear bound $D_3(k)\gtrsim k$. The kernel has mass one and support in $[-2,2]^3$. The surrounding window has radius six in the maximum norm. Compactness gives a uniform $\delta(\varepsilon)$ such that waste below $\delta$ in that window makes the absolute smoothed divergence smaller than $\varepsilon$. The missing step at multiple-face junctions is a **linear rate**, with $\delta$ proportional to $\varepsilon$. Combined with the planar staircase this would give $c_3/c_2\gtrsim k^{3/5}$ and hence divergence. [Window criterion](../SquarePacking/CubePacking/Asymptotics/WindowCriterion.lean#L57) · [Angular first moment](../SquarePacking/CubePacking/Asymptotics/AngularMoment.lean) · [Chord count](../SquarePacking/CubePacking/Asymptotics/ChordCount.lean#L104) · [Conditional growth](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L112)
+
+Sections 6–8 propose $c_3\gtrsim k^{13/12}$ for unrestricted packings and at least order $k^{7/6}$ deletions for locally axial packings. These arguments use [Serre’s compensated-integrability inequality](https://doi.org/10.1016/j.matpur.2018.06.025) and additional energy estimates to control the contributions of chords through rotated tiles. The unrestricted exponent would imply $c_3/c_2\gtrsim k^{41/60}$ with the planar exponent $2/5$, or $k^{17/24}$ with Ryu’s $3/8$. [General comparison of powers](../SquarePacking/CubePacking/Asymptotics/Consequences.lean#L49)
+
+## Further draft bounds
+
+The following proposals are **unreviewed** and have no Lean proofs here. The upper construction and the analytic lower bound are independent.
+
+### Compression just below an integer
+
+A change of scale in the tilted rows proposes, uniformly for large $k$ and $0<\delta\le1$,
+
+```math
+W_3(k-\delta)\lesssim
+\max\{k^{14/11},\,k^{3/2}\delta^{5/16}\}.
+```
+
+The two costs agree at $\delta=k^{-8/11}$. Taking the left limit would give $D_3(k)=O(k^{14/11})$. The construction chooses $p=\min(k^{1/11},\delta^{-1/8})$ and $\lambda=k/p^{11}$. It packs long prisms with integral bases and then narrows the end pieces. The uniform estimates in $\lambda$, integer cuts and thin ends still need review. [Higher-dimensional extension](hypercube-packing.md#comparable-boxes-and-compression-near-an-integer)
+
+### Truncated primitives and the lower bound
+
+Assuming the **full local conservation estimate** of Section 3 and using Serre’s inequality, a separate draft proposes
+
+```math
+W_3(L)\gtrsim k^{8/7}\qquad(k-\tfrac12\le L<k)
+```
+
+for large integers $k$. The same lower order is proposed for a rectangular container with one side in this interval and the other two in $[k/2,2k]$. In particular, even shortening a single side of a full cubic grid would require $\Omega(k^{8/7})$ deletions. For a cube with locally axial tiles the proposed lower exponent is $5/4$. Ryu’s planar upper bound together with the unrestricted estimate would imply $c_3/c_2\gtrsim k^{43/56}$.
+
+The draft tests a flux measuring inclination against a truncated primitive of a transverse flux carrying the grid phase. This develops earlier arguments at exponents $11/10$ and $9/8$. It needs control of the exceptional sets of lines and of the cutoff in rectangular boxes, in addition to local conservation. The fixed-kernel estimate sufficient for a linear deletion bound would leave these steps open.
+
+## Packing cubes in three dimensions
+
+For every integer $k\ge2$, counting near all six faces gives
+
+```math
+c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor,
+\qquad
+14000(c_3+1)+34391>19500(c_2+1).
+```
+
+Either bound can be stronger after rounding. At $c_2=3$ the first requires $c_3\ge4$ and the second only $c_3\ge3$. At $c_2=15$ the first gives $c_3\ge18$ and the second $c_3\ge19$. [Half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L60) · [One-plane bound](../SquarePacking/CubePacking/SixFace.lean#L65) · [Maximum of both integer bounds](../SquarePacking/CubePacking/SixFace.lean#L89)
+
+In fact $c_3\ge c_2+1$ whenever $c_2\ge2$. Write $s_d(n)$ for the least side that holds $n$ tiles. For $2\le j\le k^2$ the finite implication is
+
+```math
+s_2(k^2-j)=k\quad\Longrightarrow\quad s_3(k^3-j-1)=k.
+```
+
+The Lean proof uses the half-strip cover. Applications also need the corresponding planar equality. [Strict improvement](../SquarePacking/CubePacking/SixFace.lean#L70) · [Transfer for any such $j$](../SquarePacking/CubePacking/SixFace.lean#L76) · [Four cubic deletions](../SquarePacking/CubePacking/SixFace.lean#L83)
+
+### How the six faces enter the proof
+
+Cut the container with a plane at distance $17/20$ from a wall. Each tile whose section contains a unit square contributes one square to a planar packing on the plane. A local inequality bounds the volume of each tile in the wall layer using its section area and whether it contributes such a square. For layer depths $1/2$ and $17/20$, the [six-face program](../verification/external/six-face/README.md) checks 2,044 and 10,408 terminal boxes, respectively. Lean proves that acceptance implies the wall inequalities in every orientation. [Local inequalities](../SquarePacking/CubePacking/SixFace.lean#L51) · [Geometric tests](../SquarePacking/CubePacking/SixFace/Soundness.lean#L282) · [Half-strip certificate](../verification/external/six-face/half-strip.txt) · [One-plane certificate](../verification/external/six-face/one-plane.txt)
+
+Sum over the six walls. An uncovered point lies in at most two layers unless it belongs to one of the eight corner cubes. At layer depth $s$, those corners have total volume $8s^3$. This limits how much wasted volume can be counted three times. [Corner count](../SquarePacking/CubePacking/SixFace/Counting.lean#L83) · [Six-face transfer](../SquarePacking/CubePacking/SixFace/Transfer.lean#L163)
+
+The [two-face argument](../SquarePacking/CubePacking/Transfer.lean#L24) gives $c_3\ge1+\lfloor 2c_2/3\rfloor$. Its geometry also yields the real-side comparison [$W_3(L)\ge W_2(L)/3$](../SquarePacking/CubePacking/WastedVolume.lean#L103) for every $L\ge1$. In particular the [planar half-integer bound](square-packing.md) gives $W_3(k+1/2)\gtrsim k^{3/5}$. The [general dimension theorem](../SquarePacking/HypercubePacking.lean#L170) gives $c_3\gtrsim k^{3/8}$ and [eventually $s_3(k^3-j)=k$](../SquarePacking/HypercubePacking.lean#L180) for each fixed $j\ge0$.
+
+The [two-face checker](../verification/external/two-face/README.md) evaluates the square-or-score alternative on 9,472 terminal boxes. For the [cap estimate](../SquarePacking/CubePacking/Sections/WallSections.lean#L241), start at the central section. Its area is at least one and the cap there has volume one half. The ordered section profile propagates this bound on the ratio of volume to area toward the wall. [Reflection](../SquarePacking/CubePacking/Transfer/CapCompensation.lean) gives the opposite cap. The [two transfer proofs](../docs/lean.md#following-the-two-cube-transfers) can be checked separately.
+
+```sh
+lake build SquarePacking.CubePacking.Transfer SquarePacking.CubePacking.WastedVolume
+lake exe checkTwoFace
+lake build SquarePacking.CubePacking.SixFace
+lake exe checkSixFace
+```
+
+<a name="the-earlier-planar-transfer-at-side-three"></a>
+
+### What the transfer gives at side three
+
+![Six squares in a 3-by-3 grid become cubes. Two full layers of nine slide underneath, giving 24 cubes in a box of side three.](../docs/assets/square-to-cube.gif)
+
+The animation constructs an upper bound for 24 cubes. For the lower bound, [Kearney and Shiu](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1r14) proved $s_2(6)=3$. This gives $c_2^{\ast}(3)\ge3$, so the half-strip bound gives $c_3^{\ast}(3)\ge4$. Even **23** cubes require side three.
+
+Likewise, Bentz’s $s_2(13)=4$ gives $s_3(60)=4$. For $s_3(k^3-4)=k$ the planar inputs come from Kearney and Shiu for $k=3$, Bentz for $k=4,5$, and the Square Packing Atlas proof for $k\ge6$ with Hiroaki Hosono’s Lean verification of the covering certificate. These inputs are external to this repository. [Planar cases and references](https://evand.github.io/square-packing/k2m3/) · [External Lean certificate](https://github.com/evand/square-packing/blob/main/lean/VALID7.md)
+
+At $k=2$, the [middle-section bound](../SquarePacking/HypercubePacking/MiddleSection.lean#L193) already gives $s_3(5)=2$, as does [Hosono’s two-cube theorem](https://github.com/wand125/square-packing/blob/main/problems/cubes-n-dim/spectral/README.md). At side three the [computer-assisted argument for 17–27 cubes](finite-cube-packing.md) uses a different method. Its geometric inputs for 17 and 18 remain assumptions in Lean. The [weighted marks for 19](../SquarePacking/CubePacking/Nineteen.lean) use a separate orientation check. The [21-point cover for 22](../SquarePacking/CubePacking/TwentyTwo.lean) is fully verified in Lean.
+
+<a name="asymptotic-bounds-in-three-dimensions"></a>
+
+## Lean verification of the cubic asymptotics
+
+The following results identify what has been proved towards the analytic lower bounds. The final counting estimates are explicit hypotheses.
+
+| Step | What Lean verifies |
+| --- | --- |
+| Junctions in an exact tiling | At most two frames meet in a tiled neighbourhood. If there are two, they share an axis and occupy opposite tangent half-spaces. Every odd face-normal flux cancels on tests supported in a region of zero waste. [Classification](../SquarePacking/CubePacking/Asymptotics/ConservationLimits.lean#L163) · [Exact cancellation](../SquarePacking/CubePacking/Asymptotics/ExactConservation.lean#L202) |
+| Small positive waste | The small-waste limit is uniform over packings and locations, including the container walls. At a regular limiting face contact the tested flux is linear in the nearby waste, uniformly for normalized weights and tests. [Uniform estimate](../SquarePacking/CubePacking/Asymptotics/LocalAngularLimit.lean#L99) · [Face matching](../SquarePacking/CubePacking/Asymptotics/FaceContact.lean#L279) · [Linear bound](../SquarePacking/CubePacking/Asymptotics/FaceConservation.lean#L205) |
+| One limiting frame | On a square of four octant labels, the product of the two transverse tilts is bounded by the sum of the four face-normal mismatches. A straight-sided uncovered gap of length $2r$ and slope difference at least $t$ has area at least $2r^2t$. Integration controls the measure of the exposed heights. [Tilt product](../SquarePacking/CubePacking/Asymptotics/FaceContact.lean#L366) · [Sectional area](../SquarePacking/CubePacking/Asymptotics/MixedSliceGeometry.lean#L99) · [Volume](../SquarePacking/CubePacking/Asymptotics/MixedSliceGeometry.lean#L154) |
+| Two limiting frames | The positive-area overlaps of the two transverse quadrant partitions form a connected graph. Where the corresponding relative face interiors meet, the separating normals agree up to a constant times the waste in one surrounding ball. [Connectedness](../SquarePacking/CubePacking/Asymptotics/TwoFrameContacts.lean#L134) · [Propagation](../SquarePacking/CubePacking/Asymptotics/TwoFrameContacts.lean#L192) |
+| Complete chords | Let $a$ be the largest absolute coordinate of the vertical in the tile frame, with $b,c$ the other absolute coordinates. The projected area of chords crossing the corresponding opposite faces is $a(1-b/a)(1-c/a)$. Lean also bounds the partial-chord volume and excess length of complete chords. [Projection](../SquarePacking/CubePacking/Asymptotics/CompleteChords.lean#L249) · [Costs](../SquarePacking/CubePacking/Asymptotics/CompleteChords.lean#L261) |
+| Selected lines | At most $k-1$ complete chords meet each vertical line of a strict packing. Two transverse sets of length at least $3k/4$ give selected area at least $k^2/16$ after intersection with the middle halves. The area is bounded by the integer-box waste plus partial-chord and excess-length costs. [Area](../SquarePacking/CubePacking/Asymptotics/SelectedChords.lean#L70) · [Counting inequality](../SquarePacking/CubePacking/Asymptotics/SelectedChords.lean#L188) |
+| Tensor and counting estimates | Lean verifies positivity, the determinant formula and the vanishing of certain mixed entries for locally axial tiles. It derives the deletion exponents $13/12$ and $7/6$ assuming **CubicCountingEstimate** and **AxialCountingEstimate**, respectively. [Tile tensor](../SquarePacking/CubePacking/Asymptotics/NormalTensor.lean) · [Hypotheses](../SquarePacking/CubePacking/Asymptotics/CountingBounds.lean#L22) · [Implications](../SquarePacking/CubePacking/Asymptotics/CountingBounds.lean#L111) |

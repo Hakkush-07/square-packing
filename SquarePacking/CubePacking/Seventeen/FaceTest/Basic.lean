@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Transverse.Chord
+public import SquarePacking.CubePacking.SideThree.Transverse.Chord
 
 /-! # A column test for two parallel lines -/
 
@@ -33,17 +33,8 @@ def Safe (R : Mat) (u v : ℝ) (i : Axis) : Prop :=
 theorem chord (hr : IsFrame R) (hc : Inside R u v 0) (hb : ∀ i, Safe R u v i)
     (ht : 0 ≤ t) (ht' : t ≤ 1) : Inside R u v t ∨ Inside R u v (t - 1) := by
   by_contra! hn
-  obtain ⟨j, hj⟩ : ∃ j, 1 / 2 < |slab R u v t j| := by simpa [Inside, slab] using hn.1
-  obtain ⟨k, hk⟩ : ∃ k, 1 / 2 < |slab R u v (t - 1) k| := by simpa [Inside, slab] using hn.2
-  have ne : j ≠ k := by
-    rintro rfl
-    apply distinct_of_between hj hk (slab_gap hr j (by ring_nf; norm_num)) (hc j)
-      (sub_nonneg.mpr ht') ht (by linarith)
-    unfold slab
-    ring
-  obtain ⟨l, hkl, hlj⟩ : ∃ l : Axis, k ≠ l ∧ l ≠ j := by
-    revert ne
-    fin_cases j <;> fin_cases k <;> decide
+  obtain ⟨j, k, l, ne, hkl, hlj, _, _, hj, hk⟩ :=
+    missed_chord_axes hr ht ht' le_rfl hc hn.1 hn.2
   have a := hb l
   rw [Safe, slack_eq hr ne hkl hlj] at a
   exact (two_misses_signed hr ne hkl hlj ht ht' hc hj hk).not_ge (by simpa using a)

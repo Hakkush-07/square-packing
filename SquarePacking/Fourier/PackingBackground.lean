@@ -2,7 +2,6 @@ module
 
 public import SquarePacking.Fourier.AngularCutoff
 public import SquarePacking.Fourier.Rectangle
-public import SquarePacking.Geometry.PlaneCompletion
 import SquarePacking.Fourier.DetectorMeasure
 
 /-! # The complete mixed-frequency background estimate on the packing rectangle -/

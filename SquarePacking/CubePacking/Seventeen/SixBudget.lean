@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.SixChoice
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.Choice
 
 open Atom Finset
@@ -31,7 +34,7 @@ def truth : Atom → Prop
   | .extraFace f => C.dirty (extraFace f)
   | _ => False
 
-private theorem extra_unique :
+private theorem extra_unique [Orientation.Cover] :
     Valid C.truth (unique (edges.map extraEdge ++ faces.map extraFace)) := by
   apply valid_unique (by decide +kernel)
   have get (b : Atom) (hb : b ∈ edges.map extraEdge ++ faces.map extraFace)
@@ -72,7 +75,7 @@ private theorem flag_mem {b : Atom} {m : Fin 128} (h : b ∈ flags m) :
   obtain ⟨⟨v, i⟩, ha, rfl⟩ := List.mem_map.mp h
   exact ⟨v, i, rfl, mem_filter.mpr ⟨mem_univ _, (List.mem_filter.mp ha).2⟩⟩
 
-theorem budget : Valid C.truth representatives := by
+theorem budget [Orientation.Cover] : Valid C.truth representatives := by
   obtain ⟨U, _, hu, hi, hc⟩ := C.almost_all
   have two {p q : Light} (a : p ∈ options D.mask) (b : q ∈ options D.mask) (ne : p ≠ q) :
       p ∈ U ∨ q ∈ U := by

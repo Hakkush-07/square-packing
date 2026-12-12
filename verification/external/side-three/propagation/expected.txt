@@ -1,0 +1,9 @@
+shifted: passed 631 nodes
+passed 11968 leaves depth 21
+relay 1: passed 43 points, 316656 boxes, 9571796 assignments, depth 24
+relay 2: passed 11 points, 413074 boxes, 4525082 assignments, depth 20
+relay 3: passed 30 points, 206814 boxes, 3867349 assignments, depth 20
+propagateW: passed 433768 boxes, 6501083 assignments, depth 20
+eff mode 0: cumulative 13858 boxes, 116229 assignments, depth 18
+eff mode 1: cumulative 82816 boxes, 976483 assignments, depth 20
+eff: passed 82816 boxes, 976483 assignments, depth 20

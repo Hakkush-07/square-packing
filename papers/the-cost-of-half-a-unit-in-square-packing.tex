@@ -1,33 +1,12 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
-\usepackage{fancyhdr,hyperref,caption}
-\definecolor{flowgreen}{HTML}{26766B}
-\captionsetup{font=small,labelfont=bf,skip=5pt}
-\newcommand{\papertitle}{The cost of half a unit in square packing}
-\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
-  pdftitle={\papertitle},
-  pdfauthor={Hakan Karakuş},pdfsubject={Lower bounds for packings of arbitrarily oriented unit squares}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Hakan Karakuş}
-\fancyhead[R]{\small\papertitle}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{2pt plus .5pt}
-\setlength{\parindent}{1em}
-\setlength{\emergencystretch}{1.5em}
+\usepackage{squarepacking}
+\paperdetails{The cost of half a unit in square packing}
+  {Lower bounds for packings of arbitrarily oriented unit squares}
+\allowdisplaybreaks[2]
+\date{Revised December 10, 2026}
 
-\raggedbottom
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Pcal}{\mathcal P}
@@ -39,12 +18,7 @@
 \newcommand{\pt}[1]{e\bigl(#1\bigr)}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\abs}[1]{\lvert#1\rvert}
-\setlength{\emergencystretch}{2em}
-\allowdisplaybreaks[2]
-\AtBeginDocument{\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}\setlength{\abovedisplayshortskip}{3pt plus 2pt}\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
-\title{\bfseries\papertitle}
-\author{Hakan Karaku\c{s}}
-\date{Revised December 10, 2026}
+
 \begin{document}
 \maketitle
 \begin{abstract}

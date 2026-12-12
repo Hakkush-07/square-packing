@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="336" viewBox="0 0 800 336" role="img" aria-labelledby="title desc">
+  <title id="title">From eight marks to eleven</title>
+  <desc id="desc">Both inner cubes have a navy mark at every vertex. The right cube also
+  has three orange marks at edge midpoints. The highlighted edges run in different
+  directions and together belong to all six faces.</desc>
+  <defs>
+    <!-- Each edge vector is the projection of one coordinate direction.
+         From the lower front left corner they are (176,0), (82,-56), (0,-176). -->
+    <g id="grid" stroke-linejoin="round" stroke="#738da3" stroke-width="2.3">
+      <path fill="#f0f5f9" d="M0 0V-176L82-232H258V-56L176 0Z"/>
+      <path fill="#deebf4" d="M176 0V-176L258-232V-56Z"/>
+      <path fill="#fff" d="M0-176L82-232H258L176-176Z"/>
+      <path fill="none" stroke-dasharray="5 5" d="M0 0L82-56H258M82-56V-232"/>
+    </g>
+    <g id="vertices" fill="#12395b" stroke="#fff" stroke-width="2.2">
+      <circle r="8"/><circle cx="176" r="8"/>
+      <circle cx="82" cy="-56" r="8"/><circle cx="258" cy="-56" r="8"/>
+      <circle cy="-176" r="8"/><circle cx="176" cy="-176" r="8"/>
+      <circle cx="82" cy="-232" r="8"/><circle cx="258" cy="-232" r="8"/>
+    </g>
+  </defs>
+  <rect width="800" height="336" rx="16" fill="#f8fafc"/>
+  <g transform="translate(72 264)">
+    <use xlink:href="#grid"/>
+    <use xlink:href="#vertices"/>
+  </g>
+  <path fill="none" stroke="#607d91" stroke-width="3" stroke-linecap="round"
+        stroke-linejoin="round" d="M378 148H422M411 137L422 148L411 159"/>
+  <g transform="translate(470 264)">
+    <use xlink:href="#grid"/>
+    <path fill="none" stroke="#007970" stroke-width="5" d="M0 0L82-56M0-176H176M258-56V-232"/>
+    <use xlink:href="#vertices"/>
+    <g fill="#e36b22" stroke="#fff" stroke-width="2.5">
+      <circle cx="41" cy="-28" r="10"/>
+      <circle cx="88" cy="-176" r="10"/>
+      <circle cx="258" cy="-144" r="10"/>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600"
+     fill="#12395b" text-anchor="middle">
+    <text x="201" y="310">Eight vertices</text>
+    <text x="599" y="310">Three extra midpoints</text>
+  </g>
+</svg>

@@ -1,8 +1,7 @@
 module
 
-public import SquarePacking.HypercubePacking.WallCover
+public import SquarePacking.HypercubePacking.Height
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Normal and tangential components at a wall -/
 
@@ -15,24 +14,11 @@ namespace SquarePacking.HypercubePacking.UnitCube
 
 variable {d : ℕ} (q : UnitCube d)
 
-theorem frame_apply_eq_sum (v : Point d) (j : Fin d) :
-    q.frame v j = ∑ i, q.heightRow i j * v i :=
-  (congrFun (LinearMap.toMatrix'_mulVec q.frame.toLinearMap v) j).symm
-
 theorem abs_heightRow_le_one (i j : Fin d) : |q.heightRow i j| ≤ 1 := by
   have h := Finset.single_le_sum (s := Finset.univ) (f := fun k => q.heightRow i k ^ 2)
     (fun k _ => sq_nonneg _) (Finset.mem_univ j)
   apply (sq_le_sq₀ (abs_nonneg _) zero_le_one).mp
   simpa only [sq_abs, one_pow, q.sum_sq_heightRow] using h
-
-theorem sum_sq_heightColumn (j : Fin d) : ∑ i, q.heightRow i j ^ 2 = 1 := by
-  let e := EuclideanSpace.single j (1:ℝ)
-  have h := congrArg (· ^ 2) (q.orientation.norm_map e)
-  rw [EuclideanSpace.real_norm_sq_eq] at h
-  have hval (i : Fin d) : (q.orientation e).ofLp i = q.heightRow i j := by
-    change q.frame.symm (Pi.single j 1) i = _
-    simp [q.height_displacement, Pi.single_apply]
-  simpa [hval,e] using h
 
 /-- Sum of the absolute components along a wall normal other than the
 intrinsic axis designated as the inward axis. -/
@@ -145,11 +131,6 @@ theorem exists_axis_height (i : Fin d) : ∃ j, 1 ≤ d * |q.heightRow i j| := b
   refine ⟨j,(q.one_le_sum_abs_heightRow i).trans ?_⟩
   simpa using Finset.sum_le_sum (s := Finset.univ) fun k _ => hj k (Finset.mem_univ k)
 
-theorem height_from_coord (i : Fin d) (p : Point d) :
-    p i - q.center i = ∑ k, q.heightRow i k * q.coord p k := by
-  have h := q.height_displacement i (q.coord p)
-  rwa [coord, q.frame.symm_apply_apply] at h
-
 theorem residual_sum_bound (i j : Fin d) (v : Point d) {b : ℝ}
     (hv : ∀ k, k ≠ j → |v k| ≤ b) :
     |∑ k ∈ Finset.univ.erase j, q.heightRow i k * v k| ≤ b * q.residualWidth i j := by
@@ -190,10 +171,6 @@ theorem inward_component_lower (i j : Fin d) {v : Point d} (hv : ∀ k, |v k| �
   change v i-(_+1)*t ≤ _
   change 1 ≤ _ + t at h₁
   linarith only [hmain,h₁,(abs_le.mp hA).1]
-
-theorem coord_add_smul (p v : Point d) (t : ℝ) :
-    q.coord (p+t • v) = q.coord p + t • q.frame v := by
-  rw [coord,show p+t • v-q.center = (p-q.center)+t • v by abel,map_add,map_smul]; rfl
 
 private theorem coord_along_axis (p : Point d) (t : ℝ) (i j k : Fin d) :
     q.coord (p+t • q.inwardAxis i j) k =

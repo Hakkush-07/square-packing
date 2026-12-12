@@ -1,5 +1,7 @@
 # Why half-integer squares waste area
 
+[Planar results](../results/square-packing.md) · [Paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean statements](../results/square-packing.md#lean-coverage)
+
 A $k$-by-$k$ grid of unit squares leaves $k+\tfrac14$ units of area uncovered when its container grows to side $k+\tfrac12$. How much can we recover by moving and tilting the squares? Write $W(x)$ for the least possible uncovered area at side $x$. The lower bound proved in Lean and the constructions of Bui and McClenagan together give
 
 $$
@@ -32,7 +34,7 @@ $$
 \qquad S(t)=\frac{\sin(\pi t)}{\pi t},\quad S(0)=1.
 $$
 
-The two arguments of $S$ move to opposite sides of its simple zero at $1$. This makes $\nu(\theta)$ positive and comparable to $\theta^2$ for small nonzero tilts of either sign. The center phases still vary from tile to tile. The proof multiplies the diagonal wave by a smoothed prediction of the conjugate center phase so that those contributions add. [Signed tile response](../SquarePacking/Fourier/RotatedFrequency.lean#L183) · [Single diagonal moment](../SquarePacking/Fourier/DiagonalMoment.lean#L52)
+The two arguments of $S$ move to opposite sides of its simple zero at $1$. This makes $\nu(\theta)$ positive and comparable to $\theta^2$ for small nonzero tilts of either sign. The center phases still vary from tile to tile. The proof multiplies the diagonal wave by a smoothed prediction of the conjugate center phase so that those contributions add. [Signed tile response](../SquarePacking/Fourier/RotatedFrequency.lean#L183) · [Single diagonal moment](../SquarePacking/Fourier/DiagonalMoment.lean#L51)
 
 There are two estimates for the resulting integral. On the tiles it reads off the small-angle energy. Over the whole rectangle the wave cancels, up to the cost of the uncovered area, the cutoff and the derivatives of the smoothed weight. Taking the angular cutoff to be $\tau^2$ and the smoothing radius to be $1/\tau$ gives
 
@@ -62,9 +64,9 @@ $$
 W(k-\delta)\ge c k^{3/8},\qquad 0<\delta\le\tfrac12.
 $$
 
-A horizontal section of width $k-\delta$ can contain at most $k-1$ central chords of unit tiles. This leaves at least $1-\delta\ge\tfrac12$ to account for on each tested line. Measuring waste in the actual container preserves this half-unit even when $\delta$ depends on $k$. The proof also gives $W(a,b)\gtrsim\max\{b^{3/8},b/a\}$ for integer heights $b$ sufficiently large and widths $a\ge1$ within half a unit strictly below an integer. [Square and rectangle bounds](../SquarePacking/WastedSpace/BelowInteger.lean#L132) · [Phase estimate on real sections](../SquarePacking/Transport/RealSectionDefect.lean)
+A horizontal section of width $k-\delta$ can contain at most $k-1$ central chords of unit tiles. This leaves at least $1-\delta\ge\tfrac12$ to account for on each tested line. Measuring waste in the actual container preserves this half-unit even when $\delta$ depends on $k$. The proof also gives $W(a,b)\gtrsim\max\{b^{3/8},b/a\}$ for integer heights $b$ sufficiently large and widths $a\ge1$ within half a unit strictly below an integer. [Square and rectangle bounds](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Phase estimate on real sections](../SquarePacking/Transport/RealSectionDefect.lean)
 
-For a prescribed count $n=k^2-m$, $0\le m\le k$, the verified consequence is $s(n)^2-n\ge\min\{m,c k^{3/8}\}$. The full proposed profile for $W(k-\delta)$ also has terms $k^{6/11}\delta^{3/11}$ and $k^{3/5}\delta^{2/5}$. Proving that profile requires the other two lower bounds and a matching packing construction. [Prescribed-count theorem](../SquarePacking/WastedSpace/BelowInteger.lean#L198)
+For a prescribed count $n=k^2-m$, $0\le m\le k$, the verified consequence is $s(n)^2-n\ge\min\{m,c k^{3/8}\}$. The full proposed profile for $W(k-\delta)$ also has terms $k^{6/11}\delta^{3/11}$ and $k^{3/5}\delta^{2/5}$. Proving that profile requires the other two lower bounds and a matching packing construction. [Prescribed-count theorem](../SquarePacking/WastedSpace/BelowInteger.lean#L192)
 
 ## Adding squares to a grid
 
@@ -74,4 +76,4 @@ The proposed lower bound for extra tiles is $s(k^2+m)-k\gtrsim m^{3/8}k^{-5/8}$.
 
 ## The paper and the Lean proof
 
-Both proofs use one diagonal mode and the energy estimate above. The paper integrates the phase error over a strip. Lean verifies the edge-flux bound separately and obtains the phase predictions using the November proof’s regularized fields, with an estimate for the characteristics it discards. It bounds the interaction of the two transported densities in incoming coordinates. For Fourier cancellation it uses centered primitives on the rectangle and bounds the cubic remainder in the tile response. The November proof used a product of Fejér kernels and a four-copy construction at half-integer sides. [Revised paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean phase predictions](../SquarePacking/Transport/RealPrediction.lean#L151) · [Transverse density bound](../SquarePacking/Transport/JointFlow.lean#L109) · [November version](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) · [Verification commands](../README.md#verify-the-proofs)
+Both proofs use one diagonal mode and the energy estimate above. The paper integrates the phase error over a strip. Lean verifies the edge-flux bound separately and obtains the phase predictions using the November proof’s regularized fields, with an estimate for the characteristics it discards. It bounds the interaction of the two transported densities in incoming coordinates. For Fourier cancellation it uses centered primitives on the rectangle and bounds the cubic remainder in the tile response. The November proof used a product of Fejér kernels and a four-copy construction at half-integer sides. [Revised paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse density bound](../SquarePacking/Transport/JointFlow.lean#L109) · [November version](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) · [Verification commands](verification.md#lean-proofs)

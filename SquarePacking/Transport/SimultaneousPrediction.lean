@@ -91,6 +91,53 @@ theorem TransverseFlow.measurable_scaledPackingPhase {ι : Type*} (d : Transport
     continuous_iff_continuousAt.mpr fun p => (F.hasFDerivAt_predictedLift hv hg p).continuousAt
   exact continuous_gridPhase.measurable.comp (hf.measurable.comp (d.measurable_scaledSection _))
 
+/-- A good set and a weighted prediction error for one transport direction. -/
+def Packing.DirectionalPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) (d : TransportDirection) : Prop :=
+  let E := P.waste
+  let r := K * (R / E)
+  ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile r) s) (G : Set Point),
+    d.ExteriorSection tile s ∧ MeasurableSet G ∧
+    (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
+    (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
+      ‖d.phase tile (d.scaledSection (E ^ 2) p) - F.scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
+        ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E))
+
+/-- Both predicted phases and their error bounds on a common good set. -/
+def Packing.SimultaneousPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) : Prop :=
+  let E := P.waste
+  let r := K * (R / E)
+  ∃ (s : TransportDirection → ℝ)
+    (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d)) (G : Set Point),
+    (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧ MeasurableSet G ∧
+    (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
+    ∀ d : TransportDirection,
+      (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
+        ‖d.phase tile (d.scaledSection (E ^ 2) p) -
+          (F d).scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
+            ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E))
+
+/-- Intersect the two good sets. The exceptional masses add, and on the
+intersection each error is bounded by its original directional estimate. -/
+theorem Packing.simultaneous_of_directional {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) {tile : κ → UnitSquare} {A K T R : ℝ}
+    (hA : 0 < A) (hE : 0 < P.waste) (hT : 0 ≤ T) (hR : 0 < R)
+    (pred : ∀ d, P.DirectionalPhasePrediction tile A K T R d) :
+    P.SimultaneousPhasePrediction tile (2 * A) K T R := by
+  unfold Packing.DirectionalPhasePrediction at pred
+  choose s F G ext mG bad good using pred
+  refine ⟨s, F, G .vertical ∩ G .horizontal, ext, (mG _).inter (mG _), ?_, ?_⟩
+  · rw [compl_inter]
+    apply (lintegral_union_le _ _ _).trans ((add_le_add (bad _) (bad _)).trans ?_)
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (le_of_eq (by ring))
+  · intro d
+    have hsub : G .vertical ∩ G .horizontal ⊆ G d := by cases d <;> simp
+    apply (lintegral_mono_set hsub).trans ((good d).trans (ENNReal.ofReal_le_ofReal ?_))
+    gcongr
+    linarith
+
 universe u
 
 /-- Weighted phase prediction of §4 with both phase errors controlled on one
@@ -99,22 +146,13 @@ macroscopic set and normalized exceptional energy at most a constant times
 theorem exists_simultaneous_prediction :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℕ}
       (P : Packing ι a b) (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R → R / P.waste ≤ δ →
-      let E := P.waste
-      let tile := P.gridCompletion
-      let r := K * (R / E)
-      ∃ (s : TransportDirection → ℝ)
-        (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d))
-        (G : Set Point), (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧
-        MeasurableSet G ∧
-        (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
-        ∀ d : TransportDirection,
-          (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
-            ‖d.phase tile (d.scaledSection (E ^ 2) p) -
-              (F d).scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-                ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E)) := by
+      P.SimultaneousPhasePrediction P.gridCompletion C K T R := by
   obtain ⟨A, K, δ, hA, hK, hδ, hp⟩ := exists_weighted_packing_prediction.{u}
   refine ⟨2 * A, K, δ, by positivity, hK, hδ, ?_⟩
-  intro ι _ a b P T R hE hT hR hδR E tile r
+  intro ι _ a b P T R hE hT hR hδR
+  let tile := P.gridCompletion
+  let E := P.waste
+  let r := K * (R / E)
   let L := E ^ 2
   let t := T / E
   let τ := R / E
@@ -137,22 +175,14 @@ theorem exists_simultaneous_prediction :
     apply ENNReal.ofReal_le_ofReal
     change (E ^ 2)⁻¹ * (A * (T / E / (R / E)) * E ^ 2) ≤ A * (T / R)
     exact le_of_eq (by field_simp [show E ≠ 0 from hE.ne'])
-  refine ⟨s, F, V .vertical ∩ V .horizontal, fun d => (H d).1,
-    (hV _).inter (hV _), ?_, ?_⟩
-  · rw [compl_inter]
-    apply (lintegral_union_le ρ _ _).trans ((add_le_add (hbad _) (hbad _)).trans ?_)
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-    exact ENNReal.ofReal_le_ofReal (by ring_nf; rfl)
-  · intro d
-    have hsub : V .vertical ∩ V .horizontal ⊆ V d := by cases d <;> simp
-    apply (lintegral_mono_set hsub).trans
-    change (∫⁻ p in V d, ρ p * err d (d.scaledSection L p)) ≤ _
-    apply (P.lintegral_normalizedDensity_section hE T d (hS d) (err d)).le.trans
-      ((mul_le_mul_right (H d).2.2.2 _).trans ?_)
-    rw [← ENNReal.ofReal_mul (inv_nonneg.mpr (sq_nonneg _))]
-    apply ENNReal.ofReal_le_ofReal
-    calc
-      _ = A * (R ^ 2 / E ^ 2 + T / E) := by dsimp only [τ, t]; field_simp
-      _ ≤ 2 * A * (R ^ 2 / E ^ 2 + T / E) := by gcongr; linarith
+  apply P.simultaneous_of_directional hA hE hT hR
+  intro d
+  refine ⟨s d, F d, V d, (H d).1, hV d, hbad d, ?_⟩
+  change (∫⁻ p in V d, ρ p * err d (d.scaledSection L p)) ≤ _
+  apply (P.lintegral_normalizedDensity_section hE T d (hS d) (err d)).le.trans
+    ((mul_le_mul_right (H d).2.2.2 _).trans ?_)
+  rw [← ENNReal.ofReal_mul (inv_nonneg.mpr (sq_nonneg _))]
+  apply ENNReal.ofReal_le_ofReal
+  exact le_of_eq (by dsimp only [τ, t, E]; field_simp)
 
 end SquarePacking

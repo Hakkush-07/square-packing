@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.FaceTest.Normal
 /-! # From the chord alternatives back to physical segments -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.FaceTest
 
 open TwentyTwo Transverse
@@ -49,7 +52,7 @@ private theorem physical (L : Layout q v k i j) (hf : faceAt s f = side v k)
     simpa only [EdgeSegments.radial_offset hg hf' hki.symm,hki,hij,hij.symm,hjk,hjk.symm,
       ↓reduceIte,eq,twice,add_zero,sub_neg_eq_add,sub_add_eq_sub_sub] using h
 
-theorem opposite (L : Layout q v k i j) (hl : (light q).card = 1)
+theorem opposite [FaceTest.Cover] (L : Layout q v k i j) (hl : (light q).card = 1)
     (hf : faceAt s f = side v k) (ha : onFace q (faceAt s f))
     (hki : k ≠ i) (hij : i ≠ j) (hjk : j ≠ k) {e g : Edge}
     (he : edgeAt s e = edge v i) (hg : edgeAt s g = edge (other v j) i)

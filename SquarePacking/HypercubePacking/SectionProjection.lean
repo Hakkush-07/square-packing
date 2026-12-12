@@ -95,8 +95,8 @@ private theorem sectionAt_eq_preimage (j : Fin (m + 1)) (hj : q.heightRow 0 j �
     rw [hp, coord, show Fin.cons z (0 : Point m) + Fin.cons (0 : ℝ) w - q.center =
       (Fin.cons z (0 : Point m) - q.center) + Fin.cons (0 : ℝ) w by abel, map_add]
     rfl
-  have hh := q.height_displacement 0 (q.coord p)
-  rw [coord, q.frame.symm_apply_apply, Fin.sum_univ_succAbove _ j] at hh
+  have hh := q.height_from_coord 0 p
+  rw [Fin.sum_univ_succAbove _ j] at hh
   change z - q.center 0 = q.heightRow 0 j * q.coord p j +
     ∑ i, q.heightRow 0 (j.succAbove i) * q.coord p (j.succAbove i) at hh
   have hsum : s - ∑ i, q.heightRow 0 (j.succAbove i) * q.coord p (j.succAbove i) =

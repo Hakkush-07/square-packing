@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Transverse.Sound
+public import SquarePacking.CubePacking.SideThree.Transverse.Test
 
 /-! # A second set of separating combinations for short edge segments
 

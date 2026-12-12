@@ -1,53 +1,17 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{microtype,booktabs,xcolor,tikz}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
 \usepackage{float,placeins}
-\usepackage{fancyhdr,hyperref}
+\usepackage{squarepacking}
+\paperdetails{From square packing to hypercube packing}
+  {One missing hypercube and the transfer of wasted volume and deletion thresholds}
 
-\definecolor{ink}{HTML}{20334B}
-\definecolor{flowgreen}{HTML}{26766B}
-\definecolor{softblue}{HTML}{E9F1F7}
-\definecolor{gaporange}{HTML}{B66B2A}
-\newcommand{\papertitle}{From square packing to hypercube packing}
-\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
-  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
-  pdfsubject={One missing hypercube and the transfer of wasted volume and deletion thresholds}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Hakan Karakuş}
-\fancyhead[R]{\small\papertitle}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{2pt plus .5pt}
-\setlength{\parindent}{1em}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
-\setlength{\intextsep}{11pt plus 3pt minus 3pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
-\raggedbottom
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\area}{\operatorname{area}}
 \newcommand{\cdel}[1]{c^{*}_{#1}}
 \newcommand{\Score}{\mathcal S}
 \newcommand{\R}{\mathbb R}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
-\title{\bfseries\papertitle}
-\author{Hakan Karakuş}
-\date{}
 
 \begin{document}
 \maketitle
@@ -56,7 +20,7 @@ Let $s_d(n)$ be the least side length of a $d$-dimensional cube containing $n$ u
 \[
  s_d(k^d-1)=k\qquad(d,k\ge2).
 \]
-The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $c_d^*(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $c_d^*(k)+1\ge C_d(c_2^*(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $c_3^*(k)\ge1+\lfloor 2c_2^*(k)/3\rfloor$ using an existing finite, Lean-verified orientation certificate. No asymptotic estimate for planar deficiency is needed.
+The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $c_d^*(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $c_d^*(k)+1\ge C_d(c_2^*(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $c_3^*(k)\ge1+\lfloor 2c_2^*(k)/3\rfloor$ using an exact computational check of the orientations. No asymptotic estimate for planar deficiency is needed.
 \end{abstract}
 \noindent\textit{Keywords:} hypercube packing, square packing, deletion thresholds, sections of cubes, strip measure.\\
 \textit{MSC 2020:} 52C17, 52C15, 52A20.
@@ -575,8 +539,10 @@ Corollary~\ref{cor:offset} for every integer dimension $d\ge2$.
 In the formal proof of the waste transfer, a rectangular slab of unused
 volume beneath a nearly seated facet bounds its height. For the other
 tiles meeting the slice, compactness gives a uniform positive lower bound
-on the unused volume near a wall. The repository also verifies the explicit
-cubic coefficient in~\eqref{eq:main} \cite{Repo}.
+on the unused volume near a wall. For the explicit cubic coefficient
+in~\eqref{eq:main}, the Lean proof takes the finite orientation check
+\path{Dichotomy.Covered} as input. Run \path{lake exe checkTwoFace}
+in the repository~\cite{Repo} to verify that input with exact arithmetic.
 
 \section*{Acknowledgments}
 ChatGPT assisted in developing and explaining the mathematical arguments.

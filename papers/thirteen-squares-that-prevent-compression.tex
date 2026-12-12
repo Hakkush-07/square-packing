@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Thirteen squares that prevent compression}
+  {Explicit local optimality for a family of square packings}
+\newcommand{\rt}{\sqrt{2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Göbel's packing of 65 unit squares, erase 52 squares and keep the
+remaining thirteen close to their original positions. The side of the
+container still cannot decrease. We prove a uniform result for staircase
+packings with a central tilted block, allowing each selected center to
+move by $1/25$ and each orientation by two degrees. A segment through
+one row of the block gives a lower bound on the distance between two
+staircase vertices. Two perpendicular rows at each end give the matching
+upper bound. We describe the equality case, an extension by layers and
+the exceptional eight-square motion.
+\end{abstract}
+
+\section{A packing and a subset}
+Göbel's construction \cite{gobel} places a tilted square grid between
+four staircases. For 65 tiles it gives a square of side $5+5/\rt$.
+The catalogues \cite{ellsworth,case} illustrate the appeal of this
+construction. A row can slide even when the side cannot decrease.
+How many tiles must we track to rule out a local decrease?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.73cm,y=.73cm, line join=round]
+\pgfmathsetmacro{\Slen}{5+5/sqrt(2)}
+\pgfmathsetmacro{\Rtile}{1/sqrt(2)}
+\foreach \stage/\shift in {0/0,1/11}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[ink,thick] (0,0) rectangle (\Slen,\Slen);
+\ifnum\stage=0
+\foreach \rot in {0,90,180,270}{
+\begin{scope}[rotate around={\rot:(\Slen/2,\Slen/2)}]
+\foreach \i/\maxj in {1/4,2/3,3/2,4/1}
+  \foreach \j in {1,...,\maxj}
+    \draw[fill=softblue,draw=ink!45] (\i,\j) rectangle ++(-1,-1);
+\end{scope}}
+\fi
+\foreach \u in {-2,...,2} \foreach \v in {-2,...,2}{
+  \ifnum\v=1 \def\tilecolor{gaporange}\else \def\tilecolor{ink}\fi
+  \ifnum\stage=0 \def\showtile{1}\else \def\showtile{0}\fi
+  \ifnum\v=1 \def\showtile{1}\fi
+  \ifnum\showtile=1
+    \draw[draw=\tilecolor,fill=\tilecolor!18]
+      ({\Slen/2+(\u+\v)*\Rtile},{\Slen/2+(\u-\v+1)*\Rtile})
+      -- ++(\Rtile,-\Rtile) -- ++(-\Rtile,-\Rtile)
+      -- ++(-\Rtile,\Rtile) -- cycle;
+  \fi}
+\foreach \i/\j in {1/2,2/2,3/2,3/1}{
+  \draw[flowgreen,fill=flowgreen!28] (\i,\j) rectangle ++(-1,-1);
+  \draw[flowgreen,fill=flowgreen!28] (\Slen-\j,\Slen-\i) rectangle ++(1,1);}
+\draw[ink,thick] (0,0) rectangle (\Slen,\Slen);
+\draw[ink,very thick] (3,2) -- (\Slen-2,\Slen-3);
+\fill[ink] (3,2) circle (2pt) (\Slen-2,\Slen-3) circle (2pt);
+\ifnum\stage=1
+\node[above left] at (3,2) {$P_0$};
+\node[above left] at (\Slen-2,\Slen-3) {$Q_0$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{The full packing and the thirteen selected tiles. The dark segment
+crosses five tilted tiles. Four tiles at each end constrain its endpoints.}
+\label{fig:tiles}
+\end{figure}
+
+All squares are closed with pairwise disjoint interiors. The container
+has fixed axis directions and may translate freely. The result concerns
+a neighborhood of the pictured packing. It leaves open the possibility
+of a smaller container for a different arrangement of 65 tiles.
+
+\newpage
+\section{The general construction}
+Let $a,b$ be positive integers satisfying $a-1<b/\rt<a+1$. Put
+\[
+ S=a+1+b/\rt,\qquad N=2a(a+1)+b^2.
+\]
+In the southwest corner of $[0,S]^2$ place axis-parallel unit squares
+with upper-right vertices $(i,j)$ for positive integral $i,j$ satisfying
+$i+j\le a+1$. Reflect this staircase into the other three corners. In
+orthonormal coordinates
+\[
+ u=(x+y-S)/\rt,\qquad v=(x-y)/\rt
+\]
+tile $[-b/2,b/2]^2$ by the central $b$ by $b$ grid. Indeed $S>2a$
+separates adjacent staircases, the four lines $u,v=\pm b/2$ separate
+them from the grid, and $b<S/\rt$ keeps the grid inside the container.
+
+\begin{theorem}\label{thm:local}
+If $(a,b)\ne(1,2)$, there is a choice of $2a+b$ tiles with the
+following property. Move each of their centers by Euclidean distance at
+most $1/25$ and rotate each tile by at most $\pi/90$ about its center.
+If the moved tiles form a packing in a square of side $L$, then $L\ge S$.
+All other tiles may be discarded.
+\end{theorem}
+
+\paragraph{Choosing the tiles.}
+Pick vertices $P_0=(i,j)$ and $Q_0=(S-j,S-i)$, where $i+j=a+1$ and
+\[
+ i-j=\begin{cases}
+ 0 & a,b\text{ both odd},\\
+ 2 & a\text{ odd and }b\text{ even},\\
+ 1 & a\text{ even}.
+ \end{cases}
+\]
+In the second case the hypotheses give $a\ge3$, $b\ge4$. At $P_0$
+take the row and column from the two walls through the tile with this
+vertex, counting their common tile once. This selects $i+j-1=a$ tiles.
+At $Q_0$ do the same from the opposite walls, with the two lengths
+interchanged.
+
+The segment $P_0Q_0$ has $|u|\le b/2$ and $v=(i-j)/\rt$. Select
+the $b$ central tiles in the row nearest this segment. Its level belongs
+to $\{-(b-1)/2,\ldots,(b-1)/2\}$ in steps of one. For the three choices
+above we can use level $0$, $3/2$, and either $1/2$ or $1$ according to
+the parity of $b$, respectively. In the last case $b\ge2$. In all
+cases each selected center has distance at most $1-1/\rt<0.293$ from
+the segment. Figure~\ref{fig:tiles} uses $a=4$, $b=5$, $(i,j)=(3,2)$.
+
+\begin{lemma}\label{chord}
+A line making an angle $\alpha$ with an edge direction of a unit square,
+$|\alpha|<\pi/4$, crosses two opposite sides in a chord of length
+$\sec\alpha$ if its distance from the center is less than
+$(\cos\alpha-|\sin\alpha|)/2$.
+\end{lemma}
+\begin{proof}
+Project the other pair of sides onto a normal to the line. Their
+projections are intervals of length $\cos\alpha$ whose centers are
+$|\sin\alpha|$ apart. The given offset is inside their overlap. The chord
+has projection of length one in the chosen edge direction.
+\end{proof}
+
+\section{Two bounds for one segment}
+Write $P,Q$ for the moved copies of the two vertices. A vertex moves
+by at most $1/25+\pi/(90\rt)<0.065$. The change in the displacement
+vector has length less than $0.13$. Since $|P_0Q_0|=b$, the change
+in direction is at most $\arcsin(0.13/b)<8^\circ$.
+
+\begin{lemma}\label{lower}
+The moved vertices satisfy $|PQ|\ge b$.
+\end{lemma}
+\begin{proof}
+Linear interpolation moves each point of $P_0Q_0$ by less than $0.065$.
+The new center of each selected tilted tile therefore has distance from
+the new segment less than
+\[
+ 0.293+0.04+0.065=0.398
+ <(\cos 10^\circ-\sin 10^\circ)/2.
+\]
+The segment meets the interior of that tile, and by Lemma~\ref{chord}
+the line cuts opposite sides. Neither endpoint is interior to the tile,
+since each belongs to another tile with disjoint interior. Thus the segment
+contains the whole chord. The $b$ chords have disjoint interiors and
+each has length at least one.
+\end{proof}
+
+\paragraph{The two arms of a staircase.}
+Take the origin at the southwest corner of the new container, and write
+\[
+ P=(i+p,j+q),\qquad Q=(L-j-r,L-i-s).
+\]
+Let $(X,Y)$ and $\theta$ be the center and signed tilt of the tile with
+vertex $P$. The lines at heights $Y\pm1/4$ cross opposite sides of
+every tile of its row, since
+\[
+ 1/4+2/25<(\cos2^\circ-\sin2^\circ)/2.
+\]
+The chords remain ordered. Adjacent centers are separated horizontally
+by at least $1-2/25$, and each chord midpoint differs horizontally from
+its center by at most $(1/4+2/25)\tan2^\circ$.
+
+Of the two left endpoints in the last tile, the farther left has abscissa
+$X-\tfrac12\sec\theta-\tfrac14|\tan\theta|$. On that line the other
+$i-1$ chords require length at least $i-1$. Applying the same reasoning
+to the column gives
+\[
+ X\ge i-1+\tfrac12\sec\theta+\tfrac14|\tan\theta|,\qquad
+ Y\ge j-1+\tfrac12\sec\theta+\tfrac14|\tan\theta|.
+\]
+These inequalities include arms of length one. The vector from the center
+to $P$ is $\tfrac12(\cos\theta-\sin\theta,\cos\theta+\sin\theta)$.
+With $D=\tfrac12(\sec\theta+\cos\theta-2)+\tfrac14|\tan\theta|$ this gives
+\[
+ p\ge D-\tfrac12\sin\theta,\qquad q\ge D+\tfrac12\sin\theta.
+\]
+Consequently $p+q\ge2D\ge|\tan\theta|/2$ and
+\[
+ |p-q|\le p+q-2D+|\sin\theta|\le2(p+q).
+\]
+A half-turn gives the same bounds for $r,s$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Suppose $L\le S$. Put $T=p+q+r+s$ and $h=L-a-1$. The projection
+of $Q-P$ on the positive diagonal is $(2h-T)/\rt$ and differs from
+$b$ by less than $0.13$. Since $h\le b/\rt$ and $T\ge0$,
+\[
+ 0\le T<0.13\rt<0.184,\qquad h>(b-0.13)/\rt>0.61.
+\]
+The transverse displacement is controlled by the two arm estimates.
+Combining them with Lemma~\ref{lower} gives
+\[
+ b^2\le |PQ|^2
+ =\frac{(2h-T)^2+(p-q+r-s)^2}{2}
+ \le 2h^2-2hT+\tfrac52T^2
+ \le 2h^2.
+\]
+The last inequality follows from $\tfrac52T<2h$. Hence $L\ge S$.
+\end{proof}
+
+\section{What can move at equality?}
+Equality requires $T=0$ and therefore $p=q=r=s=0$. Both endpoint
+tiles have zero tilt. Every chord in each arm has length one with no
+gaps. The tiles are axis-parallel and each coordinate along an arm is
+fixed relative to the box. The central chords also have length one
+with no gaps, fixing the orientation and longitudinal coordinate of
+each selected tilted tile.
+
+For $a=4$, $b=5$ all four choices $i-j=\pm1,\pm3$ work, selecting
+$v=\pm1,\pm2$. A quarter-turn also selects $u=\pm1,\pm2$. In the
+full packing at equality, each of the forty staircase tiles belongs to
+both a selected row and a selected column. Thus all forty are fixed,
+as are the sixteen tilted tiles with $uv\ne0$. For each of the other
+eight off-center tiles the argument fixes one coordinate and the tilt.
+
+The row $v=0$ may slide along $u$ by up to $1/\rt-1/2$ in either
+direction. For $|v|\le1/2$, the
+nearest staircase vertices on the two supporting lines have
+$|v|=1/\rt$. The staircase edges have slopes $\pm1$ in these coordinates,
+leaving at least $1/\rt-1/2$ extra depth at either end.
+
+\paragraph{Adding layers.}
+For $k\ge0$ add $k$ successive top and right layers. At each new side
+$B$ put $\lfloor B\rfloor$ tiles along the top flush right, then
+$\lfloor B\rfloor-1$ down the right wall just below. The selected
+northeast arms extend by $k$ tiles each. Their common vertex remains
+$Q_0$ and its moved coordinates become $(L-j-k-r,L-i-k-s)$. Replacing
+$h$ by $L-a-1-k$ proves the same local lower bound $S+k$, using
+$2a+b+2k$ tiles. Starting with 65 this gives $(8+k)^2+1$ tiles.
+For $k=1$ just fifteen of the 82 tiles suffice.
+
+\section{The exceptional motion}
+For $a=1$, $b=2$ take $0\le t\le\pi/4$ and $L=2+\rt\cos t$.
+Keep four corner squares flush with the walls. In the coordinates
+$u,v$ defined with $L$ in place of $S$, put one square in each quadrant
+with center $(\pm d,\pm d)$, where $d=(\cos t+\sin t)/2$, and rotate
+them by $t$ in these coordinates.
+
+The half-width in either coordinate is $d$, so each tile stays in its
+quadrant. Its range in the difference of the two absolute coordinates
+satisfies $\bigl||u|-|v|\bigr|\le\cos t$. This separates the tiles
+from the four corner squares, whose inward vertices lie on the axes
+at radius $\cos t$. Finally
+\[
+ |u|+|v|\le2\cos t+\sin t\le L/\rt,
+\]
+since $\cos t+\sin t\le\rt$. This is a continuous improvement from
+$2+\rt$ to $3$, however small the allowed initial motion.
+
+\paragraph{Formalization.}
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel.lean}{Lean proof}
+covers row selection, the side bound with layers and the endpoint tiles
+at equality. The motions and further rigidity arguments are given here.
+
+\section*{Acknowledgments}
+ChatGPT assisted in developing the mathematical argument. Codex assisted
+with the Lean formalization and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{gobel}
+F.~Göbel, \emph{Geometrical packing and covering problems},
+Mathematical Centre Tracts \textbf{106} (1979), 179--199.
+\href{https://ir.cwi.nl/pub/12685/12685D.pdf\#page=187}{Chapter 12}.
+\bibitem{ellsworth}
+D.~Ellsworth, \emph{Göbel squares}.
+\href{https://kingbird.myphotos.cc/packing/squares_in_squares__G\%C3\%B6bel_squares.html}{Illustrated catalogue}.
+\bibitem{case}
+The Squares Project, \emph{65 unit squares in a square}.
+\href{https://squaremath.org/cases/65.html}{Case record and related work}.
+\end{thebibliography}
+\end{document}

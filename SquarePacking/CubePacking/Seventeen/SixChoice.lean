@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.CubePacking.Seventeen.Accounting
+public import SquarePacking.CubePacking.SideThree.Representatives
 
 /-! # The six-tile case has room for at most one missing assignment
 
@@ -11,15 +12,12 @@ are six face centres and three candidate arrows per available vertex.
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Finset Atom
-
-def location (s : View) : Light → Point3
-  | .inl f => facePoint (faceAt s f)
-  | .inr (v, i) => shifted (cornerAt s v) (permute s i)
-
-def midpoint (s : View) (e : Edge) := edgePoint (edgeAt s e)
 
 def options (m : Fin 128) : Finset Light :=
   univ.filter (fun p => (match p with
@@ -31,36 +29,6 @@ theorem options_count : ∀ m ∈ shapes true,
 
 variable {P : Room}
 
-/-- A representative for a tile active at the edge midpoints. -/
-def represents (q : UnitCube) (s : View) (p : Light) : Prop :=
-  location s p ∈ q.closedTile ∧ match p with
-  | .inl _ => True
-  | .inr (v, i) => midpoint s (edge v i) ∈ q.closedTile ∧ (∀ f, ¬onFace q f) ∧
-      ∀ j : Direction, j ≠ i →
-        |q.center (permute s i) - 3 / 2| ≤
-          sign (cornerAt s v) (permute s j) * (q.center (permute s j) - 3 / 2)
-
-/-- With at most two light marks and no face centre, a shifted mark comes
-with the midpoint of its own edge, in every signed view. -/
-theorem natural_pair (q : UnitCube) (s : View)
-    (hq : q.closedTile ⊆ container 3) (hc : (light q).card ≤ 2) : ∃ p, represents q s p := by
-  by_cases h : ∃ f, onFace q f
-  · obtain ⟨f, hf⟩ := h
-    obtain ⟨g, rfl⟩ := Finite.surjective_of_injective (face_injective s) f
-    exact ⟨.inl g, hf, trivial⟩
-  push Not at h
-  obtain ⟨C⟩ := Chart.exists_chart q
-  have ho := C.ordered hq
-  obtain ⟨v, hw, hm, hd⟩ := C.pair ho ho.light_hit h hc
-  obtain ⟨u, hu⟩ := Finite.surjective_of_injective (corner_injective s) v
-  obtain ⟨i, hi⟩ := Finite.surjective_of_injective (permute_injective s) (C.p 2)
-  refine ⟨.inr (u, i), ?_, ?_, h, ?_⟩
-  · simpa only [location, hu, hi] using hw
-  · simpa only [midpoint, edgeAt_eq, hu, hi] using hm
-  · intro j hj
-    rw [hu, hi]
-    exact hd _ (hi ▸ (permute_injective s).ne hj)
-
 structure Choice (D : Diagram P true) where
   pick : ↥P.active → Light
   rep : ∀ t : ↥P.active, represents (P.tile t) D.view (pick t)
@@ -69,7 +37,7 @@ namespace Choice
 
 variable {D : Diagram P true} (C : Choice D)
 
-theorem exists_choice (D : Diagram P true) :
+theorem exists_choice [Orientation.Cover] (D : Diagram P true) :
     Nonempty (Choice D) := by
   have hc : P.off.card = 6 := D.size
   have use (t : ↥P.active) : ∃ p, represents (P.tile t) D.view p := by
@@ -88,7 +56,7 @@ theorem inj : Function.Injective C.pick := by
   rw [he] at hi
   exact Subtype.ext (P.same hi (C.rep j).1)
 
-theorem card : C.chosen.card = 11 := by
+theorem card [Orientation.Cover] : C.chosen.card = 11 := by
   rw [chosen, card_image_of_injective _ C.inj, card_univ, Fintype.card_coe]
   have h₁ := P.accounts.2.2
   have h₂ : P.off.card = 6 := D.size
@@ -144,7 +112,7 @@ private theorem reserve :
 
 /-- Two omitted arrows, or an omitted arrow and face in the noncentral case,
 would exceed the total capacity of the available corners and faces. -/
-theorem almost_all :
+theorem almost_all [Orientation.Cover] :
     ∃ U : Finset Light, U ⊆ options D.mask ∧ #(options D.mask \ U) ≤ 1 ∧
       (∀ v i, Sum.inr (v, i) ∈ U → Sum.inr (v, i) ∈ C.chosen) ∧
       (D.center = false → U = C.chosen) := by

@@ -61,10 +61,8 @@ theorem UnitCube.height_variance {d : ℕ} (q : UnitCube d) (i : Fin d) :
   have hm : MeasurePreserving q.coord (volume.restrict q.closedTile) (volume.restrict H) :=
     q.measurePreserving_coord.restrict_preimage measurableSet_Icc
   let f (u : Point d) := ∑ j, q.heightRow i j * u j
-  have he : (fun p : Point d => p i - q.center i) = fun p => f (q.coord p) := by
-    funext p
-    have h := q.height_displacement i (q.coord p)
-    rwa [UnitCube.coord,q.frame.symm_apply_apply] at h
+  have he : (fun p : Point d => p i - q.center i) = fun p => f (q.coord p) :=
+    funext (q.height_from_coord i)
   have hf : Measurable f := Finset.measurable_fun_sum _ fun j _ =>
     measurable_const.mul (measurable_pi_apply j)
   rw [he,hm.variance_fun_comp hf.aemeasurable,variance_intrinsic_linear,

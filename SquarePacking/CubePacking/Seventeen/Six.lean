@@ -2,13 +2,16 @@ module
 
 public import SquarePacking.CubePacking.Seventeen.SixBudget
 public import SquarePacking.CubePacking.Seventeen.FaceTest
-public import SquarePacking.CubePacking.Seventeen.Patch
+public import SquarePacking.CubePacking.SideThree.Patch
 public import SquarePacking.CubePacking.Seventeen.Obstructions
 
 /-! # Eliminating six tiles off the edges using the moving-point lemma -/
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Atom Finset
@@ -34,14 +37,15 @@ namespace Choice
 
 variable {P : Room} {D : Diagram P true} (C : Choice D)
 
-theorem clean {t : ↥P.active} (hn : ¬ C.dirty (extra (C.pick t))) :
+theorem clean [Orientation.Cover] {t : ↥P.active} (hn : ¬ C.dirty (extra (C.pick t))) :
     (light (P.tile t)).card = 1 := by
   have hs : P.excess t = 0 := Nat.eq_zero_of_not_pos fun ht => hn ⟨t, ht, rfl⟩
   rw [P.excess_active t.property] at hs
   have := card_pos.mpr (light_hit _ (P.inside t))
   omega
 
-private theorem inaccessible {f : Face} {t : ↥P.active}
+private theorem inaccessible [EdgeSegments.Cover] [Orientation.Cover] [Patch.Oblique.Certificate]
+    {f : Face} {t : ↥P.active}
     (ht : C.pick t = .inl f) {e : Edge} (he : C.points e) (hi : incident e f)
     (hn : ¬C.dirty (extraEdge e)) :
     midpoint D.view e ∉ (P.tile t).closedTile ∧
@@ -57,7 +61,9 @@ private theorem inaccessible {f : Face} {t : ↥P.active}
   exact ⟨fun hm => Set.disjoint_left.mp hdis hm hrep.2.1,
     hdis.mono_right (edgeSegments _ _ v i _ (P.inside u) hl hrep hi)⟩
 
-theorem opposite : Valid C.truth oppositePairs := by
+theorem opposite
+    [EdgeSegments.Cover] [FaceTest.Cover] [Orientation.Cover]
+    [Patch.Oblique.Certificate] : Valid C.truth oppositePairs := by
   apply valid_flat
   rintro ⟨v, i⟩ _
   apply valid_map
@@ -85,7 +91,10 @@ theorem opposite : Valid C.truth oppositePairs := by
   obtain ⟨p, hp, hm⟩ := faceTest _ D.view v i j hne (P.inside t) hl ht'.1 h₁.1 h₂.1
   exact (hm.elim (Set.disjoint_left.mp h₁.2 hp) (Set.disjoint_left.mp h₂.2 hp)).elim
 
-theorem reject (C : Choice D) (motion : MotionTest) : False := by
+theorem reject
+    [EdgeSegments.Cover] [FaceTest.Cover] [Orientation.Cover]
+    [Patch.Oblique.Certificate] [Patch.Triangle.Cover] [Transverse.Cover]
+    (C : Choice D) (motion : MotionTest) : False := by
   apply no_assignment true C.truth
   refine valid_append (D.valid_initial (fun _ => Iff.rfl) Iff.rfl (fun _ => Iff.rfl)) ?_
   refine valid_append (valid_append (valid_corners ?_ ?_ ?_) C.budget) C.opposite
@@ -113,7 +122,10 @@ theorem reject (C : Choice D) (motion : MotionTest) : False := by
 
 end Choice
 
-theorem Room.five_of_geometry (P : Room) (motion : MotionTest) : P.off.card = 5 := by
+theorem Room.five_of_geometry
+    [EdgeSegments.Cover] [FaceTest.Cover] [Orientation.Cover]
+    [Patch.Oblique.Certificate] [Patch.Triangle.Cover] [Transverse.Cover]
+    (P : Room) (motion : MotionTest) : P.off.card = 5 := by
   rcases P.off_five_or_six with hc | hc
   · exact hc
   obtain ⟨D⟩ := Diagram.exists_diagram P true hc

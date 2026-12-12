@@ -85,15 +85,13 @@ private theorem near_integer_height_bound :
     (mul_nonneg hJ (Real.rpow_nonneg hpos.le _)) hwidth hsub hi
   have hrow' := (le_add_of_nonneg_left (integral_nonneg fun x =>
     lineInclination_nonneg P.pinwheelCompletion Prod.fst x)).trans hrow
-  have hpow : B * B ^ (5 / 3 : ℝ) = B ^ (8 / 3 : ℝ) := by
-    rw [show (8 / 3 : ℝ) = 1 + 5 / 3 by norm_num, Real.rpow_add hpos, Real.rpow_one]
+  obtain ⟨hpow, hsq⟩ := compression_height_powers hB
   have hwgt : ∑ i, (P.tile i).chordWeight m ≤ L * J * B ^ (8 / 3 : ℝ) := calc
     _ ≤ _ := hweights
     _ ≤ (L * B) * (J * B ^ (5 / 3 : ℝ)) := mul_le_mul_of_nonneg_right
       (hrow'.trans (mul_le_mul_of_nonneg_left hEB hL.le)) (by positivity)
     _ = _ := by rw [← hpow]; ring
-  have htwo : E ^ 2 ≤ B ^ (8 / 3 : ℝ) := (pow_le_pow_left₀ hE hEB 2).trans
-    (by simpa using Real.rpow_le_rpow_of_exponent_le hB (by norm_num : (2 : ℝ) ≤ 8 / 3))
+  have htwo := (pow_le_pow_left₀ hE hEB 2).trans hsq
   have hone : E ≤ B ^ (8 / 3 : ℝ) := hEB.trans (Real.self_le_rpow_of_one_le hB (by norm_num))
   have hch := P.height_le_chordWeight_of_width ha.le hm
     (fun y => (P.sum_chordLength_le_width ha.le y).trans_lt hk)
@@ -121,11 +119,7 @@ theorem minimumRectWaste_below_integer_three_eighths :
     rw [max_eq_left hs.le, Real.one_rpow, mul_one] at h
     exact hm.not_ge h
   rw [max_eq_right he] at h
-  have hr := Real.rpow_le_rpow (Nat.cast_nonneg m) h (by norm_num : (0 : ℝ) ≤ 3 / 8)
-  rw [Real.mul_rpow hC.le (by positivity), ← Real.rpow_mul (zero_le_one.trans he),
-    show (8 / 3 : ℝ) * (3 / 8) = 1 by norm_num, Real.rpow_one] at hr
-  have hE : (C ^ (3 / 8 : ℝ))⁻¹ * (m : ℝ) ^ (3 / 8 : ℝ) ≤ P.waste :=
-    (inv_mul_le_iff₀ (Real.rpow_pos_of_pos hC _)).mpr hr
+  have hE := three_eighths_of_height_bound hC (zero_le_one.trans he) (Nat.cast_nonneg m) h
   simpa only [Packing.waste, Fintype.card_fin, minimumRectWaste] using hE
 
 /-- The same absolute constant works for every shortfall in `(0, 1/2]`. -/

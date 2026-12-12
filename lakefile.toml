@@ -25,3 +25,18 @@ name = "SquarePacking"
 name = "Sqpack"
 srcDir = "vendor/evand"
 leanOptions = { weak.linter.mathlibStandardSet = false }
+
+[[lean_exe]]
+name = "checkTwoFace"
+root = "CheckTwoFace"
+srcDir = "verification/external/two-face"
+
+[[lean_exe]]
+name = "checkSixFace"
+root = "CheckSixFace"
+srcDir = "verification/external/six-face"
+
+[[lean_exe]]
+name = "checkOblique"
+root = "CheckOblique"
+srcDir = "verification/external/oblique"

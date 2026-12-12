@@ -1,0 +1,62 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{squarepacking}[2026/12/12 Square Packing manuscripts]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{microtype,booktabs,xcolor}
+\RequirePackage[font=small,labelfont=bf,skip=5pt]{caption}
+\RequirePackage{fancyhdr,hyperref}
+
+\definecolor{ink}{HTML}{20334B}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{softblue}{HTML}{E9F1F7}
+\definecolor{gaporange}{HTML}{B66B2A}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,
+  urlcolor=flowgreen,pdfauthor={Hakan Karakuş}}
+% The optional short title is used only in running heads.
+\newcommand{\paperdetails}[3][]{%
+  \newcommand{\papertitle}{#2}%
+  \title{\bfseries\papertitle}%
+  \hypersetup{pdftitle={#2},pdfsubject={#3}}%
+  \if\relax\detokenize{#1}\relax
+    \fancyhead[R]{\small\papertitle}%
+  \else
+    \fancyhead[R]{\small #1}%
+  \fi}
+\author{Hakan Karakuş}
+\date{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
+\raggedbottom
+
+% Preserve the local theorem numbering of the long asymptotics manuscript.
+\newif\ifsp@sectionnumbers
+\DeclareOption{sectionnumbers}{\sp@sectionnumberstrue}
+\ProcessOptions\relax
+\ifsp@sectionnumbers
+  \newtheorem{theorem}{Theorem}[section]
+\else
+  \newtheorem{theorem}{Theorem}
+\fi
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\endinput

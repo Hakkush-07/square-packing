@@ -12,7 +12,12 @@ The small-centre case instead uses a four-point argument or a single chord.
 
 public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
+
+variable [FaceTest.Cover] [Orientation.Cover]
 
 /-- The face tile may contain an additional midpoint. -/
 theorem faceTest (q : UnitCube) (s : View) (v : Vertex) (i j : Direction) (hij : i ≠ j) :

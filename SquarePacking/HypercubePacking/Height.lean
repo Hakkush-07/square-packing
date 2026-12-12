@@ -2,6 +2,7 @@ module
 
 public import SquarePacking.HypercubePacking.Basic
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Heights and caps of an arbitrarily oriented hypercube -/
 
@@ -17,12 +18,6 @@ variable {d : ℕ}
 /-- The coordinates of the physical wall normal in the intrinsic orthonormal frame. -/
 def heightRow (q : UnitCube d) (i : Fin d) : Point d := q.frame (Pi.single i 1)
 
-theorem sum_sq_heightRow (q : UnitCube d) (i : Fin d) : ∑ j, q.heightRow i j ^ 2 = 1 := by
-  let e := EuclideanSpace.single i (1 : ℝ)
-  change ∑ j, ((q.orientation.symm e).ofLp j) ^ 2 = 1
-  rw [← EuclideanSpace.real_norm_sq_eq, q.orientation.symm.norm_map]
-  simp [e]
-
 /-- Dotting an intrinsic displacement with the normal gives its physical height. -/
 theorem height_displacement (q : UnitCube d) (i : Fin d) (u : Point d) :
     q.frame.symm u i = ∑ j, q.heightRow i j * u j := by
@@ -30,6 +25,43 @@ theorem height_displacement (q : UnitCube d) (i : Fin d) (u : Point d) :
     (WithLp.toLp 2 u) (EuclideanSpace.single i (1 : ℝ))
   rw [EuclideanSpace.inner_single_right, EuclideanSpace.inner_eq_star_dotProduct] at h
   simpa [frame, heightRow, EuclideanSpace.single, dotProduct, mul_comm] using h
+
+/-- The inverse expansion expresses intrinsic components in physical coordinates. -/
+theorem frame_apply_eq_sum (q : UnitCube d) (v : Point d) (j : Fin d) :
+    q.frame v j = ∑ i, q.heightRow i j * v i :=
+  (congrFun (LinearMap.toMatrix'_mulVec q.frame.toLinearMap v) j).symm
+
+theorem heightRows_inner (q : UnitCube d) (i k : Fin d) :
+    ∑ j, q.heightRow i j * q.heightRow k j = if i = k then 1 else 0 := by
+  rw [← height_displacement, heightRow, q.frame.symm_apply_apply]
+  simp [Pi.single_apply]
+
+theorem heightColumns_inner (q : UnitCube d) (j k : Fin d) :
+    ∑ i, q.heightRow i j * q.heightRow i k = if j = k then 1 else 0 := by
+  have h := q.frame_apply_eq_sum (q.frame.symm (Pi.single k 1)) j
+  rw [q.frame.apply_symm_apply] at h
+  simpa [height_displacement, Pi.single_apply, eq_comm] using h.symm
+
+theorem sum_sq_heightRow (q : UnitCube d) (i : Fin d) : ∑ j, q.heightRow i j ^ 2 = 1 := by
+  simpa [sq] using q.heightRows_inner i i
+
+theorem sum_sq_heightColumn (q : UnitCube d) (j : Fin d) : ∑ i, q.heightRow i j ^ 2 = 1 := by
+  simpa [sq] using q.heightColumns_inner j j
+
+theorem height_from_coord (q : UnitCube d) (i : Fin d) (p : Point d) :
+    p i - q.center i = ∑ k, q.heightRow i k * q.coord p k := by
+  have h := q.height_displacement i (q.coord p)
+  rwa [coord, q.frame.symm_apply_apply] at h
+
+theorem coord_add_smul (q : UnitCube d) (p v : Point d) (t : ℝ) :
+    q.coord (p + t • v) = q.coord p + t • q.frame v := by
+  rw [coord, show p + t • v - q.center = (p - q.center) + t • v by abel, map_add, map_smul]
+  rfl
+
+/-- The height of the center of the bottom facet corresponding to axis `j`,
+plus half its vertical width. It vanishes exactly at an aligned, seated facet. -/
+def wallHeight (q : UnitCube d) (i j : Fin d) : ℝ :=
+  q.center i + (∑ k, |q.heightRow i k|)/2 - |q.heightRow i j|
 
 /-- The cap above a specified height is the corresponding half-space of the
 standard unit cube in intrinsic coordinates. -/
@@ -43,15 +75,9 @@ theorem volume_height_mem (q : UnitCube d) (i : Fin d) {S : Set ℝ} (hS : Measu
   rw [← q.measurePreserving_coord.measure_preimage hm.nullMeasurableSet]
   congr 1
   ext p
-  have h := q.height_displacement i (q.coord p)
-  rw [coord, q.frame.symm_apply_apply] at h
-  have he : q.center i + ∑ j, q.heightRow i j * q.coord p j = p i := by
-    change p i - q.center i = _ at h
-    change q.center i + ∑ j, q.heightRow i j * q.frame (p - q.center) j = p i
-    linarith
   apply and_congr_right'
   change p i ∈ S ↔ q.center i + ∑ j, q.heightRow i j * q.coord p j ∈ S
-  rw [he]
+  rw [← q.height_from_coord, add_sub_cancel]
 
 /-- The minimum physical height is reached at the intrinsic vertex selected by
 the signs of the normal components. -/
@@ -72,8 +98,7 @@ theorem exists_lowest_vertex (q : UnitCube d) (i : Fin d) :
       Finset.sum_neg_distrib, ← Finset.sum_div]; ring
   refine ⟨p,hp,he,?_⟩
   intro y hy
-  have h := q.height_displacement i (q.coord y)
-  rw [coord, q.frame.symm_apply_apply] at h
+  have h := q.height_from_coord i y
   have hs := Finset.sum_le_sum (s := Finset.univ) fun j _ => show
       -(|q.heightRow i j|/2) ≤ q.heightRow i j * q.coord y j by
     have ht := mul_le_mul_of_nonneg_left (mem_closedTile.mp hy j) (abs_nonneg (q.heightRow i j))
@@ -81,7 +106,6 @@ theorem exists_lowest_vertex (q : UnitCube d) (i : Fin d) :
     rw [abs_mul] at ha
     linarith
   rw [Finset.sum_neg_distrib, ← Finset.sum_div] at hs
-  change y i - q.center i = ∑ j, q.heightRow i j * q.coord y j at h
   linarith
 
 /-- A cube centered within one unit of the floor has vertical extent at most two.

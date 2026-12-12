@@ -17,11 +17,6 @@ variable {m : ℕ}
 
 namespace UnitCube
 
-/-- The height of the center of the bottom facet corresponding to axis `j`,
-plus half its vertical width. It vanishes exactly at an aligned, seated facet. -/
-def wallHeight {d : ℕ} (q : UnitCube d) (i j : Fin d) : ℝ :=
-  q.center i + (∑ k, |q.heightRow i k|)/2 - |q.heightRow i j|
-
 theorem tendsto_wallHeight {d : ℕ} {α : Type*} {l : Filter α} {q : α → UnitCube d}
     {Q : UnitCube d} (hq : Tendsto (fun n => (q n).parameters) l (𝓝 Q.parameters)) (i j : Fin d) :
     Tendsto (fun n => (q n).wallHeight i j) l (𝓝 (Q.wallHeight i j)) := by

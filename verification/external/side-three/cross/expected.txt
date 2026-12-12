@@ -1,0 +1,9 @@
+signs -1 -1 -1: 182397 nodes
+signs -1 -1  1: 227853 nodes
+signs -1  1 -1: 244241 nodes
+signs -1  1  1: 380411 nodes
+signs  1 -1 -1: 759857 nodes
+signs  1 -1  1: 748227 nodes
+signs  1  1 -1: 538979 nodes
+signs  1  1  1: 1449647 nodes
+crossedge: passed 4531612 nodes, maximum depth 30

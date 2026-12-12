@@ -2,11 +2,14 @@ module
 
 public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Small
 public import SquarePacking.CubePacking.Seventeen.EdgeSegments.Large
-public import SquarePacking.CubePacking.Seventeen.Transverse
+public import SquarePacking.CubePacking.SideThree.Transverse
 
 /-! # A single shifted mark forces all three segments -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.EdgeSegments
 
 open TwentyTwo Transverse
@@ -35,7 +38,7 @@ theorem low (hq : q.closedTile ⊆ container 3) (hl : (light q).card = 1)
   obtain ⟨h, hz⟩ := Chart.disk_bounds o.pos o.zy hy.le ha hb
   exact ⟨hx, h, hy, hz, ha, hb⟩
 
-private theorem lines_small (hq : q.closedTile ⊆ container 3)
+private theorem lines_small [EdgeSegments.Cover] (hq : q.closedTile ⊆ container 3)
     (rep : represents q s (.inr (v, i))) (r : C.SplitRange)
     (hs : ¬Inside C.matrix (C.x - 3 / 5) (C.y - 1 / 2) (C.z - 3 / 5)) :
     Lines C.matrix C.x C.y C.z := by
@@ -64,7 +67,8 @@ private theorem lines_small (hq : q.closedTile ⊆ container 3)
     simpa only [sub_zero, show C.y - 1 / 2 - 1 / 10 = C.y - 3 / 5 by ring] using
       small h r.shift zero one ht
 
-theorem lines (hq : q.closedTile ⊆ container 3) (hl : (light q).card = 1)
+theorem lines [EdgeSegments.Cover] [Patch.Oblique.Certificate]
+    (hq : q.closedTile ⊆ container 3) (hl : (light q).card = 1)
     (rep : represents q s (.inr (v, i))) :
     C.p 2 = permute s i ∧ (C.v = cornerAt s v ∨ C.v = cornerAt s (other v i)) ∧
     Lines C.matrix C.x C.y C.z := by

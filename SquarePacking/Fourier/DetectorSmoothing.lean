@@ -259,20 +259,7 @@ theorem exists_smoothed_detector_lower :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℕ}
       (P : Packing ι a b) (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R → R / P.waste ≤ δ →
       T / P.waste ≤ slopeCutoffAngle →
-      let E := P.waste
-      let tile := P.gridCompletion
-      let r := K * (R / E)
-      ∃ (s : TransportDirection → ℝ)
-        (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d)),
-        (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧
-        let Z := fun p => ((F .horizontal).scaledPackingPhase .horizontal tile r (E ^ 2) p,
-          (F .vertical).scaledPackingPhase .vertical tile r (E ^ 2) p)
-        ∀ (M : ℕ) (Λ h : ℝ), 0 < M → 0 < Λ → T / E ≤ Λ → 0 ≤ h →
-          ∀ (κ : Measure Point) [IsProbabilityMeasure κ],
-          (∀ᵐ e ∂κ, |e.1| ≤ h ∧ |e.2| ≤ h) →
-          ENNReal.ofReal (P.smallAngleEnergy (T / E) / E ^ 2) ≤
-            (∫⁻ q, Fourier.smoothedPhaseDetector κ M Z q ∂P.cutoffPhaseMeasure Λ) +
-            ENNReal.ofReal (C * detectorLowerError E T R M h) := by
+      P.SmoothedDetectorLower P.gridCompletion C K T R := by
   obtain ⟨U, K, δ, hU, hK, hδ, lower⟩ := exists_unsmoothed_detector_lower.{u}
   obtain ⟨A, hA, trans⟩ := exists_packing_phase_translation.{u} K hK
   let C := U + 4 * A

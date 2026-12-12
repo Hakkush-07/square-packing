@@ -1,7 +1,7 @@
 module
 
 public import SquarePacking.CubePacking.Asymptotics.FaceContact
-public import SquarePacking.CubePacking.HorizontalSlices
+public import SquarePacking.CubePacking.Sections.HorizontalSlices
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
 /-! # Heights and exposed affine gaps in transverse sections

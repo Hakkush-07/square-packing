@@ -2,7 +2,7 @@ module
 
 public import SquarePacking.HypercubePacking.CommonBall.Columns
 public import SquarePacking.HypercubePacking.Deficiency
-public import SquarePacking.HypercubePacking.WallFrame
+public import SquarePacking.HypercubePacking.CenterCriterion
 import Mathlib.Tactic.Linarith
 
 /-! # A common ball for unit hypercubes in every dimension
@@ -29,17 +29,6 @@ namespace UnitCube
 
 variable (q : UnitCube d)
 
-private theorem row_orthogonal {i k : Fin d} (hik : i ≠ k) :
-    ∑ j, q.heightRow i j * q.heightRow k j = 0 := by
-  rw [← height_displacement, heightRow, q.frame.symm_apply_apply]
-  simp [hik]
-
-private theorem col_orthogonal {x y : Fin d} (hxy : x ≠ y) :
-    ∑ i, q.heightRow i x * q.heightRow i y = 0 := by
-  have h := q.frame_apply_eq_sum (q.frame.symm (Pi.single y 1)) x
-  rw [q.frame.apply_symm_apply] at h
-  simpa [height_displacement, Pi.single_apply, hxy, Ne.symm hxy] using h.symm
-
 /-- Flip each physical coordinate row so that column `x` is nonnegative. -/
 private def reflectedFrame (hq : q.closedTile ⊆ container d L) (hL : L ≤ 38 / 25)
     (x : Fin d) : CommonBall.Frame d where
@@ -53,17 +42,18 @@ private def reflectedFrame (hq : q.closedTile ⊆ container d L) (hL : L ≤ 38 
     calc
       _ = ∑ j, (q.inwardSign i x * q.inwardSign k x) * (q.heightRow i j * q.heightRow k j) :=
         sum_congr rfl fun j _ => by ring
-      _ = 0 := by rw [← mul_sum, q.row_orthogonal hik, mul_zero]
+      _ = 0 := by rw [← mul_sum, q.heightRows_inner, ite_eq_right hik, mul_zero]
   cols := by
     intro y z hyz
     calc
       _ = ∑ i, (q.inwardSign i x * q.inwardSign i x) * (q.heightRow i y * q.heightRow i z) :=
         sum_congr rfl fun i _ => by ring
-      _ = 0 := by simp only [q.inwardSign_sq, one_mul, q.col_orthogonal hyz]
+      _ = 0 := by
+        simp only [q.inwardSign_sq, one_mul]
+        rw [q.heightColumns_inner, ite_eq_right hyz]
   width i := by
     simp only [abs_mul, q.abs_inwardSign, one_mul]
-    obtain ⟨ha, hb⟩ := q.height_center_bounds hq i
-    linarith
+    exact (q.width_le_side hq i).trans hL
 
 /-- In intrinsic coordinates the container centre is at most `(L-1)/2` from
 the centre of any contained unit cube along each of its axes. -/
@@ -76,18 +66,7 @@ theorem abs_coord_container_center (hq : q.closedTile ⊆ container d L)
     exact abs_nonneg _
   have hs := (q.reflectedFrame hq hL j).slack hn hL
   simp only [reflectedFrame, inwardSign_mul_heightRow, abs_mul, abs_inwardSign, one_mul] at hs
-  rw [coord, frame_apply_eq_sum]
-  apply (Finset.abs_sum_le_sum_abs _ _).trans
-  calc
-    _ ≤ ∑ i, |q.heightRow i j| * (L - ∑ k, |q.heightRow i k|) / 2 := by
-      apply sum_le_sum
-      intro i _
-      rw [abs_mul, Pi.sub_apply, mul_div_assoc]
-      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-      obtain ⟨ha, hb⟩ := q.height_center_bounds hq i
-      rw [abs_le]
-      constructor <;> linarith
-    _ ≤ (L - 1) / 2 := by rw [← sum_div]; linarith
+  exact q.abs_coord_center_of_column hq j hs
 
 /-- Every allowed orientation contains the same closed Euclidean ball. -/
 theorem common_ball (hq : q.closedTile ⊆ container d L) (hL : L ≤ 38 / 25) :

@@ -6,7 +6,48 @@ permissions:
   contents: read
 
 jobs:
+  square-packing:
+    name: Square packing (${{ matrix.group }} certificates)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [finite, half, rectangles]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce the square and rectangle measures
+        run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
+
+  weighted-planes:
+    name: Weighted planes (external C++ check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce all five subdivisions
+        run: bash verification/external/weighted-planes/verify.sh
+
+  dimension-seven:
+    name: Two hypercubes (external C++ checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the allocation intervals and six starting simplices
+        run: bash verification/external/dimension-seven/verify.sh
+
+  side-three:
+    name: Side three (${{ matrix.group }} checks)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [motion, cross, assignment, propagation]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce the interval searches
+        run: bash verification/external/side-three/verify.sh "${{ matrix.group }}"
+
   verify:
+    name: Lean proofs and verifier inputs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -14,7 +55,37 @@ jobs:
         with:
           build: "true"
           use-mathlib-cache: "true"
+      - name: Check module coverage and proof dependencies
+        run: lean --run verification/Imports.lean
+      - name: Compare the finite bounds with the Lean and Python inputs
+        shell: bash
+        run: |
+          dir=verification/external/square-packing
+          python3 "$dir/verify.py" inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Check theorem axioms
         run: lake env lean verification/Axioms.lean
+      - name: Check public theorem statements and hypotheses
+        run: lake env lean verification/Signatures.lean
+      - name: Verify two-face orientation cover
+        run: bash verification/external/two-face/verify.sh
+      - name: Verify both six-face covers
+        run: bash verification/external/six-face/verify.sh
+      - name: Verify side-three subdivisions
+        run: bash verification/external/side-three-covers/verify.sh
+        env:
+          SQPACK_SKIP_BUILD: "1"
+      - name: Verify oblique polynomial certificates
+        run: bash verification/external/oblique/verify.sh
+      - name: Compare the weighted-plane input with the Lean definitions
+        shell: bash
+        run: |
+          dir=verification/external/weighted-planes
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare the dimension-seven inputs with the Lean definitions
+        shell: bash
+        run: |
+          dir=verification/external/dimension-seven
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Replay project modules through the Lean kernel
         run: lake env bash verification/replay.sh

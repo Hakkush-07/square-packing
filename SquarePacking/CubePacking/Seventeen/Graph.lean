@@ -1,39 +1,18 @@
 module
 
+public import SquarePacking.CubePacking.SideThree.Labels
 public import SquarePacking.CubePacking.Seventeen.Resolution
-public import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.Push
 
-/-! # The signed cube graph and its rule language
+/-! # The rule language for seventeen cubes
 
-Vertices use three sign bits in x, y, z order. A face fixes one sign. An edge
-deletes its variable bit and retains the other two. An oriented end is the
-pair (vertex, direction). -/
+Each atom describes an assignment on the labelled cube. The encoding
+turns each rule into a clause for the resolution checker.
+-/
 
 @[expose] public section
 
 namespace SquarePacking.CubePacking.Seventeen
-
-abbrev Vertex := Fin 8
-abbrev Direction := Fin 3
-abbrev Edge := Fin 12
-abbrev Face := Fin 6
-
-def other (v : Vertex) (i : Direction) : Vertex := Fin.ofNat 8 (v.val ^^^ 2 ^ i.val)
-
-def side (v : Vertex) (i : Direction) : Face :=
-  Fin.ofNat 6 (2 * i.val + v.val / 2 ^ i.val % 2)
-
-def edge (v : Vertex) (i : Direction) : Edge :=
-  let d := 2 ^ i.val
-  Fin.ofNat 12 (4 * i.val + v.val % d + d * (v.val / (2 * d)))
-
-def third (i j : Direction) : Direction := Fin.ofNat 3 (3 - i.val - j.val)
-
-theorem edge_other : ∀ v i, edge (other v i) i = edge v i := by decide +kernel
-
-theorem edges_distinct : ∀ v i w j, edge v i = edge w j ↔ i = j ∧ (v = w ∨ other v i = w) := by
-  decide +kernel
 
 /-- Atoms in the edge assignment argument. The last two locate the
 one possible extra light mark in the six-tile case. -/

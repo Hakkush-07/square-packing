@@ -193,21 +193,6 @@ end Packing
 
 universe u
 
-/-- Both predicted phases and their error bounds on a common good set. -/
-def Packing.SimultaneousPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
-    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) : Prop :=
-  let E := P.waste
-  let r := K * (R / E)
-  ∃ (s : TransportDirection → ℝ)
-    (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d)) (G : Set Point),
-    (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧ MeasurableSet G ∧
-    (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
-    ∀ d : TransportDirection,
-      (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
-        ‖d.phase tile (d.scaledSection (E ^ 2) p) -
-          (F d).scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-            ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E))
-
 /-- The Fejér detector tested against the unsmoothed phase predictions. -/
 def Packing.UnsmoothedDetectorLower {ι κ : Type*} [Fintype ι] {a b : ℝ}
     (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) : Prop :=
@@ -278,18 +263,7 @@ theorem exists_unsmoothed_detector_lower :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℕ}
       (P : Packing ι a b) (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R → R / P.waste ≤ δ →
       T / P.waste ≤ slopeCutoffAngle →
-      let E := P.waste
-      let tile := P.gridCompletion
-      let r := K * (R / E)
-      ∃ (s : TransportDirection → ℝ)
-        (F : (d : TransportDirection) → TransverseFlow (d.velocity tile r) (s d)),
-        (∀ d : TransportDirection, d.ExteriorSection tile (s d)) ∧
-        let Z := fun p => ((F .horizontal).scaledPackingPhase .horizontal tile r (E ^ 2) p,
-          (F .vertical).scaledPackingPhase .vertical tile r (E ^ 2) p)
-        ∀ (M : ℕ), 0 < M →
-          ENNReal.ofReal (P.smallAngleEnergy (T / E) / E ^ 2) ≤
-            (∫⁻ q, ENNReal.ofReal (Fourier.phaseDetector M Z q) ∂P.smallPhaseMeasure T) +
-            ENNReal.ofReal (C * (T / R + M * (R ^ 2 / E ^ 2 + T / E))) := by
+      P.UnsmoothedDetectorLower P.gridCompletion C K T R := by
   obtain ⟨U, K, δ, hU, hK, hδ, hp⟩ := exists_simultaneous_prediction.{u}
   obtain ⟨N, hN, hcoarse⟩ := exists_packing_angularEnergy_bound.{u}
   let C := 5 * U + 8 * Real.pi * N

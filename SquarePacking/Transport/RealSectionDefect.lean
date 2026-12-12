@@ -59,21 +59,16 @@ theorem exists_real_phaseDefect_section_bound :
   obtain ⟨t₀, F, H, _, hbad⟩ := flow _ tile hd _ (isCompact_Icc.prod isCompact_Icc)
     P.pinwheelCompletion_tilted d τ hτ ht₀
   let G := F.position y '' F.survivingLabels d tile τ
-  let ρ := phaseDriftDensity tile (K * τ)
-  let I (x : ℝ) := ∫⁻ s in Iic y, ρ (d.physical (F.sectionPath (F.label (x, y)) s))
-  have hmG : MeasurableSet G :=
-    (F.sectionEquiv y).toHomeomorph.toMeasurableEquiv.measurableSet_image.mpr
-      (F.measurableSet_survivingLabels ((d.contDiff_velocity tile hd _).of_le (by simp)) d tile τ)
   have hmT : MeasurableSet T :=
     measurableSet_Icc.inter (d.measurableSet_defectiveSection tile hd ..)
-  have mass : (∫⁻ x in G, I x) ≤ 4 * (ENNReal.ofReal E + ENNReal.ofReal Q) := by
-    have hρ := measurable_phaseDriftDensity tile hd (K * τ)
-    exact (H.occupation_surviving hd y hρ).trans (mul_le_mul_right
-      ((d.lintegral_sections_le ρ hρ y).trans_eq
-        (P.lintegral_phaseDriftDensity_pinwheel ha hb _)) _)
-  have atPoint (x : ℝ) (hx : x ∈ T ∩ G) :
-      ENNReal.ofReal (1 / 4 : ℝ) ≤ ENNReal.ofReal (2 * Real.pi) * I x := by
-    obtain ⟨⟨⟨hlo, hhi⟩, hdef⟩, l, hl, rfl⟩ := hx
+  have good : volume (T ∩ G) ≤ ENNReal.ofReal (32 * Real.pi * (E + Q)) := by
+    rw [show 32 * Real.pi = 2 * Real.pi * 4 / (1 / 4) by ring]
+    apply H.defective_width hd (by norm_num : (0 : ℝ) < 1 / 4) hE hQ
+      (P.lintegral_phaseDriftDensity_pinwheel ha hb _) hmT
+    · rw [show (1 / 4 + 1 / 4 : ℝ) = 1 / 2 by norm_num]
+      exact inter_subset_right
+    intro l hl hx
+    obtain ⟨⟨hlo, hhi⟩, _⟩ := hx
     have hm := disp _ tile hd _ (isCompact_Icc.prod isCompact_Icc) P.pinwheelCompletion_tilted
       hf d _ _ F l 0 y
     rw [hw, ENNReal.toReal_ofReal hE] at hm
@@ -82,27 +77,8 @@ theorem exists_real_phaseDefect_section_bound :
     have h := (phase H hd hK hτ (by linarith) hcut hl hy).1
     change ‖d.phase tile (F.sectionPath l y) - d.phase tile (F.position 0 l, 0)‖ₑ ≤ _ at h
     rw [d.pinwheel_phase_on_boundary P ha hb hin (Or.inl rfl), gridPhase_zero] at h
-    have hend : ENNReal.ofReal (1 / 2 : ℝ) ≤ ‖d.phase tile (F.sectionPath l y) - 1‖ₑ := by
-      rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal hdef
-    have both := hend.trans (h.trans (add_le_add
-      (min_le_left _ _ |>.trans (ENNReal.ofReal_le_ofReal err))
-      (mul_le_mul_right (lintegral_mono_set Ioc_subset_Iic_self) _)))
-    rw [show ENNReal.ofReal (1 / 2 : ℝ) = ENNReal.ofReal (1 / 4 : ℝ) +
-      ENNReal.ofReal (1 / 4 : ℝ) by rw [← ENNReal.ofReal_add] <;> norm_num] at both
-    simpa only [I, F.label_position] using ENNReal.le_of_add_le_add_left ENNReal.ofReal_ne_top both
-  have good : volume (T ∩ G) ≤ ENNReal.ofReal (32 * Real.pi * (E + Q)) := by
-    have h : volume (T ∩ G) * ENNReal.ofReal (1 / 4 : ℝ) ≤
-        ENNReal.ofReal (2 * Real.pi) * (4 * (ENNReal.ofReal E + ENNReal.ofReal Q)) := calc
-      _ = ∫⁻ _x in T ∩ G, ENNReal.ofReal (1 / 4 : ℝ) := by simp [mul_comm]
-      _ ≤ ∫⁻ x in T ∩ G, ENNReal.ofReal (2 * Real.pi) * I x :=
-        setLIntegral_mono' (hmT.inter hmG) atPoint
-      _ ≤ ∫⁻ x in G, ENNReal.ofReal (2 * Real.pi) * I x := lintegral_mono_set inter_subset_right
-      _ ≤ _ := by rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]; exact mul_le_mul_right mass _
-    rw [show 32 * Real.pi * (E + Q) = (2 * Real.pi * (4 * (E + Q))) / (1/4) by ring,
-      ENNReal.ofReal_div_of_pos (by norm_num), ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * Real.pi),
-      ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4), ENNReal.ofReal_add hE hQ]
-    apply (ENNReal.le_div_iff_mul_le (Or.inl (by norm_num)) (Or.inl ENNReal.ofReal_ne_top)).mpr
-    simpa using h
+    exact h.trans (add_le_add ((min_le_left ..).trans (ENNReal.ofReal_le_ofReal err))
+      (mul_le_mul_right (lintegral_mono_set Ioc_subset_Iic_self) _))
   have bad : volume Gᶜ ≤ ENNReal.ofReal (B.toReal * (E / τ)) := by
     rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hB,
       ENNReal.ofReal_div_of_pos hτ]

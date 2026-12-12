@@ -15,35 +15,10 @@ open Set MeasureTheory
 
 namespace SquarePacking.Fourier
 
-def sideMean (m : ℤ) (a : ℝ) : ℂ := integerPrimitive m a / (a : ℂ)
-
-def sidePrimitive (m : ℤ) (a x : ℝ) : ℂ := integerPrimitive m x - (x : ℂ) * sideMean m a
-
-@[simp] theorem sideMean_natCast {m : ℤ} (hm : m ≠ 0) (a : ℕ) : sideMean m a = 0 := by
-  rw [sideMean, show integerPrimitive m (a : ℝ) = 0 from integerPrimitive_int hm (a : ℤ), zero_div]
-
 theorem norm_sideMean_le {m : ℤ} (hm : m ≠ 0) {a : ℝ} (ha : 0 < a) :
     ‖sideMean m a‖ ≤ 1 / (|(m : ℝ)| * a) := by
   rw [sideMean, norm_div, Complex.norm_real, Real.norm_of_nonneg ha.le, ← div_div]
   exact div_le_div_of_nonneg_right (norm_integerPrimitive_le hm _) ha.le
-
-theorem hasDerivAt_sidePrimitive (m : ℤ) (a x : ℝ) :
-    HasDerivAt (sidePrimitive m a) (mode m x - sideMean m a) x := by
-  change HasDerivAt (fun t : ℝ => integerPrimitive m t - (t : ℂ) * sideMean m a) _ x
-  simpa only [Pi.sub_def, Complex.ofRealCLM_apply, Complex.ofReal_one, one_mul] using
-    (hasDerivAt_integerPrimitive m x).sub
-    ((Complex.ofRealCLM.hasDerivAt (x := x)).mul_const (sideMean m a))
-
-theorem continuous_sidePrimitive (m : ℤ) (a : ℝ) : Continuous (sidePrimitive m a) :=
-  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_sidePrimitive m a x).continuousAt
-
-@[simp] theorem sidePrimitive_zero (m : ℤ) (a : ℝ) : sidePrimitive m a 0 = 0 := by
-  simp [sidePrimitive, integerPrimitive]
-
-@[simp] theorem sidePrimitive_end (m : ℤ) {a : ℝ} (ha : 0 < a) : sidePrimitive m a a = 0 := by
-  unfold sidePrimitive sideMean
-  field_simp [Complex.ofReal_ne_zero.mpr ha.ne']
-  simp
 
 theorem norm_sidePrimitive_le {m : ℤ} (hm : m ≠ 0) {a x : ℝ} (ha : 0 < a)
     (hx : x ∈ Icc 0 a) : ‖sidePrimitive m a x‖ ≤ 2 / |(m : ℝ)| := by
@@ -53,52 +28,6 @@ theorem norm_sidePrimitive_le {m : ℤ} (hm : m ≠ 0) {a x : ℝ} (ha : 0 < a)
     _ ≤ 1 / |(m : ℝ)| + a * (1 / (|(m : ℝ)| * a)) := add_le_add (norm_integerPrimitive_le hm _)
       (mul_le_mul hx.2 (norm_sideMean_le hm ha) (norm_nonneg _) ha.le)
     _ = _ := by field_simp; norm_num
-
-private theorem real_ibp_y (a : ℝ) {b : ℝ} (hb : 0 < b) (n : ℤ) {F G : Point → ℂ}
-    (cf : Continuous F) (cg : Continuous G)
-    (hd : ∀ x y, HasDerivAt (fun t => F (x, t)) (G (x, y)) y) :
-    (∫ p in rect a b, F p * mode n p.2) =
-      sideMean n b * (∫ p in rect a b, F p) -
-        ∫ p in rect a b, G p * sidePrimitive n b p.2 := by
-  let Q := sidePrimitive n b
-  let c := sideMean n b
-  have cQ := continuous_sidePrimitive n b
-  have ci {f : Point → ℂ} (h : Continuous f) : IntegrableOn f (rect a b) :=
-    h.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
-  have ibp : (∫ p in rect a b, F p * (mode n p.2 - c)) =
-      -(∫ p in rect a b, G p * Q p.2) := by
-    rw [Measure.volume_eq_prod, rect,
-      setIntegral_prod (fun p : Point => F p * (mode n p.2 - c)) (ci (cf.mul
-      (((continuous_mode n).comp continuous_snd).sub continuous_const))),
-      setIntegral_prod (fun p : Point => G p * Q p.2) (ci (cg.mul (cQ.comp continuous_snd))),
-      ← integral_neg]
-    apply integral_congr_ae (ae_of_all _ fun x => ?_)
-    rw [integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc,
-      ← intervalIntegral.integral_of_le hb.le, ← intervalIntegral.integral_of_le hb.le]
-    have h := intervalIntegral.integral_mul_deriv_eq_deriv_mul (a := 0) (b := b)
-      (fun t _ => hd x t) (fun t _ => hasDerivAt_sidePrimitive n b t)
-      ((cg.comp (continuous_const.prodMk continuous_id)).intervalIntegrable ..)
-      (((continuous_mode n).sub continuous_const).intervalIntegrable ..)
-    simpa only [Q, c, sidePrimitive_end n hb, sidePrimitive_zero, mul_zero, sub_zero, zero_sub]
-      using h
-  simp only [mul_sub] at ibp
-  rw [integral_sub (f := fun p : Point => F p * mode n p.2)
-    (ci (cf.mul ((continuous_mode n).comp continuous_snd))) (ci (cf.mul_const c)),
-    integral_mul_const] at ibp
-  change _ = c * (∫ p in rect a b, F p) - ∫ p in rect a b, G p * Q p.2
-  linear_combination ibp
-
-private theorem real_ibp_x {a : ℝ} (ha : 0 < a) (b : ℝ) (m : ℤ) {F G : Point → ℂ}
-    (cf : Continuous F) (cg : Continuous G)
-    (hd : ∀ x y, HasDerivAt (fun t => F (t, y)) (G (x, y)) x) :
-    (∫ p in rect a b, F p * mode m p.1) =
-      sideMean m a * (∫ p in rect a b, F p) -
-        ∫ p in rect a b, G p * sidePrimitive m a p.1 := by
-  have swap (g : Point → ℂ) : (∫ p in rect b a, g p.swap) = ∫ p in rect a b, g p := by
-    rw [Measure.volume_eq_prod]; exact setIntegral_prod_swap _ _ _
-  rw [← swap (fun p => F p * mode m p.1), ← swap F,
-    ← swap (fun p => G p * sidePrimitive m a p.1)]
-  exact real_ibp_y b ha m (cf.comp continuous_swap) (cg.comp continuous_swap) fun x y => hd y x
 
 /-- The background on the original real rectangle has only area terms. The
 two side means exhibit the exact additional terms at fractional endpoints. -/
@@ -114,55 +43,8 @@ theorem real_rectangle_background_identity {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
       I (fun p => X C p * ψ p * mode n p.2 * P p) -
       sideMean n b * I (fun p => P p * C p * X ψ p) +
       sideMean m a * (sideMean n b * I (fun p => C p * ψ p) -
-        I (fun p => (Y C p * ψ p + C p * Y ψ p) * Q p)) := by
-  intro X Y P Q I
-  have cP : Continuous P := (continuous_sidePrimitive m a).comp continuous_fst
-  have cn := (continuous_mode n).comp (continuous_snd (X := ℝ))
-  have cx : ContDiff ℝ 1 (X ψ) :=
-    (hs.fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
-  have cy : ContDiff ℝ 1 (Y ψ) :=
-    (hs.fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
-  have cxy : Continuous (Y (X ψ)) := (cx.continuous_fderiv one_ne_zero).clm_apply continuous_const
-  have ccx : Continuous (X C) := (hc.continuous_fderiv one_ne_zero).clm_apply continuous_const
-  have ccy : Continuous (Y C) := (hc.continuous_fderiv one_ne_zero).clm_apply continuous_const
-  have h₁ := real_ibp_x ha b m (F := fun p => C p * ψ p * mode n p.2)
-    (G := fun p => (X C p * ψ p + C p * X ψ p) * mode n p.2)
-    ((hc.continuous.mul hs.continuous).mul cn)
-    (((ccx.mul hs.continuous).add (hc.continuous.mul cx.continuous)).mul cn)
-    (fun x y => ((hasDerivAt_first hc.differentiable_one x y).mul
-      (hasDerivAt_first (hs.differentiable (by norm_num)) x y)).mul_const (mode n y))
-  have h₂ := real_ibp_y a hb n (F := fun p => P p * C p * X ψ p)
-    (G := fun p => P p * (Y C p * X ψ p + C p * Y (X ψ) p))
-    ((cP.mul hc.continuous).mul cx.continuous)
-    (cP.mul ((ccy.mul cx.continuous).add (hc.continuous.mul cxy)))
-    (fun x y => by
-      have h := ((hasDerivAt_second hc.differentiable_one x y).mul
-        (hasDerivAt_second cx.differentiable_one x y)).const_mul (P (x, y))
-      simpa only [P, Pi.mul_apply, mul_assoc] using h)
-  have h₃ := real_ibp_y a hb n (F := fun p => C p * ψ p)
-    (G := fun p => Y C p * ψ p + C p * Y ψ p) (hc.continuous.mul hs.continuous)
-    ((ccy.mul hs.continuous).add (hc.continuous.mul cy.continuous))
-    (fun x y => (hasDerivAt_second hc.differentiable_one x y).mul
-      (hasDerivAt_second (hs.differentiable (by norm_num)) x y))
-  let A (p : Point) := X C p * ψ p * mode n p.2 * P p
-  let B (p : Point) := P p * C p * X ψ p * mode n p.2
-  have add : I (fun p => (X C p * ψ p + C p * X ψ p) * mode n p.2 * P p) = I A + I B := by
-    have h (p : Point) : (X C p * ψ p + C p * X ψ p) * mode n p.2 * P p = A p + B p := by
-      dsimp only [A, B]; ring
-    simp_rw [h]
-    exact integral_add ((((ccx.mul hs.continuous).mul cn).mul cP).continuousOn.integrableOn_compact
-      (isCompact_Icc.prod isCompact_Icc)) ((((cP.mul hc.continuous).mul cx.continuous).mul cn
-        ).continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc))
-  change I (fun p => C p * ψ p * mode n p.2 * mode m p.1) = sideMean m a *
-    I (fun p => C p * ψ p * mode n p.2) - I (fun p =>
-      (X C p * ψ p + C p * X ψ p) * mode n p.2 * P p) at h₁
-  change I B = sideMean n b * I (fun p => P p * C p * X ψ p) -
-    I (fun p => P p * (Y C p * X ψ p + C p * Y (X ψ) p) * Q p) at h₂
-  change I (fun p => C p * ψ p * mode n p.2) = sideMean n b * I (fun p => C p * ψ p) -
-    I (fun p => (Y C p * ψ p + C p * Y ψ p) * Q p) at h₃
-  rw [h₁, add, h₂, h₃]
-  dsimp only [A]
-  ring
+        I (fun p => (Y C p * ψ p + C p * Y ψ p) * Q p)) :=
+  rectangle_background_identity_with_means ha.le hb.le m n hc hs
 
 /-- Quantitative control of the additional area terms at fractional endpoints.
 Only the average of each first derivative across the perpendicular side appears.

@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.FiveBudget
 
 @[expose] public section
 noncomputable section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Atom Finset
@@ -18,7 +21,8 @@ structure RoleGeometry : Prop where
     pointsTo s v i q ∨ pointsTo s (other v i) i q ∨
       ∃ j, j ≠ i ∧ takesFace s (edge v i) (side v j) q
 
-private theorem adjacent_of_no_shift (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
+private theorem adjacent_of_no_shift [Orientation.Cover]
+    (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
     (hq : q.closedTile ⊆ container 3) (hm : mids q = {edgeAt s (edge v i)})
     (hl : (light q).card ≤ 2) (hw : ∀ w j, shifted w j ∉ q.closedTile) :
     ∃ j, j ≠ i ∧ onFace q (faceAt s (side v j)) := by
@@ -38,7 +42,7 @@ private theorem adjacent_of_no_shift (q : UnitCube) (s : View) (v : Vertex) (i :
 
 /-- If the two light marks are both face centres, at least one is incident
 to the unique edge midpoint. -/
-theorem adjacent (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
+theorem adjacent [Orientation.Cover] (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
     (hq : q.closedTile ⊆ container 3) (hm : mids q = {edgeAt s (edge v i)})
     (hf : several s q) (hl : (light q).card = 2) :
     ∃ j, j ≠ i ∧ onFace q (faceAt s (side v j)) := by
@@ -55,7 +59,8 @@ theorem adjacent (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
 
 /-- With no shifted mark, the only face centre gives a valid assignment,
 including the two short-segment tests on the face. -/
-theorem takesFace_of_no_shift (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
+theorem takesFace_of_no_shift [FaceTest.Cover] [Orientation.Cover]
+    (q : UnitCube) (s : View) (v : Vertex) (i : Direction)
     (hq : q.closedTile ⊆ container 3) (hm : mids q = {edgeAt s (edge v i)})
     (hs : ¬ several s q) (hw : ∀ w j, shifted w j ∉ q.closedTile) :
     ∃ j, j ≠ i ∧ takesFace s (edge v i) (side v j) q := by
@@ -92,7 +97,7 @@ namespace Owners
 
 variable {P : Room} {D : Diagram P false} (O : Owners D)
 
-theorem valid_exceptional : Valid O.truth exceptional := by
+theorem valid_exceptional [Orientation.Cover] : Valid O.truth exceptional := by
   unfold exceptional
   refine valid_append (valid_append ?_ ?_) ?_
   · apply valid_unique (by decide +kernel)
@@ -127,7 +132,8 @@ theorem valid_exceptional : Valid O.truth exceptional := by
       exact ⟨owns e b, List.mem_map.mpr ⟨b, by simp [faces, Ne.symm hab], rfl⟩, hb⟩
     · exact ⟨owns e a, List.mem_map.mpr ⟨a, by simp [faces, he], rfl⟩, ha⟩
 
-private theorem classify (G : RoleGeometry) (v : Vertex) (i : Direction) :
+private theorem classify [FaceTest.Cover] [Orientation.Cover]
+    (G : RoleGeometry) (v : Vertex) (i : Direction) :
     let e := edge v i
     let u := other v i
     O.aims v i ∨ O.aims u i ∨ O.complete v i ∨ O.complete u i ∨ O.two e ∨
@@ -158,7 +164,8 @@ private theorem classify (G : RoleGeometry) (v : Vertex) (i : Direction) :
   have ha := takesFace_of_no_shift _ D.view v i (P.inside _) (O.only _) hs hw
   exact .inr (.inr (.inr (.inr (.inr ha))))
 
-theorem valid_roles (G : RoleGeometry) : Valid O.truth roles := by
+theorem valid_roles [FaceTest.Cover] [Orientation.Cover]
+    (G : RoleGeometry) : Valid O.truth roles := by
   apply valid_flat
   rintro ⟨v, i⟩ _
   dsimp only

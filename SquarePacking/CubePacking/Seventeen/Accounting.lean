@@ -7,6 +7,9 @@ public import SquarePacking.CubePacking.Seventeen.Slots
 @[expose] public section
 noncomputable section
 
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen
 
 open Finset Atom
@@ -91,15 +94,15 @@ theorem sum_two (f : Tile → ℕ) {t u : Tile} (h : t ≠ u) :
   have he := sum_le_sum_of_subset (f := f) (subset_univ ({t, u} : Finset Tile))
   simpa [h] using he
 
-theorem six_extra (hc : P.off.card = 6) : ∑ t, P.excess t ≤ 1 := by
+theorem six_extra [Orientation.Cover] (hc : P.off.card = 6) : ∑ t, P.excess t ≤ 1 := by
   have := P.accounts.1
   omega
 
-theorem five_extra (hc : P.off.card = 5) : ∑ t, P.excess t ≤ 3 := by
+theorem five_extra [Orientation.Cover] (hc : P.off.card = 5) : ∑ t, P.excess t ≤ 3 := by
   have := P.accounts.1
   omega
 
-theorem owner_unique (hc : P.off.card = 5) (t : Tile) {e d : Edge}
+theorem owner_unique [Orientation.Cover] (hc : P.off.card = 5) (t : Tile) {e d : Edge}
     (he : e ∈ mids (P.tile t)) (hd : d ∈ mids (P.tile t)) : e = d := by
   have h₁ := single_le_sum (f := P.extraMid) (fun _ _ => Nat.zero_le _) (mem_univ t)
   obtain ⟨_, h₂, h₃⟩ := P.accounts
@@ -108,7 +111,7 @@ theorem owner_unique (hc : P.off.card = 5) (t : Tile) {e d : Edge}
 
 /-- With five off-edge tiles there are twelve distinct edge owners.
 This is a consequence of disjointness and the count alone. -/
-theorem twelve_owners (hc : P.off.card = 5) :
+theorem twelve_owners [Orientation.Cover] (hc : P.off.card = 5) :
     ∃ f : Edge → Tile, Function.Injective f ∧ ∀ e, e ∈ mids (P.tile (f e)) := by
   have hq : (univ.biUnion fun t => mids (P.tile t)) = (univ : Finset Edge) := by
     apply eq_of_subset_of_card_le (subset_univ _)

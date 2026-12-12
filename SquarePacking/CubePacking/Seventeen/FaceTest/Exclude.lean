@@ -48,15 +48,8 @@ theorem exclude {d : Branch} {u y : ℝ} (hu : u ∈ Set.Icc (0 : ℝ) (2 / 5))
     (cert : ∃ t, check d t root) (hf : 0 < far r d u y)
     (hs : d.base = false → 0 < near r d u y) : False := by
   obtain ⟨t, ht⟩ := cert
-  obtain ⟨a, ha, _, hA, hB⟩ := r.ab.parameter
-  obtain ⟨b, hb, _, hU, hW⟩ := r.uw.parameter
-  obtain ⟨g, hg, _, hc', hs'⟩ := r.cs.parameter
-  have rootmem : root.has a b g := by
-    have hit {x : ℝ} (h : x ∈ Set.Icc (0 : ℝ) 1) : Range.Contains ⟨0, scale⟩ x := by
-      norm_num [Range.Contains, scale]
-      constructor <;> linarith [h.1, h.2]
-    exact ⟨hit ha, hit hb, hit hg⟩
-  obtain ⟨m, hp, he⟩ := sound t ht rootmem ⟨hA, hB, hU, hW, hc', hs'⟩
+  obtain ⟨a, b, g, rootmem, angles⟩ := r.exists_angles
+  obtain ⟨m, hp, he⟩ := sound t ht rootmem angles
     (u := 500 * u) (y := 500 * y) (by constructor <;> linarith [hu.1,hu.2])
     (by constructor <;> linarith [hy.1,hy.2])
   change eval (form d m r.first r.second ⟨r.c,r.s,r.c*r.s,1⟩) _ _ _ ≤ _ at he

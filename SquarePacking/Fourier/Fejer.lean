@@ -22,6 +22,11 @@ def fejerCoeff (M : ℕ) (j : ℤ) : ℝ := ((M - j.natAbs : ℕ) : ℝ) / (M : 
 
 def frequencies (M : ℕ) := Finset.Ioo (-(M : ℤ)) (M : ℤ)
 
+theorem abs_le_of_mem_frequencies {j : ℤ} {M : ℕ} (h : j ∈ frequencies M) :
+    |(j : ℝ)| ≤ M := by
+  obtain ⟨hl, hu⟩ := Finset.mem_Ioo.mp h
+  exact abs_le.mpr ⟨by exact_mod_cast hl.le, by exact_mod_cast hu.le⟩
+
 private def difference {M : ℕ} (p : Fin M × Fin M) : ℤ := (p.1.val : ℤ) - p.2.val
 
 private def fiberEquiv (M : ℕ) (n : ℤ) :

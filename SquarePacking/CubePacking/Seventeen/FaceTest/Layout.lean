@@ -6,6 +6,9 @@ public import SquarePacking.CubePacking.Seventeen.EdgeSegments
 /-! # Locating the unique light mark and choosing axes in its face -/
 
 @[expose] public section
+-- These external cover assumptions have no global instances.
+set_option linter.concreteInstances false
+
 namespace SquarePacking.CubePacking.Seventeen.FaceTest
 
 open TwentyTwo Transverse
@@ -45,7 +48,7 @@ theorem no_shift (hl : (light q).card = 1) {f : Face} (hf : onFace q f)
     (.inl f) (mem_light.mpr hf)
   cases he
 
-theorem layout (go : ∀ {R : Mat}, IsFrame R → ∀ l, Good R l)
+theorem layout [Orientation.Cover] (go : ∀ {R : Mat}, IsFrame R → ∀ l, Good R l)
     (hq : q.closedTile ⊆ container 3) (hl : (light q).card = 1)
     {f : Face} (hf : onFace q f) (ma : ∀ u a, f = side u a → a = k)
     (hki : k ≠ i) (hij : i ≠ j) (hjk : j ≠ k) :

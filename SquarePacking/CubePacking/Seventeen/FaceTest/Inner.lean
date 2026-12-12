@@ -1,6 +1,6 @@
 module
 
-public import SquarePacking.CubePacking.Seventeen.Transverse.Chord
+public import SquarePacking.CubePacking.SideThree.Transverse.Chord
 
 /-! # The small-centre inequalities for a face tile -/
 

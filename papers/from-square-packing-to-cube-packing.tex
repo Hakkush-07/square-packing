@@ -1,80 +1,50 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype,booktabs,xcolor,tikz}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
 \usepackage{float,placeins}
-\usepackage{fancyhdr,hyperref}
+\usepackage{squarepacking}
+\paperdetails{From square packing to cube packing}
+  {Deletion thresholds from two opposite faces and from all six faces}
 
-\definecolor{ink}{HTML}{20334B}
-\definecolor{flowgreen}{HTML}{26766B}
-\definecolor{softblue}{HTML}{E9F1F7}
-\definecolor{gaporange}{HTML}{B66B2A}
-\newcommand{\papertitle}{From square packing to cube packing}
-\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
-  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
-  pdfsubject={A finite transfer inequality for deletion thresholds in cube packing}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Hakan Karakuş}
-\fancyhead[R]{\small\papertitle}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.2pt}
-\setlength{\headheight}{14pt}
-\setlength{\parskip}{2pt plus .5pt}
-\setlength{\parindent}{1em}
-\setlength{\emergencystretch}{1.5em}
-\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
-\setlength{\intextsep}{11pt plus 3pt minus 3pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}
-\raggedbottom
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\area}{\operatorname{area}}
 \newcommand{\cdel}[1]{c^{*}_{#1}}
 \newcommand{\Score}{\mathcal S}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
-\title{\bfseries\papertitle}
-\author{Hakan Karakuş}
-\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-How many unit cubes can we remove from a \(k\times k\times k\) grid while
-the remaining cubes still require side length \(k\), even after arbitrary
-rotations? Write \(\cdel{3}(k)\) for this number and \(\cdel{2}(k)\) for
-its planar analogue. We prove
-\(\cdel{3}(k)\ge\lfloor(2\cdel{2}(k)+3)/3\rfloor\) for every integer
-\(k\ge2\). The planar deletion bound consequently gives
-\(\cdel{3}(k)=\Omega(k^{3/8})\). The proof cuts the packing near two
-opposite walls. A boundary cube either contributes a unit square to the
-cut or contributes at least \(5/6\) to a measure built from volume and
-section area. Counting these two possibilities transfers the planar bound.
-The two counting-plane estimates follow from a tail bound for two uniform variables.
-The cap estimate and the square-or-score dichotomy use exact interval arithmetic. The transfer inequality
-and its asymptotic consequence are formalized in Lean.
+How many tiles can we remove from an integer grid while the remaining
+tiles still require the original side length? Let \(\cdel{d}(k)\) be this
+number for unit \(d\)-cubes in a box of side \(k\), allowing arbitrary
+rotations. We compare the thresholds in dimensions two and three.
+For integers \(k\ge2\), write \(c_i=\cdel{i}(k)\). We prove
+\[
+  c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor,
+  \qquad
+  c_3+1>\frac{39}{28}(c_2+1)-\frac{4913}{2000}.
+\]
+In particular, if deleting \(j\ge2\) squares from the planar grid
+still requires side \(k\), then deleting \(j+1\) cubes from the cubic
+grid still requires side \(k\).
+We first count sections near two opposite faces. To use all six faces,
+we bound the volume near each wall by a combination of section area
+and the number of unit squares that can be extracted. The only regions
+where three wall layers overlap are the eight corners. Two choices of
+layer depth give the two finite inequalities.
+Lean proves the reductions to finite orientation tests.
+Standalone programs evaluate the tests with exact arithmetic.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Remove three cubes from the \(3\times3\times3\) grid. The remaining
-\(24\) have less volume than a cube of side \(2.9\). Can they be
-rearranged inside \emph{any} cube of side less than three? Six unit
-squares already require side three in the plane, by a theorem of Kearney
-and Shiu \cite[Theorem~1]{KearneyShiu}. We will deduce from this planar
-fact that the minimum side for the \(24\) cubes is exactly three.
+Remove four cubes from the \(3\times3\times3\) grid. The remaining
+\(23\) have less volume than a cube of side \(2.9\). Can they be
+rearranged inside \emph{any} cube of side less than three? We will
+deduce that they cannot, using the fact that six unit squares in the
+plane already require side three \cite[Theorem~1]{KearneyShiu}.
 
 Let \(s_d(n)\) be the infimum of the side lengths of \(d\)-dimensional
 cubes containing \(n\) unit \(d\)-cubes with disjoint interiors. Each
@@ -88,19 +58,45 @@ The integer grid and the volume bound give \(s_d(k^d)=k\).
 By monotonicity, \(\cdel{d}(k)+1\) is the first number of deletions
 that permits a strictly smaller container.
 
-\begin{theorem}[Transfer of the deletion threshold]\label{thm:transfer}
-For every integer \(k\ge2\),
+\begin{theorem}[Six-face transfer]\label{thm:six}
+For every integer \(k\ge2\), write \(c_i=\cdel{i}(k)\) for \(i=2,3\).
+Then
 \[
-  \boxed{\displaystyle
-  \cdel{3}(k)\ \ge\ \left\lfloor\frac{2\cdel{2}(k)+3}{3}\right\rfloor.}
+  \boxed{\displaystyle c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor}
+  \qquad\text{and}\qquad
+  c_3+1>\frac{39}{28}(c_2+1)-\frac{4913}{2000}.
+\]
+Consequently, for \(2\le j\le k^2\),
+\[
+   s_2(k^2-j)=k \quad\Longrightarrow\quad s_3(k^3-j-1)=k .
 \]
 \end{theorem}
 
-For \(k=3\), the planar equality \(s_2(6)=3\) gives
-\(\cdel{2}(3)\ge3\), hence \(\cdel{3}(3)\ge3\) and \(s_3(24)=3\).
+The first estimate can give a stronger conclusion for small counts.
+For example, \(s_2(6)=3\) gives \(\cdel{2}(3)\ge3\) and hence
+\(\cdel{3}(3)\ge\lfloor269/62\rfloor=4\), so \(s_3(23)=3\).
+This illustrates the transfer. A separate
+\href{\repo/blob/main/results/finite-cube-packing.md}{computer-assisted argument}
+uses weighted points and local geometry to reach \(s_3(17)=3\).
+The second estimate gives the larger coefficient for large \(k\).
+We prove both estimates in Section~\ref{sec:six}.
+
+We begin with a different way to count, using just two opposite walls.
+Its local estimate also controls waste at real side lengths, where
+one may use a single wall.
+
+\begin{theorem}[Two-face transfer]\label{thm:transfer}
+For every integer \(k\ge2\),
+\[
+  \cdel{3}(k)\ge\left\lfloor\frac{2\cdel{2}(k)+3}{3}\right\rfloor .
+\]
+\end{theorem}
+
+This bound alone gives \(s_3(24)=3\) from the same planar equality.
 Hosono gives a covering-measure proof of \(s_3(25)=s_3(26)=3\)
-\cite{Hosono}. At large \(k\), the same transfer applies to the planar
-lower bound \(\cdel{2}(k)=\Omega(k^{3/8})\) established in \cite{Shrinking}.
+\cite{Hosono}. For large \(k\), even the two-face transfer suffices
+to carry over the planar bound \(\cdel{2}(k)=\Omega(k^{3/8})\)
+established in \cite{Shrinking}.
 
 \begin{corollary}\label{cor:growth}
 We have \(\cdel{3}(k)=\Omega(k^{3/8})\). In particular, for every fixed
@@ -129,8 +125,9 @@ of area \(3\sqrt3/4>1\) that contains no unit square
 One plane supplies the squares to be counted. The other measures
 how much of each cube reaches into the interior. Section~\ref{sec:count}
 derives the transfer from these two measurements. Sections~\ref{sec:sections}
-and~\ref{sec:square} prove the single-cube estimates, and
-Appendix~\ref{app:cert} specifies the finite checks they use.
+and~\ref{sec:square} prove the single-cube estimates.
+Section~\ref{sec:six} uses the same section geometry at all six walls.
+Appendix~\ref{app:dichotomy} specifies the finite check for the two-face argument.
 
 \section{Counting near two opposite walls}\label{sec:count}
 
@@ -295,10 +292,7 @@ For every sorted unit normal, the horizontal section area satisfies
  A(x)&\ge1
     &&\text{if } H-\tfrac18\le x\le\tfrac78, \label{eq:one}\\
  A(x)&\ge\tfrac23
-    &&\text{if } h-1\le x\le1, \label{eq:two}\\
- A(H-s)&\ge\frac{3}{3+8s}
-    &&\text{if } \tfrac18\le s\le\tfrac38,\quad H-s\ge\tfrac12.
-       \label{eq:caparea}
+    &&\text{if } h-1\le x\le1. \label{eq:two}
 \end{align}
 \end{lemma}
 \begin{proof}
@@ -343,8 +337,7 @@ because \(h\le\sqrt3<7/4\). On this larger interval both tail arguments
 lie between zero and \(\delta\), and their sum is \(t-a\).
 Since \((a-b)(a-c)\ge0\), we have \(bc\ge a(t-a)\). The triangle bound
 gives \(T(t-x)+T(x-a)\le\delta(t-a)/(2bc)\le\delta/(2a)\le\delta\).
-This completes the first two estimates. The cap estimate \eqref{eq:caparea}
-follows from the eight depth intervals in Appendix~\ref{app:area}.
+This completes the proof of both estimates.
 \end{proof}
 
 The floor gives \(H\le z_0\). In the selected plane \(z=r\) the
@@ -365,27 +358,60 @@ available area is strictly below four. Thus \(M_3(2)\le5\) and
 
 \subsection{The central mass and the half-unit boundary score}
 
+Extend \(A\) by zero outside \([0,h]\). Let \(F(u)=\int_{-\infty}^{u} A(v)\,dv\)
+be the cap volume up to depth \(u\). The next lemma controls the ratio of
+a cap volume to the area of a parallel section, even when the two
+cutting planes differ. We use it here with zero separation and again in
+Section~\ref{sec:six} with positive separation.
+
+\begin{lemma}\label{lem:sixshift}
+For \(x\le y\) and \(\delta\ge0\),
+\[
+                  F(x-\delta)A(y)\le A(x)F(y-\delta).
+\]
+The area \(A\) increases weakly up to \(H\) and decreases weakly thereafter.
+\end{lemma}
+\begin{proof}
+For a function \(f\) write
+\[
+ D_f(x,y;u,v)=f(x-u)f(y-v)-f(x-v)f(y-u).
+\]
+For an interval indicator, \(D_f\ge0\) when \(x\le y\) and \(u\le v\).
+Indeed, both arguments of the first product lie between the two
+arguments of the second. This property is preserved by convolution,
+since expansion and interchange of the integration variables give
+\[
+ D_{f*g}(x,y;u,v)
+   =\iint_{p<q}D_f(x,y;p,q)D_g(p,q;u,v)\,dp\,dq .
+\]
+Here all functions are bounded with compact support. By the band
+description preceding \eqref{eq:band}, \(A\) is the convolution of
+the functions \(\ell^{-1}\mathbf{1}_{[0,\ell]}\) for the positive
+entries \(\ell\) of \((a,b,c)\). A zero entry contributes no shift.
+This formula includes the closed faces when only \(a\) is positive.
+
+Thus \(D_A(x,y;0,v)\ge0\) for \(v\ge\delta\), which gives
+\[
+ 0\le\int_\delta^\infty D_A(x,y;0,v)\,dv
+   = A(x)F(y-\delta)-F(x-\delta)A(y).
+\]
+For \(0\le u\le v\), symmetry about
+\(H\) turns \(D_A(H,H+u+v;u,v)\ge0\) into
+\(A(H+u)^2\ge A(H+v)^2\), proving the monotonicity.
+\end{proof}
+
 Let \(V(s)\) be the volume above height \(z_0+s\) for \(s\ge0\).
 Central symmetry gives \(V(0)=1/2\). We claim that
 \begin{equation}\label{eq:cap}
                         V(s)\le\tfrac12 A(H-s).
 \end{equation}
-For \(0\le H-s\le1/2\), the bands for depths from \(0\) to \(H-s\)
-are nested since \(x-a\le0\) throughout this range by \(a\ge1/\sqrt3\).
-Their areas are bounded by \(A(H-s)\), so integrating over a depth
-at most \(1/2\) proves the claim. Above the top the volume is zero.
-If \(0\le s\le1/8\), equation~\eqref{eq:one} gives \(A(H-s)\ge1\)
-since \(H\le\sqrt3/2<7/8\).
-
-The range left to consider has \(s>1/8\) and \(H-s>1/2\), hence
-\(s<3/8\). Write \(m=3/(3+8s)\). Between offsets \(0\) and \(1/8\)
-the area is at least \(1\). Between \(1/8\) and \(s\) it is at least
-\(m\) by \eqref{eq:caparea}. Integration from the center gives
+Indeed, \(V(s)=F(H-s)\). Apply Lemma~\ref{lem:sixshift} with
+\(x=H-s\), \(y=H\) and \(\delta=0\). Since \(H\le\sqrt3/2<7/8\),
+equation~\eqref{eq:one} gives \(A(H)\ge1\), so
 \[
- V(s)\le\tfrac12-\tfrac18-(s-\tfrac18)m
-       =\tfrac12m\le\tfrac12 A(H-s).
+ V(s)\le F(H-s)A(H)\le A(H-s)F(H)=\tfrac12 A(H-s).
 \]
-This proves \eqref{eq:cap}. For a central cube, the caps lost below
+For a central cube, the caps lost below
 \(1\) and above \(k-1\) are each recovered by half the corresponding
 section area, using reflection for the lower one. Thus \(\nu(Q)\ge1\).
 
@@ -456,7 +482,7 @@ interval. Thus the square fits at every height with
 We call \(C(v,w)\) the capacity of these directions. A single lower
 bound \(K\le C(v,w)\) can certify a whole interval of center heights.
 
-Two choices of directions suffice. For the first, put \(R=\sqrt{1-c^2}\).
+Two choices of directions suffice for the two-face bound. For the first, put \(R=\sqrt{1-c^2}\).
 The vectors \((-b,a,0)/R\) and \((-ac,-bc,1-c^2)/R\) are orthonormal
 in the section plane. The second vector is the normalized projection
 of the third cube axis. The widths of this square are
@@ -605,7 +631,7 @@ be tested by polynomial comparisons. The exact comparisons and the
 integer witnesses are specified in Appendix~\ref{app:dichotomy}.
 Each successful comparison holds on the entire box. If all tests fail,
 bisect both coordinates. Starting from \([0,1]^2\), the test succeeds
-through depth \(12\), as verified by the Lean kernel. A parent box is the
+through depth \(12\), as checked by \path{checkTwoFace}. A parent box is the
 union of its four children, including their edges, so induction gives
 the assertion on the full orientation domain.
 \end{proof}
@@ -632,54 +658,243 @@ orientations apply Lemma~\ref{lem:cover}. The first alternative gives
 the score at the bottom endpoint. The second gives a square or the score
 by \eqref{eq:enough}. Reflection supplies the upper-wall statement.
 Together with Lemma~\ref{lem:half}, \eqref{eq:one} and \eqref{eq:cap},
-this proves Proposition~\ref{prop:local} and completes the transfer.
+this proves Proposition~\ref{prop:local} and completes the two-face transfer.
 \end{proof}
 \end{samepage}
 
 \FloatBarrier
+\section{Counting near all six faces}\label{sec:six}
+
+The planar obstruction applies independently at each of the six faces.
+To use all six counts, we need to know how much unused volume they can
+detect in common. A point near an edge can be counted twice, but a third
+count is possible only in one of eight small corner boxes.
+
+Throughout this section the extraction height is \(r=17/20\), measured
+inwards from the face under consideration. In coordinates with that face
+at \(z=0\), put
+\[
+ V_s(Q)=\vol(Q\cap\{z<s\}),\qquad A_r(Q)=\area(Q_r).
+\]
+Let \(I_r(Q)\) be one if \(Q_r\) contains a closed unit square and zero
+otherwise. The following estimates apply at every center height.
+
+\begin{lemma}[Two wall estimates]\label{lem:sixwall}
+For every unit cube \(Q\) in \(z\ge0\),
+\begin{equation}\label{eq:sixwall}
+             V_s(Q)\le \alpha A_r(Q)+\lambda I_r(Q)
+\end{equation}
+for each of the two rows below. In both rows \(\alpha+\lambda=s\).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \(s\) & \(\alpha\) & \(\lambda\)\\
+\midrule
+Half-strip & \(1/2\) & \(3/31\) & \(25/62\)\\
+One plane & \(17/20\) & \(27/70\) & \(13/28\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+An aligned cube resting on the wall gives equality in both rows. The
+larger coefficient of \(I_r\) in the second row makes the planar
+obstruction more effective. The first row uses a thinner layer, which
+reduces the loss at the corners.
+
+\subsection{The corner count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six} from Lemma~\ref{lem:sixwall}]
+Fix \(k\ge2\). As in Section~\ref{sec:count}, take \(M_3(k)\) pairwise
+disjoint closed tiles in \([0,x]^3\) with \(x<k\). Write \(U\) for
+the unused part of \([0,k]^3\), including the space beyond the smaller
+container. Then \(\vol(U)=D_3(k)\).
+
+For \(i=1,2,3\), let \(B_i\) be the set of points in \([0,k]^3\)
+with \(i\)-th coordinate below \(s\) or above \(k-s\). Since \(2s\le k\),
+the two layers are disjoint. Their combined volume is \(2sk^2\).
+The intersection of all three \(B_i\) has volume \((2s)^3\), so
+\[
+ \sum_{i=1}^3\vol(U\cap B_i)\le 2D_3(k)+(2s)^3.
+\]
+Consequently the occupied volume summed over the three pairs of layers
+is at least \(6sk^2-2D_3(k)-(2s)^3\).
+
+At each face the sections at distance \(r\) have total area at most
+\(x^2<k^2\). Extracting a unit square from each successful section gives
+a planar packing at side \(x\), so \(\sum_Q I_r(Q)\le M_2(k)\).
+By \eqref{eq:sixwall}, the occupied volume in this layer is strictly
+less than \(\alpha k^2+\lambda M_2(k)=sk^2-\lambda D_2(k)\), since
+\(\alpha>0\). Summing over the six faces and comparing gives
+\begin{equation}\label{eq:sixtransfer}
+                  D_3(k)>3\lambda D_2(k)-4s^3 .
+\end{equation}
+The same cube may supply squares to several faces. Each count concerns
+a separate planar packing.
+
+For the half-strip, \eqref{eq:sixtransfer} reads
+\(62D_3(k)>75D_2(k)-31=75\cdel{2}(k)+44\).
+Since \(D_3(k)=\cdel{3}(k)+1\) is an integer, this gives the first
+floor bound. For the second row we obtain
+\[
+ D_3(k)>\frac{39}{28}D_2(k)-\frac{4913}{2000}
+        =\frac{19500D_2(k)-34391}{14000}.
+\]
+Finally, \(s_2(k^2-j)=k\) implies \(c_2\ge j\).
+For \(j\ge2\), the inequality \(75j+44\ge62(j+1)\) gives
+\(c_3\ge j+1\) by the first bound. Monotonicity and the grid packing
+give \(s_3(k^3-j-1)=k\).
+\end{proof}
+
+\subsection{Reducing the wall estimates to one height}
+
+Retain the notation \(\gamma=(a,b,c)\), \(t=b+c\), \(h=a+t\)
+and \(H=h/2\) from Section~\ref{sec:sections}. Write \(m=z_0-H\ge0\)
+for the height of the lowest point. Using the cumulative volume \(F\)
+from Section~\ref{sec:sections}, we have
+\[
+ V_s(Q)=F(s-m),\qquad A_r(Q)=A(r-m).
+\]
+\paragraph{When a square fits.}
+If \(I_r(Q)=1\), then \(A_r(Q)\ge1\). As \(z_0\ge H\ge1/2\),
+we have \(V_{1/2}(Q)\le1/2\), proving the first row.
+For the second, we claim
+\[
+             V_r(Q)\le \tfrac12+(r-\tfrac12)A_r(Q).
+\]
+This is immediate when \(z_0\ge r\). Otherwise Lemma~\ref{lem:half}
+gives \(V_1(Q)\le1/2+A_1(Q)/2\). From \(r\) to \(1\) the areas
+decrease weakly, so \(V_1(Q)-V_r(Q)\ge(1-r)A_1(Q)\) and
+\(A_1(Q)\le A_r(Q)\). This proves the claim. Since
+\(\lambda=13/28<1/2\) and \(A_r(Q)\ge1\), its right side is at most
+\(\lambda+(r-\lambda)A_r(Q)\).
+
+\paragraph{When only the area is used.}
+The remaining task is to certify
+\begin{equation}\label{eq:sixcap}
+                 F(s-m)\le\alpha A(r-m).
+\end{equation}
+Once this holds at \(m_0\), it holds for every \(m\ge m_0\).
+Apply Lemma~\ref{lem:sixshift} with \(x=r-m\), \(y=r-m_0\)
+and \(\delta=r-s\). If \(A(y)=0\), the tested cap already has
+volume zero and every later cap is empty up to a null set.
+
+There are also two automatic cases. In the first row \(m\ge1/2\)
+makes the cap empty. In the second row \(m\ge13/28\) gives
+\(r-m\le27/70<H\), so the increasing part of the profile gives
+\(F(r-m)\le(r-m)_+ A(r-m)\).
+
+\subsection{Rational verification of the two wall estimates}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:sixwall}]
+We describe the tests on each closed dyadic box for \((b,c)\).
+Use the endpoints and scale \(d=128n\) from
+Appendix~\ref{app:dichotomy}. Discard a box if \(b_+<c_-\),
+\(a_+<b_-\), \(b_-^2+c_-^2>1\), or \(a_+<1/2\).
+Raise \(a_-\) to at least \(1/2\), which is valid since \(a\ge1/\sqrt3\),
+and put \(t_\pm=b_\pm+c_\pm\), \(h_\pm=a_\pm+t_\pm\).
+
+If \(a_-\ge97/100\), then \(t^2\le2(1-a^2)\) gives \(t\le7/20\).
+Section~\ref{sec:cover} supplies directions of capacity at least \(a-t\).
+For \(0\le m\le1/2\), both \(2r-h-2m\) and its negative are at most
+\(a-t\), since \(r\le a\) and \(t\le r-1/2\). Thus a square fits by
+\eqref{eq:capacity}, and both automatic cases apply thereafter.
+
+\medskip\noindent\emph{Cap test.}
+For a list of nonnegative coefficients \(\ell\) let
+\(\Phi_{\ell}(u)=\Pr(\sum_i\ell_i X_i<u)\), with independent uniform
+\(X_i\) on \([0,1]\). Then \(F=\Phi_{a,b,c}\) and \(T=\Phi_{b,c}\).
+After dropping zero entries, if \(p\) entries remain, the exact formula is
+\[
+ \Phi_{\ell}(u)=\frac{1}{p!\prod_i\ell_i}
+ \sum_{J\subseteq\{1,\dots,p\}}(-1)^{|J|}
+       \left(u-\sum_{j\in J}\ell_j\right)_+^p .
+\]
+At degree zero the truncated power is \(\mathbf{1}_{u>0}\).
+For \(p>0\), rescale to a box of side lengths \(\ell_i\) and apply
+inclusion--exclusion to the simplex cut out by the sum constraint.
+
+The probability increases with \(u\) and decreases with each coefficient,
+both weakly. Hence \eqref{eq:band} gives the following uniform bounds
+throughout the box, writing \(T_0=\Phi_{b_-,c_-}\),
+\begin{align*}
+ F(u)&\le F_+(u)=\Phi_{a_-,b_-,c_-}(u),\\
+ A(u)&\ge A_-(u)=
+ \max\left\{0,\frac{1-T_0(t_+-u)-T_0(u-a_-)}{a_+}\right\}.
+\end{align*}
+At any proposed \(m_0\), accept an automatic case or require
+\(F_+(s-m_0)\le\alpha A_-(r-m_0)\). A successful test at \(m_0=0\)
+closes the box directly.
+
+\medskip\noindent\emph{Square followed by cap.}
+Given directions of capacity at least \(K\) throughout the box, require
+\[
+ K\ge\max(0,2r-h_-),\qquad
+ m_0=\max\{0,r-h_+/2+K/2\}.
+\]
+Indeed \(2(r-H-m)\le K\) for all \(m\ge0\). If no square fits, the
+other sign must fail in \eqref{eq:capacity}, giving
+\(m>r-H+K/2\) and hence \(m\ge m_0\). It suffices to pass the cap
+test at this one height.
+
+For \(a_-\ge9/10\) we may take \(K=a_--t_+\).
+For either square of Section~\ref{sec:capacity}, check its width
+conditions by the endpoint comparisons of Appendix~\ref{app:dichotomy}.
+Take \(\rho=\lfloor dR_{\min}\rfloor/d>0\), where \(R_{\min}\)
+uses \(c_+\) for the first square and \(t_+\) for the second.
+Reject this test if the radicand is nonpositive or \(\rho=0\).
+Bound the corresponding numerator \(N_i\) in that appendix from above
+by endpoint arithmetic, using upper endpoints in positive products and
+lower endpoints in subtracted products. For example,
+\(N_{1,+}=2(a_+b_++c_+(1-c_-^2))\).
+Use the rational capacity bound \(K=h_--N_{i,+}/\rho\).
+
+A few boxes use rotated directions. Start with the orthonormal pair
+\(v,w\) giving \eqref{eq:aligned}, whether or not its original widths
+pass, and use \(Cv+Sw,-Sv+Cw\), where
+\[
+       C=\frac{1-u^2}{1+u^2},\qquad S=\frac{2u}{1+u^2},
+       \qquad u=j/128 .
+\]
+The stored covers use only integers \(-9\le j\le0\).
+For the two numerator pairs \((X,Y)=(-b,-ac),(a,-bc)\), bound
+\(|CX+SY|+|-SX+CY|\) above by interval arithmetic, taking the larger
+absolute endpoint for each absolute value. Divide by the positive lower
+radius for the first square. The third width is bounded by
+\[
+ (|C|+|S|)\frac{1+\lfloor d\sqrt{1-c_-^2}\rfloor}{d}.
+\]
+Require all three resulting bounds \(L_{i,+}\le1\) and take
+\(K=\sum_i\gamma_{i,-}(1-L_{i,+})\), with
+\(\gamma_-=(a_-,b_-,c_-)\).
+
+Starting from \([0,1]^2\), each subdivision bisects both coordinates.
+The following counts group the terminal boxes by the test recorded in
+each certificate. The basic squares column includes the \(a_-\ge9/10\)
+capacity bound.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Excluded & Near axis & Cap & Basic squares & Rotated & Total & Depth\\
+\midrule
+Half-strip & 186 & 4 & 468 & 1,118 & 268 & 2,044 & 9\\
+One plane & 406 & 4 & 4,848 & 4,372 & 778 & 10,408 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The files \path{half-strip.txt} and \path{one-plane.txt} in
+\path{verification/external/six-face/} encode the two trees.
+The program \path{checkSixFace} consumes each tree from the root and
+evaluates the rational comparisons at every leaf.
+The soundness proof in \path{WallTest.lean} and \path{Soundness.lean}
+applies to every orientation in a closed box. Since each parent is the
+union of its four children, the checks cover every orientation, completing
+the proof of both wall estimates.
+\end{proof}
+
 \appendix
-\section{Exact interval checks}\label{app:cert}
-
-All the finite checks below concern one cube. The section estimates use
-rational endpoints for \(a,b,c\). The square-or-score test uses two
-coordinates and integer polynomials. The same subdivisions apply for every \(k\).
-
-\subsection{Cap compensation}\label{app:area}
-
-Start with intervals for \((a,b,c)\) in \([0,1]^3\), with lower
-endpoints \(a_-,b_-,c_-\) and upper endpoints \(a_+,b_+,c_+\).
-Discard a box if \(a_+<b_-\), \(b_+<c_-\), or the interval for
-\(a^2+b^2+c^2\) excludes \(1\). Write \(t_+=b_++c_+\).
-For a rational upper endpoint \(v\) of a tail argument, \eqref{eq:tail}
-gives the uniform upper bound
-\[
- U(v)=
- \begin{cases}
- 0 & v\le0,\\
- 1 & v>0,\ b_-=0,\\
- v/b_- & v>0,\ b_->0,\ c_-=0,\\
- \min\{v/b_-,v^2/(2b_-c_-)\} & v>0,\ c_->0,\ b_->0.
- \end{cases}
-\]
-For \eqref{eq:caparea} use the following height intervals. Put \(d=(4+j)/32\) for \(j=0,\ldots,7\) and suppose
-\(s\in[d,d+1/32]\). If \((a_++t_+)/2<1/2+d\), the hypothesis
-\(H-s\ge1/2\) is impossible on this box and height interval. Otherwise put
-\[
- v=\min\{t_+-1/2,\ (t_+-a_-)/2+d+1/32\},\qquad
- w=(t_+-a_-)/2-d .
-\]
-At depth \(H-s\) these bound the two tail arguments, using \(H-s\ge1/2\)
-for the first term in the minimum. Check
-\[
-                    3a_+\le(3+8d)\bigl(1-U(v)-U(w)\bigr).
-\]
-Then \eqref{eq:band} gives \(A(H-s)\ge3/(3+8d)\ge3/(3+8s)\).
-A box passes when each of its eight height intervals is excluded or
-satisfies this inequality. A box that fails the test is split into eight children at the coordinate
-midpoints. All paths close by depth \(7\). The coverage of the root and
-the implication from its terminal tests are proved in \path{SquarePacking/CubePacking/SectionArea.lean}.
-
-\subsection{The two-dimensional dichotomy check}\label{app:dichotomy}
+\section{The two-dimensional dichotomy check}\label{app:dichotomy}
 
 For clarity, the following formulas are in physical units. The checker
 clears denominators in each comparison. On a box
@@ -763,26 +978,40 @@ for all real points of every covered box.
 
 \section*{Formalization}
 \pdfbookmark[1]{Formalization}{formalization}
-The public statements are in \path{SquarePacking/CubePacking.lean}.
-The declarations below are relative to \path{SquarePacking.CubePacking}.
+The two proofs can be built independently. Use
+\path{lake build SquarePacking.CubePacking.Transfer} for two faces and
+\path{lake build SquarePacking.CubePacking.SixFace} for six.
+The names below are relative to \path{SquarePacking.CubePacking}.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.10}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Statement & Lean declaration\\
 \midrule
-Theorem~\ref{thm:transfer}, finite transfer & \path{cStar_transfer}\\
-Corollary~\ref{cor:growth}, asymptotic lower bound & \path{cStar_three_eighths}\\
+Lemma~\ref{lem:sixwall}, half-strip estimate & \path{SixFace.halfStrip_wall}\\
+Lemma~\ref{lem:sixwall}, one-plane estimate & \path{SixFace.onePlane_wall}\\
+Theorem~\ref{thm:six}, half-strip bound & \path{cStar_transfer_halfStrip}\\
+Theorem~\ref{thm:six}, one-plane bound & \path{cStar_transfer_onePlane}\\
+Theorem~\ref{thm:six}, extra deletion & \path{minimumSide_cube_sub_succ_of_planar}\\
+Theorem~\ref{thm:transfer}, two-face transfer & \path{cStar_transfer}\\
 Theorem~\ref{thm:wall}, all cube orientations & \path{UnitCube.square_or_five_sixths}\\
-Lemma~\ref{lem:cover}, root coverage & \path{Dichotomy.Box.covered}\\
+Lemma~\ref{lem:cover}, soundness & \path{Dichotomy.Box.cover_sound}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The formalization uses Lean~4.36.0. Lean's kernel evaluates the finite
-checks. The repository includes the \path{lake build} entry point,
-an axiom audit and an independent replay of the project modules.
-The analytic estimates for the counting planes in \path{CubePacking/AnalyticSections.lean}
-use the geometric tail bound \path{uniformTail_half}. The finite example \(s_3(24)=3\)
+Corollary~\ref{cor:growth} is the case \(d=3\) of
+\path{cStar_three_eighths} and \path{minimumSide_pow_sub_eventually}
+in \path{SquarePacking.HypercubePacking}.
+The formalization uses Lean~4.36.0. The two-face theorems take
+\path{Dichotomy.Covered} as a hypothesis. The six-face theorems use
+\path{SixFace.Replay} for the corresponding choice of cutting planes.
+Run \path{lake exe checkTwoFace} and \path{lake exe checkSixFace}
+from the repository root to check these finite inputs. Both programs
+compile the arithmetic definitions used by the proofs. Their execution
+is external to the Lean kernel.
+
+The counting-plane estimates in \path{Sections/AnalyticSections.lean}
+use the geometric tail bound \path{uniformTail_half}. The deduction of \(s_3(23)=s_3(24)=3\)
 also uses the planar theorem of
 Kearney and Shiu \cite{KearneyShiu}. Source and verification commands
 are available in the \href{\repo}{Square Packing repository}.
