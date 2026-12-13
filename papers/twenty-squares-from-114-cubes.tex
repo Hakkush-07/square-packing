@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepackage{squarepacking}
+\ExplSyntaxOn
+\newcommand{\weightdecimal}[1]{\fp_eval:n{(#1)/100000}}
+\ExplSyntaxOff
+\paperdetails{Twenty squares from 114 cubes}
+  {A common horizontal section in a packing of unit cubes below side five}
+\newcommand{\oldrepo}{https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If 114 unit cubes fit in a cube of side $L<5$, one horizontal plane cuts
+at least twenty of them in sections containing full unit squares. We
+combine weighted section areas with a second set of weights that count
+inscribed squares. A convexity argument reduces the area estimate on each
+parameter box to eight corner evaluations. Two exact-arithmetic programs
+check the resulting one-cube inequality.
+\end{abstract}
+
+Write $s_d(n)$ for the infimum of side lengths admitting $n$ unit
+$d$-cubes with disjoint interiors and arbitrary orientations, and $s=s_2$.
+A common vertical translation places the packing in the slab
+$0\le z\le5$. Let $m$ be the maximum, over fourteen fixed heights, of the
+number of sections containing a unit square. If $M_2(L)$ is the planar
+packing number, we prove
+\begin{equation}\label{eq:count}
+ n\le 4.10624\,L^2+0.596\,m,\qquad m\le M_2(L).
+\end{equation}
+For $L<5$ the caps on $m$ in the table give strict upper bounds on $n$.
+
+\begin{center}
+\begin{tabular}{@{}r r r l@{}}\toprule
+Cap on $m$ & Bound on $n$ & First excluded & Consequence \\ \midrule
+19 & 113.980 & 114 & $s_3(114)\ge s(20)$ \\
+20 & 114.576 & 115 & $s_3(115)\ge s(21)$ \\
+22 & 115.768 & 116 & $s_3(116)\ge s(23)$ \\
+24 & 116.960 & 117 & $s_3(117)=5$ by planar area \\ \bottomrule
+\end{tabular}
+\end{center}
+Daniel's verified $s(21)=5$ gives $s_3(n)=5$ for $115\le n\le125$
+and $s_3(114)>4.98595$. De Winter's proposed $s(20)=5$ would extend the
+exact interval to 114 and give $s_3(113)>4.97607$. The cubic grid gives
+the upper bounds throughout~\cite{daniel,dewinter}.
+
+\begin{figure}[ht]
+\centering
+\pgfplotstableread[header=false]{../verification/external/square-sections/weights.txt}\weighttable
+\begin{tikzpicture}[x=2.66cm,y=6.5cm]
+ \foreach \y in {0.1,0.2,0.3}{
+   \draw[ink!18] (0,\y)--(5,\y);
+   \node[left,font=\scriptsize] at (0,\y){\y};}
+ \pgfplotstablegetrowsof{\weighttable}
+ \pgfmathtruncatemacro{\lastrow}{\pgfplotsretval-1}
+ \foreach \i in {0,...,\lastrow}{
+   \pgfplotstablegetelem{\i}{[index]0}\of{\weighttable}\let\idx\pgfplotsretval
+   \pgfplotstablegetelem{\i}{[index]1}\of{\weighttable}\let\aw\pgfplotsretval
+   \pgfplotstablegetelem{\i}{[index]2}\of{\weighttable}\let\bw\pgfplotsretval
+   \pgfmathsetmacro{\xx}{\idx/100}
+   \ifnum\aw>0
+     \ifnum\idx=250 \edef\yy{\weightdecimal{2*\aw}}\else \edef\yy{\weightdecimal{\aw}}\fi
+     \foreach \x in {\xx,5-\xx}{\draw[flowgreen,line width=.75pt] (\x,0)--(\x,\yy);}
+   \fi
+   \ifnum\bw>0
+     \edef\yy{\weightdecimal{\bw}}
+     \foreach \x in {\xx,5-\xx}{
+       \draw[gaporange,line width=1pt] (\x,0)--(\x,\yy);
+       \fill[gaporange] (\x,\yy) circle[radius=1pt];}
+   \fi}
+ \draw[ink] (0,0)--(5,0);
+ \foreach \x in {0,1,2,3,4,5}{\node[below,font=\scriptsize] at (\x,0){\x};}
+\end{tikzpicture}
+\caption{Weight by height. Green strokes measure area. Orange dots mark
+the fourteen planes that count inscribed squares. The central stroke
+includes both copies of the midpoint row.}\label{fig:weights}
+\end{figure}
+
+\section{From one cube to one common plane}
+For a closed cube $Q$ let $A_Q(z)$ be its section area at height $z$ and
+$J_Q(z)$ the indicator that this section contains a closed unit square.
+The local assertion for every unit cube in $0\le z\le5$ is
+\begin{equation}\label{eq:unit}
+ \sum_z\bigl(x_z A_Q(z)+y_z J_Q(z)\bigr)\ge1,\qquad
+ \sum_z x_z=4.10624,\quad \sum_z y_z=0.596 .
+\end{equation}
+
+\begin{theorem}\label{thm:common}
+Suppose $n$ unit cubes fit at side $L<5$. For some vertical translation
+of this packing, inequality~\eqref{eq:count} holds and the $m$ inscribed
+squares form a packing in the original $L\times L$ footprint.
+\end{theorem}
+\begin{proof}
+The translations placing the packing inside the slab include an interval
+of length $5-L$. Only finitely many shifts put a vertex on a sampled plane.
+Choose any other shift. Every nonempty section then cuts the interior of
+its cube, and its relative interior lies in that interior. Thus the
+sections at each sampled height have disjoint interiors. Their total
+area is at most $L^2$. Choosing one square from each qualifying
+section gives a planar packing. Sum~\eqref{eq:unit} over the cubes,
+interchange the two finite sums, and bound each area sum by $L^2$ and
+each positive-weight count by $m$. The plane realizing $m$ supplies all
+its squares at once.
+\end{proof}
+
+If at least 25 squares fit, their area forces $L\ge5$.
+Together with the grid and monotonicity this gives $s_3(n)=5$ for
+$117\le n\le125$ directly. At sides below five Daniel's result caps
+$m$ at 20, and de Winter's proposed result would cap it at 19. Keeping
+$L^2$ in~\eqref{eq:count} gives respectively
+\[
+ s_3(114)\ge\sqrt{\frac{114-20(0.596)}{4.10624}}>4.98595,
+ \qquad
+ s_3(113)\ge\sqrt{\frac{113-19(0.596)}{4.10624}}>4.97607 .
+\]
+The latter inequality is conditional on $s(20)=5$. For the largest
+number $c_3^*(5)$ of deletions from the 125-cube grid preserving
+side five, the two planar inputs give $c_3^*(5)\ge10$ and,
+conditionally, $c_3^*(5)\ge11$. The earlier weighted-area certificate
+already gives side five from 118 cubes~\cite{planes}.
+
+\section{When does a section contain a square?}
+\noindent In intrinsic coordinates \(p\in[0,1]^3\), a point of the unit cube has height
+\[
+ h+\gamma\cdot p,\qquad \gamma=(a,b,c),\qquad a\ge b\ge c\ge0,\qquad
+ a^2+b^2+c^2=1 .
+\]
+Permutations and reversals of the cube coordinates give this ordering. The weights are symmetric in \(z\) and \(5-z\), so we may reflect the cube and take \(2h+a+b+c\le5\). In particular \(0\le h\le2\). Put \(t=b+c\).
+
+\paragraph{The depth test.}
+Choose orthonormal side directions \(v,w\) perpendicular to \(\gamma\) and put \(L_i=|v_i|+|w_i|\). If each \(L_i\le1\), the possible square centers fill the box \(\prod_i[L_i/2,1-L_i/2]\). Its image under the height functional is an interval. This gives the sufficient test
+\begin{equation}\label{eq:depth}
+ d_z=2\min\{z-h,h+a+b+c-z\}\ \ge\ \gamma\cdot (L_1,L_2,L_3) .
+\end{equation}
+We use the following two choices of directions from the two-face transfer argument~\cite{transfer}.
+
+\paragraph{First choice.}
+Set \(R=\sqrt{1-c^2}\). Use \(v=(-b,a,0)/R\) and \(w=(-ac,-bc,R^2)/R\).
+Then
+\[
+ (L_1,L_2,L_3)=\frac1R(b+ac,a+bc,R^2),\qquad
+ \gamma\cdot L=\frac{2(ab+cR^2)}{R}.
+\]
+The condition \(2ac\le b(1-c^2)\) suffices, since \(b+ac\le a+bc\) and
+\((a+bc)^2-R^2=b(2ac-bR^2)\).
+
+\paragraph{Second choice.}
+Set \(R=\sqrt{1-t^2/2}\), \(e=(-at,1-bt,1-ct)\), \(f=(b-c,-a,a)\).
+These vectors are perpendicular to each other and to \(\gamma\), each of norm \(\sqrt2 R\).
+Take \(v=(e+f)/(2R)\), \(w=(e-f)/(2R)\). Then
+\[
+ L=\frac1R\bigl(\max(at,b-c),\ \max(1-bt,a),\ \max(1-ct,a)\bigr).
+\]
+Here \(0\le1-bt\le1-ct\), and \(b-c\le a\le R\) since \(R^2-a^2=(b-c)^2/2\).
+Squaring \(1-ct\le R\) and \(at\le R\) gives the sufficient conditions
+\[
+ t(1+2c^2)\le4c,\qquad 2a^2t^2\le2-t^2.
+\]
+
+\paragraph{Orientations with $a\ge0.9$.}
+When \(a\ge9/10\), we have \(t^2\le2(1-a^2)\le0.38\) and \(c^2\le1/10\).
+If the first choice fails its condition, then \(b<20c/9\), so
+\(t(1+2c^2)\le (29/9)(6/5)c\le4c\), and \(2a^2t^2\le 2-t^2\). The second
+choice works. Horizontality gives \(aL_1\le bL_2+cL_3\) for either square.
+Thus \(\gamma\cdot L\le2t\), and every plane with \(t\le z-h\le a\)
+contains a full unit square in the cube.
+
+\paragraph{Area on the same interval.}
+Project onto the last two intrinsic coordinates. The area factor is \(1/a\). With \(U,V\) independent and uniform in \([0,1]\), we obtain
+\begin{equation}\label{eq:area}
+ A_Q(z)=a^{-1}\Pr(z-h-a\le bU+cV\le z-h).
+\end{equation}
+In particular \(A_Q(z)=1/a\ge1\) throughout \(t\le z-h\le a\).
+
+\paragraph{Why area alone misses information.}
+A central section perpendicular to a body diagonal is a regular hexagon of area \(3\sqrt3/4>1\). Its diameter is \(\sqrt2\). An inscribed unit square would need two perpendicular diameters, but the three diameters joining opposite vertices meet at angles of \(60^\circ\) or \(120^\circ\). This section contributes area and no square. Figure~\ref{fig:sections} compares this section with a central section that earns both kinds of weight.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.35cm,y=2.35cm]
+ \begin{scope}[shift={(-1.45,0)}]
+   \fill[softblue] (-.625,-.5) rectangle (.625,.5);
+   \fill[flowgreen!23] (-.5,-.5) rectangle (.5,.5);
+   \draw[ink] (-.625,-.5) rectangle (.625,.5);
+   \draw[flowgreen,thick] (-.5,-.5) rectangle (.5,.5);
+   \node[font=\small] at (0,-.77){$\gamma=(4/5,3/5,0)$};
+ \end{scope}
+ \begin{scope}[shift={(1.45,0)}]
+   \draw[ink,fill=softblue] (0:{sqrt(.5)}) \foreach \i in {60,120,...,300}
+     {-- (\i:{sqrt(.5)})} -- cycle;
+   \foreach \i in {0,60,120}{\draw[gaporange,dashed] (\i:{sqrt(.5)}) -- (\i+180:{sqrt(.5)});}
+   \node[font=\small] at (0,-.77){$\gamma=(1,1,1)/\sqrt3$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two central sections drawn at the same scale. The $5/4$ by $1$
+rectangle on the left contains the marked unit square. On the right,
+each pair of opposite vertices gives a diameter, and no two diameters
+are perpendicular.}\label{fig:sections}
+\end{figure}
+
+
+\section{A convexity argument for the weighted area}
+\noindent We now give the main reduction in the computation. It keeps cancellations between neighboring planes by bounding the sum of the weighted areas together.
+
+\paragraph{An integrated positive part.}
+For \(b>0\), let
+\[
+ D(x,c)=2\sum_z x_z\int_0^1 (z-x-cv)_+\,dv,\qquad r_+=\max(r,0).
+\]
+The function \(D\) is convex jointly in \((x,c)\) and nonincreasing in \(x\). Integrating \eqref{eq:area} first over \(U\) yields
+\begin{equation}\label{eq:diff}
+ 2ab\sum_z x_z A_Q(z)=D(h,c)+D(h+a+b,c)-D(h+a,c)-D(h+b,c).
+\end{equation}
+Indeed the length in the variable \(bU\) is a difference of two clipped ramps, each of the form \(q_+-(q-b)_+\).
+
+\paragraph{A lower bound on a whole box.}
+Work on a rectangular box for \((b,c,h)\) in \(b^2+c^2<1\). Let \(G\) be a lower bound for the square contribution throughout the box, obtained from \eqref{eq:depth}. We have \(0\le G\le0.596\). Take a point \((r,s,g)\) near the midpoint and a number \(0<u\le\sqrt{1-r^2-s^2}\). Cauchy's inequality gives
+\[
+ a=\sqrt{1-b^2-c^2}\ \le\ U(b,c)=\frac{1-rb-sc}{u}.
+\]
+Consequently
+\[
+ ab \ \le\ P(b,c)=\frac{b(1-sc)-r(2rb-r^2)}{u}
+\]
+because \(b^2\ge2rb-r^2\). This last expression is affine in either variable separately.
+
+Let \(\ell_0,\ell_1\) be affine supports of \(D\) at \((g,s)\) and \((g+u+r,s)\). Each is nonincreasing in its first variable. A sufficient test for \eqref{eq:unit} is
+\begin{align}
+ F(b,c,h)={}&\ell_0(h,c)+\ell_1(h+U(b,c)+b,c) \nonumber\\
+ &-D(h+a,c)-D(h+b,c)-2(1-G)P(b,c)\ \ge0. \label{eq:test}
+\end{align}
+Indeed, the first two terms bound the positive terms of \eqref{eq:diff} from below, while \(2(1-G)P\) dominates the required \(2(1-G)ab\).
+
+\paragraph{Only eight corners.}
+The function \(h+a\) is concave. Since \(D\) is convex and nonincreasing in its first variable, \(D(h+a,c)\) is convex in \((b,c,h)\). So is \(D(h+b,c)\). The remaining terms of \(F\) are affine in each variable separately. Hence \(F\) is separately concave and its minimum is attained at a corner, by minimizing one variable at a time. The test is performed on the full box even if only a subset represents admissible cubes.
+
+\paragraph{Exact evaluation.}
+Write \(B(x)=\sum_z x_z(z-x)_+^2\). For \(c>0\), \(D(x,c)=(B(x)-B(x+c))/c\). The Python checker differentiates this expression to obtain the supports. Equivalently, as in the C++ checker, keep just the part of each integral where \(z-x_0-c_0v>0\) at the support point, integrating the affine integrand there without the positive part. This also works at \(c_0=0\), including ties.
+
+\paragraph{Scaling in the verifiers.}
+The programs use integer lengths in units of \(1/S\) and integer weights in units of \(1/T\), where \(S=10^8,\ T=10^5\). In these units write \(V\) for the lower estimate of the four \(D\) terms in \eqref{eq:test}, scaled by \(ST\). With all letters on the following line in integer units, the comparison is
+\[
+ S u V\ \ge\ 2(T-G)\bigl[b(S^2-sc)-r(2rb-r^2)\bigr].
+\]
+All comparisons in the Python implementation use arbitrary-precision integers.
+
+
+\section{Weights and subdivision}
+\noindent In \texttt{weights.txt}, each row \(i,p,q\) adds \(p/10^5\) and \(q/10^5\) to \(x_z\) and \(y_z\) respectively at \emph{both} \(z=i/100\) and \(z=5-i/100\). At \(i=250\) add the row twice. All other weights are zero. The 74 rows were found by linear programming against sample cubes, then checked on the entire continuous domain.
+
+The fourteen positive square weights appear in Figure~\ref{fig:weights}. The
+two at heights $0.85$ and $4.15$ account for $0.53288$ of their total $0.596$.
+
+\paragraph{Nearly horizontal faces.}
+For \(b\le0.001\), let \(j/100\) be nearest to \(h\), so \(0\le j\le200\). Each of the 99 interior levels \(i=j+1,\ldots,j+99\) has \(0.005\le i/100-h\le0.995\). Since \(b+c\le0.002\) and \(a>0.999\), both the square and area tests give at least one there. At levels \(j,j+100\), the two probabilities in \eqref{eq:area} miss at most a gap of length \(1-a\) in the support \([0,b+c]\). For \(b>0\), the density is at most \(1/b\), and \((1-a)/b\le2b\le0.002\). Their areas therefore sum to at least \(0.998\). For \(j=0\) the upper level alone suffices since \(h\ge0\). For \(b=0\) the same assertions follow directly from closed horizontal sections. Ignoring the two endpoint bonuses, the minimum over \(j\) of the resulting score is
+\[
+ \min_j\left\{\sum_{i=j+1}^{j+99}(x_{i/100}+y_{i/100})
+ +0.998\min(x_{j/100},x_{1+j/100})\right\}=1.00014984 .
+\]
+Here replace the last minimum by \(x_1\) at \(j=0\). The minimizing index is \(169\).
+
+\paragraph{Remaining inclinations.}
+Begin with \([0.001,0.71]\times[0,0.58]\times[0,2]\) for \((b,c,h)\), since \(b\le1/\sqrt2,\ c\le1/\sqrt3\). Tighten by \(b\ge c\), discard impossible boxes by the ordering, sphere and height constraints, and test \eqref{eq:depth} by interval bounds. Use the resulting \(G\) in \eqref{eq:test}. Bisect any unresolved box across its longest edge, keeping both closed halves. Coordinates are in units of \(10^{-8}\). At each corner use a lower bound for \(a\) in the subtracted \(D\), an upper bound for \(U\) in \(\ell_1\), and round the supports down and subtracted terms up. These roundings occur \emph{after} the concavity reduction.
+
+The tree is complete when each surviving box passes the corner test.
+Writing $E$ and $C$ for the numbers of excluded and certified leaves, a
+full binary tree has $2(E+C)-1$ nodes. The verifier rejects a stalled
+bisection or an unresolved box at its depth limit.
+
+\clearpage
+\section{Reproducing the proof}
+Run the replay from the repository root.
+\begin{center}\small\verb|sh verification/external/square-sections/verify.sh|\end{center}
+The runner reads the same 74-row table in both implementations and
+compares their complete outputs to the recorded values.
+Python 3.9 or later uses arbitrary-precision integers.
+The C++17 build uses signed 128-bit intermediates and the
+undefined-behaviour sanitizer. Each run gives the following counts.
+
+\begin{center}
+\begin{tabular}{@{}l r@{}}\toprule
+Near-axis phases & 201 \\
+Excluded leaves & 3,106 \\
+Certified leaves & 102,291 \\
+Total boxes visited & 210,793 \\
+Maximum bisection depth & 56 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lean formalization.}
+The \texttt{SquareSections} module
+checks the weight totals, proves convexity and monotonicity of $D$, and
+proves the eight-corner test for~\eqref{eq:test}. It derives
+Theorem~\ref{thm:common} and the packing bounds from the one-cube
+hypothesis \texttt{OneCubeBound}, which states~\eqref{eq:unit}. The
+formal translation argument uses the zero volume of cube boundaries and
+almost-everywhere slicing. The geometric derivation of the local tests,
+their integer rounding and the subdivision supply the one-cube input.
+A Lean export reproduces every row of the table, including the midpoint
+row. The planar equalities have separate verification records.
+
+\paragraph{Acknowledgments.}
+The weighted planes and the two inscribed-square directions come from
+Hakan Karakuş's earlier work~\cite{planes,transfer}. The integrated area
+estimate, new weights, manuscript and computations were developed with
+OpenAI assistance during a research discussion with the author.
+
+\begin{thebibliography}{9}
+\bibitem{planes} H. Karakuş, \emph{Finite cube packing}, weighted parallel planes.
+\href{\oldrepo/results/finite-cube-packing.md}{Square Packing repository, revision f87a048}.
+\bibitem{transfer} H. Karakuş, \emph{From square packing to cube packing}.
+\href{\oldrepo/papers/from-square-packing-to-cube-packing.tex}{Manuscript at revision f87a048}.
+\bibitem{daniel} E. Daniel, following Burns and Massaccesi, $s(21)=5$.
+\href{https://squaremath.org/cases/21.html}{The Squares Project, case 21, T-052}.
+\bibitem{dewinter} J. de Winter, proposed computer-assisted proof of $s(20)=5$.
+\href{https://github.com/jlevy/squares/issues/1227}{Submission and review} and the
+\href{https://squaremath.org/cases/20.html}{case 20 register}, accessed 13 December 2026.
+\end{thebibliography}
+\end{document}

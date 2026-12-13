@@ -3,10 +3,8 @@
 \usepackage[sectionnumbers]{squarepacking}
 \paperdetails[Deficiency and wasted volume in cube packing]{Asymptotic bounds for deficiency and wasted volume in cube packing}
   {Working manuscript for mathematical review}
-\author{Hakan Karakuş\\[2pt]\small Department of Mathematics, Bo\u{g}azi\c{c}i University}
 \allowdisplaybreaks[2]
 \setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
-\date{December 2026\\[3pt]\small Working manuscript for review}
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -43,28 +41,33 @@ First consider real side lengths. An integer side admits a perfect tiling. At ev
 For $N\ge1$, every rectangular box with side lengths in $[N,2N]$ admits a packing with uncovered volume at most $C N^{3/2}$ for an absolute constant $C$. Each unit cube has an edge parallel to some coordinate axis. In particular, $W_3(L)=O(L^{3/2})$ for all real $L\ge1$.
 \end{theorem}
 
-The choice of axis can vary from tile to tile. This matters at a half-integer side $L$, where any one direction common to all tiles and parallel to a container axis forces waste of at least $L^2/2$. Section~\ref{sec:direct} proves Theorem~\ref{thm:direct} independently of the lower-bound arguments. Readers interested in the construction can go directly there.
+The choice of axis can vary from tile to tile. This matters at a half-integer side $L$, where any one direction common to all tiles and parallel to a container axis forces waste of at least $L^2/2$. Section~\ref{sec:direct} gives the unconditional construction for Theorem~\ref{thm:direct}. Lean verifies both the volume bound and the edge condition.
 
-The finite transfer inequalities in \cite{repo} compare the deletion thresholds at each integer $k$, and the same section method gives $W_3(L)\ge W_2(L)/3$ for $L\ge1$. To estimate the growth of $c_3^*(k)$ directly, we study the geometry of the entire packing. How much faster can cubic deficiency grow than planar deficiency? We propose the following two lower bounds. Both depend on the quantitative conservation argument in Section~\ref{sec:conservation}, whose status we detail at the end of the paper.
+The finite transfer inequalities in \cite{repo} compare the deletion thresholds at each integer $k$, and the same section method gives $W_3(L)\ge W_2(L)/3$ for $L\ge1$. How much faster can cubic deficiency grow than planar deficiency? The proposed derivations of the counting and phase estimates below use quantitative local conservation (Section~\ref{sec:conservation}) and remain under review.
 
 \begin{theorem}[Deficiency]\label{thm:def}
-There are absolute constants $C>0$ and $k_0$ such that
+Assume the selected-line counting estimate \eqref{eq:master} holds uniformly for all sufficiently large integers $k$ and all packings of $N$ unit cubes at side $0\le s<k$, with $D=k^3-N$ and $\delta=k^{-7/12}$. Then there are constants $C>0$ and $k_0$ such that
 \[
  c_3^*(k)\ge Ck^{13/12}\qquad(k\ge k_0).
 \]
 \end{theorem}
 \begin{theorem}[Wasted volume]\label{thm:waste}
-There is an absolute constant $C>0$ such that, for $L\ge1$,
+Assume there are constants $A,\tau_0>0$ such that every packing of $N$ unit cubes at side $L\ge1$, with uncovered volume $D=L^3-N$, satisfies the boundary phase estimate
+\[
+ L^2\lvert e^{2\pi iL}-1\rvert\le A(D/\tau+L\tau D)
+ \qquad(0<\tau\le\tau_0).
+\]
+Then there is a constant $C=C(A,\tau_0)>0$ such that, for every $L\ge1$,
 \[
  W_3(L)\ge C L^{3/2}\dist(L,\Z).
 \]
-In particular, $W_3(k+1/2)\gtrsim k^{3/2}$.
+In particular, $W_3(k+1/2)\gtrsim k^{3/2}$ for every positive integer $k$.
 \end{theorem}
 The one-deletion theorem $s_2(k^2-1)=k$ \cite{repo} gives $c_2^*(k)\ge1$ for $k\ge2$. Ryu's planar constructions give $c_2^*(k)=O(k^{2/5})$, an estimate formalized in Lean by Daniel \cite{daniel}. Ryu's sharper construction gives $c_2^*(k)=O(k^{3/8})$ \cite{ryu}.
 \begin{corollary}[Cubic and planar deficiency]\label{cor:ratio}
-Under Theorem~\ref{thm:def}, the ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, the lower bound is $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
+Under the counting hypothesis of Theorem~\ref{thm:def}, the ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, the lower bound is $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
 \end{corollary}
-A shorter proof of divergence uses the linear lower bound $D_3(k)\gtrsim k$ from Proposition~\ref{prop:linear} and the planar upper bound. Each cube carries a flux whose normal trace depends only on the normal of the face. Neighboring cubes can rotate about that normal while preserving the trace. Sections~\ref{sec:junction}--\ref{sec:conservation} quantify this conservation in nearly tiled regions. A complete-chord count then gives the linear bound. Periodic phase transport gives Theorem~\ref{thm:waste}, and Sections~\ref{sec:tensor}--\ref{sec:def} use positive semidefinite tensors and compensated integrability to prove Theorem~\ref{thm:def}. If each tile has an edge parallel to a container axis, strict compression requires $\Omega(k^{7/6})$ deletions even when the choice of axis varies from tile to tile (Proposition~\ref{prop:axial}).
+A shorter proof of divergence uses the linear lower bound $D_3(k)\gtrsim k$ from Proposition~\ref{prop:linear} and the planar upper bound. Each cube carries a flux whose normal trace depends only on the normal of the face. Neighboring cubes can rotate about that normal while preserving the trace. Sections~\ref{sec:junction}--\ref{sec:conservation} quantify this conservation in nearly tiled regions. A complete-chord count then gives the linear bound. Section~\ref{sec:phase} uses periodic phase transport for the boundary estimate in Theorem~\ref{thm:waste}. Sections~\ref{sec:tensor}--\ref{sec:def} use positive semidefinite tensors and compensated integrability to estimate the chord costs in \eqref{eq:master}. If each tile has an edge parallel to a container axis, the corresponding counting estimate gives $\Omega(k^{7/6})$ deletions even when the choice of axis varies from tile to tile (Proposition~\ref{prop:axial}).
 
 Karimi's construction \cite{karimi} gives the upper bound $c_3^*(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. With Ryu's planar estimate this gives $c_3^*(k)=O(k^{11/8})$. For wasted volume the shell gives $O(L^{8/5})$, which Theorem~\ref{thm:direct} improves. Together with the proposed lower bound in Theorem~\ref{thm:waste}, the direct construction would give
 \[
@@ -587,7 +590,7 @@ Since $D_2(j)=c_2^*(j)+1$, the sum is $O(k^{1+\alpha})$. Apply first the planar 
 
 \section{The direct construction for boxes}\label{sec:direct}
 
-In this section the cost of a packing is the volume left uncovered, or the area left uncovered for a planar strip. We require each cube to have an edge parallel to a coordinate axis. We will extrude planar squares in different directions, using only translations, reflections and coordinate permutations to assemble the pieces.
+We construct the packings of Theorem~\ref{thm:direct}. The cost of a packing is the volume left uncovered, or the area left uncovered for a planar strip. We require each cube to have an edge parallel to a coordinate axis. We will extrude planar squares in different directions, using only translations, reflections and coordinate permutations to assemble the pieces.
 
 We first allow a single sloping face. In coordinates $(x,y,z)$, the face is $y=g(x)$ and the $x,z$ lengths are integers. Remove an integer grid from below, leaving a height close to $H$, a small fixed fraction of $N$. Slice in unit steps in $x$. In each slice, the remaining height is almost constant, so we can pack squares in the $yz$ plane and extrude each through one unit of $x$.
 
@@ -744,7 +747,7 @@ ChatGPT assisted with mathematical exploration, proof development and exposition
 
 For the local conservation argument, Lean proves the junction classification (Lemma~\ref{lem:junction}) and exact cancellation on a tiled neighborhood. For a fixed smoothing kernel the angular divergence tends uniformly to zero with the local waste, including at container walls. At an interior contact of two faces, the normal mismatch and the tested flux are each bounded linearly by the nearby waste. Lean also verifies the area cost of an exposed gap in a mixed slice and the connectedness of the transverse contact graph for two distinct frames.
 
-The formal deduction of ratio divergence still assumes a linear conservation estimate at all junctions. Its proof requires the remaining single-frame and two-frame arguments in Section~\ref{sec:conservation}, including the full mixed-slice estimate (Lemma~\ref{lem:mixed}). The stronger lower exponents also use phase transport and compensated integrability. The new analytic lower bounds are presented for independent review.
+The formal deduction of ratio divergence still assumes a linear conservation estimate at all junctions. Its proof requires the remaining single-frame and two-frame arguments in Section~\ref{sec:conservation}, including the full mixed-slice estimate (Lemma~\ref{lem:mixed}). Lean derives the deficiency exponent in Theorem~\ref{thm:def} from the counting estimate \eqref{eq:master} and the waste bound in Theorem~\ref{thm:waste} from its boundary phase estimate. The analytic derivations of these two inputs remain under review.
 
 \begin{thebibliography}{9}
 \bibitem{bui}

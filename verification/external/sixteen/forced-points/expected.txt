@@ -1,0 +1,66 @@
+mixed
+0 0 mixed: passed 586084 boxes, 4777334 assignments, depth 23
+0 1 mixed: passed 1164140 boxes, 9494683 assignments, depth 23
+1 0 mixed: passed 1763038 boxes, 15156983 assignments, depth 23
+1 1 mixed: passed 2315912 boxes, 20431095 assignments, depth 23
+2 0 mixed: passed 2406370 boxes, 21063936 assignments, depth 23
+2 1 mixed: passed 2494208 boxes, 21679782 assignments, depth 23
+3 0 mixed: passed 3534518 boxes, 30817975 assignments, depth 24
+3 1 mixed: passed 3711580 boxes, 32378821 assignments, depth 24
+4 0 mixed: passed 3721974 boxes, 32425770 assignments, depth 24
+4 1 mixed: passed 3732368 boxes, 32472776 assignments, depth 24
+5 0 mixed: passed 3867246 boxes, 33743810 assignments, depth 24
+5 1 mixed: passed 3930634 boxes, 34340825 assignments, depth 24
+6 0 mixed: passed 4478876 boxes, 38977580 assignments, depth 24
+6 1 mixed: passed 5016352 boxes, 43534625 assignments, depth 24
+7 0 mixed: passed 5603968 boxes, 49477865 assignments, depth 24
+7 1 mixed: passed 6151624 boxes, 55173759 assignments, depth 24
+8 0 mixed: passed 6670968 boxes, 59735168 assignments, depth 24
+8 1 mixed: passed 7179924 boxes, 64182379 assignments, depth 24
+large
+0 0 large: passed 50276 boxes, 326750 assignments, depth 18
+0 1 large: passed 99596 boxes, 646821 assignments, depth 18
+1 0 large: passed 774546 boxes, 5820553 assignments, depth 24
+1 1 large: passed 872740 boxes, 6555978 assignments, depth 24
+2 0 large: passed 931340 boxes, 6936561 assignments, depth 24
+2 1 large: passed 989474 boxes, 7312650 assignments, depth 24
+3 0 large: passed 1875220 boxes, 14095634 assignments, depth 24
+3 1 large: passed 1979182 boxes, 14879724 assignments, depth 24
+4 0 large: passed 1987140 boxes, 14907895 assignments, depth 24
+4 1 large: passed 1995096 boxes, 14936036 assignments, depth 24
+5 0 large: passed 2101056 boxes, 15773679 assignments, depth 24
+5 1 large: passed 2136808 boxes, 16047001 assignments, depth 24
+twoarrows
+Test 0 (58 excluded points): 96130 boxes, 4028695 assignments, depth 31
+Test 1 (52 excluded points): 32978 boxes, 1161964 assignments, depth 20
+Test 2 (53 excluded points): 49608 boxes, 1929327 assignments, depth 20
+Test 3 (63 excluded points): 93724 boxes, 4356779 assignments, depth 30
+Test 4 (64 excluded points): 33330 boxes, 1683053 assignments, depth 24
+Test 5 (64 excluded points): 43346 boxes, 1605080 assignments, depth 23
+cross196
+signs -1 -1 -1: 182343 nodes
+signs -1 -1  1: 227695 nodes
+signs -1  1 -1: 244267 nodes
+signs -1  1  1: 380411 nodes
+signs  1 -1 -1: 834509 nodes
+signs  1 -1  1: 784429 nodes
+signs  1  1 -1: 544173 nodes
+signs  1  1  1: 1627359 nodes
+crossedge: passed 4825186 nodes, maximum depth 30
+shape
+shape: passed 382170 boxes, 5341489 assignments, depth 21
+shiftedside
+shiftedside 550 cumulative 41580 boxes, 1559030 assignments, depth 21
+shiftedside 600 cumulative 70184 boxes, 2634730 assignments, depth 21
+pairtest
+Two-face cases 303 {'base': 219, 'extended': 65, 'cross': 4, 'origin': 15}
+Seven skew pair checks passed
+Seven antipodal pair checks passed
+d1
+sign 1 (23 exclusions): 49584 boxes, 562694 assignments, depth 27
+sign -1 (24 exclusions): 45670 boxes, 641710 assignments, depth 27
+reach
+extra: passed 175392 boxes, 1478772 assignments, depth 24
+arc
+arc passed 1715 boxes to depth 14
+All ten programs passed.

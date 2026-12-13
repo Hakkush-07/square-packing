@@ -67,6 +67,13 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf"
   - type: unpublished
+    title: Twenty squares from 114 cubes
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-squares-from-114-cubes.pdf"
+  - type: unpublished
     title: Asymptotic bounds for deficiency and wasted volume in cube packing
     authors:
       - given-names: Hakan
@@ -80,3 +87,10 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/on-the-optimal-piercing-density-of-unit-squares.pdf"
+  - type: unpublished
+    title: Fractional piercing at side three
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/fractional-piercing-at-side-three.pdf"

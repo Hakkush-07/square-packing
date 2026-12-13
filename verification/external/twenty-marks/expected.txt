@@ -1,0 +1,48 @@
+   C  P  A  B      after slabs, after roles
+(8, 0, 2, 9) 73 3
+missing ((0, 1), (2, 6), (4, 5))
+missing ((0, 2), (1, 5), (4, 6))
+missing ((0, 4), (1, 5), (2, 6))
+(8, 0, 3, 8) 36 0
+(8, 1, 0, 10) 174 0
+(8, 1, 1, 9) 16 0
+(8, 1, 2, 8) 2 0
+(8, 2, 0, 9) 8 0
+(8, 2, 1, 8) 0 0
+(8, 3, 0, 8) 0 0
+(9, 0, 2, 8) 226 0
+(9, 1, 0, 9) 880 0
+(9, 1, 1, 8) 64 0
+(9, 2, 0, 8) 48 0
+(10, 0, 2, 7) 220 0
+(10, 1, 0, 8) 1476 0
+(10, 1, 1, 7) 68 0
+(10, 2, 0, 7) 60 0
+(11, 1, 0, 7) 1056 0
+(12, 1, 0, 6) 340 0
+No symmetries used. {'slabs': 8620, 'labels': 252, 'layouts': 36}
+{'after slabs': 81144, 'labels, A=1': 744, 'final diamond test': 12, 'layouts, A=1': 36, 'labels, A=2': 252, 'layouts, A=2': 36}
+x 7 1 1 0
+x 7 -1 1 0
+x 8 1 1 0
+x 8 -1 1 0
+y 10 1 1 0
+y 10 -1 1 0
+y 8 1 1 0
+y 8 -1 1 0
+z 7 1 10 9
+z 7 -1 10 9
+z 9 1 1 0
+z 9 -1 1 0
+All sections passed. Total angular leaves 30
+80 coefficients, minimum 0
+80 coefficients, minimum 10483/16384
+80 coefficients, minimum 44697/16384
+720 coefficients, minimum 0
+Terminal boxes 1364 Counter({8: 334, 6: 308, 10: 155, 5: 122, 9: 104, 4: 90, 13: 77, 3: 50, 12: 40, 2: 30, 14: 20, 11: 18, 1: 14, 7: 2})
+width: passed 2281173 nodes, maximum depth 33
+C1 verified. 148858 orientation nodes, 1333694 assignment nodes, depth 26.
+D verified. 3833016 orientation nodes, 35633173 assignment nodes, depth 37.
+A verified. 5323006 orientation nodes, 45492606 assignment nodes, depth 40.
+B verified. 241166 orientation nodes, 1360394 assignment nodes, depth 34.
+C2 verified. 110262 orientation nodes, 561467 assignment nodes, depth 23.

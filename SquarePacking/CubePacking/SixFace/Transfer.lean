@@ -3,6 +3,7 @@ module
 public import SquarePacking.CubePacking.SixFace.Counting
 public import SquarePacking.CubePacking.Geometry.Normalization
 public import SquarePacking.CubePacking.Sections.Reflection
+public import SquarePacking.CubePacking.Sections.SquareCount
 import SquarePacking.HypercubePacking.WallNeighborhood
 
 /-! # Transferring a single-wall estimate across all six faces
@@ -18,10 +19,6 @@ open Set MeasureTheory
 open scoped ENNReal
 
 namespace SquarePacking.CubePacking
-
-/-- An extractable unit square contributes one to the count at this plane. -/
-def UnitCube.squareIndicator (q : UnitCube) (r : ℝ) : ℝ := by
-  classical exact if q.containsSquareAt r then 1 else 0
 
 /-- A cap of depth `s` is charged to the area at `r` and to an extracted square.
 The two coefficients sum to `s`, the cap volume of an aligned tile on the wall. -/
@@ -102,12 +99,13 @@ private theorem indicator_sum_le {ι : Type*} [Fintype ι] {x : ℝ} {k : ℕ} (
     (hd : Pairwise fun a b => Disjoint (P.tile a).closedTile (P.tile b).closedTile) (r : ℝ) :
     (∑ a, (P.tile a).squareIndicator r) ≤ SquarePacking.strictPackingNumber k := by
   classical
-  let G := Finset.univ.filter fun a => (P.tile a).containsSquareAt r
+  let G := P.squareTiles r
   let Q := P.ofEmbedding (Function.Embedding.subtype (· ∈ G))
   have count := Q.card_le_planar_strictPackingNumber hx hxk
     (fun _ _ hab => hd (Subtype.val_injective.ne hab)) r (fun a => (Finset.mem_filter.mp a.prop).2)
   have h : G.card ≤ SquarePacking.strictPackingNumber k := by simpa using count
-  simpa only [UnitCube.squareIndicator, Finset.sum_boole] using (Nat.cast_le (α := ℝ)).mpr h
+  rw [P.sum_squareIndicator]
+  exact_mod_cast h
 
 private theorem upper_estimate {s r b k : ℝ} (wall : WallEstimate s r b) (hb : 0 ≤ b)
     (q : UnitCube) (hK : q.closedTile ⊆ container k) :

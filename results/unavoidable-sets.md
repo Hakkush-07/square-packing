@@ -13,8 +13,10 @@ Write $\tau_d(L)$ for the minimum count with boundary hits allowed, $\tau_d^\cir
 | [What comes after eight marks?](#why-nine-and-ten-are-skipped) | $\tau_3(L_0)=8$ and $\tau_3(L)=11$ for $L_0<L\le2.708$ | Lean |
 | [When does the grid suffice?](#beyond-a-perfect-grid) | For $d=2,3$, $m^d$ marks suffice through side $2+(m-1)/\sqrt2$ | Lean |
 | [When is one point enough?](#other-finite-bounds) | Through side $38/25$ in all dimensions, and at side two for closed hits through dimension seven | Lean, with two external checks for the dimension-seven bound |
-| [What happens at sides three and four?](#cubes-of-sides-three-and-four) | $\tau_3^\ast(3)\le18$, $\tau_3(3)\le21$, $\tau_3^\circ(3)=27$, $\tau_3^\circ(4)=64$ | Lean with an external orientation check for the fractional bound |
-| [Can fewer marks suffice?](#twenty-marks-at-side-three) | $\tau_3(3)=20$, $52\le\tau_3(4)\le59$, $\tau_3^\ast(4)\ge48$ | Drafts |
+| [What happens at sides three and four?](#cubes-of-sides-three-and-four) | $\tau_3(3)\le21$, $\tau_3^\circ(3)=27$, $\tau_3^\circ(4)=64$ | Lean |
+| [How little mass can pierce every tile at side three?](#fractional-piercing-at-side-three) | $52/3\le\tau_3^\ast(3)\le18$ | Lower bound in the paper with partial Lean formalization. The upper bound uses the 42-mark orientation check. |
+| [How many ordinary marks at side three?](#twenty-marks-at-side-three) | $\tau_3(3)=20$, also for cubes with a coordinate-parallel edge | Proposed computer-assisted proof, with public replays and a partial Lean formalization |
+| [Can fewer marks suffice at side four?](#between-52-and-59-marks-at-side-four) | $52\le\tau_3(4)\le59$, $\tau_3^\ast(4)\ge48$ | Draft |
 | [How long does one interior mark per planar cell suffice?](#integer-sides-in-the-plane) | The drafts place the first failure between sides 9 and 16 inclusive. At nine they give 81–84 marks. | Lean covers equality through four. The larger bounds are draft claims. |
 
 **Proof coverage.** Lean links below identify formal results and their hypotheses. Sections marked **Draft** report working manuscripts that still need independent review. Their full texts and supporting computations are unavailable in this repository. The [density results](piercing-density.md) explain what happens as the box grows.
@@ -130,15 +132,23 @@ To pass from two to $m$, reserve a subbox just above the relevant threshold for 
 
 ## Cubes of sides three and four
 
-At side three, the [21-point construction](finite-cube-packing.md#why-22-cubes-need-side-three) gives $\tau_3(3)\le21$. The [42-mark construction](finite-cube-packing.md#why-19-cubes-need-side-three) puts mass $1/3$ on each of 30 marks and $2/3$ on each of 12 edge midpoints. Its total mass is 18, so $\tau_3^\ast(3)\le18$. This rules out 19 cubes below side three. The argument uses the [2,481-box orientation check](../verification/external/side-three-covers/README.md). Meanwhile, $\tau_3^\circ(3)=27$. [Lean witnesses at side three](../SquarePacking/Piercing/SideThree.lean)
+At side three, the centre, vertices and edge midpoints of the central unit cube give a formally verified 21-mark cover. The proposed 20-mark construction below sharpens this bound. Requiring the mark to lie in the tile interior raises the minimum to 27 at side three. At side four the interior minimum is 64. [21-point construction](finite-cube-packing.md#why-22-cubes-need-side-three) · [Twenty-mark argument](#twenty-marks-at-side-three) · [Lean witnesses at side three](../SquarePacking/Piercing/SideThree.lean) · [Grid theorem](../SquarePacking/Piercing/GridBounds.lean#L39)
 
-The [grid theorem](../SquarePacking/Piercing/GridBounds.lean#L39) also gives $\tau_3^\circ(4)=64$. Allowing boundary hits can save many marks.
+### Fractional piercing at side three
+
+A single nonnegative measure that gives every closed unit cube mass at least one must have total mass at least $52/3$. The known 42-mark construction gives a measure of mass 18. The exact fractional piercing number lies between them. [Paper](../papers/fractional-piercing-at-side-three.pdf) · [LaTeX](../papers/fractional-piercing-at-side-three.tex)
+
+For the lower bound, give weights to a family of moving test cubes. Every admissible measure must charge each test. If the weighted number of cubes containing any fixed point has limit superior at most one, integration gives the sum of the test weights as a lower bound on the mass. This works even for atoms at boundary points. With one diagonal prism the test weights sum to $225/13>17$. For the sharper bound, put the origin at the centre. When the smallest absolute coordinate is $1/2$ and the other two exceed it, at most eleven of twelve possible hits from two prism shapes can occur. This improves the bound by $1/39$. [Averaging lemma](../SquarePacking/Piercing/Fractional/Averaging.lean) · [Eleven-hit lemma](../SquarePacking/Piercing/SideThree/Prisms.lean)
+
+The simpler bound already explains a limitation of packing arguments. If 17 cubes fit below side three, one can separate their closed tiles at side three. Counting one unit of mass per tile would give a contradiction only from a measure of mass strictly below 17. The paper also proves left continuity at three, so choosing a different measure at each slightly smaller side cannot give that contradiction either. The 42-mark construction does exclude 19 cubes. It puts mass $1/3$ on each of 30 marks and $2/3$ on each of 12 edge midpoints. [42-mark proof](finite-cube-packing.md#why-19-cubes-need-side-three) · [Orientation check](../verification/external/side-three-covers/README.md)
+
+Lean proves the averaging lemma, the eleven-hit exclusion and both weight calculations. The lower-bound theorems take the geometric incidence estimates for the moving cubes as an explicit hypothesis. The paper derives those estimates from the rotations and translations. The upper endpoint uses the independent orientation certificate. [Incidence table](../SquarePacking/Piercing/SideThree/Incidences.lean) · [Lower-bound theorems](../SquarePacking/Piercing/SideThree/FractionalLower.lean) · [Verification guide](../docs/verification.md#fractional-piercing-at-side-three)
 
 ### Twenty marks at side three
 
-**Draft.** The proposed value is $\tau_3(3)=20$ even if each test cube must have an edge parallel to a coordinate axis. The choice of axis may vary between cubes. The lower bound enumerates labels on the cube graph, then rules out the remaining configurations geometrically.
+**Proposed computer-assisted result.** Twenty points suffice to meet every closed unit cube in a cube of side three, and every set of nineteen misses a tile. The minimum is also twenty if each tile must have at least one edge parallel to a coordinate axis. The choice of axis may vary from tile to tile. [Proof guide](../verification/external/twenty-marks/proof.md) · [Replay and expected counts](../verification/external/twenty-marks/README.md)
 
-For the upper bound the draft proposes the following set in $[-1.5,1.5]^3$. Use independent signs in each group, with the coordinates in the order shown.
+For the upper bound use the following set in $[-1.5,1.5]^3$. The signs within each group are independent and the coordinate order is fixed.
 
 ```math
 \begin{gathered}
@@ -148,7 +158,11 @@ For the upper bound the draft proposes the following set in $[-1.5,1.5]^3$. Use 
 \end{gathered}
 ```
 
-These groups contribute $1+1+4+4+2+4+4=20$ marks. The proposed proof subdivides the possible centres and uses interval bounds on the rotations of an arbitrary unit cube. The [19-cube packing result](finite-cube-packing.md#why-19-cubes-need-side-three) already implies $s_3(21)=3$. Here the question is the minimum number of ordinary marks.
+**Why nineteen fail.** Classify each mark by its relation to the faces, edges and vertices of the central unit cube. Each outer slab needs at least seven marks. Small tilts give necessary labels at each end of a missing edge. Two enumerations implement these constraints independently. One uses symmetry and leaves three layouts. The other keeps all placements and leaves 36 layouts with 252 compatible labellings. In every survivor the two face marks can be put on the negative $x$ and $y$ faces. A small rotation about $z$, followed by a translation, then misses all nineteen points. The lower bound using only coordinate-parallel edges has an additional one-face case, eliminated by two tilted squares and a final rotation. [Lower-bound deductions](../verification/external/twenty-marks/proof.md#why-nineteen-marks-fail) · [Lean proof of the two-face rotation](../SquarePacking/Piercing/SideThree/Twenty/Escape.lean)
+
+**Why twenty suffice.** For a tile with a coordinate-parallel edge, project the marks in its unit slab onto the other two axes. The resulting planar tests close in 30 angular intervals. For a freely rotated tile the proof uses inscribed balls, disks and chords to reduce the possible centres. After 1,364 terminal centre boxes, any missed tile would have to lie with its centre in one of five regions. In each region an interval search tries the possible violated faces of every tested mark. All five searches close. [Planar check](../verification/external/twenty-marks/parallel.py) · [Geometric estimates](../verification/external/twenty-marks/geometry.md) · [All-orientations argument](../verification/external/twenty-marks/proof.md#covering-freely-rotated-cubes)
+
+Lean proves the two-face escape and the unrestricted equality from three stated inputs. These are the reduction of a hypothetical 19-point cover to a two-face layout, the reduction of a missed tile to the five centre regions, and coverage in each region. The geometric reductions and their correspondence with the finite searches remain available for independent review. The earlier 21-point cover has a complete Lean proof. [20-point theorem](../SquarePacking/Piercing/SideThree/Twenty.lean) · [Verification boundary](../verification/external/twenty-marks/README.md#what-lean-proves) · [21-point construction](finite-cube-packing.md#why-22-cubes-need-side-three)
 
 ### Between 52 and 59 marks at side four
 

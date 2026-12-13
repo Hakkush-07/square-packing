@@ -1,0 +1,29 @@
+side
+Test 0 (14 excluded points): 30094 boxes, 301537 assignments, depth 15
+mixedside
+Test 0 (40 excluded points): 21492 boxes, 413560 assignments, depth 17
+Test 1 (40 excluded points): 16396 boxes, 294523 assignments, depth 15
+plain66
+face16 mode 3: passed 1030564 boxes, 8306363 assignments, depth 23
+mixed66
+8 0 mixed: passed 923552 boxes, 8261645 assignments, depth 23
+8 1 mixed: passed 1813464 boxes, 16214158 assignments, depth 23
+both
+Test 0 (58 excluded points): 46904 boxes, 2268859 assignments, depth 24
+Test 1 (58 excluded points): 63778 boxes, 2933175 assignments, depth 24
+Test 2 (44 excluded points): 148488 boxes, 6227363 assignments, depth 31
+Test 5 (58 excluded points): 26252 boxes, 882602 assignments, depth 16
+facing
+Test 0 (51 excluded points): 158806 boxes, 7136591 assignments, depth 31
+Test 5 (61 excluded points): 55046 boxes, 2224518 assignments, depth 23
+shapeFar
+shape: passed 404640 boxes, 4267861 assignments, depth 24
+shape: passed 459710 boxes, 5014729 assignments, depth 24
+shape: passed 416402 boxes, 4399784 assignments, depth 24
+arc16
+arc passed 2105 boxes to depth 14
+vertex
+Vertex certificate passed 4667 boxes, depth 18
+chord 11691
+Single-face cases 70 {(0, 1): 11, (0, 2): 19, (0, 3): 6, (1, 1): 11, (1, 2): 18, (1, 3): 5}
+Two-face cases 993 {'base': 694, 'extended': 243, 'fixed': 17, 'side': 4, 'face': 3, 'side and mixed': 1, 'cross': 2, 'origin': 26, 'propagated': 3}

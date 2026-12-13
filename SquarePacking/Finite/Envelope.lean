@@ -1,7 +1,6 @@
 module
 
-public import SquarePacking.Finite.Clamping
-public import SquarePacking.Finite.Periodic
+public import SquarePacking.Finite.FineGrid.Windows
 
 /-! # The additional side length from the fine field's mass margin -/
 
@@ -42,7 +41,8 @@ theorem WallGains.packing_bound {L d : ℝ} {D : Density} (h : WallGains L D)
       exact mul_le_mul_of_nonneg_left (wallCount_sum hL hd₀ hd P)
         (by unfold envelopeBound; positivity)
 
-theorem minimumSide_half_integer_gain (field : WallEnvelope) {k : ℕ} (hk : 16 ≤ k) :
+private theorem gain_of_density {k : ℕ} (hk : 16 ≤ k) {D : Density}
+    (hf : LocalField fineProfile (k + 1 / 2) (k + 1 / 2) D) (hg : WallGains (k + 1 / 2) D) :
     (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) := by
   let L := (k : ℝ) + 1 / 2
   let d := 1 / (84 * L)
@@ -56,11 +56,32 @@ theorem minimumSide_half_integer_gain (field : WallEnvelope) {k : ℕ} (hk : 16 
     linarith
   by_contra! h
   obtain ⟨_, ⟨P⟩⟩ := minimumSide_le_iff.mp h
-  obtain ⟨D, hf, hg⟩ := field k hk
   have hb := hg.packing_bound (hf.covers (fine_gap hk) (fine_gap hk)) hL hd₀ hd P
   rw [hf.total, budget_fine, Nat.cast_sub (by omega : 5 ≤ k ^ 2 + k)] at hb
   push_cast at hb
   unfold L at hgain
   linarith
+
+theorem minimumSide_half_integer_gain (field : WallEnvelope) {k : ℕ} (hk : 16 ≤ k) :
+    (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) := by
+  obtain ⟨_, hf, hg⟩ := field k hk
+  exact gain_of_density hk hf hg
+
+/-- The enlarged-square bound for the tabulated fine density needs the local
+field certificate only at the chosen side. The wall-shift estimate is proved in Lean. -/
+theorem minimumSide_half_integer_gain_of_fineGrid {k : ℕ} (hk : 16 ≤ k)
+    (field : let L : ℝ := k + 1 / 2
+      LocalField fineProfile L L (FineGrid.density L L)) :
+    (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) :=
+  gain_of_density hk field (FineGrid.wallGains hk)
+
+/-- Local field certificates for the tabulated measures give the family used by the
+general packing theorem. The default gain proof is `FineGrid.wallGains`. -/
+theorem wallEnvelope_of_fineGrid
+    (field : ∀ k : ℕ, 16 ≤ k → let L : ℝ := k + 1 / 2
+      LocalField fineProfile L L (FineGrid.density L L))
+    (gains : ∀ k : ℕ, 16 ≤ k → let L : ℝ := k + 1 / 2
+      WallGains L (FineGrid.density L L) := fun _ hk => FineGrid.wallGains hk) : WallEnvelope :=
+  fun k hk => ⟨_, field k hk, gains k hk⟩
 
 end SquarePacking.Finite

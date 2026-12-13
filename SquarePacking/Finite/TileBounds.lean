@@ -19,19 +19,28 @@ private theorem rotation_sq (q : UnitSquare) (p : Point) :
   linear_combination ((p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2) *
     Real.sin_sq_add_cos_sq q.angle
 
-/-- Rational upper bound for the half-diagonal. -/
-theorem offset_lt {q : UnitSquare} {p : Point} (hp : p ∈ q.closedTile) :
-    |p.1 - q.center.1| < 709 / 1000 ∧ |p.2 - q.center.2| < 709 / 1000 := by
+/-- The distance from the center in either coordinate is at most the half-diagonal. -/
+theorem offset_le_half_diagonal {q : UnitSquare} {p : Point} (hp : p ∈ q.closedTile) :
+    |p.1 - q.center.1| ≤ √2 / 2 ∧ |p.2 - q.center.2| ≤ √2 / 2 := by
   obtain ⟨⟨hu₀, hu₁⟩, ⟨hv₀, hv₁⟩⟩ := hp
   have hr : (p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2 ≤ 1 / 2 := by
     rw [← rotation_sq]
     nlinarith only [mul_nonneg (sub_nonneg.mpr hu₀) (sub_nonneg.mpr hu₁),
       mul_nonneg (sub_nonneg.mpr hv₀) (sub_nonneg.mpr hv₁)]
-  constructor
-  · rw [← sq_lt_sq₀ (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 709 / 1000), sq_abs]
-    linarith [sq_nonneg (p.2 - q.center.2)]
-  · rw [← sq_lt_sq₀ (abs_nonneg _) (by norm_num : (0 : ℝ) ≤ 709 / 1000), sq_abs]
-    linarith [sq_nonneg (p.1 - q.center.1)]
+  have hs : (√2 / 2 : ℝ) ^ 2 = 1 / 2 := by
+    rw [div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  constructor <;> rw [← sq_le_sq₀ (abs_nonneg _) (by positivity), sq_abs, hs]
+  · linarith [sq_nonneg (p.2 - q.center.2)]
+  · linarith [sq_nonneg (p.1 - q.center.1)]
+
+/-- Rational upper bound for the half-diagonal. -/
+theorem offset_lt {q : UnitSquare} {p : Point} (hp : p ∈ q.closedTile) :
+    |p.1 - q.center.1| < 709 / 1000 ∧ |p.2 - q.center.2| < 709 / 1000 := by
+  have bound : √2 / 2 < (709 / 1000 : ℝ) := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+  obtain ⟨hx, hy⟩ := offset_le_half_diagonal hp
+  exact ⟨hx.trans_lt bound, hy.trans_lt bound⟩
 
 private theorem mem_of_sq_le {q : UnitSquare} {p : Point}
     (hp : (p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2 ≤ 1 / 4) :

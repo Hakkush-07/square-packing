@@ -2,12 +2,12 @@
 
 [Project overview](../README.md) · [Lean library](lean.md) · [Finite cube results](../results/finite-cube-packing.md) · [Continuous integration](../.github/workflows/verify.yml)
 
-The [results pages](../README.md#results) state the mathematical conclusions. This guide describes how to check the different parts of a proof. For example, the [17-cube argument](../results/finite-cube-packing.md#seventeen-cubes-and-the-42-marks) uses geometry, computer searches and a Lean proof. The [Lean statement](../SquarePacking/CubePacking/Seventeen.lean#L51) takes four geometric inputs in addition to the [six certificate hypotheses](../SquarePacking/CubePacking/Seventeen.lean#L24) declared above it. Checking axioms alone cannot tell you which inputs a theorem takes.
+The [results pages](../README.md#results) state the mathematical conclusions. For example, in the proposed 16-cube proof the Lean kernel checks 194 incidence patterns, and the theorem about actual packings takes four geometric inputs. To check a result, read its theorem statement alongside the proof and the external computations that supply its inputs. [16-cube Lean statement](../SquarePacking/CubePacking/Sixteen.lean) · [Input-by-input guide](../verification/external/sixteen/README.md#what-lean-proves)
 
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
 | [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Lower bound with exponent $3/5$ | The matching upper bound comes from the constructions cited in the paper. |
-| [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and enlargement from the indicated density estimates | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles). The paper derives coverage and the single-shift estimate from the checks. |
+| [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and the signed wall-shift estimate for the fine field | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles) supply budgets and local coverage. |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Row selection, local obstruction with layers and endpoint rigidity on the selected tiles | No computation. The [paper](../papers/thirteen-squares-that-prevent-compression.pdf) also gives the construction, sliding and exceptional motion. |
 | [Two-face transfer](../SquarePacking/CubePacking/Transfer.lean) | The orientation check implies the finite deletion bound and the real-side waste comparison. The cap estimate is analytic. | [Exact integer check](../verification/external/two-face/README.md) |
@@ -15,11 +15,15 @@ The [results pages](../README.md#results) state the mathematical conclusions. Th
 | [22 cubes](../results/finite-cube-packing.md#why-22-cubes-need-side-three) | Exact minimum side three via the [21-point argument](../SquarePacking/Piercing/Finite.lean) | None |
 | [19 cubes](../results/finite-cube-packing.md#why-19-cubes-need-side-three) | The orientation cover implies the [42-mark budget](../SquarePacking/CubePacking/SideThree/Weight.lean) and the minimum side. | [Orientation subdivision](../verification/external/side-three-covers/README.md) |
 | [Small cube counts](../results/finite-cube-packing.md#small-counts-and-the-first-cube-beyond-a-grid) | Exact sides for 2–10 cubes and lower bounds for 12, 28 and 65 | Lean checks both the [two-layer packing and the lower bounds](../SquarePacking/CubePacking/SmallCounts.lean). |
-| [Piercing and unavoidable sets](../results/unavoidable-sets.md) | The jump from 8 to 11, larger grid bounds, packing transfers and the finite and periodic characterizations of density | Two other results use external checks. The fractional side-three bound uses the orientation check for 19 cubes. The [side-two centre theorem through dimension seven](../SquarePacking/Piercing/Center.lean#L28) inherits the two cover hypotheses. |
+| [Piercing and unavoidable sets](../results/unavoidable-sets.md) | The jump from 8 to 11, larger grid bounds, packing transfers and the finite and periodic characterizations of density | The [side-two centre theorem through dimension seven](../SquarePacking/Piercing/Center.lean#L28) uses two external cover checks. |
+| [Fractional piercing at side three](../results/unavoidable-sets.md#fractional-piercing-at-side-three) | Dual averaging for finite Borel measures, the eleven-hit prism estimate and both lower bounds from the incidence table | The [paper](../papers/fractional-piercing-at-side-three.pdf) proves the moving-cube incidence estimates. The 42-mark upper bound uses the orientation check for 19 cubes. |
+| [Twenty ordinary marks](../results/unavoidable-sets.md#twenty-marks-at-side-three) | Two-face escape, distinct physical marks, and $\tau_3(3)=20$ from the layout reduction, centre reduction and five regional bounds | [Geometric arguments and integer replays](../verification/external/twenty-marks/README.md) for unrestricted orientations and the case of a coordinate-parallel edge |
 | [Planar piercing](../results/piercing-density.md#piercing-unit-squares-in-the-plane) | $\rho_2=2/\sqrt3$, the integer-side interior limit, finite bounds and [periodic uniqueness](../SquarePacking/Piercing/Planar.lean#L59) | Lean constructs the [periodic faces](../SquarePacking/Piercing/Planar.lean#L24), proves the induced Euler inequality and verifies the triangle estimates. No external calculations are needed. |
+| [Twenty squares from 114 cubes](../results/finite-cube-packing.md#twenty-squares-from-114-cubes) | A common plane, an inscribed planar packing and the cube bounds from the one-cube estimate | [Two exact-arithmetic replays](#square-containing-sections) and the separate planar inputs at 21 and 20 squares |
 | [Weighted planes at sides 4–8](../results/finite-cube-packing.md#weighted-parallel-planes) | A rational cover for a given side implies its entire interval of exact minimum sides | The [external C++ verifier](../verification/external/weighted-planes/README.md) checks the five finite covers. These results are computer-assisted. |
 | [Two hypercubes through dimension seven](../results/hypercube-packing.md#two-cubes-through-dimension-seven) | Two finite covers imply the centre theorem and $s_d(n)=2$ for $1\le d\le7$ and $2\le n\le 2^d$ | [Two C++ programs](../verification/external/dimension-seven/README.md) check the allocation and simplex covers. The [uniform bound in all dimensions](../SquarePacking/HypercubePacking/CommonBall.lean#L156) needs neither input. |
-| [17 cubes](../results/finite-cube-packing.md#scope-of-verification) | Counting, resolution traces and the deduction of the interval $17\le n\le27$ from the geometric and finite inputs | [Five subdivisions](../verification/external/side-three-covers/README.md), [oblique certificates](../verification/external/oblique/README.md), [four groups of searches](../verification/external/side-three/README.md) and accompanying mathematical arguments |
+| [17 cubes](../verification/external/side-three/proof.md#scope-of-verification) | Counting, resolution traces and the deduction of the interval $17\le n\le27$ from the geometric and finite inputs | [Five subdivisions](../verification/external/side-three-covers/README.md), [oblique certificates](../verification/external/oblique/README.md), [four groups of searches](../verification/external/side-three/README.md) and accompanying mathematical arguments |
+| [16 cubes](../results/finite-cube-packing.md#sixteen-cubes-and-the-common-face) | Common-face deduction, triangle containment, census of 194 incidence patterns and the interval $16\le n\le27$ under the stated inputs | [Ownership reduction](../verification/external/sixteen/ownership.md), [local assignments and exclusions](../verification/external/sixteen/common-face.md) in the proposed computer-assisted proof |
 | [Cubic waste](../results/cubic-asymptotics.md#wasted-volume-at-real-side-lengths) | Upper bound with exponent $3/2$ at every real side $L\ge1$ | The matching lower estimate uses a boundary phase inequality still assumed in Lean. |
 
 ## Lean proofs
@@ -50,6 +54,12 @@ lake build SquarePacking.Piercing.Planar
 lake build SquarePacking.CubePacking.SmallCounts
 ```
 
+### Fractional piercing at side three
+
+Build the lower bounds alone with `lake build SquarePacking.Piercing.SideThree.FractionalLower`. The averaging theorem applies to any finite family of moving tiles in any dimension. At side three Lean checks the two rotated prism sections, the exceptional bound of eleven hits, the eight rows of the incidence table and the two weight totals. Each lower bound assumes `OrbitGeometry` for its own family. This states that the cubes fit and that the hit counts at each fixed point eventually obey a row of the table. The paper constructs the families in centred coordinates and proves those boundary estimates. Translating by $(3/2,3/2,3/2)$ gives the library’s container. [Averaging](../SquarePacking/Piercing/Fractional/Averaging.lean) · [Prism calculation](../SquarePacking/Piercing/SideThree/Prisms.lean) · [Geometric hypothesis and deductions](../SquarePacking/Piercing/SideThree/FractionalLower.lean) · [Paper](../papers/fractional-piercing-at-side-three.pdf)
+
+For the interval with both endpoints, build `lake build SquarePacking.Piercing.SideThree`. The upper bound has its own geometric input, supplied by the 42-mark orientation subdivision. Replay it with `bash verification/external/side-three-covers/verify.sh orientation`. The expected count is 2,481 leaves. [Interval theorem](../SquarePacking/Piercing/SideThree.lean) · [Orientation witness](../verification/external/side-three-covers/README.md)
+
 ## External computation
 
 The programs below run separately from the kernel. For each mixed proof, check both the Lean deduction and the external inputs it names. The compiled Lean programs use the same arithmetic definitions as the proofs. Their exit status records the result of an execution. It adds no theorem, axiom or global instance to the library.
@@ -67,9 +77,23 @@ bash verification/external/square-packing/verify.sh
 | $P(6.5)=36$ | `bash "$dir/verify.sh" finite --n 37` |
 | $W(k+1/2)\ge25/4$ for all $k\ge6$ | `bash "$dir/verify.sh" finite --n 37 51 67 85 105 127` and `bash "$dir/verify.sh" half` |
 | The finer rectangle bound and $1/(84L)$ gain | `bash "$dir/verify.sh" rectangles` |
+| The twelve local boards used for the grid comparison | `bash "$dir/verify.sh" finite --n 37 42 50 51 65 66 67 74 83 84 85 93` |
 | All strict finite endpoints | `bash "$dir/verify.sh" finite` |
 
-[Measure.lean](../SquarePacking/Finite/Measure.lean) converts a covering measure with mass below $n$ into $s(n)>L$. [Periodic.lean](../SquarePacking/Finite/Periodic.lean) reduces a general tile to the center, a wall or a corner. The two arrays supply the mass budgets and local coverage. The enlargement proof uses a [single-shift estimate](../SquarePacking/Finite/Envelope.lean) obtained by integrating the wall envelope in [Section 6](../papers/how-little-can-half-a-unit-cost.pdf#page=6).
+A covering measure with mass below $n$ gives $s(n)>L$. The periodic argument reduces coverage to the center, a wall or a corner. The external checks supply the budgets and test tiles at the corners and walls. [Measure bound](../SquarePacking/Finite/Measure.lean) · [Coverage reduction](../SquarePacking/Finite/Periodic.lean)
+
+Lean reads the same `field16.txt` as the external verifier. It proves the weight on each open mesh cell, the unit lower bound in the central rectangle and the cell bounds for the two wall envelopes. The replay below checks the integer mass sums on sides $16.5$ and $17.5$, the four-supplement overlap, and the exact maximum of the aligned 23-cell sums. [Fine density](../SquarePacking/Finite/FineGrid.lean) · [Cell bounds](../SquarePacking/Finite/FineGrid/Cells.lean) · [Numerical replay](../verification/external/square-packing/CheckFineGrid.lean)
+
+```sh
+lake build SquarePacking.Finite.Envelope
+lake env lean --run verification/external/square-packing/CheckFineGrid.lean
+```
+
+For $L=k+1/2$, `FineGrid.wallGains` takes only $k\ge16$. It bounds the fine mass gained by either signed coordinate clamp by $B|t|$, where $B=649050539567/32000000000$. Each new chord has length at most $|t|$. Wall contact puts the translated square within depth $\sqrt2$, and its tangential projection fits inside a $23/16$ window. Lean integrates the chord bound against the wall profile on that window. [Chord geometry](../SquarePacking/Finite/Clamping/Chords.lean) · [Mass estimate](../SquarePacking/Finite/FineGrid/Shift.lean) · [Wall-gain theorem](../SquarePacking/Finite/FineGrid/Windows.lean)
+
+Between neighboring mesh positions the window integral is a linear interpolation of their aligned sums. Every aligned run on a half-integer board occurs on the 280-cell strip with three interior periods, including runs from the 264-cell board. The kernel checks all 258 aligned sums and checks the 280 cell weights against both coordinate profiles. The separate replay above also finds the exact maximum on each strip. [Period reduction](../SquarePacking/Finite/FineGrid/Periods.lean) · [Kernel certificate](../SquarePacking/Finite/FineGrid/Certificate.lean) · [Interpolation](../SquarePacking/Finite/FineGrid/Windows.lean)
+
+The strengthened packing theorem `minimumSide_half_integer_gain_of_fineGrid` takes the local field certificate for this one board. Lean supplies its central bound. The total mass and the corner and one-wall coverage hypotheses still use the external checks and their interpretation for the assembled field. The basic $25/4$ bound and $P(6.5)=36$ have separate proofs. [Enlargement](../SquarePacking/Finite/Envelope.lean) · [Local field](../SquarePacking/Finite/Periodic.lean) · [Basic half-integer results](../SquarePacking/Finite/HalfIntegers.lean)
 
 Both implementations export the finite counts, scaled sides and input flags. Compare them from the repository root in Bash.
 
@@ -81,7 +105,7 @@ lake build SquarePacking.Finite.Endpoints
 lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
 ```
 
-The comparison checks agreement of the 47 input rows. The [grid deduction](../SquarePacking/Finite/Grid.lean) uses 12 local measures and 32 lower bounds cited in the [survey extract](../verification/external/square-packing/data/survey.csv). Their original proofs are outside this replay. The remaining three local measures serve the half-integer results.
+CI runs the geometric replays with local witness data and compares all 47 rows in a separate job. The grid deduction uses 12 local measures and 32 lower bounds from the survey. The other three boards supply the $k+7/16$ bound at $n=104$ and half-integer exclusions at $n=105,127$. The `inputs` and `all` commands read the survey. [Grid deduction](../SquarePacking/Finite/Grid.lean) · [Survey bounds and their sources](../verification/external/square-packing/data/survey.csv)
 
 ### Finite transfers from the plane
 
@@ -97,7 +121,17 @@ The [two-face checker](../verification/external/two-face/README.md) tests `Dicho
 
 ### Side three
 
-For **19 cubes** only the orientation subdivision is needed. For **17 cubes** use all five subdivisions, the oblique coefficients and the four groups of geometric searches. For **22 cubes** the Lean proof suffices.
+For **16 cubes**, the full replay includes the earlier side-three checks, followed by the midpoint ownership reductions and the common-face cases. The shorter replay starts with two independent enumerations of the 194 patterns and runs the four groups of new geometric checks. Both commands compare the results with the recorded outputs. [16-cube verification guide](../verification/external/sixteen/README.md)
+
+```sh
+lake build SquarePacking.CubePacking.Sixteen
+bash verification/external/sixteen/verify.sh all
+
+# Just the new enumeration and geometric checks
+bash verification/external/sixteen/verify.sh new
+```
+
+For **19 cubes** only the orientation subdivision is needed. For **17 cubes** use all five subdivisions, the oblique coefficients and the four groups of geometric searches. Its Lean theorem takes four geometric inputs in addition to six certificate hypotheses. For **22 cubes** the Lean proof suffices. [17-cube theorem](../SquarePacking/CubePacking/Seventeen.lean#L51) · [Certificate hypotheses](../SquarePacking/CubePacking/Seventeen.lean#L24)
 
 ```sh
 # 19 cubes
@@ -114,7 +148,16 @@ The [subdivision guide](../verification/external/side-three-covers/README.md) ma
 bash verification/external/side-three/verify.sh
 ```
 
-CI runs the four groups independently. The [Lean statements](../results/finite-cube-packing.md#scope-of-verification) retain the geometric hypotheses. An exact match of the traversal counts checks reproducibility. It cannot verify the reduction from all admissible cubes to the tested cases.
+CI runs the four groups independently. The [Lean statements](../verification/external/side-three/proof.md#scope-of-verification) retain the geometric hypotheses. An exact match of the traversal counts checks reproducibility. It cannot verify the reduction from all admissible cubes to the tested cases.
+
+### Twenty ordinary marks
+
+The lower-bound checks enumerate necessary mark and edge labels for a 19-point hitting set. Two independent enumerations use unrestricted tiles. A third uses only tiles with a coordinate-parallel edge. For the twenty-mark cover, the 30-leaf test handles that restricted family. For arbitrary orientations the replay checks the chord and centre estimates and the five final searches. The axial, centre and orientation checks read the same marks. The latter two also read the same five centre regions. [Input table](../verification/external/twenty-marks/inputs.txt) · [Counts and proof boundary](../verification/external/twenty-marks/README.md)
+
+```sh
+lake build SquarePacking.Piercing.SideThree.Twenty
+bash verification/external/twenty-marks/verify.sh
+```
 
 ### Weighted planes
 
@@ -134,6 +177,20 @@ lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
 ```
 
 A clean comparison prints no differences. The [workflow](../.github/workflows/verify.yml) runs the external traversal in its own job and the input comparison in the Lean job. The C++ run contributes to the mathematical argument for these five cases. It does not produce a Lean proof term.
+
+### Square-containing sections
+
+The local hypothesis `OneCubeBound` charges each cube in a slab of height five for both section area and inscribed squares. Lean checks the 74-row table and its fourteen bonus heights, proves that one vertical offset works for the whole packing, and derives the common-plane count. It also proves convexity and monotonicity of the integrated area function and reduces the resulting box test to eight corners. The paper relates that function to section area, derives the square tests and justifies the outward rounding used by the programs. [One-cube statement and counting](../SquarePacking/CubePacking/SquareSections/Counting.lean) · [Corner theorem](../SquarePacking/CubePacking/SquareSections/IntegratedArea.lean) · [Paper](../papers/twenty-squares-from-114-cubes.pdf)
+
+```sh
+set -o pipefail
+dir=verification/external/square-sections
+lake build SquarePacking.CubePacking.SquareSections
+lake env lean --run "$dir/Export.lean" | diff -u "$dir/weights.txt" -
+sh "$dir/verify.sh"
+```
+
+Python and sanitized C++ each check 201 near-axis phases and the same 210,793-box tree. The runner compares both outputs in full. The direct comparisons and the interval from 117 use this cube argument. The stronger conclusions with planar inputs are listed individually in the catalog. [Replay and arithmetic](../verification/external/square-sections/README.md) · [Packing conclusions](../results/finite-cube-packing.md#twenty-squares-from-114-cubes)
 
 ### Dimension seven
 
@@ -159,7 +216,8 @@ Each result has its own import. For instance, `lake build SquarePacking.CubePack
 | --- | --- | --- |
 | [`TwentyTwo`](../SquarePacking/CubePacking/TwentyTwo.lean) | 21 points pierce every closed tile | None |
 | [`Nineteen`](../SquarePacking/CubePacking/Nineteen.lean) | 42 marks of total weight 54 and a 43-mark variant | [Orientation cover](../verification/external/side-three-covers/README.md) |
-| [`Seventeen`](../SquarePacking/CubePacking/Seventeen.lean) | Classification of tiles missing the edge midpoints and elimination of assignments | [Finite covers, oblique coefficients, `MotionTest` and `FiveGeometry`](../results/finite-cube-packing.md#scope-of-verification) |
+| [`Seventeen`](../SquarePacking/CubePacking/Seventeen.lean) | Classification of tiles missing the edge midpoints and elimination of assignments | [Finite covers, oblique coefficients, `MotionTest` and `FiveGeometry`](../verification/external/side-three/proof.md#scope-of-verification) |
+| [`Sixteen`](../SquarePacking/CubePacking/Sixteen.lean) | Forced common face, incidence exhaustion and the eleven-deletion bound | [`OwnerReduction`, `FaceTests`, `AssignmentRules` and `LocalTests`](../verification/external/sixteen/README.md#what-lean-proves) |
 
 The [geometry modules](../SquarePacking/CubePacking/Geometry/) prove statements about orthogonal frames, disks and chords. [SideThree](../SquarePacking/CubePacking/SideThree/) contains the shared marks and their incidence estimates. A declaration’s namespace can differ from its import path. For instance, `SquarePacking.CubePacking.Seventeen.three_le_weight` belongs to [`SideThree.Classification`](../SquarePacking/CubePacking/SideThree/Classification.lean#L98). Its proof applies to a single closed tile.
 

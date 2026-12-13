@@ -1,0 +1,22 @@
+Test 0 (49 excluded points): 19344 boxes, 532693 assignments, depth 16
+Test 1 (49 excluded points): 5378 boxes, 72508 assignments, depth 13
+Test 1 (49 excluded points): 4200 boxes, 8498 assignments, depth 9
+Test 1 (49 excluded points): 8218 boxes, 167301 assignments, depth 12
+Test 1 (49 excluded points): 8020 boxes, 192231 assignments, depth 15
+Test 1 (49 excluded points): 17726 boxes, 531799 assignments, depth 15
+Test 1 (49 excluded points): 26150 boxes, 827525 assignments, depth 18
+Test 2 (49 excluded points): 5616 boxes, 73326 assignments, depth 13
+Test 2 (49 excluded points): 4348 boxes, 12786 assignments, depth 9
+Test 2 (49 excluded points): 6576 boxes, 88346 assignments, depth 14
+Test 2 (49 excluded points): 9616 boxes, 233729 assignments, depth 16
+Test 2 (49 excluded points): 15492 boxes, 433090 assignments, depth 16
+Test 2 (49 excluded points): 29190 boxes, 921728 assignments, depth 21
+Test 3 (49 excluded points): 4594 boxes, 21845 assignments, depth 12
+Test 3 (49 excluded points): 4088 boxes, 2787 assignments, depth 8
+Test 3 (49 excluded points): 4816 boxes, 27884 assignments, depth 11
+Test 3 (49 excluded points): 5510 boxes, 53845 assignments, depth 13
+Test 3 (49 excluded points): 10274 boxes, 224143 assignments, depth 16
+Test 0 (57 excluded points): 96200 boxes, 3954112 assignments, depth 31
+Test 5 (63 excluded points): 43370 boxes, 1580835 assignments, depth 23
+Test 2 (53 excluded points): 47914 boxes, 1722399 assignments, depth 20
+PASS standard

@@ -18,8 +18,19 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+[[input_file]]
+name = "field16"
+path = "verification/external/square-packing/data/field16.txt"
+text = true
+
 [[lean_lib]]
 name = "SquarePacking"
+
+# Only the module that embeds the certificate needs a direct file dependency.
+[[lean_lib]]
+name = "FineGridTable"
+roots = ["SquarePacking.Finite.FineGrid.Table"]
+needs = ["field16"]
 
 [[lean_lib]]
 name = "Sqpack"

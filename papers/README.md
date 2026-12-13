@@ -1,6 +1,6 @@
 # Papers and citations
 
-Hakan Karakuş · [Square Packing](../README.md) · [BibTeX for all ten papers](citations.bib) · [Verification guide](../docs/verification.md)
+Hakan Karakuş · [Square Packing](../README.md) · [BibTeX citations](citations.bib) · [Verification guide](../docs/verification.md)
 
 Each title opens the local PDF. The topic links lead to the results and their Lean proofs.
 
@@ -14,16 +14,22 @@ Each title opens the local PDF. The topic links lead to the results and their Le
 | [Cube transfer](../results/cubic-asymptotics.md#packing-cubes-in-three-dimensions) | [From square packing to cube packing](from-square-packing-to-cube-packing.pdf) | [LaTeX](from-square-packing-to-cube-packing.tex) | `karakus2026cubetransfer` |
 | [Arbitrary dimension](../results/hypercube-packing.md#packing-hypercubes-in-arbitrary-dimension) | [From square packing to hypercube packing](from-square-packing-to-hypercube-packing.pdf) | [LaTeX](from-square-packing-to-hypercube-packing.tex) | `karakus2026hypercubetransfer` |
 | [Finite cube packings](../results/finite-cube-packing.md#why-22-cubes-need-side-three) | [Twenty-two unit cubes require a cube of side three](twenty-two-unit-cubes-require-a-cube-of-side-three.pdf) | [LaTeX](twenty-two-unit-cubes-require-a-cube-of-side-three.tex) | `karakus2026twentytwocubes` |
+| [Square-containing sections](../results/finite-cube-packing.md#twenty-squares-from-114-cubes) | [Twenty squares from 114 cubes](twenty-squares-from-114-cubes.pdf) | [LaTeX](twenty-squares-from-114-cubes.tex) | `karakus2026squaresections` |
 | [Cubic asymptotics](../results/cubic-asymptotics.md) | [Asymptotic bounds for deficiency and wasted volume in cube packing](asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) (working manuscript) | [LaTeX](asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex) | `karakus2026cubeasymptotics` |
 | [Planar piercing](../results/piercing-density.md#piercing-unit-squares-in-the-plane) | [On the optimal piercing density of unit squares](on-the-optimal-piercing-density-of-unit-squares.pdf) | [LaTeX](on-the-optimal-piercing-density-of-unit-squares.tex) | `karakus2026piercing` |
+| [Fractional piercing](../results/unavoidable-sets.md#fractional-piercing-at-side-three) | [Fractional piercing at side three](fractional-piercing-at-side-three.pdf) | [LaTeX](fractional-piercing-at-side-three.tex) | `karakus2026fractionalpiercing` |
 
-*From square packing to cube packing* proves the [finite transfers](../results/cubic-asymptotics.md#packing-cubes-in-three-dimensions), including the extra deletion in dimension three. The [finite cube catalog](../results/finite-cube-packing.md) explains the independent 21-point method, the weighted argument, and the computer-assisted proof for 17 cubes. Cite the corresponding paper for a manuscript result and [the repository](../CITATION.cff) for the Lean proofs and verification code.
+*From square packing to cube packing* proves the [finite transfers](../results/cubic-asymptotics.md#packing-cubes-in-three-dimensions), including the extra deletion in dimension three. The [finite cube catalog](../results/finite-cube-packing.md) explains the independent 21-point method and the weighted argument. Cite the corresponding paper for a manuscript result and [the repository](../CITATION.cff) for the Lean proofs and verification code.
 
-In the cubic asymptotics manuscript, Section 10 proves the direct $O(L^{3/2})$ upper bound for wasted volume. This construction is formalized in Lean. Several lower bounds in the same paper depend on analytic estimates that remain to be formalized. The [cubic asymptotics guide](../results/cubic-asymptotics.md) identifies the remaining hypotheses for each result.
+For the proof that 17 unit cubes require a cube of side three, cite Hakan Karakuş, *Seventeen cubes and the 42 marks*, Square Packing repository (2026), revision `f87a048`. The BibTeX key is `karakus2026seventeencubes`. [Proof at this revision](https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/results/finite-cube-packing.md#seventeen-cubes-and-the-42-marks) · [Verification commands](https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/docs/verification.md#side-three)
+
+Section 10 of the cubic asymptotics manuscript gives the unconditional $O(L^{3/2})$ construction for wasted volume, verified in Lean. Theorem 1.2 assumes the selected-line counting estimate and Theorem 1.3 assumes the boundary phase estimate. The manuscript’s derivations of these inputs are under review. [Cubic asymptotics guide](../results/cubic-asymptotics.md#lower-bounds-in-the-working-manuscript)
 
 ## Typesetting
 
-The nine manuscripts with local sources share [squarepacking.sty](squarepacking.sty) for page geometry, typography and theorem styles. Run the following command from `papers/`. The strip-measure preprint is provided as a PDF.
+The eleven manuscripts with local sources share [squarepacking.sty](squarepacking.sty) for page geometry, typography and theorem styles. Each title block contains only the paper title and the author’s name. The strip-measure preprint is provided as a PDF.
+
+Run the following command from `papers/` with latexmk 4.84 or newer. It keeps working files in `.build/papers/` at the repository root and copies the finished PDFs beside their sources.
 
 ```sh
 latexmk -pdf *.tex

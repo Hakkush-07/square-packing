@@ -43,15 +43,50 @@ example (field : WallEnvelope) {k : ℕ} (hk : 16 ≤ k) :
     (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) :=
   minimumSide_half_integer_gain field hk
 
+example {L : ℝ} (hL : 16 ≤ L) (hx : FineGrid.WindowBound FineGrid.xWallWeight L)
+    (hy : FineGrid.WindowBound FineGrid.yWallWeight L) : WallGains L (FineGrid.density L L) :=
+  FineGrid.wallGains_of_window_bounds hL hx hy
+
+example {k : ℕ} (hk : 16 ≤ k) : let L : ℝ := k + 1 / 2
+    WallGains L (FineGrid.density L L) := FineGrid.wallGains hk
+
+example {k : ℕ} (hk : 16 ≤ k) (field : let L : ℝ := k + 1 / 2
+    LocalField fineProfile L L (FineGrid.density L L)) :
+    (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) :=
+  minimumSide_half_integer_gain_of_fineGrid hk field
+
+example (field : ∀ k : ℕ, 16 ≤ k → let L : ℝ := k + 1 / 2
+    LocalField fineProfile L L (FineGrid.density L L)) : WallEnvelope :=
+  wallEnvelope_of_fineGrid field
+
+example (field : ∀ k : ℕ, 16 ≤ k → let L : ℝ := k + 1 / 2
+      LocalField fineProfile L L (FineGrid.density L L))
+    (gains : ∀ k : ℕ, 16 ≤ k → let L : ℝ := k + 1 / 2
+      WallGains L (FineGrid.density L L)) : WallEnvelope :=
+  wallEnvelope_of_fineGrid field gains
+
 example (h : Certificates) {k : ℕ} (lo : 7 ≤ k) (hi : k ≤ 10) :
     (k : ℝ) + 7 / 16 < minimumSide (k ^ 2 + k - 6) :=
   minimumSide_seven_sixteenths h lo hi
 
-example (h : Certificates) (cited : CitedBounds) {x : ℝ} {n : ℕ}
+example : (gridEndpoints.filter Endpoint.certified).map Endpoint.count =
+    [37, 42, 50, 51, 65, 66, 67, 74, 83, 84, 85, 93] ∧
+    (endpoints.filter fun r => !r.certified).length = 32 := by decide
+
+example (h : GridCertificates) (cited : CitedBounds) {x : ℝ} {n : ℕ}
     (lo : 6 ≤ x) (hi : x < 10) (more : ⌊x⌋₊ ^ 2 < n) (fit : minimumSide n ≤ x) :
     5 < x ^ 2 - n :=
   five_lt_of_beats_grid h cited lo hi more fit
 
+example (h : GridCertificates) (cited : CitedBounds) {x : ℝ} (lo : 6 ≤ x) (hi : x < 10)
+    (small : minimumWaste x ≤ 5) : packingNumber x x = ⌊x⌋₊ ^ 2 :=
+  grid_optimal h cited lo hi small
+
+example (h : GridCertificates) (cited : CitedBounds) {x : ℝ} (lo : 6 ≤ x) (hi : x < 10) :
+    minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((⌊x⌋₊ : ℝ) ^ 2 + 5) :=
+  minimumWaste_le_five_iff h cited lo hi
+
+-- Callers can still pass the complete set of fifteen certificates directly.
 example (h : Certificates) (cited : CitedBounds) {x : ℝ} (lo : 6 ≤ x) (hi : x < 10) :
     minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((⌊x⌋₊ : ℝ) ^ 2 + 5) :=
   minimumWaste_le_five_iff h cited lo hi
@@ -137,6 +172,57 @@ example : Seventeen.Normalized.Motion → Seventeen.Normalized.Cross →
     Seventeen.RoleGeometry → Seventeen.Propagation → minimumSide 17 = 3 :=
   minimumSide_seventeen_of_normalized
 
+end
+
+section
+open Sixteen
+variable (owners : OwnerReduction) (faces : FaceTests) (roles : AssignmentRules)
+  (tests : LocalTests)
+
+example : minimumSide 16 = 3 := minimumSide_sixteen_of_geometry owners faces roles tests
+
+example {n : ℕ} (lo : 16 ≤ n) (hi : n ≤ 27) : minimumSide n = 3 :=
+  minimumSide_eq_three_of_sixteen_le_of_geometry owners faces roles tests lo hi
+
+example : 11 ≤ cStar 3 := eleven_le_cStar_three_of_geometry owners faces roles tests
+end
+
+section
+open SquareSections
+
+example (cover : OneCubeBound) (q : UnitCube)
+    (slab : ∀ p ∈ q.closedTile, p 2 ∈ Set.Icc 0 5) :
+    100000 ≤ ∑ j, score q j (height j) := cover q slab
+
+example (cover : OneCubeBound) {L : ℝ} (P : Packing (Fin 114) L) (hx : 0 ≤ L) (h5 : L < 5) :
+    ∃ z, 20 ≤ (P.squareTiles z).card ∧ Regular P z := twenty_on_one_plane cover P hx h5
+
+example (cover : OneCubeBound) :
+    SquarePacking.minimumSide 20 ≤ minimumSide 114 ∧
+    SquarePacking.minimumSide 21 ≤ minimumSide 115 ∧
+    SquarePacking.minimumSide 23 ≤ minimumSide 116 := planar_comparisons cover
+
+example (cover : OneCubeBound) {n : ℕ} (lo : 117 ≤ n) (hi : n ≤ 125) : minimumSide n = 5 :=
+  side_five_from_117 cover lo hi
+
+example (cover : OneCubeBound) (planar : SquarePacking.minimumSide 21 = 5) {n : ℕ}
+    (lo : 115 ≤ n) (hi : n ≤ 125) : minimumSide n = 5 := side_five_from_115 cover planar lo hi
+
+example (cover : OneCubeBound) (planar : SquarePacking.minimumSide 20 = 5) {n : ℕ}
+    (lo : 114 ≤ n) (hi : n ≤ 125) : minimumSide n = 5 := side_five_from_114 cover planar lo hi
+
+example (cover : OneCubeBound) (planar : SquarePacking.minimumSide 21 = 5) :
+    4.98595 < minimumSide 114 := (lower_114 cover planar).1.trans_le (lower_114 cover planar).2
+
+example (cover : OneCubeBound) (planar : SquarePacking.minimumSide 20 = 5) :
+    4.97607 < minimumSide 113 := (lower_113 cover planar).1.trans_le (lower_113 cover planar).2
+
+example (p : SupportTerms) {b₀ b₁ c₀ c₁ h₀ h₁ : ℝ}
+    (disk : ∀ b ∈ Set.Icc b₀ b₁, ∀ c ∈ Set.Icc c₀ c₁, b ^ 2 + c ^ 2 ≤ 1)
+    (corners : ∀ b ∈ ({b₀, b₁} : Set ℝ), ∀ c ∈ ({c₀, c₁} : Set ℝ),
+      ∀ h ∈ ({h₀, h₁} : Set ℝ), 0 ≤ areaTest p integratedArea b c h)
+    {b c h : ℝ} (hb : b ∈ Set.Icc b₀ b₁) (hc : c ∈ Set.Icc c₀ c₁) (hh : h ∈ Set.Icc h₀ h₁) :
+    0 ≤ areaTest p integratedArea b c h := integratedArea_corner_test p disk corners hb hc hh
 end
 
 open GridPlanes
@@ -266,6 +352,47 @@ example {m : ℕ} {L : ℝ} (hm : 2 ≤ m) (hl : (m : ℝ) + 2 * Real.sqrt 2 / 3
 
 example (cover : CubePacking.Seventeen.Orientation.Cover) : fractionalNumber 3 3 ≤ 18 :=
   fractionalNumber_three_le_eighteen cover
+
+open scoped NNReal in
+example {d : ℕ} {L : ℝ} {ι : Type*} [Fintype ι] (w : ι → ℝ≥0)
+    (q : ℕ → ι → HypercubePacking.UnitCube d)
+    (inside : ∀ n i, (q n i).closedTile ⊆ HypercubePacking.container d L)
+    {C : ℝ≥0} (hC : 0 < C)
+    (overlap : ∀ p ∈ HypercubePacking.container d L,
+      limsup (fun n => testLoad w (q n) p) atTop ≤ C) :
+    (∑ i, (w i : ℝ≥0∞)) / C ≤ fractionalNumber d L :=
+  fractionalNumber_lower_of_limsup w q inside hC overlap
+
+example (geometry : SideThree.OrbitGeometry .onePrism) :
+    (225 / 13 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_one_prism geometry
+
+example (geometry : SideThree.OrbitGeometry .onePrism)
+    {μ : MeasureTheory.Measure (HypercubePacking.Point 3)} (cover : IsFractionalCover 3 μ) :
+    17 < μ Set.univ := SideThree.mass_gt_seventeen geometry cover
+
+example (geometry : SideThree.OrbitGeometry .twoPrisms) :
+    (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_two_prisms geometry
+
+example (geometry : SideThree.OrbitGeometry .twoPrisms)
+    (orientation : CubePacking.Seventeen.Orientation.Cover) :
+    (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 ∧ fractionalNumber 3 3 ≤ 18 :=
+  fractionalNumber_three_interval geometry orientation
+
+namespace SideThree.Twenty
+
+example {S : Finset (HypercubePacking.Point 3)} (layout : TwoFaceLayout S) :
+    ∃ q : HypercubePacking.UnitCube 3, q.closedTile ⊆ HypercubePacking.container 3 3 ∧
+      ∀ p ∈ S, p ∉ q.closedTile := two_face_escape layout
+
+example (layout : LayoutReduction) : 20 ≤ closedNumber 3 3 := lower layout
+
+example (centres : CenterReduction) (cover : ∀ r, RegionCovered r) : closedNumber 3 3 ≤ 20 :=
+  upper centres cover
+
+example (layout : LayoutReduction) (centres : CenterReduction) (cover : ∀ r, RegionCovered r) :
+    closedNumber 3 3 = 20 := closedNumber_eq_twenty layout centres cover
+
+end SideThree.Twenty
 
 example : closedNumber 3 3 ≤ 21 ∧ interiorNumber 3 3 = 27 := by
   refine ⟨closedNumber_three_le_twenty_one, ?_⟩

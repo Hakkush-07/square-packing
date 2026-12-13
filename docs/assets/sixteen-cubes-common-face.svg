@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="348" viewBox="0 0 500 348"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The forced triangle on the positive x face</title>
+  <desc id="desc">On the square face, M10 is at the middle of the top edge, M7 is at the
+  middle of the right edge, and F1 is at the centre. These three marks and the shaded
+  triangle belong to tile D. Arrows from the left and bottom edges point to vertex 1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#325d80" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect width="500" height="348" rx="8" fill="#fafcfd"/>
+  <g stroke-linejoin="round">
+    <rect x="104" y="45" width="252" height="252" fill="#f1f5f8" stroke="#567189" stroke-width="2.4"/>
+    <path d="M104 171H356 M230 45V297" fill="none" stroke="#cedae3" stroke-dasharray="4 5"/>
+    <path d="M230 45V171H356Z" fill="#f5c8aa" stroke="#a84424" stroke-width="2.8"/>
+    <path d="M207 297H126" fill="none" stroke="#325d80" stroke-width="2.8"
+          marker-end="url(#arrow)"/>
+    <path d="M104 193V277" fill="none" stroke="#325d80" stroke-width="2.8" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#426781" stroke="#fafcfd" stroke-width="1.8">
+    <circle cx="104" cy="45" r="4.8"/><circle cx="356" cy="45" r="4.8"/>
+    <circle cx="104" cy="297" r="4.8"/><circle cx="356" cy="297" r="4.8"/>
+    <circle cx="104" cy="171" r="4.5"/><circle cx="230" cy="297" r="4.5"/>
+  </g>
+  <g fill="#a84424" stroke="#fff" stroke-width="1.8">
+    <circle cx="230" cy="45" r="6"/><circle cx="356" cy="171" r="6"/><circle cx="230" cy="171" r="6"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#223e52">
+    <text x="89" y="48" text-anchor="end">5</text><text x="369" y="48">7</text>
+    <text x="90" y="313" text-anchor="end">1</text><text x="370" y="313">3</text>
+    <g fill="#883c20" font-size="19">
+      <text x="230" y="29" text-anchor="middle">M₁₀</text>
+      <text x="369" y="178">M₇</text><text x="216" y="194" text-anchor="end">F₁</text>
+      <text x="264" y="144" font-family="Georgia, serif" font-style="italic" font-size="28">D</text>
+    </g>
+  </g>
+</svg>

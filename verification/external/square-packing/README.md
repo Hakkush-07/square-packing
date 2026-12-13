@@ -20,10 +20,13 @@ The default is two workers. Allow several minutes for the full traversal. To run
 | `bash "$dir/verify.sh" finite` | All 15 finite measures, including the six small half-integer boards |
 | `bash "$dir/verify.sh" finite --n 37` | Just the exclusion of 37 squares at side 6.5 |
 | `bash "$dir/verify.sh" finite --n 37 51 67 85 105 127` | The six cases with $6\le k\le11$ |
+| `bash "$dir/verify.sh" finite --n 37 42 50 51 65 66 67 74 83 84 85 93` | The twelve local measures for the grid comparison |
 | `bash "$dir/verify.sh" half` | The periodic construction for both sides at least 12.5 |
 | `bash "$dir/verify.sh" rectangles` | The stronger periodic construction for both sides at least 16.5 and the bound for enlarging a square |
 
-Every run checks the input arithmetic. A failed assertion, unfinished subdivision, nonzero exit or sanitizer error stops the run. For a geometric `PASS`, the minimum printed under `least` must be at least $2^{48}=281474976710656$. Counts of nodes and leaves can vary with the floating-point proposals. Acceptance depends on exact inequalities at every leaf.
+The `finite`, `half` and `rectangles` commands read only the data for the selected measures. The default `all` run first checks the combined input arithmetic against `inputs.txt`. The `inputs` command writes the same 47 rows for comparison with Lean.
+
+A failed assertion, unfinished subdivision, nonzero exit or sanitizer error stops the run. For a geometric `PASS`, the minimum printed under `least` must be at least $2^{48}=281474976710656$. Counts of nodes and leaves can vary with the floating-point proposals. Acceptance depends on exact inequalities at every leaf.
 
 ## Local and cited inputs
 
@@ -71,3 +74,5 @@ Coordinates use units of $2^{-30}$, rounded outward for full enclosure and inwar
 [wall.cpp](wall.cpp) covers $0\le t\le0.01$ by the horizontal-section argument in the paper. It verifies upright masses at every row boundary. For positive tilt it computes the two cap corrections from exact first moments and bounds the intervening sections by whole periods plus row minima. It bisects boxes in phase, normalized displacement and half-angle tangent with lattice unit $2^{-24}$. The two angular ranges overlap.
 
 The finer field also supplies the envelope for the side increment $1/(84L)$. Maximize over the first 23 normal cells and allow two supplements. An interval of length $\sqrt{2}$ fits in one of length $23/16$. The integral over the latter is affine between mesh crossings, so 23-cell sums suffice. Such a run cannot meet two corners, and three periods realize all interior phases. The exact upper bound is $649050539567/32000000000<20.3$.
+
+The Lean kernel checks the three-period strip against both wall profiles from `field16.txt` and proves the bound for every window on every half-integer square of side at least $16.5$. The Python replay also checks the two-period strip. Run `lake build SquarePacking.Finite.Envelope` to check the shift proof. The separate corner and wall coverage tests above supply inputs to the packing deduction. [Kernel certificate](../../../SquarePacking/Finite/FineGrid/Certificate.lean) · [Window and shift proof](../../../SquarePacking/Finite/FineGrid/Windows.lean)

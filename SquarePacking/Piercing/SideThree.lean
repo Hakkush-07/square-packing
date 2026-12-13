@@ -1,12 +1,14 @@
 module
 
-public import SquarePacking.Piercing.Fractional
+public import SquarePacking.Piercing.SideThree.FractionalLower
+public import SquarePacking.Piercing.SideThree.Twenty
 public import SquarePacking.CubePacking.SideThree.Classification
 public import SquarePacking.CubePacking.TwentyTwo.Cover
 
 /-! # Integral and fractional witnesses at side three
 
-The two packing arguments give two different kinds of piercing bounds.
+Includes the computer-assisted twenty-mark result, the independent 21-point
+construction and fractional bounds from moving tiles and the 42-mark cover.
 -/
 
 @[expose] public section
@@ -37,5 +39,11 @@ theorem fractionalNumber_three_le_eighteen (orientation : Orientation.Cover) :
   rw [total]
   apply ENNReal.div_le_of_le_mul
   norm_num
+
+/-- The two endpoints use independent geometric inputs. -/
+theorem fractionalNumber_three_interval (geometry : SideThree.OrbitGeometry .twoPrisms)
+    (orientation : Seventeen.Orientation.Cover) :
+    (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 ∧ fractionalNumber 3 3 ≤ 18 :=
+  ⟨SideThree.lower_two_prisms geometry, fractionalNumber_three_le_eighteen orientation⟩
 
 end SquarePacking.Piercing

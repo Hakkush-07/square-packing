@@ -7,11 +7,12 @@
 <a name="why-even-23-cubes-need-side-three"></a>
 <a name="weighted-marks-and-parallel-planes"></a>
 <a name="seventeen-cubes-and-the-42-marks"></a>
+<a name="sixteen-cubes-and-the-common-face"></a>
 <a name="opposite-edges-of-a-face"></a>
 <a name="five-tiles-missing-every-midpoint"></a>
 <a name="scope-of-verification"></a>
 
-[Finite cube packings](../results/finite-cube-packing.md) gives the computer-assisted proof that $s_3(n)=3$ for $17\le n\le27$. See the [local geometry](../results/finite-cube-packing.md#seventeen-cubes-and-the-42-marks) and [computational checks](../verification/external/side-three/README.md).
+The finite cube catalog gives a proposed computer-assisted proof that $s_3(n)=3$ for $16\le n\le27$. The argument follows the tile that owns two adjacent edge midpoints. [16 cubes and the common face](../results/finite-cube-packing.md#sixteen-cubes-and-the-common-face) · [16-cube checks](../verification/external/sixteen/README.md)
 
 <a name="why-19-cubes-need-side-three"></a>
 <a name="why-22-cubes-need-side-three"></a>
@@ -19,7 +20,7 @@
 <a name="eighteen-cubes-and-equality-in-the-count"></a>
 <a name="weighted-parallel-planes"></a>
 
-[Weighted marks](../results/finite-cube-packing.md#why-19-cubes-need-side-three) · [The 21-point proof](../results/finite-cube-packing.md#why-22-cubes-need-side-three) · [Corner geometry](../results/finite-cube-packing.md#the-corner-patch) · [Sides four through eight](../results/finite-cube-packing.md#weighted-parallel-planes)
+[19 cubes by weighted counting](../results/finite-cube-packing.md#why-19-cubes-need-side-three) · [22 cubes by a 21-point cover](../results/finite-cube-packing.md#why-22-cubes-need-side-three) · [Twenty squares from 114 cubes](../results/finite-cube-packing.md#twenty-squares-from-114-cubes) · [Sides four through eight](../results/finite-cube-packing.md#weighted-parallel-planes)
 
 ## Asymptotic bounds in three dimensions
 

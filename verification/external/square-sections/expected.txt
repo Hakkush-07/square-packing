@@ -1,0 +1,8 @@
+Area 410624/100000   square 59600/100000
+m = 19   bound at side five = 11398000/100000
+m = 20   bound at side five = 11457600/100000
+m = 22   bound at side five = 11576800/100000
+m = 24   bound at side five = 11696000/100000
+Least phase 100014984/100000000 at j = 169
+Boxes 210793   excluded 3106   certified 102291   depth 56
+PASS

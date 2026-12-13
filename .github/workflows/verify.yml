@@ -15,6 +15,12 @@ jobs:
         group: [finite, half, rectangles]
     steps:
       - uses: actions/checkout@v6
+        with:
+          # The geometric replays use local witnesses. The Lean job compares the full table.
+          sparse-checkout: |
+            /verification/external/square-packing/
+            !/verification/external/square-packing/data/survey.csv
+          sparse-checkout-cone-mode: false
       - name: Reproduce the square and rectangle measures
         run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
 
@@ -25,6 +31,22 @@ jobs:
       - uses: actions/checkout@v6
       - name: Reproduce all five subdivisions
         run: bash verification/external/weighted-planes/verify.sh
+
+  square-sections:
+    name: Square-containing sections (Python and sanitized C++)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce the 114-cube certificate with both checkers
+        run: sh verification/external/square-sections/verify.sh
+
+  twenty-marks:
+    name: Ordinary piercing at side three
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Replay the lower and upper bounds for twenty marks
+        run: bash verification/external/twenty-marks/verify.sh
 
   dimension-seven:
     name: Two hypercubes (external C++ checks)
@@ -46,6 +68,18 @@ jobs:
       - name: Reproduce the interval searches
         run: bash verification/external/side-three/verify.sh "${{ matrix.group }}"
 
+  sixteen:
+    name: Sixteen cubes (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [midpoints, forced-points, grouped, patches, new]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the ownership reductions and common-face cases
+        run: bash verification/external/sixteen/verify.sh "${{ matrix.group }}"
+
   verify:
     name: Lean proofs and verifier inputs
     runs-on: ubuntu-latest
@@ -63,6 +97,8 @@ jobs:
           dir=verification/external/square-packing
           python3 "$dir/verify.py" inputs | diff -u "$dir/inputs.txt" -
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Check the fine-grid masses and wall envelopes on the Lean cells
+        run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean
       - name: Check theorem axioms
         run: lake env lean verification/Axioms.lean
       - name: Check public theorem statements and hypotheses
@@ -81,6 +117,16 @@ jobs:
         shell: bash
         run: |
           dir=verification/external/weighted-planes
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare the reflected section weights with the Lean rows
+        shell: bash
+        run: |
+          dir=verification/external/square-sections
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/weights.txt" -
+      - name: Compare the twenty marks and five centre boxes with Lean
+        shell: bash
+        run: |
+          dir=verification/external/twenty-marks
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Compare the dimension-seven inputs with the Lean definitions
         shell: bash

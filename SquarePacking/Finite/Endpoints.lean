@@ -18,7 +18,8 @@ structure Endpoint where
   certified : Bool
   deriving DecidableEq
 
-def endpoints : List Endpoint :=
+/-- The rows from k²+1 through (k+1)²−5 for k = 6, 7, 8, 9. -/
+def gridEndpoints : List Endpoint :=
   [⟨37, 650000000, true⟩, ⟨38, 657790000, false⟩, ⟨39, 666347001, false⟩,
     ⟨40, 673536000, false⟩, ⟨41, 680288000, false⟩, ⟨42, 687290000, true⟩,
     ⟨43, 694290000, false⟩, ⟨44, 700000000, false⟩, ⟨50, 743750000, true⟩,
@@ -33,14 +34,27 @@ def endpoints : List Endpoint :=
     ⟨85, 950000000, true⟩, ⟨86, 954166800, false⟩, ⟨87, 959415500, false⟩,
     ⟨88, 964980300, false⟩, ⟨89, 970079800, false⟩, ⟨90, 979315800, false⟩,
     ⟨91, 980211200, false⟩, ⟨92, 987325800, false⟩, ⟨93, 990000000, true⟩,
-    ⟨94, 997225000, false⟩, ⟨95, 1000000000, false⟩, ⟨104, 1045000000, true⟩,
-    ⟨105, 1050000000, true⟩, ⟨127, 1150000000, true⟩]
+    ⟨94, 997225000, false⟩, ⟨95, 1000000000, false⟩]
+
+/-- The complete table exported for comparison with the verifier. -/
+def endpoints : List Endpoint :=
+  gridEndpoints ++ [⟨104, 1045000000, true⟩, ⟨105, 1050000000, true⟩, ⟨127, 1150000000, true⟩]
 
 noncomputable def Endpoint.side (r : Endpoint) : ℝ := r.scaled / 100000000
 
 /-- The finite measure inputs, one per strictly excluded side. -/
 def Certificates : Prop :=
   ∀ r ∈ endpoints, r.certified = true → BoardCertificate r.count r.side
+
+/-- The twelve local board certificates used to compare packings with the grid. -/
+def GridCertificates : Prop :=
+  ∀ r ∈ gridEndpoints, r.certified = true → BoardCertificate r.count r.side
+
+/-- Restrict a complete set of board certificates to the grid intervals. -/
+theorem Certificates.grid (h : Certificates) : GridCertificates :=
+  fun r hr => h r (List.mem_append_left _ hr)
+
+instance : Coe Certificates GridCertificates := ⟨Certificates.grid⟩
 
 /-- The independent bounds used in the four grid intervals. -/
 def CitedBounds : Prop :=
@@ -50,11 +64,17 @@ theorem Certificates.strict (h : Certificates) {r : Endpoint} (hr : r ∈ endpoi
     (hc : r.certified = true) : r.side < minimumSide r.count :=
   (h r hr hc).strict
 
-theorem endpoint_le (h : Certificates) (cited : CitedBounds) {r : Endpoint}
-    (hr : r ∈ endpoints) : r.side ≤ minimumSide r.count := by
+theorem Endpoint.le_minimumSide (r : Endpoint)
+    (board : r.certified = true → BoardCertificate r.count r.side)
+    (cited : r.certified = false → r.side ≤ minimumSide r.count) :
+    r.side ≤ minimumSide r.count := by
   cases hc : r.certified with
-  | false => exact cited r hr hc
-  | true => exact (h.strict hr hc).le
+  | false => exact cited hc
+  | true => exact (board hc).strict.le
+
+theorem endpoint_le (h : Certificates) (cited : CitedBounds) {r : Endpoint}
+    (hr : r ∈ endpoints) : r.side ≤ minimumSide r.count :=
+  r.le_minimumSide (h r hr) (cited r hr)
 
 theorem Certificates.atSide (h : Certificates) {n t : ℕ} {x : ℝ}
     (hmem : (⟨n, t, true⟩ : Endpoint) ∈ endpoints)

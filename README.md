@@ -2,16 +2,16 @@
 
 *Hakan Karakuş*
 
-How much space do unit squares waste in a box of side $k+1/2$? How many tiles must come out of a perfect grid before the box can shrink? And how few points can meet every placement of a tile?
-
 [Research papers](papers/README.md) · [Lean library](docs/lean.md) · [Verification guide](docs/verification.md)
+
+This collection studies how tightly unit squares, cubes and higher-dimensional hypercubes can be packed when each tile is free to rotate. It gives exact minimum box sizes for a range of tile counts, estimates the space left uncovered in large boxes, and bounds how many tiles must be removed from a grid before the rest can fit in a smaller box. It also uses sets of points that meet every placement of a tile to rule out packings and studies how sparse such sets can be in large regions.
 
 ## Results
 
 | Subject | What you’ll find |
 |---|---|
 | [Square packing](results/square-packing.md) | $W(k+1/2)=\Theta(k^{3/5})$, $c^{\ast}(k)=\Theta(k^{3/8})$, the sharp $25/4$ minimum from side $6.5$, grid thresholds and Göbel packings |
-| [Finite cube packings](results/finite-cube-packing.md) | $s_3(n)=3$ for $17\le n\le27$ by a computer-assisted proof, small counts and exact intervals for sides four through eight |
+| [Finite cube packings](results/finite-cube-packing.md) | A proposed computer-assisted proof of $s_3(n)=3$ for $16\le n\le27$, small counts and exact intervals for sides four through eight |
 | [Cubic asymptotics](results/cubic-asymptotics.md) | Wasted volume at real side lengths, the cost of shrinking a cubic grid, and finite transfers from squares |
 | [Hypercube packing](results/hypercube-packing.md) | $s_d(k^d-1)=k$ for $d,k\ge2$, common balls, two tiles and growth with dimension |
 | [Unavoidable sets](results/unavoidable-sets.md) | The jump from eight to eleven marks, finite thresholds, fractional weights and their consequences for packings |

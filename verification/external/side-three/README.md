@@ -1,6 +1,6 @@
 # Computational checks for seventeen cubes
 
-[Finite cube packings](../../../results/finite-cube-packing.md#scope-of-verification) · [Verification guide](../../../docs/verification.md) · [CI workflow](../../../.github/workflows/verify.yml)
+[17-cube proof](proof.md) · [Verification guide](../../../docs/verification.md) · [CI workflow](../../../.github/workflows/verify.yml)
 
 The proof that $s_3(17)=3$ uses four groups of geometric tests. The programs check finite families of inequalities. Each guide explains the reduction to the program and any cases treated analytically. The [Lean reduction](../../../SquarePacking/CubePacking/Seventeen.lean#L51) names the local statements required for the conclusion.
 

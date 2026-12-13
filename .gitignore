@@ -1,4 +1,5 @@
 /.lake/
+/.build/papers/
 .DS_Store
 /papers/*.aux
 /papers/*.fdb_latexmk
@@ -6,3 +7,7 @@
 /papers/*.log
 /papers/*.out
 /papers/*.synctex.gz
+/depo/
+/manim/
+/new-findings/
+/plan.md

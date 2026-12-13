@@ -1,6 +1,6 @@
 # Oblique patch inequalities
 
-[17-cube argument](../../../results/finite-cube-packing.md#seventeen-cubes-and-the-42-marks) · [Verification guide](../../../docs/verification.md)
+[17-cube argument](../side-three/proof.md) · [Verification guide](../../../docs/verification.md)
 
 From the repository root, run
 

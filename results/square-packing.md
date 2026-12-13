@@ -126,7 +126,9 @@ W(x)\le5\quad\Longleftrightarrow\quad x\le\sqrt{k^2+5}.
 
 On the right-hand interval $P(x)=k^2$. The theorem leaves open whether the grid stays optimal farther to the right.
 
-For each $k=6,7,8,9$ it suffices to consider $k^2<n\le(k+1)^2-5$. The last count requires side at least $k+1$. At each earlier count a lower bound $L_n$ for $s(n)$ gives $L_n^2-n>5$. The closest case is $n=65$, where $8.366602^2-65=5.000029026404$. This deduction uses twelve local measures and [32 cited lower bounds](../verification/external/square-packing/data/survey.csv) from the [Squares Project](https://squaremath.org/frontier.html). The half-integer minimum uses no survey inputs.
+For each $k=6,7,8,9$ it suffices to consider $k^2<n\le(k+1)^2-5$. The last count requires side at least $k+1$. At each earlier count a lower bound $L_n$ for $s(n)$ gives $L_n^2-n>5$. The closest case is $n=65$, where $8.366602^2-65=5.000029026404$.
+
+The Lean grid theorems take `GridCertificates` for the twelve locally checked measures and `CitedBounds` for the other 32 endpoints. The latter come from the Squares Project survey. [Grid inputs](../SquarePacking/Finite/Endpoints.lean#L50) · [Cited bounds and attribution](../verification/external/square-packing/data/survey.csv) · [Squares Project](https://squaremath.org/frontier.html)
 
 ### Fifteen strict side bounds
 
@@ -222,7 +224,9 @@ import SquarePacking
 
 The [packing model](../SquarePacking/Geometry/Basic.lean#L29) defines [containment and disjointness](../SquarePacking/Geometry/Basic.lean#L155) and [minimum waste](../SquarePacking/Geometry/Basic.lean#L241). The [threshold definitions](../SquarePacking/Deficiency/Basic.lean#L149) distinguish the final deletion count that forces side $k$ from the first that allows compression. The Lean name for $\lVert x\rVert$ is `SquarePacking.integerDistance`.
 
-The [finite checker](../verification/external/square-packing/README.md) verifies the rational measures, periodic arrays and wall envelope. The [paper](../papers/how-little-can-half-a-unit-cost.pdf) derives the corresponding coverage and shift estimates. Lean takes those estimates as hypotheses and proves the geometric and counting deductions. Only the grid comparison also needs the [cited bounds](../SquarePacking/Finite/Endpoints.lean). The slicing appendix is a paper proof.
+For the extra $1/(84L)$ gain, Lean constructs the fine measure from `field16.txt` and proves that a signed shift along either axis gains at most $649050539567\,|t|/32000000000$ in mass. The proof includes integration of the new chords, reduction to aligned 23-cell windows, and a kernel check of the table sums. The packing deduction still uses the fine field’s mass budget and its corner and one-wall coverage. The central bound is a Lean theorem. [Fine density](../SquarePacking/Finite/FineGrid.lean) · [Wall-gain theorem](../SquarePacking/Finite/FineGrid/Windows.lean) · [Kernel certificate](../SquarePacking/Finite/FineGrid/Certificate.lean) · [Verification guide](../docs/verification.md#finite-squares-and-half-integer-rectangles)
+
+The finite checker verifies the rational measures and local tests on the periodic arrays. The grid comparison also needs the cited bounds. The slicing appendix gives a separate paper proof. [Checker](../verification/external/square-packing/README.md) · [Paper](../papers/how-little-can-half-a-unit-cost.pdf) · [Cited bounds](../SquarePacking/Finite/Endpoints.lean)
 
 The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external checks. Lean selects the row, proves the obstruction with extra layers and fixes the two endpoint tiles at equality. The full packing construction, further rigidity, sliding and the exceptional motion are in the paper.
 
@@ -230,8 +234,8 @@ The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external chec
 | --- | --- |
 | Real rectangles and squares, lower bounds only | [uniformWaste_three_fifths](../SquarePacking/WastedSpace.lean#L19) · [halfInteger_three_fifths](../SquarePacking/WastedSpace.lean#L32) · [minimumWaste_fixed_fraction_three_fifths](../SquarePacking/WastedSpace.lean#L65) |
 | Sharp half-integer minimum from six certificates and the periodic field | [Measure bound](../SquarePacking/Finite/Measure.lean#L69) · [Half-integer theorem](../SquarePacking/Finite/HalfIntegers.lean#L35) · [Sharpness](../SquarePacking/Finite/HalfIntegers.lean#L54) |
-| Rectangle waste and enlargement from field and envelope estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain](../SquarePacking/Finite/Envelope.lean#L45) |
-| Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L74) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L50) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L87) |
+| Rectangle waste and enlargement from local field estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain for the fine field](../SquarePacking/Finite/Envelope.lean#L72) |
+| Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L155) · [Layers](../SquarePacking/Finite/Goebel.lean#L168) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L178) |
 | Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L194) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
 | Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L214) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L126) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |

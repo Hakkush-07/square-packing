@@ -1,0 +1,72 @@
+hpatch
+test 0
+case 0: 104798 boxes, 537820 assignments, depth 24
+test 1
+case 1: 677370 boxes, 4337601 assignments, depth 26
+test 2
+case 2: 126532 boxes, 744827 assignments, depth 20
+test 3
+case 3: 10712 boxes, 49120 assignments, depth 18
+test 4
+case 4: 5494 boxes, 19871 assignments, depth 11
+test 5
+case 5: 102454 boxes, 725616 assignments, depth 27
+test 6
+case 6: 11325042 boxes, 72248464 assignments, depth 39
+asym
+0 0 test 0
+case 0: 15590 boxes, 123843 assignments, depth 15
+0 0 test 1
+case 1: 28608 boxes, 235962 assignments, depth 16
+0 1 test 0
+case 0: 17410 boxes, 139439 assignments, depth 15
+0 1 test 1
+case 1: 33568 boxes, 282206 assignments, depth 16
+0 2 test 0
+case 0: 29890 boxes, 254475 assignments, depth 17
+0 2 test 1
+case 1: 96604 boxes, 847818 assignments, depth 21
+1 0 test 0
+case 0: 19904 boxes, 163417 assignments, depth 16
+1 0 test 1
+case 1: 35808 boxes, 297887 assignments, depth 16
+1 1 test 0
+case 0: 22466 boxes, 186233 assignments, depth 16
+1 1 test 1
+case 1: 42286 boxes, 357238 assignments, depth 17
+1 2 test 0
+case 0: 39516 boxes, 342358 assignments, depth 18
+1 2 test 1
+case 1: 137030 boxes, 1211410 assignments, depth 23
+2 0 test 0
+case 0: 101928 boxes, 856560 assignments, depth 17
+2 0 test 1
+case 1: 144302 boxes, 1231941 assignments, depth 19
+2 1 test 0
+case 0: 115692 boxes, 963695 assignments, depth 17
+2 1 test 1
+case 1: 170860 boxes, 1454417 assignments, depth 20
+2 2 test 0
+case 0: 297134 boxes, 2369027 assignments, depth 21
+2 2 test 1
+case 1: 580126 boxes, 4704942 assignments, depth 23
+pairgroup
+signs -1 -1 -1: 149431 nodes
+signs -1 -1  1: 286737 nodes
+signs -1  1 -1: 62411 nodes
+signs -1  1  1: 127909 nodes
+signs  1 -1 -1: 1065495 nodes
+signs  1 -1  1: 779615 nodes
+signs  1  1 -1: 1261065 nodes
+signs  1  1  1: 1631687 nodes
+crossedge: passed 5364350 nodes, maximum depth 31
+pairordinary
+signs -1 -1 -1: 56055 nodes
+signs -1 -1  1: 9597 nodes
+signs -1  1 -1: 47403 nodes
+signs -1  1  1: 31443 nodes
+signs  1 -1 -1: 287609 nodes
+signs  1 -1  1: 104327 nodes
+signs  1  1 -1: 272615 nodes
+signs  1  1  1: 2095757 nodes
+crossedge: passed 2904806 nodes, maximum depth 39

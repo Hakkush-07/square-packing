@@ -503,11 +503,16 @@ solver. The \repo{verification/external/square-packing}{replay instructions}
 also give commands for individual cases.
 
 The \repo{SquarePacking/Finite}{Lean formalization} proves the counting
-argument, the reduction to local regions, the implications of the
-mass budgets, the clamping and shift count, and the grid deduction.
-It takes the finite measures, the assembled density properties and
-the single-shift estimate as explicit hypotheses. The checker and
-the mathematical interpretation of its arrays supply those inputs.
+argument, the reduction to local regions and the grid deduction.
+For the fine field, Lean reads the integer table and proves the central
+density bound. It integrates the new chords for either signed coordinate
+shift and reduces the wall estimate to runs of 23 cells. Every such run
+occurs on the three-period strip, including those from the two-period
+board. The kernel checks the bound $B=649050539567/32000000000$ on this
+strip for both coordinate directions.
+The enlarged-square bound still uses the mass budget and the local
+corner and wall coverage for that same field. The external checker
+and the interpretation of its arrays supply these inputs.
 The comparison of the two endpoint tables checks agreement on the
 sides, counts and provenance flags. The original proofs of the cited
 inequalities are outside that comparison.

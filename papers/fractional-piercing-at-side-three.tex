@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Fractional piercing at side three}
+  {Averaging moving unit cubes against an arbitrary piercing measure}
+\newcommand{\taufrac}{\tau_3^\ast}
+\newcommand{\oldrepo}{https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How little total mass can meet every closed unit cube in a cube of side
+three, if each tile must receive mass at least one? Averaging moving test
+cubes gives a lower bound of $225/13$. A second prism improves it to
+$52/3$ by ruling out one of twelve simultaneous incidences. Together
+with the known weighted cover of mass $18$, this puts the fractional
+piercing number in $[52/3,18]$. The argument allows arbitrary finite
+Borel measures, including measures supported on tile boundaries.
+\end{abstract}
+
+Write $B_L=[-L/2,L/2]^3$, $B=B_3$, and $K=B_1$. The fractional piercing
+number $\taufrac(L)$ is the infimum of $\mu(B_L)$ over nonnegative finite
+Borel measures on $B_L$ for which $\mu(T)\ge1$ for every closed unit cube
+$T\subset B_L$, in every orientation.
+
+\begin{theorem}\label{thm:main}
+A family of test cubes with one diagonal prism gives
+$\taufrac(3)\ge225/13>17$. With two diagonal prisms the bound becomes
+$\taufrac(3)\ge52/3$.
+\end{theorem}
+
+\begin{lemma}[Dual averaging]\label{lem:average}
+Let $T_i(t)\subset B$ be finitely many closed unit cubes with fixed
+weights $w_i\ge0$. If at every fixed $p\in B$ the weighted incidence
+$F_t(p)=\sum_i w_i\mathbf1_{T_i(t)}(p)$ satisfies
+$\limsup_{t\downarrow0} F_t(p)\le 1$, then $\taufrac(3)\ge\sum_i w_i$.
+\end{lemma}
+\begin{proof}
+Put $W=\sum_iw_i$ and take any sequence $t_n\downarrow0$. For each
+admissible measure $\mu$ we have $\int F_{t_n}\,d\mu\ge W$. The constant
+$W$ dominates all these functions and is integrable. Reverse Fatou gives
+$W\le\limsup_n\int F_{t_n}\,d\mu\le\int\limsup_n F_{t_n}\,d\mu\le\mu(B)$.
+The threshold for a pointwise estimate may therefore depend on $p$.
+\end{proof}
+
+\section{The test cubes and their weights}
+Use the symmetries of $K$ to place test cubes at the sites in
+Table~\ref{tab:weights}. The weight at each site is divided equally
+among its copies, counting symmetries fixing the site with multiplicity.
+For the face, edge and each prism take all 48 signed coordinate
+permutations. The eight corner cubes are the signed copies of $[.5,1.5]^3$.
+The centre uses the 64 rotations and translations described below.
+Decimals throughout denote exact rational numbers.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}llrrr@{}}\toprule
+Family & Prototype site & Sites & One prism & Two prisms\\\midrule
+Centre & $(0,0,0)$ & 1 & $1$ & $1$\\
+Corner & $(.5,.5,.5)$ & 8 & $g=7/13$ & $13/24$\\
+Face & $(.5,0,0)$ & 6 & $f=6/13$ & $11/24$\\
+Edge & $(.5,.5,0)$ & 12 & $e=9/13$ & $11/16$\\
+Prisms together & $(.5,.5,0)$ & 12 & $r=1/13$ & $1/12$\\\midrule
+\multicolumn{3}{@{}l}{Total $1+8g+6f+12(e+r)$} & $225/13$ & $52/3$\\\bottomrule
+\end{tabular}
+\caption{Weights per site. The two-prism construction gives each prism
+shape half of $r$.}\label{tab:weights}
+\end{table}
+
+\paragraph{Centre.}
+Rotate $K$ about one of its four body diagonals through either sense
+of angle $\arcsin t$, then translate by $t^{3/2}$ times a sign vector.
+Use all $4\cdot2\cdot8$ choices. They fit in $B$ for small $t$.
+On an open face of $K$ at most half the copies cover a fixed point.
+The first-order normal displacement changes sign with the sense of
+rotation. If it vanishes, the translation decides the sign, since
+$t^{3/2}$ dominates $t^2$.
+
+At an open edge point $(\epsilon_1/2,\epsilon_2/2,z)$ the two
+outward components of the first-order inverse displacement $-n\times p$
+have opposite signs. Indeed $|n_1|=|n_2|=|n_3|$ and $|z|<.5$, so the
+terms involving $n_3$ determine those signs. At a vertex the displacement
+is orthogonal to $p$ and has an outward component unless it vanishes.
+When it vanishes at most one of the eight translations can keep the point
+inside. Thus the open edges have no centre hits and the vertices have
+at most eight.
+
+\paragraph{Edge.}
+Put $c=\sqrt{1-t^2}$ and $a=1.5-(c+t)/2$. Take
+\[
+ (a,1,0)+\begin{pmatrix}c&0&t\\0&1&0\\-t&0&c\end{pmatrix}K .
+\]
+It fits in $B$ and tends to $[.5,1.5]^2\times[-.5,.5]$. On its two
+end faces, at $(x,y,\pm.5)$, the first and third intrinsic coordinates
+are $c(x-a)\mp t/2$ and $t(x-a)\pm c/2$.
+For $x=.5$ the positive sign fails because
+$c(a-.5)+t/2-.5=(1-c)(t+c-1)/2>0$. The negative sign fails because
+$t(a-.5)+c/2-.5$ has positive derivative at zero.
+For fixed $x>.5$, both signs require $2t|x-a|\le1-c$. This fails to
+first order if $x\ne1$. At $x=1$ the identity
+$2t(1-a)=(1-c)(1+c-t)>1-c$ gives the strict inequality.
+Interchanging $x,y$ and reflecting $z$ now bounds the covered fraction
+of copies at an end face by $1/2$ if both $x,y>.5$, by $1/4$ if exactly
+one equals $.5$, and by zero if both equal $.5$.
+
+\paragraph{Face.}
+The face cubes leave an interval free for the prisms. Set
+\[
+ h=.499t,\quad k=\sqrt{1-h^2},\quad d=.25+\sqrt t,\quad
+ b=1.5-\tfrac12(c+t(h+k)).
+\]
+Take the translate of a rotated $K$ given by
+\[
+ (b,t^{3/2},-dt)+
+ \begin{pmatrix}c&th&tk\\0&k&-h\\-t&ch&ck\end{pmatrix}K .
+\]
+The matrix is orthogonal. The first coordinate reaches the outer wall,
+and the other two remain strictly inside $B$ for small $t$. The limit is
+$[.5,1.5]\times[-.5,.5]^2$. For a fixed $(x,y,z)$ write
+\begin{align*}
+ A&=c(x-b)-t(z+dt),  &H&=t(x-b)+c(z+dt),\\
+ D&=k(y-t^{3/2})+hH, &G&=-h(y-t^{3/2})+kH .
+\end{align*}
+Membership requires $|A|,|D|,|G|\le.5$. Three tests on the boundary suffice.
+\begin{enumerate}
+\item At $x=.5,z=.5$, expansion gives $-A-.5=.0005t^2+o(t^2)>0$.
+At $x=.5,z=-.5$ it gives $G=-.5+(-.25-.499y)t+o(t)<-.5$ for
+$|y|\le.5$. Both signs of $z$ are therefore missed at the inner wall.
+\item In general
+\[
+ D=y+.499zt-t^{3/2}+O(t^2),\qquad
+ G=z+(x-.75-.499y)t+t^{3/2}+O(t^2).
+\]
+For fixed $x,z$ at most one sign of $y=\pm.5$ can occur. For fixed
+$x,y$ at most one sign of $z=\pm.5$ can occur. The $t^{3/2}$ terms
+settle the cases where a linear coefficient vanishes.
+\item If $|y|=|z|=.5$, equal signs fail by the test on $D$.
+For $(y,z)=(-.5,.5)$ the linear coefficient in $G$ is $x-.5005$,
+so this choice fails for $x>.5005$. For $(y,z)=(.5,-.5)$ it is
+$x-.9995$, and this choice fails for $x<.9995$. At most one of four
+sign choices works, and all four fail on $I=(.5005,.9995)$.
+\end{enumerate}
+
+\section{One diagonal prism}
+The first prism has $.5\le y\le1.5$ and cross section
+\[
+ D_1=\{(x,z): |x-.79|+|z|\le1/\sqrt2\}.
+\]
+It fits in $B$. On $D_1$ we have $x>|z|+.08$ and
+$|z|\ge.5\ \Longrightarrow\ x\in I$.
+For $u\ge v\ge0$ let $K_i(u,v)$ count, with multiplicity, which of
+$(u,v),(u,-v),(v,u),(v,-u)$ belong to $D_i$. For $D_1$ the last
+two tests always fail, so $K_1\le2$. The four tests account for
+interchanging the two transverse axes and reflecting the $z$ coordinate.
+For a fixed straight coordinate $y$ of absolute value at least $.5$,
+its sign and the positive $x$ sign are forced for any hit.
+
+\begin{table}[ht]\centering
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Sorted absolute coordinates & Centre & Corner & Face & Edge & Per prism\\\midrule
+$X<.5$              &64&0&0&0&0\\
+$X\ge.5>Y$          &32&0&8&0&2\\
+$Y\ge.5>Z$          &0&0&4&4&4\\
+$Y>.5=Z$            &0&1&0&2&6\\
+$Z>.5$              &0&1&0&0&6\\
+$X>Y=Z=.5$, no prism hit &0&1&2&2&0\\
+$X>Y=Z=.5$, some prism hit &0&1&0&2&4\\
+$X=Y=Z=.5$          &8&1&0&0&0\\\bottomrule
+\end{tabular}
+\caption{Upper bounds on numbers of hits at each fixed point for all
+sufficiently small $t$. The column totals available in the orbits are
+$64,8,48,48,48$, respectively. The fourth row admits at most eleven
+hits across the two prism shapes together.}\label{tab:counts}
+\end{table}
+
+To read Table~\ref{tab:counts}, sort the absolute coordinates of $p$
+as $X\ge Y\ge Z$. The limiting cubes determine the possible face and
+edge sites. The following details explain the boundary rows.
+\begin{itemize}
+\item If $X<.5$ only centre cubes can contribute. If $X\ge.5>Y$ there
+is at most one face site. Any prism uses $X$ as its straight coordinate
+and gives at most two hits on the other pair.
+\item If $Y\ge.5>Z$ there is at most one edge site. The implication
+$|z|\ge.5\Rightarrow x\in I$ forces $|z|=Z$ in any prism, giving at
+most two hits for each choice of straight coordinate. If $Y>.5$ no face
+can contribute. If $X>Y=.5$ a single face site contributes at most half
+its copies. If $X=Y=.5$ two face sites each contribute at most a quarter.
+At the inner wall the transverse boundary coordinate fails as $z$ and
+has at most one allowed sign as $y$.
+\item If $Y>.5$ and $Z\ge.5$ there is one corner, no face, and at most
+six prism hits, two for each straight coordinate. Only $Z=.5$ allows an
+edge site, with at most two of its four copies.
+\item If $X>Y=Z=.5$ there is one corner and two edge sites, each with
+at most one hit. A prism must have $x=X\in I$, since $.5\notin I$.
+There are then at most four hits per shape and the face has none.
+Without a prism the single face site contributes at most two copies.
+At the vertex only the corner cube and at most eight centre copies remain.
+\end{itemize}
+For the one-prism weights the per-copy weights of the five columns,
+multiplied by $832$, are $(13,448,48,144,16)$. Their scalar product
+with each row is at most $832$. In particular on $Y>.5=Z$ the
+unscaled contribution is $g+e/2+3r/2=1$. Lemma~\ref{lem:average}
+now gives $225/13$. This already exceeds $17$.
+
+\section{Two prisms and the missing incidence}
+Split the weight $r$ equally between $D_1$ and a second cross section
+$D_2$, keeping the same straight interval $.5\le y\le1.5$.
+Let $\alpha=2211/2789$, $\beta=1700/2789$, $a=.771$, $b=.03$. Set
+\[
+ D_2=\{(x,z): |\alpha(x-a)-\beta(z-b)|\le.5,\quad
+                   |\beta(x-a)+\alpha(z-b)|\le.5\}.
+\]
+Since $\alpha^2+\beta^2=1$, this is a rotated unit square. Its half-width
+in either direction is $(\alpha+\beta)/2$, so the prism fits in $B$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=2.88cm,y=2.88cm]
+ \foreach \shift/\name in {0/1,2.05/2}{
+  \begin{scope}[shift={(\shift,0)}]
+   \fill[softblue] (.5005,-.84) rectangle (.9995,.84);
+   \draw[ink!35] (0,-.82)--(0,.82) (0,0)--(1.52,0);
+   \node[above,font=\scriptsize] at (0,.82){$z$};
+   \node[right,font=\scriptsize] at (1.52,0){$x$};
+   \foreach \z in {-.5,.5}{
+    \draw[ink!58,densely dashed] (0,\z)--(1.51,\z);
+    \node[left,font=\scriptsize] at (0,\z){$\z$};}
+   \foreach \xx in {0,.5,1,1.5}{
+    \draw[ink!40] (\xx,-.80)--(\xx,-.84);
+    \node[below,font=\scriptsize] at (\xx,-.82){$\xx$};}
+   \ifnum\name=1
+    \draw[flowgreen,thick] ({.79-1/sqrt(2)},0)--(.79,{1/sqrt(2)})
+        --({.79+1/sqrt(2)},0)--(.79,{-1/sqrt(2)})--cycle;
+   \else
+    \begin{scope}[shift={(.771,.03)},cm={2211/2789,-1700/2789,1700/2789,2211/2789,(0,0)}]
+      \draw[gaporange,thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+   \fi
+   \node[above,font=\small] at (.75,.84){$D_{\name}$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{Cross sections in the $xz$-plane. Beyond the dashed lines
+$z=\pm.5$, each square stays inside the shaded strip $x\in I$ where
+the face cubes miss both transverse boundaries.}\label{fig:prisms}
+\end{figure}
+
+On $D_2$ we have $x>0$, $x+z\ge a+b-\alpha>0$, and
+$x-z\ge a-b-\alpha>-.052$. The defining inequalities also give
+\begin{align*}
+ z\ge.5:\quad &.501<a+(.47\beta-.5)/\alpha\le x
+                  \le a+(.5-.47\alpha)/\beta<.981,\\
+ z\le-.5:\quad &.640<a+(.53\alpha-.5)/\beta\le x
+                  \le a+(.5-.53\beta)/\alpha<.995 .
+\end{align*}
+In particular $|z|\ge.5\Rightarrow x\in I$. To see $K_2(u,v)\le2$,
+first discard $(v,-u)$ by $x+z>0$. If $(u,-v)$ and $(v,u)$ both pass,
+then
+\[
+ a+\frac{\alpha(v+b)-.5}{\beta}\le u\le
+ b+\frac{.5+\alpha(v-a)}{\beta}.
+\]
+Rearranging gives $(\alpha+\beta)a+(\alpha-\beta)b\le1$, whereas
+the left-hand side exceeds $1.08$. All the per-prism bounds in
+Table~\ref{tab:counts} therefore hold for $D_2$.
+
+\begin{lemma}\label{lem:eleven}
+For $X\ge Y>.5=Z$ the two prisms together give at most eleven hits.
+\end{lemma}
+\begin{proof}
+The three choices of straight coordinate give the pairs $(X,Y)$,
+$(X,.5)$, $(Y,.5)$. If the six counts $K_i$ summed to twelve, each
+would equal two. In particular $K_1(X,Y)=2$ forces $X>Y+.08$.
+Then $(Y,X)$ fails the inequality $x-z>-.052$ for $D_2$.
+For $K_2(X,Y)=2$, both $(X,Y)$ and $(X,-Y)$ must therefore pass.
+Subtracting their second intrinsic coordinates gives $2\alpha Y\le1$,
+so $Y<.631$. Now $(Y,-.5)$ fails the bound $x>.640$, and
+$(.5,\pm Y)$ fail the requirement $x\in I$. This leaves at most
+one hit in $K_2(Y,.5)$, a contradiction.
+\end{proof}
+
+For the two-prism weights the per-copy weights of centre, corner, face,
+edge, $D_1$, $D_2$, multiplied by $192$, are $(3,104,11,33,2,2)$.
+Lemma~\ref{lem:eleven} makes the contribution on $Y>.5=Z$ at most
+$104+2\cdot33+11\cdot2=192$. Every other row also gives at most $192$
+by Table~\ref{tab:counts}. Lemma~\ref{lem:average} proves the second
+bound in Theorem~\ref{thm:main}. The gain over one prism is $1/39$.
+
+\section{The upper endpoint and the packing obstruction}
+The 42-mark cover used in the side-three packing proof assigns weights
+$1/3,2/3,1/3$ to the signed permutation orbits of $(.5,0,0)$,
+$(.5,.5,0)$, $(.6,.6,.5)$, respectively~\cite{cover}. The orbits have
+$6,12,24$ points. Their total is $18$ and the cover gives each tile
+mass at least one. Hence $52/3\le\taufrac(3)\le18$.
+
+If seventeen cubes packed at a side strictly below three, dilating the
+whole packing to side three and shrinking each tile concentrically
+back to unit size would give seventeen pairwise disjoint closed tiles.
+Summing a single measure over those tiles could exclude the packing
+if the measure had total mass strictly below $17$. The one-prism
+bound already rules out such a measure. This obstruction also persists
+if the measure is chosen separately at each side length.
+
+\begin{corollary}
+$\lim_{L\uparrow3}\taufrac(L)=\taufrac(3)$. In particular
+$\taufrac(L)>17$ for all $L$ sufficiently close to three from below.
+\end{corollary}
+\begin{proof}
+Restriction to a smaller container gives monotonicity. For $L_j\uparrow3$
+choose measures within $1/j$ of the infima and extend them by zero to
+$B$. Lebesgue measure is admissible, so their masses are bounded by
+$28$. On the compact space $B$ a subsequence converges weakly to a
+measure $\mu$ of mass $\lim_j\taufrac(L_j)$. Each unit cube strictly
+inside $B$ eventually lies in $B_{L_j}$. The closed-set inequality for
+weak convergence gives it $\mu$-mass at least one.
+
+For a wall-touching cube, move its centre a fraction $1/n$ of the way
+to the origin, holding its orientation fixed. Each coordinate half-width
+is at most $\sqrt3/2<3/2$, so the resulting cubes are strictly inside.
+Every closed neighbourhood of the original cube contains these cubes
+eventually. Decreasing the neighbourhoods to the cube gives mass at
+least one by continuity from above. Thus $\mu$ is admissible at side
+three and $\taufrac(3)\le\mu(B)$, as required.
+\end{proof}
+
+\paragraph{Formal verification.}
+The Lean development proves dual averaging, the coordinate exclusion
+in Lemma~\ref{lem:eleven}, and both weight sums from the incidence
+table. Its remaining geometric hypothesis is that sequences of contained
+unit cubes realize the stated pointwise incidence bounds. The explicit
+motions and their boundary estimates are proved above. The upper bound
+uses the existing orientation cover~\cite{cover}. The left-continuity
+argument is given here on paper.
+
+\paragraph{Acknowledgments.}
+This manuscript and its Lean formalization were prepared with OpenAI
+assistance from the author's working notes.
+
+\begin{thebibliography}{1}
+\bibitem{cover} H.~Karakuş, \emph{The weighted side-three cover},
+\href{\oldrepo/SquarePacking/Piercing/SideThree.lean}{fractional upper bound}
+and \href{\oldrepo/verification/external/side-three-covers/README.md}{orientation certificate},
+Square Packing repository.
+\end{thebibliography}
+\end{document}

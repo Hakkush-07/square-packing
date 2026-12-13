@@ -1,0 +1,27 @@
+finish
+Test 4 (64 excluded points): 36158 boxes, 1761268 assignments, depth 27
+Test 4 (64 excluded points): 29506 boxes, 1327464 assignments, depth 24
+negative
+case=0 boxes=73208 nodes=3662144 depth=24
+case=1 boxes=78274 nodes=4080399 depth=26
+case=2 boxes=44426 nodes=1453166 depth=25
+central19
+point 50 350 500 boxes=12502 searches=84167 depth=23
+point 150 250 500 boxes=14452 searches=87804 depth=24
+point -150 350 490 boxes=10054 searches=73672 depth=19
+point -50 250 490 boxes=9896 searches=72170 depth=21
+point -50 350 490 boxes=11118 searches=80030 depth=21
+point 50 150 490 boxes=11382 searches=79451 depth=21
+point 50 250 490 boxes=11032 searches=78570 depth=21
+point 50 350 490 boxes=12116 searches=82913 depth=21
+point 150 50 490 boxes=13102 searches=86373 depth=21
+point 150 150 490 boxes=13258 searches=85725 depth=24
+point 150 250 490 boxes=13828 searches=86440 depth=24
+upper19
+boxes=23640 searches=890505 depth=25
+mix
+600 1 33498 1293693 25
+550 1 53692 2167331 25
+600 1 39894 1694513 25
+550 1 59154 2644533 25
+PASS side

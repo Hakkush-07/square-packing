@@ -1,0 +1,76 @@
+adjacent.cpp
+mode 0 cumulative 29774 orientation nodes, 29345 assignments, depth 14
+mode 1 cumulative 50214 orientation nodes, 58848 assignments, depth 14
+adjextra.cpp
+mode 0 cumulative 12282 nodes, 9543 assignments, depth 10
+mode 1 cumulative 99880 nodes, 76140 assignments, depth 17
+bridgeP.cpp
+both midpoints signs 1 1 1 cumulative 19783 orientation nodes, 423921 assignments, depth 17
+both midpoints signs 1 1 -1 cumulative 41386 orientation nodes, 886711 assignments, depth 18
+both midpoints signs 1 -1 1 cumulative 115077 orientation nodes, 2456973 assignments, depth 20
+both midpoints signs 1 -1 -1 cumulative 259418 orientation nodes, 5649961 assignments, depth 23
+both midpoints signs -1 1 1 cumulative 274685 orientation nodes, 6007031 assignments, depth 23
+both midpoints signs -1 1 -1 cumulative 293218 orientation nodes, 6515427 assignments, depth 23
+both midpoints signs -1 -1 1 cumulative 400921 orientation nodes, 8791216 assignments, depth 23
+both midpoints signs -1 -1 -1 cumulative 439154 orientation nodes, 9672278 assignments, depth 23
+bridgeT.cpp
+tile T cumulative 92604 orientation nodes, 1359419 assignments, depth 29
+tile T cumulative 125626 orientation nodes, 1829282 assignments, depth 29
+tile T cumulative 516880 orientation nodes, 8165342 assignments, depth 29
+tile T cumulative 799050 orientation nodes, 12413287 assignments, depth 29
+tile T cumulative 986562 orientation nodes, 15303401 assignments, depth 29
+bridgeZ.cpp
+horizontal face mode 0 signs 1 1 1 cumulative 74729 orientation nodes, 1344012 assignments, depth 23
+horizontal face mode 0 signs 1 1 -1 cumulative 157000 orientation nodes, 2857923 assignments, depth 23
+horizontal face mode 0 signs 1 -1 1 cumulative 343241 orientation nodes, 6586233 assignments, depth 24
+horizontal face mode 0 signs 1 -1 -1 cumulative 653212 orientation nodes, 12957603 assignments, depth 26
+horizontal face mode 0 signs -1 1 1 cumulative 743155 orientation nodes, 14625028 assignments, depth 26
+horizontal face mode 0 signs -1 1 -1 cumulative 824052 orientation nodes, 16101453 assignments, depth 26
+horizontal face mode 0 signs -1 -1 1 cumulative 1128073 orientation nodes, 22196315 assignments, depth 29
+horizontal face mode 0 signs -1 -1 -1 cumulative 1433032 orientation nodes, 27871994 assignments, depth 29
+horizontal face mode 1 signs 1 1 1 cumulative 1443075 orientation nodes, 28057627 assignments, depth 29
+horizontal face mode 1 signs 1 1 -1 cumulative 1450248 orientation nodes, 28226897 assignments, depth 29
+horizontal face mode 1 signs 1 -1 1 cumulative 1452399 orientation nodes, 28300311 assignments, depth 29
+horizontal face mode 1 signs 1 -1 -1 cumulative 1455376 orientation nodes, 28449770 assignments, depth 29
+horizontal face mode 1 signs -1 1 1 cumulative 1463985 orientation nodes, 28604760 assignments, depth 29
+horizontal face mode 1 signs -1 1 -1 cumulative 1476602 orientation nodes, 28839923 assignments, depth 29
+horizontal face mode 1 signs -1 -1 1 cumulative 1481935 orientation nodes, 28924931 assignments, depth 29
+horizontal face mode 1 signs -1 -1 -1 cumulative 1486384 orientation nodes, 28996853 assignments, depth 29
+cross02.cpp
+cross02: passed 353048 boxes, 1833893 assignments, depth 18
+face16.cpp
+face16 mode 0: passed 30266 boxes, 175800 assignments, depth 15
+face16 mode 1: passed 1109936 boxes, 7716108 assignments, depth 23
+face16 mode 2: passed 965168 boxes, 7522898 assignments, depth 23
+face16 mode 3: passed 959672 boxes, 7750322 assignments, depth 23
+face16 mode 4: passed 378294 boxes, 3053542 assignments, depth 23
+face16 mode 5: passed 288644 boxes, 2087188 assignments, depth 23
+face16 mode 6: passed 884604 boxes, 7189051 assignments, depth 23
+far.cpp
+far(1): passed 59584 boxes, 125372 assignments, depth 23
+far(-1): passed 4900 boxes, 1797 assignments, depth 14
+grouped.cpp
+grouped mode 0: cumulative 66730 boxes, 486764 assignments, depth 20
+grouped mode 1: cumulative 105306 boxes, 677037 assignments, depth 20
+halfwing.cpp
+mode 0: cumulative 335160 boxes, 36416141 assignments, depth 23
+heavyR.cpp
+mode 0: cumulative 592372 boxes, 37380186 assignments, depth 34
+isolated.cpp
+isolated: 16 passes, 73568 boxes, 359251 assignments, depth 20
+mainwings.cpp
+mainwings mode 0: cumulative 176558 boxes, 853341 assignments, depth 17
+mainwings mode 1: cumulative 297240 boxes, 1378975 assignments, depth 17
+mainwings mode 2: cumulative 343866 boxes, 1496838 assignments, depth 17
+mainwings mode 3: cumulative 2199258 boxes, 12809539 assignments, depth 20
+mainwings mode 4: cumulative 2267646 boxes, 13040341 assignments, depth 20
+mainwings: passed 2267646 boxes, 13040341 assignments, depth 20
+offface.cpp
+offface: passed 81798 boxes, 369447 assignments, depth 24
+rays.cpp
+rays: 37 passes, 182546 boxes, 820848 assignments, depth 21
+satellite.cpp
+satellite first pass: 523204 boxes, 280831 assignments, depth 13
+satellite: passed 1570580 boxes, 1073561 assignments, depth 14
+All local interval checks passed.
+Assignment counts and patterns reproduced.

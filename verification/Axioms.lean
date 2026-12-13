@@ -135,6 +135,51 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_half_integer_gain
 
+/-- info: 'SquarePacking.Finite.FineGrid.value_on_cell' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.value_on_cell
+
+/-- info: 'SquarePacking.Finite.FineGrid.central' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.central
+
+/-- info: 'SquarePacking.Finite.FineGrid.cellWeight_le_xEnvelope' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.cellWeight_le_xEnvelope
+
+/-- info: 'SquarePacking.Finite.FineGrid.cellWeight_le_yEnvelope' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.cellWeight_le_yEnvelope
+
+/-- info: 'SquarePacking.Finite.FineGrid.wallGains_of_window_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.wallGains_of_window_bounds
+
+/-- info: 'SquarePacking.Finite.FineGrid.windowCertificate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.windowCertificate
+
+/-- info: 'SquarePacking.Finite.FineGrid.wallGains' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.FineGrid.wallGains
+
+/-- info: 'SquarePacking.Finite.minimumSide_half_integer_gain_of_fineGrid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_half_integer_gain_of_fineGrid
+
+/-- info: 'SquarePacking.Finite.wallEnvelope_of_fineGrid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.wallEnvelope_of_fineGrid
+
 /-- info: 'SquarePacking.Finite.minimumSide_seven_sixteenths' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -1509,6 +1554,121 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.minimumSide_eq_three_of_seventeen_le_of_geometry
 
+/-- info: 'SquarePacking.CubePacking.SquareSections.area_total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.area_total
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.bonus_total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.bonus_total
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.bonus_heights' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.bonus_heights
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.counting_plane' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.counting_plane
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.twenty_on_one_plane' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.twenty_on_one_plane
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.planar_comparisons' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.planar_comparisons
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.side_five_from_117' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.side_five_from_117
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.side_five_from_115' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.side_five_from_115
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.side_five_from_114' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.side_five_from_114
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.ten_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.ten_deletions
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.eleven_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.eleven_deletions
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.lower_114' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.lower_114
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.lower_113' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.lower_113
+
+/-- info: 'SquarePacking.CubePacking.SquareSections.integratedArea_corner_test' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.SquareSections.integratedArea_corner_test
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.caseTable_counts' depends on axioms:
+    [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.caseTable_counts
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.caseTable_orbits' depends on axioms:
+    [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.caseTable_orbits
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.Owners.enumerated' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.Owners.enumerated
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.Realizes.reachNeighbour' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.Realizes.reachNeighbour
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.Choices.classified' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.Choices.classified
+
+/-- info: 'SquarePacking.CubePacking.Sixteen.Owners.triangle_subset' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.Sixteen.Owners.triangle_subset
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_sixteen_of_geometry' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_sixteen_of_geometry
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_eq_three_of_sixteen_le_of_geometry' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_eq_three_of_sixteen_le_of_geometry
+
+/-- info: 'SquarePacking.CubePacking.eleven_le_cStar_three_of_geometry' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eleven_le_cStar_three_of_geometry
+
 /-- info: 'SquarePacking.CubePacking.ten_le_cStar_three_of_geometry' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -2118,6 +2278,66 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Piercing.fractionalNumber_three_le_eighteen
+
+/-- info: 'SquarePacking.Piercing.fractionalNumber_lower_of_limsup' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.fractionalNumber_lower_of_limsup
+
+/-- info: 'SquarePacking.Piercing.SideThree.Prism.eleven_tests' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Prism.eleven_tests
+
+/-- info: 'SquarePacking.Piercing.SideThree.FitsRegion.budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.FitsRegion.budget
+
+/-- info: 'SquarePacking.Piercing.SideThree.lower_one_prism' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.lower_one_prism
+
+/-- info: 'SquarePacking.Piercing.SideThree.lower_two_prisms' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.lower_two_prisms
+
+/-- info: 'SquarePacking.Piercing.SideThree.mass_gt_seventeen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.mass_gt_seventeen
+
+/-- info: 'SquarePacking.Piercing.fractionalNumber_three_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.fractionalNumber_three_interval
+
+/-- info: 'SquarePacking.Piercing.SideThree.Twenty.mark_injective' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Twenty.mark_injective
+
+/-- info: 'SquarePacking.Piercing.SideThree.Twenty.two_face_escape' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Twenty.two_face_escape
+
+/-- info: 'SquarePacking.Piercing.SideThree.Twenty.lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Twenty.lower
+
+/-- info: 'SquarePacking.Piercing.SideThree.Twenty.upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Twenty.upper
+
+/-- info: 'SquarePacking.Piercing.SideThree.Twenty.closedNumber_eq_twenty' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Piercing.SideThree.Twenty.closedNumber_eq_twenty
 
 /-- info: 'SquarePacking.Piercing.boxes_le_closedNumber' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/

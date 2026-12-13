@@ -10,7 +10,8 @@ public import SquarePacking.Piercing.Steps
 /-! # Piercing and unavoidable sets
 
 * `Numbers` and `Transfer` cover finite sets, interior hits and products.
-* `Fractional` treats arbitrary finite Borel measures.
+* `Fractional` treats arbitrary finite Borel measures. `Fractional.Averaging`
+  gives the dual lower bound from moving test tiles.
 * `Density` gives the common limit and the periodic characterization.
 * `Planar` proves the sharp density 2/√3 and the uniqueness of the unit
   triangular lattice among periodic minimizers.

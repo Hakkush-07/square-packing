@@ -26,12 +26,12 @@ def main():
     if args.n and args.part != "finite":
         parser.error("--n requires the 'finite' command")
 
-    lines = finite.inputs()
     if args.part == "inputs":
-        sys.stdout.write(lines)
+        sys.stdout.write(finite.inputs())
         return
-    assert lines == (ROOT / "inputs.txt").read_text(), "finite inputs changed"
-    print("PASS input arithmetic (15 local targets, 32 cited lower bounds)", flush=True)
+    if args.part == "all":
+        assert finite.inputs() == (ROOT / "inputs.txt").read_text(), "finite inputs changed"
+        print("PASS input arithmetic (15 local targets, 32 cited lower bounds)", flush=True)
 
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
