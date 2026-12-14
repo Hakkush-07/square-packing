@@ -37,6 +37,10 @@ name = "Sqpack"
 srcDir = "vendor/evand"
 leanOptions = { weak.linter.mathlibStandardSet = false }
 
+[[lean_lib]]
+name = "AboveInt"
+srcDir = "vendor/evand/above-int"
+
 [[lean_exe]]
 name = "checkTwoFace"
 root = "CheckTwoFace"

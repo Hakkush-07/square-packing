@@ -12,7 +12,8 @@ open scoped ENNReal ContDiff
 
 namespace SquarePacking.Fourier
 
-private theorem weighted_convolution_majorant {u k : Point → ℂ} {w a b : Point → ℝ≥0∞}
+/-- Convolve a two-term pointwise bound and integrate it against a nonnegative weight. -/
+theorem weighted_convolution_majorant {u k : Point → ℂ} {w a b : Point → ℝ≥0∞}
     (mk : Measurable k) (mw : Measurable w) (ma : Measurable a) (mb : Measurable b)
     (A B : ℝ≥0∞) (hA : A ≠ ⊤) (hB : B ≠ ⊤)
     (hu : ∀ p, ‖u p‖ₑ ≤ A * a p + B * b p) :

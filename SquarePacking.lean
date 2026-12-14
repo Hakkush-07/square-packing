@@ -14,5 +14,5 @@ public import SquarePacking.HypercubePacking.Seven
 public import SquarePacking.Piercing
 public import SquarePacking.StripMeasure
 public import SquarePacking.WastedSpace
-public import SquarePacking.WastedSpace.AboveInteger
 public import SquarePacking.WastedSpace.BelowInteger
+public import SquarePacking.WastedSpace.GridThreshold

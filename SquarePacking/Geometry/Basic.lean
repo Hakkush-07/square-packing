@@ -149,6 +149,14 @@ theorem measurePreserving_coord (q : UnitSquare) :
   rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc]
   norm_num
 
+/-- The boundary of a unit tile has zero area. -/
+theorem closedTile_ae_eq_openTile (q : UnitSquare) : q.closedTile =ᵐ[volume] q.openTile := by
+  apply ae_eq_set.mpr
+  rw [measure_sdiff q.openTile_subset_closedTile q.isOpen_openTile.measurableSet.nullMeasurableSet
+    (by simp), q.volume_closedTile, q.volume_openTile, tsub_self,
+    sdiff_eq_empty.mpr q.openTile_subset_closedTile]
+  simp
+
 end UnitSquare
 
 /-- The index type distinguishes the tiles. Shared boundaries are allowed. -/

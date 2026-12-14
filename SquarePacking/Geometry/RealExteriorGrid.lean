@@ -179,14 +179,18 @@ theorem Packing.pinwheelCompletion_tilted {ι : Type*} {a b : ℝ} (P : Packing 
   | inl i => exact (P.tile i).openTile_subset_closedTile.trans (P.contained i)
   | inr z => exact (hi (gridSquare_inclination (z.1.gridIndex z.2))).elim
 
+/-- Every point outside the original board lies in a closed exterior tile. -/
+theorem ExteriorQuadrant.exists_cell_outside {a b : ℝ} (ha : 0 ≤ a) {p : Point}
+    (hp : p ∉ rect a b) : ∃ z : ExteriorQuadrant × (ℕ × ℕ), p ∈ (z.1.cell a b z.2).closedTile := by
+  obtain ⟨q, hq⟩ := ExteriorQuadrant.region_covers_complement ha hp
+  obtain ⟨z, hz⟩ := q.exists_cell_of_mem_region hq
+  exact ⟨(q, z), hz⟩
+
 theorem Packing.volume_pinwheelCompletion_uncovered {ι : Type*} [Fintype ι] {a b : ℝ}
     (P : Packing ι a b) (ha : 0 ≤ a) :
     volume (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ = ENNReal.ofReal P.waste := by
   apply P.volume_uncovered_with_exterior ha (fun z : ExteriorQuadrant × (ℕ × ℕ) => z.1.cell a b z.2)
-  · intro p hp
-    obtain ⟨q, hq⟩ := ExteriorQuadrant.region_covers_complement ha hp
-    obtain ⟨z, hz⟩ := q.exists_cell_of_mem_region hq
-    exact ⟨(q, z), hz⟩
+  · exact fun _ hp => ExteriorQuadrant.exists_cell_outside ha hp
   · exact fun z => (z.1.regions_outside a b).2.mono_left (z.1.closedTile_subset_region a b z.2)
 
 universe u

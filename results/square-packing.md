@@ -19,8 +19,9 @@ Write $\lVert x\rVert$ for distance to the nearest integer and $A=\max(a\lVert b
 | [Shrinking the grid](#the-cost-of-shrinking-a-perfectly-tiled-square) | $c^\ast(k)=\Theta(k^{3/8})$. For every integer $k\ge1$, $\lim_{x\uparrow k}W(x)=D(k)$ and $W(k)=0$. |
 | Narrowing one side | If $N$ unit squares fit in width strictly below $a$ at height $b$, then $ab-N\gtrsim b^{3/8}$ for positive integers $a,b$. |
 | A shortfall of at most half a unit | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for large integers $k$ and $0<\delta\le1/2$. |
+| [Adding tiles to the grid](#adding-squares-to-a-grid) | $s(k^2+1)-k\asymp k^{-2/5}$. For $1\le m\le k$ the sharp order is $k^{-2/5}+m/k$. |
 
-The two sharp orders combine lower bounds proved here with upper constructions by [Bui](https://arxiv.org/abs/2508.04603v2) or [McClenagan](https://arxiv.org/abs/2602.01484) for waste and [Ryu](https://doi.org/10.5281/zenodo.23278927) for deletions. [Further estimates near an integer](#approaching-an-integer-from-below) include working drafts.
+The sharp orders for waste and extra tiles use the upper constructions of Bui or McClenagan. The deletion upper bound uses Ryu’s staircase. [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484) · [Ryu](https://doi.org/10.5281/zenodo.23278927) · [Further estimates near an integer](#approaching-an-integer-from-below)
 
 ### Finite bounds and local optimality
 
@@ -198,19 +199,28 @@ The prescribed-count prediction comes from inverting the waste estimate. For ins
 
 ## Adding squares to a grid
 
-Let $k\ge1$ be an integer and $0<\delta\le1/2$. These working arguments concern the area wasted in an enlarged container and the smallest enlargement that can accommodate extra tiles.
+For every integer $k\ge1$, Evan Daniel proved that the grid stays optimal at sides $k\le x<k+c k^{-1/2}$. More generally, for $1\le m\le k$ he proved $s(k^2+m)-k\gtrsim\max\{k^{-1/2},m^{3/8}k^{-5/8}\}$. This completes the earlier periodic-test argument for small $m$ and improves its one-tile bound. Section 5 of his note identifies $k^{-2/5}$ as the target and explores a different periodic weight. The pinned Lean proof of his lower bounds builds with this library. [Issue #1245](https://github.com/jlevy/squares/issues/1245) · [Daniel’s research note](https://github.com/evand/square-packing/blob/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/notes/above-integer-lower-bounds-2026-12-13.md) · [Lean theorems](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847)
+
+In *One more square above a grid*, Karakuş proves that every packing beating $k^2$ at side $k+\varepsilon$ leaves at least $c_0\varepsilon^{-3/2}$ area uncovered for sufficiently small $\varepsilon>0$. A packing with an extra tile leaves at most $2k\varepsilon$ in this range. Comparing the two bounds shows that the grid remains optimal for $0\le\varepsilon<c k^{-2/5}$. Throughout this interval $W(k+\varepsilon)=2k\varepsilon+\varepsilon^2$. [Packing obstruction](../SquarePacking/WastedSpace/GridThreshold.lean#L454) · [Grid plateau](../SquarePacking/WastedSpace/GridThreshold.lean#L505)
+
+For all $1\le m\le k$, the side increment satisfies
+
+$$s(k^2+m)-k\asymp k^{-2/5}+m/k.$$
+
+Lean proves the lower bound with a single constant for all $k,m$ and arbitrary tile rotations. The matching upper bound follows from the general waste constructions of Bui or McClenagan. Lean verifies the deduction from their waste estimate. [Manuscript](../papers/one-more-square-above-a-grid.pdf) · [Proof guide](../docs/wasted-space.md#adding-squares-to-a-grid) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
+
+The earlier working arguments give the following estimates for $0<\delta\le1/2$.
 
 | Question | Proposed estimate | Argument |
 | --- | --- | --- |
 | Enlarging one side | $W(a,k+\delta)\gtrsim\min(a\delta,a^{3/5})$ for $a>0$ | Count complete crossings with their sign and control the errors along the paths. |
 | Enlarging a square | $W(k+\delta)\asymp\min(k\delta,k^{3/5})$ | Combine the signed lower estimate with the grid and the general upper constructions. See also [Gerko, Theorem 3](https://hexagonmath.org/2611.01452v1). |
-| Adding $1\le m\le k$ tiles | $s(k^2+m)-k\gtrsim m^{3/8}k^{-5/8}$ | A periodic product test with a one-sided estimate for tilted tiles. |
 | A second argument for extra tiles | $m\lesssim\sqrt\delta\,E^2$ if $k^2+m$ tiles fit at side $k+\delta$ with waste $E$ and $m\ge1$ | Average translated lattices with unequal exclusion widths in the two coordinates. |
 | Keeping one side integral | $m\lesssim\delta E^2$ if $ab+m$ tiles fit in $a\times(b+\delta)$ with $a,b,m$ positive integers and $E=a\delta-m$ | Use the same lattice argument with one unrestricted coordinate. |
 
 For $\delta=o(k^{-2/5})$, the signed crossing argument gives proposed bounds between $(1-o(1))k\delta$ and $(2+o(1))k\delta$. Complete normal crossings shorten the displacement by a factor $\cos\theta$, while gaps lengthen it. This distinction disappears when one only measures distance to the nearest integer.
 
-For a single extra square the product test predicts $s(k^2+1)-k\gtrsim k^{-5/8}$. Its weight has integral exactly $k^2$ on the enlarged square. The draft needs a signed loss at most $C\delta\theta^2$ on each tile of inclination $\theta$ and a separate estimate for large tilts. The lattice argument gives the weaker exponent $-4/5$ independently of the Fourier estimate. It also predicts $W(k+\delta)\sim2k\delta$ for $\delta=o(k^{-2/3})$.
+The lattice argument gives the one-tile exponent $-4/5$ independently of the Fourier estimate. It also predicts $W(k+\delta)\sim2k\delta$ for $\delta=o(k^{-2/3})$.
 
 [Proof guide for extra tiles](../docs/wasted-space.md#adding-squares-to-a-grid) · [Rotated lattice repairs](related-problems.md#repairing-a-rotated-lattice)
 
@@ -244,6 +254,6 @@ The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external chec
 | Strip measure and rectangle bounds | [Total mass](../SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one enlarged tile](../SquarePacking/StripMeasure/Measure.lean#L77) · [One direction](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Both directions](../SquarePacking/StripMeasure/Rectangle.lean#L90) |
 | Minimum sides | [minimumSide_lower](../SquarePacking/StripMeasure.lean#L18) · [minimumSide_sq_sub_one](../SquarePacking/StripMeasure.lean#L70) · [Three squares](../SquarePacking/StripMeasure/SmallBox.lean#L89) |
 | Lower bounds below an integer, including the prescribed-count bound for $0\le m\le k$ | [Square](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Height](../SquarePacking/WastedSpace/BelowInteger.lean#L107) · [Aspect ratio](../SquarePacking/WastedSpace/BelowInteger.lean#L149) · [Prescribed count](../SquarePacking/WastedSpace/BelowInteger.lean#L192) |
-| Extra tiles | [Integral of the product test](../SquarePacking/WastedSpace/AboveInteger.lean#L71) · [Absolute tile error at most $24\delta$](../SquarePacking/WastedSpace/AboveInteger.lean#L100) · [Lower bound with constant $1/3$ for $k^{3/5}\le m\le k$ by area](../SquarePacking/WastedSpace/AboveInteger.lean#L160) |
+| Extra tiles and exact grid plateau | [Daniel’s earlier bound](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847) · [One extra tile](../SquarePacking/WastedSpace/GridThreshold.lean#L468) · [Uniform lower bound](../SquarePacking/WastedSpace/GridThreshold.lean#L461) · [Tile sign, transverse count and diagonal Fourier estimate](../docs/wasted-space.md#adding-squares-to-a-grid) |
 
-The matching $3/8$ upper exponent for deletions uses Ryu’s external result. The complete proposed profiles near integers, the small-addition estimate and the lattice discrepancy estimates remain outside the verified statements.
+The matching $3/8$ upper exponent for deletions uses Ryu’s staircase construction. The full waste profiles below integers and the lattice discrepancy estimates still have manuscript-only steps.

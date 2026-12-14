@@ -99,20 +99,19 @@ theorem weighted_translation_le {u v w : Point → V} (hu : Continuous u) (hv : 
         lintegral_const_mul _ hY]
       exact add_le_add htrans (mul_le_mul_right hown _)
 
-/-- Apply the translation estimate directly to an integral phase lift.
-The bounds involve only the rate, its transverse derivative and the
-section envelope of the velocity. -/
-theorem TransverseFlow.weighted_phase_translation {v g : Point → ℝ} {s : ℝ}
+/-- A translated predicted phase is controlled by its transverse variation on each line
+and its total forward variation, with separate coefficients for the two shifts. -/
+theorem TransverseFlow.weighted_phase_translation_of_variation {v g : Point → ℝ} {s : ℝ}
     (F : TransverseFlow v s) (hv : ContDiff ℝ 1 v) (hg : ContDiff ℝ 1 g)
-    {ρ : Point → ℝ≥0∞} {β m : ℝ → ℝ≥0∞} (hβ : Measurable β) (hm : Measurable m)
-    {K : ℝ≥0∞} (hcap : ∀ p, ρ p ≤ K) (hrow : ∀ p, ρ p ≤ β p.2)
-    (hvel : ∀ p, ENNReal.ofReal |v p| ≤ m p.2) (e : Point) :
-    let u := F.predictedLift g
-    let V := ∫⁻ p, ENNReal.ofReal |transverseDerivative g p|
-    (∫⁻ p, ρ p * ‖gridPhase (u (p + e)) - gridPhase (u p)‖ₑ) ≤
+    {ρ : Point → ℝ≥0∞} {β : ℝ → ℝ≥0∞} (hβ : Measurable β)
+    {K V T : ℝ≥0∞} (hcap : ∀ p, ρ p ≤ K) (hrow : ∀ p, ρ p ≤ β p.2)
+    (line : ∀ y, (∫⁻ x, ENNReal.ofReal |transverseDerivative (F.predictedLift g) (x, y)|) ≤ V)
+    (total : (∫⁻ p, ENNReal.ofReal |fderiv ℝ (F.predictedLift g) p (0, 1)|) ≤ T)
+    (e : Point) :
+    (∫⁻ p, ρ p * ‖gridPhase (F.predictedLift g (p + e)) - gridPhase (F.predictedLift g p)‖ₑ) ≤
       ENNReal.ofReal (2 * Real.pi) * ((∫⁻ y, β y) * (ENNReal.ofReal |e.1| * V) +
-        K * (ENNReal.ofReal |e.2| * ((∫⁻ p, ENNReal.ofReal |g p|) + (∫⁻ y, m y) * V))) := by
-  intro u V
+        K * (ENNReal.ofReal |e.2| * T)) := by
+  let u := F.predictedLift g
   have hu (p : Point) : DifferentiableAt ℝ u p :=
     (F.hasFDerivAt_predictedLift hv hg p).differentiableAt
   let X := transverseDerivative u
@@ -129,8 +128,8 @@ theorem TransverseFlow.weighted_phase_translation {v g : Point → ℝ} {s : ℝ
       (hasDerivAt_const y x).prodMk (hasDerivAt_id' y)
     exact (hu (x, y)).hasFDerivAt.comp_hasDerivAt y hp
   have hsec (y : ℝ) : (∫⁻ x, ‖X (x, y)‖ₑ) ≤ V := by
-    simpa only [Real.eNorm_eq_ofReal_abs] using F.lintegral_transverse_predictedLift_le hv hg y
-  have hown := F.lintegral_time_predictedLift_le hv hg hm hvel
+    simpa only [Real.eNorm_eq_ofReal_abs] using line y
+  have hown := total
   have htrans := weighted_translation_le
     (continuous_iff_continuousAt.mpr fun p => (hu p).continuousAt)
     hX hY hx hy hβ hcap hrow hsec e
@@ -145,6 +144,23 @@ theorem TransverseFlow.weighted_phase_translation {v g : Point → ℝ} {s : ℝ
       apply mul_le_mul_right (htrans.trans ?_)
       exact add_le_add le_rfl (mul_le_mul_right (mul_le_mul_right (by
         simpa only [Real.eNorm_eq_ofReal_abs] using hown) _) _)
+
+/-- Apply the translation estimate directly to an integral phase lift.
+The bounds involve only the rate, its transverse derivative and the
+section envelope of the velocity. -/
+theorem TransverseFlow.weighted_phase_translation {v g : Point → ℝ} {s : ℝ}
+    (F : TransverseFlow v s) (hv : ContDiff ℝ 1 v) (hg : ContDiff ℝ 1 g)
+    {ρ : Point → ℝ≥0∞} {β m : ℝ → ℝ≥0∞} (hβ : Measurable β) (hm : Measurable m)
+    {K : ℝ≥0∞} (hcap : ∀ p, ρ p ≤ K) (hrow : ∀ p, ρ p ≤ β p.2)
+    (hvel : ∀ p, ENNReal.ofReal |v p| ≤ m p.2) (e : Point) :
+    let u := F.predictedLift g
+    let V := ∫⁻ p, ENNReal.ofReal |transverseDerivative g p|
+    (∫⁻ p, ρ p * ‖gridPhase (u (p + e)) - gridPhase (u p)‖ₑ) ≤
+      ENNReal.ofReal (2 * Real.pi) * ((∫⁻ y, β y) * (ENNReal.ofReal |e.1| * V) +
+        K * (ENNReal.ofReal |e.2| * ((∫⁻ p, ENNReal.ofReal |g p|) + (∫⁻ y, m y) * V))) := by
+  exact F.weighted_phase_translation_of_variation hv hg hβ hcap hrow
+    (F.lintegral_transverse_predictedLift_le hv hg)
+    (F.lintegral_time_predictedLift_le hv hg hm hvel) e
 
 namespace Fourier
 

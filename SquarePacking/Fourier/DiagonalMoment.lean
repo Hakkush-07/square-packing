@@ -36,7 +36,8 @@ theorem Packing.cutoffPhaseMeasure_le_small {ι : Type*} [Fintype ι] {a b : ℝ
 
 namespace Fourier
 
-private theorem diagonal_phase_error {z w u v : ℂ} (hw : ‖w‖ = 1) (hu : ‖u‖ = 1)
+/-- The error in the product of two unit phase ratios is bounded by the two phase errors. -/
+theorem diagonal_phase_error {z w u v : ℂ} (hw : ‖w‖ = 1) (hu : ‖u‖ = 1)
     (hv : ‖v‖ = 1) :
     ‖1 - z / u * (w / v)‖ ≤ ‖z - u‖ + ‖w - v‖ := by
   have u₀ : u ≠ 0 := norm_ne_zero_iff.mp (hu ▸ one_ne_zero)

@@ -13,16 +13,17 @@ open scoped ENNReal
 
 namespace SquarePacking
 
-/-- Both predicted phases are one sufficiently far to the left or below the
-packing. The incoming time treats one direction and the displacement bound
-keeps the other trajectory outside the support of the inclination. -/
-theorem Packing.exists_incoming_unit_phases {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
-    {κ : Type} (Q : P.PlaneCompletion κ) (hE : 0 < P.waste) (r : ℝ)
-    (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
-      TransverseFlow (d.velocity Q.tiles r) (s d))
-    (ext : ∀ d : TransportDirection, d.ExteriorSection Q.tiles (s d)) :
+/-- A transported phase is one far to the left or below the board whenever
+its speed vanishes with the averaged inclination. -/
+theorem Packing.exists_incoming_gridPhase_of_rate {ι : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) {κ : Type} (Q : P.PlaneCompletion κ) (hE : 0 ≤ P.waste) (r : ℝ)
+    (s : TransportDirection → ℝ)
+    (F : (d : TransportDirection) → TransverseFlow (d.velocity Q.tiles r) (s d))
+    (ext : ∀ d : TransportDirection, d.ExteriorSection Q.tiles (s d))
+    (rate : TransportDirection → Point → ℝ)
+    (rate₀ : ∀ d u, averagedInclination Q.tiles (d.physical u) = 0 → rate d u = 0) :
     ∃ c : ℝ, ∀ (d : TransportDirection) (p : Point), p.1 ≤ c ∨ p.2 ≤ c →
-      (F d).scaledPackingPhase d Q.tiles r (P.waste ^ 2) ((P.waste ^ 2)⁻¹ • p) = 1 := by
+      gridPhase ((F d).predictedLift (rate d) (d.physical.symm p)) = 1 := by
   obtain ⟨D, _, disp⟩ := exists_flow_displacement_bound
   let g := averagedInclination Q.tiles
   have kg := (hasCompactSupport_orientationFields Q.tiles Q.disjoint
@@ -47,27 +48,22 @@ theorem Packing.exists_incoming_unit_phases {ι : Type*} [Fintype ι] {a b : ℝ
   refine ⟨z, ?_⟩
   intro d p hp
   let q := d.physical.symm p
-  let rate := d.secantRate Q.tiles r
   have sides : q.1 ≤ z ∨ q.2 ≤ z := by cases d with
     | vertical => exact hp
     | horizontal => exact hp.symm
-  have rate₀ (u : Point) (hu : g (d.physical u) = 0) : rate u = 0 := by
-    simpa [rate, TransportDirection.secantRate, transportSecant, g] using
-      (show -(2 * ((Real.cos (smoothSaturation r (g (d.physical u))))⁻¹ - 1)) / 2 = 0 by
-        simp [hu])
   have hel : ENNReal.ofReal P.waste ≠ ⊤ := ENNReal.ofReal_ne_top
   let l := (F d).label q
-  have lift : (F d).predictedLift rate q = 0 := by
-    change (∫ t in s d..q.2, rate ((F d).sectionPath l t)) = 0
+  have lift : (F d).predictedLift (rate d) q = 0 := by
+    change (∫ t in s d..q.2, rate d ((F d).sectionPath l t)) = 0
     rcases sides with ht | ht
-    · have hzero (t : ℝ) : rate ((F d).sectionPath l t) = 0 := by
+    · have hzero (t : ℝ) : rate d ((F d).sectionPath l t) = 0 := by
         have h := disp _ Q.tiles Q.disjoint _ (isCompact_Icc.prod isCompact_Icc) Q.tilted
           (Q.uncovered ▸ hel) d r (s d) (F d) l q.2 t
-        rw [Q.uncovered, ENNReal.toReal_ofReal hE.le] at h
+        rw [Q.uncovered, ENNReal.toReal_ofReal hE] at h
         change |(F d).position t l - (F d).position q.2 ((F d).label q)| ≤ _ at h
         rw [(F d).position_label q] at h
         have hlt : (F d).position t l < c := by linarith [(abs_le.mp h).2]
-        apply rate₀ _ (zero _ ?_)
+        apply rate₀ d _ (zero _ ?_)
         cases d with
         | vertical => exact Or.inl hlt
         | horizontal => exact Or.inr hlt
@@ -76,13 +72,28 @@ theorem Packing.exists_incoming_unit_phases {ι : Type*} [Fintype ι] {a b : ℝ
       rw [intervalIntegral.integral_of_ge hys, neg_eq_zero]
       calc
         _ = ∫ _t in Ioc q.2 (s d), (0 : ℝ) := setIntegral_congr_fun measurableSet_Ioc
-          fun t h => rate₀ ((F d).sectionPath l t) ((ext d).2 t h.2 ((F d).position t l))
+          fun t h => rate₀ d ((F d).sectionPath l t) ((ext d).2 t h.2 ((F d).position t l))
         _ = _ := by simp
-  change gridPhase ((F d).predictedLift rate (d.physical.symm
+  rw [lift, gridPhase_zero]
+
+/-- Both predicted phases are one sufficiently far to the left or below the
+packing. The incoming time treats one direction and the displacement bound
+keeps the other trajectory outside the support of the inclination. -/
+theorem Packing.exists_incoming_unit_phases {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
+    {κ : Type} (Q : P.PlaneCompletion κ) (hE : 0 < P.waste) (r : ℝ)
+    (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
+      TransverseFlow (d.velocity Q.tiles r) (s d))
+    (ext : ∀ d : TransportDirection, d.ExteriorSection Q.tiles (s d)) :
+    ∃ c : ℝ, ∀ (d : TransportDirection) (p : Point), p.1 ≤ c ∨ p.2 ≤ c →
+      (F d).scaledPackingPhase d Q.tiles r (P.waste ^ 2) ((P.waste ^ 2)⁻¹ • p) = 1 := by
+  obtain ⟨c, h⟩ := P.exists_incoming_gridPhase_of_rate Q hE.le r s F ext
+    (fun d => d.secantRate Q.tiles r) (fun d u hu => by
+      simp [TransportDirection.secantRate, transportSecant, hu])
+  refine ⟨c, fun d p hp => ?_⟩
+  change gridPhase ((F d).predictedLift _ (d.physical.symm
     (P.waste ^ 2 • ((P.waste ^ 2)⁻¹ • p)))) = 1
-  rw [smul_inv_smul₀ (pow_ne_zero _ hE.ne'), show (F d).predictedLift rate (d.physical.symm p) = 0
-    from lift]
-  simp [gridPhase]
+  rw [smul_inv_smul₀ (pow_ne_zero _ hE.ne')]
+  exact h d p hp
 
 /-- A compactly supported translation preserves a constant incoming half-plane
 after moving its threshold by the physical smoothing radius. -/

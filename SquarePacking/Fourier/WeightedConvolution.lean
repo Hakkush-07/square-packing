@@ -22,7 +22,8 @@ namespace SquarePacking
 local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :=
   Measure.prod.instIsAddHaarMeasure (volume : Measure ℝ) (volume : Measure ℝ)
 
-private theorem lconvolution_mass {k q : Point → ℝ≥0∞} (hk : Measurable k) (hq : Measurable q) :
+/-- Total mass of the convolution of two nonnegative densities. -/
+theorem lconvolution_mass {k q : Point → ℝ≥0∞} (hk : Measurable k) (hq : Measurable q) :
     (∫⁻ p, lconvolution k q volume p) = (∫⁻ p, k p) * ∫⁻ p, q p := by
   simp only [lconvolution_def]
   rw [lintegral_lintegral_swap]
@@ -33,7 +34,8 @@ private theorem lconvolution_mass {k q : Point → ℝ≥0∞} (hk : Measurable 
   · exact ((hk.comp measurable_snd).mul
       (hq.comp (measurable_snd.neg.add measurable_fst))).aemeasurable
 
-private theorem lconvolution_line_le (d : TransportDirection) {k q : Point → ℝ≥0∞}
+/-- A uniform integral bound on parallel lines persists under convolution. -/
+theorem lconvolution_line_le (d : TransportDirection) {k q : Point → ℝ≥0∞}
     (hk : Measurable k) (hq : Measurable q) {Q : ℝ≥0∞}
     (hb : ∀ y, (∫⁻ x : ℝ, q (d.physical (x, y))) ≤ Q) (y : ℝ) :
     (∫⁻ x : ℝ, lconvolution k q volume (d.physical (x, y))) ≤ (∫⁻ z, k z) * Q := by

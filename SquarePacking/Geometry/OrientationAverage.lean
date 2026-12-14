@@ -265,6 +265,41 @@ theorem contDiff_averagedInclination {ι : Type*} (tile : ι → UnitSquare)
 
 universe u
 
+/-- A tile contributes its full area at the constant height of the kernel
+at every point on the tile, including its boundary. -/
+theorem orientationKernelHeight_mul_le_averagedTileField {ι : Type*} (tile : ι → UnitSquare)
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (weight : ι → ℝ) {B : ℝ} (hB : 0 ≤ B) (hb : ∀ i, |weight i| ≤ B) (hn : ∀ i, 0 ≤ weight i)
+    (i : ι) (p : Point) (hp : p ∈ (tile i).closedTile) :
+    orientationKernelHeight * weight i ≤ averagedTileField tile weight p := by
+  let κ (x : Point) := orientationKernel (p - x)
+  let raw := tileField tile weight
+  rw [averagedTileField_eq]
+  change orientationKernelHeight * weight i ≤ ∫ x, κ x * raw x
+  let Q := tile i
+  have hraw := integrable_kernel_mul_tileField tile hd weight hB hb p
+  have hI : Integrable (Q.openTile.indicator (fun _ => orientationKernelHeight * weight i))
+      volume :=
+    (integrable_indicator_iff Q.isOpen_openTile.measurableSet).mpr (integrableOn_const (by simp))
+  calc
+    _ = ∫ x, Q.openTile.indicator (fun _ => orientationKernelHeight * weight i) x := by
+      simp [integral_indicator_const _ Q.isOpen_openTile.measurableSet, measureReal_def]
+    _ ≤ _ := by
+      apply integral_mono hI hraw
+      intro x
+      change Q.openTile.indicator (fun _ => orientationKernelHeight * weight i) x ≤ κ x * raw x
+      by_cases hx : x ∈ Q.openTile
+      · have hx₂ : x ∈ disk p 2 := by
+          have hc := Q.closedTile_subset_disk (Q.openTile_subset_closedTile hx)
+          exact (dist_triangle _ _ _).trans_lt
+            ((add_lt_add hc (mem_disk_comm.mp (Q.closedTile_subset_disk hp))).trans_eq
+              (by norm_num))
+        rw [indicator_of_mem hx, show raw x = weight i from tileField_of_mem tile hd weight hx,
+          show κ x = orientationKernelHeight from kernel_plateau hx₂]
+      · rw [indicator_of_notMem hx]
+        exact mul_nonneg (orientationKernel_nonneg _) (tsum_nonneg fun k =>
+          indicator_nonneg (fun _ _ => hn k) x)
+
 /-- Both unsigned approximation inequalities of §2 at every point of a closed
 tile. The two constants and the convolution kernel work for all packings. -/
 theorem exists_averagedInclination_bounds :
@@ -279,37 +314,11 @@ theorem exists_averagedInclination_bounds :
     orientationKernelHeight_pos,
     add_pos hC (mul_pos orientationKernelHeight_pos (by positivity)), ?_⟩
   intro ι tile hd i p hp
-  let κ (x : Point) := orientationKernel (p - x)
   let weight (k : ι) := (tile k).inclination
-  let raw := tileField tile weight
   let w := (localWaste (⋃ k, (tile k).closedTile)ᶜ 10 p).toReal
   constructor
-  · rw [averagedInclination, averagedTileField_eq]
-    change orientationKernelHeight * weight i ≤ ∫ x, κ x * raw x
-    let Q := tile i
-    have hraw := integrable_kernel_mul_tileField tile hd weight (by positivity)
-      (fun k => (tile k).abs_inclination_le) p
-    have hI : Integrable (Q.openTile.indicator (fun _ => orientationKernelHeight * weight i))
-        volume :=
-      (integrable_indicator_iff Q.isOpen_openTile.measurableSet).mpr (integrableOn_const (by simp))
-    calc
-      _ = ∫ x, Q.openTile.indicator (fun _ => orientationKernelHeight * weight i) x := by
-        simp [integral_indicator_const _ Q.isOpen_openTile.measurableSet, measureReal_def]
-      _ ≤ _ := by
-        apply integral_mono hI hraw
-        intro x
-        change Q.openTile.indicator (fun _ => orientationKernelHeight * weight i) x ≤ κ x * raw x
-        by_cases hx : x ∈ Q.openTile
-        · have hx₂ : x ∈ disk p 2 := by
-            have hc := Q.closedTile_subset_disk (Q.openTile_subset_closedTile hx)
-            exact (dist_triangle _ _ _).trans_lt
-              ((add_lt_add hc (mem_disk_comm.mp (Q.closedTile_subset_disk hp))).trans_eq
-                (by norm_num))
-          rw [indicator_of_mem hx, show raw x = weight i from tileField_of_mem tile hd weight hx,
-            show κ x = orientationKernelHeight from kernel_plateau hx₂]
-        · rw [indicator_of_notMem hx]
-          exact mul_nonneg (orientationKernel_nonneg _) (tsum_nonneg fun k =>
-            indicator_nonneg (fun _ _ => (tile k).inclination_nonneg) x)
+  · exact orientationKernelHeight_mul_le_averagedTileField tile hd weight (by positivity)
+      (fun k => (tile k).abs_inclination_le) (fun k => (tile k).inclination_nonneg) i p hp
   · have hpi : (disk p 4 ∩ (tile i).closedTile).Nonempty :=
       ⟨p, Metric.mem_ball_self (by norm_num), hp⟩
     have hnear (k : ι) (hk : (disk p 4 ∩ (tile k).closedTile).Nonempty) :

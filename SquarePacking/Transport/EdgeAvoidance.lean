@@ -72,25 +72,30 @@ theorem at_label (z : Point) (hz : F.label z ∈ F.lowCostLabels (d.wasteDensity
     ∀ i, d.physical z ∈ (tile i).closedTile → (tile i).inclination ≤ K * τ := by
   simpa only [F.position_label, Prod.mk.eta] using H.along_trajectory z.2 (F.label z) hz
 
-include H in
-private theorem side_contact_bound [Countable ι]
+end CostControlledFlow
+
+/-- Labels on a lateral edge are bounded by the normal velocity of that edge.
+The estimate holds on any measurable family with a lower Jacobian bound. -/
+theorem TransverseFlow.volume_sideLabels_inter_le {ι : Type*} [Countable ι]
+    {tile : ι → UnitSquare} {d : TransportDirection} {r t₀ : ℝ}
+    (F : TransverseFlow (d.velocity tile r) t₀)
     (hpack : Pairwise fun i k => Disjoint (tile i).openTile (tile k).openTile)
-    (hsmall : K * τ ≤ slopeCutoffAngle) {C : ℝ} (hC : 0 ≤ C)
-    (hslope : ∀ i p, p ∈ (tile i).closedTile → (tile i).inclination ≤ slopeCutoffAngle →
-      |averagedSlope tile p - Real.tan (tile i).signedAngle| ≤
-        C * (localWaste (⋃ k, (tile k).closedTile)ᶜ 10 p).toReal)
+    {L : Set ℝ} (hL : MeasurableSet L)
+    (jac : ∀ z : Point, F.label z ∈ L → 1 / 2 ≤ F.jacobian z.2 (F.label z))
+    {C : ℝ} (hC : 0 ≤ C)
+    (slope : ∀ i z, F.label z ∈ L → d.physical z ∈ (tile i).closedTile →
+      |transportSlope tile r (d.physical z) - Real.tan (tile i).signedAngle| ≤
+        C * (localWaste (⋃ k, (tile k).closedTile)ᶜ 10 (d.physical z)).toReal)
     (u : ℝ) (hu : u ∈ Icc (-(1 / 2)) (1 / 2)) :
-    volume (F.sideLabels (d.sectionTile ∘ tile) u ∩ F.lowCostLabels (d.wasteDensity tile) τ) ≤
+    volume (F.sideLabels (d.sectionTile ∘ tile) u ∩ L) ≤
       ENNReal.ofReal (2 * C) * (diskArea 12 * volume (⋃ i, (tile i).closedTile)ᶜ) := by
   let frame := d.sectionTile ∘ tile
   let U := (⋃ i, (tile i).closedTile)ᶜ
-  let L := F.lowCostLabels (d.wasteDensity tile) τ
   let edge (i : ι) := (frame i).verticalLine u
   let trace (i : ι) := F.label ∘ edge i
   let S (i : ι) := Icc (-(1 / 2)) (1 / 2) ∩ trace i ⁻¹' L
-  have hb : ContDiff ℝ 1 (d.velocity tile (K * τ)) :=
+  have hb : ContDiff ℝ 1 (d.velocity tile r) :=
     (d.contDiff_velocity tile hpack _).of_le (by simp)
-  have hL := F.measurableSet_lowCostLabels hb (d.measurable_wasteDensity tile) τ
   have hc : Continuous F.label := continuous_iff_continuousAt.mpr
     (fun p => (F.hasFDerivAt_label hb p).continuousAt)
   have hS (i : ι) : MeasurableSet (S i) := measurableSet_Icc.inter
@@ -105,10 +110,10 @@ private theorem side_contact_bound [Countable ι]
     rw [show |(frame i).angle| = _ from d.abs_sectionTile_angle (tile i)]
     linarith [(tile i).inclination_le, Real.pi_pos]
   have hsum := tsum_lateralEdge_label_measure_le frame hframes (d.physical ⁻¹' U) 10 hC F.label
-    (fun z => -(d.velocity tile (K * τ) z)) (fun z => F.jacobian z.2 (F.label z))
+    (fun z => -(d.velocity tile r z)) (fun z => F.jacobian z.2 (F.label z))
     (fun _ => u) (fun _ => hu) S hS (fun _ => inter_subset_left) (fun i _ => (hcos i).ne')
     (fun _ _ _ => F.hasFDerivAt_label hb _)
-    (fun i s hs => (H.jacobian_bounds (edge i s).2 (trace i s) hs.2).1)
+    (fun i s hs => jac _ hs.2)
     (fun i s hs => by
       let z := edge i s
       have hz : z ∈ (frame i).closedTile := by
@@ -116,11 +121,10 @@ private theorem side_contact_bound [Countable ι]
         exact ⟨hu, hs.1⟩
       have hp : d.physical z ∈ (tile i).closedTile := by
         simpa only [frame, comp_apply, d.closedTile_sectionTile, mem_preimage] using hz
-      obtain ⟨_, hcap, _, htilt⟩ := H.at_label z hs.2
       change |-_ - Real.tan (d.sectionTile (tile i)).angle| ≤
         C * (localWaste (d.physical ⁻¹' U) 10 z).toReal
-      rw [d.abs_velocity_tan_error, hcap, d.localWaste_preimage_physical]
-      exact hslope i _ hp ((htilt i hp).trans hsmall))
+      rw [d.abs_velocity_tan_error, d.localWaste_preimage_physical]
+      exact slope i z hs.2 hp)
   calc
     _ = volume (⋃ i, trace i '' S i) := by
       change volume ((⋃ i, trace i '' Icc (-(1 / 2)) (1 / 2)) ∩ L) = _
@@ -128,6 +132,31 @@ private theorem side_contact_bound [Countable ι]
     _ ≤ ∑' i, volume (trace i '' S i) := measure_iUnion_le _
     _ ≤ _ := by simpa only [d.volume_preimage_physical, show (10 : ℝ) + 1 + 1 = 12 by norm_num]
                   using hsum
+
+namespace CostControlledFlow
+
+variable {ι : Type*} {tile : ι → UnitSquare} {d : TransportDirection} {K τ t₀ : ℝ}
+  {F : TransverseFlow (d.velocity tile (K * τ)) t₀} (H : CostControlledFlow d tile K τ F)
+
+include H in
+private theorem side_contact_bound [Countable ι]
+    (hpack : Pairwise fun i k => Disjoint (tile i).openTile (tile k).openTile)
+    (hsmall : K * τ ≤ slopeCutoffAngle) {C : ℝ} (hC : 0 ≤ C)
+    (hslope : ∀ i p, p ∈ (tile i).closedTile → (tile i).inclination ≤ slopeCutoffAngle →
+      |averagedSlope tile p - Real.tan (tile i).signedAngle| ≤
+        C * (localWaste (⋃ k, (tile k).closedTile)ᶜ 10 p).toReal)
+    (u : ℝ) (hu : u ∈ Icc (-(1 / 2)) (1 / 2)) :
+    volume (F.sideLabels (d.sectionTile ∘ tile) u ∩ F.lowCostLabels (d.wasteDensity tile) τ) ≤
+      ENNReal.ofReal (2 * C) * (diskArea 12 * volume (⋃ i, (tile i).closedTile)ᶜ) := by
+  have hb : ContDiff ℝ 1 (d.velocity tile (K * τ)) :=
+    (d.contDiff_velocity tile hpack _).of_le (by simp)
+  apply F.volume_sideLabels_inter_le hpack
+    (F.measurableSet_lowCostLabels hb (d.measurable_wasteDensity tile) τ)
+    (fun z hz => (H.jacobian_bounds z.2 (F.label z) hz).1) hC _ u hu
+  intro i z hl hp
+  obtain ⟨_, hcap, _, htilt⟩ := H.at_label z hl
+  rw [hcap]
+  exact hslope i _ hp ((htilt i hp).trans hsmall)
 
 universe u
 

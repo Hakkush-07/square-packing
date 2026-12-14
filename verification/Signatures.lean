@@ -11,6 +11,104 @@ example : ∃ c > (0 : ℝ), ∀ k : ℕ,
     c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
   WastedSpace.halfInteger_three_fifths
 
+section GridThreshold
+
+open WastedSpace
+
+example : ∃ c > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+    c * max ((k : ℝ) ^ (-(1 / 2 : ℝ))) ((m : ℝ) ^ (3 / 8 : ℝ) * (k : ℝ) ^ (-(5 / 8 : ℝ))) ≤
+      minimumSide (k ^ 2 + m) - k :=
+  AboveInt.exists_minimumSide_extra_combined
+
+example : ∃ c > (0 : ℝ), ∀ k : ℕ, 1 ≤ k → ∀ x : ℝ, (k : ℝ) ≤ x →
+    x < k + c * (k : ℝ) ^ (-(1 / 2 : ℝ)) →
+    ¬ Nonempty (Packing (Fin (k ^ 2 + 1)) x x) ∧ packingNumber x x = k ^ 2 ∧
+      minimumWaste x = x ^ 2 - (k : ℝ) ^ 2 :=
+  AboveInt.exists_packingNumber_eq_sq_just_above_int
+
+example {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ k) (hmany : (k : ℝ) ^ (3 / 5 : ℝ) ≤ m) :
+    ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) / 6 ≤ minimumSide (k ^ 2 + m) - k :=
+  minimumSide_extra_two_fifths_of_many hk hm hmany
+
+example {η c : ℝ} : GridWasteObstruction η c ↔
+    ∀ (k n : ℕ) (t : ℝ), k ^ 2 < n → 0 < t → t < η →
+      ∀ P : Packing (Fin n) (k + t) (k + t), c ≤ t ^ (3 / 2 : ℝ) * P.waste := Iff.rfl
+
+example {η D : ℝ} (hD : 1 ≤ D) (hη : 0 < η)
+    (estimates : ∀ (k n : ℕ) (ε : ℝ), k ^ 2 < n → 0 < ε → ε < η →
+      ∀ P : Packing (Fin n) (k + ε) (k + ε), ε ^ (3 / 2 : ℝ) * P.waste < η →
+      ∃ w : Fin n → ℝ, (∀ i, 0 ≤ w i) ∧ (∀ i, w i ≤ 1) ∧
+        (∀ i, (P.tile i).inclination < 2 * AboveInt.slitThresholdConst * ε → w i = 1) ∧
+        let X := cutoffEnergy P w
+        let E := P.waste
+        let A := P.angularEnergy
+        AboveInt.nonSlitWaste P ε ≤ D * ε * X ∧ X ≤ D * (1 + E + ε * E ^ 2) ∧
+        X ≤ D * (E + (A - X) + ε ^ 2 * (E + A) ^ 2) ∧ 1 ≤ D * ε ^ 3 * (E + A) ^ 2) :
+    ∃ δ > (0 : ℝ), GridWasteObstruction δ δ :=
+  gridWasteObstruction_of_cutoff_estimates hD hη estimates
+
+example {η c : ℝ} (hη : 0 < η) (hc : 0 < c) (h : GridWasteObstruction η c) :
+    ∃ a > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      a * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) ≤ minimumSide (k ^ 2 + m) - k :=
+  minimumSide_extra_lower_of_obstruction hη hc h
+
+example {η c : ℝ} (hη : 0 < η) (hc : 0 < c) (h : GridWasteObstruction η c) :
+    ∃ a > (0 : ℝ), ∀ (k : ℕ) (t : ℝ), 1 ≤ k → 0 ≤ t → t < a * (k : ℝ) ^ (-(2 / 5) : ℝ) →
+      packingNumber (k + t) (k + t) = k ^ 2 ∧ minimumWaste (k + t) = 2 * k * t + t ^ 2 :=
+  grid_plateau_of_obstruction hη hc h
+
+example {x₀ B : ℝ} (hB : 0 ≤ B)
+    (upper : ∀ x : ℝ, x₀ ≤ x → minimumWaste x ≤ B * x ^ (3 / 5 : ℝ)) :
+    ∃ C > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      minimumSide (k ^ 2 + m) - k ≤ C * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) :=
+  minimumSide_extra_upper_of_waste hB upper
+
+open MeasureTheory in
+example {k m : ℕ} {ε : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1 / 200) {p : ℝ → ℝ}
+    (hp : Continuous p) (per : Function.Periodic p 1) (hl : ∀ t, 0 ≤ p t) (hu : ∀ t, p t ≤ 1)
+    (P : Packing (Fin (k ^ 2 + m)) (k + ε) (k + ε)) :
+    (m : ℝ) + AboveInt.nonSlitWaste P ε / 2 ≤
+      ∑ i, (1 - ∫ z in (P.tile i).closedTile, gridTest ε p z) :=
+  extra_add_half_nonSlitWaste_le_gridTest_deficit he he' hp per hl hu P
+
+open MeasureTheory in
+example (q : UnitSquare) {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (hu : ∀ t, p t ≤ 1) (hz : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hμ : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (ht : q.inclination ≤ 1 / 100)
+    (hn : (∃ j : ℤ, |q.center.1 - 1 / 2 - j| ≤ 1 / 10) ∨
+      (∃ j : ℤ, |q.center.2 - 1 / 2 - j| ≤ 1 / 10)) :
+    q.inclination ^ 2 / 20 ≤ (∫ z in q.closedTile, p z.1 + p z.2) - 2 * ∫ t in (0 : ℝ)..1, p t :=
+  GridTile.axial_mass_near_grid_line q hp per hu hz hμ ht hn
+
+example : ∃ C > (0 : ℝ), ∀ {n : ℕ} {s t : ℝ} (P : Packing (Fin n) s s), 0 ≤ s → t ≤ 1 / 100 →
+    ((exceptionalTiles P t).card : ℝ) ≤ C * (P.waste + P.angularEnergy) ^ 2 :=
+  exists_exceptionalTiles_card_bound
+
+open MeasureTheory in
+example : ∃ K₀ η : ℝ, AboveInt.slitThresholdConst ≤ K₀ ∧ 0 < η ∧
+    ∀ {K ε : ℝ}, K₀ ≤ K → 0 < ε → ε ≤ η → ∀ {k n : ℕ}
+    (P : Packing (Fin n) (k + ε) (k + ε)) {p : ℝ → ℝ}, Continuous p →
+    Function.Periodic p 1 → (∀ t, 0 ≤ p t) → (∀ t, p t ≤ 1) →
+    (n : ℝ) - (k : ℝ) ^ 2 + AboveInt.nonSlitWaste P ε / 4 ≤
+      ∑ i, gridCutoff K ε (P.tile i) * (1 - ∫ z in (P.tile i).closedTile, gridTest ε p z) :=
+  exists_gridCutoff_balance
+
+example : ∃ δ > (0 : ℝ), GridWasteObstruction δ δ := exists_gridWasteObstruction
+
+example : ∃ a > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+    a * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) ≤ minimumSide (k ^ 2 + m) - k :=
+  minimumSide_extra_lower
+
+example : ∃ a > (0 : ℝ), ∀ k : ℕ, 1 ≤ k →
+    a * (k : ℝ) ^ (-(2 / 5) : ℝ) ≤ minimumSide (k ^ 2 + 1) - k :=
+  minimumSide_one_more_two_fifths
+
+example : ∃ a > (0 : ℝ), ∀ (k : ℕ) (t : ℝ), 1 ≤ k → 0 ≤ t → t < a * (k : ℝ) ^ (-(2 / 5) : ℝ) →
+    packingNumber (k + t) (k + t) = k ^ 2 ∧ minimumWaste (k + t) = 2 * k * t + t ^ 2 :=
+  grid_plateau_two_fifths
+
+end GridThreshold
+
 example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
     c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar k : ℝ) :=
   Deficiency.cStar_three_eighths

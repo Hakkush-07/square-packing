@@ -7,6 +7,7 @@ Each title opens the local PDF. The topic links lead to the results and their Le
 | Topic | Paper | Source or preprint | BibTeX key |
 | --- | --- | --- | --- |
 | [Planar waste](../results/square-packing.md#the-cost-of-half-a-unit-in-square-packing) | [The cost of half a unit in square packing](the-cost-of-half-a-unit-in-square-packing.pdf) | [LaTeX](the-cost-of-half-a-unit-in-square-packing.tex) | `karakus2026halfunit` |
+| [Adding tiles to a grid](../results/square-packing.md#adding-squares-to-a-grid) | [One more square above a grid](one-more-square-above-a-grid.pdf) (working manuscript) | [LaTeX](one-more-square-above-a-grid.tex) | `karakus2026onemore` |
 | [Sharp half-integer minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | [How little can half a unit cost?](how-little-can-half-a-unit-cost.pdf) | [LaTeX](how-little-can-half-a-unit-cost.tex) | `karakus2026finitewaste` |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | [Thirteen squares that prevent compression](thirteen-squares-that-prevent-compression.pdf) | [LaTeX](thirteen-squares-that-prevent-compression.tex) | `karakus2026thirteen` |
 | [Planar deficiency](../results/square-packing.md#the-cost-of-shrinking-a-perfectly-tiled-square) | [The cost of shrinking a perfectly tiled square](the-cost-of-shrinking-a-perfectly-tiled-square.pdf) | [LaTeX](the-cost-of-shrinking-a-perfectly-tiled-square.tex) | `karakus2026shrinking` |
@@ -27,7 +28,7 @@ Section 10 of the cubic asymptotics manuscript gives the unconditional $O(L^{3/2
 
 ## Typesetting
 
-The eleven manuscripts with local sources share [squarepacking.sty](squarepacking.sty) for page geometry, typography and theorem styles. Each title block contains only the paper title and the author’s name. The strip-measure preprint is provided as a PDF.
+The manuscripts with local sources share [squarepacking.sty](squarepacking.sty) for page geometry, typography and theorem styles. Each title block contains only the paper title and the author’s name. The strip-measure preprint is provided as a PDF.
 
 Run the following command from `papers/` with latexmk 4.84 or newer. It keeps working files in `.build/papers/` at the repository root and copies the finished PDFs beside their sources.
 

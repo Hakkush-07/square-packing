@@ -71,7 +71,8 @@ theorem contDiff_velocity (r : ℝ) : ContDiff ℝ ∞ (d.velocity tile r) :=
   ((contDiff_transportSlope tile hd r).comp d.physical.toContinuousLinearEquiv.contDiff
     ).const_smul d.sign
 
-private theorem norm_fderiv_physical {h : Point → ℝ} (hh : Differentiable ℝ h) (p : Point) :
+/-- Passing to either system of section coordinates preserves the operator norm. -/
+theorem norm_fderiv_physical {h : Point → ℝ} (hh : Differentiable ℝ h) (p : Point) :
     ‖fderiv ℝ (h ∘ d.physical) p‖ = ‖fderiv ℝ h (d.physical p)‖ := by
   change ‖fderiv ℝ (h ∘ d.physical.toContinuousLinearEquiv) p‖ = _
   rw [fderiv_comp p (hh _) d.physical.toContinuousLinearEquiv.differentiableAt,

@@ -67,7 +67,9 @@ private theorem integrable_shifted_kernelDerivative (p : Point) :
     (hasCompactSupport_orientationKernel.fderiv ℝ)
     (μ := (volume : Measure ℝ).prod volume)).norm.comp_sub_left p)
 
-private theorem norm_fderiv_averagedTileField_le {ι : Type*} (tile : ι → UnitSquare)
+/-- A local oscillation bound for a tile weight controls the derivative of its average.
+The second term accounts for uncovered points in the averaging disk. -/
+theorem norm_fderiv_averagedTileField_le {ι : Type*} (tile : ι → UnitSquare)
     (hd : Pairwise fun i k => Disjoint (tile i).openTile (tile k).openTile)
     (weight : ι → ℝ) {B : ℝ} (hB : 0 ≤ B) (hb : ∀ i, |weight i| ≤ B) (p : Point)
     {e : ℝ} (he : 0 ≤ e)

@@ -29,7 +29,7 @@ def extraSquareTest (ε : ℝ) (p : Point) : ℝ := retainedWeight ε p.1 * reta
 private theorem periodic_weight (ε : ℝ) : Function.Periodic (retainedWeight ε) 1 :=
   fun t => by simp [retainedWeight, Int.fract_add_one]
 
-private theorem integrable_weight (ε a b : ℝ) :
+theorem intervalIntegrable_retainedWeight (ε a b : ℝ) :
     IntervalIntegrable (retainedWeight ε) volume a b := by
   rw [intervalIntegrable_iff]
   let S : Set ℝ := {t | ε ≤ Int.fract t}
@@ -49,10 +49,11 @@ private theorem weight_on_period {ε t : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) :
   · simp [retainedWeight, Int.fract_eq_self.mpr ⟨hl, hu.trans hε'⟩, hu.not_ge]
   · simp [retainedWeight, Int.fract_eq_self.mpr ⟨hε.trans hl, hu⟩, hl]
 
-private theorem integral_weight_one {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) :
+theorem integral_retainedWeight_one {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) :
     ∫ t in (0 : ℝ)..1, retainedWeight ε t = 1 := by
-  rw [← intervalIntegral.integral_add_adjacent_intervals (integrable_weight ε 0 ε)
-    (integrable_weight ε ε 1), interval_eq_const hε (fun t => (weight_on_period hε hε').1),
+  rw [← intervalIntegral.integral_add_adjacent_intervals (intervalIntegrable_retainedWeight ε 0 ε)
+    (intervalIntegrable_retainedWeight ε ε 1),
+    interval_eq_const hε (fun t => (weight_on_period hε hε').1),
     interval_eq_const hε'.le (fun t => (weight_on_period hε hε').2)]
   field_simp; ring
 
@@ -60,11 +61,12 @@ private theorem integral_weight_one {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) 
 theorem integral_retainedWeight (k : ℕ) {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) :
     ∫ t in (0 : ℝ)..(k + ε), retainedWeight ε t = k := by
   have he := interval_eq_const hε (fun t => (weight_on_period hε hε').1)
-  have h := (periodic_weight ε).intervalIntegral_add_zsmul_eq (k : ℤ) ε (integrable_weight ε)
+  have h := (periodic_weight ε).intervalIntegral_add_zsmul_eq (k : ℤ) ε
+    (intervalIntegrable_retainedWeight ε)
   simp only [zsmul_eq_mul, Int.cast_natCast, mul_one] at h
-  rw [← intervalIntegral.integral_add_adjacent_intervals (integrable_weight ε 0 ε)
-    (integrable_weight ε ε (k + ε)), add_comm (k : ℝ) ε, h, he,
-    (periodic_weight ε).intervalIntegral_add_eq ε 0, zero_add, integral_weight_one hε hε']
+  rw [← intervalIntegral.integral_add_adjacent_intervals (intervalIntegrable_retainedWeight ε 0 ε)
+    (intervalIntegrable_retainedWeight ε ε (k + ε)), add_comm (k : ℝ) ε, h, he,
+    (periodic_weight ε).intervalIntegral_add_eq ε 0, zero_add, integral_retainedWeight_one hε hε']
   ring
 
 /-- The integral on the full container is exactly the number of grid cells. -/
@@ -81,7 +83,7 @@ private theorem integral_abs_period {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) 
   let f (t : ℝ) := |1 - retainedWeight ε t|
   have per : Function.Periodic f 1 := fun t => by dsimp [f]; rw [(periodic_weight ε) t]
   have hi (a b : ℝ) : IntervalIntegrable f volume a b :=
-    (intervalIntegrable_const.sub (integrable_weight ε a b)).abs
+    (intervalIntegrable_const.sub (intervalIntegrable_retainedWeight ε a b)).abs
   have hp : 0 < 1 - ε := sub_pos.mpr hε'
   have h : 1 ≤ (1 - ε)⁻¹ := (one_le_inv₀ hp).mpr (by linarith)
   have h₁ : ∫ t in (0 : ℝ)..1, f t = 2 * ε := by
@@ -107,7 +109,7 @@ theorem integral_abs_extraSquareTest_tile (q : UnitSquare) {ε : ℝ}
   have short : ε < 1 := by linarith
   have hi (c : ℝ) : IntegrableOn f (I c) := by
     apply (intervalIntegrable_iff_integrableOn_Icc_of_le (by linarith : c - 1 ≤ c + 1)).mp
-    exact (intervalIntegrable_const.sub (integrable_weight ε _ _)).abs
+    exact (intervalIntegrable_const.sub (intervalIntegrable_retainedWeight ε _ _)).abs
   have int (c : ℝ) : ∫ t in I c, f t = 4 * ε := by
     rw [show I c = Icc (c - 1) ((c - 1) + 2) by dsimp [I]; congr 1; ring,
       integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by linarith)]
@@ -155,25 +157,35 @@ theorem integral_abs_extraSquareTest_tile (q : UnitSquare) {ε : ℝ}
         int, int, setIntegral_const, setIntegral_const, len, len, smul_eq_mul, smul_eq_mul]
       ring
 
+/-- The grid at the next integer side accommodates up to `k` extra tiles. -/
+theorem minimumSide_extra_le_one {k m : ℕ} (hm : m ≤ k) :
+    minimumSide (k ^ 2 + m) ≤ (k : ℝ) + 1 := by
+  have hn : k ^ 2 + m ≤ (k + 1) ^ 2 := by nlinarith
+  simpa using (minimumSide_mono hn).trans_eq (minimumSide_sq (k + 1))
+
+/-- Area forces a side increment of at least `m/(3k)`. -/
+theorem extra_count_le_side_increment {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ k) :
+    (m : ℝ) ≤ 3 * k * (minimumSide (k ^ 2 + m) - k) := by
+  let s := minimumSide (k ^ 2 + m)
+  have hk₁ : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hs : (k : ℝ) ≤ s := (minimumSide_sq k) ▸ minimumSide_mono (Nat.le_add_right (k ^ 2) m)
+  have hs' : s ≤ k + 1 := minimumSide_extra_le_one hm
+  obtain ⟨hs₀, ⟨P⟩⟩ := minimumSide_attained (k ^ 2 + m)
+  have harea : (k : ℝ) ^ 2 + m ≤ s * s := by
+    simpa only [Fintype.card_fin, Nat.cast_add, Nat.cast_pow] using P.card_le_area hs₀ hs₀
+  change _ ≤ 3 * k * (s - k)
+  nlinarith only [harea, mul_nonneg (sub_nonneg.mpr hs) (show 0 ≤ 2 * (k : ℝ) - s by linarith)]
+
 /-- In the range `k^(3/5) ≤ m ≤ k`, area alone gives the proposed extra-square
 lower bound with constant one third. -/
 theorem minimumSide_extra_of_many_additions {k m : ℕ} (hk : 1 ≤ k) (hm : m ≤ k)
     (hmany : (k : ℝ) ^ (3 / 5 : ℝ) ≤ m) :
     (1 / 3 : ℝ) * (m : ℝ) ^ (3 / 8 : ℝ) * (k : ℝ) ^ (-(5 / 8) : ℝ) ≤
       minimumSide (k ^ 2 + m) - k := by
-  let s := minimumSide (k ^ 2 + m)
   have hk₁ : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hkpos := zero_lt_one.trans_le hk₁
   have hmpos : 0 < (m : ℝ) := (Real.rpow_pos_of_pos hkpos _).trans_le hmany
-  have hs : (k : ℝ) ≤ s := (minimumSide_sq k) ▸ minimumSide_mono (Nat.le_add_right (k ^ 2) m)
-  have hs' : s ≤ k + 1 := by
-    have hn : k ^ 2 + m ≤ (k + 1) ^ 2 := by nlinarith
-    simpa [s] using (minimumSide_mono hn).trans_eq (minimumSide_sq (k + 1))
-  obtain ⟨hs₀, ⟨P⟩⟩ := minimumSide_attained (k ^ 2 + m)
-  have harea : (k : ℝ) ^ 2 + m ≤ s * s := by
-    simpa only [Fintype.card_fin, Nat.cast_add, Nat.cast_pow] using P.card_le_area hs₀ hs₀
-  have hcount : (m : ℝ) ≤ 3 * k * (s - k) := by
-    nlinarith only [harea, mul_nonneg (sub_nonneg.mpr hs) (show 0 ≤ 2 * (k : ℝ) - s by linarith)]
+  have hcount := extra_count_le_side_increment hk hm
   have hr := Real.rpow_le_rpow (Real.rpow_nonneg hkpos.le _) hmany (by norm_num : (0 : ℝ) ≤ 5 / 8)
   rw [← Real.rpow_mul hkpos.le, show (3 / 5 : ℝ) * (5 / 8) = 3 / 8 by norm_num] at hr
   have hpower : (m : ℝ) ^ (3 / 8 : ℝ) * (k : ℝ) ^ (3 / 8 : ℝ) ≤ m := calc
@@ -189,5 +201,25 @@ theorem minimumSide_extra_of_many_additions {k m : ℕ} (hk : 1 ≤ k) (hm : m �
     _ = (m : ℝ) ^ (3 / 8 : ℝ) * ((k : ℝ) ^ (-(5 / 8) : ℝ) * k) := by ring
     _ ≤ (m : ℝ) := he ▸ hpower
     _ ≤ _ := hcount.trans_eq (mul_comm ..)
+
+/-- A continuous periodic perturbation contributes its retained period mean
+once per whole cell. The residual strip has zero mass. -/
+theorem integral_retainedWeight_mul_periodic {p : ℝ → ℝ} (hp : Continuous p)
+    (per : Function.Periodic p 1) (k : ℕ) {ε : ℝ} (hε : 0 ≤ ε) (hε' : ε < 1) :
+    (∫ t in (0 : ℝ)..(k + ε), retainedWeight ε t * p t) =
+      k * ∫ t in (0 : ℝ)..1, retainedWeight ε t * p t := by
+  let f := fun t => retainedWeight ε t * p t
+  have hi (a b : ℝ) : IntervalIntegrable f volume a b :=
+    (intervalIntegrable_retainedWeight ε a b).mul_continuousOn hp.continuousOn
+  have hf : Function.Periodic f 1 := (periodic_weight ε).mul per
+  have hz : (∫ t in (0 : ℝ)..ε, f t) = 0 := by
+    rw [interval_eq_const hε (v := 0) (fun t ht => by
+      dsimp [f]; rw [(weight_on_period hε hε').1 ht, zero_mul])]
+    ring
+  have h := hf.intervalIntegral_add_zsmul_eq (k : ℤ) ε hi
+  simp only [zsmul_eq_mul, Int.cast_natCast, mul_one] at h
+  change (∫ t in (0 : ℝ)..(k + ε), f t) = _
+  rw [← intervalIntegral.integral_add_adjacent_intervals (hi 0 ε) (hi ε (k + ε)),
+    hz, zero_add, add_comm (k : ℝ) ε, h, hf.intervalIntegral_add_eq ε 0, zero_add]
 
 end SquarePacking.WastedSpace

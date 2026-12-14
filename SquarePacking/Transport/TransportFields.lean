@@ -58,6 +58,20 @@ theorem smoothSaturation_eq_self {r x : ℝ} (hr : 0 < r) (hx : |x| ≤ r) :
   rw [smoothSaturation, intervalIntegral.integral_congr hi, intervalIntegral.integral_const]
   simp
 
+/-- Clipping the transport slope cannot enlarge its distance from a slope in the
+unsaturated interval. -/
+theorem abs_smoothSaturation_sub_le {r x t : ℝ} (hr : 0 < r) (ht : |t| ≤ r) :
+    |smoothSaturation r x - t| ≤ |x - t| := by
+  have lip : LipschitzWith 1 (smoothSaturation r) := by
+    apply lipschitzWith_of_nnNorm_deriv_le
+      (fun t => (hasDerivAt_smoothSaturation r t).differentiableAt)
+    intro u
+    change ‖deriv (smoothSaturation r) u‖ ≤ (1 : ℝ)
+    rw [(hasDerivAt_smoothSaturation r u).deriv, Real.norm_of_nonneg saturationBump.nonneg]
+    exact saturationBump.le_one
+  simpa only [Real.dist_eq, NNReal.coe_one, one_mul, smoothSaturation_eq_self hr ht]
+    using lip.dist_le_mul x t
+
 theorem abs_smoothSaturation_le_self (r x : ℝ) : |smoothSaturation r x| ≤ |x| := by
   simpa [smoothSaturation, Real.norm_eq_abs] using
     (intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := x) (C := 1)

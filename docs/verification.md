@@ -7,6 +7,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
 | [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Lower bound with exponent $3/5$ | The matching upper bound comes from the constructions cited in the paper. |
+| [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | The $k^{-2/5}$ first-tile lower bound, the uniform lower bound for $1\le m\le k$, and the exact grid plateau, all for independently rotated tiles | Lean also derives the matching upper bound from the $O(x^{3/5})$ waste estimate supplied by the cited planar constructions. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
 | [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and the signed wall-shift estimate for the fine field | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles) supply budgets and local coverage. |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Row selection, local obstruction with layers and endpoint rigidity on the selected tiles | No computation. The [paper](../papers/thirteen-squares-that-prevent-compression.pdf) also gives the construction, sliding and exceptional motion. |
@@ -42,12 +43,13 @@ lake env bash verification/replay.sh
 - [Imports.lean](../verification/Imports.lean) reads the source headers. It checks that the root reaches every project module and that the finite transfer proofs and certificate checkers retain their [independent builds](lean.md#following-the-two-cube-transfers). It also checks which side-three subdivisions the 19- and 22-cube proofs can import.
 - [Axioms.lean](../verification/Axioms.lean) checks the axiom dependencies of selected theorems against the expected lists.
 - [Signatures.lean](../verification/Signatures.lean) uses representative public theorems with their advertised inputs. An added assumption would break the corresponding example.
-- [replay.sh](../verification/replay.sh) replays the project modules and the vendored planar staircase modules through Lean’s kernel in fresh processes.
+- [replay.sh](../verification/replay.sh) replays the project modules and Daniel’s vendored staircase and above-integer proofs through Lean’s kernel in fresh processes.
 
 For a smaller build, use `lake build SquarePacking.CubePacking.Finite` for the finite cube results or `lake build SquarePacking.CubePacking.GridCover` for the weighted-plane reduction alone. The [piercing library](../SquarePacking/Piercing.lean) builds with `lake build SquarePacking.Piercing`. The following targets check individual results.
 
 ```sh
 lake build SquarePacking.Finite
+lake build SquarePacking.WastedSpace.GridThreshold
 lake build SquarePacking.Piercing.Eleven
 lake build SquarePacking.Piercing.Steps
 lake build SquarePacking.Piercing.Planar

@@ -2678,3 +2678,283 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.Seventeen.Transverse.Rotation.exists_angles
+
+/-- info: 'AboveInt.exists_minimumSide_extra_combined' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms AboveInt.exists_minimumSide_extra_combined
+
+/-- info: 'AboveInt.exists_packingNumber_eq_sq_just_above_int' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms AboveInt.exists_packingNumber_eq_sq_just_above_int
+
+/-- info: 'SquarePacking.WastedSpace.integral_gridTest' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.integral_gridTest
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_balance' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_balance
+
+/-- info: 'SquarePacking.WastedSpace.extra_add_half_nonSlitWaste_le_gridTest_deficit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.extra_add_half_nonSlitWaste_le_gridTest_deficit
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.hole_disjoint_lattice_tile' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.hole_disjoint_lattice_tile
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.volume_overlap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.volume_overlap
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.retained_corner_le_overlap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.retained_corner_le_overlap
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.axial_mass_near_grid_line' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.axial_mass_near_grid_line
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.abs_axial_mass_sub_mean' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.abs_axial_mass_sub_mean
+
+/-- info: 'SquarePacking.WastedSpace.exists_cutoffEnergy_tail_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_cutoffEnergy_tail_bound
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.periodic_tile_deficit_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.periodic_tile_deficit_le
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_deficit_comparison' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_deficit_comparison
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_deficit_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_deficit_le
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.gridTest_mass_near_of_separated' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.gridTest_mass_near_of_separated
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.periodic_tile_dissection' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.periodic_tile_dissection
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.periodic_tile_dissection_at' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.periodic_tile_dissection_at
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.gridTest_mass_near_of_small_overlap_loss' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.gridTest_mass_near_of_small_overlap_loss
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.four_corner_area_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.four_corner_area_le
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.gridTest_mass_of_core_coverage' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.gridTest_mass_of_core_coverage
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.slitOverlapLoss_le_sections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.slitOverlapLoss_le_sections
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.slitCoversCores_of_deficit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.slitCoversCores_of_deficit
+
+/-- info: 'SquarePacking.WastedSpace.gridTestNearLine' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTestNearLine
+
+/-- info: 'SquarePacking.WastedSpace.cutoffEnergy_le_waste_add_exceptional' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.cutoffEnergy_le_waste_add_exceptional
+
+/-- info: 'SquarePacking.WastedSpace.exists_exceptionalTiles_card_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_exceptionalTiles_card_bound
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridCutoff_estimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridCutoff_estimates
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridCutoff_diagonal_sum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridCutoff_diagonal_sum
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridCutoff_energy_of_phase' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridCutoff_energy_of_phase
+
+/-- info: 'SquarePacking.WastedSpace.GridTile.gridTest_mass_of_phase_covered' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.GridTile.gridTest_mass_of_phase_covered
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhaseSpeed_gradient_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhaseSpeed_gradient_bound
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhaseGate_gradient_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhaseGate_gradient_bound
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhaseSpeed_secant_error' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhaseSpeed_secant_error
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhase_lowAngle_trajectories' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhase_lowAngle_trajectories
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhase_surviving_labels' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhase_surviving_labels
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhase_section_prediction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhase_section_prediction
+
+/-- info: 'SquarePacking.WastedSpace.gridPhaseSpeed_mass_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridPhaseSpeed_mass_le
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhaseLift_derivative_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhaseLift_derivative_bounds
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridPhase_shifted_centers' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridPhase_shifted_centers
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridSmoothedPhase_center_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridSmoothedPhase_center_bound
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridSmoothedPhase_mixed_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridSmoothedPhase_mixed_bound
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridInverseMode_weighted_derivatives' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridInverseMode_weighted_derivatives
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridSmoothedPhase_derivative_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridSmoothedPhase_derivative_bound
+
+/-- info: 'SquarePacking.WastedSpace.gridSmoothedDerivativeBound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridSmoothedDerivativeBound
+
+/-- info: 'SquarePacking.WastedSpace.gridCutoffPhaseBound_of_derivatives' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridCutoffPhaseBound_of_derivatives
+
+/-- info: 'SquarePacking.WastedSpace.gridCutoffFourierBound_of_phase' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridCutoffFourierBound_of_phase
+
+/-- info: 'SquarePacking.WastedSpace.gridWasteObstruction_of_sign_and_fourier' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridWasteObstruction_of_sign_and_fourier
+
+/-- info: 'SquarePacking.WastedSpace.gridWasteObstruction_of_cutoff_estimates' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridWasteObstruction_of_cutoff_estimates
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_two_fifths_of_many' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_two_fifths_of_many
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_lower_of_obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_lower_of_obstruction
+
+/-- info: 'SquarePacking.WastedSpace.minimumWaste_above_grid_of_obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumWaste_above_grid_of_obstruction
+
+/-- info: 'SquarePacking.WastedSpace.grid_plateau_of_obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.grid_plateau_of_obstruction
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_upper_of_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_upper_of_waste
+
+/-- info: 'SquarePacking.WastedSpace.exists_gridWasteObstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exists_gridWasteObstruction
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_lower
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_one_more_two_fifths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_one_more_two_fifths
+
+/-- info: 'SquarePacking.WastedSpace.grid_plateau_two_fifths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.grid_plateau_two_fifths

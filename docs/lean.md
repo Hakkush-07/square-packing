@@ -14,6 +14,7 @@ lake exe checkSixFace
 | Question | Start with | Proof ingredients |
 |---|---|---|
 | How much area is wasted? | [WastedSpace](../SquarePacking/WastedSpace.lean) | [Geometry](../SquarePacking/Geometry/), [Transport](../SquarePacking/Transport/) and [Fourier](../SquarePacking/Fourier/) are shared with the deletion argument. See the [proof guide](wasted-space.md). |
+| How much must an integer square grow to hold one more tile? | [GridThreshold](../SquarePacking/WastedSpace/GridThreshold.lean) | [Daniel’s lower bound](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean), [tile and packing estimates](../SquarePacking/WastedSpace/GridThreshold/), and the [proof of the two-fifths lower bound and grid plateau](wasted-space.md#adding-squares-to-a-grid) |
 | What is the sharp half-integer minimum? | [Half-integers](../SquarePacking/Finite/HalfIntegers.lean) | [Measure bound](../SquarePacking/Finite/Measure.lean), [periodic regions](../SquarePacking/Finite/Periodic.lean), [rectangles](../SquarePacking/Finite/Rectangles.lean) and [enlargement](../SquarePacking/Finite/Envelope.lean) |
 | When does beating the grid cost more than five? | [Grid](../SquarePacking/Finite/Grid.lean) | [Local certificates and cited bounds](../SquarePacking/Finite/Endpoints.lean) |
 | Which tiles prevent local compression? | [Göbel packings](../SquarePacking/Finite/Goebel.lean) | [Diagonal chords](../SquarePacking/Finite/Goebel/Segment.lean) and [staircase rows](../SquarePacking/Finite/Goebel/Elbow.lean) |
