@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Removing six tiles from a $k\times k$ grid never permits a smaller square when $k\ge10$, even if the remaining tiles may rotate independently. We construct a covering measure of mass $ab-6.258339660$ on every integer rectangle with sides at least 14. Six local changes reduce the cost of a periodic wall to its sharp budget. This makes the saving independent of both side lengths. The computer-assisted proof uses a single corner and one period of the wall, together with earlier certificates for the four smaller square boards.
+Removing six tiles from a $k\times k$ grid never permits a smaller square when $k\ge9$, even if the remaining tiles may rotate independently. At side nine a combination of line masses and directional selectors proves $s(75)=9$. Earlier certificates cover sides 10 through 13. For integer rectangles with $a,b\ge14$ we construct a covering measure of mass $ab-6.258339660$. Six changes reduce the cost of a periodic wall to its sharp budget, making the saving independent of both side lengths. The proof is computer-assisted.
 \end{abstract}
 
 \section{The packing bounds}
@@ -24,18 +24,18 @@ For integers $a,b\ge14$ there is a covering measure on $[0,a]\times[0,b]$ of mas
 Consequently, a rectangle of width strictly below $a$ and height strictly below $b$ contains at most $ab-7$ unit squares.
 \end{theorem}
 
-\begin{corollary}\label{cor:grid}
-For every integer $k\ge10$,
+\begin{corollary}[With the finite certificates]\label{cor:grid}
+For every integer $k\ge9$,
 \[
  \boxed{s(k^2-6)=k \qquad\text{and}\qquad s_3(k^3-7)=k,}
 \]
 where $s_3$ denotes the corresponding minimum side for unit cubes.
 \end{corollary}
 
-\begin{proof}[Deduction from the measure]
+\begin{proof}[Deduction of the packing bounds]
 When both dimensions are strictly smaller, dilate the packing by a common factor larger than one that keeps it inside the rectangle. Replace each enlarged tile by its concentric closed unit square of the same orientation. These squares lie in disjoint open interiors, so even mass on a shared line counts only once. Their number is at most $\lfloor ab-6.258339660\rfloor$.
 
-Take $a=b=k$ for $k\ge14$ and use de Winter's finite certificates \cite{winter} for $10\le k\le13$. The ordinary grid with six vacancies supplies the matching upper bound. The six-face transfer \cite{cube} takes $s(k^2-j)=k$ to $s_3(k^3-j-1)=k$ for $2\le j\le k^2$. Apply it with $j=6$.
+Take $a=b=k$ for $k\ge14$. Use de Winter's certificates \cite{winter} for $10\le k\le13$ and Section~\ref{sec:nine} for $k=9$. The ordinary grid with six vacancies supplies the matching upper bound. The six-face transfer \cite{cube} takes $s(k^2-j)=k$ to $s_3(k^3-j-1)=k$ for $2\le j\le k^2$. Apply it with $j=6$. In particular, $s_3(722)=9$.
 \end{proof}
 
 \paragraph{From finite to uniform.}
@@ -187,8 +187,8 @@ Coordinates and densities are stored at scale $G$ and signed charges at scale $G
 
 Together with the axis test, this proves wall coverage for every orientation. The corner check and the reduction in Section~\ref{sec:local} now give Theorem~\ref{thm:rect}.
 
-\section{What fails at the four smaller sides}
-The following obstruction concerns a particular choice of corner. It leaves the four packing questions open here. Fix $k\in\{6,7,8,9\}$. In each corner of the side-$k$ square keep the line measure $C$ of Section~\ref{sec:measure} up to depth $r$ in both coordinates, including the lines exactly at $r$. Let $\nu$ be this prescribed part in ordinary mass units. The four pieces are disjoint.
+\section{An obstruction to keeping the original corners}
+The following test rules out one way of extending the construction. Section~\ref{sec:nine} changes the charges at side nine. The packing questions at sides 6 through 8 remain open here. Fix $k\in\{6,7,8,9\}$. In each corner of the side-$k$ square keep the line measure $C$ of Section~\ref{sec:measure} up to depth $r$ in both coordinates, including the lines exactly at $r$. Let $\nu$ be this prescribed part in ordinary mass units. The four pieces are disjoint.
 
 \begin{proposition}
 Every covering measure $\mu\ge\nu$ costs at least the amount in the last column. In particular, even allowing arbitrary nonnegative additions anywhere cannot give the strict inequality $\mu([0,k]^2)<k^2-6$.
@@ -244,13 +244,131 @@ For $k=2m+1$ and $r=m$ the lower bound simplifies to
 \]
 Indeed in the limit each arm sees only one inner edge of a prescribed corner. The four arms therefore use four of the eight inner edges. The other four and all the interior mass must be counted in addition to the $4m$ test squares. This gives the two odd rows directly.
 
+\section{Seventy-five unit squares require side nine}\label{sec:nine}
+The obstruction at depth four suggests starting over on the whole board. De Winter's \jd{analytical/shifted/75}{shortened board} gave $s(75)\ge8.987$. We reoptimize on $[0,9]^2$ and use his directional selectors \cite{winter} alongside the lines. The useful feature of a selector is that it can pay a family of pairwise intersecting tiles even when they have no common point.
+
+\paragraph{A budget for disjoint tiles.}
+A selector of weight $w$ is specified by a function $q$ with $q(\lambda v)=\lambda q(v)$ for every real $\lambda$. It pays $w$ to a tile $K$ if
+\[
+ \min_{p\in K}v\cdot p\ \le q(v)\le\ \max_{p\in K}v\cdot p
+ \qquad\text{for all }v\in\mathbb R^2.
+\]
+Two disjoint compact convex tiles admit a strictly separating line. Their projected intervals in its normal direction are disjoint, so they cannot both receive the same selector. A point charge is the special case $q(v)=v\cdot p_0$.
+
+The segment masses and selector weights below cost, in total,
+\[
+ M=65\,522\,775\,876+9\,281\,277\,632=74\,804\,053\,508.
+\]
+The first computation below gives a charge of at least $T=997\,950\,000$ on every contained closed unit square. If 75 squares fit below side nine, strict enlargement would give 75 disjoint closed squares on the board. Their charges would exceed the budget by at least
+\[
+ 75T-M=42\,196\,492>0.
+\]
+This proves the lower bound. Six vacancies in the ordinary grid give $s(75)=9$.
+
+\paragraph{Reading the data.}
+Entry $m_{ij}$ of \file{nine/lines.txt}, indexed from zero, places mass $m_{ij}$ uniformly on $[j/20,(j+1)/20]\times\{i/20\}$ for $0\le i\le180$ and $0\le j<180$. Add the transpose. The array is symmetric about both midlines and the cost is $2\sum m_{ij}$.
+
+Write $A(z)=q(1,z)$ and $B(z)=q(-z,1)$. Both are affine between consecutive knots
+\[
+ -1,\quad -7/20,\quad -2/20,\quad 0,\quad 2/20,\quad 7/20,\quad 1.
+\]
+After a count, each row of \file{nine/selectors.txt} gives $w$, then $G$ times the first six values of $A$, then $G$ times the first six of $B$. Put $A(1)=B(-1)$ and $B(1)=-A(-1)$. These conventions give a consistent homogeneous extension. Include all eight board symmetries with multiplicity. Under $p\mapsto Up+b$ use $q'(v)=q(U^{\mathsf T}v)+b\cdot v$. The cost of the $6\,513$ seeds is $8\sum w$.
+
+\paragraph{Finitely many directions.}
+Reflect the center into $[1/2,9/2]^2$ and transpose if needed to put $t=\tan\theta$ in $[0,1]$. For directions $(1,z)$ and $(-z,1)$ the projected centers are $x+zy$ and $y-zx$. Projecting the two half-edges gives the same radius in both cases,
+\[
+ \rho(z,t)=\frac{1+zt+|z-t|}{2\sqrt{1+t^2}}.
+\]
+At fixed $t$ the endpoints are piecewise affine in $z$ with the only possible break at $z=t$. It suffices to test both sectors at the knots and this one extra direction.
+
+\medskip\noindent
+\begin{minipage}[c]{.455\linewidth}
+\centering
+\begin{tikzpicture}[x=11.5cm,y=20cm,font=\footnotesize]
+\draw[->,ink!70] (0,0) -- (.49,0) node[right] {$z$};
+\draw[->,ink!70] (0,0) node[left,ink] {$\tfrac12$} -- (0,.15);
+\foreach \x/\lab in {.1/{1/10},.25/{t},.35/{7/20}}{
+  \draw[ink!70] (\x,.003) -- (\x,-.003) node[below] {$\lab$};}
+\draw[ink,thick] (0,{2.5/sqrt(17)-.5}) -- (.25,{sqrt(17)/8-.5})
+  -- (.45,{2.625/sqrt(17)-.5});
+\node[ink] at (.195,.121) {$\rho(z,1/4)$};
+\draw[gaporange,dashed,thick] (0,.05) node[left] {$\tfrac{11}{20}$} -- (.455,.05);
+\foreach \x/\y in {.1/{47/(20*sqrt(17))},.35/{19/(8*sqrt(17))}}{
+  \draw[flowgreen!60,dotted] (\x,0) -- (\x,{\y-.5});
+  \fill[flowgreen] (\x,{\y-.5}) circle[radius=1.9pt];}
+\draw[gaporange,thick] (.25,{sqrt(17)/8-.5}) -- (.25,.05);
+\fill[gaporange] (.25,{sqrt(17)/8-.5}) circle[radius=1.9pt];
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}
+\small\textbf{Why test $z=t$?}
+Take $t=1/4$ and a point charge at $(x+11/20,y)$. Its projected displacement has magnitude $11/20$ in the first sector and $11|z|/20$ in the second. At every knot the radius is at least $47/(20\sqrt{17})>11/20$. Yet at $z=t$ the first sector fails since the radius drops to $\sqrt{17}/8<11/20$. The graph shows the two nearest knots and the missed direction.
+\end{minipage}
+
+\paragraph{Selectors on a box.}
+Let $a\le t\le b$ and enclose the moving center intervals in a fixed rectangle using endpoint extrema. For a fixed knot $z$, the minimum radius occurs at $a,b$ or at $z$ if $z\in[a,b]$. Indeed on each smooth piece the radius is $(u+vt)/(2\sqrt{1+t^2})$ with $u\ge0$, so its derivative has the sign of $v-ut$. Test the whole rectangle against this lower radius using the extrema of the projected centers.
+
+At the moving direction $z=t$ the radius is $\sqrt{1+t^2}/2$. Use the constant lower bound $\sqrt{1+a^2}/2$ and test at $a,b$. At each intervening knot the fixed test uses a radius no larger than this bound. Linear interpolation on each piece proves the moving test throughout. Credit a selector only when it passes everywhere on the box. Carry that credit to descendants and remove the selector from further consideration. Discarding a candidate without credit is always safe.
+
+\paragraph{Line charges down to zero tilt.}
+Use the eight coefficients of Section~\ref{sec:wall} on the same box. Both checkers reconstruct each row as a sum of nonnegative constant densities. At a center corner with $y=y_0+\beta t$, the two cuts defining $U(h-y)$ are
+\[
+ s/2+(y_0-h)t+\beta t^2,\qquad
+ -\beta+\frac{1/2+h-y_0}{t}+\frac{t}{2(1+s)},\qquad s=\sqrt{1+t^2}.
+\]
+Subtract $\max(0,1/4+\beta)(b-a)^2/4$ from the first secant. In the second cut use the secant of the concave last term. For a nonnegative reciprocal coefficient use the tangent to $1/t$ at $(a+b)/2$ if $a>0$, and at $b$ if $a=0$. For a negative coefficient use the secant when $a>0$. When $a=0$ omit lines requiring such a coefficient. The bounds there refer to positive slopes only. Keep each segment at all eight vertices or omit it throughout. A box passes when the least of the eight line sums plus the credited selectors reaches the threshold.
+
+\paragraph{Covering the board.}
+Use $80^2$ center cells of width $1/20$. The two initial slope grids are
+\[
+\begin{array}{ll}
+ \file{cover.cpp} & 0,\ 1/32,\ 1/16,\ 1/8,\ 1/4,\ 1/2,\ 1,\\
+ \file{cross.cpp} & 0,\ 1/40,\ 1/20,\ 1/10,\ 1/5,\ 7/20,\ 1/2,\ 3/4,\ 1.
+\end{array}
+\]
+On the first slope interval split each coordinate range $[p,p+1/20]$ at $p+t/2$ and $p+1/20-t/2$. These breakpoints stay ordered, giving nine boxes in that interval per cell. There are $89\,600$ and $102\,400$ initial boxes respectively.
+
+Containment requires $x,y\ge R(t)=(1+t)/(2s)$. For fixed bands use $R(a)$. At the wall one may raise the lower endpoint to $1/2+t(R(b)-1/2)/b$ since
+\[
+ (R(t)-1/2)/t=\frac{1-t/(1+s)}{2s}
+\]
+decreases. Discard empty boxes. Split undecided boxes in slope or at a common affine midpoint in one coordinate. Both children must pass. Reaching a subdivision limit without a proof fails the check.
+
+Every axis-parallel placement is a limit of contained positive tilts, moving the center inward if needed. Closed-tile mass is upper semicontinuous by reverse Fatou for the finite line measure. The selector payment sets are closed by the projection inequalities. Hence the lower bound persists at zero.
+
+\paragraph{Two checks of the same certificate.}
+The first program adapts de Winter's side-ten checker. It expands the symmetries in C++, splits rows recursively at minima and uses slope denominator $2^{24}$. The second expands the images in Python, uses a stack to factor rows, chooses signed terms differently and uses denominator $40\cdot2^{18}$. It proves the smaller threshold $997\,500\,000$, still giving $75T-M=8\,446\,492$. The programs share the data, geometric argument and Python accounting.
+
+The two runs give the following counts. The first program counts a box only if it passes the preliminary wall test. The second includes empty boxes in its visit count.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \file{nine/cover.cpp} & \file{nine/cross.cpp}\\
+\midrule
+Starting boxes & $89\,600$ & $102\,400$\\
+Boxes visited & $10\,847\,758$ & $14\,129\,306$\\
+Maximum depth & 30 & 31\\
+Threshold $T$ & $997\,950\,000$ & $997\,500\,000$\\
+Margin $75T-M$ & $42\,196\,492$ & $8\,446\,492$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second computation $7\,112\,438$ leaves pass the charge test and $3\,415$ are empty. Twice their sum equals the visit count plus the number of roots, as required for a forest of full binary trees.
+
+\paragraph{Arithmetic.}
+For slope $j/D$ both enclose $Gs$ between its floor and the next integer. The first corrects an approximate root by exact comparisons and the second bisects. Center bounds round outwards, radii and chord bounds down, and secant penalties up. The comparisons use signed 64-bit and 128-bit integers. For example the root products are at most $2G^2D^2$, and the selector interpolation numerators are bounded by $13D\cdot22G<2^{63}$. A signed cut endpoint has magnitude below $100GD$ at coordinate scale $G$. Each density is at most $20G$. Even two such endpoints per piece over $2\cdot181\cdot180$ pieces give a total below the signed 128-bit limit.
+
+\paragraph{Finding the weights.}
+We searched for undercharged placements and perturbed the knots of promising selectors. Three fields had low charges at different placements. We combined one tenth-grid field and two twentieth-grid fields in proportions $0.30,0.35,0.35$, splitting the longer segments, rounding the weights and merging identical selector rows. Only the resulting integers enter the proof.
+
 \section*{Verification and sources}
-For completeness, the four finite certificates used in Corollary~\ref{cor:grid} have the following budgets in billionths. In the first row the total $M$ includes $1\,507\,465\,824$ in directional selectors. Each selector credits a family of pairwise intersecting tiles, so strict enlargement permits it to be used at most once. The other three rows use only measures.
+The five finite boards in Corollary~\ref{cor:grid} have the following budgets in billionths. At side nine we list the first threshold. The totals for sides nine and ten include $9\,281\,277\,632$ and $1\,507\,465\,824$ respectively in directional selectors. The remaining three use only measures.
 \begin{center}
 \begin{tabular}{crrrr}
 \toprule
 $k$ & $n=k^2-6$ & Threshold $T$ & Total $M$ & Margin $nT-M$\\
 \midrule
+9  & 75  & $997\,950\,000$   & $74\,804\,053\,508$  & $42\,196\,492$\\
 10 & 94  & $999\,960\,000$   & $93\,989\,256\,576$  & $6\,983\,424$\\
 11 & 115 & $1\,000\,000\,000$ & $114\,999\,519\,768$ & $480\,232$\\
 12 & 138 & $999\,475\,000$   & $137\,926\,833\,388$ & $716\,612$\\
@@ -258,9 +376,16 @@ $k$ & $n=k^2-6$ & Threshold $T$ & Total $M$ & Margin $nT-M$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Run \file{python3 -IBu all.py} in \replay{the verification directory}. The program checks the source hashes, builds the wall and corner from the data, checks both tilt ranges, computes the four obstructions and replays the earlier finite certificates. It uses Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers and undefined-behavior sanitization.
+Run \file{python3 -IBu all.py} in \replay{the verification directory}. The program checks the source hashes, builds the wall and corner from the data, checks both tilt ranges, computes the four obstructions and runs both side-nine checks and the earlier finite certificates. It uses Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers and undefined-behavior sanitization.
 
-The \href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/Finite/SixDeletions}{Lean development} proves the strict enlargement argument, the wall budget bound, the rectangular mass identity from finite sums, the cap estimate, the addition of the area measures and the reduction to local estimates. It also proves the square and cubic deductions with explicit inputs. The geometric comparisons of the arrays, the interpolation inequalities and their computational verification are external to Lean. A separate Lean program decodes the line data and checks the finite sums.
+The \href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/Finite/SixDeletions}{Lean development} proves strict enlargement, the selector intersection lemma, the wall budget bound, the rectangular mass identity from finite sums, the cap estimate, the addition of the area measures and the reduction to local estimates. It also proves the square and cubic deductions with explicit inputs. The geometric comparisons of the arrays, the reduction to a finite set of directions, the interpolation inequalities and the coverage computations are external to Lean. A Lean program checks the finite sums, including the side-nine line and selector costs.
+
+\paragraph{Cubic consequence with four additional inputs.}
+At $k=5,6,7,8$ the \href{https://github.com/Hakkush-07/square-packing/blob/main/results/finite-cube-packing.md#weighted-parallel-planes}{weighted-plane bounds} give side $k$ at counts $118,209,335,504$ respectively. Each count is at most $k^3-7$. Combining these bounds with Corollary~\ref{cor:grid}, monotonicity and the full grid gives
+\[
+ \boxed{s_3(n)=k \qquad(k\ge5,\quad k^3-7\le n\le k^3).}
+\]
+The four additional bounds have a \href{https://github.com/Hakkush-07/square-packing/tree/main/verification/external/weighted-planes}{separate computational check}. At side four it gives $s_3(58)=4$ and leaves the case of 57 cubes undecided.
 
 \begin{thebibliography}{9}
 \bibitem{vach}

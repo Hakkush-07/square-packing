@@ -1,5 +1,10 @@
 import SquarePacking
 
+/-- info: 'SquarePacking.Finite.Selector.intersects_of_projections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.Selector.intersects_of_projections
+
 /-- info: 'SquarePacking.Finite.SixDeletions.extension_cost' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -30,6 +35,11 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_six_deletions_of_fourteen
 
+/-- info: 'SquarePacking.Finite.minimumSide_75' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_75
+
 /-- info: 'SquarePacking.Finite.minimumSide_six_deletions' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -39,6 +49,11 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.seven_le_packingDeficiency
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_722' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_722
 
 /-- info: 'SquarePacking.CubePacking.minimumSide_seven_deletions' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -54,6 +69,16 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.eight_le_packingDeficiency
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_seven_deletions_interval_of_five' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_seven_deletions_interval_of_five
+
+/-- info: 'SquarePacking.CubePacking.eight_le_packingDeficiency_of_five' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eight_le_packingDeficiency_of_five
 
 /-- info: 'SquarePacking.exists_phase_edge_flux_bound' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/

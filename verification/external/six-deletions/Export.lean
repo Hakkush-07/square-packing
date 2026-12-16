@@ -3,8 +3,8 @@ import SquarePacking.Finite.SixDeletions
 /- Compare the actual rectangle constants and finite costs with all.py --inputs. -/
 open SquarePacking.Finite.SixDeletions
 
-private def data :=
-  System.FilePath.mk "verification/external/six-deletions/upstream/analytical/eighteen"
+private def base := System.FilePath.mk "verification/external/six-deletions"
+private def data := base / "upstream" / "analytical" / "eighteen"
 
 private def parseNumbers (s : String) : IO (List ℕ) := do
   let words := (s.splitToList (fun ch => ch == ',' || ch.isWhitespace)).filter (!·.isEmpty)
@@ -64,8 +64,32 @@ private def checkLines : IO Unit := do
   unless (period.map (A 58)).all (fun z => capDensity ≤ 10 * z) do
     throw (IO.userError "insufficient density on the cap line")
 
+/-- The line file stores one orientation. Each selector seed has eight images,
+including multiplicities. This checks costs only, leaving geometry to the replays. -/
+private def checkNine : IO Unit := do
+  let lines ← IO.FS.lines (base / "nine" / "lines.txt")
+  unless lines.size == 181 do throw (IO.userError "wrong side-nine line count")
+  let mut horizontal := 0
+  for line in lines do
+    let masses ← parseNumbers line
+    unless masses.length == 180 do throw (IO.userError "wrong side-nine row width")
+    horizontal := horizontal + masses.sum
+  let selectors ← IO.FS.lines (base / "nine" / "selectors.txt")
+  unless selectors.size == 6514 && selectors[0]! == "6513" do
+    throw (IO.userError "wrong number of selector seeds")
+  let mut seeds := 0
+  for row in selectors[1:] do
+    let w :: knots := row.splitOn " " | throw (IO.userError "missing weight")
+    let some weight := w.toNat? | throw (IO.userError "invalid selector weight")
+    unless knots.length == 12 && knots.all (·.toInt?.isSome) do
+      throw (IO.userError "invalid selector knots")
+    seeds := seeds + weight
+  unless 2 * horizontal == nine.measureCost && 8 * seeds == nine.selectorCost do
+    throw (IO.userError "side-nine charges disagree with the Lean input")
+
 def main : IO Unit := do
   checkLines
+  checkNine
   IO.println s!"scale {scale}"
   IO.println s!"horizontal {reference} {widthStep} {heightStep}"
   IO.println s!"fixed {fixedMass} {refitSaving}"
@@ -77,3 +101,6 @@ def main : IO Unit := do
     IO.println ("probes " ++ String.intercalate " " (costs.map toString))
   for r in rows do
     IO.println s!"finite {r.side} {r.threshold} {r.measureCost} {r.selectorCost}"
+    if r.side == nine.side then
+      let c := nineCross
+      IO.println s!"crosscheck {c.side} {c.threshold} {c.measureCost} {c.selectorCost}"

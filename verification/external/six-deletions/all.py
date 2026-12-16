@@ -1,4 +1,4 @@
-"""Replay the uniform wall, corner and all three earlier finite certificates."""
+"""Replay the uniform wall, corner, both side-nine checks and the earlier finite certificates."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
@@ -17,8 +17,8 @@ import verify
 PRIOR = ("analytical/ninetyfour", "eleven", "analytical/eighteen")
 
 
-def replay(directory, *args):
-    cmd = [sys.executable, "-EBsu", "verify.py", *args]
+def replay(directory, *args, script="verify.py"):
+    cmd = [sys.executable, "-EBsu", script, *args]
     result = subprocess.run(cmd, cwd=directory, stdout=subprocess.PIPE, text=True)
     if result.returncode:
         print(result.stdout, file=sys.stderr)
@@ -28,6 +28,8 @@ def replay(directory, *args):
 
 def finite_inputs():
     """Read actual costs and thresholds from the pinned finite replays."""
+    for row in replay(BASE / "nine", "--inputs").splitlines():
+        yield row.split()
     ten, eleven, rest = (replay(BASE / "upstream" / name, "--quick") for name in PRIOR)
     rows = ten.splitlines()
     line, selectors, points, total = map(int, re.findall(r"\d+", rows[-3]))
@@ -47,6 +49,8 @@ def finite_inputs():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Enable Python assertions.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", action="store_true", help="only export exact data for Lean")
     args = parser.parse_args()
@@ -60,7 +64,11 @@ def main():
         return
 
     with ThreadPoolExecutor(4) as pool:
-        jobs = {"uniform": pool.submit(replay, BASE)}
+        jobs = {
+            "uniform": pool.submit(replay, BASE),
+            "nine": pool.submit(replay, BASE / "nine", "--sanitize"),
+            "nine cross-check": pool.submit(replay, BASE / "nine", "--sanitize", script="crosscheck.py"),
+        }
         for name in PRIOR:
             jobs[name] = pool.submit(replay, BASE / "upstream" / name, "--sanitize")
         for name, job in jobs.items():

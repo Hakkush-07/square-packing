@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.Deficiency.Basic
+import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Tactic.FieldSimp
 
 /-! # Counting closed tiles after a strict enlargement
@@ -62,6 +63,36 @@ structure Selector where
   intersects : ∀ q r, accepts q → accepts r → ¬Disjoint q.closedTile r.closedTile
   weight : ℝ
   nonneg : 0 ≤ weight
+
+/-- The selector value lies between the two extremes of every linear projection. -/
+def Selector.matchesProjections (value : Point → ℝ) (q : UnitSquare) : Prop :=
+  ∀ v : Point, (∃ p ∈ q.closedTile, p.1 * v.1 + p.2 * v.2 ≤ value v) ∧
+    ∃ p ∈ q.closedTile, value v ≤ p.1 * v.1 + p.2 * v.2
+
+/-- A separating direction would place the same value in two disjoint intervals.
+This works for arbitrary values, including the piecewise linear data at sides 9 and 10. -/
+theorem Selector.intersects_of_projections {value : Point → ℝ} {q r : UnitSquare}
+    (hq : matchesProjections value q) (hr : matchesProjections value r) :
+    ¬Disjoint q.closedTile r.closedTile := by
+  intro hd
+  obtain ⟨f, a, b, ha, hab, hb⟩ := geometric_hahn_banach_compact_closed
+    q.convex_closedTile q.isCompact_closedTile r.convex_closedTile
+    r.isCompact_closedTile.isClosed hd
+  let v : Point := (f (1, 0), f (0, 1))
+  have eval (p : Point) : f p = p.1 * v.1 + p.2 * v.2 := by
+    have he : p.1 • ((1, 0) : Point) + p.2 • ((0, 1) : Point) = p := by ext <;> simp
+    exact (congrArg f he.symm).trans (by rw [map_add, map_smul, map_smul]; rfl)
+  obtain ⟨x, hx, hxv⟩ := (hq v).2
+  obtain ⟨y, hy, hyv⟩ := (hr v).1
+  have hxy := ((ha x hx).trans hab).trans (hb y hy)
+  rw [eval x, eval y] at hxy
+  exact hxy.not_ge (hyv.trans hxv)
+
+def Selector.directional (value : Point → ℝ) {w : ℝ} (hw : 0 ≤ w) : Selector where
+  accepts := matchesProjections value
+  intersects _ _ := intersects_of_projections
+  weight := w
+  nonneg := hw
 
 open scoped Classical in
 def Selector.charge (S : Selector) (q : UnitSquare) : ℝ := if S.accepts q then S.weight else 0

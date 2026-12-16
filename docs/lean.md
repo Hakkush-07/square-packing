@@ -34,7 +34,15 @@ lake exe checkSixFace
 
 The grid theorems take `GridCertificates` for twelve local boards and `CitedBounds` for 32 survey inequalities. Callers with the full fifteen-board `Certificates` can pass it directly. Lean applies `Certificates.grid` to select the twelve boards. [Grid certificates](../SquarePacking/Finite/Endpoints.lean#L50) · [Verification guide](verification.md#finite-squares-and-half-integer-rectangles)
 
-For six deletions, [`Uniform`](../SquarePacking/Finite/SixDeletions/Coverage.lean) packages the local checks, the finite array sums and the comparison with the two reference measures. It suffices on its own for every integer rectangle with both sides at least 14. [`FiniteChecks`](../SquarePacking/Finite/SixDeletions.lean) supplies four further square sides. The [seven-deletion corollary](../SquarePacking/CubePacking/SevenDeletions.lean) adds the half-strip certificate in a separate module so that the original six-face argument remains independent of the planar construction.
+For six deletions, [`Uniform`](../SquarePacking/Finite/SixDeletions/Coverage.lean) packages the local checks, the finite array sums and the comparison with the two reference measures. It suffices on its own for every integer rectangle with both sides at least 14. [`FiniteChecks`](../SquarePacking/Finite/SixDeletions.lean) covers sides 9–13. The [cubic deductions](../SquarePacking/CubePacking/SevenDeletions.lean) keep the half-strip transfer separate from the weighted-plane bounds.
+
+| Result | Lean declaration | Inputs |
+| --- | --- | --- |
+| $s(75)=9$ | `Finite.minimumSide_75` | `nine.Certified` or `nineCross.Certified` |
+| $s_3(722)=9$ | `CubePacking.minimumSide_722` | Either side-nine check and the half-strip cover |
+| $s(k^2-6)=k$ for $k\ge9$ | `Finite.minimumSide_six_deletions` | `Uniform` and `FiniteChecks` |
+| $s_3(n)=k$ for $k^3-7\le n\le k^3$, $k\ge9$ | `CubePacking.minimumSide_seven_deletions_interval` | The square family and the half-strip cover |
+| The same cube interval for $k\ge5$ | `CubePacking.minimumSide_seven_deletions_interval_of_five` | The preceding inputs and `GridPlanes.CoversFiveToEight` |
 
 ## Following the two cube transfers
 

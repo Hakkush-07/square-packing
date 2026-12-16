@@ -31,7 +31,9 @@ Any packing of more than 16 cubes contains a packing of 16, and the grid attains
 | $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $k^3-7\le n\le k^3$, integers $k\ge10$ | $s_3(n)=k$ | [Seven deletions from a cubic grid](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid), [interval in Lean](../SquarePacking/CubePacking/SevenDeletions.lean) |
+| $k^3-7\le n\le k^3$, integers $k\ge9$ | $s_3(n)=k$ | [Seven deletions from a cubic grid](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid), [interval in Lean](../SquarePacking/CubePacking/SevenDeletions.lean) |
+
+The last row begins at $722\le n\le729$ for side nine. Together with the [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8, it gives $s_3(k^3-7)=k$ for every integer $k\ge5$.
 
 The thresholds above are the endpoints proved by these arguments. They need not be the first counts that force each side. The [planar transfer](cubic-asymptotics.md#what-the-transfer-gives-at-side-three) gives a different way to obtain exact sides from square packings. The [side-four point construction](unavoidable-sets.md#between-52-and-59-marks-at-side-four) is a separate working argument.
 

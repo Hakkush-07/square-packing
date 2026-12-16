@@ -15,6 +15,12 @@ section SixDeletions
 
 open Finite.SixDeletions MeasureTheory
 
+example {value : Point → ℝ} {q r : UnitSquare}
+    (hq : Finite.Selector.matchesProjections value q)
+    (hr : Finite.Selector.matchesProjections value r) :
+    ¬Disjoint q.closedTile r.closedTile :=
+  Finite.Selector.intersects_of_projections hq hr
+
 example {r : ProbeRow} (hr : r ∈ probes) {ν μ : Measure Point}
     [IsFiniteMeasure ν] [IsFiniteMeasure μ] (test : r.Test ν) (h : ν ≤ μ)
     (cover : ∀ q : UnitSquare, q.closedTile ⊆ rect r.side r.side → 1 ≤ μ.real q.closedTile) :
@@ -41,19 +47,33 @@ example (h : Uniform) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b)
 example (h : Uniform) {k : ℕ} (hk : 14 ≤ k) : minimumSide (k ^ 2 - 6) = k :=
   Finite.minimumSide_six_deletions_of_fourteen h hk
 
-example (h : Uniform) (small : FiniteChecks) {k : ℕ} (hk : 10 ≤ k) :
+example (h : nine.Certified ∨ nineCross.Certified) : minimumSide 75 = 9 :=
+  Finite.minimumSide_75 h
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (h : nine.Certified ∨ nineCross.Certified) :
+    CubePacking.minimumSide 722 = 9 :=
+  CubePacking.minimumSide_722 half h
+
+example (h : Uniform) (small : FiniteChecks) {k : ℕ} (hk : 9 ≤ k) :
     minimumSide (k ^ 2 - 6) = k ∧ 7 ≤ packingDeficiency k :=
   ⟨Finite.minimumSide_six_deletions h small hk, Finite.seven_le_packingDeficiency h small hk⟩
 
 example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
-    (small : FiniteChecks) {k : ℕ} (hk : 10 ≤ k) : CubePacking.minimumSide (k ^ 3 - 7) = k :=
+    (small : FiniteChecks) {k : ℕ} (hk : 9 ≤ k) : CubePacking.minimumSide (k ^ 3 - 7) = k :=
   CubePacking.minimumSide_seven_deletions half h small hk
 
 example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
-    (small : FiniteChecks) {k n : ℕ} (hk : 10 ≤ k) (lo : k ^ 3 - 7 ≤ n) (hi : n ≤ k ^ 3) :
+    (small : FiniteChecks) {k n : ℕ} (hk : 9 ≤ k) (lo : k ^ 3 - 7 ≤ n) (hi : n ≤ k ^ 3) :
     CubePacking.minimumSide n = k ∧ 8 ≤ CubePacking.packingDeficiency k :=
   ⟨CubePacking.minimumSide_seven_deletions_interval half h small hk lo hi,
     CubePacking.eight_le_packingDeficiency half h small hk⟩
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
+    (small : FiniteChecks) (planes : CubePacking.GridPlanes.CoversFiveToEight)
+    {k n : ℕ} (hk : 5 ≤ k) (lo : k ^ 3 - 7 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide n = k ∧ 8 ≤ CubePacking.packingDeficiency k :=
+  ⟨CubePacking.minimumSide_seven_deletions_interval_of_five half h small planes hk lo hi,
+    CubePacking.eight_le_packingDeficiency_of_five half h small planes hk⟩
 
 end SixDeletions
 

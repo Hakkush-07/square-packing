@@ -33,7 +33,7 @@ The sharp orders for waste and extra tiles use the upper constructions of Bui or
 | [Beating the grid](#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
 | [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $s(93)>9.9$, giving $W(9.9)\ge6.01$. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
-| [Six deletions](#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge10$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
+| [Six deletions](#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge9$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
 | [One deletion](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for every integer $k\ge2$. |
 | Nonsquare counts | $s(N)\ge\tfrac12+\sqrt{N-\lfloor\sqrt N\rfloor+\tfrac14}>\sqrt N$ for nonsquare integers $N\ge8$. |
 | Shrinking both sides | For $a\ge2$, $b\ge3$, a packing in width $<a$ and height $<b$ has $N<a(b-1)+\lceil a\rceil-1$. If $a,b\ge3$ the bound with $a,b$ interchanged also applies. |
@@ -121,7 +121,7 @@ The argument balances the ends of two tilted strips by lifting them symmetricall
 ## Six deletions from a square grid
 
 ```math
-s(k^2-6)=k,\qquad c^\ast(k)\ge6,\qquad D(k)\ge7\quad(k\ge10).
+s(k^2-6)=k,\qquad c^\ast(k)\ge6,\qquad D(k)\ge7\quad(k\ge9).
 ```
 
 Remove six squares, then let every remaining tile move and rotate. The packing still needs the original side length. The computer-assisted proof shows that at least seven deletions are necessary. It leaves open whether seven suffice at a given side.
@@ -130,7 +130,9 @@ Remove six squares, then let every remaining tile move and rotate. The packing s
 
 [Vachharajani](https://github.com/jlevy/squares/issues/1261) proved $s(190)=14$ and proposed extending the periodic walls. [De Winter](https://github.com/jlevy/squares/issues/1290) established the square cases from 10 to 31. The new argument removes exactly $0.000000582$ from each period of the wall, bringing its cost down to $5.8$, the least possible with the area patch starting at that depth. The saving then stays constant for rectangles of any aspect ratio. De Winter’s certificates supply sides 10–13.
 
-The paper also shows why retaining specified corner weights cannot settle the cases $6\le k\le9$ by adding more nonnegative mass. Those tests concern the measure alone. The [six-face transfer](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) gives $s_3(k^3-7)=k$ for $k\ge10$.
+**Side nine.** The first case is $s(75)=9$. Keeping the original corner weights through depth four would force any covering measure to cost at least $75.070849948$. The [side-nine certificate](../verification/external/six-deletions/README.md#side-nine) instead reoptimizes the entire board and combines line masses with directional selectors. Each selector pays a family of pairwise intersecting squares. Once the closed tiles are disjoint it can pay at most once. The two geometric checks use different thresholds. Even at the lower one, 75 tiles require $74\,812\,500\,000$ units of charge, more than the available $74\,804\,053\,508$.
+
+The corner obstructions also apply at sides 6–8, where this argument leaves the packing questions open. The [six-face transfer](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) gives $s_3(k^3-7)=k$ for $k\ge9$.
 
 [Paper](../papers/six-deletions-from-a-square-grid.pdf) · [LaTeX source](../papers/six-deletions-from-a-square-grid.tex) · [Lean theorems](../SquarePacking/Finite/SixDeletions.lean) · [Verification](../docs/verification.md#six-deletions)
 
@@ -146,7 +148,7 @@ On the right-hand interval $P(x)=k^2$. The theorem leaves open whether the grid 
 
 For each $k=6,7,8,9$ it suffices to consider $k^2<n\le(k+1)^2-5$. The last count requires side at least $k+1$. At each earlier count a lower bound $L_n$ for $s(n)$ gives $L_n^2-n>5$. The closest case is $n=65$, where $8.366602^2-65=5.000029026404$.
 
-The Lean grid theorems take `GridCertificates` for the twelve locally checked measures and `CitedBounds` for the other 32 endpoints. The latter come from the [12 December survey](../verification/external/square-packing/PROVENANCE.md). At $n=94$ the grid proof uses $s(94)\ge9.97225$. The independent [six-deletion proof](#six-deletions-from-a-square-grid) now gives $s(94)=10$. [Grid inputs](../SquarePacking/Finite/Endpoints.lean#L50) · [Cited bounds and attribution](../verification/external/square-packing/data/survey.csv) · [Squares Project](https://squaremath.org/frontier.html)
+The Lean grid theorems take `GridCertificates` for the twelve locally checked measures and `CitedBounds` for the other 32 endpoints. The latter come from the [12 December survey](../verification/external/square-packing/PROVENANCE.md). The grid proof retains the survey bounds $s(75)\ge8.953065$ and $s(94)\ge9.97225$. The separate [six-deletion proof](#six-deletions-from-a-square-grid) gives $s(75)=9$ and $s(94)=10$. [Grid inputs](../SquarePacking/Finite/Endpoints.lean#L50) · [Cited bounds and attribution](../verification/external/square-packing/data/survey.csv) · [Squares Project](https://squaremath.org/frontier.html)
 
 ### Fifteen strict side bounds
 

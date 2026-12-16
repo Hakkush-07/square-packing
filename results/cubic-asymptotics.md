@@ -137,13 +137,17 @@ The Lean proof uses the half-strip cover. Applications also need the correspondi
 
 ### Seven deletions from a cubic grid
 
-Apply the transfer with $j=6$ to the [six-deletion square bound](square-packing.md#six-deletions-from-a-square-grid). For every integer $k\ge10$,
+For every integer $k\ge5$, seven deletions still leave enough unit cubes to require the original side length.
 
 ```math
 s_3(k^3-7)=k,\qquad c_3^\ast(k)\ge7,\qquad D_3(k)\ge8.
 ```
 
-In particular, 993 unit cubes still require side 10. The [Lean deduction](../SquarePacking/CubePacking/SevenDeletions.lean) takes the planar inputs and the half-strip cover. [Planar paper](../papers/six-deletions-from-a-square-grid.pdf) · [Reproduce both checks](../docs/verification.md#six-deletions)
+For **$k\ge9$** apply the transfer with $j=6$ to the [six-deletion square bound](square-packing.md#six-deletions-from-a-square-grid). In particular $s(75)=9$ gives $s_3(722)=9$. This endpoint needs only the side-nine certificate and the half-strip cover.
+
+For **$5\le k\le8$** the [weighted-plane proof](finite-cube-packing.md#weighted-parallel-planes) gives the same conclusion. Its first counts are $118,209,335,504$, respectively. Each is at most $k^3-7$. At side four this method starts at 58, one cube above the required 57.
+
+Monotonicity and the full grid now give $s_3(n)=k$ for $k^3-7\le n\le k^3$ throughout the combined range. [Lean proof](../SquarePacking/CubePacking/SevenDeletions.lean) · [Planar paper](../papers/six-deletions-from-a-square-grid.pdf) · [Square and half-strip checks](../docs/verification.md#six-deletions) · [Weighted-plane checks](../docs/verification.md#weighted-planes)
 
 ### How the six faces enter the proof
 
