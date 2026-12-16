@@ -42,7 +42,8 @@ theorem offset_lt {q : UnitSquare} {p : Point} (hp : p ∈ q.closedTile) :
   obtain ⟨hx, hy⟩ := offset_le_half_diagonal hp
   exact ⟨hx.trans_lt bound, hy.trans_lt bound⟩
 
-private theorem mem_of_sq_le {q : UnitSquare} {p : Point}
+/-- The closed disk of radius one half is contained at every orientation. -/
+theorem mem_of_sq_le {q : UnitSquare} {p : Point}
     (hp : (p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2 ≤ 1 / 4) :
     p ∈ q.closedTile := by
   rw [← rotation_sq] at hp

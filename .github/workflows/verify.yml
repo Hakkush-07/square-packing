@@ -24,6 +24,16 @@ jobs:
       - name: Reproduce the square and rectangle measures
         run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
 
+  six-deletions:
+    name: Six deletions (finite boards and uniform rectangles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/six-deletions
+      - name: Replay the finite boards, periodic wall, corners and obstructions
+        run: python3 -IBu verification/external/six-deletions/all.py
+
   weighted-planes:
     name: Weighted planes (external C++ check)
     runs-on: ubuntu-latest
@@ -96,6 +106,12 @@ jobs:
         run: |
           dir=verification/external/square-packing
           python3 "$dir/verify.py" inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare the six-deletion budgets and thresholds with Lean
+        shell: bash
+        run: |
+          dir=verification/external/six-deletions
+          python3 -IBu "$dir/all.py" --inputs | diff -u "$dir/inputs.txt" -
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean

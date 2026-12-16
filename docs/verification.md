@@ -9,6 +9,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Lower bound with exponent $3/5$ | The matching upper bound comes from the constructions cited in the paper. |
 | [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | The $k^{-2/5}$ first-tile lower bound, the uniform lower bound for $1\le m\le k$, and the exact grid plateau, all for independently rotated tiles | Lean also derives the matching upper bound from the $O(x^{3/5})$ waste estimate supplied by the cited planar constructions. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
 | [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and the signed wall-shift estimate for the fine field | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles) supply budgets and local coverage. |
+| [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, selector counting, wall budget, cap geometry, area measures, local reduction and the square and cubic deductions | [Finite boards, wall and corner checks](#six-deletions) with the paper’s array comparisons. The cube result adds the half-strip check. |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Row selection, local obstruction with layers and endpoint rigidity on the selected tiles | No computation. The [paper](../papers/thirteen-squares-that-prevent-compression.pdf) also gives the construction, sliding and exceptional motion. |
 | [Two-face transfer](../SquarePacking/CubePacking/Transfer.lean) | The orientation check implies the finite deletion bound and the real-side waste comparison. The cap estimate is analytic. | [Exact integer check](../verification/external/two-face/README.md) |
@@ -108,6 +109,24 @@ lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
 ```
 
 CI runs the geometric replays with local witness data and compares all 47 rows in a separate job. The grid deduction uses 12 local measures and 32 lower bounds from the survey. The other three boards supply the $k+7/16$ bound at $n=104$ and half-integer exclusions at $n=105,127$. The `inputs` and `all` commands read the survey. [Grid deduction](../SquarePacking/Finite/Grid.lean) · [Survey bounds and their sources](../verification/external/square-packing/data/survey.csv)
+
+### Six deletions
+
+Use Python 3.10+ and a C++17 compiler supporting signed `__int128` and the undefined-behavior sanitizer. From the repository root run
+
+```sh
+set -o pipefail
+dir=verification/external/six-deletions
+python3 -IBu "$dir/all.py"
+lake build SquarePacking.CubePacking.SevenDeletions
+python3 -IBu "$dir/all.py" --inputs | diff -u "$dir/inputs.txt" -
+lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+lake exe checkSixFace
+```
+
+The [full replay](../verification/external/six-deletions/README.md) checks both tilt ranges, the axis cases, the earlier finite certificates and four obstructions to retaining specified corner weights. The [Lean export](../verification/external/six-deletions/Export.lean) independently decodes the seeds and tests the finite sums. The two comparisons check the numerical data shared with Lean. The last command supplies the half-strip input for the cube corollary.
+
+The [Lean reduction](../SquarePacking/Finite/SixDeletions/Coverage.lean) uses the [paper’s](../papers/six-deletions-from-a-square-grid.pdf) comparison of the line arrays with the reference corner and wall. Lean proves the cap estimate and constructs the area measures. The line-array interpretation, the comparison and the correctness of the external interpolation checks remain outside Lean. At sides 6–9 the [extension bound](../SquarePacking/Finite/SixDeletions/Obstruction.lean) takes the separated probes and their one-sided deficit limits as inputs. It makes no assertion about packing feasibility.
 
 ### Finite transfers from the plane
 

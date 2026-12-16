@@ -1,5 +1,60 @@
 import SquarePacking
 
+/-- info: 'SquarePacking.Finite.SixDeletions.extension_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SixDeletions.extension_cost
+
+/-- info: 'SquarePacking.Finite.SixDeletions.cap_area_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SixDeletions.cap_area_le
+
+/-- info: 'SquarePacking.Finite.SixDeletions.wall_budget_lower_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SixDeletions.wall_budget_lower_bound
+
+/-- info: 'SquarePacking.Finite.SixDeletions.covering_measure' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SixDeletions.covering_measure
+
+/-- info: 'SquarePacking.Finite.packingNumber_rectangle_six_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.packingNumber_rectangle_six_deletions
+
+/-- info: 'SquarePacking.Finite.minimumSide_six_deletions_of_fourteen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_six_deletions_of_fourteen
+
+/-- info: 'SquarePacking.Finite.minimumSide_six_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_six_deletions
+
+/-- info: 'SquarePacking.Finite.seven_le_packingDeficiency' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.seven_le_packingDeficiency
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_seven_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_seven_deletions
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_seven_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_seven_deletions_interval
+
+/-- info: 'SquarePacking.CubePacking.eight_le_packingDeficiency' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eight_le_packingDeficiency
+
 /-- info: 'SquarePacking.exists_phase_edge_flux_bound' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -18,6 +18,7 @@ lake exe checkSixFace
 | What is the sharp half-integer minimum? | [Half-integers](../SquarePacking/Finite/HalfIntegers.lean) | [Measure bound](../SquarePacking/Finite/Measure.lean), [periodic regions](../SquarePacking/Finite/Periodic.lean), [rectangles](../SquarePacking/Finite/Rectangles.lean) and [enlargement](../SquarePacking/Finite/Envelope.lean) |
 | When does beating the grid cost more than five? | [Grid](../SquarePacking/Finite/Grid.lean) | [Local certificates and cited bounds](../SquarePacking/Finite/Endpoints.lean) |
 | Which tiles prevent local compression? | [Göbel packings](../SquarePacking/Finite/Goebel.lean) | [Diagonal chords](../SquarePacking/Finite/Goebel/Segment.lean) and [staircase rows](../SquarePacking/Finite/Goebel/Elbow.lean) |
+| Can six deletions suffice? | [SixDeletions](../SquarePacking/Finite/SixDeletions.lean) | [Closed-tile counting](../SquarePacking/Finite/StrictCover.lean), [uniform rectangle proof](../SquarePacking/Finite/SixDeletions/) and [seven cubic deletions](../SquarePacking/CubePacking/SevenDeletions.lean) |
 | When can a square grid shrink? | [Deficiency](../SquarePacking/Deficiency.lean) | [Compression](../SquarePacking/Deficiency/Compression.lean) and [chord counting](../SquarePacking/Deficiency/ChordCounting.lean). |
 | What does the strip measure imply? | [StripMeasure](../SquarePacking/StripMeasure.lean) | A separate [planar measure argument](../SquarePacking/StripMeasure/). |
 | Which cube counts force a given side? | [CubePacking.Finite](../SquarePacking/CubePacking/Finite.lean) | [Common geometry](../SquarePacking/CubePacking/Geometry/), [side-three estimates](../SquarePacking/CubePacking/SideThree/), [weighted planes](../SquarePacking/CubePacking/GridCover.lean) and [square-containing sections](../SquarePacking/CubePacking/SquareSections.lean). Each side-three count has its own [build target](verification.md#checking-a-side-three-result-on-its-own). |
@@ -29,9 +30,11 @@ lake exe checkSixFace
 
 ## Checking the finite square results
 
-`lake build SquarePacking.Finite` builds the [three branches](../SquarePacking/Finite.lean) together. For a smaller build choose `SquarePacking.Finite.Goebel`, `SquarePacking.Finite.Grid` or `SquarePacking.Finite.HalfIntegers`. The Göbel proof uses only the geometric hypotheses on the selected tiles. The half-integer theorem takes six board certificates and one periodic density hypothesis.
+`lake build SquarePacking.Finite` builds the [four branches](../SquarePacking/Finite.lean) together. For a smaller build choose `SquarePacking.Finite.Goebel`, `SquarePacking.Finite.Grid`, `SquarePacking.Finite.HalfIntegers` or `SquarePacking.Finite.SixDeletions`. The Göbel proof uses only the geometric hypotheses on the selected tiles. The half-integer theorem takes six board certificates and one periodic density hypothesis.
 
 The grid theorems take `GridCertificates` for twelve local boards and `CitedBounds` for 32 survey inequalities. Callers with the full fifteen-board `Certificates` can pass it directly. Lean applies `Certificates.grid` to select the twelve boards. [Grid certificates](../SquarePacking/Finite/Endpoints.lean#L50) · [Verification guide](verification.md#finite-squares-and-half-integer-rectangles)
+
+For six deletions, [`Uniform`](../SquarePacking/Finite/SixDeletions/Coverage.lean) packages the local checks, the finite array sums and the comparison with the two reference measures. It suffices on its own for every integer rectangle with both sides at least 14. [`FiniteChecks`](../SquarePacking/Finite/SixDeletions.lean) supplies four further square sides. The [seven-deletion corollary](../SquarePacking/CubePacking/SevenDeletions.lean) adds the half-strip certificate in a separate module so that the original six-face argument remains independent of the planar construction.
 
 ## Following the two cube transfers
 

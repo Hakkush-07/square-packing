@@ -135,6 +135,16 @@ s_2(k^2-j)=k\quad\Longrightarrow\quad s_3(k^3-j-1)=k.
 
 The Lean proof uses the half-strip cover. Applications also need the corresponding planar equality. [Strict improvement](../SquarePacking/CubePacking/SixFace.lean#L70) · [Transfer for any such $j$](../SquarePacking/CubePacking/SixFace.lean#L76) · [Four cubic deletions](../SquarePacking/CubePacking/SixFace.lean#L83)
 
+### Seven deletions from a cubic grid
+
+Apply the transfer with $j=6$ to the [six-deletion square bound](square-packing.md#six-deletions-from-a-square-grid). For every integer $k\ge10$,
+
+```math
+s_3(k^3-7)=k,\qquad c_3^\ast(k)\ge7,\qquad D_3(k)\ge8.
+```
+
+In particular, 993 unit cubes still require side 10. The [Lean deduction](../SquarePacking/CubePacking/SevenDeletions.lean) takes the planar inputs and the half-strip cover. [Planar paper](../papers/six-deletions-from-a-square-grid.pdf) · [Reproduce both checks](../docs/verification.md#six-deletions)
+
 ### How the six faces enter the proof
 
 Cut the container with a plane at distance $17/20$ from a wall. Each tile whose section contains a unit square contributes one square to a planar packing on the plane. A local inequality bounds the volume of each tile in the wall layer using its section area and whether it contributes such a square. For layer depths $1/2$ and $17/20$, the [six-face program](../verification/external/six-face/README.md) checks 2,044 and 10,408 terminal boxes, respectively. Lean proves that acceptance implies the wall inequalities in every orientation. [Local inequalities](../SquarePacking/CubePacking/SixFace.lean#L51) · [Geometric tests](../SquarePacking/CubePacking/SixFace/Soundness.lean#L282) · [Half-strip certificate](../verification/external/six-face/half-strip.txt) · [One-plane certificate](../verification/external/six-face/one-plane.txt)

@@ -33,6 +33,7 @@ The sharp orders for waste and extra tiles use the upper constructions of Bui or
 | [Beating the grid](#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
 | [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $s(93)>9.9$, giving $W(9.9)\ge6.01$. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
+| [Six deletions](#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge10$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
 | [One deletion](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for every integer $k\ge2$. |
 | Nonsquare counts | $s(N)\ge\tfrac12+\sqrt{N-\lfloor\sqrt N\rfloor+\tfrac14}>\sqrt N$ for nonsquare integers $N\ge8$. |
 | Shrinking both sides | For $a\ge2$, $b\ge3$, a packing in width $<a$ and height $<b$ has $N<a(b-1)+\lceil a\rceil-1$. If $a,b\ge3$ the bound with $a,b$ interchanged also applies. |
@@ -117,6 +118,22 @@ The argument balances the ends of two tilted strips by lifting them symmetricall
 
 [Paper](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf) · [LaTeX source](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex) · [Lower bound](../SquarePacking/Deficiency.lean#L23) · [Left limit](../SquarePacking/Deficiency.lean#L32) · [Cubic consequences](cubic-asymptotics.md)
 
+## Six deletions from a square grid
+
+```math
+s(k^2-6)=k,\qquad c^\ast(k)\ge6,\qquad D(k)\ge7\quad(k\ge10).
+```
+
+Remove six squares, then let every remaining tile move and rotate. The packing still needs the original side length. The computer-assisted proof shows that at least seven deletions are necessary. It leaves open whether seven suffice at a given side.
+
+**The rectangle bound.** For integers $a,b\ge14$ a covering measure on $[0,a]\times[0,b]$ has mass $ab-6.258339660$ and gives every contained closed unit square mass at least one. If both dimensions shrink strictly, the tile centers can be dilated by a common factor above one. The resulting closed tiles are disjoint, so even line masses count at most once. The rectangle therefore holds at most $ab-7$ squares.
+
+[Vachharajani](https://github.com/jlevy/squares/issues/1261) proved $s(190)=14$ and proposed extending the periodic walls. [De Winter](https://github.com/jlevy/squares/issues/1290) established the square cases from 10 to 31. The new argument removes exactly $0.000000582$ from each period of the wall, bringing its cost down to $5.8$, the least possible with the area patch starting at that depth. The saving then stays constant for rectangles of any aspect ratio. De Winter’s certificates supply sides 10–13.
+
+The paper also shows why retaining specified corner weights cannot settle the cases $6\le k\le9$ by adding more nonnegative mass. Those tests concern the measure alone. The [six-face transfer](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) gives $s_3(k^3-7)=k$ for $k\ge10$.
+
+[Paper](../papers/six-deletions-from-a-square-grid.pdf) · [LaTeX source](../papers/six-deletions-from-a-square-grid.tex) · [Lean theorems](../SquarePacking/Finite/SixDeletions.lean) · [Verification](../docs/verification.md#six-deletions)
+
 ## When can a packing beat the grid?
 
 For $6\le x<10$ put $k=\lfloor x\rfloor$. **Every packing with more than $k^2$ tiles wastes strictly more than five units of area.** Thus
@@ -129,7 +146,7 @@ On the right-hand interval $P(x)=k^2$. The theorem leaves open whether the grid 
 
 For each $k=6,7,8,9$ it suffices to consider $k^2<n\le(k+1)^2-5$. The last count requires side at least $k+1$. At each earlier count a lower bound $L_n$ for $s(n)$ gives $L_n^2-n>5$. The closest case is $n=65$, where $8.366602^2-65=5.000029026404$.
 
-The Lean grid theorems take `GridCertificates` for the twelve locally checked measures and `CitedBounds` for the other 32 endpoints. The latter come from the Squares Project survey. [Grid inputs](../SquarePacking/Finite/Endpoints.lean#L50) · [Cited bounds and attribution](../verification/external/square-packing/data/survey.csv) · [Squares Project](https://squaremath.org/frontier.html)
+The Lean grid theorems take `GridCertificates` for the twelve locally checked measures and `CitedBounds` for the other 32 endpoints. The latter come from the [12 December survey](../verification/external/square-packing/PROVENANCE.md). At $n=94$ the grid proof uses $s(94)\ge9.97225$. The independent [six-deletion proof](#six-deletions-from-a-square-grid) now gives $s(94)=10$. [Grid inputs](../SquarePacking/Finite/Endpoints.lean#L50) · [Cited bounds and attribution](../verification/external/square-packing/data/survey.csv) · [Squares Project](https://squaremath.org/frontier.html)
 
 ### Fifteen strict side bounds
 
@@ -245,6 +262,7 @@ The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external chec
 | Real rectangles and squares, lower bounds only | [uniformWaste_three_fifths](../SquarePacking/WastedSpace.lean#L19) · [halfInteger_three_fifths](../SquarePacking/WastedSpace.lean#L32) · [minimumWaste_fixed_fraction_three_fifths](../SquarePacking/WastedSpace.lean#L65) |
 | Sharp half-integer minimum from six certificates and the periodic field | [Measure bound](../SquarePacking/Finite/Measure.lean#L69) · [Half-integer theorem](../SquarePacking/Finite/HalfIntegers.lean#L35) · [Sharpness](../SquarePacking/Finite/HalfIntegers.lean#L54) |
 | Rectangle waste and enlargement from local field estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain for the fine field](../SquarePacking/Finite/Envelope.lean#L72) |
+| Six deletions with local and finite inputs | [Strict enlargement](../SquarePacking/Finite/StrictCover.lean) · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap estimate](../SquarePacking/Finite/SixDeletions/Cap.lean) · [Measure and inputs](../SquarePacking/Finite/SixDeletions/Coverage.lean) · [Rectangle and square bounds](../SquarePacking/Finite/SixDeletions.lean) · [External checks](../verification/external/six-deletions/README.md) |
 | Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L155) · [Layers](../SquarePacking/Finite/Goebel.lean#L168) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L178) |
 | Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L194) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |

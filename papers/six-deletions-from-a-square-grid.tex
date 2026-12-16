@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Six deletions from a square grid}
+  {A uniform covering measure for integer rectangles and exact square and cubic packing bounds}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\replay}[1]{\href{https://github.com/Hakkush-07/square-packing/tree/main/verification/external/six-deletions}{#1}}
+\newcommand{\jd}[2]{\href{https://github.com/JoostdeWinter/square-packing/tree/9547af042c557afe7f5e7bd24967bef62097a892/lower_bounds_dec16/#1}{#2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Removing six tiles from a $k\times k$ grid never permits a smaller square when $k\ge10$, even if the remaining tiles may rotate independently. We construct a covering measure of mass $ab-6.258339660$ on every integer rectangle with sides at least 14. Six local changes reduce the cost of a periodic wall to its sharp budget. This makes the saving independent of both side lengths. The computer-assisted proof uses a single corner and one period of the wall, together with earlier certificates for the four smaller square boards.
+\end{abstract}
+
+\section{The packing bounds}
+Let $s(n)$ be the least side of a square containing $n$ unit squares. Tiles may rotate independently and touch along their boundaries. On a bounded board a \emph{covering measure} is a finite nonnegative Borel measure giving every contained closed unit square mass at least one.
+
+\begin{theorem}[Computer-assisted]\label{thm:rect}
+For integers $a,b\ge14$ there is a covering measure on $[0,a]\times[0,b]$ of mass exactly
+\[
+ \boxed{ab-6.258339660.}
+\]
+Consequently, a rectangle of width strictly below $a$ and height strictly below $b$ contains at most $ab-7$ unit squares.
+\end{theorem}
+
+\begin{corollary}\label{cor:grid}
+For every integer $k\ge10$,
+\[
+ \boxed{s(k^2-6)=k \qquad\text{and}\qquad s_3(k^3-7)=k,}
+\]
+where $s_3$ denotes the corresponding minimum side for unit cubes.
+\end{corollary}
+
+\begin{proof}[Deduction from the measure]
+When both dimensions are strictly smaller, dilate the packing by a common factor larger than one that keeps it inside the rectangle. Replace each enlarged tile by its concentric closed unit square of the same orientation. These squares lie in disjoint open interiors, so even mass on a shared line counts only once. Their number is at most $\lfloor ab-6.258339660\rfloor$.
+
+Take $a=b=k$ for $k\ge14$ and use de Winter's finite certificates \cite{winter} for $10\le k\le13$. The ordinary grid with six vacancies supplies the matching upper bound. The six-face transfer \cite{cube} takes $s(k^2-j)=k$ to $s_3(k^3-j-1)=k$ for $2\le j\le k^2$. Apply it with $j=6$.
+\end{proof}
+
+\paragraph{From finite to uniform.}
+Vachharajani \cite{vach} proved $s(190)=14$ and proposed extending the periodic part of the measure. De Winter \cite{winter} obtained the six-deletion equality for $10\le k\le31$. The wall in these data costs $5.800000582$ per period. However small the excess over $5.8$, it eventually consumes the saving at the corners. We remove that excess from six short segments per period. The resulting wall has no slack in six limiting placements, which makes arbitrarily small tilts the key difficulty.
+
+\section{Constructing the measure}\label{sec:measure}
+Use integer mass units, with $G=10^9$ representing one unit of mass. A horizontal array entry $(p,j)$ is the integrated mass, distributed uniformly on
+$[j/10,(j+1)/10]\times\{p/10\}$. Its linear density is ten times the entry. All indices start at zero.
+
+\paragraph{Reference data.}
+Let $A$ be the $141\times140$ horizontal array obtained from the 4,549 seeds of Vachharajani's \file{FundedData.lean}. The three low base-141 digits in order are the line, start and length. The remaining integer is the mass per tenth. Add the distinct reflections of each seed in the two midlines of the side-14 board, including the seed itself. Let $C$ be the $68\times68$ array in de Winter's \file{refit.txt}. Both files accompany the \replay{verifier}.
+
+\paragraph{Extending the array.}
+Start with the horizontal array $B[p,j]=A[r_b(p),c_a(j)]$, where
+\[
+ r_b(p)=
+ \begin{cases}p&p\le60,\\p-10b+140&p\ge10b-60,\\70+(p\bmod 10)&\text{otherwise},\end{cases}
+\quad
+ c_a(j)=
+ \begin{cases}j&j<60,\\j-10a+140&j\ge10a-60,\\70+(j\bmod 10)&\text{otherwise}.\end{cases}
+\]
+Replace the lower-left $68\times68$ block by $C$ and do the same by reflection in all corners. The blocks are disjoint. A checked property used below is that this replacement can only increase an entry whenever either local index is at least 60.
+
+\paragraph{Correction.}
+For each integer $7\le u\le b-7$, on line $p=10u$ subtract $d_\ell$ from the entries $j=5+10\ell$ and $10a-1-j$, for $0\le\ell\le5$, where
+\[
+ (d_0,d_1,d_2,d_3,d_4,d_5)=(101,101,109,105,92,74),\quad \sum d_\ell=582 .
+\]
+All resulting entries are nonnegative. Add the vertical array obtained by exchanging $a,b$ and transposing the construction. Finally add area density $G$ on the rectangle inset $5.8$ from all four walls and density $32\,000$ on each of the four corner squares of side $7.6$. Overlapping contributions add.
+
+\paragraph{The exact budget.}
+Before correction the horizontal mass at $(15,15)$ is $103\,587\,135\,858$. The increments in $a,b$ are $4\,263\,215\,232$ and $7\,336\,785\,932$. To see why the increments stay constant, group rows and columns by their source indices. The rows consist of $0,\ldots,60$ and $71,\ldots,140$ together with $b-13$ copies of $70,\ldots,79$. The columns consist of $0,\ldots,59$ and $80,\ldots,139$ together with $a-12$ copies of $70,\ldots,79$. The repeated $10\times10$ intersection is zero. The fixed part costs $76\,183\,619\,966$ and each corner replacement saves $14\,925\,417$. There are $a-13$ and $b-13$ corrected line positions. Hence the total line mass is
+\[
+ 207\,174\,271\,716+11\,600\,001\,164(a+b-30)-1\,164(a+b-26).
+\]
+Adding $G(a-11.6)(b-11.6)+4\cdot32\,000\cdot7.6^2$ gives $Gab-6\,258\,339\,660$.
+
+\paragraph{Why the coefficient vanishes.}
+Each additional unit of side length costs $11.600001164$ in line mass before the correction. The two facing walls refund $2\cdot0.000000582$. Their net charge of $11.6$ is precisely the width missing from the inset rectangle. This cancellation is an identity in $a,b$, so it applies even at arbitrarily large aspect ratios.
+
+\section{Reducing coverage to two local checks}\label{sec:local}
+Reflect the tile into the lower-left quarter. Its center is $(x,y)$ and each coordinate half-span is at most $1/\sqrt2<0.75$. For an angle with $t=|\tan\theta|\le1$ put $s=\sqrt{1+t^2}$ and $R=(1+t)/(2s)$, the actual half-span.
+
+\paragraph{The corner.}
+Suppose $x,y\le6.8$. Before the six corrections per wall, the lines and inset patch visible to the tile dominate the corresponding refitted side-15 data. In fact all coordinates are below $7.55$, so the far walls are more than six units away. An opposite refit can enter for side 14, but only through local indices at least 60, where it adds nonnegative mass. The opposite edges of the patch cannot enter.
+
+For this reference board the axis check and the unmodified \file{refit.cpp} prove a charge of at least $999\,970\,000$ for all such centers. Transposition on the reference board permits either angle sign. At most one corrected integer line in each direction can be seen, namely the line at 7. Each loses at most 582 in this region. The entire tile lies inside the lower-left supplement. Hence it receives at least
+\[
+ 999\,970\,000-2\cdot582+32\,000>G .
+\]
+
+\paragraph{The wall.}
+Otherwise exchange coordinates and side lengths if necessary so $x>6.8$. The tile projects strictly inside $(6,a-6)$ horizontally. Every visible corner adjustment there is nonnegative. Use the following infinite periodic wall throughout the region $y\le6.8$, and the patch alone for $y>6.8$.
+
+Put $P=5.8$. The wall in $y\ge0$ has density $G$ above $P$. Along its first six units use
+\[
+ H_{pj}=A[p,70+j],\qquad
+ V_{pj}=A[70+j,p]-\mathbf1_{\{j=0\}}\sum_{\ell=0}^5d_\ell\mathbf1_{\{p=5+10\ell\}},
+\]
+for $0\le j<10$, with horizontal lines at $p/10$ and vertical intervals beginning at depth $p/10$. The index $j$ is the horizontal phase modulo ten, for interval starts in $H$ and lines in $V$. Repeat with period one. The nonzero depths satisfy $p\le58$ in $H$ and $p<58$ in $V$. This wall has line mass exactly $5.8G$ per period, and is dominated by the board in the region seen by the tile. Its reflection symmetry about integer abscissas and its periodicity reduce the check to $7\le x\le8$ and $0\le t\le1$ with positive angle sign.
+
+\paragraph{The cap estimate.}
+If $y-R\ge P-1/40$, the area below $P$ is at most $1/40$ times the chord length at $P$. Indeed, the center is above $P$. Reflect each lower chord about the center. By convexity, interpolating its left and right endpoints with those of its reflected chord gives an interval of the same length at every intermediate height. Thus the chord at $P$ is at least as long as each chord below it. Line 58 has density at least $26\,721\,540>G/40$ everywhere. This covers every $y\ge6.5$, since $R\le1/\sqrt2$. The inscribed disk forces $y\ge0.5$, so only $0.5\le y\le6.5$ needs a computational check.
+
+\begin{center}
+\begin{tikzpicture}[scale=.215]
+\fill[flowgreen!15] (0,0) rectangle (26,18);
+\fill[ink!12] (6.8,6.8) rectangle (19.2,11.2);
+\foreach \x in {0,19.2}{\foreach \y in {0,11.2}{
+\fill[gaporange!16] (\x,\y) rectangle ++(6.8,6.8);}}
+\draw[thick,ink] (0,0) rectangle (26,18);
+\draw[ink,dashed] (5.8,5.8) rectangle (20.2,12.2);
+\node[ink,font=\small\sffamily] at (13,9) {patch};
+\node[gaporange,font=\small\sffamily] at (3.4,3.4) {corner};
+\node[flowgreen,font=\small\sffamily] at (13,3) {wall};
+\end{tikzpicture}\qquad
+\begin{minipage}[b]{.48\linewidth}
+\small The colors classify \emph{centers} on a $26\times18$ example. A corner center lies within 6.8 of two adjacent walls. The dashed boundary marks the area patch, which starts at depth 5.8. The pale green regions all use one periodic check, after exchanging the coordinates or reflecting the board if necessary.\par\vspace{6pt}
+\end{minipage}
+\end{center}
+
+\section{A finite check of the continuous wall}\label{sec:wall}
+\paragraph{Parallel tiles.}
+Let $h_i=\sum_jH_{ij}$ and $v_i=\sum_jV_{ij}$, setting missing rows to zero. If the tile bottom lies in $[i/10,(i+1)/10]$, retain the ten horizontal lines common to the interval. Each has length one inside the tile, hence carries its period mass. Every vertical phase occurs at least once. At the two endpoints $u=0,1$ the resulting bounds are
+\[
+ \sum_{p=i+1}^{i+10}h_p+\sum_{p=i+u}^{i+u+9}v_p+
+ \tfrac G{10}\min\{10,\max(0,i+u+10-58)\}.
+\]
+Between endpoints this estimate is affine. The minimum over $0\le i<60$ is $G$.
+For $u=0$ and $i=0,10,\ldots,50$ the unmodified surpluses are exactly the six corrections in Section~\ref{sec:measure}. This explains their sizes. The next lemma shows why the lack of slack is unavoidable.
+
+\begin{lemma}[Sharp wall budget]
+Suppose a measure giving every closed unit square in the upper half-plane mass at least one is the sum of unit area density above depth $5.8$ and a nonnegative, horizontally one-periodic measure $\nu$ of finite mass $M$ per period. Then $M\ge5.8$. At equality, each tile in the stack below has limiting charge one as the gaps decrease to zero.
+\end{lemma}
+\begin{proof}
+Choose a horizontal interval $[x,x+1]$ whose two endpoint verticals have zero $\nu$-mass. Only countably many phases are excluded. In this column place six closed unit squares with bottoms $j+(j+1)\delta$ for $0\le j\le5$ and $0<\delta<1/100$. They are disjoint. Only the top square meets the area patch, in area $0.2+6\delta$. Hence
+\[
+  6\le\sum_{j=0}^5 \mu(Q_j)\le M+0.2+6\delta,
+\]
+where $\mu$ is the full wall measure. Let $\delta\downarrow0$. At equality the sum of the six nonnegative surpluses is at most $6\delta$, proving the assertion for each tile.
+\end{proof}
+
+\paragraph{Tilted tiles.}
+For $t>0$, on a horizontal line of height $h$ put $d=h-y$ and
+\[
+ U(d)=\min\{s/2-dt,\ (s/2+d)/t\}.
+\]
+The two coordinate inequalities of the rotated square give chord endpoints $x-U(-d)$ and $x+U(d)$. For a segment $[l,r]$ its signed overlap
+\[
+ \min(r,x+U(d))-\max(l,x-U(-d))
+\]
+is a concave function of the center at fixed $t$ and is a lower bound even if negative. For vertical lines exchange the two coordinates and reverse the signs of $d$ in the two endpoint formulas. Each line is split into constant-density segments with nonnegative weights. The program checks their sum against each original entry.
+
+\paragraph{Interpolation rule.}
+Consider a tilt interval and two moving center intervals, with endpoints given by functions of $t$. At each of the four center corners, bound the signed overlap below by interpolation between two endpoint numbers in $t$. This is valid when the expressions inside each minimum have affine lower bounds, with corresponding upper bounds inside the maximum. At a fixed tilt, concavity extends the result from the corners to the entire rectangle. Thus one may add the eight numbers componentwise over any \emph{common} subset of terms. The omitted true masses are nonnegative. If all eight totals are at least the target, every pose passes. The same argument works on two triangles separated by either diagonal, using three center vertices and a separate subset on each triangle.
+
+\paragraph{Slopes from $1/512$ to 1.}
+The \file{large.py} adapter specializes de Winter's \file{check.cpp} to the wall, uses the cap lemma and refines the starting intervals. For an affine ordinate $q+vt$ the first cut has second derivative at most $1/2+2v$. Subtracting $\max(0,1/2+2v)$ times the squared interval length divided by eight from its secant gives a lower bound. For the second cut use a tangent to $1/t$ for a positive coefficient, its secant for a negative one, and a secant for the concave term $t/(2(1+s))$. The one-wall area rule and directed rounding are detailed in de Winter's \jd{analytical/eighteen/proof.md}{interpolation proof}, included with the checker.
+
+The side-15 corner uses $63^2\cdot5=19\,845$ starting boxes. The modified wall uses $10\cdot60$ center cells. Above the small-slope cutoff the five tilt intervals have endpoints $1/512,1/16,1/8,1/4,1/2,1$.
+
+\section{Passing through arbitrarily small slopes}
+Let $N=512$ and $0<t\le1/N$. The new checker \file{small.cpp} fits affine lower bounds in $t$ to center endpoints of the form $q+vt+wt^2$. The endpoint at zero is a formal interpolation value. The true axis case was checked separately.
+
+\paragraph{Center subdivision.}
+Within each tenth, use the left end with $v=0,0.1,\ldots,0.5$ followed by the right end with $v=-0.5,-0.4,\ldots,0$. At each slope use $w=-1,0,1$, retaining points in that tenth. At the bottom wall, begin instead at $1/2+t/2-0.251t^2\le R$, from $(1+t^2)^{-1/2}\ge1-t^2/2$. The program checks the ordering of adjacent endpoints, also after bisection. At these slopes a center with base ordinate at least $6.3$ satisfies the cap estimate.
+
+\paragraph{Two cuts.}
+Write $S=0.249999$. Then $s/2\ge 1/2+St^2$ by squaring. With $y=q+vt+wt^2$ the first cut is bounded below by
+\[
+ \tfrac12+(q-h)t+\min\{0,S+v+\min(0,w)/N\}\,t/N.
+\]
+For the second cut use only lines for which $z=1/2+h-q\ge0$ at both endpoints, and likewise for the opposite cut. Then
+\[
+ (s/2+h-y)/t\ \ge\ Nz-v+(S-w)t .
+\]
+All other lines can be discarded. Bound a tangential coordinate below by $q+(v+\min(0,w)/N)t$ and above by the analogue with $\max$. These rules justify the eight numbers in Section~\ref{sec:wall} using only integer divisions rounded outwards.
+
+\paragraph{Area.}
+With $[z]_0^1=\min(1,\max(0,z))$, the patch fraction is
+$\int_{-1/2}^{1/2}[1/2+(y-P)s+ut]_0^1\,du$.
+For the cells where this is used, $y-P\ge-1$. Use the lower ordinate bound, then subtract $t/(2N)$ to allow for $s-1$. When both base ordinates are at most $6.2$ there is no upper clipping, so $ut$ averages to zero. Otherwise replace $ut$ by $-t/2$ and cap at 1. Dropping the lower clipping is safe. The resulting lower bounds interpolate by concavity.
+
+\paragraph{A joint charge on the integer verticals.}
+For the first tenth of center heights one can omit all integer vertical lines and credit them together. Every chord within $D=(1-t)/(2s)$ of $y$ has width $s\ge1$. It hits an integer line. Thus the vertical mass from depths 0 to 1 can be counted once, less possible losses below $y-D$ and above $y+D$. The first loss has length at most $y-1/2+0.501t<0.2$ and uses at most the larger of the first two densities. The second has length at most $1-1/s\le t/(2N)$ since $y\ge R$ and uses the last density below 1. These affine bounds apply on all admissible poses. This step resolves the last boxes near the wall.
+
+\paragraph{Exact arithmetic.}
+Coordinates and densities are stored at scale $G$ and signed charges at scale $G^2$. In a retained cut $0\le z\le1$, and $|v|\le1/2$, $|w|\le1$. Scaled cut values have absolute value below $514G$. Each line piece contributes less than $10^5G^2$ in absolute scaled units, and there are at most $2\cdot151\cdot150$ pieces. These bounds leave room in signed 128-bit arithmetic. The small-slope run starts with $648\,780$ products of center intervals, visits $653\,334$ nodes and ends with no unresolved boxes. Seven nodes use the joint vertical estimate and 39 use triangles.
+
+Together with the axis test, this proves wall coverage for every orientation. The corner check and the reduction in Section~\ref{sec:local} now give Theorem~\ref{thm:rect}.
+
+\section{What fails at the four smaller sides}
+The following obstruction concerns a particular choice of corner. It leaves the four packing questions open here. Fix $k\in\{6,7,8,9\}$. In each corner of the side-$k$ square keep the line measure $C$ of Section~\ref{sec:measure} up to depth $r$ in both coordinates, including the lines exactly at $r$. Let $\nu$ be this prescribed part in ordinary mass units. The four pieces are disjoint.
+
+\begin{proposition}
+Every covering measure $\mu\ge\nu$ costs at least the amount in the last column. In particular, even allowing arbitrary nonnegative additions anywhere cannot give the strict inequality $\mu([0,k]^2)<k^2-6$.
+\end{proposition}
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$k$ & $r$ & Target $k^2-6$ & Prescribed mass & Necessary total\\
+\midrule
+6 & 2.8 & 30 & 25.631372120 & 30.152017938\\
+7 & 3.0 & 43 & 36.014772432 & 43.892902048\\
+8 & 3.9 & 58 & 53.012811736 & 58.019461764\\
+9 & 4.0 & 75 & 64.029993664 & 75.070849948\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Put $m=\lfloor(k-1)/2\rfloor$ and let $\eps>0$ be small. Use the $m$ axis-parallel unit squares with lower-left corners
+\[
+ (i+(i+1)\eps,\ m+(m+1)\eps),\qquad 0\le i<m,
+\]
+and their three quarter-turn images about the board center. For even $k$ also take a square with both lower coordinates $m+(m+1)\eps$. The tiny gaps make the closed squares disjoint. Within an arm the gap is $\eps$. Adjacent arms separate because the first arm begins at height $m+(m+1)\eps$, above the preceding arm's end at $m+m\eps$. Opposite arms separate by at least $k-2m-2m\eps$. The extra square for even $k$ lies between the arm ends in both coordinates.
+
+\smallskip\noindent
+\begin{minipage}[c]{.33\linewidth}
+\centering
+\begin{tikzpicture}[scale=.48]
+\foreach \i in {0,5}{\foreach \j in {0,5}{\fill[flowgreen!10] (\i,\j) rectangle ++(4,4);}}
+\draw[ink,thick] (0,0) rectangle (9,9);
+\foreach \angle in {0,90,180,270}{
+\begin{scope}[rotate around={\angle:(4.5,4.5)}]
+\foreach \i in {0,...,3}{\draw[flowgreen!70!black,fill=flowgreen!45] ({\i+(\i+1)*.047},4.235) rectangle ++(1,1);}
+\end{scope}}
+\end{tikzpicture}\\[-2pt]
+{\footnotesize\sffamily $k=9$ with enlarged gaps}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+Each test square $Q$ needs at least $1-\nu(Q)$ of added mass. Sum these deficits and let $\eps\downarrow0$. For a lower-left corner approaching $(i,j)$ from above in both coordinates, the surviving grid lines have indices $10i+1,\ldots,10i+10$ and $10j+1,\ldots,10j+10$. Their tangential intervals converge in length. Reflections preserve $\nu$. For $k=9$ the four deficits in one arm are
+\[
+ 10^{-9}(534536637,706881085,741868947,776927402).
+\]
+\end{minipage}
+
+Adding four copies of the arm deficit to the prescribed mass gives the last row. The same computation, including the central deficit when applicable, is checked in \file{obstruction.py}. At $k=9$ more than $0.070849948$ of the old corner mass must be removed. Otherwise adding it back to any successful measure would contradict the table.
+\end{proof}
+
+\paragraph{A shortcut at odd sides.}
+For $k=2m+1$ and $r=m$ the lower bound simplifies to
+\[
+ 4m+\frac{8}{G}\sum_{p,j<10m} C[p,j]
+     +\frac{4}{G}\sum_{j<10m}C[10m,j].
+\]
+Indeed in the limit each arm sees only one inner edge of a prescribed corner. The four arms therefore use four of the eight inner edges. The other four and all the interior mass must be counted in addition to the $4m$ test squares. This gives the two odd rows directly.
+
+\section*{Verification and sources}
+For completeness, the four finite certificates used in Corollary~\ref{cor:grid} have the following budgets in billionths. In the first row the total $M$ includes $1\,507\,465\,824$ in directional selectors. Each selector credits a family of pairwise intersecting tiles, so strict enlargement permits it to be used at most once. The other three rows use only measures.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$k$ & $n=k^2-6$ & Threshold $T$ & Total $M$ & Margin $nT-M$\\
+\midrule
+10 & 94  & $999\,960\,000$   & $93\,989\,256\,576$  & $6\,983\,424$\\
+11 & 115 & $1\,000\,000\,000$ & $114\,999\,519\,768$ & $480\,232$\\
+12 & 138 & $999\,475\,000$   & $137\,926\,833\,388$ & $716\,612$\\
+13 & 163 & $999\,970\,000$   & $162\,965\,845\,396$ & $29\,264\,604$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \file{python3 -IBu all.py} in \replay{the verification directory}. The program checks the source hashes, builds the wall and corner from the data, checks both tilt ranges, computes the four obstructions and replays the earlier finite certificates. It uses Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers and undefined-behavior sanitization.
+
+The \href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/Finite/SixDeletions}{Lean development} proves the strict enlargement argument, the wall budget bound, the rectangular mass identity from finite sums, the cap estimate, the addition of the area measures and the reduction to local estimates. It also proves the square and cubic deductions with explicit inputs. The geometric comparisons of the arrays, the interpolation inequalities and their computational verification are external to Lean. A separate Lean program decodes the line data and checks the finite sums.
+
+\begin{thebibliography}{9}
+\bibitem{vach}
+P.~Vachharajani, \emph{Square packing proofs}, version 1.0.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25241146}{Zenodo} and
+\href{https://github.com/jlevy/squares/issues/1261}{Squares Project issue 1261}.
+\bibitem{winter}
+J.~de Winter, \emph{Square packing lower bounds}, 2026.
+\href{https://github.com/jlevy/squares/issues/1290}{Squares Project issue 1290},
+\jd{}{repository at revision \file{9547af04}}.
+The finite certificates are for \jd{analytical/ninetyfour}{side 10}, \jd{eleven}{side 11}
+and \jd{analytical/eighteen}{sides 12 through 31}.
+\bibitem{cube}
+H.~Karakuş, \emph{From square packing to cube packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf}{Companion manuscript}.
+\end{thebibliography}
+\end{document}

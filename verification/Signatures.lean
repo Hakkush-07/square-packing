@@ -11,6 +11,52 @@ example : ∃ c > (0 : ℝ), ∀ k : ℕ,
     c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
   WastedSpace.halfInteger_three_fifths
 
+section SixDeletions
+
+open Finite.SixDeletions MeasureTheory
+
+example {r : ProbeRow} (hr : r ∈ probes) {ν μ : Measure Point}
+    [IsFiniteMeasure ν] [IsFiniteMeasure μ] (test : r.Test ν) (h : ν ≤ μ)
+    (cover : ∀ q : UnitSquare, q.closedTile ⊆ rect r.side r.side → 1 ≤ μ.real q.closedTile) :
+    ((r.side ^ 2 - 6 : ℕ) : ℝ) < (r.lower : ℝ) / scale ∧
+      (r.lower : ℝ) / scale ≤ μ.real (rect r.side r.side) :=
+  extension_cost hr test h cover
+
+example (q : UnitSquare) {z w : ℝ} (hz : z ≤ q.center.2) (hw : 0 ≤ w)
+    (hlo : ∀ p ∈ q.closedTile, z - w ≤ p.2) :
+    volume.real (cap q z) ≤ volume.real (chord q z) * w :=
+  cap_area_le q hz hw hlo
+
+example (h : Uniform) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b) :
+    ∃ μ : Measure Point, μ Set.univ ≠ ⊤ ∧ μ (rect a b)ᶜ = 0 ∧
+      μ.real Set.univ = (a : ℝ) * b - 6.258339660 ∧
+      ∀ q : UnitSquare, q.closedTile ⊆ rect a b → 1 ≤ μ.real q.closedTile :=
+  covering_measure h ha hb
+
+example (h : Uniform) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b)
+    {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxa : x < a) (hyb : y < b) :
+    packingNumber x y ≤ a * b - 7 :=
+  Finite.packingNumber_rectangle_six_deletions h ha hb hx hy hxa hyb
+
+example (h : Uniform) {k : ℕ} (hk : 14 ≤ k) : minimumSide (k ^ 2 - 6) = k :=
+  Finite.minimumSide_six_deletions_of_fourteen h hk
+
+example (h : Uniform) (small : FiniteChecks) {k : ℕ} (hk : 10 ≤ k) :
+    minimumSide (k ^ 2 - 6) = k ∧ 7 ≤ packingDeficiency k :=
+  ⟨Finite.minimumSide_six_deletions h small hk, Finite.seven_le_packingDeficiency h small hk⟩
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
+    (small : FiniteChecks) {k : ℕ} (hk : 10 ≤ k) : CubePacking.minimumSide (k ^ 3 - 7) = k :=
+  CubePacking.minimumSide_seven_deletions half h small hk
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
+    (small : FiniteChecks) {k n : ℕ} (hk : 10 ≤ k) (lo : k ^ 3 - 7 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide n = k ∧ 8 ≤ CubePacking.packingDeficiency k :=
+  ⟨CubePacking.minimumSide_seven_deletions_interval half h small hk lo hi,
+    CubePacking.eight_le_packingDeficiency half h small hk⟩
+
+end SixDeletions
+
 section GridThreshold
 
 open WastedSpace

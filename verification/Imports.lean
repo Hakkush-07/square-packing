@@ -49,6 +49,7 @@ def main : IO Unit := do
       (`Finite.Goebel, [`Finite.Measure, `WastedSpace]),
       (`Finite.Grid, [`Finite.HalfIntegers, `Finite.Goebel, `WastedSpace]),
       (`Finite.HalfIntegers, [`Finite.Endpoints, `Finite.Goebel, `WastedSpace]),
+      (`Finite.SixDeletions, [`Finite.Grid, `Finite.HalfIntegers, `CubePacking.SixFace, `WastedSpace]),
       (`CubePacking.SixFace.Certificate, geometry),
       (`CubePacking.Dichotomy.Grid, geometry),
       (`CubePacking.SquareSections, [`CubePacking.GridCover, `CubePacking.SixFace, `CubePacking.Sixteen]),
@@ -59,7 +60,7 @@ def main : IO Unit := do
       (`Piercing.SideThree.Twenty, [`Piercing.SideThree.FractionalLower, `CubePacking.TwentyTwo,
         `CubePacking.SideThree.Classification, `CubePacking.Sixteen]),
       (`CubePacking.Transfer, [`Deficiency, `CubePacking.SixFace]),
-      (`CubePacking.SixFace, [`Deficiency, `CubePacking.Transfer]),
+      (`CubePacking.SixFace, [`Deficiency, `CubePacking.Transfer, `Finite.SixDeletions]),
       (`HypercubePacking, [`CubePacking.SixFace, `CubePacking.Finite, `CubePacking.TwentyTwo])]
   for (entry, forbidden) in constraints ++ checks.map (·, geometry) do
     let deps ← reachable graph (`SquarePacking ++ entry)
