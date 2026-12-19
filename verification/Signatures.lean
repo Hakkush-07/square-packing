@@ -84,7 +84,17 @@ open Finite.SevenDeletions
 example (h : seven.OneSided) : 6.875 < minimumSide 42 := Finite.minimumSide_42 h
 example (h : eight.OneSided) : 7.914 < minimumSide 57 := Finite.minimumSide_57 h
 example (h : nine.OneSided) : 8.9465 < minimumSide 74 := Finite.minimumSide_74 h
-example (h : ten.OneSided) : 9.9645 < minimumSide 93 := Finite.minimumSide_93 h
+
+-- At 399/40 coverage of tilted tiles suffices even when the packing has shared edges.
+example (F : Finite.SevenDeletions.Field) (hf : F.Diffuse)
+    (cost : F.μ.real Set.univ ≤ 92801065491)
+    (cover : ∀ q : UnitSquare, q.closedTile ⊆ rect (399/40) (399/40) → Tilted q →
+      997866000 ≤ F.μ.real (F.claim q)) : 9.975 < minimumSide 93 := by
+  apply Finite.minimumSide_93
+  refine ⟨F, hf, ?_, ?_⟩
+  · simpa [Row.cost, ten] using cost
+  · simpa [Row.side, ten] using cover
+
 example (h : NeighborChecks) : minimumSide 114 = 11 := Finite.minimumSide_114 h
 example (h : twelve.Covered) : minimumSide 137 = 12 := Finite.minimumSide_137 h
 example (h : thirteen.Covered) : minimumSide 162 = 13 := Finite.minimumSide_162 h

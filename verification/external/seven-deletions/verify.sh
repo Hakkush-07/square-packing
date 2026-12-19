@@ -33,7 +33,7 @@ compare() {
 for n in "${counts[@]}"; do
     echo "Checking $n unit squares with $OMP_NUM_THREADS threads"
     case "$n" in
-        42|57|74|93) code=lines ;;
+        42|57|74) code=lines ;;
         162) code=selectors ;;
         *) code="$n/verify" ;;
     esac

@@ -25,18 +25,24 @@ private def verify (r : Row) : IO Unit := do
   let cols := if uniform then k*h[1]! / 2 else h[2]! / 2
   let start := if uniform then 1 else 2
   let knots ← if uniform then pure #[] else numbers lines[1]!
+  -- Both kinds of rows store segment weights on a uniform mesh and
+  -- densities on a nonuniform mesh. Round up only after adding all rows.
+  let rowMass (weights : Array ℕ) := Id.run do
+    let mut total := 0
+    for j in [:cols] do
+      let width := if uniform then scale else knots[j+1]! - knots[j]!
+      total := total + width * weights[j]!
+    return total
   let mut mass := 0
   for i in [:cols] do
     let weights ← numbers lines[start+i]!
     unless weights.size == cols do throw (IO.userError "wrong row length")
     -- Four images of an ordinary middle row and eight of other rows.
     let copies := if i + 1 == cols then 4 else 8
-    for j in [:cols] do
-      let length := if uniform then scale else knots[j+1]! - knots[j]!
-      mass := mass + copies * length * weights[j]!
+    mass := mass + copies * rowMass weights
   -- Shifted lines keep both reflected copies even at the midline.
   let skip := match k with
-    | 11 | 12 => 2
+    | 10 | 11 | 12 => 2
     | 13 => 1
     | _ => 0
   if skip != 0 then
@@ -48,9 +54,9 @@ private def verify (r : Row) : IO Unit := do
       let some weights := (words.drop shifts).mapM String.toNat?
         | throw (IO.userError "invalid selector weights")
       unless weights.length == cols do throw (IO.userError "wrong selector row length")
-      mass := mass + 8 * scale * weights.sum
+      mass := mass + 8 * rowMass weights.toArray
   let mut disks := 0
-  if k != 11 && k != 14 then
+  if k ≤ 9 || k == 12 || k == 13 then
     for line in ← IO.FS.lines (data / s!"{r.count}.pts") do
       let point ← numbers line
       unless point.size == 3 do throw (IO.userError "invalid disk")

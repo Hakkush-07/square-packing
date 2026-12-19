@@ -19,7 +19,7 @@ open scoped Topology
 
 namespace SquarePacking.Finite.SevenDeletions
 
-private theorem step_zero (L a : ℝ) : Tendsto (step L a) atTop (𝓝 0) := by
+theorem step_zero (L a : ℝ) : Tendsto (step L a) atTop (𝓝 0) := by
   have h : Tendsto (fun m : ℕ => 1 / (m + 1 : ℝ)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
   unfold step

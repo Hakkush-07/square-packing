@@ -12,7 +12,7 @@
 \maketitle
 
 \begin{abstract}
-We study the least side of a square containing $k^2-7$ freely rotating unit squares for $7\le k\le14$. The grid is optimal for $11\le k\le14$. For the four smaller grids we give strict lower bounds. The proof for 114 squares uses a charge that can fall short on individual tiles. Each of twelve exceptional types forces either an unused weighted segment or a surplus on a neighboring tile. A triangle-free graph controls how many deficits one neighbor can pay.
+We study the least side of a square containing $k^2-7$ freely rotating unit squares for $7\le k\le14$. The grid is optimal for $11\le k\le14$. For the four smaller grids we give strict lower bounds. In particular, a perturbation argument lets us count shifted projections even at shared edges and gives $s(93)>399/40$. The proof for 114 squares uses a charge that can fall short on individual tiles. Each of twelve exceptional types forces either an unused weighted segment or a surplus on a neighboring tile. A triangle-free graph controls how many deficits one neighbor can pay.
 \end{abstract}
 
 \section{Eight finite boards}
@@ -28,7 +28,7 @@ For the four smaller counts we have
 \[
  \begin{aligned}
  s(42)&>6.875,  &s(57)&>7.914,\\
- s(74)&>8.9465, &s(93)&>9.9645.
+ s(74)&>8.9465, &s(93)&>9.975.
  \end{aligned}
 \]
 \end{theorem}
@@ -50,7 +50,7 @@ On a horizontal line at height $h$ take
 \[
  q(v)=Xv_1+hv_2+f(v).
 \]
-Here $X$ varies on a segment. The continuous piecewise linear homogeneous function $f$ vanishes on the axes, is even in $v_1$ and odd in $v_2$. Prescribe $f(m,1)=A_m$, $f(1,m)=B_m$ with $A_1=B_1$ and extend linearly on successive cones. The values of $m$ are $1$ at side thirteen, $1,2$ at side twelve and $1,2,8$ at side eleven. At side fourteen we use ordinary lines alone.
+Here $X$ varies on a segment. The continuous piecewise linear homogeneous function $f$ vanishes on the axes, is even in $v_1$ and odd in $v_2$. Prescribe $f(m,1)=A_m$, $f(1,m)=B_m$ with $A_1=B_1$ and extend linearly on successive cones. The values of $m$ are $1$ at side thirteen, $1,2$ at side twelve and $1,2,8$ at sides eleven and $399/40$. At side fourteen we use ordinary lines alone.
 
 \begin{lemma}\label{lem:rays}
 It suffices to test the axes, the specified rays and their reflections, and the two edge normals of the tile.
@@ -81,9 +81,9 @@ The tile has slope $1/2$. Its ordinary chord ends at $\sqrt5/2-1$. Set $A_1=A_2=
 \caption{An ordinary chord in green and a shifted interval in orange, drawn slightly below it for visibility.}
 \end{figure}
 
-\subsection{Boundary contacts on the four smaller boards}
+\subsection{One-sided ownership for 42, 57 and 74 squares}
 
-We must exclude a packing \emph{at} the specified nonintegral side $L$ to get a strict bound. These boards use ordinary line segments and small disks. For a real number $x$, put $e(x)=1$ if $x-L$ is an integer and $e(x)=-1$ otherwise. Let a tile own $p=(x,y)$ if
+To get a strict bound we must exclude a packing \emph{at} the specified nonintegral side $L$. For these three counts the measures use ordinary line segments and small disks. Put $e(x)=1$ if $x-L$ is an integer and $e(x)=-1$ otherwise. Let a tile own $p=(x,y)$ if
 \[
  p+\frac{1}{m+1}\bigl(e(x),e(y)\bigr)
  \quad\text{is in its open interior for all sufficiently large integers }m.
@@ -99,6 +99,32 @@ The boundary of a tilted tile has zero mass for these measures. For an aligned t
 
 Thus a field of total mass less than $nT$ excludes $n$ tiles even if many aligned edges coincide with the supporting lines. At an integral side the two wall conditions in this argument would conflict.
 
+\subsection{Shifted projections at a shared edge}\label{sec:contact}
+
+For $93$ squares we use shifted selectors on a board of side $399/40$. A selector need not come from a point, so we move the tiles themselves. They may overlap after the move. The key is that the mass claimed more than once tends to zero.
+
+\begin{lemma}\label{lem:contact}
+Let $L$ be nonintegral. Suppose a finite measure $\mu$ on a family $\Omega$ of selectors gives every tilted unit square in $\board$ a measurable claim set of mass at least $T$. Assume that for $v_1v_2\ne0$ and any $a\in\mathbb R$, the selectors with $q(v)=a$ have zero mass. Then any packing of $n$ unit squares in $\board$ satisfies $nT\le\mu(\Omega)$.
+\end{lemma}
+\begin{proof}
+Set $\varepsilon=1/(m+1)$ and let $m$ tend to infinity. Translate an aligned tile with lower left corner $(a,b)$ by $-\varepsilon(e(a),e(b))$, then turn it by $\varepsilon$ radians about its new center. Its half-width and half-height increase by at most $\varepsilon/2$, since $\cos\varepsilon\le1$ and $\sin\varepsilon\le\varepsilon$. The translation therefore moves it strictly off any wall it touched.
+
+For a tilted tile keep the center fixed. Write $R(\theta)=(|\cos\theta|+|\sin\theta|)/2$ for either coordinate half-span. For sufficiently small $\varepsilon$ both turns stay in the original quadrant, so
+\[
+ R(\theta+\varepsilon)+R(\theta-\varepsilon)
+ =2R(\theta)\cos\varepsilon<2R(\theta).
+\]
+Choose a turn that decreases the span. This works even at $45^\circ$. For all large $m$ every tile is tilted and stays in the board.
+
+Fix two original tiles. Choose a separating normal $v$ and a level $a$ with one projection below or at $a$ and the other above or at $a$. A fixed selector claimed by both tiles for infinitely many $m$ must satisfy $q(v)=a$, by continuity of the projection endpoints. For an oblique normal this describes a null set.
+
+Otherwise take the positive coordinate normal, exchanging tiles if needed. Only a common support at $a$ can matter. A tilted tile withdraws strictly from it. If both tiles are aligned, their lower coordinates in this direction are $a-1$ and $a$. Since $e(a-1)=e(a)$, they move the same way. The translation dominates the increase in half-span, so one projection misses $a$.
+
+Let $B_m$ be the set of selectors claimed by at least two moved tiles. There are finitely many pairs, so its indicator tends to zero almost everywhere. Bounded convergence gives $\mu(B_m)\to0$. Off $B_m$ the claims are disjoint, and each tile retains at least $T-\mu(B_m)$. Thus $n(T-\mu(B_m))\le\mu(\Omega)$. Take the limit.
+\end{proof}
+
+The null-set hypothesis holds for our fields. In an oblique direction the prescribed value varies affinely with nonzero slope along each horizontal or vertical parameter line. A single level meets each line in at most one parameter, of zero mass under its density.
+
 \section{Reading the certificates}\label{sec:data}
 
 The certificates in \repo{data}{\file{data/}} are indexed by the tile count $n$. A length tick is $1/G$ with $G=997\,920\,000$. A charge tick is $1/T$ of the target charge, where $T$ varies with the board. We work throughout in charge ticks. Let $B$ be the ceiling of the total line and selector cost, $D$ the cost of the additional disks and $E$ the allowance for residual deficits.
@@ -113,7 +139,7 @@ $n$ & $L$ & $T$ & $B$ & $D+E$ & $nT-B-D-E$\\
 42  &6.875  &997\,880\,000&41\,908\,648\,277&448\,064&1\,863\,659\\
 57  &7.914  &997\,848\,000&56\,871\,460\,767&2\,833\,392&3\,041\,841\\
 74  &8.9465 &997\,898\,000&73\,843\,285\,833&448\,032&718\,135\\
-93  &9.9645 &997\,879\,000&92\,798\,576\,640&3\,480\,192&690\,168\\
+93  &9.975  &997\,866\,000&92\,801\,065\,491&0&472\,509\\
 \midrule
 114 &11 &997\,865\,500&113\,753\,598\,372&2\,607\,456&461\,172\\
 137 &12 &997\,760\,000&136\,688\,084\,852&936\,112&4\,099\,036\\
@@ -132,7 +158,12 @@ Take symmetric knots $0=p_0<\cdots<p_{2c}=L$. On the row $y=p_i$, $1\le i\le c$,
 At an integer side the header is $(k,r,0,T)$, with $p_i=i/r$ and $2c=kr$. The entries are segment weights, giving density $ra_{ij}$. Here $r=32$ except at side fourteen, where $r=28$.
 
 \paragraph{Shifted rows.}
-At sides eleven and twelve the ordinary rows are followed by the list of ray parameters prefixed by its length, then the number of shifted rows. Each such row gives a height index, the pairs $(GA_m,GB_m)$, and $c$ segment weights. At side thirteen there are four shifts per height, given in order of height $1,\ldots,6$. A row gives $GA_1$ and the $c$ weights. Reflect and transpose as above, negating all shifts when reflecting the height, retaining both copies even at the middle height. These rows cost eight times the sum of their weights.
+For $n=93,114,137$ the ordinary rows are followed by the list of ray parameters prefixed by its length, then the number of shifted rows. Each such row gives a height index, the pairs $(GA_m,GB_m)$, and $c$ entries. At side thirteen there are four shifts per height, given in order of height $1,\ldots,6$. A row gives $GA_1$ and the $c$ weights. Reflect and transpose as above, negating all shifts when reflecting the height and retaining both copies even at the middle height. On the uniform meshes each row costs eight times the sum of its entries.
+
+At $L=399/40$ the mesh has $198$ intervals. Both the $99$ ordinary rows and the $124$ shifted rows give densities. A shifted row with entries $w_j$ costs $8\sum_j w_j(p_{j+1}-p_j)$. Summing all rows before rounding gives
+\[
+ B=\left\lceil\frac{5\,568\,063\,929\,423}{60}\right\rceil=92\,801\,065\,491.
+\]
 
 \paragraph{Disk corrections.}
 A row $(X,Y,w)$ in a \file{.pts} file puts $w$ ticks uniformly on the disk of radius $1/G$ centered at $(X/G,Y/G)$. Use all eight symmetry images with multiplicity. For a center cell $C$, test the four corners of $C$ against the disk center. If all four distances are at most $1/2-1/G$, convexity gives this throughout $C$. Every tile centered in $C$ then contains the entire disk in its incircle. One disk can thus cover a deficit on several different tilt bands or center cells at a single cost.
@@ -184,7 +215,9 @@ Minima of affine lower bounds dominate the interpolation of their endpoint minim
 \end{proof}
 
 \paragraph{Subdivision and arithmetic.}
-Start with a pair of center cells and one of five tilt bands bounded by $0,\eta,1/8,1/4,1/2,1$. The first cut $\eta$ is $1/64$ for the shifted fields and $1/32$ in the primary side-fourteen check. On the four nonuniform grids halve $1/32$ until the first cut is smaller than the width of every center cell. Small tilts use moving cuts such as $a+t/2,b-t/2$ within a center interval $[a,b]$. Further cuts track changes of the active lines. The wall test uses $R(\alpha)$ or the identity
+Start with a pair of center intervals and one of five tilt bands bounded by $0,\eta,1/8,1/4,1/2,1$. The first cut $\eta$ is $1/64$ at sides eleven through thirteen and $1/32$ in the primary side-fourteen check. On the four nonuniform grids halve $1/32$ until the first cut is smaller than the width of every center interval. Small tilts use moving cuts such as $a+t/2,b-t/2$ within $[a,b]$.
+
+For $93$ tiles the $89$ center intervals have minimum width $1/80$, giving $\eta=1/128$. The second band can be subdivided into dyadic intervals $[\alpha,2\alpha]$. On each such interval the cuts $a+wt,b-wt$ are used only with $4w\alpha<b-a$. This keeps them ordered throughout the band. The wall test uses $R(\alpha)$ or the identity
 \[
  R(t)=\tfrac12+t\,\frac{1+\sigma-t}{2\sigma(1+\sigma)}.
 \]
@@ -286,15 +319,19 @@ For any proposed family of 114 disjoint tilted tiles, adding the charges and unu
 \]
 This rules out strict compression. At sides twelve and thirteen the disk checks cover every recorded deficit. At side fourteen the field has no deficits. The same counting argument gives $nT\le B+D$ on each of these three boards, contradicting Table~\ref{tab:budget}. The grid gives the upper bounds.
 
-On the four smaller boards the aligned and tilted checks with the disks cover every closed tile. Lemma~\ref{lem:boundary} gives the owned charge, so a packing at $L$ would again imply $nT\le B+D$. Attainment makes the four lower bounds strict.
+For $42,57,74$ tiles the aligned and tilted checks with the disks cover every closed tile. Lemma~\ref{lem:boundary} gives the owned charge, so a packing at $L$ would imply $nT\le B+D$. At $L=399/40$ all $89^2\cdot5$ positive-tilt regions meet the target without corrections. Lemma~\ref{lem:contact} would give
+\[
+ 92\,801\,538\,000=93T\le B=92\,801\,065\,491,
+\]
+a contradiction. Attainment makes all four lower bounds strict.
 \end{proof}
 
 \clearpage
 \section{Reproduction}
 
-The \repo{}{\emph{finite verification package}} contains the data, the integer subdivision programs and the accounting code. Run \file{bash verify.sh} there, or append one of the eight tile counts. The C++ programs recompute coverage before the Python checker reads the results. The second calculation for 137 checks the two exceptional roots by direct summation. The second calculation for 189 changes the length scale, the first tilt cut and the summation method. No optimization program is needed.
+Run \file{bash verify.sh} in the \repo{}{\emph{finite verification package}}, optionally appending a tile count. C++ recomputes coverage and Python checks the budgets. A second calculation for 137 sums the two exceptional roots directly. For 189 it changes the length scale, first tilt cut and summation method.
 
-Table~\ref{tab:runs} gives the sizes of the main calculations. A root consists of two center intervals and one tilt band. The first four rows also count one aligned case per center pair. A deficient root has a positive shortfall before corrections, even when the field alone might suffice at some of its placements.
+In Table~\ref{tab:runs} a root consists of two center intervals and one tilt band. The first three rows also count one aligned case per center pair. Deficits are measured before corrections.
 
 \begin{table}[ht]
 \centering\small
@@ -305,7 +342,7 @@ $n$&Roots&Boxes visited&Deficient roots&Correction\\
 42 &30\,246 &1\,805\,354 &1&disks\\
 57 &23\,064 &1\,544\,773 &5&disks\\
 74 &37\,446 &8\,930\,103 &1&disks\\
-93 &47\,526 &7\,174\,818 &9&disks\\
+93 &39\,605 &11\,887\,438&0&none\\
 114&128\,000&81\,383\,748&20&compensation and groups\\
 137&154\,880&32\,413\,634&2&disks\\
 162&184\,320&40\,905\,003&4&disks\\
@@ -323,7 +360,7 @@ At side twelve the two exceptional center cells have indices $(26,99)$ and $(125
 The supplementary calculation reduces these two shortfall estimates to $32\,433$ and $62\,498$. Table~\ref{tab:budget} uses the original, larger costs.
 
 \paragraph{Scope of formalization.}
-The Lean proofs in \file{SquarePacking.Finite.SevenDeletions} formalize the counting arguments, the tilt reduction and the compensation inequality. The geometric hypotheses are supplied by the calculations and the interpretation of the fields and subdivisions above. The external programs are outside the Lean kernel.
+The Lean module \file{SquarePacking.Finite.SevenDeletions} proves both contact lemmas, the tilt reduction, the counting and compensation inequalities and the eight deductions. The geometric inputs come from the external checks and their interpretation above. For $93$ tiles these are the field cost bound, zero mass on oblique projection levels and coverage of tilted tiles.
 
 \begin{thebibliography}{9}
 \bibitem{lines}

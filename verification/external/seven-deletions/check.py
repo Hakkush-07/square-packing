@@ -44,27 +44,31 @@ def field(n):
     c = m//2
     ordinary, shifted = rows[:c], rows[c:]
     assert len(ordinary) == c
+
+    def row_mass(weights):
+        # On the nonuniform mesh even a shifted row stores densities.
+        assert len(weights) == c and 0 <= min(weights) <= max(weights) <= (100*G if k <= 10 else G)
+        return sum(w*d for w, d in zip(weights, widths))
+
     mass = 0
     for i, row in enumerate(ordinary, 1):
-        assert len(row) == c and 0 <= min(row) <= max(row) <= (100*G if k <= 10 else G)
-        mass += (4 if i == c else 8)*sum(w*d for w, d in zip(row, widths))
-    if k in (11, 12):
+        mass += (4 if i == c else 8)*row_mass(row)
+    if k in (10, 11, 12):
         rays, count, *special = shifted
-        assert rays == ([3, 1, 2, 8] if k == 11 else [2, 1, 2])
-        assert count == [len(special)] == ([495] if k == 11 else [253])
+        assert rays == ([2, 1, 2] if k == 12 else [3, 1, 2, 8])
+        expected = {10: 124, 11: 495, 12: 253}[k]
+        assert count == [len(special)] == [expected]
         for height, *values in special:
             offsets, weights = values[:2*rays[0]], values[2*rays[0]:]
             assert 1 <= height <= c and offsets[0] == offsets[1]
             assert max(map(abs, offsets)) <= G
-            assert len(weights) == c and 0 <= min(weights) <= max(weights) <= G
-            mass += 8*sum(weights)*G
+            mass += 8*row_mass(weights)
     elif k == 13:
         count, *special = shifted
         assert count == [4] and len(special) == count[0]*6
         for shift, *weights in special:
             assert 0 < abs(shift) <= H
-            assert len(weights) == c and 0 <= min(weights) <= max(weights) <= G
-            mass += 8*sum(weights)*G
+            mass += 8*row_mass(weights)
     else:
         assert not shifted
     cuts = sorted({p for x in knots for p in (x-H, x+H) if H <= p <= edge//2} | {edge//2})
@@ -236,12 +240,13 @@ def check(n, directory):
         assert log[-1].startswith("PASS side 14 roots 165620 ") and log[-1].endswith(" failures 0")
         axis189(ordinary, r, target, cost)
         log = read("189-cross")
-    bands = 6 if n <= 93 or n == 189 else 5
+    # The sixth case, when present, is an aligned tile.
+    bands = 6 if n in (42, 57, 74, 189) else 5
     amounts = deficits(log, header, len(cuts)-1, bands, target)
     extra = residual = 0
     if n == 114:
         residual = compensate(ordinary, amounts, read("114-local"), header)
-    elif n == 189:
+    elif n in (93, 189):
         assert not amounts
     else:
         extra = disks(n, edge, cuts, amounts)

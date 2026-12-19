@@ -34,7 +34,7 @@ The sharp orders for waste and extra tiles use the upper constructions of Bui or
 | [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $W(9.9)\ge6.01$. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
 | [Six deletions](#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge9$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
-| [Seven deletions](#seven-deletions-from-a-square-grid) | $s(k^2-7)=k$ for $11\le k\le14$. Strict lower bounds for $7\le k\le10$ include $s(93)>9.9645$. |
+| [Seven deletions](#seven-deletions-from-a-square-grid) | $s(k^2-7)=k$ for $11\le k\le14$. Strict lower bounds for $7\le k\le10$ include $s(93)>9.975$. |
 | [One deletion](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for every integer $k\ge2$. |
 | Nonsquare counts | $s(N)\ge\tfrac12+\sqrt{N-\lfloor\sqrt N\rfloor+\tfrac14}>\sqrt N$ for nonsquare integers $N\ge8$. |
 | Shrinking both sides | For $a\ge2$, $b\ge3$, a packing in width $<a$ and height $<b$ has $N<a(b-1)+\lceil a\rceil-1$. If $a,b\ge3$ the bound with $a,b$ interchanged also applies. |
@@ -143,16 +143,18 @@ Can $k^2-7$ unit squares fit below side $k$? For $11\le k\le14$ the answer is **
 
 | $k$ | $n=k^2-7$ | Minimum side | Lean deduction |
 | ---: | ---: | --- | --- |
-| 7 | 42 | $6.875<s(42)\le7$ | [`minimumSide_42`](../SquarePacking/Finite/SevenDeletions.lean#L106) |
-| 8 | 57 | $7.914<s(57)\le8$ | [`minimumSide_57`](../SquarePacking/Finite/SevenDeletions.lean#L111) |
-| 9 | 74 | $8.9465<s(74)\le9$ | [`minimumSide_74`](../SquarePacking/Finite/SevenDeletions.lean#L116) |
-| 10 | 93 | $9.9645<s(93)\le10$ | [`minimumSide_93`](../SquarePacking/Finite/SevenDeletions.lean#L121) |
-| 11 | 114 | $s(114)=11$ | [`minimumSide_114`](../SquarePacking/Finite/SevenDeletions.lean#L126) |
-| 12 | 137 | $s(137)=12$ | [`minimumSide_137`](../SquarePacking/Finite/SevenDeletions.lean#L138) |
-| 13 | 162 | $s(162)=13$ | [`minimumSide_162`](../SquarePacking/Finite/SevenDeletions.lean#L141) |
-| 14 | 189 | $s(189)=14$ | [`minimumSide_189`](../SquarePacking/Finite/SevenDeletions.lean#L144) |
+| 7 | 42 | $6.875<s(42)\le7$ | [`minimumSide_42`](../SquarePacking/Finite/SevenDeletions.lean#L113) |
+| 8 | 57 | $7.914<s(57)\le8$ | [`minimumSide_57`](../SquarePacking/Finite/SevenDeletions.lean#L118) |
+| 9 | 74 | $8.9465<s(74)\le9$ | [`minimumSide_74`](../SquarePacking/Finite/SevenDeletions.lean#L123) |
+| 10 | 93 | $9.975<s(93)\le10$ | [`minimumSide_93`](../SquarePacking/Finite/SevenDeletions.lean#L128) |
+| 11 | 114 | $s(114)=11$ | [`minimumSide_114`](../SquarePacking/Finite/SevenDeletions.lean#L138) |
+| 12 | 137 | $s(137)=12$ | [`minimumSide_137`](../SquarePacking/Finite/SevenDeletions.lean#L150) |
+| 13 | 162 | $s(162)=13$ | [`minimumSide_162`](../SquarePacking/Finite/SevenDeletions.lean#L153) |
+| 14 | 189 | $s(189)=14$ | [`minimumSide_189`](../SquarePacking/Finite/SevenDeletions.lean#L156) |
 
-The **computer-assisted proof** has two ways to handle contact. On a smaller board there is room to separate the closed tiles and tilt them slightly. This lets a directional selector pay at most once. On a board of exactly the stated nonintegral side, each point of a weighted line is approached from one prescribed direction. Two tiles with disjoint interiors cannot both own it.
+The **computer-assisted proof** must account for shared edges. For $42$, $57$ and $74$ squares, a one-sided limit assigns each point of a weighted line to at most one tile. For the four exact values, any smaller packing could be enlarged slightly to separate the closed tiles.
+
+**Why the bound for 93 is strict.** At side $399/40$ the field uses shifted projections. Every tilted tile receives the full charge. Moving and turning the tiles slightly can create overlaps, but the [contact argument](../SquarePacking/Finite/SevenDeletions/Contact.lean) shows that the charge counted twice tends to zero. The field falls $472\,509$ ticks short of paying for $93$ tiles, which excludes the endpoint itself.
 
 **Why 114 is different.** The charge on a single tile can fall short. In twelve exceptional regions a tile with a deficit misses a nearby weighted segment. If another tile reaches the segment, that neighbor has enough surplus to pay the deficit. Otherwise the unused weight pays it. A triangle-free graph bounds how often a neighbor can be asked to pay. Grouping the remaining eight regions by center separation leaves a strict margin of $461\,172$ ticks.
 
@@ -289,7 +291,7 @@ The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external chec
 | Sharp half-integer minimum from six certificates and the periodic field | [Measure bound](../SquarePacking/Finite/Measure.lean#L69) · [Half-integer theorem](../SquarePacking/Finite/HalfIntegers.lean#L35) · [Sharpness](../SquarePacking/Finite/HalfIntegers.lean#L54) |
 | Rectangle waste and enlargement from local field estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain for the fine field](../SquarePacking/Finite/Envelope.lean#L72) |
 | Six deletions with local and finite inputs | [Strict enlargement](../SquarePacking/Finite/StrictCover.lean) · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap estimate](../SquarePacking/Finite/SixDeletions/Cap.lean) · [Measure and inputs](../SquarePacking/Finite/SixDeletions/Coverage.lean) · [Rectangle and square bounds](../SquarePacking/Finite/SixDeletions.lean) · [External checks](../verification/external/six-deletions/README.md) |
-| Seven deletions at sides 7–14 | [Boundary limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean) · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) · [Eight bounds](../SquarePacking/Finite/SevenDeletions.lean) · [External checks](../verification/external/seven-deletions/README.md) |
+| Seven deletions at sides 7–14 | [Boundary limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean) · [Shared edges](../SquarePacking/Finite/SevenDeletions/Contact.lean) · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) · [Eight bounds](../SquarePacking/Finite/SevenDeletions.lean) · [External checks](../verification/external/seven-deletions/README.md) |
 | Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L155) · [Layers](../SquarePacking/Finite/Goebel.lean#L168) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L178) |
 | Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L194) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |

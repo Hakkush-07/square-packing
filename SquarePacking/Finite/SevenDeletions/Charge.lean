@@ -5,9 +5,9 @@ public import Mathlib.MeasureTheory.Function.Floor
 
 /-! # Counting line weights and integrated projection selectors
 
-At nonintegral sides each parameter approaches a boundary from one fixed
-direction. At the integer sides the packing can first be strictly enlarged,
-so a separating projection suffices even for the shifted line families.
+Ordinary measures use one-sided ownership. Shifted families count a
+selector at most once on disjoint closed tiles. The contact argument in
+`Contact` extends this count to a nonintegral endpoint.
 -/
 
 @[expose] public section

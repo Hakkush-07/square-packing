@@ -20,6 +20,16 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.SevenDeletions.Field.sum_le
 
+/-- info: 'SquarePacking.Finite.SevenDeletions.Field.diffuse_of_lines' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.Field.diffuse_of_lines
+
+/-- info: 'SquarePacking.Finite.SevenDeletions.Field.endpoint_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.Field.endpoint_bound
+
 /-- info: 'SquarePacking.Finite.SevenDeletions.Compensation.bound' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -9,7 +9,7 @@ Each calculation treats $n=k^2-7$ unit squares with independent rotations and di
 | 7 | 42 | $s(42)>6.875$ | [Lines](data/42.txt) | [Disks](data/42.pts) | 1,863,659 |
 | 8 | 57 | $s(57)>7.914$ | [Lines](data/57.txt) | [Disks](data/57.pts) | 3,041,841 |
 | 9 | 74 | $s(74)>8.9465$ | [Lines](data/74.txt) | [Disks](data/74.pts) | 718,135 |
-| 10 | 93 | $s(93)>9.9645$ | [Lines](data/93.txt) | [Disks](data/93.pts) | 690,168 |
+| 10 | 93 | $s(93)>9.975$ | [Lines and selectors](data/93.txt) | [Contact lemma](../../../SquarePacking/Finite/SevenDeletions/Contact.lean) | 472,509 |
 | 11 | 114 | $s(114)=11$ | [Lines and selectors](data/114.txt) | [Neighbors](114/local.cpp) | 461,172 |
 | 12 | 137 | $s(137)=12$ | [Lines and selectors](data/137.txt) | [Disks](data/137.pts) and [direct check](137/direct.cpp) | 4,099,036 |
 | 13 | 162 | $s(162)=13$ | [Lines and selectors](data/162.txt) | [Disks](data/162.pts) | 4,552,316 |
@@ -32,10 +32,22 @@ Append a tile count to run one board, for example `bash "$dir/verify.sh" 114`. T
 
 The field for $n$ tiles has target $T$ ticks per tile. Each row in [inputs.txt](inputs.txt) gives the count, side numerator and denominator, $T$, the rounded-up field cost $B$, the disk cost $D$ and the residual allowance $E$. The margin is $nT-B-D-E$. Lengths in the data files use $997\,920\,000$ ticks per unit. Sections 3 and 4 of the paper specify the reflections, selector conventions and interval bounds.
 
-* [lines.cpp](lines.cpp) checks the four nonuniform meshes, including the aligned case. [selectors.cpp](selectors.cpp) integrates the shifted projections at side thirteen. [137/verify.cpp](137/verify.cpp) adds two more directions at side twelve. The supplementary direct check reexamines the two exceptional roots using different subdivisions and summation.
+* [lines.cpp](lines.cpp) checks the nonuniform meshes for 42, 57 and 74 tiles, including the aligned case.
+* [93/verify.cpp](93/verify.cpp) integrates shifted projections on a nonuniform mesh at side $399/40$. Every positive tilt must meet the same target. The check rejects any unresolved box.
+* [selectors.cpp](selectors.cpp) integrates the shifted projections at side thirteen. [137/verify.cpp](137/verify.cpp) adds two more directions at side twelve. The supplementary direct check reexamines the two exceptional roots using different subdivisions and summation.
 * Each `PAY` row records two center indices, a tilt band, a whole-region deficit and three diagnostic coordinates. The accounting uses the deficit bound for the entire region. A disk of radius one length tick covers that region if its center is within half a unit minus one tick of every corner of the center cell. Charge the cost of all eight images with multiplicity.
 * [189/verify.cpp](189/verify.cpp) checks side fourteen without repairs. The second program uses a different length scale, initial tilt cut and summation method. Python independently recomputes the mass and the aligned minimum by cumulative sums.
 * [114/verify.cpp](114/verify.cpp) and [114/core.hpp](114/core.hpp) bound the side-eleven field on 128,000 roots. For twelve of the twenty exceptional roots, [local.cpp](114/local.cpp) checks the assigned segments and all possible neighbors using [interior.hpp](114/interior.hpp), [neighbors.hpp](114/neighbors.hpp) and [walls.hpp](114/walls.hpp). A local box must be resolved without lowering its target.
+
+### The endpoint for 93 squares
+
+The [field](data/93.txt) has 198 intervals, 99 ordinary rows and 124 shifted rows before symmetry expansion. The shifted rows use rays with parameters $1,2,8$. Their six shifts are followed by densities. Multiply each density by its interval length and count all eight images, even at the middle height. Round up once after adding the ordinary and shifted costs.
+
+The center cuts give 89 intervals in each folded coordinate. The tilt bands have endpoints $0,1/128,1/8,1/4,1/2,1$. The [replay](reference/93.txt) covers $89^2\cdot5=39\,605$ regions in $11\,887\,438$ boxes with no deficits. No disks are needed. The margin in ticks is
+
+$$93 \cdot 997\,866\,000 - 92\,801\,065\,491 = 472\,509.$$
+
+The [projection](../../../SquarePacking/Finite/SevenDeletions/Projection.lean) and [perturbation](../../../SquarePacking/Finite/SevenDeletions/Perturbation.lean) lemmas handle contacts at exactly $399/40$. The [endpoint lemma](../../../SquarePacking/Finite/SevenDeletions/Contact.lean) proves that the mass claimed by more than one perturbed tile tends to zero. Its field hypothesis requires zero mass at each fixed value of an oblique projection. In the same module, `Field.diffuse_of_lines` proves this for sums of horizontal and vertical rows whose parameter measures give zero mass to individual points. For an oblique direction the projected value has nonzero slope on each row, so a level contains at most one point of that row.
 
 ### Compensation at side eleven
 
