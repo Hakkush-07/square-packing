@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Seven deletions from a square grid}
+  {Exact side lengths for 114, 137, 162 and 189 unit squares and four strict lower bounds}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\board}{[0,L]^2}
+\newcommand{\repo}[2]{\href{https://github.com/Hakkush-07/square-packing/tree/main/verification/external/seven-deletions/#1}{#2}}
+\newcommand{\issue}[1]{\href{https://github.com/jlevy/squares/issues/#1}{issue #1}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the least side of a square containing $k^2-7$ freely rotating unit squares for $7\le k\le14$. The grid is optimal for $11\le k\le14$. For the four smaller grids we give strict lower bounds. The proof for 114 squares uses a charge that can fall short on individual tiles. Each of twelve exceptional types forces either an unused weighted segment or a surplus on a neighboring tile. A triangle-free graph controls how many deficits one neighbor can pay.
+\end{abstract}
+
+\section{Eight finite boards}
+
+Write $s(n)$ for the least side of a square containing $n$ closed unit squares with pairwise disjoint interiors. All rotations are allowed. The minimum is attained by compactness of the centers and angles in a bounded board. Keeping $k^2-7$ tiles of a $k$ by $k$ grid gives $s(k^2-7)\le k$.
+
+\begin{theorem}[Computer-assisted]\label{thm:main}
+The four integer minimum sides are
+\[
+ \boxed{s(114)=11,\quad s(137)=12,\quad s(162)=13,\quad s(189)=14.}
+\]
+For the four smaller counts we have
+\[
+ \begin{aligned}
+ s(42)&>6.875,  &s(57)&>7.914,\\
+ s(74)&>8.9465, &s(93)&>9.9645.
+ \end{aligned}
+\]
+\end{theorem}
+
+The line measures of Vachharajani~\cite{lines} and the finite calculations of de Winter~\cite{winter} are starting points for this work. De Winter and Vachharajani have also reported seven-deletion results for larger grids~\cite{winter,family}. All eight bounds above use their own finite data.
+
+\paragraph{Where the difficulty lies.}
+Give each tile a charge in units called ticks, with target $T$. On the side-eleven board the field costs $113\,753\,598\,372$ ticks and $114T$ exceeds that cost by just $3\,068\,628$. A tile can fall short by as much as $422\,893$ in our estimates. Budgeting this amount separately in each of eight symmetric positions would already use up the available difference. Instead we look just outside the tile. A short segment there carries at least $427\,777$ ticks. If another tile reaches that segment, it has a surplus of at least $600\,000$ ticks.
+
+\section{What can be counted once?}\label{sec:charges}
+
+\subsection{Strict compression and projections}
+
+Suppose the packing fits on a board of side $x<k$. Dilate it by a factor strictly between $1$ and $k/x$ and replace every enlarged tile by its concentric unit square. A small rotation of each aligned unit square keeps it inside the interior of its enlarged predecessor. Thus it suffices to rule out a family of pairwise disjoint \emph{closed}, tilted tiles at side $k$. We use this reduction at $k=11,12,13,14$.
+
+For a direction $v$ write $I_Q(v)=\{p\cdot v:p\in Q\}$. A directional selector specifies a number $q(v)$ in each direction. A tile claims the selector if $q(v)\in I_Q(v)$ for every $v$. Two disjoint closed tiles cannot both claim it, since some direction strictly separates their projections. Integrating with respect to a finite nonnegative measure of selectors bounds the sum of all charges by its total mass. The choice $q(v)=P\cdot v$ recovers ordinary mass at a point $P$.
+
+On a horizontal line at height $h$ take
+\[
+ q(v)=Xv_1+hv_2+f(v).
+\]
+Here $X$ varies on a segment. The continuous piecewise linear homogeneous function $f$ vanishes on the axes, is even in $v_1$ and odd in $v_2$. Prescribe $f(m,1)=A_m$, $f(1,m)=B_m$ with $A_1=B_1$ and extend linearly on successive cones. The values of $m$ are $1$ at side thirteen, $1,2$ at side twelve and $1,2,8$ at side eleven. At side fourteen we use ordinary lines alone.
+
+\begin{lemma}\label{lem:rays}
+It suffices to test the axes, the specified rays and their reflections, and the two edge normals of the tile.
+\end{lemma}
+\begin{proof}
+Between consecutive edge normals each extreme of $I_Q(v)$ is linear in $v$ because the supporting vertex is fixed. On the common subdivision both endpoints and the prescribed value are linear. Inequalities on the boundary rays extend to the whole cone. Opposite rays give equivalent tests.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.25,baseline=(current bounding box.center)]
+ \filldraw[fill=softblue,draw=ink,thick]
+ (.223607,1.17082)--(-.67082,.723607)--(-.223607,-.17082)--(.67082,.276393)--cycle;
+ \draw[ink!60] (-.94,0)--(.94,0) node[right,ink] {$h=0$};
+ \draw[ink!55,dashed] (0,0)--(0,.5);
+ \fill[ink] (0,.5) circle (.8pt) node[above] {$\scriptstyle(0,1/2)$};
+ \draw[flowgreen,line width=2pt] (-.309017,0)--(.118034,0);
+ \draw[gaporange,line width=2pt] (-.309017,-.082)--(.305534,-.082);
+ \draw[ink,densely dotted] (.25,0)--(.25,-.082);
+ \fill[ink] (.25,0) circle (.8pt);
+ \draw[ink,thin] (.25,0)--(.48,-.18) node[right] {$\scriptstyle P$};
+\end{tikzpicture}
+\qquad
+\begin{minipage}[c]{.51\linewidth}
+\small
+The tile has slope $1/2$. Its ordinary chord ends at $\sqrt5/2-1$. Set $A_1=A_2=0$ and $B_2=3/16$. The shifted interval extends $3/16$ farther to the right, so the parameter at $P=(1/4,0)$ now contributes even though $P$ lies outside the tile.
+\end{minipage}
+\caption{An ordinary chord in green and a shifted interval in orange, drawn slightly below it for visibility.}
+\end{figure}
+
+\subsection{Boundary contacts on the four smaller boards}
+
+We must exclude a packing \emph{at} the specified nonintegral side $L$ to get a strict bound. These boards use ordinary line segments and small disks. For a real number $x$, put $e(x)=1$ if $x-L$ is an integer and $e(x)=-1$ otherwise. Let a tile own $p=(x,y)$ if
+\[
+ p+\frac{1}{m+1}\bigl(e(x),e(y)\bigr)
+ \quad\text{is in its open interior for all sufficiently large integers }m.
+\]
+Ownership sets are measurable by countable unions and intersections. A point cannot have two owners since the approaching sequence is the same for every tile.
+
+\begin{lemma}\label{lem:boundary}
+If every single tile in $\board$ has ordinary closed charge at least $T$, then each tile has owned charge at least $T$.
+\end{lemma}
+\begin{proof}
+The boundary of a tilted tile has zero mass for these measures. For an aligned tile with lower left corner $(a,b)$, translate it by $-(e(a),e(b))/(m+1)$. This keeps the tile in the board for all large $m$. Indeed $e(0)=-1$ and $e(L-1)=1$. The translated closed-tile indicators converge pointwise to the ownership indicator. In each coordinate this follows from $e(a+1)=e(a)$, and likewise for $b$. Apply bounded convergence.
+\end{proof}
+
+Thus a field of total mass less than $nT$ excludes $n$ tiles even if many aligned edges coincide with the supporting lines. At an integral side the two wall conditions in this argument would conflict.
+
+\section{Reading the certificates}\label{sec:data}
+
+The certificates in \repo{data}{\file{data/}} are indexed by the tile count $n$. A length tick is $1/G$ with $G=997\,920\,000$. A charge tick is $1/T$ of the target charge, where $T$ varies with the board. We work throughout in charge ticks. Let $B$ be the ceiling of the total line and selector cost, $D$ the cost of the additional disks and $E$ the allowance for residual deficits.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $L$ & $T$ & $B$ & $D+E$ & $nT-B-D-E$\\
+\midrule
+42  &6.875  &997\,880\,000&41\,908\,648\,277&448\,064&1\,863\,659\\
+57  &7.914  &997\,848\,000&56\,871\,460\,767&2\,833\,392&3\,041\,841\\
+74  &8.9465 &997\,898\,000&73\,843\,285\,833&448\,032&718\,135\\
+93  &9.9645 &997\,879\,000&92\,798\,576\,640&3\,480\,192&690\,168\\
+\midrule
+114 &11 &997\,865\,500&113\,753\,598\,372&2\,607\,456&461\,172\\
+137 &12 &997\,760\,000&136\,688\,084\,852&936\,112&4\,099\,036\\
+162 &13 &997\,690\,000&161\,618\,131\,292&3\,096\,392&4\,552\,316\\
+189 &14 &997\,820\,000&188\,584\,909\,980&0&3\,070\,020\\
+\bottomrule
+\end{tabular}
+\caption{The eight budgets. Only the row for 114 has $E>0$, and that row has $D=0$. Every entry in the last column is strictly positive.}\label{tab:budget}
+\end{table}
+
+\paragraph{Ordinary lines.}
+Take symmetric knots $0=p_0<\cdots<p_{2c}=L$. On the row $y=p_i$, $1\le i\le c$, use the entry $a_{ij}$ for $[p_j,p_{j+1}]$, $0\le j<c$. Reflect in both midlines, retaining a single copy of the central row, then add the whole transposed field. At a nonintegral side the header is $(k,r,2c,GL,T)$, followed by the knots in length ticks. Entries are densities, so the cost is
+\[
+  \sum_{j=0}^{c-1}\left(8\sum_{i=1}^{c}a_{ij}-4a_{cj}\right)(p_{j+1}-p_j).
+\]
+At an integer side the header is $(k,r,0,T)$, with $p_i=i/r$ and $2c=kr$. The entries are segment weights, giving density $ra_{ij}$. Here $r=32$ except at side fourteen, where $r=28$.
+
+\paragraph{Shifted rows.}
+At sides eleven and twelve the ordinary rows are followed by the list of ray parameters prefixed by its length, then the number of shifted rows. Each such row gives a height index, the pairs $(GA_m,GB_m)$, and $c$ segment weights. At side thirteen there are four shifts per height, given in order of height $1,\ldots,6$. A row gives $GA_1$ and the $c$ weights. Reflect and transpose as above, negating all shifts when reflecting the height, retaining both copies even at the middle height. These rows cost eight times the sum of their weights.
+
+\paragraph{Disk corrections.}
+A row $(X,Y,w)$ in a \file{.pts} file puts $w$ ticks uniformly on the disk of radius $1/G$ centered at $(X/G,Y/G)$. Use all eight symmetry images with multiplicity. For a center cell $C$, test the four corners of $C$ against the disk center. If all four distances are at most $1/2-1/G$, convexity gives this throughout $C$. Every tile centered in $C$ then contains the entire disk in its incircle. One disk can thus cover a deficit on several different tilt bands or center cells at a single cost.
+
+\section{Covering the placement space}\label{sec:geometry}
+
+By reflections and transposition we may take the center $(x,y)$ in the lower left quarter and an edge direction $(1,t)$ with $0\le t\le1$. Put $\sigma=\sqrt{1+t^2}$ and $R=(1+t)/(2\sigma)$. Containment requires $x,y\ge R$. The center cuts are the coordinates $p_i\pm1/2$ within $[1/2,L/2]$ together with its endpoints.
+
+\paragraph{Aligned tiles.}
+On each pair of center intervals take the horizontal lines covered throughout the vertical interval. The horizontal chord integral is affine in the horizontal center between its cuts since neither endpoint passes a knot. Its minimum occurs at an endpoint. Add the transposed bound. Extra lines at a cut can only help. This verifies the aligned case used in Lemma~\ref{lem:boundary}.
+
+\paragraph{Positive tilts.}
+For a horizontal parameter put $u=X-x$ and $v=y-h$. The projection inequality in direction $(a,b)$ is
+\[
+ \left|au-bv+f(a,b)\right|
+ \le \frac{|a+bt|+|b-at|}{2\sigma}.
+\]
+For $t>0$ write $g(t)=f(1,t)$ and $q(t)=f(-t,1)$. The two tile normals give the upper bounds on $u$
+\[
+ U_1=\sigma/2+tv-g(t),\qquad U_2=(\sigma/2-v+q(t))/t.
+\]
+These suffice for an ordinary chord. For shifted rows first require $|v|\le R$. Include the bounds $R$ and $1/\sigma-|v-A_1|$. For each $m>1$ set
+\[
+ P_m=\frac{m+t+|1-mt|}{2\sigma},\qquad N_m=\frac{m+1+(m-1)t}{2\sigma}.
+\]
+Substitution of the four ray directions adds
+\[
+ (P_m+v-A_m)/m,\quad (N_m-v+A_m)/m,\quad
+ N_m+mv-B_m,\quad P_m-mv+B_m.
+\]
+The minimum is the right reach. Negate $v$ and the shifts to obtain the left reach. For vertical lines exchange coordinates and swap the reaches. Clip the resulting parameter interval to each weighted segment. A reversed interval contributes zero.
+
+\begin{lemma}[Eight endpoint estimates]\label{lem:box}
+Suppose $t\in[\alpha,\beta]$ and each center coordinate lies between two affine functions of $t$. Fix a subset of the weighted segments. At each moving corner, bound each clipped length from below by an affine function of $t$ as described below. The smallest of the eight endpoint sums is a lower bound throughout the box for positive tilts.
+\end{lemma}
+
+\begin{proof}
+Use signed length, the minimum of the right endpoint and the segment end minus the maximum of the left endpoint and the segment start. This quantity is concave in the center at fixed $t$. Omitting a segment costs nothing in a lower bound. On a shifted row require the condition $|v|\le R$ throughout the box, checked at the endpoints by concavity of $R$. Otherwise omit the row.
+
+Split at each $1/m$ so $g$ and $q$ are affine. At a moving corner $y=y_0+bt$ put $q(t)=q_0+q_1t$ and $\Delta=\beta-\alpha$. The second derivative of $U_1$ is at most $1/2+2b$. Its secant lowered by $\max(0,1/2+2b)\Delta^2/8$ is therefore a lower bound. For the other normal write
+\[
+ U_2=-b+q_1+\frac{1/2+h-y_0+q_0}{t}+\frac{t}{2(1+\sigma)}.
+\]
+The final term is concave. For a nonnegative reciprocal numerator use the tangent to $1/t$ at the midpoint, or at $\beta$ if $\alpha=0$. For a negative numerator take the secant of the signed term when $\alpha>0$. Omit the row if the numerator is negative and $\alpha=0$. A value computed at zero by this interpolation only certifies positive tilts.
+
+Use secants for $R,P_m,N_m$. Indeed the sign of the second derivative of $(a+bt)/(2\sigma)$ is the sign of $a(2t^2-1)-3bt$. For $m\ge2$ the latter is nonpositive at the endpoints of the respective pieces and convex between them. For $1/\sigma$ use the secant up to $1/2$ and lower it by $\Delta^2/8$ above $1/2$, since $(1/\sigma)''\le1$. The negative absolute value in the diagonal test is concave.
+
+Minima of affine lower bounds dominate the interpolation of their endpoint minima. This also handles clipping. Sum with the same selected segments at every vertex. Interpolate first along each moving corner, then use concavity in the center at fixed tilt.
+\end{proof}
+
+\paragraph{Subdivision and arithmetic.}
+Start with a pair of center cells and one of five tilt bands bounded by $0,\eta,1/8,1/4,1/2,1$. The first cut $\eta$ is $1/64$ for the shifted fields and $1/32$ in the primary side-fourteen check. On the four nonuniform grids halve $1/32$ until the first cut is smaller than the width of every center cell. Small tilts use moving cuts such as $a+t/2,b-t/2$ within a center interval $[a,b]$. Further cuts track changes of the active lines. The wall test uses $R(\alpha)$ or the identity
+\[
+ R(t)=\tfrac12+t\,\frac{1+\sigma-t}{2\sigma(1+\sigma)}.
+\]
+The coefficient of $t$ decreases on $[0,1]$, so using its value at $\beta$ gives an affine lower bound.
+
+A density row is decomposed into constant segments by removing its minimum and recursing on either side of a minimizer. The programs check reconstruction. Some sum all selected segments directly. Others sum together the segments meeting a common subinterval of the eight estimated chords. They integrate the common part exactly. Extending outward from either endpoint, they use the running minimum of the density. Indeed at each positive density level the decomposition consists of the connected runs attaining that level. A run meeting the common part continues exactly until the first drop below its level. Consequently the outward integral is concave in the extension length. Segments strictly beyond this group are still available for individual tests.
+
+The verifiers use signed integer arithmetic with outward rounding. For tilt $j/d$ with $d=2^{24}$, the integer square root of
+$G^2+\lfloor G^2j^2/d^2\rfloor$ bounds $G\sigma$ from below and its successor bounds it from above. The primary side-fourteen program uses $999\,999\,840$ in place of $G$ for internal lengths. Each time a box fails to reach its target the program subdivides or retains a certified lower bound for that entire box. Lowering a target for a root preserves its earlier successful tests. The resulting \file{PAY} records give upper bounds on deficits over whole roots.
+
+\section{Compensation at side eleven}\label{sec:eleven}
+
+On this board $T=997\,865\,500$. The center cell with indices $(i,j)$ has side $1/32$ and lower left corner $((16+i)/32,(16+j)/32)$. Number the five tilt bands from zero. The field check finds twenty exceptional roots out of $160^2\cdot5=128\,000$. A placement on a common boundary uses one valid description. Each oriented cell contains at most one tile center since the inscribed disks force a separation of at least one.
+
+\subsection{Twelve local tests}
+
+For each row of Table~\ref{tab:requests}, let $A$ be a tile in the indicated root with charge below $T$. The local check gives two facts. First, $A$ misses the specified ordinary segment. Second, every other tilted tile disjoint from $A$ that meets this segment receives at least $T$ plus the stated excess. All coordinates in the table refer to the representative before applying a board symmetry.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrlr r@{}}
+\toprule
+$(i,j)$&Band&Deficit&Fixed&Interval&Weight&Excess\\
+\midrule
+$(28,58)$&4&76\,203&$y=80/32$&$[1.8704,1.8713]$&82\,112&310\,000\\
+$(33,52)$&4&159\,056&$x=56/32$&$[1.6349,1.6358]$&179\,001&600\,000\\
+$(28,90)$&4&147\,681&$y=112/32$&$[1.8727,1.8739]$&156\,070&600\,000\\
+$(59,37)$&4&302\,425&$y=1$&$[2.330,2.332]$&440\,906&310\,000\\
+$(60,37)$&4&228\,986&$y=1$&$[2.330,2.332]$&440\,906&310\,000\\
+$(61,25)$&4&136\,588&$y=1$&$[2.838,2.841]$&416\,603&310\,000\\
+$(92,25)$&4&147\,486&$y=51/32$&$[3.8086,3.8099]$&149\,695&600\,000\\
+$(118,58)$&4&422\,893&$y=80/32$&$[4.7407,4.7481]$&427\,777&600\,000\\
+$(124,59)$&3&159\,427&$x=144/32$&$[1.8471,1.8489]$&170\,046&600\,000\\
+$(79,32)$&1&213\,246&$y=1$&$[2.766,2.771]$&314\,880&310\,000\\
+$(80,32)$&1&282\,330&$y=1$&$[2.766,2.771]$&314\,880&310\,000\\
+$(86,32)$&1&245\,723&$y=1$&$[2.880,2.884]$&527\,983&310\,000\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on deficits and lower bounds on available payment. Segment coordinates are exact. Weights are rounded down.}\label{tab:requests}
+\end{table}
+
+\paragraph{How the local facts are checked.}
+Subdivide the root for $A$ again. Boxes already receiving $T$ require no action. For the other boxes verify containment in smaller listed regions and exclusion of the whole assigned segment. A possible second tile $B$ is within $\sqrt2/2$ of the segment at its center. Enclose all such centers and both signs of slope. Subdivide until $B$ cannot fit, misses the segment, overlaps $A$, or has the required excess. An unresolved leaf here stops the check.
+
+For signed slopes $a,b$ and displacement $(x,y)$ between centers, strict overlap of projections on the two edge normals of the first tile is equivalent to
+\[
+ 2\max(|x+ay|,|y-ax|)<
+ \sqrt{1+a^2}+\frac{1+ab+|a-b|}{\sqrt{1+b^2}}.
+\]
+This follows by summing support radii. Test the other two normals by interchanging the tiles. Strict overlap on all four rules out disjoint interiors by the separating axis theorem.
+
+On $y=1$ the checker also finds a point $(p,1)$ strictly inside $A$, to the left of its segment. The values of $p$ for the four distinct segments, in increasing order, are $2.306,2.747,2.820,2.862$. A tile reaching the segment cannot contain this point. For example, if $B$ has center $(X,Y)$ with $Y\le1$ and slope $t>0$, its nonempty chord starts at or to the left of $X-(1-t)/2$. The two lower cuts relative to $X$ are $-\sigma/2-t(1-Y)$ and $(1-Y-\sigma/2)/t$. For the latter use the wall bound $Y\ge R$, which gives
+\[
+ \sigma/2+Y-1\ge(\sigma+1/\sigma)/2-1+t/(2\sigma)\ge t(1-t)/2.
+\]
+Thus $X-(1-t)/2\le p$ and intersection with the segment would force containment of the interior point.
+
+\subsection{Paying several deficits at once}
+
+\begin{lemma}\label{lem:pay}
+The deficits of all occurrences of Table~\ref{tab:requests} can be covered simultaneously by unclaimed ordinary weight and excess charge on other tiles.
+\end{lemma}
+\begin{proof}
+Make one request per deficient tile, for the deficit bound in its row. Use the segment's unclaimed weight if no tile meets it. Otherwise assign the request to one tile meeting it. We need to control competing requests.
+
+Make a graph with one vertex for each of the eight images of each row. Discard a pair if the maximum center distance between its cells is less than one. For every remaining pair the two assigned segments are disjoint, so no two requests can use the same vacant weight. Connect the pair if the segments are at distance at most $\sqrt2$. Both distance tests compare integer squares of distances between rectangles, allowing a rectangle to degenerate to a segment.
+
+The calculation gives $96$ vertices, $108$ edges and no triangles. All requests assigned to one tile form a clique by its diameter, hence number at most two. A single request costs at most its guaranteed excess. For every edge the sum of the two deficits is at most the larger of the two guaranteed excesses. The only pair type with both guarantees $310\,000$ consists of two images of $(28,58)$, costing $152\,406$ in total. All other pairs have at least one guarantee of $600\,000$, while the largest pair costs $570\,574$.
+\end{proof}
+
+\paragraph{The eight remaining types.}
+Use a superscript $\top$ for a transposed center cell. The first four rows of Table~\ref{tab:residual} each have eight images. The last row pairs a cell with its transpose before taking just the four midline reflections. The squared diameter of that pair is at most $2(7/32)^2<1$. The farthest corners give a squared diameter below one for every group. Thus each group pays at most its largest deficit.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cells & Images & Maximum deficit\\
+\midrule
+$(24,126),(37,100),(129,33)^\top$&8&229\,420\\
+$(91,65),(62,97)^\top$&8&41\,102\\
+$(28,89)$&8&2\,406\\
+$(95,127)$&8&46\,202\\
+$(24,30),(24,30)^\top$&4&13\,604\\
+\bottomrule
+\end{tabular}
+\caption{The 36 residual groups account for all 64 oriented cells.}\label{tab:residual}
+\end{table}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+At side eleven Lemma~\ref{lem:pay} and Table~\ref{tab:residual} give the remaining allowance
+\[
+ E=8(229\,420+41\,102+2\,406+46\,202)+4(13\,604)=2\,607\,456.
+\]
+For any proposed family of 114 disjoint tilted tiles, adding the charges and unused weights and canceling the internal payments gives
+\[
+ 114T\le B+E=113\,756\,205\,828<113\,756\,667\,000=114T.
+\]
+This rules out strict compression. At sides twelve and thirteen the disk checks cover every recorded deficit. At side fourteen the field has no deficits. The same counting argument gives $nT\le B+D$ on each of these three boards, contradicting Table~\ref{tab:budget}. The grid gives the upper bounds.
+
+On the four smaller boards the aligned and tilted checks with the disks cover every closed tile. Lemma~\ref{lem:boundary} gives the owned charge, so a packing at $L$ would again imply $nT\le B+D$. Attainment makes the four lower bounds strict.
+\end{proof}
+
+\clearpage
+\section{Reproduction}
+
+The \repo{}{\emph{finite verification package}} contains the data, the integer subdivision programs and the accounting code. Run \file{bash verify.sh} there, or append one of the eight tile counts. The C++ programs recompute coverage before the Python checker reads the results. The second calculation for 137 checks the two exceptional roots by direct summation. The second calculation for 189 changes the length scale, the first tilt cut and the summation method. No optimization program is needed.
+
+Table~\ref{tab:runs} gives the sizes of the main calculations. A root consists of two center intervals and one tilt band. The first four rows also count one aligned case per center pair. A deficient root has a positive shortfall before corrections, even when the field alone might suffice at some of its placements.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$n$&Roots&Boxes visited&Deficient roots&Correction\\
+\midrule
+42 &30\,246 &1\,805\,354 &1&disks\\
+57 &23\,064 &1\,544\,773 &5&disks\\
+74 &37\,446 &8\,930\,103 &1&disks\\
+93 &47\,526 &7\,174\,818 &9&disks\\
+114&128\,000&81\,383\,748&20&compensation and groups\\
+137&154\,880&32\,413\,634&2&disks\\
+162&184\,320&40\,905\,003&4&disks\\
+189&165\,620&10\,299\,952&0&none\\
+\bottomrule
+\end{tabular}
+\caption{The main runs. The box counts refer to positive tilts. The separate local check for 114 visits another $280\,363$ boxes for the deficient tile and $244\,384$ for the neighbor.}\label{tab:runs}
+\end{table}
+
+\paragraph{Example of a replay.}
+At side twelve the two exceptional center cells have indices $(26,99)$ and $(125,61)$ on the $1/32$ mesh starting at $1/2$. Their midpoints are $(85,231)/64$ and $(283,155)/64$. Every corner is within $\sqrt2/64$ of the corresponding midpoint. Thus disks of radius $1/G$ at these points are contained in every tile centered in the respective cells. Assigning the two deficit bounds to these disks and their images costs
+\[
+ 8(34\,963+82\,051)=936\,112.
+\]
+The supplementary calculation reduces these two shortfall estimates to $32\,433$ and $62\,498$. Table~\ref{tab:budget} uses the original, larger costs.
+
+\paragraph{Scope of formalization.}
+The Lean proofs in \file{SquarePacking.Finite.SevenDeletions} formalize the counting arguments, the tilt reduction and the compensation inequality. The geometric hypotheses are supplied by the calculations and the interpretation of the fields and subdivisions above. The external programs are outside the Lean kernel.
+
+\begin{thebibliography}{9}
+\bibitem{lines}
+P.~Vachharajani, \emph{Square packing proofs}, 2026.
+\href{https://doi.org/10.5281/zenodo.25241146}{Zenodo} and Squares Project \issue{1261}.
+\bibitem{winter}
+J.~de Winter, \emph{Square packing lower bounds}, 2026.
+Squares Project \issue{1325} and \issue{1330}.
+See the \href{https://github.com/JoostdeWinter/square-packing/blob/3448143e457743a5b486c3044a58e2d1711e08dc/lower_bounds_dec18/CHARGES.md}{directional selectors for 58 squares} and the
+\href{https://github.com/JoostdeWinter/square-packing/blob/9547af042c557afe7f5e7bd24967bef62097a892/lower_bounds_dec16/analytical/eighteen/refit.cpp}{eight-vertex checker}.
+\bibitem{family}
+P.~Vachharajani, Squares Project \issue{1331}, 2026. Certificates for seven deletions on integer sides at least nineteen.
+\end{thebibliography}
+\end{document}

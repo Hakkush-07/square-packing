@@ -19,6 +19,7 @@ lake exe checkSixFace
 | When does beating the grid cost more than five? | [Grid](../SquarePacking/Finite/Grid.lean) | [Local certificates and cited bounds](../SquarePacking/Finite/Endpoints.lean) |
 | Which tiles prevent local compression? | [Göbel packings](../SquarePacking/Finite/Goebel.lean) | [Diagonal chords](../SquarePacking/Finite/Goebel/Segment.lean) and [staircase rows](../SquarePacking/Finite/Goebel/Elbow.lean) |
 | Can six deletions suffice? | [SixDeletions](../SquarePacking/Finite/SixDeletions.lean) | [Closed-tile counting](../SquarePacking/Finite/StrictCover.lean), [uniform rectangle proof](../SquarePacking/Finite/SixDeletions/) and [seven cubic deletions](../SquarePacking/CubePacking/SevenDeletions.lean) |
+| What happens after seven deletions at sides 7–14? | [SevenDeletions](../SquarePacking/Finite/SevenDeletions.lean) | [One-sided limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean), [charges](../SquarePacking/Finite/SevenDeletions/Charge.lean), [rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) and [neighbor compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) |
 | When can a square grid shrink? | [Deficiency](../SquarePacking/Deficiency.lean) | [Compression](../SquarePacking/Deficiency/Compression.lean) and [chord counting](../SquarePacking/Deficiency/ChordCounting.lean). |
 | What does the strip measure imply? | [StripMeasure](../SquarePacking/StripMeasure.lean) | A separate [planar measure argument](../SquarePacking/StripMeasure/). |
 | Which cube counts force a given side? | [CubePacking.Finite](../SquarePacking/CubePacking/Finite.lean) | [Common geometry](../SquarePacking/CubePacking/Geometry/), [side-three estimates](../SquarePacking/CubePacking/SideThree/), [weighted planes](../SquarePacking/CubePacking/GridCover.lean) and [square-containing sections](../SquarePacking/CubePacking/SquareSections.lean). Each side-three count has its own [build target](verification.md#checking-a-side-three-result-on-its-own). |
@@ -30,7 +31,7 @@ lake exe checkSixFace
 
 ## Checking the finite square results
 
-`lake build SquarePacking.Finite` builds the [four branches](../SquarePacking/Finite.lean) together. For a smaller build choose `SquarePacking.Finite.Goebel`, `SquarePacking.Finite.Grid`, `SquarePacking.Finite.HalfIntegers` or `SquarePacking.Finite.SixDeletions`. The Göbel proof uses only the geometric hypotheses on the selected tiles. The half-integer theorem takes six board certificates and one periodic density hypothesis.
+`lake build SquarePacking.Finite` builds the [five branches](../SquarePacking/Finite.lean) together. For a smaller build choose `SquarePacking.Finite.Goebel`, `SquarePacking.Finite.Grid`, `SquarePacking.Finite.HalfIntegers`, `SquarePacking.Finite.SixDeletions` or `SquarePacking.Finite.SevenDeletions`. The Göbel proof uses only the geometric hypotheses on the selected tiles. The half-integer theorem takes six board certificates and one periodic density hypothesis.
 
 The grid theorems take `GridCertificates` for twelve local boards and `CitedBounds` for 32 survey inequalities. Callers with the full fifteen-board `Certificates` can pass it directly. Lean applies `Certificates.grid` to select the twelve boards. [Grid certificates](../SquarePacking/Finite/Endpoints.lean#L50) · [Verification guide](verification.md#finite-squares-and-half-integer-rectangles)
 
@@ -43,6 +44,8 @@ For six deletions, [`Uniform`](../SquarePacking/Finite/SixDeletions/Coverage.lea
 | $s(k^2-6)=k$ for $k\ge9$ | `Finite.minimumSide_six_deletions` | `Uniform` and `FiniteChecks` |
 | $s_3(n)=k$ for $k^3-7\le n\le k^3$, $k\ge9$ | `CubePacking.minimumSide_seven_deletions_interval` | The square family and the half-strip cover |
 | The same cube interval for $k\ge5$ | `CubePacking.minimumSide_seven_deletions_interval_of_five` | The preceding inputs and `GridPlanes.CoversFiveToEight` |
+
+The [seven-deletion module](../SquarePacking/Finite/SevenDeletions.lean) has one theorem per board. The names use the tile count, so `Finite.minimumSide_93` gives the strict bound and `Finite.minimumSide_114` gives the first equality. Each takes only the input for that board. `Finite.minimumSide_seven_deletions` combines the four exact results for $11\le k\le14$. Its `ExactChecks` consists of `NeighborChecks` at side eleven and the three single-tile covers at sides twelve through fourteen. [External inputs and budgets](verification.md#seven-deletions)
 
 ## Following the two cube transfers
 

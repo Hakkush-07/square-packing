@@ -10,6 +10,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | The $k^{-2/5}$ first-tile lower bound, the uniform lower bound for $1\le m\le k$, and the exact grid plateau, all for independently rotated tiles | Lean also derives the matching upper bound from the $O(x^{3/5})$ waste estimate supplied by the cited planar constructions. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
 | [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and the signed wall-shift estimate for the fine field | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles) supply budgets and local coverage. |
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, selector counting, wall budget, cap geometry, area measures, local reduction and the square and cubic deductions | [Finite boards, wall and corner checks](#six-deletions) with the paper’s array comparisons. The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
+| [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Boundary ownership, rotation after enlargement, integrated selector counting, compensation and the eight deductions | [Eight finite calculations](#seven-deletions) and the paper’s geometric interpretation of the fields and local checks |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Row selection, local obstruction with layers and endpoint rigidity on the selected tiles | No computation. The [paper](../papers/thirteen-squares-that-prevent-compression.pdf) also gives the construction, sliding and exceptional motion. |
 | [Two-face transfer](../SquarePacking/CubePacking/Transfer.lean) | The orientation check implies the finite deletion bound and the real-side waste comparison. The cap estimate is analytic. | [Exact integer check](../verification/external/two-face/README.md) |
@@ -81,7 +82,7 @@ bash verification/external/square-packing/verify.sh
 | $W(k+1/2)\ge25/4$ for all $k\ge6$ | `bash "$dir/verify.sh" finite --n 37 51 67 85 105 127` and `bash "$dir/verify.sh" half` |
 | The finer rectangle bound and $1/(84L)$ gain | `bash "$dir/verify.sh" rectangles` |
 | The twelve local boards used for the grid comparison | `bash "$dir/verify.sh" finite --n 37 42 50 51 65 66 67 74 83 84 85 93` |
-| All strict finite endpoints | `bash "$dir/verify.sh" finite` |
+| All fifteen endpoints in the original table | `bash "$dir/verify.sh" finite` |
 
 A covering measure with mass below $n$ gives $s(n)>L$. The periodic argument reduces coverage to the center, a wall or a corner. The external checks supply the budgets and test tiles at the corners and walls. [Measure bound](../SquarePacking/Finite/Measure.lean) · [Coverage reduction](../SquarePacking/Finite/Periodic.lean)
 
@@ -131,6 +132,22 @@ The last command supplies the half-strip input for the cube corollary at $k\ge9$
 The [Lean reduction](../SquarePacking/Finite/SixDeletions/Coverage.lean) uses the [paper’s](../papers/six-deletions-from-a-square-grid.pdf) comparison of the line arrays with the reference corner and wall. Lean proves the cap estimate and constructs the area measures. The line-array interpretation, the comparison and the correctness of the external interpolation checks remain outside Lean. At sides 6–9 the [extension bound](../SquarePacking/Finite/SixDeletions/Obstruction.lean) takes the separated probes and their one-sided deficit limits as inputs. It rules out keeping specific corner weights.
 
 At side nine the new certificate changes those weights and adds selectors. Lean proves that [directional selectors](../SquarePacking/Finite/StrictCover.lean) can pay at most once on disjoint closed tiles, then checks both strict budget inequalities. The reduction to finitely many directions and the coverage of all positions and angles remain external.
+
+### Seven deletions
+
+The [finite results](../results/square-packing.md#seven-deletions-from-a-square-grid) cover $k^2-7$ tiles for $7\le k\le14$. Each count has its own field. Run the checks from the repository root with GCC, OpenMP and Python 3.
+
+```sh
+dir=verification/external/seven-deletions
+lake build SquarePacking.Finite.SevenDeletions
+python3 -IBu "$dir/check.py" --inputs | diff -u "$dir/inputs.txt" -
+lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+bash "$dir/verify.sh"
+```
+
+The comparisons check all eight sizes, thresholds, rounded costs and residual allowances. The last command recomputes the geometric bounds for every board. Append a tile count such as `114` for a single result or `small` for the four strict bounds. [Instructions and source notices](../verification/external/seven-deletions/README.md)
+
+The [Lean proofs](../SquarePacking/Finite/SevenDeletions.lean) prove the [one-sided limit](../SquarePacking/Finite/SevenDeletions/Boundary.lean) at each nonintegral side, count disjoint charges and derive the eight bounds. At side eleven Lean also proves that the graph conditions limit each neighbor to two requests and that the residual groups cost $2\,607\,456$ ticks in total. The [paper](../papers/seven-deletions-from-a-square-grid.pdf) explains the passage from the integer checks to the geometric hypotheses. The coverage of the continuous placement space, the disk tests and the geometric construction of the compensation data remain external.
 
 ### Finite transfers from the plane
 

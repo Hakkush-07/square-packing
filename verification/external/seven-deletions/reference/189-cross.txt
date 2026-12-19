@@ -1,0 +1,3 @@
+integer slack 3070020
+TABLE 28 side 13970880000 scale 997920000 cost 188584909980
+DONE 182 roots 198744 nodes 23515854 depth 32 target 997820000 loose 0

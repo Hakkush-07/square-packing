@@ -34,6 +34,20 @@ jobs:
       - name: Replay both side-nine checks, earlier boards, periodic wall and corners
         run: python3 -IBu verification/external/six-deletions/all.py
 
+  seven-deletions:
+    name: Seven deletions (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [small, 114, 137, 162, 189]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/seven-deletions
+      - name: Check the finite fields and account for shortfalls
+        run: bash verification/external/seven-deletions/verify.sh "${{ matrix.group }}"
+
   weighted-planes:
     name: Weighted planes (external C++ check)
     runs-on: ubuntu-latest
@@ -112,6 +126,12 @@ jobs:
         run: |
           dir=verification/external/six-deletions
           python3 -IBu "$dir/all.py" --inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare all eight seven-deletion budgets with Lean
+        shell: bash
+        run: |
+          dir=verification/external/seven-deletions
+          python3 -IBu "$dir/check.py" --inputs | diff -u "$dir/inputs.txt" -
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean

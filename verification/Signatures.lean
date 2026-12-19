@@ -77,6 +77,25 @@ example (half : CubePacking.SixFace.Replay .halfStrip) (h : Uniform)
 
 end SixDeletions
 
+section SevenDeletions
+
+open Finite.SevenDeletions
+
+example (h : seven.OneSided) : 6.875 < minimumSide 42 := Finite.minimumSide_42 h
+example (h : eight.OneSided) : 7.914 < minimumSide 57 := Finite.minimumSide_57 h
+example (h : nine.OneSided) : 8.9465 < minimumSide 74 := Finite.minimumSide_74 h
+example (h : ten.OneSided) : 9.9645 < minimumSide 93 := Finite.minimumSide_93 h
+example (h : NeighborChecks) : minimumSide 114 = 11 := Finite.minimumSide_114 h
+example (h : twelve.Covered) : minimumSide 137 = 12 := Finite.minimumSide_137 h
+example (h : thirteen.Covered) : minimumSide 162 = 13 := Finite.minimumSide_162 h
+example (h : fourteen.Covered) : minimumSide 189 = 14 := Finite.minimumSide_189 h
+
+example (h : ExactChecks) {k : ℕ} (lo : 11 ≤ k) (hi : k ≤ 14) :
+    minimumSide (k ^ 2 - 7) = k :=
+  Finite.minimumSide_seven_deletions h lo hi
+
+end SevenDeletions
+
 section GridThreshold
 
 open WastedSpace

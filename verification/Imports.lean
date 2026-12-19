@@ -50,6 +50,8 @@ def main : IO Unit := do
       (`Finite.Grid, [`Finite.HalfIntegers, `Finite.Goebel, `WastedSpace]),
       (`Finite.HalfIntegers, [`Finite.Endpoints, `Finite.Goebel, `WastedSpace]),
       (`Finite.SixDeletions, [`Finite.Grid, `Finite.HalfIntegers, `CubePacking.SixFace, `WastedSpace]),
+      (`Finite.SevenDeletions, [`Finite.Grid, `Finite.HalfIntegers, `Finite.SixDeletions,
+        `CubePacking.SixFace, `WastedSpace]),
       (`CubePacking.SixFace.Certificate, geometry),
       (`CubePacking.Dichotomy.Grid, geometry),
       (`CubePacking.SquareSections, [`CubePacking.GridCover, `CubePacking.SixFace, `CubePacking.Sixteen]),

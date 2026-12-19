@@ -1,5 +1,75 @@
 import SquarePacking
 
+/-- info: 'SquarePacking.Finite.SevenDeletions.exists_tilted' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.exists_tilted
+
+/-- info: 'SquarePacking.Finite.SevenDeletions.owned_sum_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.owned_sum_le
+
+/-- info: 'SquarePacking.Finite.SevenDeletions.owned_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.owned_lower
+
+/-- info: 'SquarePacking.Finite.SevenDeletions.Field.sum_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.Field.sum_le
+
+/-- info: 'SquarePacking.Finite.SevenDeletions.Compensation.bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.SevenDeletions.Compensation.bound
+
+/-- info: 'SquarePacking.Finite.minimumSide_42' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_42
+
+/-- info: 'SquarePacking.Finite.minimumSide_57' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_57
+
+/-- info: 'SquarePacking.Finite.minimumSide_74' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_74
+
+/-- info: 'SquarePacking.Finite.minimumSide_93' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_93
+
+/-- info: 'SquarePacking.Finite.minimumSide_114' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_114
+
+/-- info: 'SquarePacking.Finite.minimumSide_137' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_137
+
+/-- info: 'SquarePacking.Finite.minimumSide_162' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_162
+
+/-- info: 'SquarePacking.Finite.minimumSide_189' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_189
+
+/-- info: 'SquarePacking.Finite.minimumSide_seven_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_seven_deletions
+
 /-- info: 'SquarePacking.Finite.Selector.intersects_of_projections' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
