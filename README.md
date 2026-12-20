@@ -11,12 +11,13 @@ This collection studies how tightly unit squares, cubes and higher-dimensional h
 | Subject | What you’ll find |
 |---|---|
 | [Square packing](results/square-packing.md) | $W(k+1/2)=\Theta(k^{3/5})$, $c^{\ast}(k)=\Theta(k^{3/8})$, the sharp $25/4$ minimum from side $6.5$, grid thresholds and Göbel packings |
+| [Orientations and tilt](results/orientations.md) | Waste with one, two or three orientations, thresholds near integer sides and the number of tiles that must turn |
 | [Finite cube packings](results/finite-cube-packing.md) | A proposed computer-assisted proof of $s_3(n)=3$ for $16\le n\le27$, small counts and exact intervals for every integer side from four onward |
 | [Cubic asymptotics](results/cubic-asymptotics.md) | Wasted volume at real side lengths, the cost of shrinking a cubic grid, and finite transfers from squares |
 | [Hypercube packing](results/hypercube-packing.md) | $s_d(k^d-1)=k$ for $d,k\ge2$, common balls, two tiles and growth with dimension |
 | [Unavoidable sets](results/unavoidable-sets.md) | The jump from eight to eleven marks, finite thresholds, fractional weights and their consequences for packings |
 | [Piercing density](results/piercing-density.md) | $\rho_2=2/\sqrt3$ for squares in every orientation, the optimal periodic arrangement and higher-dimensional bounds |
-| [Related problems](results/related-problems.md) | Sloping walls, restricted orientations, grid extensions, covering measures and lattice repairs |
+| [Related problems](results/related-problems.md) | Sloping walls, grid extensions, covering measures and lattice repairs |
 
 Here $s_d(n)$ is the least side needed for $n$ unit hypercubes, $W(x)$ is the minimum wasted area in a square of side $x$, and $c^{\ast}(k)+1$ is the fewest deletions that let a square grid shrink. Tiles may rotate independently and touch at their boundaries.
 

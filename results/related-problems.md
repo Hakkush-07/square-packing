@@ -2,7 +2,7 @@
 
 [All results](../README.md#results) · [Packing unit squares](square-packing.md) · [Proof guide](../docs/wasted-space.md) · [Verification](../docs/verification.md)
 
-How much waste does a sloping wall force? Can two tile orientations already beat the ordinary grid? Can an efficient packing survive a change in the size of the container?
+How much waste does a sloping wall force? Can an efficient packing survive a change in the size of the container?
 
 This page collects **working arguments under review**. The tables state the proposed bounds and identify additional hypotheses. The [Lean results](#lean-coverage) cover some ingredients. The applications on this page remain unformalized.
 
@@ -44,18 +44,7 @@ The height condition matters. If $h$ is an integer, adding any integer number of
 
 ## Two orientations
 
-Count directions modulo a quarter turn. The number of available orientations and their distance from alignment impose different constraints.
-
-| Allowed orientations | Proposed result |
-| --- | --- |
-| The grid and one tilt chosen for the side $x$ | Every sufficiently large square of side $x$ admits waste $O(x^{2/3})$ with a tilt of order $x^{-1/3}$. |
-| Every nonzero inclination has magnitude at least $\theta_0>0$ | At $x=k+r$ with $k$ an integer and $0<r<1$, every packing satisfies $E\ge r\theta_0 x/(\theta_0+Cr)$ for an absolute $C$. |
-
-For the construction, put an integer grid of side $\lfloor x-x^{2/3}\rfloor$ in one corner. Two bands of common width $h\asymp x^{2/3}$ remain. Choose $n=\lfloor h\rfloor+2$ and solve $n\cos\theta+\sin\theta=h$. Pack parallel stacks of $n$ squares at this tilt in the first band, then turn the stacks through a quarter turn for the second. The gaps cost $O(x/\sqrt h)$ and filling the ends with grid cells costs $O(h)$.
-
-For the second bound, a local inclination estimate limits the total length of the set of heights meeting tilted tiles to $CE/\theta_0$. Almost every other horizontal line has an integer covered length and loses at least $r$. For fixed $r$ and $\theta_0$ this forces linear waste. The optimal exponent with two freely chosen orientations remains undetermined here.
-
-A separate count of the five stack angles in [McClenagan’s construction](https://arxiv.org/abs/2602.01484), their reflections and the grid suggests that eleven orientations may suffice for $O(x^{3/5})$ waste. This reading still requires checking the fillings at the ends of the stacks.
+The [orientations and tilt results](orientations.md) develop the grid-and-bands construction and give a matching two-orientation lower bound at sides a fixed distance from the integers. They also treat [strict compression](orientations.md#two-orientations-near-integers) and [the number of tiles at each inclination](orientations.md#how-many-tiles-must-turn).
 
 ## Extending a compressed packing
 
@@ -117,4 +106,4 @@ The inclination is only of order $1/k$, yet the vertical grid phase changes by o
 
 ## Lean coverage
 
-The [planar library](square-packing.md#lean-coverage) includes the small-angle bound, phase estimates for rectangles, a staircase upper bound and the one-deletion theorem. The [finite weighted point theorem](../SquarePacking/Piercing/Finite.lean) supplies a related counting argument for discrete measures. The sloping seam, lattice repair, orientation constraints, extension inequalities and general measure arguments above require separate proofs.
+The [planar library](square-packing.md#lean-coverage) includes the small-angle bound, phase estimates for rectangles, a staircase upper bound and the one-deletion theorem. The [finite weighted point theorem](../SquarePacking/Piercing/Finite.lean) supplies a related counting argument for discrete measures. The sloping seam, lattice repair, extension inequalities and general measure arguments above require separate proofs.

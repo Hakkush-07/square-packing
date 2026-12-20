@@ -27,9 +27,9 @@ private theorem coe_directional {u : Point → ℝ} (hu : Differentiable ℝ u) 
   congrArg (fun A : Point →L[ℝ] ℂ => A v)
     ((Complex.ofRealCLM.hasFDerivAt.comp p (hu p).hasFDerivAt).fderiv)
 
-private theorem mode_mixed_bound {C E R K h : ℝ} {G f H : Point → ℝ}
-    (bounds : RescaledFieldBounds C E R G f H) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
-    (hsmall : 2 * R / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
+private theorem mode_mixed_bound {C E R V K h : ℝ} {G f H : Point → ℝ}
+    (bounds : RescaledFieldBounds C E R G f H V) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
+    (hsmall : 2 * V / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
     (cf : ContDiff ℝ ∞ f) (kf : HasCompactSupport f) (cH : ContDiff ℝ ∞ H)
     (kH : HasCompactSupport H) (s : TransportDirection → ℝ)
     (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d))
@@ -232,8 +232,8 @@ theorem mollifier_norms : ∃ K : ℝ, 0 ≤ K ∧ ∀ {h : ℝ}, 0 < h →
 terms are `R`, `M R²`, and `R / (E h)`. The kernel is the explicit positive
 unit-mass spatial mollifier above. -/
 theorem exists_smoothed_mixed_mode_bound {C : ℝ} (hC : 0 ≤ C) :
-    ∃ B : ℝ, 0 < B ∧ ∀ {E R h : ℝ} {G f H : Point → ℝ},
-      RescaledFieldBounds C E R G f H → 0 < E → 0 ≤ R → 0 < h → 2 * R / E ≤ 1 / 2 →
+    ∃ B : ℝ, 0 < B ∧ ∀ {E R V h : ℝ} {G f H : Point → ℝ},
+      RescaledFieldBounds C E R G f H V → 0 < E → 0 ≤ R → 0 < h → 2 * V / E ≤ 1 / 2 →
       Continuous G → HasCompactSupport G → ContDiff ℝ ∞ f → HasCompactSupport f →
       ContDiff ℝ ∞ H → HasCompactSupport H → ∀ (s : TransportDirection → ℝ)
       (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d))
@@ -252,7 +252,7 @@ theorem exists_smoothed_mixed_mode_bound {C : ℝ} (hC : 0 ≤ C) :
   have h₂ : 0 ≤ b₂ := by dsimp [b₂]; positivity
   have h₃ : 0 ≤ b₃ := by dsimp [b₃]; positivity
   refine ⟨B, by dsimp [B]; positivity, ?_⟩
-  intro E R h G f H fields hE hR hh hsmall cG kG cf kf cH kH s F m n M hm hn hmM hnM Ψ
+  intro E R V h G f H fields hE hR hh hsmall cG kG cf kf cH kH s F m n M hm hn hmM hnM Ψ
   let k (p : Point) := (spatialMollifier h p : ℂ)
   have ck : ContDiff ℝ 1 k := Complex.ofRealCLM.contDiff.comp ((contDiff_spatialMollifier h).of_le
     (by simp))

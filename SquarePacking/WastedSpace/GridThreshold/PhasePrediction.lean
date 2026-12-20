@@ -27,7 +27,7 @@ theorem contDiff_gridPhaseRate {ι : Type*} (d : TransportDirection) (tile : ι 
     ContDiff ℝ ∞ (gridPhaseRate d tile τ) :=
   ((contDiff_gridPhaseSpeed tile hd ht).comp d.physical.toContinuousLinearEquiv.contDiff).neg
 
-private theorem exists_prediction_density :
+theorem exists_prediction_density :
     ∃ C > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare)
       (_ : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
       (d : TransportDirection) {ε : ℝ}, 0 < ε → ε ≤ 1 / 256 →

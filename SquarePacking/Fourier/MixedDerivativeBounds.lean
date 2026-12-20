@@ -55,9 +55,9 @@ theorem TransportDirection.continuous_transverseLift (d : TransportDirection) {f
 
 /-- Plane integrals of the six products occurring in the mixed derivative.
 The last two estimates hold separately in both directions. -/
-theorem mixed_lift_product_integrals {C E R : ℝ} {G f H : Point → ℝ}
-    (bounds : RescaledFieldBounds C E R G f H) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
-    (hsmall : 2 * R / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
+theorem mixed_lift_product_integrals {C E R V : ℝ} {G f H : Point → ℝ}
+    (bounds : RescaledFieldBounds C E R G f H V) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
+    (hsmall : 2 * V / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
     (cf : ContDiff ℝ 1 f) (kf : HasCompactSupport f) (cH : ContDiff ℝ 1 H)
     (kH : HasCompactSupport H) (s : TransportDirection → ℝ)
     (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d)) :
@@ -180,9 +180,9 @@ private theorem rate_partial_bound {H : Point → ℝ} {B : ℝ} (cH : ContDiff 
 /-- The global remainder and divergence coefficient bounds of §5 for the two
 actual integral lifts. The phase multiplier can be any measurable function of
 modulus at most one, in particular the unit complex exponential of the lifts. -/
-theorem mixed_phase_coefficient_bounds {C E R : ℝ} {G f H : Point → ℝ}
-    (bounds : RescaledFieldBounds C E R G f H) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
-    (hsmall : 2 * R / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
+theorem mixed_phase_coefficient_bounds {C E R V : ℝ} {G f H : Point → ℝ}
+    (bounds : RescaledFieldBounds C E R G f H V) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
+    (hsmall : 2 * V / E ≤ 1 / 2) (cG : Continuous G) (kG : HasCompactSupport G)
     (cf : ContDiff ℝ 1 f) (kf : HasCompactSupport f) (cH : ContDiff ℝ 1 H)
     (kH : HasCompactSupport H) (s : TransportDirection → ℝ)
     (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d))

@@ -17,6 +17,27 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
   - type: unpublished
+    title: Three orientations suffice for optimal-order square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf"
+  - type: unpublished
+    title: Two-orientation square packing near integers
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-orientation-square-packing-near-integers.pdf"
+  - type: unpublished
+    title: Tilt scales and one extra square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tilt-scales-and-one-extra-square.pdf"
+  - type: unpublished
     title: Seven deletions from a square grid
     authors:
       - given-names: Hakan

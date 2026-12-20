@@ -9,7 +9,8 @@ import Mathlib.MeasureTheory.Function.Floor
 Complete the board by the pinwheel exterior grid. Each unit cell of the
 next larger integer square has a single comparison value for all the tiles
 it meets. Integrating the error uses the absolute discrepancy on one cell.
-Summing the local oscillations uses only the uncovered area outside the slits.
+The local oscillations can use either the full uncovered area or just the
+part outside the slits.
 -/
 
 @[expose] public section
@@ -81,8 +82,9 @@ private theorem gap_cost {h c : ℝ} (h₀ : 0 ≤ h) (hc : c ∈ Icc 0 1) (b : 
 
 /-- Cell cancellation with a common tile cutoff and a general normalized slit
 weight. The comparison is over full unit cells of the larger integer board,
-so it applies also to cells meeting the thin outer border. -/
-private theorem cell_balance {n k : ℕ} {ε L S : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1)
+so it applies also to cells meeting the thin outer border. The slit width σ
+used to control oscillation can be zero independently of the board excess ε. -/
+theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1)
     (P : Packing (Fin n) (k + ε) (k + ε)) (H : Point → ℝ)
     (hm : Measurable H) (hB : ∃ B, ∀ p, |H p| ≤ B) (hn : ∀ p, 0 ≤ H p)
     (hoff : ∀ p ∉ AboveInt.slitSet ε, 1 / 2 ≤ H p)
@@ -92,18 +94,18 @@ private theorem cell_balance {n k : ℕ} {ε L S : ℝ} (he : 0 ≤ ε) (he' : �
     (osc : ∀ z i j, (disk z 4 ∩ (P.pinwheelCompletion i).closedTile).Nonempty →
       (disk z 4 ∩ (P.pinwheelCompletion j).closedTile).Nonempty →
       |v (P.pinwheelCompletion i) - v (P.pinwheelCompletion j)| ≤ S *
-        (localWaste ((⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet ε)
+        (localWaste ((⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet σ)
           10 z).toReal) :
     (n : ℝ) - (∫ p in rect (k + ε) (k + ε), H p) + AboveInt.nonSlitWaste P ε / 2 ≤
       ∑ i, (1 - v (P.tile i)) * (1 - ∫ p in (P.tile i).closedTile, H p) +
-        L * S * (diskArea 12).toReal * AboveInt.nonSlitWaste P ε +
+        L * S * (diskArea 12).toReal * AboveInt.nonSlitWaste P σ +
         ∑ i, |1 - ∫ p in ((integerGrid (k + 1) (k + 1)).tile i).closedTile, H p| := by
   classical
   let a := (k : ℝ) + ε
   let b : ℝ := (k + 1 : ℕ)
   let R := rect b b
   let G := integerGrid (k + 1) (k + 1)
-  let U := (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet ε
+  let U := (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet σ
   let N := P.uncovered \ AboveInt.slitSet ε
   let W := fun z => (localWaste U 10 z).toReal
   let T (i : Fin n) := (P.tile i).openTile
@@ -230,7 +232,7 @@ private theorem cell_balance {n k : ℕ} {ε L S : ℝ} (he : 0 ≤ ε) (he' : �
       (add_comm ..))
   have sum := Finset.sum_le_sum (s := Finset.univ) (fun i _ => boundCell i)
   simp only [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum] at sum
-  have all := sum_local_at_grid (k := k + 1) (ε := ε) P ha
+  have all := sum_local_at_grid (k := k + 1) (ε := σ) P ha
   have err := mul_le_mul_of_nonneg_left all (mul_nonneg hL hS)
   have balance : ∑ i, (1 - v (P.tile i)) * (1 - ∫ p in (P.tile i).closedTile, H p) =
       ((n : ℝ) - ∑ i, ∫ p in (P.tile i).closedTile, H p) -
@@ -271,7 +273,7 @@ theorem gridCutoff_zero {K ε : ℝ} (hK : 0 < K) (he : 0 < ε)
       from le_max_right ..]
   simp [gridCutoff, min_eq_left (ge.trans (le_max_right ..))]
 
-private theorem complementary_oscillation {K ε : ℝ} (h : 0 < K * ε) (q q' : UnitSquare) :
+theorem complementary_oscillation {K ε : ℝ} (h : 0 < K * ε) (q q' : UnitSquare) :
     |(1 - gridCutoff K ε q) - (1 - gridCutoff K ε q')| ≤
       |AboveInt.slitInclination ε q - AboveInt.slitInclination ε q'| / (K * ε) := by
   let x := (AboveInt.slitInclination ε q - K * ε) / (K * ε)
@@ -309,7 +311,7 @@ theorem exists_gridCutoff_test_balance :
       rw [hq, AboveInt.slitThresholdConst]; positivity
     simp [v, gridCutoff_one hK he q small]
   have ha : 0 ≤ (k : ℝ) + ε := by positivity
-  have cut := cell_balance (S := D / (K * ε)) he.le (het.trans (min_le_right ..)) P H
+  have cut := grid_cell_balance (σ := ε) (S := D / (K * ε)) he.le (het.trans (min_le_right ..)) P H
     hm hB hn hoff cell_abs hL (by positivity) v hv axis (fun z i j hi hj => by
       have e := stab _ P.pinwheelCompletion (P.pinwheelCompletion_disjoint ha ha) he.le
         (het.trans (min_le_left ..)) z i j hi hj

@@ -192,17 +192,33 @@ theorem integrable_gradient {g : Point → ℝ} (hg : ContDiff ℝ 1 g)
 
 /-- Simultaneous budgets for the three macroscopic fields. The two directions of
 `projection` give the integrated row and column maxima in the draft. -/
-structure RescaledFieldBounds (C E R : ℝ) (G f H : Point → ℝ) : Prop where
+structure RescaledFieldBounds (C E R : ℝ) (G f H : Point → ℝ) (V : ℝ := R) : Prop where
   inclination_variation : (∫ p, ‖physicalGradient G p‖) ≤ C
   inclination_energy : (∫ p, G p ^ 2) ≤ C
   velocity_variation : (∫ p, ‖physicalGradient f p‖) ≤ C / E
   projection : ∀ d : TransportDirection,
     Integrable (d.sectionSup G) ∧ (∫ y, d.sectionSup G y) ≤ C ∧
     Integrable (d.sectionSup f) ∧ (∫ y, d.sectionSup f y) ≤ C / E
-  velocity_cap : ∀ p, |f p| ≤ 2 * R / E
+  /-- V bounds the velocity independently of the secant scale R. -/
+  velocity_cap : ∀ p, |f p| ≤ 2 * V / E
   secant_mass : (∫ p, H p) ≤ C
   secant_variation : (∫ p, ‖physicalGradient H p‖) ≤ C * R
   secant_cap : ∀ p, 0 ≤ H p ∧ H p ≤ 8 * R ^ 2 ∧ H p ≤ 4 * R * G p
+
+/-- Combine the velocity from one cutoff with the rate from a second.
+The only uniform speed bound used in the mixed derivative estimate is 1/2. -/
+theorem RescaledFieldBounds.with_velocity {C E R V : ℝ} {G f g H J : Point → ℝ}
+    (rate : RescaledFieldBounds C E R G f H)
+    (slope : RescaledFieldBounds C E V G g J) :
+    RescaledFieldBounds C E R G g H V where
+  inclination_variation := rate.inclination_variation
+  inclination_energy := rate.inclination_energy
+  velocity_variation := slope.velocity_variation
+  projection := slope.projection
+  velocity_cap := slope.velocity_cap
+  secant_mass := rate.secant_mass
+  secant_variation := rate.secant_variation
+  secant_cap := rate.secant_cap
 
 universe u
 

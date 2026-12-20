@@ -65,7 +65,7 @@ private theorem retainedHole_le (θ : ℝ) (z : Point) (ε : ℝ) (hc : 0 < Real
   exact mul_le_mul (bound z.1) (bound z.2) ENNReal.toReal_nonneg
     (ENNReal.toReal_nonneg.trans (bound z.1))
 
-private theorem raw_dissection (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200)
+theorem raw_dissection (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200)
     (tilt : 0 < q.inclination) :
     let Q := positiveTile q
     let c := Real.cos Q.angle
@@ -187,7 +187,7 @@ private theorem lengths_of_deficit {a ε θ U V g b loss d : ℝ} (ap : 0 < a)
     (u₀ : 0 ≤ U) (u₁ : U ≤ 2 * a) (v₀ : 0 ≤ V) (v₁ : V ≤ 2 * a)
     (gsize : g ≤ a + 20 * a ^ 2) (bsize : b ≤ 20 * a ^ 2)
     (removed : loss ≤ g * (U + V) + 2 * b * ε) (large : θ ^ 2 / 80 < loss)
-    (raw : -(800 * ε * θ ^ 2) < d)
+    (raw : -(900 * ε * θ ^ 2) < d)
     (hole : d ≤ (2 * a - U + 4 * a ^ 2) * (2 * a - V + 4 * a ^ 2) - 4 * a ^ 2 + loss) :
     a + 49 / 50 * a ≤ U ∧ a + 49 / 50 * a ≤ V := by
   have a₂ := sq_nonneg a
@@ -229,11 +229,11 @@ private theorem lengths_of_deficit {a ε θ U V g b loss d : ℝ} (ap : 0 < a)
 
 /-- If the raw weight incurs no sufficiently large surplus and the overlaps
 lose appreciable area, both slits contain their symmetric cores. -/
-theorem slitCoversCores_of_deficit (q : UnitSquare) {ε : ℝ} (he : 0 < ε)
+theorem slitCoversCores_of_small_surplus (q : UnitSquare) {ε : ℝ} (he : 0 < ε)
     (hes : ε ≤ retentionThreshold) (tilt : 0 < q.inclination)
     (small : q.inclination ≤ retentionThreshold)
     (loss : q.inclination ^ 2 / 80 < slitOverlapLoss ε q)
-    (raw : -(800 * ε * q.inclination ^ 2) < 1 - ∫ p in q.closedTile, extraSquareTest ε p) :
+    (raw : -(900 * ε * q.inclination ^ 2) < 1 - ∫ p in q.closedTile, extraSquareTest ε p) :
     slitCoversCores ε q := by
   let Q := positiveTile q
   let θ := Q.angle
@@ -265,10 +265,10 @@ theorem slitCoversCores_of_deficit (q : UnitSquare) {ε : ℝ} (he : 0 < ε)
   have hb : 0 < 1 - ε := by linarith
   have hb' : (1 - ε) ^ 2 ≤ 1 := by
     simpa using pow_le_pow_left₀ hb.le (show 1 - ε ≤ 1 by linarith) 2
-  have raw' : -(800 * ε * θ ^ 2) < d := by
+  have raw' : -(900 * ε * θ ^ 2) < d := by
     rw [← th] at raw
     have m := mul_lt_mul_of_pos_left raw (sq_pos_of_pos hb)
-    have n := mul_le_mul_of_nonneg_right hb' (show 0 ≤ 800 * ε * θ ^ 2 by positivity)
+    have n := mul_le_mul_of_nonneg_right hb' (show 0 ≤ 900 * ε * θ ^ 2 by positivity)
     dsimp [d]; nlinarith only [m, n]
   have eqn := raw_dissection q he.le es tilt
   change d = volume.real (intrinsicBox θ (-a) a (-a) a \ S) - 4 * a ^ 2 + slitOverlapLoss ε q at eqn
@@ -284,5 +284,15 @@ theorem slitCoversCores_of_deficit (q : UnitSquare) {ε : ℝ} (he : 0 < ε)
   change slitCoversPhase ε (49 / 50 * a) z.1 ∧ slitCoversPhase ε (49 / 50 * a) z.2
   exact ⟨slitCoversPhase_of_length gap (show 0 < len z.1 by linarith) x,
     slitCoversPhase_of_length gap (show 0 < len z.2 by linarith) y⟩
+
+/-- The weaker threshold used in the original nonnegative-mass proof. -/
+theorem slitCoversCores_of_deficit (q : UnitSquare) {ε : ℝ} (he : 0 < ε)
+    (hes : ε ≤ retentionThreshold) (tilt : 0 < q.inclination)
+    (small : q.inclination ≤ retentionThreshold)
+    (loss : q.inclination ^ 2 / 80 < slitOverlapLoss ε q)
+    (raw : -(800 * ε * q.inclination ^ 2) < 1 - ∫ p in q.closedTile, extraSquareTest ε p) :
+    slitCoversCores ε q := by
+  apply slitCoversCores_of_small_surplus q he hes tilt small loss
+  linarith only [raw, mul_nonneg he.le (sq_nonneg q.inclination)]
 
 end SquarePacking.WastedSpace.GridTile

@@ -44,12 +44,12 @@ private theorem primitive_le_four {a u μ : ℝ} (hμ : 0 < μ) (ha : μ / 2 ≤
 
 /-- A single nonzero mixed mode on a rotated unit square. The quadratic
 contribution uses the actual center phase, including its half-unit shift. -/
-theorem tile_mode_error (q : UnitSquare) {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) {M : ℝ}
+theorem tile_mode_error_weighted (q : UnitSquare) {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) {M : ℝ}
     (hmM : |(m : ℝ)| ≤ M) (hnM : |(n : ℝ)| ≤ M) (hsmall : M * q.inclination ≤ 1 / 8)
-    {ψ : Point → ℂ} (hs : ContDiff ℝ 2 ψ) (hψ : ∀ p, ‖ψ p‖ ≤ 1) :
+    {ψ : Point → ℂ} (hs : ContDiff ℝ 2 ψ) :
     ‖(∫ p in q.openTile, ψ p * planeMode m n p) +
       q.inclination ^ 2 • (centerMode q m n * ∫ p in q.openTile, ψ p)‖ ≤
-      130 * M * q.inclination ^ 3 +
+      130 * M * q.inclination ^ 3 * (∫ p in q.openTile, ‖ψ p‖) +
       ∫ p in q.openTile, tileDerivativeError |(m : ℝ)| |(n : ℝ)| q.inclination ψ p := by
   let μ := |(m : ℝ)|
   let ν := |(n : ℝ)|
@@ -103,8 +103,8 @@ theorem tile_mode_error (q : UnitSquare) {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 
   have cg : Continuous g := continuous_tileDerivativeError _ _ _ hs
   calc
     _ ≤ ∫ p in q.openTile, ‖err p‖ := norm_integral_le_integral_norm _
-    _ ≤ ∫ p in q.openTile, 130 * M * t ^ 3 + g p := by
-      apply setIntegral_mono_on (integ cerr.norm) (integ (cg.const_add _))
+    _ ≤ ∫ p in q.openTile, 130 * M * t ^ 3 * ‖ψ p‖ + g p := by
+      apply setIntegral_mono_on (integ cerr.norm) (integ ((hs.continuous.norm.const_mul _).add cg))
         q.isOpen_openTile.measurableSet
       intro p hp
       have hp' : p ∈ q.canonical.openTile := q.openTile_canonical.symm ▸ hp
@@ -129,15 +129,38 @@ theorem tile_mode_error (q : UnitSquare) {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 
       apply (add_le_add (norm_sub_le ..) le_rfl).trans
       apply (add_le_add (add_le_add (norm_sub_le ..) le_rfl) le_rfl).trans
       simp only [norm_mul, ← mul_assoc]
+      rw [Pi.add_apply]
       unfold g tileDerivativeError
       rw [← add_assoc, ← add_assoc]
       exact add_le_add (add_le_add (add_le_add
-        ((mul_le_of_le_one_right (norm_nonneg _) (hψ p)).trans hc)
+        (mul_le_mul_of_nonneg_right hc (norm_nonneg _))
         (mul_le_mul h₁ hu (norm_nonneg _) (by positivity)))
         (mul_le_mul h₂ hv (norm_nonneg _) (by positivity)))
         (mul_le_mul h₃ hw (norm_nonneg _) (by positivity))
     _ = _ := by
-      rw [integral_add (integ continuous_const) (integ cg), setIntegral_const]
-      simp [measureReal_def, g, μ, ν, t]
+      rw [integral_add (integ (hs.continuous.norm.const_mul _)) (integ cg),integral_const_mul]
+
+/-- The unit tile has area one, so a uniformly bounded test recovers the
+usual cubic error. -/
+theorem tile_mode_error (q : UnitSquare) {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) {M : ℝ}
+    (hmM : |(m : ℝ)| ≤ M) (hnM : |(n : ℝ)| ≤ M) (hsmall : M * q.inclination ≤ 1 / 8)
+    {ψ : Point → ℂ} (hs : ContDiff ℝ 2 ψ) (hψ : ∀ p, ‖ψ p‖ ≤ 1) :
+    ‖(∫ p in q.openTile, ψ p * planeMode m n p) +
+      q.inclination ^ 2 • (centerMode q m n * ∫ p in q.openTile, ψ p)‖ ≤
+      130 * M * q.inclination ^ 3 +
+      ∫ p in q.openTile, tileDerivativeError |(m : ℝ)| |(n : ℝ)| q.inclination ψ p := by
+  have h := tile_mode_error_weighted q hm hn hmM hnM hsmall hs
+  have hM := (abs_nonneg _).trans hmM
+  have ht := q.inclination_nonneg
+  apply h.trans
+  apply add_le_add_left
+  apply mul_le_of_le_one_right (by positivity)
+  have hi : IntegrableOn (fun p => ‖ψ p‖) q.openTile :=
+    ((hs.continuous.norm).continuousOn.integrableOn_compact q.isCompact_closedTile
+    ).mono_set q.openTile_subset_closedTile
+  have hc : IntegrableOn (fun _ => (1 : ℝ)) q.openTile :=
+    (continuous_const.continuousOn.integrableOn_compact q.isCompact_closedTile
+      ).mono_set q.openTile_subset_closedTile
+  simpa [setIntegral_const,measureReal_def] using integral_mono hi hc hψ
 
 end SquarePacking.Fourier

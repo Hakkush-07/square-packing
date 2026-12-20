@@ -24,6 +24,18 @@ jobs:
       - name: Reproduce the square and rectangle measures
         run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
 
+  orientations:
+    name: Orientation examples (exact arithmetic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/orientations
+      - name: Check the staircase blocks and the signed grid weight
+        run: |
+          python3 -IBu verification/external/orientations/block.py
+          python3 -IBu verification/external/orientations/signed_margin.py
+
   six-deletions:
     name: Six deletions (finite boards and uniform rectangles)
     runs-on: ubuntu-latest

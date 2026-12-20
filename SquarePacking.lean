@@ -15,4 +15,15 @@ public import SquarePacking.Piercing
 public import SquarePacking.StripMeasure
 public import SquarePacking.WastedSpace
 public import SquarePacking.WastedSpace.BelowInteger
+public import SquarePacking.WastedSpace.Chords
+public import SquarePacking.WastedSpace.FixedOrientations
 public import SquarePacking.WastedSpace.GridThreshold
+public import SquarePacking.WastedSpace.Orientations
+public import SquarePacking.WastedSpace.OrientationThreshold
+public import SquarePacking.WastedSpace.Staircase
+public import SquarePacking.WastedSpace.TiltCounts
+public import SquarePacking.WastedSpace.TiltScales
+public import SquarePacking.WastedSpace.TwoOrientationAbove
+public import SquarePacking.WastedSpace.TwoOrientationBelow
+public import SquarePacking.WastedSpace.TwoOrientationLower
+public import SquarePacking.WastedSpace.TwoOrientations

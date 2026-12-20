@@ -103,9 +103,9 @@ derivatives, with the same directional frequency weights. -/
 theorem exists_weighted_mode_derivative_bounds {C : ℝ} (hC : 0 ≤ C) :
     ∃ D > (0 : ℝ), ∀ {ι : Type*} (tile : ι → UnitSquare),
     (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
-    ∀ {E R Λ : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 2 * R / E ≤ 1 / 2 →
+    ∀ {E R V Λ : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 2 * V / E ≤ 1 / 2 → R / E ≤ 1 →
     let G := rescaleField E (E ^ 2) (averagedInclination tile)
-    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H → HasCompactSupport G →
+    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H V → HasCompactSupport G →
     ContDiff ℝ ∞ f → HasCompactSupport f → ContDiff ℝ ∞ H → HasCompactSupport H →
     ∀ (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
       TransverseFlow (d.sectionVelocity f) (s d)) (m n : ℝ) {k : Point → ℂ}, Measurable k →
@@ -123,7 +123,7 @@ theorem exists_weighted_mode_derivative_bounds {C : ℝ} (hC : 0 ≤ C) :
   have hL : 0 ≤ L := (by positivity : 0 ≤ 2 * (C + C ^ 2)).trans h₁
   have hD : 2 * Real.pi * L ≤ D := le_add_of_nonneg_left zero_le_one
   refine ⟨D, by dsimp [D]; positivity, ?_⟩
-  intro ι tile htile E R Λ hE hR hΛ hsmall G f H bounds kG cf kf cH kH s F m n k mk u W I
+  intro ι tile htile E R V Λ hE hR hΛ hsmall hRE G f H bounds kG cf kf cH kH s F m n k mk u W I
   let K := fun p => ‖k p‖ₑ
   let w (p : Point) := ENNReal.ofReal (truncatedInclination tile E Λ p)
   let q (d : TransportDirection) (v p : Point) :=
@@ -148,7 +148,6 @@ theorem exists_weighted_mode_derivative_bounds {C : ℝ} (hC : 0 ≤ C) :
       (by positivity : 0 ≤ 2 * Real.pi * |n|)] using bd
   have estimates := grad ι tile htile hE hR hC hΛ hsmall bounds kG cf kf cH kH s F K mk.eNorm
   have own : 2 * Λ * (C + C / E * (C * R)) ≤ L * Λ := by
-    have hRE : R / E ≤ 1 := by rw [mul_div_assoc] at hsmall; linarith
     calc
       _ = 2 * (C + C ^ 2 * (R / E)) * Λ := by ring
       _ ≤ 2 * (C + C ^ 2) * Λ := by

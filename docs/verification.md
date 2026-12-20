@@ -6,8 +6,9 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
-| [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Lower bound with exponent $3/5$ | The matching upper bound comes from the constructions cited in the paper. |
-| [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | The $k^{-2/5}$ first-tile lower bound, the uniform lower bound for $1\le m\le k$, and the exact grid plateau, all for independently rotated tiles | Lean also derives the matching upper bound from the $O(x^{3/5})$ waste estimate supplied by the cited planar constructions. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
+| [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Matching lower and upper bounds with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L150) supplies the upper bound in Lean. |
+| [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | Both bounds of order $k^{-2/5}+m/k$ for $1\le m\le k$ and the exact grid plateau | The [upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) uses at most three orientations. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
+| [Orientations and tilt](../results/orientations.md#verification) | All three waste orders away from integers, sharp two-orientation waste on both sides of integers, strict compression and prescribed deletions with two orientations, fixed angles, [extra tiles for every orientation budget](wasted-space.md#adding-tiles-with-one-or-two-orientations), counts with [two](wasted-space.md#counting-the-two-orientations) and [three orientations](wasted-space.md#counting-the-three-orientations), [simultaneous populations away from integers](wasted-space.md#two-inclination-intervals), [both counts above a grid](wasted-space.md#tilted-tiles-above-a-grid) down to one extra tile, [the fourth inclination](wasted-space.md#when-a-fourth-inclination-is-necessary), [matching examples for the populations and tail](wasted-space.md#constructing-the-populations) and the [explicit signed margin](wasted-space.md#the-explicit-tile-margin) | The packing estimates use the smaller cutoff for the weak sign. [Exact examples](#orientations-and-tilt) test the block geometry and signed weight. |
 | [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Measure counting, local region reduction, rectangle bounds, sharpness and the signed wall-shift estimate for the fine field | [Six finite measures and periodic fields](#finite-squares-and-half-integer-rectangles) supply budgets and local coverage. |
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, selector counting, wall budget, cap geometry, area measures, local reduction and the square and cubic deductions | [Finite boards, wall and corner checks](#six-deletions) with the paper’s array comparisons. The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Boundary ownership, the limit on shared selector charge, rotation after enlargement, compensation and the eight deductions | [Eight finite calculations](#seven-deletions) and the paper’s geometric interpretation of the fields and local checks |
@@ -67,6 +68,22 @@ For the interval with both endpoints, build `lake build SquarePacking.Piercing.S
 ## External computation
 
 The programs below run separately from the kernel. For each mixed proof, check both the Lean deduction and the external inputs it names. The compiled Lean programs use the same arithmetic definitions as the proofs. Their exit status records the result of an execution. It adds no theorem, axiom or global instance to the library.
+
+### Orientations and tilt
+
+Run the Lean proofs and the [finite examples](../verification/external/orientations/README.md) separately. The Python scripts require Python 3.10 or later and use only the standard library.
+
+```sh
+lake build SquarePacking.WastedSpace.OrientationThreshold SquarePacking.WastedSpace.TwoOrientations
+lake build SquarePacking.WastedSpace.FixedOrientations SquarePacking.WastedSpace.TiltCounts
+lake build SquarePacking.WastedSpace.Chords SquarePacking.WastedSpace.TwoOrientationLower
+lake build SquarePacking.WastedSpace.TwoOrientationAbove SquarePacking.WastedSpace.TwoOrientationBelow
+lake build SquarePacking.WastedSpace.TiltScales SquarePacking.WastedSpace.GridThreshold.StrictSign
+python3 -IBu verification/external/orientations/block.py
+python3 -IBu verification/external/orientations/signed_margin.py
+```
+
+The default runs test 33 whole staircase blocks and 960 signed margins plus three normalization identities. These examples illustrate the two geometric arguments. No Lean proof assumes that a test run succeeds.
 
 ### Finite squares and half-integer rectangles
 

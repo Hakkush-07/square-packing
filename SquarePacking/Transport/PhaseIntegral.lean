@@ -20,7 +20,7 @@ open scoped Topology ENNReal
 
 namespace SquarePacking
 
-private theorem hasDerivAt_gridPhase {f : ℝ → ℝ} {s v : ℝ} (hf : HasDerivAt f v s) :
+theorem hasDerivAt_gridPhase {f : ℝ → ℝ} {s v : ℝ} (hf : HasDerivAt f v s) :
     HasDerivAt (fun u => gridPhase (f u))
       (gridPhase (f s) * ((2 * Real.pi * v : ℝ) * Complex.I)) s := by
   simpa only [gridPhase, Circle.coe_exp] using

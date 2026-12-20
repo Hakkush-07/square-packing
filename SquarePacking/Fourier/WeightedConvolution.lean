@@ -72,9 +72,9 @@ mollifier derivative also gives the estimates used for pure second derivatives. 
 theorem exists_weighted_gradient_bounds :
     ∃ c : ℝ, 0 < c ∧ ∀ (ι : Type u) (tile : ι → UnitSquare),
     (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
-    ∀ {E R C Λ : ℝ}, 0 < E → 0 ≤ R → 0 ≤ C → 0 ≤ Λ → 2 * R / E ≤ 1 / 2 →
+    ∀ {E R V C Λ : ℝ}, 0 < E → 0 ≤ R → 0 ≤ C → 0 ≤ Λ → 2 * V / E ≤ 1 / 2 →
     let G := rescaleField E (E ^ 2) (averagedInclination tile)
-    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H → HasCompactSupport G →
+    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H V → HasCompactSupport G →
     ContDiff ℝ ∞ f → HasCompactSupport f → ContDiff ℝ ∞ H → HasCompactSupport H →
     ∀ (s : TransportDirection → ℝ) (F : (d : TransportDirection) → TransverseFlow
       (d.sectionVelocity f) (s d)) (k : Point → ℝ≥0∞), Measurable k → ∀ d : TransportDirection,
@@ -87,7 +87,7 @@ theorem exists_weighted_gradient_bounds :
       ENNReal.ofReal (C ^ 2 * R / (c * E)) * (∫⁻ z, k z) := by
   obtain ⟨c, _, hc, _, happ⟩ := exists_averagedInclination_bounds.{u}
   refine ⟨c, hc, ?_⟩
-  intro ι tile hd E R C Λ hE hR hC hΛ hsmall G f H bounds kG cf kf cH kH s F k hk d q w
+  intro ι tile hd E R V C Λ hE hR hC hΛ hsmall G f H bounds kG cf kf cH kH s F k hk d q w
   obtain ⟨hline, hown, _⟩ := predictedLift_derivative_bounds bounds hC hE hR hsmall
     (cf.of_le (by simp)) kf (cH.of_le (by simp)) kH s F
   have cmG : Continuous G := (contDiff_rescaleField _ _

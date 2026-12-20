@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.WastedSpace.GridThreshold.AxialPacking
+public import SquarePacking.Transport.GridPhase
 import SquarePacking.Fourier.DetectorConcentration
 import SquarePacking.Transport.RealSectionDefect
 import SquarePacking.Transport.JointFlow
@@ -22,7 +23,7 @@ open scoped ENNReal NNReal
 
 namespace SquarePacking.WastedSpace
 
-private theorem phase_separation (t : ℝ) (h : ¬ ∃ j : ℤ, |t - j| ≤ 1 / 10) :
+theorem phase_separation (t : ℝ) (h : ¬ ∃ j : ℤ, |t - j| ≤ 1 / 10) :
     2 / 5 ≤ ‖gridPhase t - 1‖ := by
   let x := t - round t
   have hx : |x| ≤ 1 / 2 := abs_sub_round t

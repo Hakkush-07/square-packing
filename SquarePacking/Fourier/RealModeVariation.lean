@@ -24,7 +24,8 @@ private theorem variation_from_zero {f g : ℝ → ℂ} (cg : Continuous g)
 /-- The mean first derivative across each side costs one global mixed
 derivative when the test is constant on two incoming half-planes. -/
 theorem rectangle_first_variations (a b : ℝ)
-    {ψ : Point → ℂ} (hs : ContDiff ℝ 2 ψ) {c : ℝ} (hc : ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = 1) :
+    {ψ : Point → ℂ} (hs : ContDiff ℝ 2 ψ) {c : ℝ} {w : ℂ}
+    (hc : ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = w) :
     let X := directional (1, 0)
     let Y := directional (0, 1)
     let H := ∫⁻ p, ‖Y (X ψ) p‖ₑ
@@ -39,15 +40,15 @@ theorem rectangle_first_variations (a b : ℝ)
   have hx (x y : ℝ) : ‖X ψ (x, y)‖ₑ ≤ ∫⁻ t, ‖Y (X ψ) (x, t)‖ₑ := by
     have hzero : X ψ (x, c) = 0 := by
       have h := hasDerivAt_first (hs.differentiable (by norm_num)) x c
-      rw [show (fun z => ψ (z, c)) = fun _ => 1 from funext fun z => hc _ (Or.inr le_rfl)] at h
-      exact h.unique (hasDerivAt_const x 1)
+      rw [show (fun z => ψ (z, c)) = fun _ => w from funext fun z => hc _ (Or.inr le_rfl)] at h
+      exact h.unique (hasDerivAt_const x w)
     exact variation_from_zero (dxy.comp (continuous_const.prodMk continuous_id))
       (hasDerivAt_second dx.differentiable_one x) hzero y
   have hy (x y : ℝ) : ‖Y ψ (x, y)‖ₑ ≤ ∫⁻ t, ‖Y (X ψ) (t, y)‖ₑ := by
     have hzero : Y ψ (c, y) = 0 := by
       have h := hasDerivAt_second (hs.differentiable (by norm_num)) c y
-      rw [show (fun z => ψ (c, z)) = fun _ => 1 from funext fun z => hc _ (Or.inl le_rfl)] at h
-      exact h.unique (hasDerivAt_const y 1)
+      rw [show (fun z => ψ (c, z)) = fun _ => w from funext fun z => hc _ (Or.inl le_rfl)] at h
+      exact h.unique (hasDerivAt_const y w)
     apply variation_from_zero (f := fun t => Y ψ (t, y)) (g := fun t => Y (X ψ) (t, y))
       (dxy.comp (continuous_id.prodMk continuous_const)) _ hzero x
     intro t
@@ -76,7 +77,7 @@ theorem real_background_of_incoming {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) {m
     (hm : m ≠ 0) (hn : n ≠ 0) {C : Point → ℝ} {ψ : Point → ℂ}
     (hc : ContDiff ℝ 1 C) (hs : ContDiff ℝ 2 ψ) (hC : ∀ p, |C p| ≤ 1) (hψ : ∀ p, ‖ψ p‖ ≤ 1)
     {S : ℝ} (hS : 0 ≤ S) (hx : ∀ p, ‖directional (1, 0) ψ p‖ ≤ S)
-    {c : ℝ} (inc : ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = 1)
+    {c : ℝ} {w : ℂ} (inc : ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = w)
     (ig : Integrable (fun p => ‖physicalGradient C p‖)) :
     ‖∫ p in rect a b, (C p : ℂ) * ψ p * mode n p.2 * mode m p.1‖ₑ ≤
       ENNReal.ofReal (8 / (|(m : ℝ)| * |(n : ℝ)|)) *

@@ -3118,3 +3118,413 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.WastedSpace.grid_plateau_two_fifths
+
+/-- info: 'SquarePacking.WastedSpace.tiltedCount_tradeoff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tiltedCount_tradeoff
+
+/-- info: 'SquarePacking.WastedSpace.tiltTail_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tiltTail_bound
+
+/-- info: 'SquarePacking.WastedSpace.Staircase.width_reset' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.Staircase.width_reset
+
+/-- info: 'SquarePacking.WastedSpace.Staircase.row_separation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.Staircase.row_separation
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_mass_of_zero_inclination' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_mass_of_zero_inclination
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_secant_margin' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_secant_margin
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_explicit_margin' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_explicit_margin
+
+/-- info: 'SquarePacking.WastedSpace.signed_energy_bounds_explicit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.signed_energy_bounds_explicit
+
+/-- info: 'SquarePacking.WastedSpace.gridTest_signed_margin' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.gridTest_signed_margin
+
+/-- info: 'SquarePacking.WastedSpace.signed_energy_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.signed_energy_bounds
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_upper
+
+/-- info: 'SquarePacking.WastedSpace.three_orientation_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.three_orientation_upper
+
+/-- info: 'SquarePacking.WastedSpace.minimumWaste_three_fifths_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumWaste_three_fifths_upper
+
+/-- info: 'SquarePacking.WastedSpace.orientationWaste_three_fifths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.orientationWaste_three_fifths
+
+/-- info: 'SquarePacking.WastedSpace.extra_two_small_orientations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.extra_two_small_orientations
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_extra_tilt' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_extra_tilt
+
+/-- info: 'SquarePacking.WastedSpace.one_orientation_extra_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_orientation_extra_lower
+
+/-- info: 'SquarePacking.WastedSpace.one_orientation_extra_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_orientation_extra_upper
+
+/-- info: 'SquarePacking.WastedSpace.extra_inclination_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.extra_inclination_lower
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_first_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_first_lower
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_extra_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_extra_lower
+
+/-- info: 'SquarePacking.WastedSpace.one_orientation_grid_plateau' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_orientation_grid_plateau
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_grid_plateau' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_grid_plateau
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_extra_upright' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_extra_upright
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_extra_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_extra_upper
+
+/-- info: 'SquarePacking.WastedSpace.three_orientation_extra_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.three_orientation_extra_upper
+
+/-- info: 'SquarePacking.WastedSpace.minimumSide_extra_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.minimumSide_extra_upper
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_above_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_above_upper
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_below_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_below_upper
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_compression' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_compression
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_deletions_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_deletions_upper
+
+/-- info: 'SquarePacking.WastedSpace.waste_of_inclination_gap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.waste_of_inclination_gap
+
+/-- info: 'SquarePacking.WastedSpace.fixed_orientations_linear' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fixed_orientations_linear
+
+/-- info: 'SquarePacking.WastedSpace.Chords.chord_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.Chords.chord_bound
+
+/-- info: 'SquarePacking.WastedSpace.Chords.two_angle_chord' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.Chords.two_angle_chord
+
+/-- info: 'SquarePacking.WastedSpace.one_orientation_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_orientation_bounds
+
+/-- info: 'SquarePacking.WastedSpace.one_orientation_linear' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_orientation_linear
+
+/-- info: 'SquarePacking.WastedSpace.BoundedTilt.exists_energy_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.BoundedTilt.exists_energy_bound
+
+/-- info: 'SquarePacking.WastedSpace.BoundedTilt.exists_defect_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.BoundedTilt.exists_defect_bound
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_tilt' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_tilt
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_lower
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_two_thirds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_two_thirds
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_above_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_above_bounds
+
+/-- info: 'SquarePacking.WastedSpace.tilt_scale_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tilt_scale_lower
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_scales' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_scales
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_population' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_population
+
+/-- info: 'SquarePacking.WastedSpace.simultaneous_tilt_populations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.simultaneous_tilt_populations
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.grid_energy_balance' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.grid_energy_balance
+
+/-- info: 'SquarePacking.WastedSpace.tilt_populations_of_grid_gain' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tilt_populations_of_grid_gain
+
+/-- info: 'SquarePacking.WastedSpace.tilt_populations_above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tilt_populations_above_grid
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.exceptional_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.exceptional_count
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.signed_cutoff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.signed_cutoff
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.retained_comparison' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.retained_comparison
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.exceptional_obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.exceptional_obstruction
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.exceptional_energy_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.exceptional_energy_lower
+
+/-- info: 'SquarePacking.WastedSpace.exceptional_tiles_above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.exceptional_tiles_above_grid
+
+/-- info: 'SquarePacking.WastedSpace.OrientationThreshold.slit_prediction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.OrientationThreshold.slit_prediction
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.cutoff_gate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.cutoff_gate
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.gated_paths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.gated_paths
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.localized_test' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.localized_test
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.localized_diagonal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.localized_diagonal
+
+/-- info: 'SquarePacking.WastedSpace.TiltScales.off_slit_obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TiltScales.off_slit_obstruction
+
+/-- info: 'SquarePacking.WastedSpace.uniform_tilt_populations_above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.uniform_tilt_populations_above_grid
+
+/-- info: 'SquarePacking.WastedSpace.one_extra_tilt_populations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_extra_tilt_populations
+
+/-- info: 'SquarePacking.WastedSpace.nearly_upright_tile' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.nearly_upright_tile
+
+/-- info: 'SquarePacking.WastedSpace.three_orientation_population' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.three_orientation_population
+
+/-- info: 'SquarePacking.WastedSpace.fourth_tilt_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fourth_tilt_scale
+
+/-- info: 'SquarePacking.WastedSpace.fourth_tilt_population' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fourth_tilt_population
+
+/-- info: 'SquarePacking.WastedSpace.fourth_orientation_required' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fourth_orientation_required
+
+/-- info: 'SquarePacking.WastedSpace.fourth_orientation_above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fourth_orientation_above_grid
+
+/-- info: 'SquarePacking.WastedSpace.prescribed_tilt_populations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.prescribed_tilt_populations
+
+/-- info: 'SquarePacking.WastedSpace.three_orientation_population_range' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.three_orientation_population_range
+
+/-- info: 'SquarePacking.WastedSpace.one_extra_population_range' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.one_extra_population_range
+
+/-- info: 'SquarePacking.WastedSpace.tilt_tail_sharp' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.tilt_tail_sharp
+
+/-- info: 'SquarePacking.WastedSpace.four_orientation_tail_sharp' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.four_orientation_tail_sharp
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_above_fits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_above_fits
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_below_fits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_below_fits
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_compression_witness' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_compression_witness
+
+/-- info: 'SquarePacking.WastedSpace.TwoOrientationBelow.joint_estimate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TwoOrientationBelow.joint_estimate
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_below_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_below_bounds
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_compression_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_compression_bounds
+
+/-- info: 'SquarePacking.WastedSpace.two_orientation_deletions_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.two_orientation_deletions_bounds

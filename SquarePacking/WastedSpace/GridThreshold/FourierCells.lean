@@ -140,7 +140,7 @@ theorem exists_gridCutoff_diagonal_sum :
       0 < ε → ε ≤ η → ∀ {k n : ℕ}, 1 ≤ k → ∀ (P : Packing (Fin n) (k + ε) (k + ε))
       {ψ : Point → ℂ}, ContDiff ℝ 2 ψ → (∀ p, ‖ψ p‖ ≤ 1) →
       (∃ S : ℝ, 0 ≤ S ∧ ∀ p, ‖directional (1, 0) ψ p‖ ≤ S) →
-      (∃ c : ℝ, ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = 1) →
+      (∃ (c : ℝ) (w : ℂ), ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = w) →
       let mixed := fun p => ‖directional (0, 1) (directional (1, 0) ψ) p‖
       Integrable mixed →
       ‖∑ i, gridCutoff K ε (P.tile i) • ∫ z in (P.tile i).closedTile, ψ z * planeMode 1 1 z‖ ≤
@@ -149,7 +149,7 @@ theorem exists_gridCutoff_diagonal_sum :
   refine ⟨D, η, hD, hη, ?_⟩
   intro K ε hK he het k n hk P ψ hs hψ hderiv incoming mixed imixed
   obtain ⟨S, hS, hx⟩ := hderiv
-  obtain ⟨c, inc⟩ := incoming
+  obtain ⟨c, w, inc⟩ := incoming
   let a := (k : ℝ) + ε
   let G := integerGrid (k + 1) (k + 1)
   let f := fun z => ψ z * planeMode 1 1 z
@@ -277,7 +277,7 @@ theorem exists_gridCutoff_energy_of_phase :
   have lower : -(∑ i, w i • I i).re ≤ ‖∑ i, w i • I i‖ :=
     (neg_le_abs _).trans (Complex.abs_re_le_norm _)
   simp only [Complex.re_sum, Complex.smul_re, smul_eq_mul] at lower
-  have upper := mode hK he het hk P hs hψ hder inc int
+  have upper := mode hK he het hk P hs hψ hder (let ⟨c, h⟩ := inc; ⟨c, 1, h⟩) int
   change ‖∑ i, w i • I i‖ ≤ _ at upper
   change ∑ i, w i * r i ≤ 2 * (_ + (_ + ∑ i, w i * diagonalPhaseError (P.tile i) ψ))
   linarith only [sum, lower, upper]

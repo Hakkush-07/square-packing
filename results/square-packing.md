@@ -1,10 +1,12 @@
 # Packing unit squares
 
-[All results](../README.md#results) · [Theorems](#theorems) · [Proof guide](../docs/wasted-space.md) · [Related problems](related-problems.md) · [Verification](#verification) · [Reproduce the proofs](../docs/verification.md)
+[All results](../README.md#results) · [Theorems](#theorems) · [Proof guide](../docs/wasted-space.md) · [Orientations and tilt](orientations.md) · [Related problems](related-problems.md) · [Verification](#verification) · [Reproduce the proofs](../docs/verification.md)
 
 A square of integer side $k$ holds exactly $k^2$ unit squares. How much area must go unused if we add half a unit to the side? How many tiles must we remove before the side can shrink at all?
 
 Tiles may rotate and translate independently. Their interiors must be disjoint, and their boundaries may touch. Write $P(x)$ for the maximum number of tiles in a square of side $x$, $W(a,b)$ for the least uncovered area in an $a\times b$ rectangle, $W(x)=W(x,x)=x^2-P(x)$, and $s(n)$ for the least square side that holds $n$ tiles. Let $c^\ast(k)$ be the largest number of deletions that still force side $k$. Then $D(k)=c^\ast(k)+1$ is the first count that permits a smaller square.
+
+For the corresponding questions with a limited number of angles, see [orientations and tilt](orientations.md). That page also gives [inclination counts for unrestricted packings](orientations.md#how-many-tiles-must-turn).
 
 ## Theorems
 
@@ -21,7 +23,7 @@ Write $\lVert x\rVert$ for distance to the nearest integer and $A=\max(a\lVert b
 | A shortfall of at most half a unit | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for large integers $k$ and $0<\delta\le1/2$. |
 | [Adding tiles to the grid](#adding-squares-to-a-grid) | $s(k^2+1)-k\asymp k^{-2/5}$. For $1\le m\le k$ the sharp order is $k^{-2/5}+m/k$. |
 
-The sharp orders for waste and extra tiles use the upper constructions of Bui or McClenagan. The deletion upper bound uses Ryu’s staircase. [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484) · [Ryu](https://doi.org/10.5281/zenodo.23278927) · [Further estimates near an integer](#approaching-an-integer-from-below)
+Bui and McClenagan proved the general upper bound on square waste. The [three-orientation construction](orientations.md#verification) gives a Lean proof of this bound and the matching upper bound for extra tiles. The deletion upper bound uses Ryu’s staircase. [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484) · [Ryu](https://doi.org/10.5281/zenodo.23278927) · [Further estimates near an integer](#approaching-an-integer-from-below)
 
 ### Finite bounds and local optimality
 
@@ -246,13 +248,13 @@ The prescribed-count prediction comes from inverting the waste estimate. For ins
 
 For every integer $k\ge1$, Evan Daniel proved that the grid stays optimal at sides $k\le x<k+c k^{-1/2}$. More generally, for $1\le m\le k$ he proved $s(k^2+m)-k\gtrsim\max\{k^{-1/2},m^{3/8}k^{-5/8}\}$. This completes the earlier periodic-test argument for small $m$ and improves its one-tile bound. Section 5 of his note identifies $k^{-2/5}$ as the target and explores a different periodic weight. The pinned Lean proof of his lower bounds builds with this library. [Issue #1245](https://github.com/jlevy/squares/issues/1245) · [Daniel’s research note](https://github.com/evand/square-packing/blob/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/notes/above-integer-lower-bounds-2026-12-13.md) · [Lean theorems](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847)
 
-In *One more square above a grid*, Karakuş proves that every packing beating $k^2$ at side $k+\varepsilon$ leaves at least $c_0\varepsilon^{-3/2}$ area uncovered for sufficiently small $\varepsilon>0$. A packing with an extra tile leaves at most $2k\varepsilon$ in this range. Comparing the two bounds shows that the grid remains optimal for $0\le\varepsilon<c k^{-2/5}$. Throughout this interval $W(k+\varepsilon)=2k\varepsilon+\varepsilon^2$. [Packing obstruction](../SquarePacking/WastedSpace/GridThreshold.lean#L454) · [Grid plateau](../SquarePacking/WastedSpace/GridThreshold.lean#L505)
+In *One more square above a grid*, Karakuş proves that every packing beating $k^2$ at side $k+\varepsilon$ leaves at least $c_0\varepsilon^{-3/2}$ area uncovered for sufficiently small $\varepsilon>0$. A packing with an extra tile leaves at most $2k\varepsilon$ in this range. Comparing the two bounds shows that the grid remains optimal for $0\le\varepsilon<c k^{-2/5}$. Throughout this interval $W(k+\varepsilon)=2k\varepsilon+\varepsilon^2$. [Packing obstruction](../SquarePacking/WastedSpace/GridThreshold.lean#L430) · [Grid plateau](../SquarePacking/WastedSpace/GridThreshold.lean#L481)
 
 For all $1\le m\le k$, the side increment satisfies
 
 $$s(k^2+m)-k\asymp k^{-2/5}+m/k.$$
 
-Lean proves the lower bound with a single constant for all $k,m$ and arbitrary tile rotations. The matching upper bound follows from the general waste constructions of Bui or McClenagan. Lean verifies the deduction from their waste estimate. [Manuscript](../papers/one-more-square-above-a-grid.pdf) · [Proof guide](../docs/wasted-space.md#adding-squares-to-a-grid) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
+Lean proves both bounds with constants independent of $k,m$. The lower bound allows arbitrary rotations. The [upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) follows from a construction using only three orientations. [Manuscript](../papers/one-more-square-above-a-grid.pdf) · [Proof guide](../docs/wasted-space.md#adding-squares-to-a-grid) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
 
 The earlier working arguments give the following estimates for $0<\delta\le1/2$.
 
@@ -287,20 +289,21 @@ The [Göbel argument](../SquarePacking/Finite/Goebel.lean) uses no external chec
 
 | Formal result | Lean declarations and proofs |
 | --- | --- |
-| Real rectangles and squares, lower bounds only | [uniformWaste_three_fifths](../SquarePacking/WastedSpace.lean#L19) · [halfInteger_three_fifths](../SquarePacking/WastedSpace.lean#L32) · [minimumWaste_fixed_fraction_three_fifths](../SquarePacking/WastedSpace.lean#L65) |
+| Real rectangles and squares, lower bounds | [uniformWaste_three_fifths](../SquarePacking/WastedSpace.lean#L19) · [halfInteger_three_fifths](../SquarePacking/WastedSpace.lean#L32) · [minimumWaste_fixed_fraction_three_fifths](../SquarePacking/WastedSpace.lean#L65) |
+| Square waste, upper bound for all large sides and sharp order away from integers | [Three orientations](../SquarePacking/WastedSpace/Orientations.lean#L125) · [Unrestricted upper bound](../SquarePacking/WastedSpace/Orientations.lean#L144) · [Both bounds](../SquarePacking/WastedSpace/Orientations.lean#L150) |
 | Sharp half-integer minimum from six certificates and the periodic field | [Measure bound](../SquarePacking/Finite/Measure.lean#L69) · [Half-integer theorem](../SquarePacking/Finite/HalfIntegers.lean#L35) · [Sharpness](../SquarePacking/Finite/HalfIntegers.lean#L54) |
 | Rectangle waste and enlargement from local field estimates | [Both parity bounds](../SquarePacking/Finite/Rectangles.lean#L40) · [Strict gain for the fine field](../SquarePacking/Finite/Envelope.lean#L72) |
 | Six deletions with local and finite inputs | [Strict enlargement](../SquarePacking/Finite/StrictCover.lean) · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap estimate](../SquarePacking/Finite/SixDeletions/Cap.lean) · [Measure and inputs](../SquarePacking/Finite/SixDeletions/Coverage.lean) · [Rectangle and square bounds](../SquarePacking/Finite/SixDeletions.lean) · [External checks](../verification/external/six-deletions/README.md) |
 | Seven deletions at sides 7–14 | [Boundary limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean) · [Shared edges](../SquarePacking/Finite/SevenDeletions/Contact.lean) · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) · [Eight bounds](../SquarePacking/Finite/SevenDeletions.lean) · [External checks](../verification/external/seven-deletions/README.md) |
 | Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L155) · [Layers](../SquarePacking/Finite/Goebel.lean#L168) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L178) |
-| Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L194) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L146) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
-| Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L214) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L126) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |
+| Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L61) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L164) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
+| Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L249) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L138) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |
 | Deletion lower bound and exact left limit | [cStar_three_eighths](../SquarePacking/Deficiency.lean#L23) · [Count stabilization](../SquarePacking/Deficiency/Basic.lean#L206) · [tendsto_minimumWaste_left_cStar](../SquarePacking/Deficiency.lean#L32) |
 | Deletion upper bound $O(k^{2/5})$ using Evan Daniel’s formalization of Ryu’s staircase | [cStar_isBigO_two_fifths](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L53) · [Source and attribution](../vendor/evand/README.md) |
 | Strip measure and rectangle bounds | [Total mass](../SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one enlarged tile](../SquarePacking/StripMeasure/Measure.lean#L77) · [One direction](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Both directions](../SquarePacking/StripMeasure/Rectangle.lean#L90) |
 | Minimum sides | [minimumSide_lower](../SquarePacking/StripMeasure.lean#L18) · [minimumSide_sq_sub_one](../SquarePacking/StripMeasure.lean#L70) · [Three squares](../SquarePacking/StripMeasure/SmallBox.lean#L89) |
 | Lower bounds below an integer, including the prescribed-count bound for $0\le m\le k$ | [Square](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Height](../SquarePacking/WastedSpace/BelowInteger.lean#L107) · [Aspect ratio](../SquarePacking/WastedSpace/BelowInteger.lean#L149) · [Prescribed count](../SquarePacking/WastedSpace/BelowInteger.lean#L192) |
-| Extra tiles and exact grid plateau | [Daniel’s earlier bound](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847) · [One extra tile](../SquarePacking/WastedSpace/GridThreshold.lean#L468) · [Uniform lower bound](../SquarePacking/WastedSpace/GridThreshold.lean#L461) · [Tile sign, transverse count and diagonal Fourier estimate](../docs/wasted-space.md#adding-squares-to-a-grid) |
+| Extra tiles and exact grid plateau | [Daniel’s earlier bound](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847) · [One extra tile](../SquarePacking/WastedSpace/GridThreshold.lean#L444) · [Uniform lower bound](../SquarePacking/WastedSpace/GridThreshold.lean#L437) · [Matching upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) · [Tile sign, transverse count and diagonal Fourier estimate](../docs/wasted-space.md#adding-squares-to-a-grid) |
 
 The matching $3/8$ upper exponent for deletions uses Ryu’s staircase construction. The full waste profiles below integers and the lattice discrepancy estimates still have manuscript-only steps.

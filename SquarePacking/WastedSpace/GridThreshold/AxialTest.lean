@@ -169,36 +169,43 @@ theorem abs_axial_mass_sub_mean (q : UnitSquare) {p : ℝ → ℝ} (hp : Continu
   · nlinarith only [hl, hd', mul_nonneg hμ hd]
   · nlinarith only [hu, hd', mul_nonneg (sub_nonneg.mpr hμ') hd]
 
-/-- A quadratic lower bound on the excess secant speed at a small angle. -/
+/-- The secant excess dominates half the squared angle. The inequality
+sin² θ ≥ θ² - θ⁴/3 is enough on this range. -/
+theorem sq_div_two_le_secant_sub_one {θ : ℝ} (ht : |θ| ≤ 1) :
+    θ ^ 2 / 2 ≤ 1 / Real.cos θ - 1 := by
+  have cp : 0 < Real.cos θ := Real.cos_pos_of_mem_Ioo
+    ⟨by linarith [(abs_le.mp ht).1,Real.pi_gt_three],
+      by linarith [(abs_le.mp ht).2,Real.pi_gt_three]⟩
+  have small : θ ^ 2 ≤ 1 := by
+    simpa using pow_le_pow_left₀ (abs_nonneg θ) ht 2
+  have sin2 : θ ^ 2 - θ ^ 4 / 3 ≤ Real.sin θ ^ 2 := by
+    have e := Real.abs_sub_sin_le θ
+    have v := mul_le_mul_of_nonneg_left e (abs_nonneg θ)
+    have a4 : |θ| ^ 4 = θ ^ 4 := by
+      rw [show |θ| ^ 4 = (|θ| ^ 2) ^ 2 by ring, sq_abs]; ring
+    rw [← abs_mul, ← mul_div_assoc, ← pow_succ', a4] at v
+    linarith only [(le_abs_self _).trans v,sq_nonneg (θ - Real.sin θ)]
+  have aux : 2 * θ ^ 2 ≤ (2 + θ ^ 2) * Real.sin θ ^ 2 := by
+    linarith only [mul_le_mul_of_nonneg_left sin2 (by positivity : 0 ≤ 2 + θ ^ 2),
+      mul_le_mul_of_nonneg_left small (show 0 ≤ θ ^ 4 by positivity)]
+  rw [div_sub_one cp.ne',le_div_iff₀ cp]
+  have e : Real.sin θ ^ 2 ≤ 2 * (1 - Real.cos θ) := by
+    linarith [Real.sin_sq_add_cos_sq θ,sq_nonneg (1 - Real.cos θ)]
+  linarith only [aux,e,mul_le_mul_of_nonneg_left e (sq_nonneg θ)]
+
 theorem sq_div_four_le_secant_sub_one {θ : ℝ} (ht : |θ| ≤ 1) :
     θ ^ 2 / 4 ≤ 1 / Real.cos θ - 1 := by
-  have hpos : 0 < Real.cos θ := Real.cos_pos_of_mem_Ioo
-    ⟨by linarith [(abs_le.mp ht).1, Real.pi_gt_three],
-      by linarith [(abs_le.mp ht).2, Real.pi_gt_three]⟩
-  have htsq : θ ^ 2 ≤ 1 := by
-    simpa only [sq_abs, one_pow] using (sq_le_sq₀ (abs_nonneg θ) zero_le_one).mpr ht
-  let R := Real.sqrt (θ ^ 2 + 1)
-  have hR : 0 < R := Real.sqrt_pos_of_pos (by positivity)
-  have hRsq : R ^ 2 = θ ^ 2 + 1 := Real.sq_sqrt (by positivity)
-  have hRlow : 1 ≤ R := by nlinarith [sq_nonneg θ]
-  have hRhigh : R ≤ 2 := by nlinarith
-  have htrig := Real.cos_le_one_div_sqrt_sq_add_one (x := θ)
-    (by linarith [(abs_le.mp ht).1, Real.pi_gt_three])
-    (by linarith [(abs_le.mp ht).2, Real.pi_gt_three])
-  have hsec : R ≤ 1 / Real.cos θ := by
-    apply (le_div_iff₀ hpos).mpr
-    simpa [mul_comm] using (le_div_iff₀ hR).mp htrig
-  nlinarith [mul_nonneg (sub_nonneg.mpr hRlow) (show 0 ≤ 3 - R by linarith)]
+  linarith [sq_div_two_le_secant_sub_one ht,sq_nonneg θ]
 
 /-- The positive axial contribution from Section 1. This uses the actual
 inclination modulo a quarter-turn. Either coordinate of the centre suffices. -/
-theorem axial_mass_near_grid_line (q : UnitSquare) {p : ℝ → ℝ} (hp : Continuous p)
+theorem axial_secant_near_grid_line (q : UnitSquare) {p : ℝ → ℝ} (hp : Continuous p)
     (per : Function.Periodic p 1) (hp₁ : ∀ t, p t ≤ 1)
     (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
     (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (hθ : q.inclination ≤ 1 / 100)
     (near : (∃ j : ℤ, |q.center.1 - 1 / 2 - j| ≤ 1 / 10) ∨
       (∃ j : ℤ, |q.center.2 - 1 / 2 - j| ≤ 1 / 10)) :
-    q.inclination ^ 2 / 20 ≤
+    (1 / Real.cos q.inclination - 1) / 5 ≤
       (∫ z in q.closedTile, p z.1 + p z.2) - 2 * ∫ t in (0 : ℝ)..1, p t := by
   let θ := q.signedAngle
   let Q := UnitSquare.mk q.center θ
@@ -225,10 +232,24 @@ theorem axial_mass_near_grid_line (q : UnitSquare) {p : ℝ → ℝ} (hp : Conti
     · simpa only [add_zero] using axial_mass_lower Q hp per hpos 1 0
         (fun t _ => hp₁ t) (hz _ j hj)
   apply le_trans _ hm
-  rw [← q.abs_signedAngle, sq_abs]
-  change θ ^ 2 / 20 ≤ _
-  have hscale := sq_div_four_le_secant_sub_one (ht.trans (by norm_num))
+  rw [← q.abs_signedAngle, Real.cos_abs]
+  have hscale := sq_div_two_le_secant_sub_one (ht.trans (by norm_num))
   have hμ : (1 / 5 : ℝ) ≤ 2 * μ - 1 := by dsimp [μ]; linarith only [hmean]
-  nlinarith only [mul_le_mul hμ hscale (by positivity) (by linarith)]
+  change (1 / Real.cos θ - 1) / 5 ≤ _
+  linarith only [mul_le_mul_of_nonneg_right hμ
+    (by linarith [sq_nonneg θ] : 0 ≤ 1 / Real.cos θ - 1)]
+
+theorem axial_mass_near_grid_line (q : UnitSquare) {p : ℝ → ℝ} (hp : Continuous p)
+    (per : Function.Periodic p 1) (hp₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (hθ : q.inclination ≤ 1 / 100)
+    (near : (∃ j : ℤ, |q.center.1 - 1 / 2 - j| ≤ 1 / 10) ∨
+      (∃ j : ℤ, |q.center.2 - 1 / 2 - j| ≤ 1 / 10)) :
+    q.inclination ^ 2 / 20 ≤
+      (∫ z in q.closedTile, p z.1 + p z.2) - 2 * ∫ t in (0 : ℝ)..1, p t := by
+  have small : |q.inclination| ≤ 1 := by
+    rw [abs_of_nonneg q.inclination_nonneg]; linarith
+  linarith only [axial_secant_near_grid_line q hp per hp₁ zeroNear hmean hθ near,
+    sq_div_four_le_secant_sub_one small]
 
 end SquarePacking.WastedSpace.GridTile

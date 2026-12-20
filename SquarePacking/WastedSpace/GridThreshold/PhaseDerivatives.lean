@@ -20,14 +20,14 @@ namespace SquarePacking.WastedSpace
 local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :=
   Measure.prod.instIsAddHaarMeasure (volume : Measure ℝ) (volume : Measure ℝ)
 
-/-- The physical phase speed has compact support and its total mass is at most
-the angular energy of the original packing. -/
-theorem gridPhaseSpeed_mass_le {n : ℕ} {a τ : ℝ} (P : Packing (Fin n) a a)
-    (ha : 0 ≤ a) (ht : 0 ≤ τ) :
-    HasCompactSupport (gridPhaseSpeed P.pinwheelCompletion τ) ∧
-      ∫ p, gridPhaseSpeed P.pinwheelCompletion τ p ≤ P.angularEnergy := by
-  let tile := P.pinwheelCompletion
-  let W (q : UnitSquare) := cappedSecant τ q.inclination
+/-- A weight which vanishes on upright squares receives no mass from
+the exterior tiles of the completion. Averaging preserves its integral. -/
+theorem averaged_completion_mass {n : ℕ} {a : ℝ} (P : Packing (Fin n) a a)
+    (ha : 0 ≤ a) (W : UnitSquare → ℝ) (axis : ∀ q, q.inclination = 0 → W q = 0) :
+    let tile := P.pinwheelCompletion
+    Integrable (averagedTileField tile (W ∘ tile)) ∧
+      (∫ z, averagedTileField tile (W ∘ tile) z) = ∑ i, W (P.tile i) := by
+  intro tile
   let f := tileField tile (W ∘ tile)
   have hd := P.pinwheelCompletion_disjoint ha ha
   have eqn : f = P.weightDensity (W ∘ P.tile) := by
@@ -41,10 +41,26 @@ theorem gridPhaseSpeed_mass_le {n : ℕ} {a τ : ℝ} (P : Packing (Fin n) a a)
       · obtain ⟨i | ⟨v, z⟩, hi⟩ := e
         · exact (h ⟨i, hi⟩).elim
         · rw [show f p = _ from tileField_of_mem tile hd (W ∘ tile) hi]
-          change cappedSecant τ (v.cell a a z).inclination = 0
-          have hzero : (v.cell a a z).inclination = 0 := gridSquare_inclination (v.gridIndex z)
-          simp [cappedSecant, hzero, min_eq_left ht]
+          exact axis _ (gridSquare_inclination (v.gridIndex z))
       · exact tileField_of_outside _ _ (not_exists.mp e)
+  have hraw : Integrable f := eqn ▸ P.integrable_weightDensity _
+  have ker : Integrable orientationKernel (volume : Measure Point) :=
+    contDiff_orientationKernel.continuous.integrable_of_hasCompactSupport
+      hasCompactSupport_orientationKernel
+  refine ⟨hraw.integrable_convolution (ContinuousLinearMap.mul ℝ ℝ) ker, ?_⟩
+  change (∫ p, convolution f orientationKernel (ContinuousLinearMap.mul ℝ ℝ) volume p) = _
+  rw [integral_convolution _ hraw ker, integral_orientationKernel, eqn, P.integral_weightDensity]
+  exact mul_one _
+
+/-- The physical phase speed has compact support and its total mass is at most
+the angular energy of the original packing. -/
+theorem gridPhaseSpeed_mass_le {n : ℕ} {a τ : ℝ} (P : Packing (Fin n) a a)
+    (ha : 0 ≤ a) (ht : 0 ≤ τ) :
+    HasCompactSupport (gridPhaseSpeed P.pinwheelCompletion τ) ∧
+      ∫ p, gridPhaseSpeed P.pinwheelCompletion τ p ≤ P.angularEnergy := by
+  let tile := P.pinwheelCompletion
+  let W (q : UnitSquare) := cappedSecant τ q.inclination
+  have hd := P.pinwheelCompletion_disjoint ha ha
   have hk := (hasCompactSupport_orientationFields tile hd (isCompact_Icc.prod isCompact_Icc)
     P.pinwheelCompletion_tilted).1
   obtain ⟨K, hK, hz⟩ := exists_compact_iff_hasCompactSupport.mpr hk
@@ -55,14 +71,9 @@ theorem gridPhaseSpeed_mass_le {n : ℕ} {a τ : ℝ} (P : Packing (Fin n) a a)
     rw [hz x hx, mul_zero] at v
     exact le_antisymm v.2 v.1
   refine ⟨compact, ?_⟩
-  have hraw : Integrable f := eqn ▸ P.integrable_weightDensity _
-  have ker : Integrable orientationKernel (volume : Measure Point) :=
-    contDiff_orientationKernel.continuous.integrable_of_hasCompactSupport
-      hasCompactSupport_orientationKernel
-  change (∫ p, convolution f orientationKernel (ContinuousLinearMap.mul ℝ ℝ) volume p) ≤ _
-  rw [integral_convolution _ hraw ker, integral_orientationKernel, eqn, P.integral_weightDensity]
-  change (∑ i, W (P.tile i)) * 1 ≤ _
-  rw [mul_one]
+  change (∫ z, averagedTileField tile (W ∘ tile) z) ≤ _
+  rw [(averaged_completion_mass P ha W (fun q h => by
+    simp [W, cappedSecant, h, min_eq_left ht])).2]
   apply Finset.sum_le_sum
   intro i _
   let α := (P.tile i).inclination

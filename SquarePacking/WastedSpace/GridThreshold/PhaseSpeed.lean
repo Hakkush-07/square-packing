@@ -89,7 +89,7 @@ private theorem cappedSecant_variation {τ d x y : ℝ} (ht : 0 ≤ τ) (ht' : �
 def gridPhaseSpeed {ι : Type*} (tile : ι → UnitSquare) (τ : ℝ) : Point → ℝ :=
   averagedTileField tile (fun i => cappedSecant τ (tile i).inclination)
 
-private theorem cappedSecant_bounds (q : UnitSquare) {τ : ℝ} (hτ : 0 ≤ τ) :
+theorem cappedSecant_bounds (q : UnitSquare) {τ : ℝ} (hτ : 0 ≤ τ) :
     0 ≤ cappedSecant τ q.inclination ∧ cappedSecant τ q.inclination ≤ τ ^ 2 := by
   let a := min q.inclination τ
   have ha : 0 ≤ a := le_min q.inclination_nonneg hτ
@@ -201,6 +201,36 @@ private theorem exists_gridPhaseSpeed_local_bound :
   dsimp only [C₁, C₂, d] at *
   nlinarith only [one, two]
 
+/-- Local uncovered areas integrate to the disk area times the global waste.
+Restricting to points outside the slits gives the corresponding upper bound. -/
+theorem local_slit_masses {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L)
+    (hl : 0 ≤ L) (r : ℝ) :
+    let U := (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ
+    let w := fun (A : Set Point) (p : Point) => (localWaste A 10 p).toReal
+    let V := U \ AboveInt.slitSet r
+    Integrable (w U) ∧ Integrable (w V) ∧
+      (∫ p, w U p) = (diskArea 10).toReal * P.waste ∧
+      (∫ p, w V p) ≤ (diskArea 10).toReal * AboveInt.nonSlitWaste P r := by
+  intro U w V
+  have vol : volume U = ENNReal.ofReal P.waste := P.volume_pinwheelCompletion_uncovered hl
+  have fu : volume U ≠ ⊤ := vol ▸ ENNReal.ofReal_ne_top
+  have fv : volume V ≠ ⊤ := ne_top_of_le_ne_top fu (measure_mono sdiff_subset)
+  have hY : (volume V).toReal ≤ AboveInt.nonSlitWaste P r := by
+    apply ENNReal.toReal_mono _ (measure_mono (pinwheel_uncovered_offSlit_subset P hl))
+    exact ne_top_of_le_ne_top (P.volume_uncovered hl ▸ ENNReal.ofReal_ne_top)
+      (measure_mono sdiff_subset)
+  have iw (S : Set Point) (fin : volume S ≠ ⊤) : Integrable (w S) :=
+    integrable_toReal_of_lintegral_ne_top (measurable_localWaste S 10).aemeasurable (by
+      rw [lintegral_localWaste]; exact ENNReal.mul_ne_top (diskArea_ne_top _) fin)
+  have mass (S : Set Point) : (∫ z, w S z) = (diskArea 10).toReal * (volume S).toReal := by
+    rw [show (∫ z, w S z) = _ from integral_toReal (measurable_localWaste S 10).aemeasurable
+      (Filter.Eventually.of_forall fun z => (localWaste_ne_top S 10 z).lt_top),
+      lintegral_localWaste, ENNReal.toReal_mul]
+  refine ⟨iw _ fu,iw _ fv,?_,?_⟩
+  · rw [mass,vol,ENNReal.toReal_ofReal (P.waste_nonneg hl hl)]
+  · rw [mass]
+    exact mul_le_mul_of_nonneg_left hY ENNReal.toReal_nonneg
+
 /-- At transport scale `√ε` the integrated speed derivative is controlled
 by `ε E + √ε Y`, uniformly in the side length and number of tiles. -/
 theorem exists_gridPhaseSpeed_gradient_bound :
@@ -215,27 +245,14 @@ theorem exists_gridPhaseSpeed_gradient_bound :
   let U := (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ
   let V := U \ AboveInt.slitSet ε
   let w (S : Set Point) (z : Point) := (localWaste S 10 z).toReal
-  have vol : volume U = ENNReal.ofReal P.waste := P.volume_pinwheelCompletion_uncovered ha
-  have fu : volume U ≠ ⊤ := vol ▸ ENNReal.ofReal_ne_top
-  have fv : volume V ≠ ⊤ := ne_top_of_le_ne_top fu (measure_mono sdiff_subset)
-  have hY : (volume V).toReal ≤ AboveInt.nonSlitWaste P ε := by
-    apply ENNReal.toReal_mono _ (measure_mono (pinwheel_uncovered_offSlit_subset P ha))
-    exact ne_top_of_le_ne_top (P.volume_uncovered ha ▸ ENNReal.ofReal_ne_top)
-      (measure_mono sdiff_subset)
-  have iw (S : Set Point) (fin : volume S ≠ ⊤) : Integrable (w S) :=
-    integrable_toReal_of_lintegral_ne_top (measurable_localWaste S 10).aemeasurable (by
-      rw [lintegral_localWaste]; exact ENNReal.mul_ne_top (diskArea_ne_top _) fin)
-  have mass (S : Set Point) : (∫ z, w S z) = (diskArea 10).toReal * (volume S).toReal := by
-    rw [show (∫ z, w S z) = _ from integral_toReal (measurable_localWaste S 10).aemeasurable
-      (Filter.Eventually.of_forall fun z => (localWaste_ne_top S 10 z).lt_top),
-      lintegral_localWaste, ENNReal.toReal_mul]
+  obtain ⟨iu,iv,mu,mv⟩ := local_slit_masses P ha ε
   have hd := P.pinwheelCompletion_disjoint ha ha
   let g := fun z => ‖fderiv ℝ q z‖
   have cg : Continuous g := ((contDiff_gridPhaseSpeed _ hd (Real.sqrt_nonneg ε)).continuous_fderiv
     (by simp)).norm
   have dom (z) : g z ≤ C * (ε * w U z + Real.sqrt ε * w V z) := grad _ hd he het z
-  have i₁ := (iw U fu).const_mul ε
-  have i₂ := (iw V fv).const_mul (Real.sqrt ε)
+  have i₁ := iu.const_mul ε
+  have i₂ := iv.const_mul (Real.sqrt ε)
   have iDom := (i₁.add i₂).const_mul C
   have ig : Integrable g := iDom.mono' cg.aestronglyMeasurable (ae_of_all _ fun z => by
     rw [Real.norm_of_nonneg (show 0 ≤ g z from norm_nonneg _)]
@@ -244,7 +261,7 @@ theorem exists_gridPhaseSpeed_gradient_bound :
   have b := integral_mono ig iDom dom
   simp only [Pi.add_apply] at b
   rw [integral_const_mul, integral_add i₁ i₂, integral_const_mul, integral_const_mul,
-    mass, mass, vol, ENNReal.toReal_ofReal (P.waste_nonneg ha ha)] at b
+    mu] at b
   apply b.trans
   have hE := P.waste_nonneg ha ha
   have hY₀ : 0 ≤ AboveInt.nonSlitWaste P ε := ENNReal.toReal_nonneg

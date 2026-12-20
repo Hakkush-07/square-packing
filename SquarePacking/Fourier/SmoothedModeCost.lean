@@ -40,9 +40,9 @@ first-derivative and pure second-derivative errors of §6. -/
 theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
     ∃ B > (0 : ℝ), ∀ {ι : Type*} (tile : ι → UnitSquare),
     (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
-    ∀ {E R Λ h : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 0 < h → 2 * R / E ≤ 1 / 2 →
+    ∀ {E R V Λ h : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 0 < h → 2 * V / E ≤ 1 / 2 → R / E ≤ 1 →
     let G := rescaleField E (E ^ 2) (averagedInclination tile)
-    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H → HasCompactSupport G →
+    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H V → HasCompactSupport G →
     ContDiff ℝ ∞ f → HasCompactSupport f → ContDiff ℝ ∞ H → HasCompactSupport H →
     ∀ (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
       TransverseFlow (d.sectionVelocity f) (s d)) (m n M : ℝ), 1 ≤ |m| → 1 ≤ |n| →
@@ -60,7 +60,7 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
   obtain ⟨A, hA, mixed⟩ := exists_smoothed_mixed_mode_bound hC
   let B := 96 * D + 17 * A + 32 * D * K
   refine ⟨B, by dsimp [B]; positivity, ?_⟩
-  intro ι tile disj E R Λ h hE hR hΛ hh hsmall G f H fields kG cf kf cH kH s F
+  intro ι tile disj E R V Λ h hE hR hΛ hh hsmall hRE G f H fields kG cf kf cH kH s F
     m n M hm hn hmM hnM hcut L Φ ψ
   let μ := |m|
   let ν := |n|
@@ -98,7 +98,7 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
       spatialConvolution (directional v u) (directional v k) := by
     rw [first v, directional_convolve_kernel v (continuous_directional v cu₁) ck₁ sk]
   have estimates {b : Point → ℂ} (mb : Measurable b) :=
-    grad tile disj hE hR hΛ hsmall fields kG cf kf cH kH s F m n mb
+    grad tile disj hE hR hΛ hsmall hRE fields kG cf kf cH kH s F m n mb
   obtain ⟨k0, kx, ky⟩ := kernel hh
   have jx : J (X Φ) ≤ ENNReal.ofReal (D * a) := by
     rw [show X Φ = _ from first (1, 0)]

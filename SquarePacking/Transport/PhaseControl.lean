@@ -66,7 +66,7 @@ private theorem secant_difference {x y r : ℝ} (hx : |x| ≤ r) (hy : |y| ≤ r
   have hm := mul_le_mul_of_nonneg_left hd (show 0 ≤ 4 * r * |x - y| by positivity)
   exact hcos.trans (by linarith only [hm])
 
-private theorem prediction_rate_le {θ f g r w S G : ℝ} (hθ : |θ| ≤ r) (hg : |g| ≤ r)
+theorem prediction_rate_le {θ f g r w S G : ℝ} (hθ : |θ| ≤ r) (hg : |g| ≤ r)
     (hr : r ≤ slopeCutoffAngle) (hw : 0 ≤ w) (hS : 0 ≤ S)
     (hf : |f - Real.tan θ| ≤ S * w) (happrox : |g - abs θ| ≤ G * w) :
     |1 - Real.cos θ - f * Real.sin θ + ((Real.cos g)⁻¹ - 1)| ≤ (S + 4 * G) * r * w := by
@@ -96,7 +96,7 @@ variable {ι : Type*} {tile : ι → UnitSquare} {d : TransportDirection} {K τ 
   (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
 
 include H hd in
-private theorem phase_increment_of_cost {l L : ℝ} (hl : l ∈ F.survivingLabels d tile τ)
+theorem phase_increment_of_cost {l L : ℝ} (hl : l ∈ F.survivingLabels d tile τ)
     (hK : 0 < K) (hτ : 0 < τ) (hv : 2 * (K * τ) ≤ 1 / 2)
     (hcut : K * τ ≤ slopeCutoffAngle) (hL : 0 ≤ L) {v : ℝ → ℝ} (hpred : Continuous v)
     {D : ℝ → ℝ≥0∞}

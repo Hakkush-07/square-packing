@@ -2,16 +2,16 @@ module
 
 public import AboveInt
 public import SquarePacking.WastedSpace.GridThreshold.FourierCells
-public import SquarePacking.WastedSpace.GridThreshold.Retention
 public import SquarePacking.WastedSpace.GridThreshold.PhaseCount
 public import SquarePacking.WastedSpace.GridThreshold.SmoothedDerivatives
+public import SquarePacking.WastedSpace.GridThreshold.StrictSign
 
 /-! # Side increments above a square grid
 
 A packing beating its integer grid wastes at least a constant times `ε^(-3/2)`.
 This yields the lower side increment `k^(-2/5) + m/k` for `1 ≤ m ≤ k` and an
-exact grid plateau. The matching upper bound follows from a supplied upper
-waste estimate.
+exact grid plateau. The final lemma converts a waste bound into an upper
+side increment. `OrientationThreshold` supplies the three-angle construction.
 -/
 
 @[expose] public section
@@ -141,31 +141,7 @@ theorem gridTestNearLine : GridTestNearLine := by
   refine ⟨p, GridTile.retentionThreshold, by norm_num [GridTile.retentionThreshold],
     hp, per, h₀, h₁, ?_⟩
   intro ε he he' q ha near
-  have hes : ε ≤ 1 / 200 := he'.le.trans (by norm_num [GridTile.retentionThreshold])
-  have small : q.inclination ≤ 1 / 100 := ha.le.trans (by norm_num [GridTile.retentionThreshold])
-  have half : ε ≤ 1 / 2 := by linarith
-  by_cases axis : q.inclination = 0
-  · have bound := gridTest_deficit_le q he.le half hp per h₀ h₁
-    rw [axis] at bound
-    linarith
-  have tilt := lt_of_le_of_ne q.inclination_nonneg (Ne.symm axis)
-  by_cases lo : GridTile.slitOverlapLoss ε q ≤ q.inclination ^ 2 / 80
-  · exact GridTile.gridTest_mass_near_of_small_overlap_loss q he.le hes hp per h₀ h₁
-      zeroNear hmean small near lo
-  by_cases raw : -(800 * ε * q.inclination ^ 2) < 1 - ∫ z in q.closedTile, extraSquareTest ε z
-  · exact GridTile.gridTest_mass_of_core_coverage q he hes hp per h₀ h₁ zeroNear tilt small
-      (GridTile.slitCoversCores_of_deficit q he he'.le tilt ha.le (lt_of_not_ge lo) raw)
-  · have comp := gridTest_deficit_comparison q he.le half hp per h₀ h₁
-    have hn : 0 ≤ retainedMean ε p := by
-      apply intervalIntegral.integral_nonneg zero_le_one
-      intro t _
-      apply mul_nonneg _ (h₀ _)
-      unfold retainedWeight
-      split
-      · exact inv_nonneg.mpr (by linarith)
-      · exact le_rfl
-    have pos : 0 < 1 + 200 * ε * retainedMean ε p := by positivity
-    exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (comp.trans (by linarith)) pos)
+  exact (gridTest_signed_margin he he'.le hp per h₀ h₁ zeroNear hmean q ha.le near).1
 
 /-- Section 6's diagonal-mode estimate before absorption. Only the coefficient
 of `Y/(K ε)` must stay bounded independently of the cutoff constant `K`. -/

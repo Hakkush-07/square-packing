@@ -24,14 +24,15 @@ namespace SquarePacking
 universe u
 
 /-- Weighted translation of either packing prediction on the macroscopic plane. -/
-theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
+theorem exists_packing_phase_translation_at_scales (K : ℝ) (hK : 0 < K) :
     ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ} (P : Packing ι a b)
       {κ : Type} (Q : P.PlaneCompletion κ)
       (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R → 2 * (K * (R / P.waste)) ≤ 1 →
       let E := P.waste
       let tile := Q.tiles
       let r := K * (R / E)
-      ∀ (d : TransportDirection) {s : ℝ} (F : TransverseFlow (d.velocity tile r) s)
+      ∀ {w : ℝ}, 0 < w → 2 * w ≤ 1 →
+      ∀ (d : TransportDirection) {s : ℝ} (F : TransverseFlow (d.velocity tile w) s)
         (e : Point) {h : ℝ}, |e.1| ≤ h → |e.2| ≤ h →
       let Z := F.scaledPackingPhase d tile r (E ^ 2)
       (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p) * ‖Z p - Z (p + e)‖ₑ) ≤
@@ -40,12 +41,12 @@ theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
   obtain ⟨c, hc, hρG⟩ := exists_density_projection_bound_of_completion.{u}
   let C := 2 * Real.pi * (A ^ 2 * K / c + A + A ^ 2 * K)
   refine ⟨C, by dsimp [C]; positivity, ?_⟩
-  intro ι _ a b P κ Q T R hE hT hR hsmall E tile r d s F e h hx hy Z
+  intro ι _ a b P κ Q T R hE hT hR hsmall E tile r w hw hw' d s F e h hx hy Z
   let L := E ^ 2
   let G := rescaleField E L (averagedInclination tile)
-  let f := rescaleField 1 L (transportSlope tile r)
+  let f := rescaleField 1 L (transportSlope tile w)
   let H := rescaleField L L (transportSecant tile r)
-  let v (p : Point) := d.velocity tile r (L • p)
+  let v (p : Point) := d.velocity tile w (L • p)
   let g := rescaleField L L (d.secantRate tile r)
   let ρ (p : Point) := ENNReal.ofReal (P.normalizedDensity T (d.physical p))
   let β (y : ℝ) := ENNReal.ofReal (T / c * d.sectionSup G y)
@@ -56,7 +57,8 @@ theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
   have he := Q.uncovered
   have hd := Q.disjoint
   have hR' : K * R / E = r := mul_div_assoc ..
-  have fields : RescaledFieldBounds A E (K * R) G f H := by
+  have fields : RescaledFieldBounds A E (K * R) G
+      (rescaleField 1 L (transportSlope tile r)) H := by
     have hh := hfields _ tile hd _ (isCompact_Icc.prod isCompact_Icc) Q.tilted
       E (K * R) hE (mul_pos hK hR) (hR' ▸ hsmall) he
     simpa only [hR'] using hh
@@ -70,7 +72,7 @@ theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
     (by linarith [Real.pi_gt_three])).of_le (by simp))
   have kG : HasCompactSupport G := hasCompactSupport_rescaleField _ hL k₁
   have kf : HasCompactSupport f := hasCompactSupport_rescaleField _ hL
-    (k₂.comp_left (smoothSaturation_zero r))
+    (k₂.comp_left (smoothSaturation_zero w))
   have kH : HasCompactSupport H := hasCompactSupport_rescaleField _ hL
     (k₁.comp_left (g := fun x : ℝ => 2 * ((Real.cos (smoothSaturation r x))⁻¹ - 1)) (by simp))
   have hg : g = fun p : Point => -(H (d.physical p)) / 2 := by
@@ -80,13 +82,16 @@ theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
   have cg : ContDiff ℝ 1 g :=
     hg ▸ (c₃.comp d.physical.toContinuousLinearEquiv.contDiff).neg.div_const 2
   have cv : ContDiff ℝ 1 v :=
-    ((d.contDiff_velocity tile hd r).comp (contDiff_id.const_smul L)).of_le (by simp)
+    ((d.contDiff_velocity tile hd w).comp (contDiff_id.const_smul L)).of_le (by simp)
   have hbG := d.sectionSup_properties c₁.continuous kG
   have hbf := d.sectionSup_properties c₂.continuous kf
   have hβ : Measurable β := (measurable_const.mul hbG.1).ennreal_ofReal
   have hm : Measurable m := hbf.1.ennreal_ofReal
   have htc := div_nonneg hT hc.le
-  obtain ⟨iG, bG, iv, bv⟩ := fields.projection d
+  have slope := hfields _ tile hd _ (isCompact_Icc.prod isCompact_Icc) Q.tilted
+    E (w * E) hE (mul_pos hw hE) (by rwa [mul_div_cancel_right₀ _ hE.ne']) he
+  rw [mul_div_cancel_right₀ _ hE.ne'] at slope
+  obtain ⟨iG, bG, iv, bv⟩ := slope.projection d
   have Iβ : (∫⁻ y, β y) ≤ ENNReal.ofReal (T / c * A) := by
     rw [← ofReal_integral_eq_lintegral_ofReal (iG.const_mul (T / c))
       (ae_of_all _ fun y => mul_nonneg htc (hbG.2.2 y)), integral_const_mul]
@@ -150,6 +155,23 @@ theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
             T ^ 2 * h * (A + (A ^ 2 * K) * (R / E))) := by ring
         _ ≤ 2 * Real.pi * (D * (T * R * h) + T ^ 2 * h * (D + D * (R / E))) := by gcongr
         _ = _ := by dsimp only [C, D]; ring
+
+theorem exists_packing_phase_translation_of_completion (K : ℝ) (hK : 0 < K) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ} (P : Packing ι a b)
+      {κ : Type} (Q : P.PlaneCompletion κ)
+      (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R → 2 * (K * (R / P.waste)) ≤ 1 →
+      let E := P.waste
+      let tile := Q.tiles
+      let r := K * (R / E)
+      ∀ (d : TransportDirection) {s : ℝ} (F : TransverseFlow (d.velocity tile r) s)
+        (e : Point) {h : ℝ}, |e.1| ≤ h → |e.2| ≤ h →
+      let Z := F.scaledPackingPhase d tile r (E ^ 2)
+      (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p) * ‖Z p - Z (p + e)‖ₑ) ≤
+        ENNReal.ofReal (C * (T * R * h + T ^ 2 * h * (1 + R / E))) := by
+  obtain ⟨C,hC,bound⟩ := exists_packing_phase_translation_at_scales.{u} K hK
+  refine ⟨C,hC,?_⟩
+  intro ι _ a b P κ Q T R he ht hr hs E tile r
+  exact bound ι P Q T R he ht hr hs (mul_pos hK (div_pos hr he)) hs
 
 theorem exists_packing_phase_translation (K : ℝ) (hK : 0 < K) :
     ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℕ} (P : Packing ι a b)

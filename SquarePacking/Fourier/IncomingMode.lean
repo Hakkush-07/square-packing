@@ -80,13 +80,13 @@ theorem Packing.exists_incoming_gridPhase_of_rate {ι : Type*} [Fintype ι] {a b
 packing. The incoming time treats one direction and the displacement bound
 keeps the other trajectory outside the support of the inclination. -/
 theorem Packing.exists_incoming_unit_phases {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
-    {κ : Type} (Q : P.PlaneCompletion κ) (hE : 0 < P.waste) (r : ℝ)
+    {κ : Type} (Q : P.PlaneCompletion κ) (hE : 0 < P.waste) (r : ℝ) {w : ℝ}
     (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
-      TransverseFlow (d.velocity Q.tiles r) (s d))
+      TransverseFlow (d.velocity Q.tiles w) (s d))
     (ext : ∀ d : TransportDirection, d.ExteriorSection Q.tiles (s d)) :
     ∃ c : ℝ, ∀ (d : TransportDirection) (p : Point), p.1 ≤ c ∨ p.2 ≤ c →
       (F d).scaledPackingPhase d Q.tiles r (P.waste ^ 2) ((P.waste ^ 2)⁻¹ • p) = 1 := by
-  obtain ⟨c, h⟩ := P.exists_incoming_gridPhase_of_rate Q hE.le r s F ext
+  obtain ⟨c, h⟩ := P.exists_incoming_gridPhase_of_rate Q hE.le w s F ext
     (fun d => d.secantRate Q.tiles r) (fun d u hu => by
       simp [TransportDirection.secantRate, transportSecant, hu])
   refine ⟨c, fun d p hp => ?_⟩

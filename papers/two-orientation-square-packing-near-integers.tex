@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\paperdetails[Two orientations near integers]{Two-orientation square packing near integers}
+  {Strict compression and the cost of approaching an integer from either side}
+\allowdisplaybreaks[2]
+
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ep}[1]{e\bigl(#1\bigr)}
+\newcommand{\lo}{\mathrm{lo}}\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Pack unit squares in a square of side $L$ using at most two orientations, both chosen freely. We determine the order of the minimum uncovered area on both sides of an integer, uniformly down to arbitrarily small offsets. Above $k$ it has order $\min\{kr,k^{2/3}\}$ at side $k+r$. Below $k$ the corresponding order at side $k-r$ is $\max\{\sqrt{k},(k^2r)^{1/3}\}$, for $0<r\le1/2$. In particular the fewest deletions from $k^2$ permitting any strict compression have order $\sqrt k$, even when neither orientation is prescribed.
+\end{abstract}
+
+\section*{Introduction}
+Let $M_j(L)$ be the maximum number of closed unit squares with disjoint interiors in $D=[0,L]^2$ using at most $j$ orientations modulo $\pi/2$. Put $W_j(L)=L^2-M_j(L)$. The orientations can depend on $L$. Write $s_j(N)$ for the least feasible side for $N$ squares. This minimum exists by compactness of the centers and the angles, since the containment and separation conditions are closed and there are only finitely many assignments of $N$ tiles to $j$ angles.
+
+\begin{theorem}\label{main}
+Uniformly for $0<r\le 1/2$ and integers $k\to\infty$,
+\[
+\begin{aligned}
+W_2(k+r)&\asymp\min\{kr,k^{2/3}\},\\
+W_2(k-r)&\asymp\max\{\sqrt k,(k^2r)^{1/3}\}.
+\end{aligned}
+\]
+Both upper bounds hold with one of the two orientations upright.
+\end{theorem}
+At $L=k$ the grid is exact. From above, the grid gives the correct order up to $r=k^{-1/3}$. The stronger assertion that it is exactly optimal for $0<r<c k^{-1/3}$ follows separately from the first-extra-tile bound in \cite{S}. From below the transition occurs at $r=k^{-1/2}$. Even an arbitrarily small decrease in side forces a loss of order at least $\sqrt k$. We give the corresponding estimates for prescribed tile counts in Section~\ref{finite}.
+
+Away from integers, the two-orientation result of \cite{T} gives waste of order $L^{2/3}$. We retain the direction of rounding on long chords and the sign of the transported phase to obtain the upper-side obstruction. For the lower side we combine a smoothed estimate for one orientation with the middle-height chord argument of \cite{D}.
+
+\section{Angular and phase estimates}\label{inputs}
+Write $E=L^2-N$ for the waste of an individual packing, $e(z)=\exp(2\pi i z)$ and $\theta_Q\in[-\pi/4,\pi/4)$ for the orientation of a tile $Q$. Order the distinct signed orientations by their absolute inclinations $a_1\le a_2$ with ties allowed, and set $a_2=1$ if fewer than two occur. Write $N_i$ for the counts and $A_i=N_i a_i^2$ for their energies, setting absent counts to zero. Coordinates $r_Q,s_Q$ on a tile run from zero to one along its two rotated axes. Constants implicit in $\lesssim$ and $\asymp$ are absolute.
+
+We recall the estimates from \cite[Sections~1 and 3]{T} and specify the refinements used here. A smooth nonnegative function $g$ dominates a constant times $|\theta_Q|$ on each tile. The integral of its supremum on parallel lines, in transverse measure, is $O(E)$ in every direction. Thus tiles of inclination at least $b>0$ have projection of length $O(E/b)$ on any line. Also
+\begin{equation}\label{coarse}
+\sum_i A_i\lesssim\int g^2
+\le \left(\int\sup_y g(x,y)\,dx\right)\left(\int\sup_x g(x,y)\,dy\right)\lesssim E^2.
+\end{equation}
+
+Suppose every inclination is either at most $t$ or at least $b$, where $0<t\le t_0$ for a sufficiently small absolute $t_0$, and $2t\le b\le1$. Denote the two unions by $S,T$ and put $A=\sum_{Q\subset S}\theta_Q^2$. The smooth mask $M=\varphi*\one_T$ on the plane, with the fixed kernel of \cite{T}, satisfies
+$\|M-\one_T\|_1+\|\nabla M\|_1\lesssim E/b$. The gap estimates are
+\begin{equation}\label{gap}
+ L|e(L)-1|\lesssim E/b+A,\qquad A\lesssim E/b+tE^2/b .
+\end{equation}
+For $E\ge1$ absorb the additive constant in the second estimate of \cite{T} into $E/b$. For $E<1$ use \eqref{coarse}. The choice $b=1$ applies when all tiles are low.
+
+For clarity, the horizontal prediction $P$ of \cite{T} has zero incoming value and satisfies $P_x+fP_y=-q$, where $f$ is the smoothed low tangent cut off near the walls and $q=\sqrt{1+f^2}-1$. Thus $P\le0$. The outgoing comparison gives
+\begin{equation}\label{out}
+\int_0^L |e(P(L,y))-e(L)|\,dy\lesssim E/b.
+\end{equation}
+In the vertical comparison use the constant prediction zero on a partial rectangle up to height $y$. This costs an additional $O(\int_D q)=O(A+E)$ by the tilewise field estimate. The incoming error is zero, and the internal trace errors and mask derivatives cost $O(E/b)$ as in \cite{T}. Hence
+\[
+\operatorname*{ess\,sup}_{0<y<L}\int_{\{x:(x,y)\in S\}}
+ |e(y-s_Q)-1|\,dx\lesssim E/b+A.
+\]
+Finally, the transverse estimate $\sup_x\int |P_y|\,dy\lesssim tE$ of \cite{T} gives
+\begin{equation}\label{long}
+ \|P_x\|_{L^1(D)}\le\int_D q+\int_D |fP_y|\lesssim A+E+tE^2,
+\end{equation}
+since $|f|\lesssim g$ and $\int\sup_y g(x,y)\,dx\lesssim E$.
+
+\section{A uniform chord bound}\label{chords}
+In this section and the next, write $L=k+r$, $k=\lfloor L\rfloor$, $0<r<1$, $L\ge4$. Write $b=a_2$ or $b=1$ when there is at most one orientation. There is an absolute constant such that every packing satisfies
+\begin{equation}\label{chord}
+\boxed{E\gtrsim L\min\{r,b(1-r)\}.}
+\end{equation}
+The two offsets enter differently because the number of unit intervals on a nearly filled chord rounds up.
+
+\begin{proof} Suppose there is a sequence with $E=o(L\min\{r,b(1-r)\})$. Then $E=o(L)$ and $E/b=o(L(1-r))$. There must be tiles. If $\alpha$ is the signed angle of least absolute value and $a=|\alpha|$, the line bound for $g$ gives $a(L^2-E)\lesssim LE$, so $a=o(b)$. Eventually the least inclination singles out a unique orientation. Denote its union by $S$, and all other tiles by $T$. The projection estimate gives $|T|\lesssim LE/b=o(L^2)$. The high indicator on the used angles and on exterior angle zero is $2/b$-Lipschitz.
+
+Let $c=\cos\alpha$, $u=(c,\sin\alpha)$ and $v=(-\sin\alpha,c)$. Exclude the points for which either of the lines in these two directions meets $T$ or fails to join the corresponding opposite walls. The excluded area is $O(LE/b+L^2|\tan\alpha|)=o(L^2)$ by projection and the boundary strips. Almost every remaining chord cuts only whole unit intervals from tiles. There are $\gtrsim L$ good horizontal-direction labels in transverse measure, so some such chord has total gap $G\lesssim E/L=o(r)$. It satisfies
+\[
+L/c=n+G,\qquad n\in\mathbb Z,\qquad n\ge L-G>k.
+\]
+Hence $n\ge k+1$, and $L(\sec\alpha-1)\ge 1-r$. In particular $a^2 L^2\gtrsim L(1-r)$.
+
+At any good interior point of a tile of $S$, the two quantities $x/c-r_Q$ and $y/c-s_Q$ are integers plus the incoming gaps on their respective chords. Their sum is
+\[
+(x_Q+y_Q)/c-1+\tan\alpha\,(r_Q-s_Q),
+\]
+where $(x_Q,y_Q)$ is the center. Integrating over points, the gaps cost $O(LE)$ because chord lengths are $O(L)$, the tilt term costs $O(aL^2)$, and the excluded area costs $o(L^2)$. Thus for $\xi_Q=e((x_Q+y_Q)/c)$ we have $\sum_{Q\subset S}|1-\xi_Q|=o(L^2)$. The integral of $e((x+y)/c)$ on such a tile is exactly
+\[
+-\xi_Q\frac{\sin^2(\pi\tan\alpha)}{\pi^2(1-\tan^2\alpha)}.
+\]
+The magnitude of the integral on $S$ is consequently $\gtrsim a^2 L^2\gtrsim L(1-r)$.
+
+For the other direction, retain the small factor on the whole container. Indeed
+$\left|\int_0^L e(x/c)\,dx\right|=c|\sin(\pi L/c)|/\pi\le G$.
+The integral on $D$ has magnitude at most $G^2\lesssim E$ because $E\le L^2$. The holes cost $E$. Replace $\mathbf1_T$ by $M=\varphi*\mathbf1_T$ on the plane and integrate by parts in $x$ to bound the integral on $T$ by $O(E/b)$. This gives $O(E/b)=o(L(1-r))$ on $S$, a contradiction.
+\end{proof}
+
+The use of $G^2$ in place of a constant is needed when $L(1-r)$ can tend to zero. In particular \eqref{chord} gives $bP_0\lesssim E$ with $P_0=L\min(r,1-r)$, and for one orientation it gives a linear bound away from integers.
+
+\section{Approach from above}
+
+\paragraph{Both sides.} For $P_0=L\operatorname{dist}(L,\mathbb Z)$ we have
+\begin{equation}\label{both}
+W_2(L)\gtrsim\min\{P_0,P_0^{2/3}\}.
+\end{equation}
+With at most one orientation, or $a_2>t_0$, this follows from \eqref{chord}. Otherwise put $t=a_2$ and apply \eqref{gap} with $b=1$. Since $|e(L)-1|\asymp\operatorname{dist}(L,\mathbb Z)$,
+\[
+P_0\lesssim E+tE^2\lesssim E+E^3/P_0.
+\]
+This implies \eqref{both}. At integer sides the grid is exact. For $L$ just below an integer, Section~\ref{below} gives a stronger bound that also accounts for the cost of any strict compression.
+
+\paragraph{Above an integer.} Uniformly for large $k$ and $0<r\le1/2$,
+\begin{equation}\label{above}
+\boxed{W_1(k+r)\asymp kr,\qquad W_2(k+r)\asymp\min\{kr,k^{2/3}\}.}
+\end{equation}
+The upper bounds follow from the grid and the two-angle bands of \cite[Section~5]{T}. The one-angle lower bound follows from \eqref{chord}. For two angles suppose $E<c_0 r L$ for a sufficiently small absolute $c_0$, as otherwise the claimed lower bound already holds. By \eqref{chord} we must have two distinct angles and $t=a_2\lesssim E/L$, since $1-r\ge1/2$. Reduce $c_0$ so that $t\le t_0$.
+
+The transport with $b=1$ has $P\le0$. If $-P(L,y)\le1/4$, then $r-P(L,y)$ lies in $[r,3/4]$ and its distance to the integers is at least $\min(r,1/4)\ge r/2$. Thus $|e(P(L,y))-e(r)|\ge2r$. By \eqref{out} at most $O(E/r)<L/2$ outgoing labels can have this property. On the remaining labels $-P(L,y)>1/4$. By \eqref{long} and then \eqref{gap},
+\[
+L/8\le\int_0^L |P(L,y)|\,dy
+\le\|P_x\|_1\lesssim A+E+tE^2
+\lesssim E+E^3/L.
+\]
+This requires $E\gtrsim L^{2/3}$ and proves \eqref{above}.
+
+The sign is decisive. Just below an integer a small negative phase already matches the wall. Just above an integer it must go almost a whole turn if it matches the wall accurately. Formula \eqref{above} is an order estimate for waste. It does not imply that the upright grid is exactly optimal all the way to $r\asymp k^{-1/3}$.
+
+\section{Approach from below}\label{below}
+Write $L=k-\varepsilon$ with $0<\varepsilon\le1/2$. Our target is
+\begin{equation}\label{low}
+\boxed{W_2(k-\varepsilon)\asymp
+\max\{\sqrt k,(k^2\varepsilon)^{1/3}\}.}
+\end{equation}
+The crossover is at $\varepsilon=k^{-1/2}$. The proof uses the middle-height chord argument from \cite{D}, with a stronger estimate for the smaller inclination when the larger one has short projections.
+
+\paragraph{Upper bound.}
+
+Set $L=k-\varepsilon$, $H_*=\max\{\sqrt L,(L^2\varepsilon)^{1/3}\}$, $n=\lceil H_*\rceil$ and $h=n-\varepsilon$. The core side $L-h=k-n$ is an integer. In the two bands of width $h$, use stacks of exactly $n$ squares. The small positive solution of
+\[
+n\cos\theta+\sin\theta=n-\varepsilon
+\]
+has $\tan(\theta/2)=(1+\sqrt{1+(2n-\varepsilon)\varepsilon})/(2n-\varepsilon)$. In particular $\theta\lesssim 1/h+\sqrt{\varepsilon/h}$. The two-angle band construction costs
+\[
+O(h+L\tan\theta)=O(h+L/h+L\sqrt{\varepsilon/h})=O(H_*).
+\]
+The stack count is positive for large $L$ as $h=o(L)$. Only the grid and one common tilt are used. Explicitly, in either band $[0,h]\times[0,\ell]$, up to a quarter turn, use stacks with origins $(\sin\theta,j/\cos\theta)$ and side vectors $n(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$. Consecutive stacks have disjoint interiors by projection on the latter vector. Take $j\ge0$ integral with $j/\cos\theta+n\sin\theta+\cos\theta\le\ell$. The two ends outside the stack strips have total perimeter $O(h)$ and can be filled with upright grid cells as in \cite[Section~5]{T}.
+
+\paragraph{A separated second angle.}
+
+Write $a=a_1$, $b=a_2$ with $b=1$ as usual for a single orientation. Put $B=1+E$. We can assume $E\le cL$ for a sufficiently small absolute $c$, since otherwise the lower bound holds immediately. The projection bound on $g$ gives $a\lesssim E/L$. Fix a sufficiently large absolute constant $C_0$. Consider first
+\begin{equation}\label{sep}
+b>C_0 B/L.
+\end{equation}
+Then $a\le b/2$. Write $S$ for the least inclined tiles and $T$ for the other tiles, possibly empty. In particular \textbf{every} inclination is at most $b$. For $\lambda=\sec a$ we claim
+\begin{equation}\label{osc}
+\left|\int_T e(\lambda(x+y))\,dx\,dy\right|\lesssim E.
+\end{equation}
+Here the fact that there are at most two orientations matters. Let $M=\varphi*\mathbf1_T$ on the plane as in Section~\ref{inputs}, and put $V=\kappa_{1/b}*M$ with unit-mass smooth kernels. The derivative bound $\|\nabla M\|_1\lesssim E/b$ and the translation inequality for $M$ give
+\[
+\|V-\mathbf1_T\|_1\lesssim E/b^2,\qquad
+\|\nabla V\|_1\lesssim E/b,\qquad \|D^2V\|_1\lesssim E.
+\]
+For the last estimate put one derivative on the rescaled kernel. Since $V$ is compactly supported, the integral of $V e(\lambda(x+y))$ over $D$ is $O(E)$ by integrating $V_{xy}$ from the left and below and using the bounded interval integrals. The holes cost $O(E)$.
+
+On each tile set $h_Q=\mathbf1_T(Q)-V$ where $\mathbf1_T(Q)$ is its constant type indicator. Both sinc means for the character on that tile are $O(b)$, since $\lambda=1+O(a^2)$ and $|\theta_Q|\le b$. The mean-zero primitives are uniformly bounded. Applying the tilewise integrations by parts of \cite[Section~3]{T} in the two intrinsic coordinates, now bounding \textbf{all} second derivatives in $L^1$, gives
+\[
+\left|\int_Q h_Q e(\lambda(x+y))\right|
+\lesssim b^2\int_Q |h_Q|+b\int_Q|\nabla V|+\int_Q|D^2 V|.
+\]
+The sum is $O(E)$ by the three different powers of $b$ in the smoothing bounds. This proves \eqref{osc}. Merely replacing the indicator in absolute area would lose the two small sinc factors.
+
+Now use the good chords from Section~\ref{chords}, keeping quantitative constants. The exceptional area is $O(LE/b+aL^2)$, and $|T|\lesssim LE/b$. The sum of the type 1 center phase discrepancies at frequency $\lambda$ is $O(LE+aL^2+LE/b)$. By taking $C_0$ large and $c$ small, these errors are a small fraction of $L^2$. Thus the type 1 center phases have sum of magnitude at least $L^2/2$. The exact tile coefficient from Section~\ref{chords} gives a lower bound of order $a^2L^2$ on the magnitude of the integral on $S$. Comparing with \eqref{osc}, the holes and the bounded container integral gives
+\begin{equation}\label{energy}
+a^2 L^2\lesssim B.
+\end{equation}
+As in Section~\ref{chords}, a good chord with gap $O(E/L)<1/2$ contains at least $k$ whole intervals, since its covered length is greater than $k-1$. Thus $L(\sec a-1)\ge\varepsilon$ and
+\begin{equation}\label{shortfall}
+L\varepsilon\lesssim B.
+\end{equation}
+The low-angle comparison needed below is a uniform bound on vertical phase discrepancy along almost every horizontal section. For type 1 use $z_v=e(y-s_Q)$ and let
+\[
+D_1(y)=\int_{\{x:(x,y)\in S\}} |z_v(x,y)-1|\,dx.
+\]
+At frequency one, take $t=\min(t_0,b/2)\ge a$ and compare the vertical phase with one on a partial rectangle of arbitrary height, as in Section~\ref{inputs}. This gives $\operatorname*{ess\,sup}_y D_1(y)\lesssim E/b+A_1$. By \eqref{energy} the bound is $O(B^{3/2})$ if $b\ge t_0 B^{-1/2}$. Otherwise $b<t_0 B^{-1/2}$, so apply \eqref{gap} to \textbf{all} tiles with low cutoff $b$ and high threshold 1. The same comparison with one now costs $O(E+A_1+A_2)=O(E+bE^2)=O(B^{3/2})$. Consequently in case \eqref{sep}
+\begin{equation}\label{discrep}
+\operatorname*{ess\,sup}_y D_1(y)\lesssim B^{3/2},\qquad aL\lesssim \sqrt B.
+\end{equation}
+
+\paragraph{The square-root obstruction.}
+
+Here is the chord count in the form used in both cases. Consider horizontal test heights with fractional part in $[1/4,3/4]$. Restrict them to a subset of measure $\gtrsim L$ meeting only a family of small-angle tiles of union $S_*$, with maximal inclination $\tau$ and total angular energy $A_*$. Write $D_*$ for the essential supremum of the vertical phase discrepancy integrated over $S_*$ along a horizontal line. Then
+\begin{equation}\label{chordcost}
+L\lesssim E+A_*+\tau L D_* .
+\end{equation}
+To see this, a horizontal chord crossing both lateral edges of a tile has length $\sec\theta_Q\ge1$. There can be at most $k-1$ such central chords on a line since $L<k$. Thus gaps, excess lengths of central chords and all other chord lengths must account for at least $L-(k-1)\ge1/2$. Integrated over the test heights, the first two contributions are $O(E+A_*)$.
+
+For completeness, in a tile of inclination $\alpha$ the two noncentral height intervals each have length $\sin\alpha$, and the chord lengths are bounded by $\sec\alpha$. Their combined integral is $O(\alpha)$. If a noncentral chord meets a test height, that height lies within $O(\alpha)$ of $y_Q\pm1/2$, with $y_Q$ the tile center ordinate. On the entire tile $y-s_Q$ differs from $y_Q-1/2$ by $O(\alpha)$, directly from the rotated coordinates. For sufficiently small $\tau$ its distance to the integers is at least $1/8$, so $|z_v-1|$ is bounded below throughout the tile. All such tiles together have area and hence count $O(LD_*)$ by integration over the whole board. Their noncentral chords cost at most $O(\tau L D_*)$. This proves \eqref{chordcost}.
+
+\textbf{Case \eqref{sep}.} Discard all test heights meeting $T$. This removes at most $O(E/b)\le O(L/C_0)$ in measure, leaving $\gtrsim L$. In \eqref{chordcost} use $S_*=S$, $\tau=a$, \eqref{energy} and \eqref{discrep}. This gives $L\lesssim B+\sqrt B\,B^{3/2}\lesssim B^2$. Together with \eqref{shortfall},
+\[
+B\gtrsim\max\{\sqrt L,L\varepsilon\}
+\ge\max\{\sqrt L,(L^2\varepsilon)^{1/3}\}.
+\]
+For the last comparison use $(L^2\varepsilon)=(\sqrt L)^2(L\varepsilon)$.
+
+\textbf{Case $b\le C_0 B/L$.} Reduce $c$ in $E\le cL$ so that $b$ is sufficiently small. If $B\le\sqrt L$, then the energy bound \eqref{gap} with cutoff $b$ and high threshold 1 gives $A_{\rm all}\lesssim E+bE^2\lesssim B$. Comparing the vertical phase to one costs $D_*\lesssim E+A_{\rm all}\lesssim B$ on every section up to a null set. Use all tiles and all test heights in \eqref{chordcost}, with $\tau=b$, to obtain $L\lesssim B+B^2$. If $B>\sqrt L$ the square-root bound is automatic. Thus in either event $L\lesssim B^2$. Finally \eqref{gap} gives
+\[
+L\varepsilon\lesssim E+bE^2\lesssim B+B^3/L\lesssim B^3/L.
+\]
+Hence $B\gtrsim(L^2\varepsilon)^{1/3}$ as well. Since $B\gtrsim\sqrt L$, we can replace $B$ by $E$ for large $L$. This completes the proof of \eqref{low}. \qed
+
+\section{Two consequences for finite counts}\label{finite}
+
+\paragraph{The first strict compression.}
+The minimum number of deletions from $k^2$ permitting any strict compression satisfies
+\[
+k^2-\sup_{L<k} M_2(L)\asymp \sqrt k.
+\]
+Indeed $k^2-M_2(L)=k^2-L^2+W_2(L)$. For $L\le k-1/2$ the area term suffices for the lower bound. Otherwise use \eqref{low}. For the upper bound take $L=k-k^{-1/2}$. The same order holds if the allowed pair is upright and one freely chosen tilt. In fact the upper bound here needs no filling of the ends. In the construction above take $n=\lceil\sqrt k\rceil$ and $\theta=3/n$, so $h=n\cos\theta+\sin\theta=n-3/(2n)+O(n^{-3})$. Use side $k-n+h<k$. Each band fits at least $\ell-O(1)$ stacks since $k/n^2=O(1)$, losing only $O(n)$ squares in all. This is the empty-end construction described in Daniel's account of Ryu's work \cite{RD}.
+
+\newpage
+\paragraph{A prescribed number of deletions.}
+For every integer $1\le m\le k$, write $F_m=\max\{\sqrt k,(km)^{1/3}\}$. Then
+\[
+s_2(k^2-m)^2-(k^2-m)\asymp\min\{m,F_m\}.
+\]
+For the lower bound call the left side $D_m$. If $D_m\ge m/2$ we are done. Otherwise the shortfall $\varepsilon=k-s_2(k^2-m)$ is at least $m/(4k)$. For $\varepsilon\le1/2$ use $D_m\ge W_2(k-\varepsilon)$ and \eqref{low}. If $\varepsilon>1/2$, then $s_2\ge\sqrt{k^2-k}$ gives $\varepsilon<0.6$ for large $k$, and \eqref{above} at the preceding integer gives $D_m\gtrsim k^{2/3}\ge F_m$.
+
+For the upper bound the grid gives $D_m\le m$. When $m>C F_m$ take $L=\sqrt{k^2-m+C F_m}$. Its shortfall is positive and at most $1/2$ since $m\le k$ and $C F_m\ge1$. Also $k-L\le m/k$. Formula \eqref{low} gives $W_2(L)\le C' F_m$ with an absolute $C'$. Choosing $C>C'$ makes $k^2-m$ tiles feasible. When $m\le C F_m$ the grid suffices up to this same factor.
+
+\paragraph{Formal verification.}
+Lean proves Theorem~\ref{main}, including the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientations.lean}{upright constructions}, and both consequences in this section. For prescribed counts the formal statement gives a lower bound for every feasible packing and constructs a packing with the required count for the upper bound. This avoids appealing to compactness.
+
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationAbove.lean}{proof above $k$} uses the signed estimate of \cite{S} for small $r$. When $E$ is sufficiently small compared with $kr$, at least $kr$ extra tiles fit, forcing angular energy of order at least $k$. In the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationBelow.lean}{proof below $k$}, a preliminary chord estimate in case \eqref{sep} makes $a^2L$ small. The phases at frequencies $\sec a$ and $1$ are then close throughout the square, so the smoothed estimate can be applied at frequency $1$ to obtain \eqref{energy}.
+
+\begin{thebibliography}{9}
+\bibitem{T} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf}{\emph{Three orientations suffice for optimal-order square packing}}, 2026.
+\bibitem{S} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/tilt-scales-and-one-extra-square.pdf}{\emph{Tilt scales and one extra square}}, 2026.
+\bibitem{D} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}{\emph{The cost of shrinking a perfectly tiled square}}, 2026.
+\bibitem{RD} E. Daniel, \href{https://evand.github.io/square-packing/k2c/}{\emph{Short of a Square}}, Square Packing Atlas, 2026. Account of S. Ryu's constructions.
+\end{thebibliography}
+\end{document}

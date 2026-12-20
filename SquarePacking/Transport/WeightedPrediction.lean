@@ -93,17 +93,18 @@ theorem TransverseFlow.preimage_labels_section {v : Point → ℝ} {s : ℝ}
 
 /-- Integrate a pointwise prediction on any measurable subset of the surviving
 labels. The gap occupation costs at most four times the total uncovered area. -/
-theorem CostControlledFlow.weighted_prediction_on_labels {ι : Type*} {d : TransportDirection}
+theorem CostControlledFlow.weighted_prediction_of_density {ι : Type*} {d : TransportDirection}
     {tile : ι → UnitSquare} (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
     {K τ s : ℝ} {F : TransverseFlow (d.velocity tile (K * τ)) s}
     (H : CostControlledFlow d tile K τ F)
     {S : Set ℝ} (hS : MeasurableSet S) (hsub : S ⊆ F.survivingLabels d tile τ)
     {ρ e : Point → ℝ≥0∞} {Y : ℝ → ℝ≥0∞} (mρ : Measurable ρ) (me : Measurable e)
     (mY : Measurable Y) (row : ∀ p, ρ p ≤ Y p.2) {err : ℝ≥0∞}
+    {D : Point → ℝ≥0∞} (mD : Measurable D)
     (pointwise : ∀ l ∈ S, ∀ y, e (F.position y l, y) ≤ err + ENNReal.ofReal (4 * Real.pi) *
-      ∫⁻ t in Iic y, gapIndicator tile (d.physical (F.sectionPath l t))) :
+      ∫⁻ t in Iic y, D (d.physical (F.sectionPath l t))) :
     (∫⁻ p in F.label ⁻¹' S, ρ p * e p) ≤ (∫⁻ p, ρ p) * err +
-      (∫⁻ y, Y y) * (ENNReal.ofReal (4 * Real.pi) * (4 * ∫⁻ p, gapIndicator tile p)) := by
+      (∫⁻ y, Y y) * (ENNReal.ofReal (4 * Real.pi) * (4 * ∫⁻ p, D p)) := by
   let G := F.label ⁻¹' S
   let : Countable ι := countable_tiles tile hd
   have cv : ContDiff ℝ 1 (d.velocity tile (K * τ)) :=
@@ -112,13 +113,13 @@ theorem CostControlledFlow.weighted_prediction_on_labels {ι : Type*} {d : Trans
     fun p => (F.hasFDerivAt_label cv p).continuousAt
   have mG : MeasurableSet G := hS.preimage cl.measurable
   have sec (y : ℝ) : ∫⁻ x in (fun x => (x, y)) ⁻¹' G, (e (x, y) - err) ≤
-      ENNReal.ofReal (4 * Real.pi) * (4 * ∫⁻ p, gapIndicator tile p) := by
+      ENNReal.ofReal (4 * Real.pi) * (4 * ∫⁻ p, D p) := by
     let J (x : ℝ) := ∫⁻ t in Iic y,
-      gapIndicator tile (d.physical (F.sectionPath (F.label (x, y)) t))
-    have occ : (∫⁻ x in F.position y '' S, J x) ≤ 4 * ∫⁻ p, gapIndicator tile p :=
+      D (d.physical (F.sectionPath (F.label (x, y)) t))
+    have occ : (∫⁻ x in F.position y '' S, J x) ≤ 4 * ∫⁻ p, D p :=
       (lintegral_mono_set (image_mono hsub)).trans ((H.occupation_surviving hd y
-        (measurable_gapIndicator tile)).trans (mul_le_mul_right
-          (d.lintegral_sections_le _ (measurable_gapIndicator tile) y) _))
+        mD).trans (mul_le_mul_right
+          (d.lintegral_sections_le _ mD y) _))
     have ms : MeasurableSet ((fun x => (x, y)) ⁻¹' G) :=
       mG.preimage (measurable_id.prodMk measurable_const)
     rw [show (fun x => (x, y)) ⁻¹' G = _ from F.preimage_labels_section S y] at ms ⊢
@@ -136,6 +137,21 @@ theorem CostControlledFlow.weighted_prediction_on_labels {ι : Type*} {d : Trans
       rw [lintegral_add_left (f := fun p => ρ p * err) (mρ.mul measurable_const),
         lintegral_mul_const _ mρ]
       exact add_le_add (mul_le_mul_left (setLIntegral_le_lintegral ..) _) res
+
+theorem CostControlledFlow.weighted_prediction_on_labels {ι : Type*} {d : TransportDirection}
+    {tile : ι → UnitSquare} (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    {K τ s : ℝ} {F : TransverseFlow (d.velocity tile (K * τ)) s}
+    (H : CostControlledFlow d tile K τ F)
+    {S : Set ℝ} (hS : MeasurableSet S) (hsub : S ⊆ F.survivingLabels d tile τ)
+    {ρ e : Point → ℝ≥0∞} {Y : ℝ → ℝ≥0∞} (mρ : Measurable ρ) (me : Measurable e)
+    (mY : Measurable Y) (row : ∀ p, ρ p ≤ Y p.2) {err : ℝ≥0∞}
+    (pointwise : ∀ l ∈ S, ∀ y, e (F.position y l, y) ≤ err + ENNReal.ofReal (4 * Real.pi) *
+      ∫⁻ t in Iic y, gapIndicator tile (d.physical (F.sectionPath l t))) :
+    (∫⁻ p in F.label ⁻¹' S, ρ p * e p) ≤ (∫⁻ p, ρ p) * err +
+      (∫⁻ y, Y y) * (ENNReal.ofReal (4 * Real.pi) * (4 * ∫⁻ p, gapIndicator tile p)) := by
+  let : Countable ι := countable_tiles tile hd
+  exact H.weighted_prediction_of_density hd hS hsub mρ me mY row
+    (measurable_gapIndicator tile) pointwise
 
 private theorem TransverseFlow.predictedLift_eq_Iic {v : Point → ℝ} {t₀ : ℝ}
     (F : TransverseFlow v t₀) (g : Point → ℝ) (hz : ∀ p : Point, p.2 ≤ t₀ → g p = 0)

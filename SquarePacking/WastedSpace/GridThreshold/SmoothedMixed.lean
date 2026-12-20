@@ -24,7 +24,7 @@ open Fourier
 def inversePhase (A : Point → ℝ) (p : Point) : ℂ :=
   Complex.exp (((-(2 * Real.pi : ℝ) : ℂ) * Complex.I) * (A p : ℂ))
 
-private theorem inversePhase_eq (A : Point → ℝ) (p : Point) :
+theorem inversePhase_eq (A : Point → ℝ) (p : Point) :
     inversePhase A p = (gridPhase (A p))⁻¹ := by
   rw [gridPhase, Circle.coe_exp, ← Complex.exp_neg]
   unfold inversePhase
@@ -32,14 +32,14 @@ private theorem inversePhase_eq (A : Point → ℝ) (p : Point) :
   push_cast
   ring
 
-private theorem inversePhase_norm (A : Point → ℝ) (p : Point) : ‖inversePhase A p‖ = 1 := by
+theorem inversePhase_norm (A : Point → ℝ) (p : Point) : ‖inversePhase A p‖ = 1 := by
   simp only [inversePhase_eq, norm_inv, norm_gridPhase, inv_one]
 
-private theorem inversePhase_smooth {A : Point → ℝ} (ca : ContDiff ℝ ∞ A) :
+theorem inversePhase_smooth {A : Point → ℝ} (ca : ContDiff ℝ ∞ A) :
     ContDiff ℝ ∞ (inversePhase A) :=
   (contDiff_const.mul (Complex.ofRealCLM.contDiff.comp ca)).cexp
 
-private theorem inversePhase_derivative {A : Point → ℝ} (ha : Differentiable ℝ A) (v p : Point) :
+theorem inversePhase_derivative {A : Point → ℝ} (ha : Differentiable ℝ A) (v p : Point) :
     ‖directional v (inversePhase A) p‖ = 2 * Real.pi * |fderiv ℝ A p v| := by
   let c := ((-(2 * Real.pi : ℝ) : ℂ) * Complex.I)
   have h := (((Complex.ofRealCLM.hasFDerivAt.comp p (ha p).hasFDerivAt).const_mul c).cexp).fderiv
@@ -48,7 +48,7 @@ private theorem inversePhase_derivative {A : Point → ℝ} (ha : Differentiable
   rw [eqn, norm_mul, inversePhase_norm, one_mul, norm_mul]
   simp [c, Real.norm_eq_abs, abs_of_pos Real.pi_pos]
 
-private theorem directional_mul (v p : Point) {u w : Point → ℂ}
+theorem directional_mul (v p : Point) {u w : Point → ℂ}
     (hu : Differentiable ℝ u) (hw : Differentiable ℝ w) :
     directional v (fun z => u z * w z) p =
       directional v u p * w p + u p * directional v w p := by

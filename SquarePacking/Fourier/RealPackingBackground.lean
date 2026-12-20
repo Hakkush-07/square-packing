@@ -20,7 +20,7 @@ theorem exists_real_packing_background_bound :
       1 ≤ a → 1 ≤ b → 1 ≤ P.waste → ∀ {m n : ℤ}, m ≠ 0 → n ≠ 0 →
       ∀ {Λ S : ℝ}, 0 < Λ → Λ ≤ 1 → 0 ≤ S → ∀ {ψ : Point → ℂ}, ContDiff ℝ 2 ψ →
       (∀ p, ‖ψ p‖ ≤ 1) → (∀ p, ‖directional (1, 0) ψ p‖ ≤ S) →
-      (∃ c : ℝ, ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = 1) →
+      ∀ {w : ℂ}, (∃ c : ℝ, ∀ p : Point, p.1 ≤ c ∨ p.2 ≤ c → ψ p = w) →
       ‖∑ i, (saturationBump ((P.tile i).inclination / Λ) : ℝ) •
         ∫ p in (P.tile i).openTile, ψ p * mode n p.2 * mode m p.1‖ₑ ≤
       ENNReal.ofReal (K * (1 + S) * P.waste / Λ) +
@@ -29,7 +29,7 @@ theorem exists_real_packing_background_bound :
   obtain ⟨U, hU, comp⟩ := exists_background_comparison.{u}
   obtain ⟨V, hV, variation⟩ := exists_angularCutoff_variation.{u}
   refine ⟨U + 4 * V + 1, by positivity, ?_⟩
-  intro ι _ a b P ha hb hE m n hm hn Λ S hΛ hΛ₁ hS ψ cs hψ hx inc
+  intro ι _ a b P ha hb hE m n hm hn Λ S hΛ hΛ₁ hS ψ cs hψ hx w inc
   let Q := P.realCompletion (zero_le_one.trans ha) (zero_le_one.trans hb)
   obtain ⟨c, hc⟩ := inc
   let C := angularCutoff Q.tiles Λ

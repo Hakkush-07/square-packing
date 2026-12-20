@@ -80,10 +80,10 @@ def TransverseFlow.scaledPackingPhase {v : Point → ℝ} {s : ℝ} (F : Transve
 
 theorem TransverseFlow.measurable_scaledPackingPhase {ι : Type*} (d : TransportDirection)
     (tile : ι → UnitSquare) (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    {r s : ℝ} (hr : 0 < r) (hs : 2 * r < Real.pi / 2)
-    (F : TransverseFlow (d.velocity tile r) s) (L : ℝ) :
+    {r s w : ℝ} (hr : 0 < r) (hs : 2 * r < Real.pi / 2)
+    (F : TransverseFlow (d.velocity tile w) s) (L : ℝ) :
     Measurable (F.scaledPackingPhase d tile r L) := by
-  have hv : ContDiff ℝ 1 (d.velocity tile r) := (d.contDiff_velocity tile hd r).of_le (by simp)
+  have hv : ContDiff ℝ 1 (d.velocity tile w) := (d.contDiff_velocity tile hd w).of_le (by simp)
   have hg : ContDiff ℝ 1 (d.secantRate tile r) :=
     (((contDiff_transportSecant tile hd hr hs).comp d.physical.toContinuousLinearEquiv.contDiff
       ).neg.div_const 2).of_le (by simp)
@@ -93,19 +93,21 @@ theorem TransverseFlow.measurable_scaledPackingPhase {ι : Type*} (d : Transport
 
 /-- A good set and a weighted prediction error for one transport direction. -/
 def Packing.DirectionalPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
-    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) (d : TransportDirection) : Prop :=
+    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) (d : TransportDirection)
+    (error : ℝ := R ^ 2 / P.waste ^ 2) (rate : ℝ := K * (R / P.waste)) : Prop :=
   let E := P.waste
   let r := K * (R / E)
   ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile r) s) (G : Set Point),
     d.ExteriorSection tile s ∧ MeasurableSet G ∧
     (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
     (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
-      ‖d.phase tile (d.scaledSection (E ^ 2) p) - F.scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-        ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E))
+      ‖d.phase tile (d.scaledSection (E ^ 2) p) - F.scaledPackingPhase d tile rate (E ^ 2) p‖ₑ) ≤
+        ENNReal.ofReal (C * (error + T / E))
 
 /-- Both predicted phases and their error bounds on a common good set. -/
 def Packing.SimultaneousPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
-    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) : Prop :=
+    (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ)
+    (error : ℝ := R ^ 2 / P.waste ^ 2) : Prop :=
   let E := P.waste
   let r := K * (R / E)
   ∃ (s : TransportDirection → ℝ)
@@ -116,15 +118,15 @@ def Packing.SimultaneousPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
       (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
         ‖d.phase tile (d.scaledSection (E ^ 2) p) -
           (F d).scaledPackingPhase d tile r (E ^ 2) p‖ₑ) ≤
-            ENNReal.ofReal (C * (R ^ 2 / E ^ 2 + T / E))
+            ENNReal.ofReal (C * (error + T / E))
 
 /-- Intersect the two good sets. The exceptional masses add, and on the
 intersection each error is bounded by its original directional estimate. -/
-theorem Packing.simultaneous_of_directional {ι κ : Type*} [Fintype ι] {a b : ℝ}
-    (P : Packing ι a b) {tile : κ → UnitSquare} {A K T R : ℝ}
+theorem Packing.simultaneous_with_error {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) {tile : κ → UnitSquare} {A K T R error : ℝ} (herr : 0 ≤ error)
     (hA : 0 < A) (hE : 0 < P.waste) (hT : 0 ≤ T) (hR : 0 < R)
-    (pred : ∀ d, P.DirectionalPhasePrediction tile A K T R d) :
-    P.SimultaneousPhasePrediction tile (2 * A) K T R := by
+    (pred : ∀ d, P.DirectionalPhasePrediction tile A K T R d error) :
+    P.SimultaneousPhasePrediction tile (2 * A) K T R error := by
   unfold Packing.DirectionalPhasePrediction at pred
   choose s F G ext mG bad good using pred
   refine ⟨s, F, G .vertical ∩ G .horizontal, ext, (mG _).inter (mG _), ?_, ?_⟩
@@ -137,6 +139,13 @@ theorem Packing.simultaneous_of_directional {ι κ : Type*} [Fintype ι] {a b : 
     apply (lintegral_mono_set hsub).trans ((good d).trans (ENNReal.ofReal_le_ofReal ?_))
     gcongr
     linarith
+
+theorem Packing.simultaneous_of_directional {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) {tile : κ → UnitSquare} {A K T R : ℝ}
+    (hA : 0 < A) (hE : 0 < P.waste) (hT : 0 ≤ T) (hR : 0 < R)
+    (pred : ∀ d, P.DirectionalPhasePrediction tile A K T R d) :
+    P.SimultaneousPhasePrediction tile (2 * A) K T R :=
+  P.simultaneous_with_error (by positivity) hA hE hT hR pred
 
 universe u
 

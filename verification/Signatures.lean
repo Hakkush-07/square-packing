@@ -11,6 +11,519 @@ example : ∃ c > (0 : ℝ), ∀ k : ℕ,
     c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
   WastedSpace.halfInteger_three_fifths
 
+example :
+    ∃ C > (0 : ℝ), ∀ {L : ℝ} {n : ℕ}, 0 < L → ∀ P : Packing (Fin n) L L,
+      let p := L * integerDistance L
+      p ^ 3 ≤ C * P.waste ^ 2 * (p + P.tiltedCount) :=
+  WastedSpace.tiltedCount_tradeoff
+
+example :
+    ∃ C > (0 : ℝ), ∀ {a b : ℝ} {n : ℕ}, 0 < a → 0 < b → ∀ P : Packing (Fin n) a b,
+      ∀ {R s : ℝ}, 1 ≤ R → P.waste ≤ R → 0 < s → 1 ≤ R * s ^ 3 →
+        P.tiltTail (s ^ 2) * s ^ 3 ≤ C * R ^ 2 :=
+  WastedSpace.tiltTail_bound
+
+example (t w₀ W M p s : ℝ) (ht : 0 < t) :
+    let r := ⌈(2 + w₀ - W) / t - M - 4 * p - 2 * s⌉
+    let H := M + (r : ℝ) + 4 * p
+    W - 2 + t * (H + 2 * s) ∈ Set.Ico w₀ (w₀ + t) :=
+  WastedSpace.Staircase.width_reset t w₀ W M p s ht
+
+example (t p : ℝ) (ht : 0 < t) (ht' : t ≤ 1 / 4)
+    (hp : 0 ≤ p) (hp' : p ≤ 1) (k : ℕ) (hk : 1 ≤ k) (j : ℤ) :
+    let c := 1 - t
+    let stepInv := 1 / c - p * t
+    let η := t * c / stepInv
+    let pitch := 1 / c + 10 * t ^ 2
+    let z := k * stepInv + (j : ℝ)
+    1 ≤ z + k * pitch * p ∨ 1 ≤ k * pitch * c - η * z :=
+  WastedSpace.Staircase.row_separation t p ht ht' hp hp' k hk j
+
+section Orientations
+
+open WastedSpace
+
+example {L : ℝ} (hL : 4000000 ^ 3 ≤ L) :
+    orientationWaste 2 L ≤ 36 * L ^ (2 / 3 : ℝ) :=
+  two_orientation_upper hL
+
+example {L : ℝ} (hL : 2000 ^ 5 ≤ L) :
+    orientationWaste 3 L ≤ 1800 * L ^ (3 / 5 : ℝ) :=
+  three_orientation_upper hL
+
+example {L : ℝ} (hL : 2000 ^ 5 ≤ L) :
+    minimumWaste L ≤ 1800 * L ^ (3 / 5 : ℝ) :=
+  minimumWaste_three_fifths_upper hL
+
+example :
+    ∃ c > (0 : ℝ), ∀ {δ L : ℝ}, 0 < δ → 1 / δ ≤ L → 2000 ^ 5 ≤ L →
+      δ ≤ integerDistance L → ∀ j : ℕ, 3 ≤ j →
+      c * δ ^ (3 / 5 : ℝ) * L ^ (3 / 5 : ℝ) ≤ minimumWaste L ∧
+      minimumWaste L ≤ orientationWaste j L ∧
+      orientationWaste j L ≤ 1800 * L ^ (3 / 5 : ℝ) :=
+  orientationWaste_three_fifths
+
+example :
+    ∃ B > (0 : ℝ), ∃ η > (0 : ℝ), ∀ {k n : ℕ} {ε : ℝ}, 1 ≤ k → k ^ 2 < n →
+      0 < ε → ε ≤ η → ∀ P : Packing (Fin n) (k + ε) (k + ε),
+      ∃ i j, orientation (P.tile i).angle ≠ orientation (P.tile j).angle ∧
+        (P.tile i).inclination ≤ B * ε ∧ (P.tile j).inclination ≤ B * ε :=
+  extra_two_small_orientations
+
+example :
+    ∃ B > (0 : ℝ), ∃ η > (0 : ℝ), ∀ {k n : ℕ} {ε : ℝ}, 1 ≤ k → k ^ 2 < n →
+      0 < ε → ε ≤ η → ∀ P : Packing (Fin n) (k + ε) (k + ε), P.UsesAtMost 2 →
+      ∀ i, (P.tile i).inclination ≤ B * ε :=
+  two_orientation_extra_tilt
+
+example :
+    ∃ c > (0 : ℝ), ∀ {k n : ℕ} {L : ℝ}, 1 ≤ k → k ^ 2 < n →
+      ∀ P : Packing (Fin n) L L, 0 ≤ L → P.UsesAtMost 1 → c ≤ L - k :=
+  one_orientation_extra_lower
+
+example {k m : ℕ} (hm : m ≤ k) :
+    ∃ P : Packing (Fin (k ^ 2 + m)) (k + 1) (k + 1), P.UsesAtMost 1 :=
+  one_orientation_extra_upper hm
+
+example :
+    ∃ c > (0 : ℝ), ∀ {k n : ℕ} {ε : ℝ}, 1 ≤ k → k ^ 2 < n →
+      0 < ε → ε ≤ GridTile.retentionThreshold → ∀ P : Packing (Fin n) (k + ε) (k + ε),
+      ∀ b : ℝ, (∀ i, (P.tile i).inclination ≤ b) → c ≤ b ^ 2 * k * ε :=
+  extra_inclination_lower
+
+example :
+    ∃ c > (0 : ℝ), ∀ {k n : ℕ} {L : ℝ}, 1 ≤ k → k ^ 2 < n →
+      ∀ P : Packing (Fin n) L L, 0 ≤ L → P.UsesAtMost 2 →
+        c * (k : ℝ) ^ (-(1 / 3) : ℝ) ≤ L - k :=
+  two_orientation_first_lower
+
+example :
+    ∃ c > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      ∀ {L : ℝ} (P : Packing (Fin (k ^ 2 + m)) L L), 0 ≤ L → P.UsesAtMost 2 →
+        c * ((k : ℝ) ^ (-(1 / 3) : ℝ) + m / (k : ℝ)) ≤ L - k :=
+  two_orientation_extra_lower
+
+example :
+    ∃ c > (0 : ℝ), ∀ (k : ℕ) (r : ℝ), 1 ≤ k → 0 ≤ r → r < c →
+      orientationPackingNumber 1 (k + r) = k ^ 2 ∧
+      orientationWaste 1 (k + r) = 2 * k * r + r ^ 2 :=
+  one_orientation_grid_plateau
+
+example :
+    ∃ c > (0 : ℝ), ∀ (k : ℕ) (r : ℝ), 1 ≤ k → 0 ≤ r →
+      r < c * (k : ℝ) ^ (-(1 / 3) : ℝ) →
+      orientationPackingNumber 2 (k + r) = k ^ 2 ∧
+      orientationWaste 2 (k + r) = 2 * k * r + r ^ 2 :=
+  two_orientation_grid_plateau
+
+example :
+    ∃ C > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      ∃ L ≥ (k : ℝ), L - k ≤ C * ((k : ℝ) ^ (-(1 / 3) : ℝ) + m / (k : ℝ)) ∧
+        ∃ (β : ℝ) (P : Packing (Fin (k ^ 2 + m)) L L),
+          ∀ i, (P.tile i).angle = 0 ∨ (P.tile i).angle = β :=
+  two_orientation_extra_upright
+
+example :
+    ∃ C > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      ∃ L ≥ (k : ℝ), L - k ≤ C * ((k : ℝ) ^ (-(1 / 3) : ℝ) + m / (k : ℝ)) ∧
+        ∃ P : Packing (Fin (k ^ 2 + m)) L L, P.UsesAtMost 2 :=
+  two_orientation_extra_upper
+
+example :
+    ∃ C > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      ∃ L ≥ (k : ℝ), L - k ≤ C * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) ∧
+        ∃ P : Packing (Fin (k ^ 2 + m)) L L, P.UsesAtMost 3 :=
+  three_orientation_extra_upper
+
+example :
+    ∃ C > (0 : ℝ), ∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m ≤ k →
+      minimumSide (k ^ 2 + m) - k ≤ C * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) :=
+  minimumSide_extra_upper
+
+example {k : ℕ} {r : ℝ}
+    (hk : 4000000 ^ 3 ≤ (k : ℝ)) (hr : 0 ≤ r) (half : r ≤ 1 / 2) :
+    orientationWaste 2 (k + r) ≤ 72 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ)) :=
+  two_orientation_above_upper hk hr half
+
+example {k : ℕ} {r : ℝ}
+    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hr : 0 < r) (half : r ≤ 1 / 2) :
+    orientationWaste 2 (k - r) ≤
+      60 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ)) :=
+  two_orientation_below_upper hk hr half
+
+example {k : ℕ} (hk : 16000000 ^ 3 ≤ (k : ℝ)) :
+    ∃ L : ℝ, 0 ≤ L ∧ L < k ∧
+      (k : ℝ) ^ 2 - orientationPackingNumber 2 L ≤ 62 * Real.sqrt k :=
+  two_orientation_compression hk
+
+example {k m : ℕ}
+    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hm : m ≤ k) :
+    ∃ L : ℝ, 0 ≤ L ∧ L ≤ k ∧
+      L ^ 2 - ((k ^ 2 - m : ℕ) : ℝ) ≤
+        min (m : ℝ) (61 * max (Real.sqrt k) (((k : ℝ) * m) ^ (1 / 3 : ℝ))) ∧
+      ∃ P : Packing (Fin (k ^ 2 - m)) L L, P.UsesAtMost 2 :=
+  two_orientation_deletions_upper hk hm
+
+example :
+    ∃ C > (0 : ℝ), ∀ {k n : ℕ} {r b : ℝ}, 0 ≤ r → r < 1 → 0 < b →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+        (∀ i, (P.tile i).inclination = 0 ∨ b ≤ (P.tile i).inclination) →
+        r * b * (k + r) / (b + C * r) ≤ P.waste :=
+  waste_of_inclination_gap
+
+example (S : Finset Real.Angle) {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
+    ∃ c > (0 : ℝ), ∀ {k n : ℕ} (P : Packing (Fin n) (k + r) (k + r)),
+      (∀ i, orientation (P.tile i).angle ∈ S) → c * (k + r) ≤ P.waste :=
+  fixed_orientations_linear S hr hr'
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ} {k n : ℕ} (P : Packing (Fin n) L L) {r θ b : ℝ},
+      1 ≤ L → L = k + r → 0 ≤ r → r ≤ 1 → 0 < b → b ≤ 1 →
+      (∀ i, |θ| ≤ (P.tile i).inclination) → Chords.separated P θ b →
+      c * L * min r (b * (1-r)) ≤ P.waste :=
+  Chords.chord_bound
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ} {k n : ℕ} (P : Packing (Fin n) L L) {r : ℝ},
+      1 ≤ L → L = k + r → 0 ≤ r → r ≤ 1 → P.UsesAtMost 2 →
+      ∀ i, c * L * min r ((P.tile i).inclination * (1-r)) ≤ P.waste :=
+  Chords.two_angle_chord
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ} {k : ℕ} {r : ℝ}, 1 ≤ L → L = k + r → 0 ≤ r → r ≤ 1 →
+      c * L * min r (1-r) ≤ orientationWaste 1 L ∧ orientationWaste 1 L ≤ 2 * L * r :=
+  one_orientation_bounds
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ}, 1 ≤ L →
+      c * L * integerDistance L ≤ orientationWaste 1 L ∧ orientationWaste 1 L ≤ 2 * L :=
+  one_orientation_linear
+
+example :
+    ∃ B > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      1 ≤ L → ∀ {t : ℝ}, 0 < t → t ≤ δ → (∀ i, (P.tile i).inclination ≤ t) →
+      P.angularEnergy ≤ B * (P.waste + t * P.waste ^ 2) :=
+  BoundedTilt.exists_energy_bound
+
+example :
+    ∃ B > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      1 ≤ L → ∀ {t : ℝ}, 0 < t → t ≤ δ → (∀ i, (P.tile i).inclination ≤ t) →
+      L * integerDistance L ≤ B * (P.waste + t * P.waste ^ 2) :=
+  BoundedTilt.exists_defect_bound
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      1 ≤ L → P.UsesAtMost 2 →
+      ∀ i, c * (L * integerDistance L) * (P.tile i).inclination ≤ P.waste :=
+  two_orientation_tilt
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L : ℝ}, 1 ≤ L →
+      let p := L * integerDistance L
+      c * min p (p ^ (2 / 3 : ℝ)) ≤ orientationWaste 2 L :=
+  two_orientation_lower
+
+example :
+    ∃ c > (0 : ℝ), ∀ {δ L : ℝ}, 0 < δ → 1 / δ ≤ L → 4000000 ^ 3 ≤ L →
+      δ ≤ integerDistance L →
+      c * δ ^ (2 / 3 : ℝ) * L ^ (2 / 3 : ℝ) ≤ orientationWaste 2 L ∧
+      orientationWaste 2 L ≤ 36 * L ^ (2 / 3 : ℝ) :=
+  two_orientation_two_thirds
+
+example :
+    ∃ c > (0 : ℝ), ∀ {k : ℕ} {r : ℝ}, 4000000 ^ 3 ≤ (k : ℝ) → 0 ≤ r → r ≤ 1 / 2 →
+      let w := min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))
+      c * w ≤ orientationWaste 2 (k + r) ∧ orientationWaste 2 (k + r) ≤ 72 * w :=
+  two_orientation_above_bounds
+
+example {k : ℕ} {r : ℝ}
+    (hk : 4000000 ^ 3 ≤ (k : ℝ)) (hr : 0 ≤ r) (half : r ≤ 1 / 2) :
+    ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box (k + r) (k + r))
+      (((k : ℝ) + r) ^ 2 - 72 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))) :=
+  two_orientation_above_fits hk hr half
+
+example {k : ℕ} {r : ℝ}
+    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hr : 0 < r) (half : r ≤ 1 / 2) :
+    ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box (k - r) (k - r))
+      (((k : ℝ) - r) ^ 2 - 60 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))) :=
+  two_orientation_below_fits hk hr half
+
+example {k : ℕ} (hk : 16000000 ^ 3 ≤ (k : ℝ)) :
+    ∃ (L β : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
+      (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
+  two_orientation_compression_witness hk
+
+example :
+    ∃ C > (0 : ℝ), ∀ {L : ℝ} {k n : ℕ} (P : Packing (Fin n) L L) {r : ℝ},
+      1 ≤ L → L = k - r → 0 < r → r ≤ 1 / 2 → 1 ≤ P.waste → P.UsesAtMost 2 →
+      L ≤ C * P.waste ^ 2 ∧ r * L ≤ C * (P.waste + P.waste ^ 3 / L) :=
+  TwoOrientationBelow.joint_estimate
+
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {r : ℝ}, 0 < r → r ≤ 1 / 2 →
+      let w := max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))
+      c * w ≤ orientationWaste 2 (k - r) ∧ orientationWaste 2 (k - r) ≤ 60 * w :=
+  two_orientation_below_bounds
+
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L), 0 ≤ L → L < k → P.UsesAtMost 2 →
+        c * Real.sqrt k ≤ (k : ℝ) ^ 2 - n) ∧
+      ∃ (L β : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
+        (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
+  two_orientation_compression_bounds
+
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ, m ≤ k →
+      let w := min (m : ℝ) (max (Real.sqrt k) (((k : ℝ) * m) ^ (1 / 3 : ℝ)))
+      (∀ {L : ℝ} (P : Packing (Fin (k ^ 2 - m)) L L), 0 ≤ L → P.UsesAtMost 2 →
+        c * w ≤ P.waste) ∧
+      ∃ (L : ℝ) (P : Packing (Fin (k ^ 2 - m)) L L),
+        0 ≤ L ∧ L ≤ k ∧ P.UsesAtMost 2 ∧ P.waste ≤ 61 * w :=
+  two_orientation_deletions_bounds
+
+example :
+    ∃ c > (0 : ℝ), ∀ {L R : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      1 ≤ L → L ≤ R ^ 2 → 0 < R → P.waste ≤ R →
+      let p := L * integerDistance L
+      R ≤ c * p → ∃ i, c * p ≤ (P.tile i).inclination * R ^ 2 :=
+  tilt_scale_lower
+
+example {C δ : ℝ} (hC : 1 ≤ C) (hd : 0 < δ) :
+    ∃ c > (0 : ℝ), ∃ B > (0 : ℝ), ∃ X > (0 : ℝ),
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 3 : ℝ)
+      1 ≤ L → X ≤ x → δ ≤ integerDistance L → P.waste ≤ C * x ^ 2 → P.UsesAtMost 2 →
+      (∃ i, c ≤ (P.tile i).inclination * x) ∧ (∀ i, (P.tile i).inclination * x ≤ B) ∧
+      P.angularEnergy ≤ B * L ∧ P.tiltTail (c / x) ≤ B * x ^ 5 ∧
+      ∃ j, (P.tile j).inclination * Real.sqrt L ≤ B :=
+  two_orientation_scales hC hd
+
+example {C δ : ℝ} (hC : 1 ≤ C) (hd : 0 < δ) :
+    ∃ c > (0 : ℝ), ∃ B > (0 : ℝ), ∃ X > (0 : ℝ),
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 3 : ℝ)
+      1 ≤ L → X ≤ x → δ ≤ integerDistance L → P.waste ≤ C * x ^ 2 → P.UsesAtMost 2 →
+      ∃ i j, (P.tile i).inclination < (P.tile j).inclination ∧
+        (∀ k, orientation (P.tile k).angle = orientation (P.tile i).angle ∨
+          orientation (P.tile k).angle = orientation (P.tile j).angle) ∧
+        (P.tile i).inclination * Real.sqrt L ≤ B ∧
+        c ≤ (P.tile j).inclination * x ∧ (P.tile j).inclination * x ≤ B ∧
+        let N₁ := P.orientationCount (orientation (P.tile i).angle)
+        let N₂ := P.orientationCount (orientation (P.tile j).angle)
+        N₁ + N₂ = n ∧ c * x ^ 5 ≤ N₂ ∧ (N₂ : ℝ) ≤ B * x ^ 5 ∧
+          (N₂ : ℝ) ≤ L ^ 2 - N₁ ∧ L ^ 2 - N₁ ≤ 2 * N₂ :=
+  two_orientation_population hC hd
+
+example {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 5 : ℝ)
+      1 ≤ L → X ≤ x → δ ≤ integerDistance L → P.waste ≤ C * x ^ 3 →
+      b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) :=
+  simultaneous_tilt_populations hC hd
+
+open TiltScales in
+example :
+    ∃ D > (0 : ℝ), ∀ {k n : ℕ} {r t : ℝ}, 0 ≤ r → r ≤ 1 / 2 → 0 < t →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      (n : ℝ) - (k : ℝ) ^ 2 + AboveInt.nonSlitWaste P r / 2 ≤
+        8 * r * P.smallAngleEnergy t + D * r * P.waste / t :=
+  grid_energy_balance
+
+example {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {k n : ℕ} {r : ℝ}, 1 ≤ k → 0 < r → r ≤ 1 / 2 →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      let L := (k : ℝ) + r
+      let x := L ^ (1 / 5 : ℝ)
+      X ≤ x → P.waste ≤ C * x ^ 3 →
+      δ * L * r ≤ (n : ℝ) - (k : ℝ) ^ 2 + AboveInt.nonSlitWaste P r / 2 →
+      b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) :=
+  tilt_populations_of_grid_gain hC hd
+
+example {C : ℝ} (hC : 0 < C) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {k n : ℕ} {r : ℝ}, 1 ≤ k → 0 < r → r ≤ 1 / 2 →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      let L := (k : ℝ) + r
+      let x := L ^ (1 / 5 : ℝ)
+      X ≤ x → P.waste ≤ C * x ^ 3 → P.waste ≤ L * r →
+      b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) :=
+  tilt_populations_above_grid hC
+
+open TiltScales in
+example :
+    ∃ K₀ > (0 : ℝ), ∀ K ≥ K₀, ∃ η > (0 : ℝ), ∃ c > (0 : ℝ),
+      ∀ {k n : ℕ} {r : ℝ}, k ^ 2 < n → 0 < r → r ≤ η → (k : ℝ) * r ^ 3 ≤ η →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      c ≤ r ^ 2 * exceptionalEnergy P (fun i => gridCutoff K r (P.tile i)) :=
+  exceptional_energy_lower
+
+example :
+    ∃ a B η c : ℝ, 0 < a ∧ 0 < B ∧ 0 < η ∧ 0 < c ∧
+      ∀ {k n : ℕ} {r : ℝ}, k ^ 2 < n → 0 < r → r ≤ η → (k : ℝ) * r ^ 3 ≤ η →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      c ≤ r ^ 4 * (exceptionalBand P (a / (((k : ℝ) + r) * r)) (B * r) : ℝ) :=
+  exceptional_tiles_above_grid
+
+open TiltScales in
+example :
+    ∃ η > (0 : ℝ), ∀ {k n : ℕ} {r : ℝ}, 1 ≤ k → k ^ 2 < n →
+      0 < r → r ≤ η → (k : ℝ) * r ^ 3 ≤ η →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+        η ≤ r ^ (3 / 2 : ℝ) * AboveInt.nonSlitWaste P r :=
+  off_slit_obstruction
+
+example {C : ℝ} (hC : 0 < C) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {k n : ℕ} {r : ℝ}, 1 ≤ k → k ^ 2 < n → 0 < r → r ≤ 1 / 2 →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      let L := (k : ℝ) + r
+      let x := L ^ (1 / 5 : ℝ)
+      X ≤ x → P.waste ≤ C * x ^ 3 →
+      b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) :=
+  uniform_tilt_populations_above_grid hC
+
+example {C : ℝ} (hC : 0 < C) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {k n : ℕ} {r : ℝ}, 1 ≤ k → k ^ 2 < n → 0 < r →
+      let x := (k : ℝ) ^ (1 / 5 : ℝ)
+      X ≤ x → r ≤ C / x ^ 2 → ∀ P : Packing (Fin n) (k + r) (k + r),
+        b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) :=
+  one_extra_tilt_populations hC
+
+example {C : ℝ} (hC : 0 < C) :
+    ∃ B > (0 : ℝ), ∃ X > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 5 : ℝ)
+      1 ≤ L → X ≤ x → P.waste ≤ C * x ^ 3 →
+      ∃ i, (P.tile i).inclination * Real.sqrt L ≤ B :=
+  nearly_upright_tile hC
+
+example {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) :
+    ∃ c > (0 : ℝ), ∃ B > (0 : ℝ), ∃ X > (0 : ℝ),
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 5 : ℝ)
+      1 ≤ L → X ≤ x → δ ≤ integerDistance L → P.waste ≤ C * x ^ 3 → P.UsesAtMost 3 →
+      ∃ i j k, (P.tile i).inclination < (P.tile j).inclination ∧
+        (P.tile j).inclination < (P.tile k).inclination ∧
+        (∀ r, orientation (P.tile r).angle = orientation (P.tile i).angle ∨
+          orientation (P.tile r).angle = orientation (P.tile j).angle ∨
+          orientation (P.tile r).angle = orientation (P.tile k).angle) ∧
+        (P.tile i).inclination * Real.sqrt L ≤ B ∧
+        c ≤ (P.tile j).inclination * x ^ 2 ∧ (P.tile j).inclination * x ^ 2 ≤ B ∧
+        c ≤ (P.tile k).inclination * x ∧ (P.tile k).inclination * x ≤ B ∧
+        let N₁ := P.orientationCount (orientation (P.tile i).angle)
+        let N₂ := P.orientationCount (orientation (P.tile j).angle)
+        let N₃ := P.orientationCount (orientation (P.tile k).angle)
+        N₁ + N₂ + N₃ = n ∧ c * x ^ 9 ≤ N₂ ∧ (N₂ : ℝ) ≤ B * x ^ 9 ∧
+          c * x ^ 6 ≤ N₃ ∧ (N₃ : ℝ) ≤ B * x ^ 7 ∧
+          (N₂ : ℝ) ≤ L ^ 2 - N₁ ∧ L ^ 2 - N₁ ≤ 2 * N₂ :=
+  three_orientation_population hC hd
+
+example {C c : ℝ} (hC : 0 < C) (hc : 0 < c) :
+    ∃ a b d δ : ℝ, 0 < a ∧ a < b ∧ 0 < d ∧ 0 < δ ∧
+      ∀ {L x : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let R := L ^ (3 / 5 : ℝ)
+      1 ≤ L → P.waste ≤ C * R → L ^ (-2 / 5 : ℝ) ≤ x → x ≤ δ →
+      c * R ^ 2 ≤ P.tiltTail x * x ^ (3 / 2 : ℝ) →
+      x < a * Real.sqrt x ∧
+        d * R ≤ P.tiltBand (a * Real.sqrt x) (b * Real.sqrt x) * x ^ (3 / 2 : ℝ) :=
+  fourth_tilt_scale hC hc
+
+example {C c β : ℝ} (hC : 0 < C) (hc : 0 < c) (hβ : 0 < β) :
+    ∃ a b d X : ℝ, 0 < a ∧ a < b ∧ 0 < d ∧ 0 < X ∧
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 10 : ℝ)
+      1 ≤ L → X ≤ x → P.waste ≤ C * x ^ 6 → c * x ^ 15 ≤ P.tiltTail (β / x ^ 2) →
+      d * x ^ 9 ≤ P.tiltBand (a / x) (b / x) :=
+  fourth_tilt_population hC hc hβ
+
+example {C c β δ : ℝ}
+    (hC : 0 < C) (hc : 0 < c) (hβ : 0 < β) (hδ : 0 < δ) :
+    ∃ X > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 10 : ℝ)
+      1 ≤ L → X ≤ x → δ ≤ integerDistance L → P.waste ≤ C * x ^ 6 →
+      c * x ^ 15 ≤ P.tiltTail (β / x ^ 2) → ¬ P.UsesAtMost 3 :=
+  fourth_orientation_required hC hc hβ hδ
+
+example {C c β : ℝ}
+    (hC : 0 < C) (hc : 0 < c) (hβ : 0 < β) :
+    ∃ X > (0 : ℝ), ∀ {k n : ℕ} {r : ℝ},
+      1 ≤ k → k ^ 2 < n → 0 < r → r ≤ 1 / 2 →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      let x := ((k : ℝ) + r) ^ (1 / 10 : ℝ)
+      X ≤ x → P.waste ≤ C * x ^ 6 → c * x ^ 15 ≤ P.tiltTail (β / x ^ 2) →
+      ¬ P.UsesAtMost 3 :=
+  fourth_orientation_above_grid hC hc hβ
+
+example {L Z : ℝ} {n : ℕ} (P : Packing (Fin n) L L) :
+    HasTiltPopulations P Z ↔
+    let v := L ^ (1 / 5 : ℝ)
+    P.UsesAtMost 3 ∧ ∃ β γ : ℝ, 0 < -β ∧ -β < γ ∧ γ < Real.pi / 4 ∧
+      -β * v ^ 2 ∈ Set.Icc (1 / 2 : ℝ) 4 ∧ γ * v ∈ Set.Icc (1 : ℝ) 6 ∧
+      (∀ i, (P.tile i).angle ∈ ({0, β, γ} : Set ℝ)) ∧
+      let N₁ := P.orientationCount (orientation 0)
+      let N₂ := P.orientationCount (orientation β)
+      let N₃ := P.orientationCount (orientation γ)
+      0 < N₁ ∧ N₁ + N₂ + N₃ = n ∧
+        v ^ 9 / 2 ≤ N₂ ∧ (N₂ : ℝ) ≤ 5 * v ^ 9 ∧
+        Z / 12 ≤ N₃ ∧ (N₃ : ℝ) ≤ 80 * Z := Iff.rfl
+
+example {L Z : ℝ} {n : ℕ} (large : 4000000 ^ 5 ≤ L)
+    (lo : L ^ (6 / 5 : ℝ) ≤ Z) (hi : Z ≤ L ^ (7 / 5 : ℝ))
+    (enough : 1840 * L ^ (3 / 5 : ℝ) ≤ L ^ 2 - n)
+    (loss : L ^ 2 - n ≤ 5000 * L ^ (3 / 5 : ℝ)) :
+    ∃ P : Packing (Fin n) L L, HasTiltPopulations P Z :=
+  prescribed_tilt_populations large lo hi enough loss
+
+example {L Z : ℝ} (large : 4000000 ^ 5 ≤ L)
+    (lo : L ^ (6 / 5 : ℝ) ≤ Z) (hi : Z ≤ L ^ (7 / 5 : ℝ)) :
+    ∃ (n : ℕ) (P : Packing (Fin n) L L),
+      P.waste ≤ 1841 * L ^ (3 / 5 : ℝ) ∧ HasTiltPopulations P Z :=
+  three_orientation_population_range large lo hi
+
+example {k : ℕ} (large : (4000000 : ℝ) ^ 5 ≤ k) :
+    let x := (k : ℝ) ^ (1 / 5 : ℝ)
+    let L := (k : ℝ) + 2000 / x ^ 2
+    ∀ Z : ℝ, L ^ (6 / 5 : ℝ) ≤ Z → Z ≤ L ^ (7 / 5 : ℝ) →
+      ∃ P : Packing (Fin (k ^ 2 + 1)) L L,
+        P.waste ≤ 4000 * L ^ (3 / 5 : ℝ) ∧ HasTiltPopulations P Z :=
+  one_extra_population_range large
+
+example {L x : ℝ} {n : ℕ} (P : Packing (Fin n) L L) :
+    P.tiltMultiplicity x = (Finset.univ.filter fun i => (P.tile i).inclination = x).card := rfl
+
+example {L x : ℝ} {n : ℕ} (P : Packing (Fin n) L L) :
+    P.tiltMultiplicity x ≤ P.tiltTail x :=
+  P.tiltMultiplicity_le_tiltTail x
+
+example {L x : ℝ} (large : 4000000 ^ 5 ≤ L)
+    (lo : L ^ (-2 / 5 : ℝ) ≤ x) (hi : x ≤ Real.pi / 4) :
+    ∃ (n : ℕ) (P : Packing (Fin n) L L), P.UsesAtMost 5 ∧
+      P.waste ≤ 5800 * L ^ (3 / 5 : ℝ) ∧
+      L ^ (6 / 5 : ℝ) ≤ 16000000000 * P.tiltMultiplicity x * x ^ (3 / 2 : ℝ) :=
+  tilt_tail_sharp large lo hi
+
+example {L : ℝ} (large : 4000000 ^ 5 ≤ L) :
+    ∃ (x : ℝ) (n : ℕ) (P : Packing (Fin n) L L),
+      1 ≤ x * L ^ (1 / 5 : ℝ) ∧ x * L ^ (1 / 5 : ℝ) ≤ 6 ∧
+      P.UsesAtMost 4 ∧ P.waste ≤ 5800 * L ^ (3 / 5 : ℝ) ∧
+      L ^ (3 / 2 : ℝ) ≤ 576000000000 * P.tiltMultiplicity x :=
+  four_orientation_tail_sharp large
+
+end Orientations
+
 section SixDeletions
 
 open Finite.SixDeletions MeasureTheory
@@ -165,6 +678,68 @@ example {k m : ℕ} {ε : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1 / 200) {p : ℝ �
     (m : ℝ) + AboveInt.nonSlitWaste P ε / 2 ≤
       ∑ i, (1 - ∫ z in (P.tile i).closedTile, gridTest ε p z) :=
   extra_add_half_nonSlitWaste_le_gridTest_deficit he he' hp per hl hu P
+
+example {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200)
+    {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (q : UnitSquare) (axis : q.inclination = 0) :
+    (∫ z in q.closedTile, gridTest ε p z) = 1 :=
+  gridTest_mass_of_zero_inclination he hes hp per h₀ h₁ q axis
+
+example {ε : ℝ} (he : 0 < ε) (hes : ε ≤ 1 / 200)
+    {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t)
+    (q : UnitSquare) (small : q.inclination ≤ 1 / 100)
+    (near : nearGridLine q) (far : offGridCenter q) :
+    17 * ε * (1 / Real.cos q.inclination - 1) ≤
+      (1 - ε) ^ 2 * (1 + 200 * ε * retainedMean ε p) *
+        ((∫ z in q.closedTile, gridTest ε p z) - 1) :=
+  gridTest_secant_margin he hes hp per h₀ h₁ zeroNear hmean q small near far
+
+example {ε : ℝ} (he : 0 < ε) (hes : ε ≤ 1 / 200)
+    {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t)
+    (q : UnitSquare) (small : q.inclination ≤ 1 / 100)
+    (near : nearGridLine q) (far : offGridCenter q) :
+    1 + 4 * ε * q.inclination ^ 2 ≤ ∫ z in q.closedTile, gridTest ε p z :=
+  gridTest_explicit_margin he hes hp per h₀ h₁ zeroNear hmean q small near far
+
+open Classical GridTile in
+example {k m : ℕ} {ε : ℝ} (he : 0 < ε) (he' : ε ≤ retentionThreshold)
+    (P : Packing (Fin (k ^ 2 + m)) (k + ε) (k + ε))
+    (small : ∀ i, (P.tile i).inclination ≤ retentionThreshold) :
+    let S := ∑ i ∈ exceptionalTiles P retentionThreshold, (P.tile i).inclination ^ 2
+    let S' := ∑ i ∈ Finset.univ.filter (fun i => offGridCenter (P.tile i)),
+      (P.tile i).inclination ^ 2
+    (m : ℝ) + AboveInt.nonSlitWaste P ε / 2 + 4 * ε * S' ≤ 812 * ε * S ∧
+      P.angularEnergy ≤ 40 * P.waste + 41 * S :=
+  signed_energy_bounds_explicit he he' P small
+
+open GridTile in
+example {ε : ℝ} (he : 0 < ε) (he' : ε ≤ retentionThreshold)
+    {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t)
+    (q : UnitSquare) (ha : q.inclination ≤ retentionThreshold) (near : nearGridLine q) :
+    let mass := ∫ z in q.closedTile, gridTest ε p z
+    1 ≤ mass ∧ (offGridCenter q → 1 + ε * q.inclination ^ 2 ≤ mass) :=
+  gridTest_signed_margin he he' hp per h₀ h₁ zeroNear hmean q ha near
+
+open Classical GridTile in
+example {k m : ℕ} {ε : ℝ} (he : 0 < ε) (he' : ε ≤ retentionThreshold)
+    (P : Packing (Fin (k ^ 2 + m)) (k + ε) (k + ε))
+    (small : ∀ i, (P.tile i).inclination ≤ retentionThreshold) :
+    let S := ∑ i ∈ exceptionalTiles P retentionThreshold, (P.tile i).inclination ^ 2
+    let S' := ∑ i ∈ Finset.univ.filter (fun i => offGridCenter (P.tile i)),
+      (P.tile i).inclination ^ 2
+    (m : ℝ) + AboveInt.nonSlitWaste P ε / 2 + ε * S' ≤ 809 * ε * S ∧
+      P.angularEnergy ≤ 40 * P.waste + 41 * S :=
+  signed_energy_bounds he he' P small
 
 open MeasureTheory in
 example (q : UnitSquare) {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)

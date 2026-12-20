@@ -60,10 +60,11 @@ private theorem slit_meas (ε : ℝ) : MeasurableSet (AboveInt.slitSet ε) :=
 
 private theorem slit_discrepancy_le (q : UnitSquare) (ε : ℝ) {h : Point → ℝ} (mh : Measurable h)
     (pos : ∀ z, 0 ≤ h z) (upper : ∀ z, h z ≤ 2)
+    (slit : ∀ z ∈ AboveInt.slitSet ε, h z ≤ 1)
     (per : ∀ (i j : ℤ) (p : Point), h (p.1 + i, p.2 + j) = h p)
     (symm : ∀ p : Point, h p.swap = h p) :
     let g := (AboveInt.slitSet ε).indicator h
-    (∫ p in q.closedTile, g p) - (∫ p in cell, g p) ≤ 2 * slitOverlapLoss ε q := by
+    (∫ p in q.closedTile, g p) - (∫ p in cell, g p) ≤ slitOverlapLoss ε q := by
   intro g
   let Q := positiveTile q
   let θ := Q.angle
@@ -95,7 +96,7 @@ private theorem slit_discrepancy_le (q : UnitSquare) (ε : ℝ) {h : Point → �
   have disc := periodic_tile_dissection_at Q hc hs (mh.indicator (slit_meas ε)) per' gp gb
   rw [← integral_positiveTile q symm', disc]
   have cut (A : Set Point) (fin : volume A ≠ ⊤) :
-      (∫ p in A, g (z + p)) ≤ 2 * volume.real (A ∩ S) := by
+      (∫ p in A, g (z + p)) ≤ volume.real (A ∩ S) := by
     have eqn (p : Point) : g (z + p) = S.indicator (fun t => h (z + t)) p := by
       by_cases hp : p ∈ S
       · simp only [indicator_of_mem hp, g,
@@ -108,20 +109,18 @@ private theorem slit_discrepancy_le (q : UnitSquare) (ε : ℝ) {h : Point → �
     have ih : IntegrableOn (fun t => h (z + t)) (A ∩ S) := IntegrableOn.of_bound f.lt_top
       ((mh.comp ((measurable_const (a := z)).add measurable_id)).aestronglyMeasurable) 2
       (ae_of_all _ fun u => by simpa [Real.norm_of_nonneg (pos (z + u))] using upper (z + u))
-    apply (integral_mono ih (integrableOn_const (C := (2 : ℝ)) f) (fun u => upper (z + u))).trans_eq
-    rw [setIntegral_const, smul_eq_mul, mul_comm]
-  have fin (l r b t : ℝ) : volume (intrinsicBox θ l r b t) ≠ ⊤ := by
-    rw [intrinsicBox, (UnitSquare.mk 0 θ).measurePreserving_coord.measure_preimage
-      (measurableSet_Ioo.prod measurableSet_Ioo).nullMeasurableSet, Measure.volume_eq_prod,
-      Measure.prod_prod, Real.volume_Ioo, Real.volume_Ioo]
-    finiteness
-  have x := cut _ (fin a b a (1 - b))
-  have y := cut _ (fin a (1 - b) (-b) (-a))
+    refine (integral_mono_ae ih (integrableOn_const (C := (1 : ℝ)) f) ?_).trans_eq ?_
+    · filter_upwards [ae_mono (Measure.restrict_mono inter_subset_right le_rfl)
+        (ae_restrict_mem ms)] with u hu
+      exact slit (z + u) hu
+    · rw [setIntegral_const, smul_eq_mul, mul_one]
+  have x := cut _ (intrinsicBox_finite θ a b a (1 - b))
+  have y := cut _ (intrinsicBox_finite θ a (1 - b) (-b) (-a))
   have hole := integral_nonneg (f := fun p => g (z + p))
     (μ := volume.restrict (intrinsicBox θ (-a) a (-a) a))
     (fun p => gp (z + p))
-  change _ - _ ≤ 2 * (volume.real (intrinsicBox θ a b a (1 - b) ∩ S) +
-    volume.real (intrinsicBox θ a (1 - b) (-b) (-a) ∩ S))
+  change _ - _ ≤ volume.real (intrinsicBox θ a b a (1 - b) ∩ S) +
+    volume.real (intrinsicBox θ a (1 - b) (-b) (-a) ∩ S)
   linarith only [x, y, hole]
 
 theorem gridTest_cell_mass {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200) {p : ℝ → ℝ}
@@ -133,15 +132,43 @@ theorem gridTest_cell_mass {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200) {p 
   simpa [rect, integerGrid, gridSquare_closed] using
     integral_gridTest_grid_tile 1 he hes hp per h₀ h₁ (0,0)
 
-/-- The almost-full-retention case of the masked sign. The threshold measures
-actual area, so it covers all orientations and both endpoints of either slit. -/
-theorem gridTest_mass_near_of_small_overlap_loss (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε)
+/-- Bounds on the mean of the unnormalized weight. -/
+theorem gridTest_normalizer {ε : ℝ} (he : 0 ≤ ε) (hes : ε ≤ 1 / 200) {p : ℝ → ℝ}
+    (hp : Continuous p) (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1) :
+    0 < (1 - ε) ^ 2 * (1 + 200 * ε * retainedMean ε p) ∧
+      (1 - ε) ^ 2 * (1 + 200 * ε * retainedMean ε p) ≤ 1 + 200 * ε := by
+  have lt : ε < 1 := by linarith
+  have nn (t : ℝ) : 0 ≤ retainedWeight ε t := by
+    unfold retainedWeight
+    split
+    · exact inv_nonneg.mpr (by linarith)
+    · exact le_rfl
+  have lo : 0 ≤ retainedMean ε p :=
+    intervalIntegral.integral_nonneg zero_le_one fun t _ => mul_nonneg (nn t) (h₀ t)
+  have hi : retainedMean ε p ≤ 1 := by
+    rw [← integral_retainedWeight_one he lt]
+    apply intervalIntegral.integral_mono_on zero_le_one
+      ((intervalIntegrable_retainedWeight ε _ _).mul_continuousOn hp.continuousOn)
+      (intervalIntegrable_retainedWeight ε _ _)
+    exact fun t _ => mul_le_of_le_one_right (nn t) (h₁ t)
+  have hb : 0 < 1 - ε := by linarith
+  have le : (1 - ε) ^ 2 ≤ 1 := by nlinarith
+  refine ⟨by positivity,?_⟩
+  exact (mul_le_of_le_one_left (by positivity) le).trans
+    (by linarith [mul_le_mul_of_nonneg_left hi he])
+
+/-- Keep the raw deficit and the removed overlap area together. On the
+slits one axial summand vanishes, so the loss is charged only once. -/
+theorem gridTest_deficit_le_slit_loss (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε)
     (hes : ε ≤ 1 / 200) {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
     (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
     (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
     (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (small : q.inclination ≤ 1 / 100)
-    (near : nearGridLine q) (loss : slitOverlapLoss ε q ≤ q.inclination ^ 2 / 80) :
-    1 ≤ ∫ z in q.closedTile, gridTest ε p z := by
+    (near : nearGridLine q) :
+    (1 - ε) ^ 2 * (1 + 200 * ε * retainedMean ε p) *
+        (1 - ∫ z in q.closedTile, gridTest ε p z) ≤
+      (1 - ε) ^ 2 * (1 - ∫ z in q.closedTile, extraSquareTest ε z) +
+        100 * ε * slitOverlapLoss ε q - 20 * ε * (1 / Real.cos q.inclination - 1) := by
   let h := fun z : Point => p z.1 + p z.2
   let g := (AboveInt.slitSet ε).indicator h
   let b := 1 - ε
@@ -163,7 +190,16 @@ theorem gridTest_mass_near_of_small_overlap_loss (q : UnitSquare) {ε : ℝ} (he
   have pp (i : ℤ) (t : ℝ) : p (t + i) = p t := by simpa using per.zsmul i t
   have mh : Measurable h :=
     (hp.measurable.comp measurable_fst).add (hp.measurable.comp measurable_snd)
-  have pay := slit_discrepancy_le q ε mh hp₀ hp₂
+  have hz (x : ℝ) (hx : Int.fract x < ε) : p x = 0 := by
+    apply zeroNear ⌊x⌋
+    change |Int.fract x| ≤ 3 / 25
+    rw [abs_of_nonneg (Int.fract_nonneg _)]
+    linarith
+  have onSlit (z : Point) (m : z ∈ AboveInt.slitSet ε) : h z ≤ 1 := by
+    rcases m with hx | hy
+    · simpa [h, hz _ hx] using h₁ z.2
+    · simpa [h, hz _ hy] using h₁ z.1
+  have pay := slit_discrepancy_le q ε mh hp₀ hp₂ onSlit
     (fun i j z => by simp only [h, pp]) (fun z => add_comm ..)
   change (∫ z in q.closedTile, g z) - (∫ z in cell, g z) ≤ _ at pay
   have rawCell : (∫ z in cell, R z) = 1 := by
@@ -229,20 +265,45 @@ theorem gridTest_mass_near_of_small_overlap_loss (q : UnitSquare) {ε : ℝ} (he
   have tile := integrate (S := q.closedTile) (by simp)
   have cellId := integrate cellFin
   rw [gridTest_cell_mass he hes hp per h₀ h₁, rawCell, axialCell] at cellId
-  have ax := axial_mass_near_grid_line q hp per h₁ zeroNear hmean small near
-  have raw := (le_div_iff₀ (sq_pos_of_pos hb)).mp
+  have ax := axial_secant_near_grid_line q hp per h₁ zeroNear hmean small near
+  change _ ≤ (∫ z in q.closedTile, h z) - _ at ax
+  change b ^ 2 * N * (1 - ∫ z in q.closedTile, T z) ≤
+    b ^ 2 * (1 - ∫ z in q.closedTile, R z) + _ - _
+  linarith only [tile,cellId,mul_le_mul_of_nonneg_left ax he,mul_le_mul_of_nonneg_left pay he]
+
+/-- The almost-full-retention case of the masked sign. The threshold measures
+actual area, so it covers all orientations and both endpoints of either slit. -/
+theorem gridTest_margin_of_small_overlap_loss (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε)
+    (hes : ε ≤ 1 / 200) {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (small : q.inclination ≤ 1 / 100)
+    (near : nearGridLine q) (loss : slitOverlapLoss ε q ≤ q.inclination ^ 2 / 80)
+    {gain : ℝ} (budget : (1 + 200 * ε * retainedMean ε p) * gain ≤
+      6 / 5 * ε * q.inclination ^ 2) :
+    1 + gain ≤ ∫ z in q.closedTile, gridTest ε p z := by
+  have raw := (le_div_iff₀ (sq_pos_of_pos (show 0 < 1 - ε by linarith))).mp
     (AboveInt.one_sub_integral_extraSquareTest_le q he (by linarith))
-  have sec := mul_le_mul_of_nonneg_left
-    (AboveInt.inv_cos_sub_one_le_sq q.inclination_nonneg q.inclination_le)
-    (show 0 ≤ 2 * ε by positivity)
-  apply le_of_mul_le_mul_left (a := b ^ 2 * N) _ (by positivity)
-  have axialSaved := mul_le_mul_of_nonneg_left
-    (show q.inclination ^ 2 / 40 ≤ (∫ z in q.closedTile, h z) - 2 * (∫ t in (0 : ℝ)..1, p t) -
-        ((∫ z in q.closedTile, g z) - ∫ z in cell, g z) by
-      change q.inclination ^ 2 / 20 ≤ (∫ z in q.closedTile, h z) - _ at ax
-      linarith only [ax, pay, loss]) (show 0 ≤ 100 * ε by positivity)
-  change (1 - (∫ z in q.closedTile, R z)) * b ^ 2 ≤ _ at raw
-  change b ^ 2 * N * 1 ≤ b ^ 2 * N * ∫ z in q.closedTile, T z
-  nlinarith only [tile, cellId, axialSaved, raw, sec, mul_nonneg he (sq_nonneg q.inclination)]
+  have sec := sq_div_two_le_secant_sub_one (θ := q.inclination)
+    (by rw [abs_of_nonneg q.inclination_nonneg]; linarith)
+  have J := (gridTest_normalizer he hes hp h₀ h₁).1
+  have comp := gridTest_deficit_le_slit_loss q he hes hp per h₀ h₁ zeroNear hmean small near
+  have hb : (1 - ε) ^ 2 ≤ 1 := by nlinarith
+  apply le_of_mul_le_mul_left _ J
+  linarith only [raw,comp,mul_le_mul_of_nonneg_left sec he,mul_le_mul_of_nonneg_left loss he,
+    mul_le_mul_of_nonneg_left budget (sq_nonneg (1 - ε)),
+    mul_le_mul_of_nonneg_right hb (show 0 ≤ ε * q.inclination ^ 2 by positivity),
+    mul_nonneg he (sq_nonneg q.inclination)]
+
+/-- The zero-margin consequence used by the unrestricted grid obstruction. -/
+theorem gridTest_mass_near_of_small_overlap_loss (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε)
+    (hes : ε ≤ 1 / 200) {p : ℝ → ℝ} (hp : Continuous p) (per : Function.Periodic p 1)
+    (h₀ : ∀ t, 0 ≤ p t) (h₁ : ∀ t, p t ≤ 1)
+    (zeroNear : ∀ (j : ℤ) (t : ℝ), |t - j| ≤ 3 / 25 → p t = 0)
+    (hmean : 3 / 5 ≤ ∫ t in (0 : ℝ)..1, p t) (small : q.inclination ≤ 1 / 100)
+    (near : nearGridLine q) (loss : slitOverlapLoss ε q ≤ q.inclination ^ 2 / 80) :
+    1 ≤ ∫ z in q.closedTile, gridTest ε p z := by
+  simpa using gridTest_margin_of_small_overlap_loss q he hes hp per h₀ h₁ zeroNear
+    hmean small near loss (gain := 0) (by rw [mul_zero]; positivity)
 
 end SquarePacking.WastedSpace.GridTile

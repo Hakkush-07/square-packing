@@ -81,9 +81,9 @@ theorem TransportDirection.section_rate_integrals (d : TransportDirection) {H : 
 /-- The three flow estimates of §4 for the rate and velocity fields with their
 proved macroscopic budgets. The product bound uses no uniform estimate on the
 individual flow Jacobians. -/
-theorem predictedLift_derivative_bounds {C E R : ℝ} {G f H : Point → ℝ}
-    (bounds : RescaledFieldBounds C E R G f H) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
-    (hsmall : 2 * R / E ≤ 1 / 2) (cf : ContDiff ℝ 1 f) (kf : HasCompactSupport f)
+theorem predictedLift_derivative_bounds {C E R V : ℝ} {G f H : Point → ℝ}
+    (bounds : RescaledFieldBounds C E R G f H V) (hC : 0 ≤ C) (hE : 0 < E) (hR : 0 ≤ R)
+    (hsmall : 2 * V / E ≤ 1 / 2) (cf : ContDiff ℝ 1 f) (kf : HasCompactSupport f)
     (cH : ContDiff ℝ 1 H) (kH : HasCompactSupport H) :
     ∀ (s : TransportDirection → ℝ)
       (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d)),

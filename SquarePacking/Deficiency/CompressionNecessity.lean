@@ -63,44 +63,41 @@ theorem chordWeight_defect_of_mem {κ : Type*} (tile : κ → UnitSquare)
   change 1 / 2 ≤ boundaryPhaseDefect z
   linarith [(boundaryPhaseDefect_bounds z).1]
 
-/-- A uniform bound on defective section lengths controls the total charged inclination. -/
-theorem Packing.sum_chordWeight_le_of_sections {κ : Type*} {a b : ℝ} {m : ℕ} [Fintype ι]
-    (P : Packing ι a b) (ext : κ → UnitSquare) (D : ℝ → Set ℝ) {B : ℝ} (hB : 0 ≤ B)
+/-- Integrate the row bound on any family of tiles. The envelope β
+only needs to dominate the selected inclinations along each row. -/
+theorem Packing.sum_selected_chordWeight {a b : ℝ} {m : ℕ}
+    (P : Packing ι a b) (S : Finset ι) (D : ℝ → Set ℝ) {B : ℝ} (hB : 0 ≤ B)
     (hwidth : ∀ y, volume (D y) ≤ ENNReal.ofReal B)
     (hsub : ∀ i, (P.tile i).chordWeight m ≠ 0 → ∀ {p}, p ∈ (P.tile i).openTile → p.1 ∈ D p.2)
-    (hrow : Integrable (lineInclination (Sum.elim P.tile ext) Prod.snd)) :
-    ∑ i, (P.tile i).chordWeight m ≤
-      (∫ y, lineInclination (Sum.elim P.tile ext) Prod.snd y) * B := by
+    {β : ℝ → ℝ} (hrow : Integrable β) (hn : ∀ y, 0 ≤ β y)
+    (bound : ∀ i ∈ S, ∀ y, ((P.tile i).chordSection y).Nonempty → (P.tile i).inclination ≤ β y) :
+    ∑ i ∈ S, (P.tile i).chordWeight m ≤ (∫ y, β y) * B := by
   classical
-  let β := lineInclination (Sum.elim P.tile ext) Prod.snd
   let w (i : ι) := (P.tile i).chordWeight m
-  let F (y : ℝ) := ∑ i, w i * (P.tile i).chordLength y
+  let F (y : ℝ) := ∑ i ∈ S, w i * (P.tile i).chordLength y
   have hiF : Integrable F := integrable_finsetSum _ fun i _ =>
     (P.tile i).integrable_chordLength.const_mul _
-  have hf : ∫ y, F y = ∑ i, w i := by
+  have hf : ∫ y, F y = ∑ i ∈ S, w i := by
     simp only [F, integral_finsetSum _ (fun i _ => (P.tile i).integrable_chordLength.const_mul
       (w i)), integral_const_mul, UnitSquare.integral_chordLength, mul_one]
   have hpt (y : ℝ) : F y ≤ β y * B := by
-    let s := Finset.univ.filter (fun i => w i ≠ 0 ∧ ((P.tile i).chordSection y).Nonempty)
+    let s := S.filter (fun i => w i ≠ 0 ∧ ((P.tile i).chordSection y).Nonempty)
     have hs {i : ι} (hi : i ∈ s) := (Finset.mem_filter.mp hi).2
     have hfin : volume (D y) ≠ ⊤ := ((hwidth y).trans_lt ENNReal.ofReal_lt_top).ne
     have hlen := P.sum_chordLength_le_measure s y hfin fun i hi x hx =>
       hsub i (hs hi).1 (p := (x, y)) hx
     have hwβ (i : ι) (hi : i ∈ s) : w i ≤ β y := by
-      obtain ⟨x, hx⟩ := (hs hi).2
-      have h := inclination_le_lineInclination (Sum.elim P.tile ext) Prod.snd (i := Sum.inl i)
-        (p := (x, y)) ((P.tile i).openTile_subset_closedTile hx)
-      change _ ≤ β y at h
+      have h := bound i (Finset.mem_filter.mp hi).1 y (hs hi).2
       dsimp only [w, UnitSquare.chordWeight]
-      split <;> first | exact h | exact lineInclination_nonneg _ _ _
+      split <;> first | exact h | exact hn y
     have he : F y = ∑ i ∈ s, w i * (P.tile i).chordLength y := by
-      apply (Finset.sum_subset (Finset.subset_univ s) _).symm
-      intro i _ hi
+      apply (Finset.sum_subset (show s ⊆ S from Finset.filter_subset ..) _).symm
+      intro i hS hi
       by_cases hw : w i = 0
       · rw [hw, zero_mul]
       · have hc : (P.tile i).chordSection y = ∅ := by
           apply not_nonempty_iff_eq_empty.mp
-          exact fun hn => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw, hn⟩)
+          exact fun hn => hi (Finset.mem_filter.mpr ⟨hS, hw, hn⟩)
         simp [UnitSquare.chordLength, hc]
     rw [he]
     calc
@@ -109,9 +106,24 @@ theorem Packing.sum_chordWeight_le_of_sections {κ : Type*} {a b : ℝ} {m : ℕ
       _ = _ := (Finset.mul_sum ..).symm
       _ ≤ β y * B := mul_le_mul_of_nonneg_left (hlen.trans
         ((ENNReal.toReal_mono ENNReal.ofReal_ne_top (hwidth y)).trans_eq
-          (ENNReal.toReal_ofReal hB))) (lineInclination_nonneg _ _ _)
+          (ENNReal.toReal_ofReal hB))) (hn y)
   have h := integral_mono hiF (hrow.mul_const B) hpt
   rwa [hf, integral_mul_const] at h
+
+/-- A uniform bound on defective section lengths controls the total charged inclination. -/
+theorem Packing.sum_chordWeight_le_of_sections {κ : Type*} {a b : ℝ} {m : ℕ} [Fintype ι]
+    (P : Packing ι a b) (ext : κ → UnitSquare) (D : ℝ → Set ℝ) {B : ℝ} (hB : 0 ≤ B)
+    (hwidth : ∀ y, volume (D y) ≤ ENNReal.ofReal B)
+    (hsub : ∀ i, (P.tile i).chordWeight m ≠ 0 → ∀ {p}, p ∈ (P.tile i).openTile → p.1 ∈ D p.2)
+    (hrow : Integrable (lineInclination (Sum.elim P.tile ext) Prod.snd)) :
+    ∑ i, (P.tile i).chordWeight m ≤
+      (∫ y, lineInclination (Sum.elim P.tile ext) Prod.snd y) * B := by
+  apply P.sum_selected_chordWeight Finset.univ D hB hwidth hsub hrow
+    (lineInclination_nonneg _ _)
+  intro i _ y hit
+  obtain ⟨x,hx⟩ := hit
+  exact inclination_le_lineInclination (Sum.elim P.tile ext) Prod.snd (i := Sum.inl i)
+    (p := (x,y)) ((P.tile i).openTile_subset_closedTile hx)
 
 /-- The integer-grid completion bounds the charged inclinations in a compressed packing. -/
 theorem Packing.sum_chordWeight_le [Fintype ι] (P : Packing ι a b) {B : ℝ} (hB : 0 ≤ B)

@@ -162,9 +162,9 @@ private theorem overlap_projections {c s a b : ℝ} (hc : 0 < c) (hs : 0 < s)
   · nlinarith only [mul_le_mul_of_nonneg_left h₂ hs.le, mul_le_mul_of_nonneg_left h₄ hc.le,
       mul_le_mul_of_nonneg_right sp bp, mul_le_mul_of_nonneg_right cc bp']
 
-/-- The total area removed from the overlaps is controlled by the two removed
-lengths through the short projections, plus a full-period error. -/
-theorem slitOverlapLoss_le_sections (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) (he' : ε < 1)
+/-- Separate the cuts in the short projections. The two long projections
+together cost at most twice the slit width times the secant excess. -/
+theorem slitOverlapLoss_cuts (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) (he' : ε < 1)
     (tilt : 0 < q.inclination) :
     let Q := positiveTile q
     let c := Real.cos Q.angle
@@ -173,12 +173,15 @@ theorem slitOverlapLoss_le_sections (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) 
     let z := Q.center - ((1 / 2, 1 / 2) : Point)
     let U := volume.real (Icc (-a) a ∩ shiftedSlit ε z.1)
     let V := volume.real (Icc (-a) a ∩ shiftedSlit ε z.2)
-    slitOverlapLoss ε q ≤ (1 - c) / s * (U + V) + 2 * ((1 - c) / c) * ε := by
-  intro Q c s a z U V
+    let b := (1 - c + s) / 2
+    let X := intrinsicBox Q.angle a b a (1 - b)
+    let Y := intrinsicBox Q.angle a (1 - b) (-b) (-a)
+    let A := volume.real (X ∩ Prod.fst ⁻¹' shiftedSlit ε z.1)
+    let B := volume.real (Y ∩ Prod.snd ⁻¹' shiftedSlit ε z.2)
+    slitOverlapLoss ε q ≤ A + B + 2 * ((1 - c) / c) * ε ∧
+      A ≤ U * ((1 - c) / s) ∧ B ≤ V * ((1 - c) / s) := by
+  intro Q c s a z U V b X Y A B
   let θ := Q.angle
-  let b := (1 - c + s) / 2
-  let X := intrinsicBox θ a b a (1 - b)
-  let Y := intrinsicBox θ a (1 - b) (-b) (-a)
   let L := shiftedSlit ε z.1
   let R := shiftedSlit ε z.2
   let S := (fun u : Point => z + u) ⁻¹' AboveInt.slitSet ε
@@ -246,9 +249,28 @@ theorem slitOverlapLoss_le_sections (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) 
   rw [shiftedSlit_period _ he he'] at xy yx
   rw [show -a - -b = b - a by ring] at yx
   rw [width] at xx xy yx yy
-  change volume.real (X ∩ S) + volume.real (Y ∩ S) ≤ _
-  change _ ≤ U * _ at xx
-  change _ ≤ V * _ at yy
-  nlinarith only [splitArea X, splitArea Y, xx, xy, yx, yy]
+  refine ⟨?_,xx,yy⟩
+  change volume.real (X ∩ S) + volume.real (Y ∩ S) ≤
+    volume.real (X ∩ Prod.fst ⁻¹' L) + volume.real (Y ∩ Prod.snd ⁻¹' R) + _
+  linarith only [splitArea X,splitArea Y,xy,yx]
+
+/-- The total area removed from the overlaps is controlled by the two removed
+lengths through the short projections, plus a full-period error. -/
+theorem slitOverlapLoss_le_sections (q : UnitSquare) {ε : ℝ} (he : 0 ≤ ε) (he' : ε < 1)
+    (tilt : 0 < q.inclination) :
+    let Q := positiveTile q
+    let c := Real.cos Q.angle
+    let s := Real.sin Q.angle
+    let a := (c + s - 1) / 2
+    let z := Q.center - ((1 / 2, 1 / 2) : Point)
+    let U := volume.real (Icc (-a) a ∩ shiftedSlit ε z.1)
+    let V := volume.real (Icc (-a) a ∩ shiftedSlit ε z.2)
+    slitOverlapLoss ε q ≤ (1 - c) / s * (U + V) + 2 * ((1 - c) / c) * ε := by
+  intro Q c s a z U V
+  obtain ⟨cost,x,y⟩ := slitOverlapLoss_cuts q he he' tilt
+  apply cost.trans
+  refine add_le_add ((add_le_add x y).trans_eq ?_) le_rfl
+  change U * ((1 - c) / s) + V * ((1 - c) / s) = _
+  ring
 
 end SquarePacking.WastedSpace.GridTile
