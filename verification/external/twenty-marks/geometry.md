@@ -1,5 +1,7 @@
 # Reducing the centres in the twenty-mark cover
 
+[Lean](../../../SquarePacking/Piercing/SideThree/Twenty/Boxes.lean) derives the centre reduction from the box and width checks. Its [disk estimates](../../../SquarePacking/CubePacking/Geometry/DiskBounds.lean) and [chord argument](../../../SquarePacking/Piercing/SideThree/Twenty/Chords.lean) apply to real orthogonal frames. The [arithmetic script](reduction.py) checks the bounds used by the centre and width subdivisions, including the limiting cases of the angular parametrization.
+
 Let $T=R[-.5,.5]^3$ be a unit cube translated to the origin. Write $X,Y,Z$ for the rows of its orthogonal matrix, $w_i$ for the sum of the absolute entries of row $i$ and $d_i=1-w_i/2$. Thus $.13<d_i\le.5$. This page gives the geometric inputs used to accept centre boxes before the five final orientation checks. [Proof and role of the boxes](proof.md#covering-freely-rotated-cubes)
 
 ## Boxes and disks inside a tile
@@ -39,7 +41,7 @@ D=U+V-A-B+s(AB-\lambda UV)
   +B(AcV-BU)_+ + A(BcU-AV)_+\ge0 .
 ```
 
-If $AB\le UV$, discard the positive parts and check the endpoints $s=0,1$. Use $U+V\ge A+B$, $U+V-1=2UV/(U+V+1)\ge\lambda UV$ and $A+B\le1+AB$. Otherwise exchange $A,B$ and $U,V$ together to arrange $BU\ge AV$. Then $A\le U$ and the only positive part needed is $A(BcU-AV)_+$. With $m=UV/(AB)$ and $s_*=\sqrt{1-(AV/(BU))^2}$, the expression increases beyond $s_*$ and is concave before it. At $s_*$ use $AV/(BU)\le m$ and
+If $AB\le UV$, discard the positive parts and check the endpoints $s=0,1$. Use $U+V\ge A+B$, $U+V-1=2UV/(U+V+1)\ge\lambda UV$ and $A+B\le1+AB$. Otherwise exchange $A,B$ and $U,V$ together to arrange $BU\ge AV$. Then $A\le U$ and the only positive part needed is $`A(BcU-AV)_+`$. With $m=UV/(AB)$ and $s_\ast=\sqrt{1-(AV/(BU))^2}$, the expression increases beyond $s_\ast$ and is concave before it. At $s_\ast$ use $AV/(BU)\le m$ and
 
 ```math
 \frac{A+B-U-V}{AB}=\frac{2(1-m)}{A+B+U+V}

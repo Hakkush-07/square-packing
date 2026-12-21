@@ -16,7 +16,8 @@ def mean(X):return tuple(sum(t)//len(t) for t in zip(*X))
 M=[mean(list(map(vtx,e)))for e in edges]
 F=[mean(list(map(vtx,f)))for f in face]
 import subprocess,sys
-p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+if __name__ == "__main__":
+    p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 @lru_cache(None)
 def run(inc,A):
  print(30,len(A),*[v for p in inc+A for v in p],file=p0.stdin,flush=True)
@@ -72,15 +73,16 @@ def qp(x):
  rest=sorted(set(extra)-needed,key=lambda v:(dist(v),v))
  return inc,tuple([(0,520,250),(x,-520,0)]+sorted(needed)+rest)[:64]
 
-for x in [100,200]:
- ans=run(*qp(x))
- print("Point of P",x,ans,flush=True)
- require(ans[0])
-for b in [False,True]:
- if b:switch(sys.argv[2])
- ans=run(*qprobe(b))
- print("Neighbour",b,ans,flush=True)
- require(ans[0])
-p0.stdin.close()
-require(p0.wait()==0)
-print("PASS")
+if __name__ == "__main__":
+    for x in [100,200]:
+     ans=run(*qp(x))
+     print("Point of P",x,ans,flush=True)
+     require(ans[0])
+    for b in [False,True]:
+     if b:switch(sys.argv[2])
+     ans=run(*qprobe(b))
+     print("Neighbour",b,ans,flush=True)
+     require(ans[0])
+    p0.stdin.close()
+    require(p0.wait()==0)
+    print("PASS")

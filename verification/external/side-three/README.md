@@ -31,7 +31,31 @@ Check the Lean reduction for the four groups with
 lake build SquarePacking.CubePacking.Seventeen
 ```
 
-The interval programs do not produce Lean proof terms. In particular, checking their output cannot establish that the geometric case splits are exhaustive, that each list of forbidden points follows from the stated hypotheses, or that every analytic exception is valid. The guides identify these steps for mathematical review. The final [discrete contradiction for 17 cubes](../../../SquarePacking/CubePacking/Seventeen/Obstructions.lean#L26) is already checked by Lean.
+## Continuous reductions
+
+The [public theorem](../../../SquarePacking/CubePacking/Seventeen.lean) `minimumSide_seventeen_of_checks` uses the five finite subdivisions and oblique certificate, two domains of `PathChecks`, `AssignmentChecks` and `Propagation`. The smaller cross-edge hull supplies both side-three proofs. To replay that version, include the strengthened cross-edge calculation in the sixteen-cube suite.
+
+```sh
+python3 -m pip install z3-solver==4.15.4.0
+dir=verification/external/side-three
+python3 -IBu "$dir/near.py"
+python3 -IBu "$dir/tilted.py"
+python3 -IBu "$dir/centres.py"
+python3 -IBu "$dir/corners.py"
+python3 -IBu "$dir/incidence.py"
+bash verification/external/sixteen/verify.sh forced-points
+```
+
+The [arithmetic driver](../six-deletions/rules.py) checks a nonempty domain for each implication, then requires unsatisfiability of the counterexample over the reals. A timeout, an unknown answer or a counterexample fails the run. These are separate implications. The correspondence between the formulas, the program branches and the Lean inputs is part of the external proof.
+
+| Domain | Checks and deductions |
+| --- | --- |
+| Near-horizontal motion and cross | [Near](near.py) checks the signed wall losses, possible bottom violations, moving-point inequalities and extra point $(.505,.02,-.5)$. The two smaller absolute vertical entries are at most $.05$. |
+| Remaining motion and cross | [Frames](frames.py) and [tilted inequalities](tilted.py) check angle ranges, offsets, vertical cutoffs, height elimination, minors and projected cuts. [Lean](../../../SquarePacking/CubePacking/Seventeen/Paths.lean) turns bottom witnesses into contradictions, proves the $.524$ extension lies in the $.528$ hull, and derives both normalized statements. |
+| Assignments | [Centres](centres.py) checks the ordered cases, small-centre and mixed estimates. [Corner tests](corners.py) include the small parameter ranges skipped by transverse and junction, the sign cases and the linear bound near the origin. [Lean](../../../SquarePacking/CubePacking/Seventeen/Vertices.lean) fills the rectangles by convex interpolation and extracts the two fifths. |
+| Propagation | [Centres](centres.py) includes the negative second-coordinate case, two-disk and height restrictions and stronger chord shortcut. [Incidence](incidence.py) checks 2,304 signed views and the 63 assignment and seven propagation arrays by compiling each setup with a point dump in place of the search. It checks patch, wing, segment and triangular hull membership in thousandths. |
+
+The C++ searches run independently of these checks. The proof for 17 uses no conclusion about the existence of a common-face owner for 16.
 
 ## Reading the code
 

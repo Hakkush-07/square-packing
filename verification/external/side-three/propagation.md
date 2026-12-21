@@ -1,6 +1,6 @@
 # Propagation across a face
 
-The [Lean statement](../../../SquarePacking/CubePacking/Seventeen/Relay.lean) uses four local hypotheses here. Each concerns **one closed unit cube**. The programs rule out combinations of required and forbidden points after the geometric reductions below. Lean proves how to use the hypotheses with [convexity and disjointness](../../../SquarePacking/CubePacking/Seventeen/Bridge.lean). The reductions to the programs and their arithmetic remain external to Lean.
+The [Lean statement](../../../SquarePacking/CubePacking/Seventeen/Relay.lean) uses four local hypotheses here. Each concerns **one closed unit cube**. The programs rule out combinations of required and forbidden points after the geometric reductions below. Lean proves how to use the hypotheses with [convexity and disjointness](../../../SquarePacking/CubePacking/Seventeen/Bridge.lean). [Centre estimates](centres.py) check the sign and height cases below. [Incidence](incidence.py) reads all seven program arrays, including both alternatives for the far sibling and both second faces in `eff`. The reductions and the arithmetic run outside Lean.
 
 ## Coordinates and witnesses
 
@@ -56,7 +56,7 @@ For $t=x-.5\in[.2,d_x]$, $.46\le y\le.6$, $Z\le.13$, a face-or-shift conclusion 
 |Y'_i(t-.1)+X_i(.6-y)|\le (|Z'_j|+|Z'_k|)/2-|Z'_j Z'_k|.
 ```
 
-The point at centre height belongs to the inscribed ball since $.4^2+.14^2<.25$. The [signed two-miss bound](../../../SquarePacking/CubePacking/Geometry/Sections.lean) would strictly reverse one inequality if both shifts were absent. For the shortcut $|Z'_i|\ge.996$, put $s=\sqrt{1-(Z'_i)^2}<.09$. The left side is at most $s\sqrt{.4^2+.14^2}$ and the right side at least $(s-s^2)/2$. The checker orders the first row, uses two half-angle parameters in $[0,.5]$ and one in $[0,1]$ with independent sine and cosine signs, and bounds the bilinear right side at rectangle corners. Its other $y$ intervals are redundant here.
+The point at centre height belongs to the inscribed ball since $.4^2+.14^2<.25$. The [signed two-miss bound](../../../SquarePacking/CubePacking/Geometry/Sections.lean) would strictly reverse one inequality if both shifts were absent. For the shortcut $`|Z'_i|\ge.996`$, put $`s=\sqrt{1-(Z'_i)^2}<.09`$. The left side is at most $s\sqrt{.4^2+.14^2}$ and the right side at least $(s-s^2)/2$. The checker orders the first row, uses two half-angle parameters in $[0,.5]$ and one in $[0,1]$ with independent sine and cosine signs, and bounds the bilinear right side at rectangle corners. Its other $y$ intervals are redundant here.
 
 ## Reading the three violated-face searches
 

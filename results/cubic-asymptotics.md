@@ -21,7 +21,7 @@ The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) treats f
 
 ## Wasted volume at real side lengths
 
-For $N\ge1$, every rectangular box with three lengths in $[N,2N]$ admits a packing with waste at most $CN^{3/2}$. Lean uses the unoptimized constant $C=65\,536\,000\,000$. In particular,
+For $N\ge1$, every rectangular box with three lengths in $[N,2N]$ admits a packing with waste at most $CN^{3/2}$. Lean uses the unoptimized constant $`C=65\,536\,000\,000`$. In particular,
 
 ```math
 W_3(L)\le C L^{3/2}\quad(L\ge1),\qquad
@@ -71,7 +71,7 @@ The upper bounds above are independent of the following arguments. The [manuscri
 Under the boundary phase estimate of Section 5, Theorem 1.3 gives
 
 ```math
-W_3(L)\gtrsim L^{3/2}\operatorname{dist}(L,\mathbb Z)\qquad (L\ge1).
+W_3(L)\gtrsim L^{3/2}\,\mathrm{dist}(L,\mathbb Z)\qquad (L\ge1).
 ```
 
 A period-one phase passes through the packing. On opposite exterior faces its integrated difference is $L^2(e^{2\pi iL}-1)$. Let $w=L^3-n$ be the waste of a particular packing. The hypothesis bounds the magnitude of that difference by $A(w/\tau+L\tau w)$ for every packing and every $0<\tau\le\tau_0$, with fixed $A,\tau_0>0$. Taking $\tau=\tau_0 L^{-1/2}$ gives the lower bound. [Exterior grid](../SquarePacking/CubePacking/Asymptotics/Exterior.lean) · [Transport in a tile](../SquarePacking/CubePacking/Asymptotics/TilePhase.lean) · [CubicPhaseBalance](../SquarePacking/CubePacking/Asymptotics/PhaseBound.lean#L18) · [Optimization](../SquarePacking/CubePacking/Asymptotics/PhaseBound.lean#L58)

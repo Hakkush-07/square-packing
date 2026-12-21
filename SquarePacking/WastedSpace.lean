@@ -2,6 +2,7 @@ module
 
 public import SquarePacking.WastedSpace.HalfInteger
 public import SquarePacking.WastedSpace.RealSides
+public import SquarePacking.WastedSpace.Slicing
 public import SquarePacking.Transport.PhaseEdgeFlux
 
 /-! # Minimum wasted area in square packings

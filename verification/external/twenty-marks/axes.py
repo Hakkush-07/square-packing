@@ -87,9 +87,9 @@ def check(p,A,c,b,holes,r):
             assert r[e] in (j,-j)
     return 0
 
-def exhaust():
+def exhaust(visit=None):
     total=Counter()
-    for size in range(1,8):
+    for size in range(len(edges)+1):
         for holes in combinations(edges,size):
             base={v:max(1,sum(e<=v for e in holes)) for v in vertices}
             left=[e for e in edges if e not in holes]
@@ -113,6 +113,8 @@ def exhaust():
                                     for r in assign(set(vertices),opt,{}):
                                         ok=True
                                         branch=check(p,A,c,b,holes,r)
+                                        if visit is not None:
+                                            visit(A,b,holes,r)
                                         total['labels, A='+str(a)]+=1
                                         if branch==0:total['final diamond test']+=1
                                     if ok:total['layouts, A='+str(a)]+=1

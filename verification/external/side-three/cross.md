@@ -7,7 +7,7 @@
 Lean [checks the coordinate change](../../../SquarePacking/CubePacking/Seventeen/Cross.lean#L50). Use the signed coordinates of the [motion argument](motion.md), reading the axes in the order $j$, $\mathrm{third}(i,j)$, $i$ and translating the edge midpoint to zero. Write $X,Y,Z$ for the rows of the frame, $d_L=1-\sum_f|L_f|/2$ for a row margin, and $(u,v,z)$ for the centre. The [corner test](../../../SquarePacking/CubePacking/Seventeen/Owners.lean#L33) in the definition of the tip bounds $|z|\le0.5$. The large transverse coordinates and outer walls give $-0.1\le u\le d_X$ and $-0.1\le v\le d_Y$. The shifted mark $(0.1,0.1,0.5)$ belongs to the cube. The cube misses
 
 ```math
-\operatorname{conv}\big([0,0.275]^2\cup\{(0.528,0)\}\big)\times\{-0.5\}.
+\mathrm{conv}\big([0,0.275]^2\cup\{(0.528,0)\}\big)\times\{-0.5\}.
 ```
 
 The square belongs to the opposite patch, and the extra point is the probe at distance $66/125$. The required point is $U=(0,0.02,0.5)$. Suppose it is missed. All decimals below are exact.
@@ -17,7 +17,7 @@ The square belongs to the opposite patch, and the extra point is the probe at di
 Sign and order the columns so $Z_0\ge Z_1\ge Z_2\ge0$. For $Z_1\ge0.05$ the [shared subdivision](common/vertical.hpp) covers the same parameter box and eight sign choices as the [moving-point check](motion.md#removing-the-centre-height). The changes are as follows.
 
 1. The point $(0,0.02,z)$ is inside by the margin and disk estimates. An upper face $f$ violated at $U$ has $Z_f>0$ and $X_f+0.8Y_f<0$ by comparison with the contained shifted mark.
-2. Split each centre interval at $0$ and $0.25$. Use the five bottom points from the motion check and the bottom points with horizontal coordinates $(d,d)$ for $d$ in $\{0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.15\}$. On the interval $u\ge0.25$ also use $(0.505,0.02)$ and $(0.528-0.93d,d)$. These are in the forbidden hull because its right boundary at height $d$ is $0.528-0.92d$.
+2. Split each centre interval at $0$ and $0.25$. Use the five bottom points from the motion check and the bottom points with horizontal coordinates $(d,d)$ for $d$ in $\lbrace 0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.15\rbrace$. On the interval $u\ge0.25$ also use $(0.505,0.02)$ and $(0.528-0.93d,d)$. These are in the forbidden hull because its right boundary at height $d$ is $0.528-0.92d$.
 3. For each bottom point $(a,b,-0.5)$ put $\ell=\min(a,b,0.019)$. At height $z$ the whole square of coordinate radius $\ell$ around $(a,b)$ is inside. Each offset is bounded by its row margin or by $0.30$, using $0.528+0.019-0.25<0.30$ for the extra points. Apply the [inner box](../../../SquarePacking/CubePacking/Geometry/MatrixBounds.lean#L60), [rectangle](../../../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L181) or inscribed ball. Thus a violated lower face $m$ satisfies $Z_m>\ell\sqrt{1-Z_m^2}$ and in particular $Z_m>\ell/2$.
 4. Apply the height elimination in the motion argument to the upper coordinates $(0,0.02,0.5)$ and each possible lower face. With $G=aX_m+bY_m$ the necessary inequality for $m\ne f$ is
 
@@ -36,7 +36,7 @@ For $m=f$ it is $Z_f-1+0.02Y_f-G>0$. A nonpositive interval upper bound rules ou
 \frac{B}{\sqrt{1-Z_f^2}}\ge1-\frac{d^2}{0.94^2}\ge1-d+d^2.
 ```
 
-Here $d_H\ge1-\sqrt3/2>0.12$ and the other two entries of row $H$ have absolute sum at least $\sqrt{1-d^2}$. Consequently $|Z_n|\,|k-c_H|\le B/2$. A nonpositive $Q$ cannot yield a strict violation. The program tests the projected cut for every remaining sign and column, with no height increment. The [recorded traversal](cross/expected.txt) excludes all choices in 4,531,612 nodes to depth 30.
+Here $d_H\ge1-\sqrt3/2>0.12$ and the other two entries of row $H$ have absolute sum at least $\sqrt{1-d^2}$. Consequently $`|Z_n|\,|k-c_H|\le B/2`$. A nonpositive $Q$ cannot yield a strict violation. The program tests the projected cut for every remaining sign and column, with no height increment. The [recorded traversal](cross/expected.txt) excludes all choices in 4,531,612 nodes to depth 30.
 
 ## The near-horizontal argument
 
@@ -80,4 +80,4 @@ Eliminate $D$ using $Cb+pt=-a$. Dropping a nonpositive term gives
 0<p(u-0.505)r-pt^2/2-CA|a|/2-a(v-0.02+t/2).
 ```
 
-But $u\le0.5$ and $p,r>0$. Also $|v-0.02+t/2|<0.482<CA/2$ by $v\ge-0.1$, $v\le1-(|b|+B+|t|)/2$ and $1-B\le0.42|b|+1.18P^2$. This contradiction covers the remaining orientations. The interval argument and the near-horizontal proof remain outside Lean.
+But $u\le0.5$ and $p,r>0$. Also $|v-0.02+t/2|<0.482<CA/2$ by $v\ge-0.1$, $v\le1-(|b|+B+|t|)/2$ and $1-B\le0.42|b|+1.18P^2$. This contradiction covers the remaining orientations. [The near-horizontal inequalities](near.py) also work for the shorter hull with tip $.524$. Its extra point is $(.524-.95\cdot.02,.02,-.5)$. [Lean](../../../SquarePacking/CubePacking/Seventeen/Paths.lean) checks the hull inclusions, and the [tilted inequalities](tilted.py) accompany the [shorter interval test](../sixteen/forced-points/cross196.cpp).

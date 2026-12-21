@@ -16,11 +16,18 @@ near=[(500,500,-500),(600,500,-600),(500,600,-600),(600,600,-500),
 avoid=list(dict.fromkeys(base+cross()+wing(-1,-1)+wing(-1,1)+
              [(500,0,-680),(680,0,-500)]+cov(1,1)+cov(-1,1)+near+
              [(600,-600,-500),(600,-500,-600)]))
-ps=[(600,200,500),(550,200,500)]
-for v in (600,550):
-    pts=avoid+[(550,0,-500)]+[(v,0,500)]
-    data=' '.join(map(str,[0,len(ps),len(pts)]+[x for p in ps+pts for x in p]))+'\n'
-    r=run([sys.argv[1]],input=data,text=True,capture_output=True,check=True)
-    print(v,r.stdout.strip(),flush=True)
-    if not r.stdout.startswith('1 '): raise ValueError('test not resolved')
-    ps.append((v,0,500))
+
+def calls():
+    ps = [(600,200,500),(550,200,500)]
+    for v in (600,550):
+        pts = avoid+[(550,0,-500)]+[(v,0,500)]
+        yield v, list(ps), pts
+        ps.append((v,0,500))
+
+
+if __name__ == "__main__":
+    for v,ps,pts in calls():
+        data=' '.join(map(str,[0,len(ps),len(pts)]+[x for p in ps+pts for x in p]))+'\n'
+        r=run([sys.argv[1]],input=data,text=True,capture_output=True,check=True)
+        print(v,r.stdout.strip(),flush=True)
+        if not r.stdout.startswith('1 '): raise ValueError('test not resolved')

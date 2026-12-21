@@ -498,8 +498,9 @@ From the repository root, the command
 \end{center}
 checks the finite measures, the two periodic fields and the envelope.
 It needs Python 3.10 or later and a C++17 compiler supporting signed
-128-bit integers and the undefined-behavior sanitizer. It requires no
-solver. The \repo{verification/external/square-packing}{replay instructions}
+128-bit integers and the undefined-behavior sanitizer. The companion
+script \texttt{reduction.py} uses Z3 for the integer and real inequalities.
+The \repo{verification/external/square-packing}{replay instructions}
 also give commands for individual cases.
 
 The \repo{SquarePacking/Finite}{Lean formalization} proves the counting
@@ -510,12 +511,19 @@ shift and reduces the wall estimate to runs of 23 cells. Every such run
 occurs on the three-period strip, including those from the two-period
 board. The kernel checks the bound $B=649050539567/32000000000$ on this
 strip for both coordinate directions.
-The enlarged-square bound still uses the mass budget and the local
-corner and wall coverage for that same field. The external checker
-and the interpretation of its arrays supply these inputs.
+Lean sums the corner, period and supplement masses and applies the
+triangle estimate with planar Brunn--Minkowski as a hypothesis.
+The external checks supply the cell comparisons and the local geometric
+tests, including the wall calculation near zero tilt. The enlargement
+uses this same fine density.
 The comparison of the two endpoint tables checks agreement on the
 sides, counts and provenance flags. The original proofs of the cited
 inequalities are outside that comparison.
+
+An independent proof of the two appendix inequalities uses six slicing
+directions. \repo{SquarePacking/WastedSpace/Slicing.lean}{Lean} proves
+the integral estimates from local geometric inequalities checked by
+\repo{verification/external/planar/slicing.py}{exact real arithmetic}.
 
 \appendix
 \section{A direct estimate by slicing}

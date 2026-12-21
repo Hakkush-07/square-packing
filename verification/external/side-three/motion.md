@@ -1,6 +1,6 @@
 # Two moving points at a corner
 
-[`MotionTest`](../../../SquarePacking/CubePacking/SideThree/Motion.lean) asks whether one closed unit cube always contains at least one of two points moving along adjacent paths. Lean uses this statement as a hypothesis. The argument below separates the orientations into two overlapping ranges. [`moving.cpp`](motion/moving.cpp) checks the range with second largest vertical component at least $0.05$. The near-horizontal range has a direct proof below. Lean proves the [change of coordinates](../../../SquarePacking/CubePacking/SideThree/LocalFrame.lean#L144). The interval argument and the near-horizontal proof below remain outside Lean.
+[`MotionTest`](../../../SquarePacking/CubePacking/SideThree/Motion.lean) asks whether one closed unit cube always contains at least one of two points moving along adjacent paths. Lean uses this statement as a hypothesis. The argument below separates the orientations into two overlapping ranges. [`moving.cpp`](motion/moving.cpp) checks the range with second largest vertical component at least $0.05$. The near-horizontal range has a direct proof below. Lean proves the [change of coordinates](../../../SquarePacking/CubePacking/SideThree/LocalFrame.lean#L144). [Real inequalities](near.py) check the near-horizontal estimates. [Tilted reductions](tilted.py) cover the cuts used by the interval search. [Lean](../../../SquarePacking/CubePacking/Seventeen/Paths.lean) combines the two domains.
 
 ## From the Lean statement to coordinates
 

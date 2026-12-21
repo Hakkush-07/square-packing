@@ -321,13 +321,17 @@ three and $\taufrac(3)\le\mu(B)$, as required.
 \end{proof}
 
 \paragraph{Formal verification.}
-The Lean development proves dual averaging, the coordinate exclusion
-in Lemma~\ref{lem:eleven}, and both weight sums from the incidence
-table. Its remaining geometric hypothesis is that sequences of contained
-unit cubes realize the stated pointwise incidence bounds. The explicit
-motions and their boundary estimates are proved above. The upper bound
-uses the existing orientation cover~\cite{cover}. The left-continuity
-argument is given here on paper.
+Lean proves both lower bounds and the left-continuity corollary.
+It realizes Table~\ref{tab:counts} with a simpler centre family.
+For $u\downarrow0$, rotate in opposite senses about $(1,1,1)$ through
+angle $2\arctan(\sqrt3\,u^2)$ and add opposite offsets
+$\pm 2u^3(1,1,-1)/(1+3u^4)$ in the rotating frame. Use 32 copies of
+each motion. For each fixed boundary point of $K$, at most 32 copies
+hit it for sufficiently small $u$ if it lies in an open face, and none
+if it lies on an edge or at a vertex. For the face cubes Lean
+uses $t=2u^2/(1+u^4)$ and replaces $t^{3/2}$ by $ut$ in both shifts,
+preserving the boundary signs. The upper bound uses the separately
+checked orientation cover~\cite{cover}.
 
 \paragraph{Acknowledgments.}
 This manuscript and its Lean formalization were prepared with OpenAI

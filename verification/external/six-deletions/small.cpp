@@ -28,7 +28,11 @@ struct Band {
 
 I floorDiv(I u, I d) { return u >= 0 ? u / d : -((-u + d - 1) / d); }
 I ceilDiv(I u, I d) { return -floorDiv(-u, d); }
-I lower(Rail a, int i) { return a.q + (i ? floorDiv(a.v + floorDiv(min(0LL, a.w), N), N) : 0); }
+I lower(Rail a, int i) {
+    I q = a.q + (i ? floorDiv(a.v + floorDiv(min(0LL, a.w), N), N) : 0);
+    assert(W(q - a.q) * N * N <= i * (a.v * N + min(0LL, a.w)));
+    return q;
+}
 I upper(Rail a, int i) { return -lower(-a, i); }
 
 // Lower endpoints of two affine functions on [0,1/N]. The minimum of
@@ -40,7 +44,12 @@ I cap(Rail a, I h, int i) {
         H + (i ? floorDiv(a.q - h + floorDiv(min(0LL, S + a.v + floorDiv(min(0LL, a.w), N)), N), N)
                : 0);
     I v = l * N - a.v + (i ? floorDiv(S - a.w, N) : 0);
-    return min(u, v);
+    I value = min(u, v);
+    // Check both polynomial inequalities before division (quadratic_rails).
+    assert(W(value - H) * N * N * N <=
+           i * (W(a.q - h) * N * N + min(0LL, (S + a.v) * N + min(0LL, a.w))));
+    assert(W(value + a.v) * N <= W(l) * N * N + i * (S - a.w));
+    return value;
 }
 
 struct Piece {
@@ -143,6 +152,7 @@ bool prove(Band x, Band y, int n = 0) {
     axis(a, x, y, false);
     axis(a, y, x, true);
     if (y.b.q >= 53 * E) {
+        assert(y.a.q >= 52 * E);
         Rail Y[] = {y.a, y.b};
         array<W, 8> patch;
         for (int j = 0; j < 8; j++) {
@@ -152,6 +162,7 @@ bool prove(Band x, Band y, int n = 0) {
             I h = H + f + (i ? -ceilDiv(G, 2 * N * N) : 0);
             if (y.b.q > 62 * E && i)
                 h -= ceilDiv(H, N);
+            assert(W(h - H - f) * 2 * N * N <= -W(i) * (G + (y.b.q > 62 * E ? G*N : 0)));
             patch[j] = W(G) * min(G, h);
         }
         a.add(patch);
@@ -231,6 +242,10 @@ vector<Band> bands(int i) {
         boxes.push_back({a, b});
     }
     assert(boxes.size() == (i == 5 ? 19 : 33));
+    for (size_t j = 1; j < boxes.size(); j++) {
+        Rail a = boxes[j-1].b, b = boxes[j].a;
+        assert(a.q == b.q && a.v == b.v && a.w == b.w);
+    }
     assert(boxes[0].a.v == (i == 5 ? H : 0));
     assert(boxes[0].a.w == (i == 5 ? -251 * G / 1000 : 0));
     assert(boxes[0].a.q == k && r.back().q == k + E && !r.back().v && !r.back().w);
@@ -238,6 +253,7 @@ vector<Band> bands(int i) {
 }
 
 int main(int argc, char **argv) {
+    static_assert(N == 512 && S == 249999000 && G == 1000000000 && P == 5800000000LL);
     assert(argc == 4);
     ifstream input(argv[1]);
     for (int p = 0; p <= 150; p++) {

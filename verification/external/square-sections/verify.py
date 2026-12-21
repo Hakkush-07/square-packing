@@ -1,6 +1,6 @@
 """Exact certificate for square-containing sections in a height-five slab.
 Python 3.9+ standard library.  No floating point, solver, or external data.
-See papers/twenty-squares-from-114-cubes.pdf for the geometric proof.
+See SquareSections.LocalChecks and arithmetic.py for the continuous reduction.
 """
 from math import isqrt
 from pathlib import Path
@@ -48,12 +48,18 @@ def PQ(x):
     m0,m1,m2 = moments[min(501, x//U+1)]
     return m2 - 2*x*m1 + x*x*m0, m1 - x*m0, m0
 
+def floor_ratio(p,q):
+    require(q > 0, "nonpositive divisor")
+    k = p//q
+    require(k*q <= p < (k+1)*q, "floor direction")
+    return k
+
 def high(x,c):
     # Round D(x,c) upward. D here includes the factor two.
     p,q,_ = PQ(x)
     if c == 0:
         return 2*q
-    return (p-PQ(x+c)[0]+c-1)//c
+    return ceildiv(p-PQ(x+c)[0],c)
 
 def support(x0,c0):
     # Supporting plane to D at (x0,c0), rounded down only on evaluation.
@@ -64,10 +70,11 @@ def support(x0,c0):
     val = c0*(p-p1)
     dx = 2*c0*(q1-q)
     dc = 2*c0*q1-(p-p1)
-    return lambda x,c: (val+dx*(x-x0)+dc*(c-c0))//(c0*c0)
+    require(dx <= 0, "support must be nonincreasing in x")
+    return lambda x,c: floor_ratio(val+dx*(x-x0)+dc*(c-c0),c0*c0)
 
 def ceildiv(p,q):
-    return -(-p//q)
+    return -floor_ratio(-p,q)
 
 def depth(a,A,b,B,c,C):
     # Upper bound on gamma dot L, in units 1/S. Lowercase is a
@@ -90,13 +97,18 @@ squares = [(i*U,y) for i,y in enumerate(bonus) if y]
 def enough(b,B,c,C,h,H,G):
     # Concavity in each of b,c,h reduces the test to eight corners.
     r,s,g = (b+B)//2,(c+C)//2,(h+H)//2
+    require(0 <= b <= B and 0 <= c <= C and B*B+C*C < N and
+            0 <= h <= H and 0 <= G <= Y < T, "corner domain")
     u = isqrt(N-r*r-s*s)
+    require(0 < u and u*u+r*r+s*s <= N, "tangent point")
     first = support(g,s)
     last = support(g+u+r,s)
     for v in (b,B):
         for w in (c,C):
             low_a = isqrt(N-v*v-w*w)
             high_a = ceildiv(N-r*v-s*w,u)
+            require(low_a**2+v*v+w*w <= N and u*high_a >= N-r*v-s*w,
+                    "rounded corner heights")
             prod = v*(N-s*w)-r*(2*r*v-r*r)   # upper bound for u*a*v
             for f in (h,H):
                 val = (first(f,w) + last(f+high_a+v,w)
@@ -124,6 +136,8 @@ def verify():
             empty += 1
             continue
         d = depth(a,A,b,B,c,C)
+        require(a >= b and A*A+b*b+c*c >= N and
+                (a == b or a*a+B*B+C*C <= N), "orientation enclosure")
         G = sum(y for z,y in squares if 2*min(z-H,h+a+b+c-z)>=d)
         if enough(b,B,c,C,h,H,G):
             accepted += 1

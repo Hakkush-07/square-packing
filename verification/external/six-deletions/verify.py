@@ -206,10 +206,12 @@ def tilted(grid, corner, jobs):
         tmp = Path(temp)
         for name, data in [("C", corner), ("W", grid)]:
             (tmp / name).write_text("".join(" ".join(map(str, row)) + "\n" for row in data))
-        large.specialize(UPSTREAM / "check.cpp", tmp / "wall.cpp")
+        large.specialize(UPSTREAM / "check.cpp", tmp / "periodic.cpp")
+        large.instrument(tmp / "periodic.cpp", tmp / "wall.cpp")
+        large.instrument(UPSTREAM / "refit.cpp", tmp / "refit.cpp")
         for src, exe in [(tmp / "wall.cpp", "large"), (BASE / "small.cpp", "small"),
-                         (UPSTREAM / "refit.cpp", "corner")]:
-            subprocess.run([os.environ.get("CXX", "g++"), "-O3", "-std=c++17", "-fsanitize=undefined",
+                         (tmp / "refit.cpp", "corner")]:
+            subprocess.run([os.environ.get("CXX", "g++"), "-O3", "-std=c++17", "-I", BASE, "-fsanitize=undefined",
                             "-fno-sanitize-recover=all", src, "-o", tmp / exe], check=True)
 
         # The two wall programs each check ten x-cells for every y-cell.

@@ -20,6 +20,17 @@ open SquarePacking.HypercubePacking
 
 namespace SquarePacking.Piercing.SideThree.Twenty
 
+/-- One of the intrinsic coordinates is a signed ambient coordinate.
+Equivalently, the corresponding cube edges are coordinate-parallel. -/
+def ParallelEdge (q : UnitCube 3) : Prop :=
+  ∃ i j, ∀ p, |q.coord p j| = |p i - q.center i|
+
+theorem parallel_product (q : UnitCube 2) (z : ℝ) :
+    ParallelEdge (q.product (⟨fun _ => z, .refl ℝ _⟩ : UnitCube 1)) := by
+  refine ⟨2, Fin.natAdd 2 (0 : Fin 1), fun p => ?_⟩
+  rw [UnitCube.product_coord_right]
+  rfl
+
 private def sine (t : ℝ) := 2 * t / (1 + t ^ 2)
 private def cosine (t : ℝ) := 1 - t * sine t
 
@@ -159,8 +170,9 @@ private theorem eventually_missed (δ : ℝ) (hδ : δ < 1 / 2) (p : Point 3)
 
 /-- A translated rotation about the third axis, times the fixed interval
 [1,2], misses every mark of any finite normalized two-face layout. -/
-theorem two_face_escape {S : Finset (Point 3)} (layout : TwoFaceLayout S) :
-    ∃ q : UnitCube 3, q.closedTile ⊆ container 3 3 ∧ ∀ p ∈ S, p ∉ q.closedTile := by
+theorem parallel_escape {S : Finset (Point 3)} (layout : TwoFaceLayout S) :
+    ∃ q : UnitCube 3, ParallelEdge q ∧ q.closedTile ⊆ container 3 3 ∧
+      ∀ p ∈ S, p ∉ q.closedTile := by
   have cut : ∀ᶠ δ in 𝓝[<] (1 / 2 : ℝ), ∀ p ∈ S, p 1 - 3 / 2 < 1 / 2 → p 1 - 3 / 2 < δ := by
     rw [eventually_all_finset]
     intro p _
@@ -172,6 +184,11 @@ theorem two_face_escape {S : Finset (Point 3)} (layout : TwoFaceLayout S) :
   have misses : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ p ∈ S, p ∉ (moving δ t).closedTile :=
     (eventually_all_finset S).mpr fun p hp => eventually_missed δ hδ p (hc p hp) (layout p hp)
   obtain ⟨t, fits, ht⟩ := ((moving_contained δ).and misses).exists
-  exact ⟨moving δ t, fits, ht⟩
+  exact ⟨moving δ t, parallel_product _ _, fits, ht⟩
+
+theorem two_face_escape {S : Finset (Point 3)} (layout : TwoFaceLayout S) :
+    ∃ q : UnitCube 3, q.closedTile ⊆ container 3 3 ∧ ∀ p ∈ S, p ∉ q.closedTile := by
+  obtain ⟨q,_,hq,hm⟩ := parallel_escape layout
+  exact ⟨q,hq,hm⟩
 
 end SquarePacking.Piercing.SideThree.Twenty

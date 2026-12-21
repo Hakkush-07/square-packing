@@ -522,6 +522,41 @@ example {L : ℝ} (large : 4000000 ^ 5 ≤ L) :
       L ^ (3 / 2 : ℝ) ≤ 576000000000 * P.tiltMultiplicity x :=
   four_orientation_tail_sharp large
 
+section SimultaneousTails
+
+open WastedSpace.Tails
+
+variable {B : Finset ℝ} {m : ℕ}
+
+example : Valid B ↔ ∀ b ∈ B, 0 < b ∧ b ≤ 2 / 5 := Iff.rfl
+
+example {n : ℕ} {L c : ℝ} (hl : 0 < L) (P : Packing (Fin n) L L) :
+    Sharp P B c ↔ ∀ b ∈ B, c * L ^ (6 / 5 + 3 * b / 2 : ℝ) ≤ P.tiltTail (L ^ (-b)) :=
+  sharp_iff hl P
+
+example : budget B = 1 + (({2 / 5, 1 / 5} : Finset ℝ) ∪ B ∪ B.image (· / 2)).card :=
+  formula B
+
+example {δ : ℝ} (h : Valid B) (hd : 0 < δ) (hu : δ ≤ 1 / 2) :
+    (∃ C > (0 : ℝ), ∃ c > (0 : ℝ), ∀ᶠ L in atTop, δ ≤ integerDistance L →
+      ∃ (n : ℕ) (P : Packing (Fin n) L L), P.waste ≤ C * L ^ (3 / 5 : ℝ) ∧
+        P.UsesAtMost m ∧ Sharp P B c) ↔ budget B ≤ m :=
+  away_iff h hd hu
+
+example {D : ℝ} (h : Valid B) (hd : 2000 ≤ D) :
+    (∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + D * (k : ℝ) ^ (-2 / 5 : ℝ)
+      ∃ P : Packing (Fin (k ^ 2 + 1)) L L, P.UsesAtMost m ∧ Sharp P B c) ↔ budget B ≤ m :=
+  extra_iff h hd
+
+example (hm : 3 ≤ m) :
+    Valid (chain (m - 2)) ∧ (chain (m - 2)).card = m - 2 ∧ budget (chain (m - 2)) = m ∧
+    ∀ S, Valid S → budget S ≤ m → S.card ≤ m - 2 ∧
+      (S.card = m - 2 → S = chain (m - 2)) :=
+  WastedSpace.Tails.maximum hm
+
+end SimultaneousTails
+
 end Orientations
 
 section SixDeletions
@@ -545,6 +580,51 @@ example (q : UnitSquare) {z w : ℝ} (hz : z ≤ q.center.2) (hw : 0 ≤ w)
     (hlo : ∀ p ∈ q.closedTile, z - w ≤ p.2) :
     volume.real (cap q z) ≤ volume.real (chord q z) * w :=
   cap_area_le q hz hw hlo
+
+example {D : Layout.Data} (h : D.Checked) (L : LineTotals)
+    {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b) :
+    Comparison (Layout.Data.field h L ha hb) D.refs :=
+  h.comparison L ha hb
+
+example {D : Layout.Data} (h : D.Dense) (q : UnitSquare) (hq : WallPose q) :
+    scale * (1 - volume.real (cap q 5.8)) + capDensity * volume.real (chord q 5.8) ≤
+      D.refs.wall.real q.closedTile :=
+  h.line58 q hq
+
+example {A : Layout.Grid} {D : Layout.Data} (seed : Layout.totalsCheck A = true)
+    (layout : D.check = true) (poses : PoseChecks D.refs) : Uniform :=
+  Layout.uniform_of_check seed layout poses
+
+example {r : ProbeRow} (hr : r ∈ probes) {C : Layout.Grid} {X Y : r.Index → ProbeRow.Motion}
+    {d : ℝ} (c : r.Checks C X Y d) {μ : Measure Point} [IsFiniteMeasure μ]
+    (h : r.prescribedField C ≤ μ)
+    (cover : ∀ q : UnitSquare, q.closedTile ⊆ rect r.side r.side → 1 ≤ μ.real q.closedTile) :
+    ((r.side ^ 2 - 6 : ℕ) : ℝ) < (r.lower : ℝ) / scale ∧
+      (r.lower : ℝ) / scale ≤ μ.real (rect r.side r.side) :=
+  extension_cost hr c.test h cover
+
+example {A : Layout.Grid} {D : Layout.Data} (seed : Layout.totalsCheck A = true)
+    (layout : D.check = true) (tests : Replay.Local D) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b)
+    {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hxa : x < a) (hyb : y < b) :
+    packingNumber x y ≤ a * b - 7 :=
+  Finite.packingNumber_rectangle_six_deletions (Replay.uniform seed layout tests)
+    ha hb hx hy hxa hyb
+
+example {n : ℕ} {A : Layout.Grid} {t : Fin n → Replay.Tag} (h : Replay.Nine A t)
+    (half : CubePacking.SixFace.Replay .halfStrip) :
+    minimumSide 75 = 9 ∧ CubePacking.minimumSide 722 = 9 :=
+  ⟨Finite.minimumSide_75 (.inr h.certified), CubePacking.minimumSide_722 half (.inr h.certified)⟩
+
+example {A B : Layout.Grid} {D : Layout.Data} (seed : Layout.totalsCheck A = true)
+    (layout : D.check = true) (tests : Replay.Local D)
+    {n : ℕ} {t : Fin n → Replay.Tag} (nineData : Replay.Nine B t)
+    (prior : ∀ r ∈ earlierRows, r.Certified) (half : CubePacking.SixFace.Replay .halfStrip)
+    {k : ℕ} (hk : 9 ≤ k) : minimumSide (k ^ 2 - 6) = k ∧
+    ∀ m, k ^ 3 - 7 ≤ m → m ≤ k ^ 3 → CubePacking.minimumSide m = k :=
+  let u := Replay.uniform seed layout tests
+  let f := nineData.finite prior
+  ⟨Finite.minimumSide_six_deletions u f hk, fun _ lo hi =>
+    CubePacking.minimumSide_seven_deletions_interval half u f hk lo hi⟩
 
 example (h : Uniform) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b) :
     ∃ μ : Measure Point, μ Set.univ ≠ ⊤ ∧ μ (rect a b)ᶜ = 0 ∧
@@ -617,7 +697,43 @@ example (h : ExactChecks) {k : ℕ} (lo : 11 ≤ k) (hi : k ≤ 14) :
     minimumSide (k ^ 2 - 7) = k :=
   Finite.minimumSide_seven_deletions h lo hi
 
+example (A : Lines) (h : A.Ordinary seven) : 6.875 < minimumSide 42 :=
+  Finite.minimumSide_42 (A.oneSided h)
+example (A : Lines) (h : A.Ordinary eight) : 7.914 < minimumSide 57 :=
+  Finite.minimumSide_57 (A.oneSided h)
+example (A : Lines) (h : A.Ordinary nine) : 8.9465 < minimumSide 74 :=
+  Finite.minimumSide_74 (A.oneSided h)
+example (A : Lines) (h : A.Positive ten) : 9.975 < minimumSide 93 :=
+  Finite.minimumSide_93 (A.endpoint h)
+
+example {a b c d : Lines} (cost : a.cost ≤ eleven.cost) (table : Table a)
+    (h₁ : b.Positive twelve) (h₂ : c.Positive thirteen) (h₃ : d.Positive fourteen)
+    {k : ℕ} (lo : 11 ≤ k) (hi : k ≤ 14) : minimumSide (k ^ 2 - 7) = k :=
+  Finite.minimumSide_seven_deletions (Finite.exactChecks_of_lines cost table h₁ h₂ h₃) lo hi
+
 end SevenDeletions
+
+section PeriodicFields
+
+open Finite.Patches
+
+example (bm : BrunnMinkowski) (small : FiniteChecks) (checks : CoarseChecks)
+    {k : ℕ} (hk : 6 ≤ k) : (k : ℝ) + 1 / 2 < minimumSide (k ^ 2 + k - 5) :=
+  Finite.minimumSide_half_integer (certificates bm small).smallBoards (coarse bm checks) hk
+
+example (bm : BrunnMinkowski) (checks : CoarseChecks) {k l : ℕ} (hk : 12 ≤ k) (hl : 12 ≤ l) :
+    packingNumber (k + 1 / 2) (l + 1 / 2) ≤ k * l + (k + l + 1) / 2 - 6 :=
+  Finite.rectangle_half_integer (coarse bm checks) hk hl
+
+example (bm : BrunnMinkowski) (checks : FineChecks) {k l : ℕ} (hk : 16 ≤ k) (hl : 16 ≤ l) :
+    packingNumber (k + 1 / 2) (l + 1 / 2) ≤ k * l + (k + l) / 2 - 6 :=
+  Finite.rectangle_fine (fine bm checks) hk hl
+
+example (bm : BrunnMinkowski) (checks : FineChecks) {k : ℕ} (hk : 16 ≤ k) :
+    (k : ℝ) + 1 / 2 + 1 / (84 * (k + 1 / 2 : ℝ)) < minimumSide (k ^ 2 + k - 5) :=
+  gain bm checks hk
+
+end PeriodicFields
 
 section GridThreshold
 
@@ -873,6 +989,88 @@ example {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
         a + (1 : ℝ) + b * (√2 / 2) + k ≤ L :=
   Goebel.staircase_obstruction ha hb lo hi exc
 
+namespace Goebel
+open Real Set Finset
+
+variable {i j b k : ℕ} {r : Fin b} {L : ℝ}
+
+example (C : Selection i j b k r L)
+    (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293)
+    (eq : L = i + (j : ℝ) + 2 + k + b * (√2 / 2)) (t : Fin b) :
+    (C.tiles t).angle = π / 4 ∧
+    ((C.tiles t).center.1 - C.corner.1 + ((C.tiles t).center.2 - C.corner.2)
+      - (i + (j : ℝ) + 2)) * (√2 / 2) = t.val + 1 / 2 :=
+  C.central_fixed h eq t
+
+example (C : Selection i j b k r L)
+    (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293)
+    (eq : L = i + (j : ℝ) + 2 + k + b * (√2 / 2)) :
+    (C.sw.row.Fixed ∧ C.sw.column.Fixed) ∧ (C.ne.row.Fixed ∧ C.ne.column.Fixed) :=
+  C.arms_fixed h eq
+
+example (a : ℕ) :
+    4 * ∑ i ∈ range a, (a - i) = 2 * a * (a + 1) :=
+  stairs a
+
+example (n k : ℕ) :
+    n ^ 2 + ∑ i ∈ range k, ((n + i + 1) + (n + i)) = (n+k) ^ 2 :=
+  layers n k
+
+example (k : ℕ) :
+    65 + ∑ i ∈ range k, ((8 + i + 1) + (8 + i)) = (8+k) ^ 2 + 1 :=
+  layers_65 k
+
+example (a b : ℝ) :
+    Continuous eightSide ∧ Continuous (movingTile a b) :=
+  continuous_motion a b
+
+example :
+    eightSide 0 = 2 + √2 ∧ eightSide (π / 4) = 3 ∧
+    StrictAntiOn eightSide (Icc 0 (π / 4)) ∧
+    ∀ t ∈ Icc (0 : ℝ) (π / 4), 0 ≤ sin t ∧ sin t ≤ cos t ∧ sin t ^ 2 + cos t ^ 2 = 1 :=
+  improvement
+
+end Goebel
+
+namespace StripMeasure.Contact
+open MeasureTheory
+
+example {a b ε : ℝ} (ha : 3 < a) (hb : 2 < b) (he : 0 < ε) :
+    ∃ t : ℝ, 0 < t ∧ t ≤ 1 / 50 ∧ t < 10 * (a - 3) ∧ t < b - 2 ∧ t < ε :=
+  small_parameter ha hb he
+
+example {t : ℝ} (ht : 0 < t) :
+    (∫ h in 0..t, width t h) = t * (1 + t ^ 2) / 2 :=
+  cap ht
+
+example {t A X Y : ℝ} (ht : 0 < t) (h : t ≤ 1 / 50)
+    (area : A ≤ ∫ z in 0..t, width t z) (hor : X ≤ 1 + t ^ 2) (vert : Y ≤ t) :
+    1 < score (∫ z in 0..t, width t z) (1 + t ^ 2) t true ∧
+    score A X Y false ≤ 242551 / 250000 ∧ score A X Y false < 1 :=
+  scores ht h area hor vert
+
+end StripMeasure.Contact
+
+namespace WastedSpace.Slicing
+open Real
+
+variable {n : ℕ} {L : ℝ}
+
+example (checks : Checks) (hl : 0 ≤ L) (P : Packing (Fin n) L L) :
+    √P.angularEnergy ≤ 17 * P.waste :=
+  angular checks hl P
+
+example (checks : Checks) (hl : 0 ≤ L) (P : Packing (Fin n) L L) :
+    √P.angularEnergy ≤ 20 * P.waste ∧
+    L * integerDistance L ≤ P.waste + 400 / √3 * P.waste ^ 2 :=
+  appendix checks hl P
+
+example (checks : Checks) {k : ℕ} (hk : 12750 ≤ k)
+    (P : Packing (Fin n) (k + 1 / 2 : ℝ) (k + 1 / 2 : ℝ)) : 25 / 4 ≤ P.waste :=
+  large_half checks hk P
+
+end WastedSpace.Slicing
+
 namespace CubePacking
 
 example (cover : Dichotomy.Covered) {k : ℕ} (hk : 2 ≤ k) :
@@ -940,6 +1138,31 @@ example : Seventeen.Normalized.Motion → Seventeen.Normalized.Cross →
     Seventeen.RoleGeometry → Seventeen.Propagation → minimumSide 17 = 3 :=
   minimumSide_seventeen_of_normalized
 
+example : PathChecks Near → PathChecks (fun R => ¬Near R) → AssignmentChecks →
+    Propagation → minimumSide 17 = 3 := minimumSide_seventeen_of_checks
+
+example : Sixteen.OwnershipChecks → PathChecks Near → PathChecks (fun R => ¬Near R) →
+    AssignmentChecks → Sixteen.OwnerReduction := Sixteen.OwnershipChecks.reduction
+
+section
+open Sixteen
+variable (flat : PathChecks Near) (tilted : PathChecks (fun R => ¬Near R))
+  (a : AssignmentChecks) (owners : OwnershipChecks) (board : BoardChecks) (rows : RowChecks)
+
+example : FaceTests ∧ AssignmentRules := board.reduction owners flat tilted a
+example : LocalTests := rows.localTests
+example : minimumSide 16 = 3 := minimumSide_sixteen_of_checks flat tilted a owners board rows
+example {n : ℕ} (lo : 16 ≤ n) (hi : n ≤ 27) : minimumSide n = 3 :=
+  minimumSide_eq_three_of_sixteen_le_of_checks flat tilted a owners board rows lo hi
+example : 11 ≤ cStar 3 := eleven_le_cStar_three_of_checks flat tilted a owners board rows
+end
+
+example {q : Sixteen.Tiles} (P : Sixteen.Position q) (h : (Sixteen.misses q).card = 6)
+    (motion : MotionTest) : ∃ (S : Sixteen.SixMiss q) (D : S.Directions), D.NoFull := by
+  obtain ⟨S⟩ := P.six h
+  obtain ⟨D⟩ := S.directions P
+  exact ⟨S, D, D.no_full P motion⟩
+
 end
 
 section
@@ -957,6 +1180,23 @@ end
 
 section
 open SquareSections
+
+example (h : LocalChecks) : OneCubeBound := h.oneCube
+
+example (h : LocalChecks) {L : ℝ} (P : Packing (Fin 114) L) (hx : 0 ≤ L) (h5 : L < 5) :
+    ∃ z, 20 ≤ (P.squareTiles z).card ∧ Regular P z := twenty_on_one_plane h.oneCube P hx h5
+
+example (h : LocalChecks) : minimumSide 117 = 5 :=
+  side_five_from_117 h.oneCube le_rfl (by decide)
+
+example (h : LocalChecks) (planar : SquarePacking.minimumSide 21 = 5) :
+    4.98595 < minimumSide 114 ∧ minimumSide 115 = 5 ∧ minimumSide 116 = 5 :=
+  ⟨(lower_114 h.oneCube planar).1.trans_le (lower_114 h.oneCube planar).2,
+    side_five_from_115 h.oneCube planar le_rfl (by decide),
+    side_five_from_115 h.oneCube planar (by decide) (by decide)⟩
+
+example (h : LocalChecks) (candidate : SquarePacking.minimumSide 20 = 5) :
+    minimumSide 114 = 5 := side_five_from_114 h.oneCube candidate le_rfl (by decide)
 
 example (cover : OneCubeBound) (q : UnitCube)
     (slab : ∀ p ∈ q.closedTile, p 2 ∈ Set.Icc 0 5) :
@@ -1121,6 +1361,12 @@ example {m : ℕ} {L : ℝ} (hm : 2 ≤ m) (hl : (m : ℝ) + 2 * Real.sqrt 2 / 3
 example (cover : CubePacking.Seventeen.Orientation.Cover) : fractionalNumber 3 3 ≤ 18 :=
   fractionalNumber_three_le_eighteen cover
 
+example (d : ℕ) : Monotone (fractionalNumber d) := fractionalNumber_mono d
+
+example {d : ℕ} {L : ℝ} (big : Real.sqrt d < L) :
+    Tendsto (fractionalNumber d) (𝓝[<] L) (𝓝 (fractionalNumber d L)) :=
+  tendsto_fractionalNumber_left big
+
 open scoped NNReal in
 example {d : ℕ} {L : ℝ} {ι : Type*} [Fintype ι] (w : ι → ℝ≥0)
     (q : ℕ → ι → HypercubePacking.UnitCube d)
@@ -1131,20 +1377,24 @@ example {d : ℕ} {L : ℝ} {ι : Type*} [Fintype ι] (w : ι → ℝ≥0)
     (∑ i, (w i : ℝ≥0∞)) / C ≤ fractionalNumber d L :=
   fractionalNumber_lower_of_limsup w q inside hC overlap
 
-example (geometry : SideThree.OrbitGeometry .onePrism) :
-    (225 / 13 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_one_prism geometry
+example (m : SideThree.Construction) : SideThree.OrbitGeometry m := SideThree.orbitGeometry m
 
-example (geometry : SideThree.OrbitGeometry .onePrism)
-    {μ : MeasureTheory.Measure (HypercubePacking.Point 3)} (cover : IsFractionalCover 3 μ) :
-    17 < μ Set.univ := SideThree.mass_gt_seventeen geometry cover
+example : (225 / 13 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_one_prism
 
-example (geometry : SideThree.OrbitGeometry .twoPrisms) :
-    (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_two_prisms geometry
+example {μ : MeasureTheory.Measure (HypercubePacking.Point 3)} (cover : IsFractionalCover 3 μ) :
+    17 < μ Set.univ := SideThree.mass_gt_seventeen cover
 
-example (geometry : SideThree.OrbitGeometry .twoPrisms)
-    (orientation : CubePacking.Seventeen.Orientation.Cover) :
+example : (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 := SideThree.lower_two_prisms
+
+example : Tendsto (fractionalNumber 3) (𝓝[<] (3 : ℝ)) (𝓝 (fractionalNumber 3 3)) :=
+  SideThree.tendsto_fractionalNumber_three_left
+
+example : ∀ᶠ L : ℝ in 𝓝[<] (3 : ℝ), 17 < fractionalNumber 3 L :=
+  SideThree.eventually_gt_seventeen
+
+example (orientation : CubePacking.Seventeen.Orientation.Cover) :
     (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 ∧ fractionalNumber 3 3 ≤ 18 :=
-  fractionalNumber_three_interval geometry orientation
+  fractionalNumber_three_interval orientation
 
 namespace SideThree.Twenty
 
@@ -1159,6 +1409,16 @@ example (centres : CenterReduction) (cover : ∀ r, RegionCovered r) : closedNum
 
 example (layout : LayoutReduction) (centres : CenterReduction) (cover : ∀ r, RegionCovered r) :
     closedNumber 3 3 = 20 := closedNumber_eq_twenty layout centres cover
+
+variable (slabs : SlabChecks) (labels : LabelChecks) (centres : CenterChecks)
+  (widths : WidthChecks) (trees : ∀ r, RotationChecks r)
+
+example : LayoutReduction := layoutReduction slabs labels
+example : CenterReduction := centres.reduction widths
+example (r) : RegionCovered r := (trees r).covered
+example : closedNumber 3 3 = 20 := closedNumber_of_checks slabs labels centres widths trees
+example : IsLeast {n : ℕ | ∃ S : Finset (HypercubePacking.Point 3),
+    AxialCover S ∧ S.card = n} 20 := axial_minimum slabs labels centres widths trees
 
 end SideThree.Twenty
 
@@ -1231,6 +1491,24 @@ example {P : PeriodicCover 2}
     (hit : ∀ q : HypercubePacking.UnitCube 2, ∃ p ∈ marked P, p ∈ q.openTile) :
     2 / √3 < P.cost :=
   strict_cost_of_interior hit
+
+namespace Disk
+open HypercubePacking
+
+example {X : Set Plane} (loc : LocallyFinite X) (hit : Pierces X)
+    {c : ℝ} (hc : c < 2 / √3) : ∀ᶠ R in atTop, c < ratio X R :=
+  eventually_lower loc hit hc
+
+example : LocallyFinite (lattice 1) ∧ Pierces (lattice 1) ∧
+    Tendsto (ratio (lattice 1)) atTop (𝓝 (2 / √3)) :=
+  closed_lattice
+
+example : LocallyFinite (union scale) ∧
+    (∀ q : UnitCube 2, ∃ x ∈ union scale, x ∈ q.openTile) ∧
+    Tendsto (ratio (union scale)) atTop (𝓝 (2 / √3)) :=
+  interior_annuli
+
+end Disk
 
 end Planar
 

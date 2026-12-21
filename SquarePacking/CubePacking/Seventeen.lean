@@ -3,7 +3,8 @@ module
 public import SquarePacking.CubePacking.SideThree.Bounds
 public import SquarePacking.CubePacking.Seventeen.Five
 public import SquarePacking.CubePacking.SideThree.Patch
-public import SquarePacking.CubePacking.Seventeen.Cross
+public import SquarePacking.CubePacking.Seventeen.Paths
+public import SquarePacking.CubePacking.Seventeen.Vertices
 
 /-! # Seventeen unit cubes
 
@@ -53,5 +54,13 @@ theorem minimumSide_seventeen_of_normalized (motion : Normalized.Motion)
     minimumSide 17 = 3 :=
   minimumSide_seventeen_of_geometry (Normalized.motion_of_normalized motion)
     ⟨roles, propagation, Normalized.cross_of_normalized cross⟩
+
+/-- Splitting off the near-horizontal cases also gives the shorter cross
+extension used for sixteen. Only six vertices are needed per directed edge. -/
+theorem minimumSide_seventeen_of_checks (flat : PathChecks Near)
+    (tilted : PathChecks (fun R => ¬Near R)) (assign : AssignmentChecks)
+    (propagation : Propagation) : minimumSide 17 = 3 :=
+  minimumSide_seventeen_of_normalized (paths_motion flat tilted) (paths_cross flat tilted)
+    assign.roles propagation
 
 end SquarePacking.CubePacking

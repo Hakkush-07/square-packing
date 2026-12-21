@@ -11,7 +11,7 @@ Write $\tau_d(L)$, $\tau_d^\circ(L)$ and $\tau_d^\ast(L)$ for the [closed, inter
 | [Every dimension](#density-in-large-boxes) | Both ordinary counts divided by $L^d$ tend to $\rho_d$, the infimum of periodic densities. $\tau_d^\ast(L)/L^d$ tends to one. | Lean |
 | [Plane](#piercing-unit-squares-in-the-plane) | $\rho_2=2/\sqrt3$ for arbitrary orientations, under both boundary conventions | Lean |
 | [Periodic equality](#the-periodic-equality-case) | For closed hits the unit triangular lattice is the only periodic minimizer up to isometry. For interior hits every periodic cover has strictly larger density. | Lean |
-| [Density in disks](#density-in-disks) | The minimum is $2/\sqrt3$ for either convention. For interior hits a nonperiodic set attains it. | [Paper, Corollary 5](../papers/on-the-optimal-piercing-density-of-unit-squares.pdf#page=10) |
+| [Density in disks](#density-in-disks) | The minimum is $2/\sqrt3$ for either convention. For interior hits a nonperiodic set attains it. | [Lean proof](../SquarePacking/Piercing/Planar/Disk/Annuli.lean) · [Corollary 5](../papers/on-the-optimal-piercing-density-of-unit-squares.pdf#page=10) |
 | [Dimension growth](#strict-increase-with-dimension) | $\rho_1=1<\rho_2\le\rho_3\le\cdots$ | Lean. Strict increase at every further step is a draft claim. |
 | [Cubes in space](#the-lower-bound-in-space) | $1.20113<\rho_3\le42\sqrt3/(85-14\sqrt{10})\approx1.78614$ | Drafts. The lower bound uses geometric arguments and numerical checks. |
 | [Single lattices in space](#seven-points-per-period) | The proposed minimum is 2, larger than the density of a seven-point periodic construction. | Draft |
@@ -93,7 +93,7 @@ To see the count, orient each edge and assign it a real flow, with equal incomin
 Lean proves the [sharp triangle inequality](../SquarePacking/Piercing/Planar/Triangle.lean#L103), including its [numerical endpoint estimates](../SquarePacking/Piercing/Planar/Triangle/Endpoints.lean), with equality precisely for the unit equilateral triangle.
 
 ```math
-\operatorname{area}(T)+S(T)+P(T)\ge 1-\frac{\sqrt3}{4}.
+\mathrm{area}(T)+S(T)+P(T)\ge 1-\frac{\sqrt3}{4}.
 ```
 
 Summing the local inequality gives $2N(1-\sqrt3/4)\le V+2(N-V)=2N-V$, hence $N/V\ge2/\sqrt3$. The lattice construction attains the bound.
@@ -108,9 +108,11 @@ Equality forces [every face to be unit equilateral](../SquarePacking/Piercing/Pl
 
 ### Density in disks
 
-What if we drop periodicity and count marks in a disk of radius $r$, divided by $\pi r^2$? Averaging the finite lower bound over all centres of a square of side $L$ inside the disk shows that the lower limit is at least $2/\sqrt3$. Take $r\to\infty$ first, then $L\to\infty$.
+What if we drop periodicity and count marks in a disk of radius $r$, divided by $\pi r^2$? [Averaging the finite lower bound](../SquarePacking/Piercing/Planar/Disk/Lower.lean) over all centres of a square of side $L$ inside the disk shows that the lower limit is at least $2/\sqrt3$. Take $r\to\infty$ first, then $L\to\infty$.
 
-For interior hits, shrinking the lattice spacing to $\lambda<1$ gives a periodic set of density $2/(\sqrt3\,\lambda^2)$. We can approach the bound this way. To **attain** it, use triangular lattices in successive annuli with spacings tending to one from below. Overlap the annuli by enough to keep every square in the annulus assigned to its centre. The extra marks near the joins have density zero. [Corollary 5](../papers/on-the-optimal-piercing-density-of-unit-squares.pdf#page=10) gives the argument. These deductions are in the paper only.
+For interior hits, shrinking the lattice spacing to $\lambda<1$ gives a periodic set of density $`2/(\sqrt3\,\lambda^2)`$. We can approach the bound this way. To **attain** it, use triangular lattices in successive annuli with spacings tending to one from below. Overlap the annuli by enough to keep every square in the annulus assigned to its centre. The extra marks near the joins have density zero. [Corollary 5](../papers/on-the-optimal-piercing-density-of-unit-squares.pdf#page=10) gives the argument.
+
+The [Lean proof](../SquarePacking/Piercing/Planar/Disk/Annuli.lean) gives convergence for the unit triangular lattice with closed hits and for a single nonperiodic set with interior hits. In the latter construction annulus $j$ uses spacing $(j+1)/(j+2)$ between radii $j^2-1$ and $(j+1)^2+1$. Counting [fundamental cells](../SquarePacking/Piercing/Planar/Disk/Cells.lean) controls the boundary error with every lattice based at the origin.
 
 ### Why the density exceeds one
 
@@ -184,7 +186,7 @@ Tile the horizontal plane by equilateral triangles of side $a$. Set
 h=\frac{2\sqrt{10}-1}{6},\qquad u=h-\frac12,\qquad a^2=12(1-h^2).
 ```
 
-Mark the triangle centres at height zero, the vertices at both heights $\pm u$ and the edge midpoints at height $h$. Repeat vertically with period $2h$. A horizontal period contains two triangle centres, one vertex and three edge midpoints, counted modulo translations. Thus a spatial period has **seven marks** in volume $\sqrt3\,a^2h$. If the construction pierces all cubes, this gives the proposed density $D_\ast$ and hence $\tau_3^\circ(L)\le\lfloor D_\ast L^3\rfloor$ by the finite comparison above.
+Mark the triangle centres at height zero, the vertices at both heights $\pm u$ and the edge midpoints at height $h$. Repeat vertically with period $2h$. A horizontal period contains two triangle centres, one vertex and three edge midpoints, counted modulo translations. Thus a spatial period has **seven marks** in volume $`\sqrt3\,a^2h`$. If the construction pierces all cubes, this gives the proposed density $D_\ast$ and hence $\tau_3^\circ(L)\le\lfloor D_\ast L^3\rfloor$ by the finite comparison above.
 
 The draft divides each base triangle into six right triangles by its medians. Five tetrahedra of marked vertices cover the prism over one such triangle between heights zero and $h$. Their edge lengths are at most one. Reflection and translation give the full cover.
 

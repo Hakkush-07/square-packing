@@ -5,7 +5,10 @@ import subprocess
 import sys
 
 from enum3 import F, G, J, M, V, X, around, mean, opts, vtx
-p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+import points
+
+p0 = None
+
 @lru_cache(None)
 def run(inc,A):
  print(30,len(A),*[v for p in inc+A for v in p],file=p0.stdin,flush=True)
@@ -62,7 +65,7 @@ def ck(c):
  L=list(range(len(P)))+([-1]if b else [])
  for kind in [0,1,2]:
     for i in L:
-        if run(*approx(c,i,kind))[0]:return ('double'if i==-1 else 'pair')+str(kind)
+        if run(*points.initial(c,i,approx(c,i,kind)))[0]:return ('double'if i==-1 else 'pair')+str(kind)
  return "ok"
 
 def trans(f):
@@ -160,34 +163,37 @@ def require(cond):
  if not cond:raise RuntimeError("An exclusion could not be reproduced")
 def switch(path):
  global p0
- p0.stdin.close()
- require(p0.wait()==0)
+ if p0 is not None:
+    p0.stdin.close()
+    require(p0.wait()==0)
  run.cache_clear()
  p0=subprocess.Popen([path],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 common=[]
-for key,L in opts():
- if not key[1] or not key[2]:continue
- rows=[c for c in L if c[-1]==1]
- summary=Counter()
- for c in rows:
-    r=ck(c)
-    summary[r]+=1
-    if r=='ok':common.append((key,c))
- print("Initial",key,len(rows),dict(summary),flush=True)
-require(len(common)==32)
-with open("rows.txt") as fp:
-    require(fp.read().splitlines()==[f"{idx} {key} {c}" for idx,(key,c) in enumerate(common)])
-for n,(key,c) in enumerate(common):print(n,key,c,flush=True)
-def verify(row,fn):
- for i in row:
-    ret=run(*fn(i))
-    print(fn.__name__,i,ret,flush=True)
-    require(ret[0])
-verify([20,23,26,28,31],explore)
-switch(sys.argv[2])
-verify([6,19,21,24,25,27,29],reduced)
-switch(sys.argv[3])
-verify([22,30],central)
-p0.stdin.close()
-require(p0.wait()==0)
-print('PASS')
+if __name__=="__main__":
+ switch(sys.argv[1] if len(sys.argv)>1 else './pairtest')
+ for key,L in opts():
+  if not key[1] or not key[2]:continue
+  rows=[c for c in L if c[-1]==1]
+  summary=Counter()
+  for c in rows:
+     r=ck(c)
+     summary[r]+=1
+     if r=='ok':common.append((key,c))
+  print("Initial",key,len(rows),dict(summary),flush=True)
+ require(len(common)==32)
+ with open("rows.txt") as fp:
+     require(fp.read().splitlines()==[f"{idx} {key} {c}" for idx,(key,c) in enumerate(common)])
+ for n,(key,c) in enumerate(common):print(n,key,c,flush=True)
+ def verify(row,fn):
+  for i in row:
+     ret=run(*points.later(i,fn.__name__,fn(i)))
+     print(fn.__name__,i,ret,flush=True)
+     require(ret[0])
+ verify([20,23,26,28,31],explore)
+ switch(sys.argv[2])
+ verify([6,19,21,24,25,27,29],reduced)
+ switch(sys.argv[3])
+ verify([22,30],central)
+ p0.stdin.close()
+ require(p0.wait()==0)
+ print('PASS')

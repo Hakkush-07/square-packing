@@ -39,7 +39,7 @@ def HasTiltPopulations {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L) (Z : ℝ) :
 
 namespace TiltScales
 
-private def copies {m : ℕ} (f : Fin m → UnitSquare) (θ : ℝ) : ℝ :=
+def copies {m : ℕ} (f : Fin m → UnitSquare) (θ : ℝ) : ℝ :=
   ∑ i, if (f i).angle = θ then (1 : ℝ) else 0
 
 private theorem copies_trim {m n : ℕ} (f : Fin m → UnitSquare) (le : n ≤ m) (θ : ℝ) :
@@ -55,7 +55,7 @@ private theorem copies_trim {m n : ℕ} (f : Fin m → UnitSquare) (le : n ≤ m
   linarith only [a]
 
 /-- Trim to n tiles, charging the entire surplus against each lower bound. -/
-private theorem trim {L : ℝ} {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} {n : ℕ}
+theorem trim {L : ℝ} {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} {n : ℕ}
     (s : Supplies A (box L L) b p) (hl : 0 ≤ L) (hn : (n : ℝ) ≤ b) :
     ∃ P : Packing (Fin n) L L, (∀ i, (P.tile i).angle ∈ A) ∧
       ∀ θ, p θ - (L ^ 2 - n) ≤ copies P.tile θ := by

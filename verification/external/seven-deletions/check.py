@@ -76,6 +76,76 @@ def field(n):
     return r, edge, target, (mass+G-1)//G, ordinary, cuts
 
 
+def segments(n):
+    """Generate Lines.seg in length ticks, with density per physical unit.
+
+    The index in this stream is the tag. Knots are (m,A_m,B_m) in ticks.
+    Transposed tags read directions in the transposed frame.
+    """
+    head, *rows = numbers(DATA / f"{n}.txt")
+    k, r = head[:2]
+    if k <= 10:
+        grid = rows.pop(0)
+    else:
+        grid = [i*(G//r) for i in range(k*r+1)]
+    c, edge = len(grid)//2, grid[-1]
+    data = [(grid[i], (), weights) for i, weights in enumerate(rows[:c], 1)]
+    if k in (10,11,12):
+        rays = rows[c][1:]
+        for i,*values in rows[c+2:]:
+            shifts = tuple((m,values[2*j],values[2*j+1]) for j,m in enumerate(rays))
+            data.append((grid[i],shifts,values[2*len(rays):]))
+    if k == 13:
+        for i,(shift,*weights) in enumerate(rows[c+1:]):
+            data.append(((1+i//4)*G,((1,shift,shift),),weights))
+    for y,shifts,weights in data:
+        for sign in (1,-1):
+            if sign < 0 and not shifts and 2*y == edge:
+                continue
+            h = y if sign > 0 else edge-y
+            knots = tuple((m,sign*a,sign*b) for m,a,b in shifts)
+            for j,weight in enumerate(weights+weights[::-1]):
+                if weight:
+                    for vertical in (False,True):
+                        yield grid[j],grid[j+1],h,vertical,weight*(1 if k <= 10 else r),knots
+    if n in (42,57,74,137,162):
+        for x,y,w in numbers(DATA / f"{n}.pts"):
+            for a,b in ((x,y),(y,x)):
+                for u in (a,edge-a):
+                    for v in (b,edge-b):
+                        yield u-1,u+1,v,False,w*H,()
+
+
+def check_segments():
+    count = 0
+    for n in COUNTS:
+        _, edge, _, base, _, cuts = field(n)
+        # The five positive bands are closed, with zero used only as a
+        # limit. The shorter nonuniform cut is chosen before subdivision.
+        width = min(b-a for a,b in zip(cuts,cuts[1:]))
+        step = G//(32 if n <= 93 else 64)
+        if n <= 93:
+            while step >= width:
+                step //= 2
+        # At tilt t the two end strips can each take up to t/2.
+        # For 189, cross.cpp uses 1/64 and verify.cpp uses 1/32.
+        for first in ((step, G//32) if n == 189 else (step,)):
+            assert 0 < first < G//8 and first <= width
+        if n == 93:
+            assert step == G//128
+        mass = 0
+        for a,b,h,vertical,rho,shifts in segments(n):
+            assert a < b and rho > 0 and 0 <= h <= edge
+            if shifts:
+                assert shifts[0][1] == shifts[0][2]
+                assert all(G % m == 0 and G//m in (G,G//2,G//8) for m,_,_ in shifts)
+            mass += (b-a)*rho
+            count += 1
+        correction = int((BASE/"inputs.txt").read_text().splitlines()[COUNTS.index(n)].split()[5])
+        assert (mass+G-1)//G == base+correction
+    return count
+
+
 def deficits(log, header, size, bands, target):
     """One PAY amount is an upper bound for a whole center cell and tilt band."""
     assert log[:2] == header
@@ -213,7 +283,7 @@ def compensate(ordinary, amounts, log, header):
         (range(8), [((95, 127, 1), 0)]),
     ]
     remaining = {(key, g) for key in amounts if key not in marks for g in range(8)}
-    residual = 0
+    caps = []
     for symmetries, group in groups:
         for g in symmetries:
             boxes = []
@@ -222,9 +292,11 @@ def compensate(ordinary, amounts, log, header):
                 remaining.remove((key, q))
                 boxes.append(image(cell(key), q))
             assert all(max2(a, b) < G*G for a in boxes for b in boxes)
-            residual += max(amounts[key] for key, _ in group)
-    assert not remaining and residual == 2_607_456
-    return residual
+            caps.append(max(amounts[key] for key, _ in group))
+    assert not remaining
+    assert caps == [229420]*8 + [41102]*8 + [13604]*4 + [2406]*8 + [46202]*8
+    assert sum(caps) == 2_607_456
+    return sum(caps)
 
 
 def check(n, directory):

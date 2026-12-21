@@ -18,7 +18,7 @@ open Set
 namespace SquarePacking.WastedSpace.Staircase
 
 private theorem slope_exists {x h : ℝ} (hx : 4 ≤ x) (lo : x ^ 2 ≤ h) (hi : h ≤ x ^ 2 + 1) :
-    ∃ (n : ℕ) (t : ℝ), 0 < t ∧ 1 ≤ t*x ∧ t*x ≤ 4 ∧
+    ∃ (n : ℕ) (t : ℝ), 0 < t ∧ 5/4 ≤ t*x ∧ t*x ≤ 4 ∧
       h ^ 2 * (1 + t ^ 2) = (n + t) ^ 2 := by
   let n := ⌊h⌋₊ + 2
   have hp : 9 ≤ h := by nlinarith
@@ -29,9 +29,9 @@ private theorem slope_exists {x h : ℝ} (hx : 4 ≤ x) (lo : x ^ 2 ≤ h) (hi :
   have nh : (n : ℝ) ≤ h + 2 := by
     unfold n; push_cast; linarith [Nat.floor_le h0]
   let G (u : ℝ) := h ^ 2 * (x ^ 2 + u ^ 2) - (n * x + u) ^ 2
-  have left : G 1 ≤ 0 := by
-    have a : (h+1) * x ≤ n * x + 1 := by linarith [mul_le_mul_of_nonneg_right nl xp.le]
-    have high : h ≤ 2 * x ^ 2 := by nlinarith
+  have left : G (5 / 4) ≤ 0 := by
+    have a : (h+1) * x ≤ n * x + 5 / 4 := by linarith [mul_le_mul_of_nonneg_right nl xp.le]
+    have high : 25 * h ≤ 32 * x ^ 2 := by nlinarith
     unfold G
     linarith only [pow_le_pow_left₀ (by positivity) a 2, mul_le_mul_of_nonneg_left high h0,
       sq_nonneg x]
@@ -40,10 +40,11 @@ private theorem slope_exists {x h : ℝ} (hx : 4 ≤ x) (lo : x ^ 2 ≤ h) (hi :
     unfold G
     linarith only [pow_le_pow_left₀ (by positivity) a 2, mul_le_mul_of_nonneg_left lo h0,
       mul_le_mul_of_nonneg_right hp (sq_nonneg x), sq_nonneg x]
-  obtain ⟨u, hu, eq⟩ := intermediate_value_Icc (show (1 : ℝ) ≤ 4 by norm_num)
-    (show ContinuousOn G (Icc 1 4) by unfold G; fun_prop) (show (0 : ℝ) ∈ Icc (G 1) (G 4)
+  obtain ⟨u, hu, eq⟩ := intermediate_value_Icc (show (5 / 4 : ℝ) ≤ 4 by norm_num)
+    (show ContinuousOn G (Icc (5 / 4) 4) by unfold G; fun_prop)
+    (show (0 : ℝ) ∈ Icc (G (5 / 4)) (G 4)
       from ⟨left, right⟩)
-  have up : 0 < u := zero_lt_one.trans_le hu.1
+  have up : 0 < u := by linarith [hu.1]
   refine ⟨n, u/x, by positivity, ?_, ?_, ?_⟩
   · rw [div_mul_cancel₀ _ xp.ne']; exact hu.1
   · rw [div_mul_cancel₀ _ xp.ne']; exact hu.2
@@ -97,13 +98,19 @@ theorem frame_of_slope {t h : ℝ} {n : ℕ} (ht : 0 < t) (sm : t ≤ 1 / 100000
 
 /-- An actual frame satisfying the exact stack identity and a two-sided
 bound on the small slope. -/
-theorem exists_frame {x h : ℝ} (hx : 4000000 ≤ x) (lo : x ^ 2 ≤ h) (hi : h ≤ x ^ 2 + 1) :
-    ∃ (f : Frame) (n : ℕ), h * f.D = n + f.t ∧ 1 ≤ f.t * x ∧ f.t * x ≤ 4 ∧
+theorem exists_frame_strong {x h : ℝ} (hx : 4000000 ≤ x) (lo : x ^ 2 ≤ h) (hi : h ≤ x ^ 2 + 1) :
+    ∃ (f : Frame) (n : ℕ), h * f.D = n + f.t ∧ 5 / 4 ≤ f.t * x ∧ f.t * x ≤ 4 ∧
       f.β = -Real.arctan f.t ∧ f.γ = Real.arccos (1 - f.t) := by
   obtain ⟨n,t,ht,l,u,eq⟩ := slope_exists (by linarith : 4 ≤ x) lo hi
   have sm : t ≤ 1 / 1000000 := by linarith [mul_le_mul_of_nonneg_left hx ht.le]
   obtain ⟨f,ft,height,angles⟩ := principal_frame_of_slope ht sm ((sq_nonneg x).trans lo) eq
   exact ⟨f,n,height,by rwa [ft],by rwa [ft],angles⟩
+
+theorem exists_frame {x h : ℝ} (hx : 4000000 ≤ x) (lo : x ^ 2 ≤ h) (hi : h ≤ x ^ 2 + 1) :
+    ∃ (f : Frame) (n : ℕ), h * f.D = n + f.t ∧ 1 ≤ f.t * x ∧ f.t * x ≤ 4 ∧
+      f.β = -Real.arctan f.t ∧ f.γ = Real.arccos (1 - f.t) := by
+  obtain ⟨f,n,e,lo,rest⟩ := exists_frame_strong hx lo hi
+  exact ⟨f,n,e,by linarith,rest⟩
 
 /-- The core side is integral, so the leftover height can be prescribed
 to within one unit even when the container side is real. -/

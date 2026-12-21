@@ -11,10 +11,17 @@ namespace SquarePacking.CubePacking.Sixteen
 
 open Seventeen (View Vertex Face)
 
+/-- A signed face on which the centre coordinate has maximal magnitude. -/
+def principal (s : View) (f : Face) (t : UnitCube) : Prop :=
+  let g := Seventeen.faceAt s f
+  let x := t.center (Fin.ofNat 3 (g.val / 2)) - 3 / 2
+  ∀ i, |t.center i - 3 / 2| ≤ if g.val % 2 = 1 then x else -x
+
 /-- Relate the checkers' bit masks to a single configuration of actual tiles.
 Ordinary corners belong to tiles missing every midpoint. Each arrow owns its
 shifted mark and both edge rectangles. A grouped edge owns a shifted triple. -/
 structure Realizes {q : Tiles} (o : Owners q) (r : Row) : Prop where
+  common : o.face 1 = o.mid 7
   ordinary : ∀ v : Vertex, r.available.testBit v.val = false →
     ∃ t, (∀ e, o.mid e ≠ t) ∧ Seventeen.patch (Seventeen.cornerAt o.view v) ⊆ (q t).closedTile
   central : (List.range 8).countP r.available.testBit = 4 →
@@ -26,6 +33,11 @@ structure Realizes {q : Tiles} (o : Owners q) (r : Row) : Prop where
         (q (o.mid e)).closedTile ∧ Seventeen.wings o.view (edgeLabel e) (q (o.mid e))
   group : ∀ (e : Fin 12) (v : Vertex), r.groups.testBit (8 * e.val + v.val) = true →
     Seventeen.tripleAt (q (o.mid e)) (Seventeen.cornerAt o.view v)
+  principalDouble : principal o.view 1 (q (o.mid 7))
+  arrowSingle : ∀ e : Fin 12, r.arrows.testBit e.val = true →
+    ¬Seventeen.fullEnd o.view (edgeLabel e) (q (o.mid e))
+  principalFace : ∀ (e : Fin 12) (f : Face), r.faces.testBit (6 * e.val + f.val) = true →
+    principal o.view f (q (o.mid e)) ∧ ¬Seventeen.fullEnd o.view (edgeLabel e) (q (o.mid e))
   faceOwners : ∀ (e : Fin 12) (f : Face), e ≠ 7 → e ≠ 10 →
     (o.mid e = o.face f ↔ r.faces.testBit (6 * e.val + f.val) = true ∨
       r.pairs.testBit (6 * e.val + f.val) = true)

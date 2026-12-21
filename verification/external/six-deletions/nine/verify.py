@@ -1,5 +1,6 @@
 """Replay the side-nine certificate or export its integer budgets."""
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import os
@@ -43,6 +44,26 @@ def expand(values):
                 yield out
 
 
+def check_orbit(orbit):
+    """Check both generators on the actual multiset used by cross.cpp.
+
+    Each piece runs between consecutive entries of this 24-ray cycle.
+    A reflection reverses the cycle. The negated half includes the seams
+    A(1) = B(-1) and B(1) = -A(-1).
+    """
+    rays = NORMALS + [(-x, -y) for x, y in NORMALS]
+    original = Counter(map(tuple, orbit))
+    for reflect in (True, False):
+        perm = [rays.index((-x, y) if reflect else (y, x)) for x, y in rays]
+        assert all(perm[i-1] == (j + 1) % 24 for i, j in enumerate(perm))
+        moved = Counter()
+        for tag in orbit:
+            full = tag + [-x for x in tag]
+            moved[tuple(full[j] + (9*G*x//20 if reflect else 0)
+                        for (x, _), j in zip(NORMALS, perm[:12], strict=True))] += 1
+        assert moved == original
+
+
 def account(images=None):
     lines = load("lines.txt")
     assert len(lines) == 181 and lines == lines[::-1]
@@ -54,7 +75,10 @@ def account(images=None):
     selector_cost = 0
     for weight, *values in seeds:
         assert len(values) == 12 and 0 < weight <= G
-        for image in expand(values):
+        orbit = list(expand(values))
+        if images is not None:
+            check_orbit(orbit)
+        for image in orbit:
             assert max(map(abs, image)) <= 22 * G
             selector_cost += weight
             if images is not None:

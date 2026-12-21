@@ -5,6 +5,7 @@ public import SquarePacking.WastedSpace.TiltScales.FourOrientations
 public import SquarePacking.WastedSpace.TiltScales.Near
 public import SquarePacking.WastedSpace.TiltScales.Matching
 public import SquarePacking.WastedSpace.TiltScales.TailSharpness
+public import SquarePacking.WastedSpace.TiltScales.SimultaneousTails
 public import SquarePacking.WastedSpace.TwoOrientationLower
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -13,7 +14,8 @@ import Mathlib.Tactic.Ring
 
 The imported modules count tiles in disjoint inclination intervals,
 both away from integers and in packings beating an integer grid.
-The constructions prescribe the populations and attain the upper tail.
+The constructions prescribe the populations. The simultaneous tail
+results give the exact number of orientations for any finite target list.
 -/
 
 @[expose] public section

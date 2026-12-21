@@ -1,6 +1,6 @@
 # Assigning an edge to a corner or a face
 
-[RoleGeometry.assign](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L17) is a **geometric hypothesis** of the seventeen-cube theorem. The six programs below check parts of a proposed proof. The passage from an arbitrary closed cube to their inputs, and from their exclusions to the Lean conclusion, still needs mathematical review.
+[Lean](../../../SquarePacking/CubePacking/Seventeen/Vertices.lean) derives [RoleGeometry.assign](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L17) from the face alternative, shifted mark, corner probes and six rectangle vertices. The [centre](centres.py), [corner](corners.py) and [point-list](incidence.py) checks accompany the six searches below. The local numerical exclusions are external inputs.
 
 ## What the witness must contain
 
@@ -13,7 +13,7 @@ W_x^\pm=(.5,.6,\pm.6),\qquad W_y^\pm=(.6,.5,\pm.6),\qquad W_z^\pm=(.6,.6,\pm.5).
 All decimals are exact. Write $(x,y,z)$ for the tile centre. The [role definitions](../../../SquarePacking/CubePacking/Seventeen/Owners.lean#L17) require one of these witnesses.
 
 * **Face.** After possibly exchanging $x,y$, the only face centre is $F_x=(.5,0,0)$. The tile must meet at least one [segment](../../../SquarePacking/CubePacking/Seventeen/EdgeSegments.lean#L21) of the form $(.5,t,\pm.5)$ with $|t|\le.175$ or $(.6,t,\pm.5)$ with $|t|\le.186$. Reversing the edge exchanges its ends and preserves this union.
-* **Corner.** Reflect $z$ to choose $W_z^+$ in the tile. Require $|z|\le.5$ and both rectangles obtained by extending the edge segment $(.5,.5,t)$, $|t|\le.2$, outwards by $.1$ along each transverse axis separately. The six vertices include both required fifths. Either $x,y\ge.4$, or disjointness from the opposite patch must force **all four** points $(.5+r,.5,.5),(.5,.5+r,.5)$ for $r=.02,.08$. The square $[.5,.775]^2\times\{-.5\}$ is part of that patch.
+* **Corner.** Reflect $z$ to choose $W_z^+$ in the tile. Require $|z|\le.5$ and both rectangles obtained by extending the edge segment $(.5,.5,t)$, $|t|\le.2$, outwards by $.1$ along each transverse axis separately. The six vertices include both required fifths. Either $x,y\ge.4$, or disjointness from the opposite patch must force **all four** points $(.5+r,.5,.5),(.5,.5+r,.5)$ for $r=.02,.08$. The square $[.5,.775]^2\times\lbrace -.5\rbrace$ is part of that patch.
 
 The [case split in Lean](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L141) already handles complete triples, multiple face centres and no shifted mark. The hypothesis allows arbitrarily many additional shifted marks. The smaller [one-light-mark result](../../../SquarePacking/CubePacking/Seventeen/EdgeSegments.lean#L68) alone cannot supply these rectangles.
 
@@ -75,7 +75,7 @@ Mixed also refines $C=R(.5-a)$ twice. If the same face with outward $n_x=-B<-.9$
 
 where $p^2+q^2=U^2+V^2=c^2+s^2=1$ and $e=\pm1$. The horizontal rows in column order unused, upper, lower are $(-esq,ecqU-pV,ecqV+pU)$ and $(esp,-ecpU-qV,-ecpV+qU)$. Let $M$ denote the left side and $C$ the bracket.
 
-* For nonpositive $p,q$, bound the right side by $\sqrt{.0698}+.05\sqrt2 c$ and $M$ below by $\min(.5,1/\sqrt2-.4s)$, splitting at $c=.6$. For nonnegative $p,q$, the margin bound suffices unless $C>0$. In that case use $C\le\sqrt2 c(U+V-p-q)$ and the weighted row norm bound $p\|R_1\|_1+q\|R_2\|_1\ge U+V+2spq$. Check the resulting inequality by splitting at $pq=.8UV$ and using $U+V-p-q\ge2(\sqrt2-1)UV-pq$.
-* For opposite signs take $p=-P,q=Q$ with $P,Q\ge0$, $h=\min(U,V)$ and $r=\max(U,V)$. Use $C\le Pr^2-Qh^2+c|P-Q|rh$ and $\|R_2\|_1\ge sP+Qr+\min(cPh+|cPr-Qh|,cP(r-h)+Qh)$. The code bounds twice the difference at scale $10^7$. It skips $P,h\le.004$. There the proposed bound is $(1-1.6s-.2c)h+(s-.46)P+|h-cP|-4(h^2+P^2)$. The separate line check treats $h=cP$, giving a lower bound $.02(h+P)$ for the piecewise linear part together with the two axis checks.
+* For nonpositive $p,q$, bound the right side by $\sqrt{.0698}+.05\sqrt2 c$ and $M$ below by $\min(.5,1/\sqrt2-.4s)$, splitting at $c=.6$. For nonnegative $p,q$, the margin bound suffices unless $C>0$. In that case use $C\le\sqrt2 c(U+V-p-q)$ and the weighted row norm bound $p\lVert R_1\rVert_1+q\lVert R_2\rVert_1\ge U+V+2spq$. Check the resulting inequality by splitting at $pq=.8UV$ and using $U+V-p-q\ge2(\sqrt2-1)UV-pq$.
+* For opposite signs take $p=-P,q=Q$ with $P,Q\ge0$, $h=\min(U,V)$ and $r=\max(U,V)$. Use $C\le Pr^2-Qh^2+c|P-Q|rh$ and $\lVert R_2\rVert_1\ge sP+Qr+\min(cPh+|cPr-Qh|,cP(r-h)+Qh)$. The code bounds twice the difference at scale $10^7$. It skips $P,h\le.004$. There the proposed bound is $(1-1.6s-.2c)h+(s-.46)P+|h-cP|-4(h^2+P^2)$. The separate line check treats $h=cP$, giving a lower bound $.02(h+P)$ for the piecewise linear part together with the two axis checks.
 
-The derivation of the bounds above, coverage of the analytic exceptions and the return to every signed Lean view remain review obligations. No program constructs a Lean witness for the full disjunction.
+[The sign checks](corners.py) handle the omitted ranges with rational bounds. For example, for $h,P\le .004$ they use $1-r\le h^2$ and $1-Q\le P^2$ to keep the discarded terms below $4(h^2+P^2)$. The separate line check and the two axes pay $.02(h+P)$, which suffices including at the origin. [The view check](incidence.py) verifies the labelling of the six vertices and the four probes in the mixed tests.

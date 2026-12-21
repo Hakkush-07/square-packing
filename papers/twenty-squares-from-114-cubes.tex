@@ -289,16 +289,18 @@ Maximum bisection depth & 56 \\ \bottomrule
 \end{center}
 
 \paragraph{Lean formalization.}
-The \texttt{SquareSections} module
-checks the weight totals, proves convexity and monotonicity of $D$, and
-proves the eight-corner test for~\eqref{eq:test}. It derives
-Theorem~\ref{thm:common} and the packing bounds from the one-cube
-hypothesis \texttt{OneCubeBound}, which states~\eqref{eq:unit}. The
-formal translation argument uses the zero volume of cube boundaries and
-almost-everywhere slicing. The geometric derivation of the local tests,
-their integer rounding and the subdivision supply the one-cube input.
+The \texttt{SquareSections} module projects a physical section onto the
+last two intrinsic coordinates and integrates the clipped lengths.
+Lean checks both square directions, the affine supports obtained by
+fixing an integration interval, and the eight-corner test.
+The external real-arithmetic checks and the two integer replays supply
+the phase and box inequalities. From these inputs Lean derives
+\texttt{OneCubeBound} and Theorem~\ref{thm:common}, using one regular
+offset for all the sampled planes. The bounds using $s(21)=5$ and the
+conditional extension using $s(20)=5$ have separate hypotheses.
 A Lean export reproduces every row of the table, including the midpoint
-row. The planar equalities have separate verification records.
+row. The script \texttt{arithmetic.py} checks the real inequalities
+with Z3. The planar equalities have separate verification records.
 
 \paragraph{Acknowledgments.}
 The weighted planes and the two inscribed-square directions come from

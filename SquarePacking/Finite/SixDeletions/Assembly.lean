@@ -5,7 +5,7 @@ public import SquarePacking.Finite.SixDeletions.Budget
 /-! # Adding the central patch and four corner supplements
 
 The four corner areas are counted with multiplicity, even on sides 14 and 15.
-Only the corrected line measures and their accounting are external data.
+The layout modules construct the corrected line measures and prove their totals.
 -/
 
 @[expose] public section

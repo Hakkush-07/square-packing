@@ -10,6 +10,8 @@ From the repository root use Bash, Python 3.10+ with assertions enabled and a C+
 
 ```sh
 dir=verification/external/square-packing
+python3 -m pip install z3-solver==4.15.4.0
+python3 -IBu "$dir/reduction.py"
 bash "$dir/verify.sh" --workers 4
 ```
 
@@ -49,6 +51,12 @@ lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
 
 This comparison checks the counts, sides and flags. The geometric traversal and the interpretation of the rational arrays as densities are external to Lean.
 
+## Continuous placement checks
+
+[reduction.py](reduction.py) checks the real inequalities in the traversal and the integer cell indices with Z3. It uses the [shared subdivision and symmetry rules](../six-deletions/rules.py). Each domain must be satisfiable and a search for a counterexample must return `unsat`. The ordinary replay then checks the actual subdivision. Both steps run in CI.
+
+[Patch measures](../../../SquarePacking/Finite/Patches/Measure.lean) count each rectangle at its own density. [Triangle.lean](../../../SquarePacking/Finite/Patches/Triangle.lean) uses planar Brunn–Minkowski as a named hypothesis. From compact hulls at three centers, their barycentric inclusion and the three supporting inequalities, Lean proves the tile mass estimate. This applies to all fifteen finite boards and the corner and wall tests at both resolutions. [Strips.lean](../../../SquarePacking/Finite/Strips.lean) integrates the piecewise affine chords used near zero tilt.
+
 ## How the traversal works
 
 Each file in [data/finite](data/finite/) begins with `n S total_mass`. A line `x y X Y m` puts uniform mass $m/8$ on each of the eight symmetry images of $[x,X]\times[y,Y]$ in the frame $[0,S]^2$, retaining multiplicities. The side-$L$ board is concentric with this frame. Count the full mass even where the frame extends beyond the board.
@@ -56,11 +64,15 @@ Each file in [data/finite](data/finite/) begins with `n S total_mass`. A line `x
 1. **Pose domain.** Symmetry puts the tile center in the lower-left quadrant. Transposition and the tile's quarter-turn symmetry give $t=\tan(\theta/2)\in[0,\sqrt{2}-1]$. For a bin with lower endpoint $u$ clipped at zero, both center coordinates lie between $(S-L)/2+h(u)$ and $S/2$, where $h(u)=(1+2u-u^2)/(2+2u^2)$ is the increasing projection half-width.
 2. **Angular subdivision.** [geometry.py](geometry.py) starts with 84 closed bins centered at $j/200$ with radius $1/400$. A bin at $a/b$ with radius $1/(2b)$ can be trisected. The change from its nominal angle is at most $1/b$. In nominal tile coordinates $(u,v)$, the octagon given by $|u|+\varepsilon |v|\le1/2$ and its transpose lies in every tile in the bin, where $\varepsilon=\lceil10^7/b\rceil/10^7$.
 3. **Mass on a box.** [coverage.cpp](coverage.cpp) credits an entire source rectangle if it is inside this octagon for every center in the box. Such mass stays valid in child bins, and that rectangle leaves the active list. Otherwise, at the four possible center vertices, the checker computes lower bounds from integer convex hulls inside the clipped rectangles.
-4. **Mass inside a triangle.** For one source rectangle, take the rounded-down square roots $v_i$ of its masses at the three vertices. Ignore the rectangle if any value is zero. Brunn–Minkowski bounds its contribution at barycentric coordinates $\lambda$ below by $(v^\top\lambda)^2$. The sum over rectangles has matrix $A=\sum vv^\top$. At any trial vector $z$, the affine support gives the lower bound $2\min_i(Az)_i-z^\top Az$. Both triangles for one diagonal must pass. An unresolved box must be split in position or angle.
+4. **Mass inside a triangle.** For one source rectangle, take the rounded-down square roots $v_i$ of its masses at the three vertices. Ignore the rectangle if any value is zero. Brunn–Minkowski bounds its contribution at barycentric coordinates $\lambda$ below by $(v^\top\lambda)^2$. The sum over rectangles has matrix $A=\sum vv^\top$. At any trial vector $z$, the affine support gives the lower bound $`2\min_i(Az)_i-z^\top Az`$. Both triangles for one diagonal must pass. An unresolved box must be split in position or angle.
 
 Coordinates use units of $2^{-30}$, rounded outward for full enclosure and inward for clipping. Densities and masses round down in units of $2^{-32}$ and $2^{-48}$. All credited hull vertices pass integer half-plane tests. Floating point guides pruning, clipping proposals, trial supports and splits. Rejecting extra rectangles only discards nonnegative mass. The integer square root is corrected by exact comparisons. The area times density product, including the factor of two for doubled area, is below $2^{126}$. Matrix entries are bounded by the total mass in lattice units, at most $400\cdot2^{48}$. Supports with denominator $2^{16}$ use signed 128-bit intermediates.
 
 ## Periodic constructions
+
+[Patches.lean](../../../SquarePacking/Finite/Patches.lean) groups patches into four corners, two copies of every period in each dimension, the central rectangle and four supplements. The Lean budget uses the mass of each block and sums all contributions even where they overlap. Local patches need only be dominated on the tile off the rational mesh lines. For the fine array, agreement there identifies the resulting measure with the one used for `FineGrid.wallGains`.
+
+The external inputs are `FiniteChecks`, `CoarseChecks` and `FineChecks`. The script expands both coalesced patterns back to cells. For arbitrary integer period counts of at least two it checks the unique strip address, far-end reflection, translated phase, corner window and supplement multiplicity. For small tilts it checks the two cap intervals, their errors against the row maxima, the middle chord, changes to the row integrals, interpolation in gaps and outward rounding. [wall.cpp](wall.cpp) evaluates the row primitives on the subdivision. The kernel does not execute the solver or either C++ traversal.
 
 [periodic.py](periodic.py) reads an $N\times N$ corner array followed by $N$ rows of one period of a wall, all in density units of $10^{-10}$. Both arrays are symmetric, the corner by transposition and each wall row by reflection. The central rectangle has unit density. A wall period has mass exactly $T$. Add a supplement of density $b$ to each corner patch of side $R=T+3/2$, counting overlaps additively. If the base corner mass is $C$, the saving against unit density is $4(T^2-C-bR^2)$.
 

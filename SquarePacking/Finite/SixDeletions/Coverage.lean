@@ -5,9 +5,9 @@ public import SquarePacking.Finite.SixDeletions.Cap
 
 /-! # Reduction to a single corner and one period of a straight wall
 
-The local inputs concern one tile at a time. They include the comparison
-of the decoded arrays with the two reference measures, proved in the paper.
-No packing bound or cover of an arbitrary rectangle is an input.
+The local inputs concern one tile at a time. The extension theorem in
+`SixDeletions.Extension` supplies the array comparison and the line at
+height 5.8 from finite tests.
 -/
 
 @[expose] public section
@@ -26,13 +26,15 @@ structure References where
 def WallPose (q : UnitSquare) : Prop :=
   q.closedTile ⊆ rect 15 15 ∧ q.center.1 ∈ Icc 7 8 ∧ q.center.2 ∈ Icc 0.5 6.8
 
-/-- The two computational domains and the area and line components of
-the periodic wall. The density on line 58 is a minimum over ten entries. -/
-structure LocalChecks (R : References) : Prop where
+/-- The two continuous domains of the corner and wall tests. -/
+structure PoseChecks (R : References) : Prop where
   corner : ∀ q : UnitSquare, q.closedTile ⊆ rect 15 15 →
     q.center ∈ Icc 0.5 6.8 ×ˢ Icc 0.5 6.8 → (cornerTarget : ℝ) ≤ R.corner.real q.closedTile
   wall : ∀ q : UnitSquare, WallPose q → q.center.2 ≤ 6.5 →
     (∃ p ∈ q.closedTile, p.2 < 5.8 - 1 / 40) → (scale : ℝ) ≤ R.wall.real q.closedTile
+
+/-- The shallow cap uses the area patch and the density on line 58. -/
+structure LocalChecks (R : References) : Prop extends PoseChecks R where
   line58 : ∀ q : UnitSquare, WallPose q →
     scale * (1 - volume.real (cap q 5.8)) + capDensity * volume.real (chord q 5.8) ≤
       R.wall.real q.closedTile
@@ -120,8 +122,8 @@ theorem Comparison.covers {L : LineTotals} {a b : ℕ} {F : Lines L a b} {R : Re
     obtain ⟨hb, ht⟩ := hyj _ (offset_lt hp).2
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-/-- External inputs for the uniform theorem only. The finite sides 10–13
-and the six-face certificate play no role here. -/
+/-- The uniform construction is independent of the small boards and
+the six-face certificate. See `Layout.uniform_of_check` for the reduction. -/
 def Uniform : Prop :=
   ∃ (R : References) (L : LineTotals), LocalChecks R ∧
     ∀ a b : ℕ, 14 ≤ a → 14 ≤ b → ∃ F : Lines L a b, Comparison F R

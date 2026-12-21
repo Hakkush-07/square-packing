@@ -21,7 +21,7 @@ T=\left\{(x,y)\ \middle|\ 0\le y\le h,\quad 0\le x\le b+\sigma y\right\},
 | --- | --- |
 | Sufficiently small slope $\sigma$ and $\Delta$ above an absolute threshold | $W_T\gtrsim h\sqrt{\sigma}=\sqrt{h\Delta}$, uniformly in $b$. |
 | Sufficiently small $\sigma$ and $\Delta\ge2$ | $W_T\gtrsim h/\sqrt{B+1}$. |
-| Height with $\operatorname{dist}(h,\mathbb Z)\ge r_0>0$ | $W_T\gtrsim_{r_0} b/\sqrt{h+1}$, with no lower cutoff on $\Delta$. |
+| Height with $\mathrm{dist}(h,\mathbb Z)\ge r_0>0$ | $W_T\gtrsim_{r_0} b/\sqrt{h+1}$, with no lower cutoff on $\Delta$. |
 | Triangle with all inclinations at most $\gamma_\ast$ in magnitude | $E\gtrsim H$ if $H\ge2$ and $\sigma H\ge2$, where $H=\min(h,c/(\sigma\gamma_\ast))$ for a small absolute $c>0$. Take $H=h$ at zero inclination. |
 
 The first bound addresses the slope question in [Bui’s paper, §6](https://arxiv.org/abs/2508.04603v2). When $\Delta\asymp h^{1-\gamma}$ for fixed $0<\gamma<1$, it predicts a lower bound of order $h^{1-\gamma/2}$. In particular a wall that moves horizontally by $\sqrt h$ would force waste of order at least $h^{3/4}$.
@@ -36,7 +36,7 @@ For the triangle there is a separate argument. At height $y$, at most $\lfloor\s
 | --- | --- | --- |
 | Small $\sigma$, $\Delta\ge2$, $\sigma B^2=O(1)$ | $h/\sqrt{B+1}$ | A staircase of rectangular slabs with tilted stacks. |
 | Small $\sigma$, $\Delta\ge2$, $\sigma B^{7/4}=O(1)$ | $h/\sqrt{B+1}$ | Requires the improved rectangular end estimate below. |
-| $\sigma\asymp h^{-\gamma}$, fixed $0<\gamma\le1/2$, $b\gtrsim h^{1-\gamma/2}$ and $\operatorname{dist}(h,\mathbb Z)\ge r_0>0$ | $h^{1-\gamma/2}+b/\sqrt h$ | [Bui’s trapezoid construction](https://arxiv.org/abs/2508.04603v2) and the improved rectangular estimate. |
+| $\sigma\asymp h^{-\gamma}$, fixed $0<\gamma\le1/2$, $b\gtrsim h^{1-\gamma/2}$ and $\mathrm{dist}(h,\mathbb Z)\ge r_0>0$ | $h^{1-\gamma/2}+b/\sqrt h$ | [Bui’s trapezoid construction](https://arxiv.org/abs/2508.04603v2) and the improved rectangular estimate. |
 
 The improved estimate used here is $W(w,L)\lesssim L/\sqrt w+w^{3/4}$ for large $w$ and $L\ge Cw^{3/4}$. Its use in the last two rows depends on the cited construction and its range of aspect ratios. The constants in the table can depend on the comparison constants in the hypotheses.
 
@@ -79,7 +79,7 @@ For integers $k\ge2$, let $V$ and $H$ be the unions of the interior vertical and
 | Constraint | Proposed consequence |
 | --- | --- |
 | Mass on the grid lines | $A\le(\mu(V)+\mu(H))/(k-1)+\mu(V\cap H)/(k-1)^2$. Thus $\mu(V\cup H)\ge (k-1)^2 A/(2k-1)$. |
-| An interior cross $S$ formed by the two open strips $i<x<i+1$ or $j<y<j+1$, with $1\le i,j\le k-2$ integral | $\operatorname{area}(S)-\mu(S)\ge A$. |
+| An interior cross $S$ formed by the two open strips $i<x<i+1$ or $j<y<j+1$, with $1\le i,j\le k-2$ integral | $\mathrm{area}(S)-\mu(S)\ge A$. |
 | Changes to area measure confined to a boundary band of width $R$, with uniformly bounded mass on every unit grid edge including its endpoints | The saving is at most $O(R+1)$. |
 | Certificates on every $(k+r)\times(k+s)$ rectangle of mass $m_0+rv+sh+rs p$, for independent nonnegative integers $r,s$ | If savings stay nonnegative along arbitrarily large extensions with $r=s$, then $p=1$, $v=h=k$ and the saving is constant. |
 
@@ -93,12 +93,12 @@ The last row uses $D(j)=o(j)$. Square extensions force $p=1$. Filling rectangles
 
 A lattice rotated through $\arctan(1/k)$ admits a periodic tiling with $k^2+1$ tiles on a square torus of side $\sqrt{k^2+1}$. In an ordinary square some tiles cross the boundary. How much of that pattern can survive a repair?
 
-For a packing at side $k+\delta$, $0\le\delta\le1/2$, let $N_{\rm ret}$ count the squares retained from one translate of that tilted lattice.
+For a packing at side $k+\delta$, $0\le\delta\le1/2$, let $N_{\mathrm{ret}}$ count the squares retained from one translate of that tilted lattice.
 
 | Assumption | Proposed conclusion |
 | --- | --- |
-| Stopped-flow estimates on transverse sections | $N_{\rm ret}\lesssim k^{3/2}(E+1)$. |
-| The same estimates and quantitative angular rigidity | $N_{\rm ret}\lesssim k^{3/2}(E+1)^{5/6}$. Retaining a fixed positive proportion of the grid would cost $\gtrsim k^{3/5}$ waste. |
+| Stopped-flow estimates on transverse sections | $N_{\mathrm{ret}}\lesssim k^{3/2}(E+1)$. |
+| The same estimates and quantitative angular rigidity | $N_{\mathrm{ret}}\lesssim k^{3/2}(E+1)^{5/6}$. Retaining a fixed positive proportion of the grid would cost $\gtrsim k^{3/5}$ waste. |
 | Stopped-flow estimates and retention of every lattice tile contained in $[w,k+\delta-w]^2$, $0\le w\le k/4$ | $E\gtrsim k/\sqrt{w+1}$ for large $k$. |
 | Phase estimates in both directions and angular rigidity, with at least $k^2+1$ tiles and $\delta=o(k^{-2/5})$ | For every fixed tolerance $\eta>0$, all but $o(k^2)$ centers are within $\eta$ in the maximum norm of $(\mathbb Z+1/2)^2$. |
 

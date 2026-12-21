@@ -7,7 +7,7 @@ public import SquarePacking.CubePacking.Geometry.Sections
 In an arbitrary orthogonal frame the central range of each coordinate has a
 transverse disk of radius 393 / 1000. Moving a tenth of a unit inward allows
 radius 437 / 1000. A rectangular section allows offsets in two intrinsic
-margins and a third offset of three tenths. Both bounds use polynomial
+margins and a third offset of 305 / 1000. Both bounds use polynomial
 positivity on rational subdivisions.
 -/
 
@@ -80,16 +80,38 @@ theorem inside_disk_437 {R : Mat} (hr : IsFrame R) {u v w : ℝ}
     intro a b ha hb hn
     simpa [div_eq_mul_inv] using (disk_coefficients ha hb hn).2
 
+set_option maxHeartbeats 1100000 in
+-- Expanding the intermediate quartic on all sixteen intervals.
+/-- The intermediate disk in the twenty-mark cover. -/
+theorem inside_disk_431 {R : Mat} (hr : IsFrame R) {u v w : ℝ}
+    (hu : |u| ≤ max (86 / 1000) (margin R 0 - 86 / 1000))
+    (hd : v ^ 2 + w ^ 2 ≤ (431 / 1000 : ℝ) ^ 2) : Inside R u v w := by
+  rcases le_max_iff.mp hu with h | h
+  · apply inside_ball hr
+    nlinarith [sq_abs u, sq_le_sq₀ (abs_nonneg u) (by norm_num : (0 : ℝ) ≤ 86 / 1000) |>.mpr h]
+  · apply inside_disk_of_coefficients hr h (by norm_num) hd
+    intro a b ha hb hn
+    obtain ⟨t, ht, hbt, hat⟩ := quadrant_param hb ha (by rw [add_comm]; exact hn)
+    have poly : 0 ≤ 138 - 1656 * t + 6000 * t ^ 2 - 5656 * t ^ 3 + 1862 * t ^ 4 := by
+      obtain ⟨i, hi, x, y, hx, hy, hs, rfl⟩ := subdivision 16 (by decide) ht.1 ht.2
+      norm_num only [Nat.cast_ofNat]
+      field_simp
+      interval_cases i <;> norm_num1 <;> ring_nf <;> positivity
+    rw [hat, hbt]
+    field_simp
+    linarith
+
 private def wallPolynomial (u v : ℝ) :=
   (v - 4 * v ^ 3 + 5 * v ^ 4) + u * (v - 10 * v ^ 2 - 4 * v ^ 3 + 5 * v ^ 4) +
-    u ^ 2 * (5 + v + 10 * v ^ 2 - 4 * v ^ 3 + 10 * v ^ 4) + u ^ 3 * (-5 + v - 4 * v ^ 3)
+    u ^ 2 * (5 + v + 10 * v ^ 2 - 4 * v ^ 3 + 10 * v ^ 4) + u ^ 3 * (-5 + v - 4 * v ^ 3) -
+    (1 + u + u ^ 2 + u ^ 3) * (v + v ^ 3) / 40
 
-set_option maxHeartbeats 2400000 in
--- The tensor polynomial is expanded on all sixteen squares of the subdivision.
+set_option maxHeartbeats 9000000 in
+-- The tensor polynomial is expanded on all thirty-six squares of the subdivision.
 private theorem wallPolynomial_nonneg {u v : ℝ} (hu : u ∈ Set.Icc 0 1) (hv : v ∈ Set.Icc 0 1) :
     0 ≤ wallPolynomial u v := by
-  obtain ⟨i, hi, x, y, hx, hy, hs, rfl⟩ := subdivision 4 (by decide) hu.1 hu.2
-  obtain ⟨j, hj, z, w, hz, hw, ht, rfl⟩ := subdivision 4 (by decide) hv.1 hv.2
+  obtain ⟨i, hi, x, y, hx, hy, hs, rfl⟩ := subdivision 6 (by decide) hu.1 hu.2
+  obtain ⟨j, hj, z, w, hz, hw, ht, rfl⟩ := subdivision 6 (by decide) hv.1 hv.2
   unfold wallPolynomial
   norm_num only [Nat.cast_ofNat]
   field_simp
@@ -97,10 +119,10 @@ private theorem wallPolynomial_nonneg {u v : ℝ} (hu : u ∈ Set.Icc 0 1) (hv :
 
 private theorem outer_scalar {p t q r : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t) (hq : 0 ≤ q) (hr : 0 ≤ r)
     (hpt : p ^ 2 + t ^ 2 = 1) (hqr : q ^ 2 + r ^ 2 = 1) :
-    p * q * (2 - r - t * q - p * q) + (3 / 5) * p * r + t * (2 - p - t) ≤ 1 := by
+    p * q * (2 - r - t * q - p * q) + (61 / 100) * p * r + t * (2 - p - t) ≤ 1 := by
   obtain ⟨u, hu, hpu, htu⟩ := quadrant_param hp ht hpt
   obtain ⟨v, hv, hqv, hrv⟩ := quadrant_param hq hr hqr
-  have identity : 1 - (p * q * (2 - r - t * q - p * q) + (3 / 5) * p * r + t * (2 - p - t)) =
+  have identity : 1 - (p * q * (2 - r - t * q - p * q) + (61 / 100) * p * r + t * (2 - p - t)) =
       4 * (1 - u) * wallPolynomial u v / (5 * (1 + u ^ 2) ^ 2 * (1 + v ^ 2) ^ 2) := by
     rw [hpu, htu, hqv, hrv]; unfold wallPolynomial; field_simp; ring
   have h := div_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4)
@@ -110,9 +132,9 @@ private theorem outer_scalar {p t q r : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t) (hq :
 
 private theorem middle_scalar {p t q r : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t)
     (hpt : p ^ 2 + t ^ 2 = 1) (hqr : q ^ 2 + r ^ 2 = 1) :
-    p * q * (2 - r - t * q - p * q) + (3 / 5) * t + p * r * (2 - q - t * r - p * r) ≤ 1 := by
-  have he : p * q * (2 - r - t * q - p * q) + (3 / 5) * t + p * r * (2 - q - t * r - p * r) =
-      2 * p * (q + r - q * r) - p ^ 2 - p * t + (3 / 5) * t := by
+    p * q * (2 - r - t * q - p * q) + (61 / 100) * t + p * r * (2 - q - t * r - p * r) ≤ 1 := by
+  have he : p * q * (2 - r - t * q - p * q) + (61 / 100) * t + p * r * (2 - q - t * r - p * r) =
+      2 * p * (q + r - q * r) - p ^ 2 - p * t + (61 / 100) * t := by
     linear_combination -(p ^ 2 + p * t) * hqr
   have hq' : q ≤ 1 := by nlinarith only [hqr, sq_nonneg r, sq_nonneg (q - 1)]
   have hr' : r ≤ 1 := by nlinarith only [hqr, sq_nonneg q, sq_nonneg (r - 1)]
@@ -121,13 +143,13 @@ private theorem middle_scalar {p t q r : ℝ} (hp : 0 ≤ p) (ht : 0 ≤ t)
     nlinarith only [mul_nonneg (sub_nonneg.mpr hq') (sub_nonneg.mpr hr')]
   rw [he]
   have hm := mul_le_mul_of_nonneg_left hsum hp
-  rcases le_total (3 / 5) p with h | h
+  rcases le_total (61 / 100) p with h | h
   · nlinarith only [hm, sq_nonneg (1 - p), mul_nonneg ht (sub_nonneg.mpr h)]
   · nlinarith only [hm, sq_nonneg (p - 1 / 2), mul_nonneg (sub_nonneg.mpr ht') (sub_nonneg.mpr h)]
 
 private theorem zero_middle {R : Mat} (h : IsFrame R) {j l : Axis}
     (hjl : j ≠ l) (hlm : l ≠ 2) (hmj : 2 ≠ j) (hz : R 1 j = 0) :
-    |R 0 2| * margin R 0 + (3 / 10) * |R 1 2| + |R 2 2| * margin R 2 ≤ 1 / 2 := by
+    |R 0 2| * margin R 0 + (61 / 200) * |R 1 2| + |R 2 2| * margin R 2 ≤ 1 / 2 := by
   obtain ⟨a, b, c, d, hp, hq⟩ := zero_form h (i := 1) (k := 0) (t := 2)
     (by decide) (by decide) (by decide) hjl hlm hmj hz
   have bound := middle_scalar (abs_nonneg _) (abs_nonneg _) hp
@@ -139,7 +161,7 @@ private theorem zero_middle {R : Mat} (h : IsFrame R) {j l : Axis}
 private theorem zero_outer {R : Mat} (h : IsFrame R) {i k t j l : Axis}
     (hik : i ≠ k) (hkt : k ≠ t) (hti : t ≠ i)
     (hjl : j ≠ l) (hlm : l ≠ 2) (hmj : 2 ≠ j) (hz : R i j = 0) :
-    |R k 2| * margin R k + (3 / 10) * |R t 2| + |R i 2| * margin R i ≤ 1 / 2 := by
+    |R k 2| * margin R k + (61 / 200) * |R t 2| + |R i 2| * margin R i ≤ 1 / 2 := by
   obtain ⟨a, b, c, d, hp, hq⟩ := zero_form h hik hkt hti hjl hlm hmj hz
   have bound := outer_scalar (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) hp
     (by linarith only [hq] : |R t j| ^ 2 + |R k j| ^ 2 = 1)
@@ -148,7 +170,7 @@ private theorem zero_outer {R : Mat} (h : IsFrame R) {i k t j l : Axis}
   linarith only [bound]
 
 private theorem rect_last (R : Mat) (hr : IsFrame R) :
-    |R 0 2| * margin R 0 + (3 / 10) * |R 1 2| + |R 2 2| * margin R 2 ≤ 1 / 2 := by
+    |R 0 2| * margin R 0 + (61 / 200) * |R 1 2| + |R 2 2| * margin R 2 ≤ 1 / 2 := by
   let w := ![|R 0 2|, 0, |R 2 2|]
   by_cases hz : R 0 2 = 0 ∧ R 2 2 = 0
   · simp only [hz.1, hz.2, abs_zero, zero_mul, zero_add, add_zero]
@@ -164,7 +186,7 @@ private theorem rect_last (R : Mat) (hr : IsFrame R) :
     · exact add_pos_of_nonneg_of_pos (by positivity) (mul_pos (abs_pos.mpr h)
         (add_pos (abs_pos.mpr (hn 2).1) (abs_pos.mpr (hn 2).2))))
   have forZero {j l : Axis} (hj : j ≠ l) (hl : l ≠ 2) (hj' : 2 ≠ j) (hz : M i j = 0) :
-      |M 0 2| * margin M 0 + (3 / 10) * |M 1 2| + |M 2 2| * margin M 2 ≤ 1 / 2 := by
+      |M 0 2| * margin M 0 + (61 / 200) * |M 1 2| + |M 2 2| * margin M 2 ≤ 1 / 2 := by
     fin_cases i
     · linarith only [zero_outer hm (i := 0) (k := 2) (t := 1) (by decide) (by decide)
         (by decide) hj hl hj' hz]
@@ -176,10 +198,10 @@ private theorem rect_last (R : Mat) (hr : IsFrame R) :
   simp only [margin, width, Fin.sum_univ_three, he] at hM ⊢
   linarith only [hmin, hM]
 
-/-- Lemma 4. Two intrinsic margins and a transverse offset of three tenths
+/-- Two intrinsic margins and the stronger transverse offset for twenty marks
 fit inside the same tile, uniformly over its orientation. -/
-theorem inside_rectangle {R : Mat} (hr : IsFrame R) {u v w : ℝ}
-    (hu : |u| ≤ margin R 0) (hv : |v| ≤ 3 / 10) (hw : |w| ≤ margin R 2) :
+theorem inside_rectangle_305 {R : Mat} (hr : IsFrame R) {u v w : ℝ}
+    (hu : |u| ≤ margin R 0) (hv : |v| ≤ 61 / 200) (hw : |w| ≤ margin R 2) :
     Inside R u v w := by
   intro m
   obtain ⟨j, l, hmj, hjl, hlm⟩ := other_axes m
@@ -187,11 +209,16 @@ theorem inside_rectangle {R : Mat} (hr : IsFrame R) {u v w : ℝ}
   have h' := rect_last (columns R j l m) (hr.columns hjl hlm hmj)
   have hmarg (i) : margin (columns R j l m) i = margin R i := by simp only [margin, he]
   simp only [hmarg] at h'
-  change |R 0 m| * margin R 0 + (3 / 10) * |R 1 m| + |R 2 m| * margin R 2 ≤ 1 / 2 at h'
+  change |R 0 m| * margin R 0 + (61 / 200) * |R 1 m| + |R 2 m| * margin R 2 ≤ 1 / 2 at h'
   apply ((abs_add_le ..).trans (add_le_add (abs_add_le ..) le_rfl)).trans
   simp only [abs_mul]
   linarith only [h', mul_le_mul_of_nonneg_left hu (abs_nonneg (R 0 m)),
     mul_le_mul_of_nonneg_left hv (abs_nonneg (R 1 m)),
     mul_le_mul_of_nonneg_left hw (abs_nonneg (R 2 m))]
+
+theorem inside_rectangle {R : Mat} (hr : IsFrame R) {u v w : ℝ}
+    (hu : |u| ≤ margin R 0) (hv : |v| ≤ 3 / 10) (hw : |w| ≤ margin R 2) :
+    Inside R u v w :=
+  inside_rectangle_305 hr hu (by linarith) hw
 
 end SquarePacking.CubePacking.Nineteen

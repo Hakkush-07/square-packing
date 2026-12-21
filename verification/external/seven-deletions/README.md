@@ -21,6 +21,8 @@ Run from the repository root with Bash, Python 3.10 or later and GCC supporting 
 
 ```sh
 dir=verification/external/seven-deletions
+python3 -m pip install z3-solver==4.15.4.0
+python3 -IBu "$dir/geometry.py"
 bash "$dir/verify.sh"
 ```
 
@@ -30,7 +32,7 @@ Append a tile count to run one board, for example `bash "$dir/verify.sh" 114`. T
 
 ## What the programs verify
 
-The field for $n$ tiles has target $T$ ticks per tile. Each row in [inputs.txt](inputs.txt) gives the count, side numerator and denominator, $T$, the rounded-up field cost $B$, the disk cost $D$ and the residual allowance $E$. The margin is $nT-B-D-E$. Lengths in the data files use $997\,920\,000$ ticks per unit. Sections 3 and 4 of the paper specify the reflections, selector conventions and interval bounds.
+The field for $n$ tiles has target $T$ ticks per tile. Each row in [inputs.txt](inputs.txt) gives the count, side numerator and denominator, $T$, the rounded-up field cost $B$, the disk cost $D$ and the residual allowance $E$. The margin is $nT-B-D-E$. Lengths in the data files use $`997\,920\,000`$ ticks per unit. Sections 3 and 4 of the paper specify the reflections, selector conventions and interval bounds.
 
 * [lines.cpp](lines.cpp) checks the nonuniform meshes for 42, 57 and 74 tiles, including the aligned case.
 * [93/verify.cpp](93/verify.cpp) integrates shifted projections on a nonuniform mesh at side $399/40$. Every positive tilt must meet the same target. The check rejects any unresolved box.
@@ -43,9 +45,11 @@ The field for $n$ tiles has target $T$ ticks per tile. Each row in [inputs.txt](
 
 The [field](data/93.txt) has 198 intervals, 99 ordinary rows and 124 shifted rows before symmetry expansion. The shifted rows use rays with parameters $1,2,8$. Their six shifts are followed by densities. Multiply each density by its interval length and count all eight images, even at the middle height. Round up once after adding the ordinary and shifted costs.
 
-The center cuts give 89 intervals in each folded coordinate. The tilt bands have endpoints $0,1/128,1/8,1/4,1/2,1$. The [replay](reference/93.txt) covers $89^2\cdot5=39\,605$ regions in $11\,887\,438$ boxes with no deficits. No disks are needed. The margin in ticks is
+The center cuts give 89 intervals in each folded coordinate. The tilt bands have endpoints $0,1/128,1/8,1/4,1/2,1$. The [replay](reference/93.txt) covers $`89^2\cdot5=39\,605`$ regions in $`11\,887\,438`$ boxes with no deficits. No disks are needed. The margin in ticks is
 
-$$93 \cdot 997\,866\,000 - 92\,801\,065\,491 = 472\,509.$$
+```math
+93 \cdot 997\,866\,000 - 92\,801\,065\,491 = 472\,509.
+```
 
 The [projection](../../../SquarePacking/Finite/SevenDeletions/Projection.lean) and [perturbation](../../../SquarePacking/Finite/SevenDeletions/Perturbation.lean) lemmas handle contacts at exactly $399/40$. The [endpoint lemma](../../../SquarePacking/Finite/SevenDeletions/Contact.lean) proves that the mass claimed by more than one perturbed tile tends to zero. Its field hypothesis requires zero mass at each fixed value of an oblique projection. In the same module, `Field.diffuse_of_lines` proves this for sums of horizontal and vertical rows whose parameter measures give zero mass to individual points. For an oblique direction the projected value has nonzero slope on each row, so a level contains at most one point of that row.
 
@@ -59,7 +63,15 @@ The remaining eight types yield 64 oriented cells. The program partitions them i
 
 [Boundary.lean](../../../SquarePacking/Finite/SevenDeletions/Boundary.lean) converts ordinary closed-tile coverage at a nonintegral side into one-sided ownership, assuming zero mass on tilted boundaries. [Charge.lean](../../../SquarePacking/Finite/SevenDeletions/Charge.lean) counts owned points and integrated selectors. [Tilt.lean](../../../SquarePacking/Finite/SevenDeletions/Tilt.lean) constructs disjoint closed tilted tiles from any strict compression. [Compensation.lean](../../../SquarePacking/Finite/SevenDeletions/Compensation.lean) bounds payments from a triangle-free request graph and checks the residual allowance. The [main module](../../../SquarePacking/Finite/SevenDeletions.lean) deduces each bound separately.
 
-The field definitions, continuous coverage, disk inclusions, local geometric alternatives and construction of the compensation data from the finite checks follow the paper and the external programs. These are explicit inputs to the Lean deductions. The following comparisons check numerical agreement. They use the saved records for the budgets and do not run the geometric searches.
+[Lines.lean](../../../SquarePacking/Finite/SevenDeletions/Lines.lean) assigns one tag per segment and integrates clipped intervals. `ordinary_claim` identifies zero-shift claims with physical points. Tilted boundaries in the ordinary measures and oblique levels in the shifted fields have zero mass. A disk correction can use a uniform horizontal diameter at the same total cost because every credited disk lies entirely in the tile. These facts give the [row hypotheses](../../../SquarePacking/Finite/SevenDeletions/Rows.lean) from interval bounds.
+
+[Requests.lean](../../../SquarePacking/Finite/SevenDeletions/Requests.lean) constructs the vacant sets, payer choices and group recipients. Its `Table` requires one-tile and two-tile tests and a finite graph. The [local replay](114/local.cpp) checks twelve roots and both slope signs for the neighbor. [check.py](check.py) expands the 96 oriented marks, checks compatibility and pair payments, rules out triangles and matches the 36 residual caps in order.
+
+### Continuous placement checks
+
+[geometry.py](geometry.py) expands 1,823,212 nonzero tagged segments from the eight files. It checks the projection cuts at the axes, prescribed rays and moving normals, interpolation within sectors, signed clipping, the disk and neighbor distance tests, and separation of projections. The [shared rules](../six-deletions/rules.py) check the folded domain, moving centers, subdivision and secant bounds. Z3 must find a nonempty domain and rule out every counterexample over the reals. The C++ programs apply these rules to the actual boxes. Their integer arithmetic, the data decoding and the solver are external to the Lean kernel.
+
+These comparisons use the saved records for the budgets. Run the commands above to repeat the geometric searches.
 
 ```sh
 dir=verification/external/seven-deletions

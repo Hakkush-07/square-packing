@@ -22,7 +22,8 @@ namespace SquarePacking.WastedSpace.Staircase
 
 private theorem small_frame {s : ℝ} (sp : 0 < s) (su : s ≤ 1 / 2000) :
     ∃ f : Frame, f.β = -(s ^ 2) ∧ f.t ≤ 2 * s ^ 2 ∧
-      s ^ 4 / 8 ≤ 1 - f.C ∧ 1 - f.C ≤ s ^ 2 ∧ f.m * s ^ 2 ≤ 4 ∧ f.p ≤ 2 * s := by
+      s ^ 4 / 8 ≤ 1 - f.C ∧ 1 - f.C ≤ s ^ 2 ∧ f.m * s ^ 2 ≤ 4 ∧ f.p ≤ 2 * s ∧
+      f.γ = Real.arccos (1 - Real.tan (s ^ 2)) := by
   let x := s ^ 2
   have xp : 0 < x := by unfold x; positivity
   have xu : x ≤ 1 / 4000000 := by unfold x; nlinarith
@@ -51,7 +52,7 @@ private theorem small_frame {s : ℝ} (sp : 0 < s) (su : s ≤ 1 / 2000) :
     rw [Real.arctan_tan (by linarith [Real.pi_pos]) half]
   have e : f.C = Real.cos x := by unfold Frame.C; rw [beta,Real.cos_neg]
   have tl' : x / 2 ≤ f.t := tl
-  refine ⟨f,beta,tu,?_,by rwa [e],?_,?_⟩
+  refine ⟨f,beta,tu,?_,by rwa [e],?_,?_,rfl⟩
   · rw [e]; unfold x at d; linarith only [d]
   · change f.m * x ≤ 4
     linarith [f.mhi, f.small, mul_le_mul_of_nonneg_right tl' (Nat.cast_nonneg (α := ℝ) f.m)]
@@ -115,12 +116,13 @@ private theorem end_cost (f : Frame) {s v h : ℝ} (sp : 0 < s) (sv : 1 ≤ v * 
 
 /-- A single band with its own staircase ends. Reflecting the whole band
 lets the target tilt have positive sign. -/
-theorem small_tail_band {v s : ℝ} (hv : 4000000 ≤ v) (sp : 0 < s)
+theorem directed_tail_band {v s : ℝ} (hv : 4000000 ≤ v) (sp : 0 < s)
     (su : s ≤ 1 / 2000) (sv : 1 ≤ v * s) :
-    ∃ (B H : ℕ) (α : ℝ), (B : ℝ) ≤ v ^ 5 / 2 ∧ (H : ℝ) ≤ v ^ 5 / 2 ∧
-      Supplies {0, s ^ 2, α} (box B H) (B * (H : ℝ) - 4000 * v ^ 3)
+    ∃ (B H : ℕ), (B : ℝ) ≤ v ^ 5 / 2 ∧ (H : ℝ) ≤ v ^ 5 / 2 ∧
+      Supplies {0, s ^ 2, -Real.arccos (1 - Real.tan (s ^ 2))} (box B H)
+        (B * (H : ℝ) - 4000 * v ^ 3)
         (atAngle (s ^ 2) (v ^ 6 / (6 * s ^ 3))) := by
-  obtain ⟨f,beta,tu,dl,du,ms,ps⟩ := small_frame sp su
+  obtain ⟨f,beta,tu,dl,du,ms,ps,gamma⟩ := small_frame sp su
   obtain ⟨B,H,n,h,height,bl,bu,big,bk,hl,hh,hs,hk,gap⟩ :=
     patch_dimensions hv sp su sv f dl du
   have vp : 0 < v := by linarith
@@ -155,7 +157,8 @@ theorem small_tail_band {v s : ℝ} (hv : 4000000 ≤ v) (sp : 0 < s)
     rcases hx with rfl | rfl | rfl <;> simp [beta])
   rw [beta,neg_neg] at refl
   have bt : B * f.t ≤ v ^ 3 := by linarith [mul_le_mul_of_nonneg_left tu bp]
-  refine ⟨B,H,-f.γ,bk,?_,refl.mono ?_ ?_ (atAngle_mono _ ?_)⟩
+  rw [← gamma]
+  refine ⟨B,H,bk,?_,refl.mono ?_ ?_ (atAngle_mono _ ?_)⟩
   · linarith only [hk,mul_le_mul_of_nonneg_right hv (sq_nonneg (v ^ 2)),sq_nonneg (v ^ 2)]
   · rintro z ⟨a,b,c,d⟩; exact ⟨a,b,c,d.trans_le hh⟩
   · linarith only [bt,bu,mul_le_mul_of_nonneg_left gap bp,R]
@@ -165,5 +168,13 @@ theorem small_tail_band {v s : ℝ} (hv : 4000000 ≤ v) (sp : 0 < s)
     have bth : 4 * (B * f.t) ≤ B * h := by
       linarith only [bt, big, R, mul_le_mul_of_nonneg_left (R.trans hbig) bp]
     linarith only [lower,bth,mul_le_mul_of_nonneg_right narrow hp]
+
+theorem small_tail_band {v s : ℝ} (hv : 4000000 ≤ v) (sp : 0 < s)
+    (su : s ≤ 1 / 2000) (sv : 1 ≤ v * s) :
+    ∃ (B H : ℕ) (α : ℝ), (B : ℝ) ≤ v ^ 5 / 2 ∧ (H : ℝ) ≤ v ^ 5 / 2 ∧
+      Supplies {0, s ^ 2, α} (box B H) (B * (H : ℝ) - 4000 * v ^ 3)
+        (atAngle (s ^ 2) (v ^ 6 / (6 * s ^ 3))) := by
+  obtain ⟨B,H,h⟩ := directed_tail_band hv sp su sv
+  exact ⟨B,H,_,h⟩
 
 end SquarePacking.WastedSpace.Staircase

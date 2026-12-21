@@ -261,9 +261,11 @@ since $\cos t+\sin t\le\rt$. This is a continuous improvement from
 $2+\rt$ to $3$, however small the allowed initial motion.
 
 \paragraph{Formalization.}
-The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel.lean}{Lean proof}
-covers row selection, the side bound with layers and the endpoint tiles
-at equality. The motions and further rigidity arguments are given here.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel.lean}{Lean} proves the bound with layers,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Rigidity.lean}{rigidity},
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Motion.lean}{counts and continuity}.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/verification/external/planar/goebel.py}{Exact checks}
+cover the construction, incidences and motions.
 
 \section*{Acknowledgments}
 ChatGPT assisted in developing the mathematical argument. Codex assisted

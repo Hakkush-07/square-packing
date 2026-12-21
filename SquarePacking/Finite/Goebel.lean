@@ -52,14 +52,15 @@ structure Selection (i j b k : ℕ) (r : Fin b) (L : ℝ) where
 
 variable {i j b k : ℕ} {r : Fin b} {L : ℝ}
 
-private theorem grid_near (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293)
+theorem grid_sample (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293)
     (t : Fin b) :
-    ∃ z ∈ Icc (0 : ℝ) 1, Near (gridCentre i j r t)
+    let z := ((t.val : ℝ) + 1/2) / b
+    z ∈ Icc (0 : ℝ) 1 ∧ Near (gridCentre i j r t)
       (along (start i j) (finish i j b) z) 0.293 := by
   let z := ((t.val : ℝ) + 1/2) / b
   have hb : (0 : ℝ) < b := by exact_mod_cast Nat.zero_lt_of_lt t.isLt
   have ht : (t.val : ℝ) + 1 ≤ b := by exact_mod_cast t.isLt
-  refine ⟨z, ⟨div_nonneg (by positivity) hb.le, (div_le_iff₀ hb).mpr (by linarith)⟩, ?_⟩
+  refine ⟨⟨div_nonneg (by positivity) hb.le, (div_le_iff₀ hb).mpr (by linarith)⟩, ?_⟩
   have hz : z * b = (t.val : ℝ) + 1/2 := div_mul_cancel₀ _ hb.ne'
   let δ := level r - (i - (j : ℝ)) * (√2 / 2)
   have he : gridCentre i j r t - along (start i j) (finish i j b) z =
@@ -77,26 +78,33 @@ private theorem grid_near (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.29
   have hδ : δ ^ 2 ≤ 0.293 ^ 2 := sq_le_sq' (abs_le.mp h).1 (abs_le.mp h).2
   linarith only [hδ]
 
+theorem grid_near (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293)
+    (t : Fin b) :
+    ∃ z ∈ Icc (0 : ℝ) 1, Near (gridCentre i j r t)
+      (along (start i j) (finish i j b) z) 0.293 :=
+  ⟨_,grid_sample h t⟩
+
+def Selection.configuration (C : Selection i j b k r L)
+    (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293) : Configuration i j b k L where
+  corner := C.corner
+  p₀ := start i j
+  q₀ := finish i j b
+  positive := Nat.zero_lt_of_lt r.isLt
+  xstep := by simp [finish]
+  ystep := by simp [finish]
+  sw := C.sw
+  ne := C.ne
+  tiles := C.tiles
+  row := fun t => ⟨C.angle t, gridCentre i j r t, C.close t, grid_near h t⟩
+  apart := C.apart
+  left := C.left
+  right := C.right
+
 /-- Any selected row satisfying the distance margin gives an obstruction. -/
 theorem Selection.bound (C : Selection i j b k r L)
     (h : |level r - (i - (j : ℝ)) * (√2 / 2)| ≤ 0.293) :
     i + (j : ℝ) + 2 + k + b * (√2 / 2) ≤ L := by
-  apply side_lower (i := i) (j := j) (k := k) (b := b)
-  exact {
-    corner := C.corner
-    p₀ := start i j
-    q₀ := finish i j b
-    positive := Nat.zero_lt_of_lt r.isLt
-    xstep := by simp [finish]
-    ystep := by simp [finish]
-    sw := C.sw
-    ne := C.ne
-    tiles := C.tiles
-    row := fun t => ⟨C.angle t, gridCentre i j r t, C.close t, grid_near h t⟩
-    apart := C.apart
-    left := C.left
-    right := C.right
-  }
+  exact side_lower (C.configuration h)
 
 private theorem rt_bounds : 1.414 ≤ √2 ∧ √2 ≤ 1.415 := by
   constructor <;> nlinarith [sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), sqrt_nonneg 2]

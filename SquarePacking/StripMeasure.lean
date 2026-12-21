@@ -1,5 +1,6 @@
 module
 
+public import SquarePacking.StripMeasure.Contact
 public import SquarePacking.StripMeasure.Rectangle
 public import SquarePacking.StripMeasure.SmallBox
 

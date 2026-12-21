@@ -32,8 +32,8 @@ python3 -IBu verification/external/orientations/block.py 8 29/3
 
 Let $J$ be the raw mass of one full period cell and $H$ the weight normalized by $J$. For slit widths $\varepsilon=1/200,1/1000,1/10000$ the script first checks the mass of a translated upright square. It then tests both signs of $\alpha=2\arctan(1/q)$ for $q=200,331,1000,10000$, eight offsets near a slit and five offsets in the other direction. Rational arithmetic checks
 
-$$
+```math
 J\int_Q H\ \ge\ J+17\varepsilon(\sec\alpha-1).
-$$
+```
 
 The default run checks **960 strict margins and three upright normalizations**. The [Lean proof](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean#L41) gives the coefficient $17$ for every eligible placement with $0<\varepsilon\le1/200$ and $0\le\alpha\le1/100$. This strengthens the coefficient $16$ in the paper's direct argument. The script integrates the weight independently of the [section comparison](../../../SquarePacking/WastedSpace/GridThreshold/OverlapSections.lean) in Lean.

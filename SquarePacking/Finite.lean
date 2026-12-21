@@ -1,6 +1,7 @@
 module
 
-public import SquarePacking.Finite.Goebel
+public import SquarePacking.Finite.Patches
+public import SquarePacking.Finite.Goebel.Motion
 public import SquarePacking.Finite.Grid
 public import SquarePacking.Finite.HalfIntegers
 public import SquarePacking.Finite.SixDeletions

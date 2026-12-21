@@ -25,10 +25,10 @@ structure Leg (s : UnitSquare) (c : Point) (wall : ℝ) (n : ℕ) where
   bounded : ∀ i, ∀ z ∈ (tiles i).openTile, wall ≤ z.1
   pivot : ∀ z ∈ s.openTile, wall ≤ z.1
 
-private theorem horizontal {s : UnitSquare} {Y : ℝ} (ha : |s.angle| ≤ π / 90)
+theorem horizontal {s : UnitSquare} {Y : ℝ} (ha : |s.angle| ≤ π / 90)
     (hy : |Y - s.center.2| ≤ 0.33) :
     ∃ l r : ℝ, l = s.center.1 + (-(1/2) - (Y - s.center.2) * sin s.angle) / cos s.angle ∧
-      1 ≤ r - l ∧ s.center.1 < r ∧ r ≤ s.center.1 + 0.52 ∧
+      r - l = 1 / cos s.angle ∧ 1 ≤ r - l ∧ s.center.1 < r ∧ r ≤ s.center.1 + 0.52 ∧
       ∀ x ∈ Ioo l r, (x, Y) ∈ s.openTile := by
   let a := sin s.angle
   let c := cos s.angle
@@ -42,12 +42,12 @@ private theorem horizontal {s : UnitSquare} {Y : ℝ} (ha : |s.angle| ≤ π / 9
     exact mul_le_mul hy hs (abs_nonneg _) (by norm_num)
   let l := s.center.1 + (-(1/2) - t * a) / c
   let r := s.center.1 + (1/2 - t * a) / c
-  refine ⟨l, r, rfl, ?_, ?_, ?_, ?_⟩
-  · have h : r - l = 1 / c := by
-      unfold l r
-      rw [add_sub_add_left_eq_sub, ← sub_div]
-      ring
-    rw [h, le_div_iff₀ hp, one_mul]
+  have h : r - l = 1 / c := by
+    unfold l r
+    rw [add_sub_add_left_eq_sub, ← sub_div]
+    ring
+  refine ⟨l, r, rfl, h, ?_, ?_, ?_, ?_⟩
+  · rw [h, le_div_iff₀ hp, one_mul]
     exact hc'
   · unfold r
     exact lt_add_of_pos_right _ (div_pos (by linarith [(abs_le.mp hm).2]) hp)
@@ -99,7 +99,7 @@ theorem Leg.bound {s : UnitSquare} {c : Point} {w : ℝ} {n : ℕ} (H : Leg s c 
     obtain ⟨h₅, h₆⟩ := abs_le.mp ht
     refine ⟨⟨by linarith, by linarith⟩, ?_⟩
     linarith only [(abs_le.mp h.1).2, (abs_le.mp hu.1).1, Nat.cast_nonneg (α := ℝ) i.val]
-  obtain ⟨L, R, hL, width, right, -, inside⟩ := horizontal (Y := Y) ha (by
+  obtain ⟨L, R, hL, -, width, right, -, inside⟩ := horizontal (Y := Y) ha (by
     unfold Y
     rw [add_sub_cancel_left]
     linarith)
@@ -107,7 +107,7 @@ theorem Leg.bound {s : UnitSquare} {c : Point} {w : ℝ} {n : ℕ} (H : Leg s c 
     by_contra! h
     obtain ⟨x, h₁, h₂⟩ := exists_between (lt_min h (by linarith only [width] : L < R))
     exact (lt_min_iff.mp h₂).1.not_ge (H.pivot _ (inside x ⟨h₁, (lt_min_iff.mp h₂).2⟩))
-  choose l r _hw len _hr limit mem using fun i => horizontal (H.angle i) (rows i).1
+  choose l r _hw _sec len _hr limit mem using fun i => horizontal (H.angle i) (rows i).1
   have sub (i : Fin n) : Ioo (l i) (r i) ⊆ Icc w L := by
     intro x hx
     refine ⟨H.bounded i _ (mem i x hx), ?_⟩

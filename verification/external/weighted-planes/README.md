@@ -4,9 +4,9 @@
 
 The Lean theorem `GridPlanes.minimumSide_eq_of_cover` takes a single computational hypothesis at each side $k$,
 
-$$
+```math
 \texttt{Covered}\ k\ (\texttt{initialBox}\ k).
-$$
+```
 
 It says that a finite tree of rational subdivisions passes the tests in [GridCover.lean](../../../SquarePacking/CubePacking/GridCover.lean). The C++ program traverses such a tree. It computes both children of every split and checks each leaf as it goes. The tree stays outside Lean. The proof of the resulting packing bounds therefore depends on the implementation of this verifier.
 
@@ -54,15 +54,15 @@ Write $a\ge b\ge c\ge0$ for absolute vertical edge components, $a^2+b^2+c^2=1$, 
 3. **Largest component.** The program computes lower and upper bounds $a_-,a_+$ by integer square roots. It explicitly tests $a_-\le b$ or $a_-^2+u^2+v^2\le1$, and $a_+^2+b^2+c^2\ge1$. These are the witness inequalities in `Box.accepts`. A leaf closes immediately if $a_->a_+$ or $2h+a_-+b+c>k$.
 4. **Area.** Otherwise, for each plane at height $z$ the verifier lower-bounds the [rational band term](../../../SquarePacking/CubePacking/GridCover/WeightedSections.lean) below. It closes the leaf only if the weighted sum of lower bounds reaches $10000a_+$. If it cannot close or split a box, it stops with an error.
 
-$$
+```math
 \max\{0,\ F_{u,v}(z-w)-F_{b,c}(z-h-a_-)\}.
-$$
+```
 
 Here $F_{b,c}(d)$ is the area of $bX+cY<d$ in the unit square. For $b\ge c>0$ and $0<d<b+c$, expanding [Lean’s two finite differences](../../../SquarePacking/CubePacking/Sections/UniformCaps.lean) gives
 
-$$
- F_{b,c}(d)=\frac{d^2-(d-b)_+^2-(d-c)_+^2}{2bc}.
-$$
+```math
+F_{b,c}(d)=\frac{d^2-(d-b)_+^2-(d-c)_+^2}{2bc}.
+```
 
 The function is zero for $d\le0$ and one for $d\ge b+c$ when $b>0$. At $c=0$ the interior formula is $d/b$. With both widths zero the strict cut is the indicator of $d>0$.
 

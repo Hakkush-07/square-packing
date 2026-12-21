@@ -14,6 +14,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "../bounds.hpp"
 using namespace std;
 using Z = long long;
 using Big = __int128_t;
@@ -51,6 +52,7 @@ struct Level {
         s = a;
         span = Z(Big(G) * G * (P + t) / (2 * P * b));
         halfangle = Z(Big(G) * G * t / (2 * P * (G + b)));
+        bounds::level(P, t, s, halfangle, span);
     }
 };
 struct Rail {
@@ -113,6 +115,8 @@ void lines(const Rectangle &box, const Bounds &h, const Level (&v)[2], Cost &tot
                     Z d = (j ? 1 : -1) * (l - y.c), b = (j ? 1 : -1) * y.b;
                     Z L = reachBound(v[i], -d, -b, sec, tanFloor[i]);
                     Z R = reachBound(v[i], d, b, sec, tanFloor[i]);
+                    bounds::reach(P, box.a, box.b, v[i].t, v[i].s, v[i].halfangle, -d, -b, L);
+                    bounds::reach(P, box.a, box.b, v[i].t, v[i].s, v[i].halfangle, d, b, R);
                     for (int k = 0; k < 2; k++) {
                         Rail x = k ? box.side[t].r : box.side[t].l;
                         int z = 4 * i + (c << j) + (k << t);
@@ -154,9 +158,12 @@ struct Tests {
     Tests(const Bounds &d, const Level (&s)[2]) {
         for (int j = 0; j < 6; j++) {
             Z z = knot[j], minr = 100 * G;
+            // For a fixed normal the radius numerator is affine on this interval.
+            assert(z * P <= 20 * s[0].t || 20 * s[1].t <= z * P);
             for (auto &w : s) {
                 Z num = 20 * P + z * w.t + abs(z * P - 20 * w.t);
                 minr = min(minr, Z(Big(G) * G * num / (2 * P * (w.s + 1))));
+                assert(minr >= 0 && Big(2) * minr * P * (w.s + 1) <= Big(G) * G * num);
             }
             for (int a = 0; a < 2; a++) {
                 Z p = a ? -z : 20, q = a ? 20 : z;
@@ -175,7 +182,7 @@ struct Tests {
             Z m = s[i].t;
             u[i] = knot[piece + 1] * P - 20 * m;
             v[i] = 20 * m - knot[piece] * P;
-            assert(u[i] >= 0 && v[i] >= 0);
+            assert(u[i] >= 0 && v[i] >= 0 && u[i] + v[i] == inc * P && 2 * radius <= s[i].s);
             low[i][0] = inc * ((d.r[0] - radius) * P + m * d.r[1]);
             high[i][0] = inc * ((d.l[0] + radius) * P + m * d.l[1]);
             low[i][1] = inc * ((d.r[1] - radius) * P - m * d.l[0]);
@@ -211,6 +218,7 @@ Pool scratch[57];
 Z countBoxes = 0, leaves = 0, empties = 0;
 int deepest = 0;
 bool visit(Rectangle box, int depth, const Pool &source) {
+    assert(0 <= box.a && box.a < box.b && box.b <= P);
     deepest = max(deepest, depth);
     countBoxes++;
     Level s[2] = {Level(box.a), Level(box.b)};
@@ -219,6 +227,7 @@ bool visit(Rectangle box, int depth, const Pool &source) {
             if (st.l.c == H) {
                 Z v = s[1].s + 1;
                 Z m = Z(Big(G) * G * (G + v - (G * box.b + P - 1) / P) / (2 * v * (G + v)));
+                bounds::wall(P, box.b, v, m);
                 st.l.b = max(st.l.b, m);
             }
         } else {
@@ -312,6 +321,7 @@ void factor(int i, istream &in, Z &cost) {
          [](auto a, auto b) { return a.l != b.l ? a.l < b.l : a.r < b.r; });
 }
 int main(int argc, char **argv) {
+    static_assert(G == bounds::G && T == 997500000 && E * 20 == G);
     if (argc != 5)
         return 1;
     ifstream in(argv[1]), source(argv[2]);

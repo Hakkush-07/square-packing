@@ -35,7 +35,7 @@ The [triangle generator](../../generators/seventeen/seventeen_triangle.py) and [
 
 ## Six tiles missing every midpoint
 
-Suppose $m=6$. Among the six tiles, $a\in\{0,1\}$ are central and the others occupy distinct corners. Each central tile takes at least three face centres. This leaves $b=2+a$ corners unoccupied by the six tiles. Call these corners *available*.
+Suppose $m=6$. Among the six tiles, $a\in\lbrace 0,1\rbrace$ are central and the others occupy distinct corners. Each central tile takes at least three face centres. This leaves $b=2+a$ corners unoccupied by the six tiles. Call these corners *available*.
 
 Of the eleven tiles meeting a midpoint, at least $11-(6-3a)=5+3a$ miss all face centres. Each has at most two light marks. The [incident-pair lemma](../../../SquarePacking/CubePacking/SideThree/Representatives.lean#L39) pairs one of its shifted marks with a midpoint it contains. This assigns each such tile a distinct edge pointing to an available corner.
 
@@ -90,7 +90,7 @@ Lean also proves the [corner extension](../../../SquarePacking/CubePacking/Seven
 
 ## Scope of verification
 
-The proof combines handwritten geometric reductions, finite interval searches, and Lean proofs. The [five subdivisions](../side-three-covers/README.md) and the [oblique coefficients](../oblique/README.md) supply the finite inputs. The four groups below identify the additional geometric inputs to the [Lean theorem in local coordinates](../../../SquarePacking/CubePacking/Seventeen.lean#L51). In particular, the motion and cross-edge arguments handle nearly horizontal tiles by a separate analytic estimate.
+The [continuous reductions](README.md#continuous-reductions), exact integer searches and Lean proofs work together. The [five subdivisions](../side-three-covers/README.md) and [oblique coefficients](../oblique/README.md) supply the finite inputs. The table names the four geometric statements used by [the original normalized theorem](../../../SquarePacking/CubePacking/Seventeen.lean). The theorem `minimumSide_seventeen_of_checks` splits the paths into near-horizontal and tilted domains and reduces each corner assignment to its vertex and probe tests. Lean treats the external implications as hypotheses.
 
 | Input | What the tile must do | Argument and programs |
 | --- | --- | --- |

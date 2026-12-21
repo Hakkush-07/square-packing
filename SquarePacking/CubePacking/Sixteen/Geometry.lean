@@ -28,10 +28,7 @@ def reachPoint (s : View) (reflected : Bool) : Point3 :=
 def Excludes (tests : List Obstruction) : Prop := ∀ {q} (o : Owners q) (e : Entry),
   e ∈ caseTable → e.obstruction ∈ tests → ∀ b, ¬Realizes o (e.inView b)
 
-structure LocalTests : Prop where
-  initialPairs : Excludes [.initialPair]
-  pairedNeighbours : Excludes [.centralReach, .pairWall, .centralWall, .fixedPoint, .cycle,
-    .edgeZero, .lastTwo]
+structure ProbeChecks : Prop where
   /-- One exclusion with all five probes missed by the repeated owner. -/
   repeatedProbe : ∀ {q} (o : Owners q) (e : Entry), e ∈ caseTable → e.obstruction = .edgeEight →
     ∀ b, Realizes o (e.inView b) → ∃ p ∈ edgeEightProbes o.view b, p ∈ (q (o.mid 7)).closedTile
@@ -43,6 +40,11 @@ structure LocalTests : Prop where
     ∀ b, reachPoint o.view b ∈ (q (o.mid 7)).closedTile
   neighbourReach : ∀ {q} (o : Owners q) (b : Bool), ReachNeighbour o b →
     reachPoint o.view b ∈ (q (o.mid 0)).closedTile
+
+structure LocalTests : Prop extends ProbeChecks where
+  initialPairs : Excludes [.initialPair]
+  pairedNeighbours : Excludes [.centralReach, .pairWall, .centralWall, .fixedPoint, .cycle,
+    .edgeZero, .lastTwo]
   sideOwners : Excludes [.twoSides, .oneSide, .edgeNine, .edgeOne, .fourArrows, .centralUpper]
 
 theorem Owners.impossible {q} (o : Owners q) (f : FaceTests) (a : AssignmentRules)

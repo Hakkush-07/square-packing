@@ -19,8 +19,8 @@ Each side-three proof can be built separately.
 * `TwentyTwo` uses 21 unweighted marks. `Nineteen` uses the 42-mark budget
   and also proves the 43-mark variant illustrated in the animation.
 * `Seventeen` contains the extra face and edge tests and the resolution traces.
-* `Sixteen` checks the 194 common-face cases and derives the side-three interval
-  under the stated ownership, assignment and local geometric inputs.
+* `Sixteen` derives the owner maps, the 194 common-face cases and the
+  interval through 27 from the normalized path, assignment and geometric checks.
 * `SquareSections` extracts twenty simultaneous squares from 114 cubes below side five
   under the one-cube area and square inequality.
 

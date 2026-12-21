@@ -40,10 +40,10 @@ theorem fractionalNumber_three_le_eighteen (orientation : Orientation.Cover) :
   apply ENNReal.div_le_of_le_mul
   norm_num
 
-/-- The two endpoints use independent geometric inputs. -/
-theorem fractionalNumber_three_interval (geometry : SideThree.OrbitGeometry .twoPrisms)
+/-- Only the upper endpoint uses the independent 42-mark cover. -/
+theorem fractionalNumber_three_interval
     (orientation : Seventeen.Orientation.Cover) :
     (52 / 3 : ℝ≥0∞) ≤ fractionalNumber 3 3 ∧ fractionalNumber 3 3 ≤ 18 :=
-  ⟨SideThree.lower_two_prisms geometry, fractionalNumber_three_le_eighteen orientation⟩
+  ⟨SideThree.lower_two_prisms, fractionalNumber_three_le_eighteen orientation⟩
 
 end SquarePacking.Piercing

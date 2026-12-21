@@ -103,7 +103,7 @@ Lean proves the [induction](../SquarePacking/HypercubePacking/Seven/Induction.le
 
 ```math
 \sum_{i,j}x_i|Y_{ij}|\ge
-\sqrt2\,\operatorname{tr}\sqrt{\operatorname{diag}(p)-pp^{\mathsf T}}+R.
+\sqrt2\,\mathrm{tr}\,\sqrt{\mathrm{diag}(p)-pp^{\mathsf T}}+R.
 ```
 
 The [Lean pairing argument](../SquarePacking/HypercubePacking/Seven/Spectral/Pairing.lean) gives the scalar estimate needed in dimension seven.

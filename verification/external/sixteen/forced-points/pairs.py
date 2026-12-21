@@ -53,7 +53,8 @@ def cases(a,k,h):
                 P={i:{j,l}for i,j,l in zip(rest,z[::2],z[1::2])}
                 yield canon(S,A,U,P,D)
 import subprocess,sys
-p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+if __name__ == '__main__':
+    p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 @lru_cache(None)
 def run(inc,A):
  print(30,len(A),*[v for p in inc+A for v in p],file=p0.stdin,flush=True)

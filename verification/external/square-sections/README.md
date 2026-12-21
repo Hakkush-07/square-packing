@@ -6,13 +6,15 @@ For one arbitrarily oriented unit cube in a slab of height five, let $A_Q(z)$ be
 \sum_z \bigl(x_z A_Q(z)+y_z J_Q(z)\bigr)\ge1 .
 ```
 
-Summing this inequality over a packing at side $L<5$ forces twenty square-containing sections at a common height when there are 114 cubes. The paper gives the geometric interpretation of the tests and the catalog identifies the planar assumptions for each further bound. [Paper](../../../papers/twenty-squares-from-114-cubes.pdf) · [Finite cube catalog](../../../results/finite-cube-packing.md#twenty-squares-from-114-cubes)
+Summing this inequality over a packing at side $L<5$ forces twenty square-containing sections at a common height when there are 114 cubes. Lean and the external checks establish the one-cube estimate together. The catalog identifies the planar assumptions for each further bound. [Paper](../../../papers/twenty-squares-from-114-cubes.pdf) · [Finite cube catalog](../../../results/finite-cube-packing.md#twenty-squares-from-114-cubes)
 
 ## Replay
 
 From the repository root, run both implementations with Python 3.9 or later and a C++17 compiler supporting signed 128-bit integers and the undefined-behaviour sanitizer.
 
 ```sh
+python3 -m pip install z3-solver==4.15.4.0
+python3 -IBu verification/external/square-sections/arithmetic.py
 sh verification/external/square-sections/verify.sh
 ```
 
@@ -38,6 +40,10 @@ lake env lean --run "$dir/Export.lean" | diff -u "$dir/weights.txt" -
 
 ## What Lean proves
 
-`OneCubeBound` states the displayed one-cube inequality on the same table, scaled by 100000. Lean proves the weight totals and bonus heights, the passage from a single cube to a packing, the planar packing on the maximizing plane, and the numerical comparisons. For the actual integrated positive part $D$, Lean proves convexity and monotonicity and derives the eight-corner test on the full box. The paper relates $D$ to physical section area and justifies the square directions, affine supports and rounding. The two programs apply those tests to the finite subdivision. [Counting and local hypothesis](../../../SquarePacking/CubePacking/SquareSections/Counting.lean) · [Eight corners](../../../SquarePacking/CubePacking/SquareSections/IntegratedArea.lean) · [Packing conclusions](../../../SquarePacking/CubePacking/SquareSections.lean)
+[Band.lean](../../../SquarePacking/CubePacking/SquareSections/Band.lean) uses the physical projection Jacobian and integrates the clipped fibers to prove the required direction of the four-term area inequality. [Supports.lean](../../../SquarePacking/CubePacking/SquareSections/Supports.lean) integrates the affine function on a fixed subinterval. The result is a global lower support, exact when the subinterval is the active part of the ramp.
+
+[LocalChecks.lean](../../../SquarePacking/CubePacking/SquareSections/LocalChecks.lean) derives `OneCubeBound` from `LocalChecks`. It handles the horizontal case without division by the tilt, integrates the near-axis phase estimate, uses the [eight-corner theorem](../../../SquarePacking/CubePacking/SquareSections/IntegratedArea.lean) elsewhere and applies both [inscribed-square tests](../../../SquarePacking/CubePacking/Sections/SquareDirections.lean). Sorting and reflection preserve the required score, including the doubled midpoint.
+
+[arithmetic.py](arithmetic.py) checks the inequalities over arbitrary reals with Z3. It covers the two endpoint fibers at fixed transverse coordinate, active-interval formulas for the suffix moments, the orientation and product bounds, rounded supports and both depth tests. [verify.py](verify.py) and [verify.cpp](verify.cpp) supply the actual phases and boxes. The Lean kernel checks the deduction from these inputs. [Counting](../../../SquarePacking/CubePacking/SquareSections/Counting.lean) · [Packing conclusions and separate planar assumptions](../../../SquarePacking/CubePacking/SquareSections.lean)
 
 Daniel's equality at 21 squares is a separately verified planar input. The extension to 114 cubes at exact side five uses de Winter's proposed equality at 20 squares, still under review on 13 December 2026. [21-square record](https://squaremath.org/cases/21.html) · [20-square record](https://squaremath.org/cases/20.html) · [Candidate proof and review](https://github.com/jlevy/squares/issues/1227)

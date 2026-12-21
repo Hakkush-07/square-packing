@@ -12,7 +12,7 @@ The proposed computer-assisted proof for 16 cubes gives the following interval. 
 \boxed{s_3(n)=3\qquad(16\le n\le27).}
 ```
 
-Any packing of more than 16 cubes contains a packing of 16, and the grid attains side three through 27. Equivalently, $c_3^{\ast}(3)\ge11$, where $c_3^{\ast}(k)+1$ is the first number of deletions permitting strict compression. Whether 15 unit cubes fit below side three remains open in this argument. The new geometric reductions are presented for independent review.
+Any packing of more than 16 cubes contains a packing of 16, and the grid attains side three through 27. Equivalently, $c_3^{\ast}(3)\ge11$, where $c_3^{\ast}(k)+1$ is the first number of deletions permitting strict compression. Whether 15 unit cubes fit below side three remains open in this argument. The argument combines a Lean proof with [external geometric checks](../verification/external/sixteen/README.md#reproducing-the-checks).
 
 [16 cubes and the common face](#sixteen-cubes-and-the-common-face) · [19 cubes by weighted counting](#why-19-cubes-need-side-three) · [22 cubes by a 21-point cover](#why-22-cubes-need-side-three)
 
@@ -47,7 +47,7 @@ Choose coordinates so the two edges lie on the positive $x$ face. Counting the c
 
 With these three marks fixed, the corner, edge and face assignments leave **194** incidence patterns up to exchanging the two remaining axes. In 172 patterns at least one of the ten single-midpoint owners also owns two face centres. The first local tests eliminate 140 of these patterns, leaving 32. In the other 22, each single-midpoint owner holds at most one face centre. For example, in four of the 32 surviving patterns, the geometry forces both $D$ and a different tile to contain the point $(0.52,0,-0.25)$ relative to the container centre. Their disjointness rules out all four. [Case index and geometric exclusions](../verification/external/sixteen/common-face.md#the-two-branches) · [Two checks for the shared point](../verification/external/sixteen/two/)
 
-Lean checks the incidence enumeration, identifies the common face from the stated face tests, and deduces the interval and deletion bound. The ownership reduction, geometric assignment rules and local exclusions use mathematical arguments and external searches. The verification guide identifies the inputs to each Lean theorem and gives commands to reproduce the computations. [Lean statement](../SquarePacking/CubePacking/Sixteen.lean) · [Verification guide](../verification/external/sixteen/README.md)
+**Verification.** Lean proves the generic translation and mark budgets, reconstructs the [owner maps](../SquarePacking/CubePacking/Sixteen/Ownership.lean) and checks the 194 patterns in both views. It joins the quadratic arcs in board coordinates and derives contradictions from points and segments forced into different tiles. The [interval and deletion theorems](../SquarePacking/CubePacking/Sixteen.lean) take explicit geometric hypotheses. The [external checks](../verification/external/sixteen/README.md) cover the local inequalities, the labelled configurations, the point lists and the interval searches over rotations and translations.
 
 ## From unavoidable sets to packing bounds
 
@@ -139,7 +139,7 @@ With $m\le19$ the right side is strictly less than $113.980$. The same count giv
 
 **With the candidate planar result.** Joost de Winter's proposed $s(20)=5$ would extend exact side five to 114 cubes, give $c_3^\ast(5)\ge11$ and imply $s_3(113)\ge\sqrt{(113-19\cdot0.596)/4.10624}>4.97607$. The planar register still lists the case as open on 13 December 2026. [20-square record](https://squaremath.org/cases/20.html) · [Submission and review](https://github.com/jlevy/squares/issues/1227)
 
-Lean proves the common-plane deduction and these implications from the explicit one-cube inequality. The paper derives the local tests and both replays check their numerical coverage. The earlier area-only proof gives its own bound starting at 118. [Lean theorems](../SquarePacking/CubePacking/SquareSections.lean) · [Certificate and replay commands](../verification/external/square-sections/README.md) · [Earlier weighted planes](#weighted-parallel-planes)
+Lean derives the [one-cube inequality](../SquarePacking/CubePacking/SquareSections/LocalChecks.lean) from the phase and box checks, then proves the common-plane deduction and the implications above. The [external arithmetic](../verification/external/square-sections/arithmetic.py) checks the continuous estimates and rounding. Python and C++ replay the 201 phases and 210,793 boxes. The earlier area-only proof gives its own bound starting at 118. [Lean theorems](../SquarePacking/CubePacking/SquareSections.lean) · [Certificate and replay commands](../verification/external/square-sections/README.md) · [Earlier weighted planes](#weighted-parallel-planes)
 
 ## Weighted parallel planes
 

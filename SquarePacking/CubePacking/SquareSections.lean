@@ -2,7 +2,8 @@ module
 
 public import SquarePacking.CubePacking.Deficiency
 public import SquarePacking.CubePacking.SquareSections.Counting
-public import SquarePacking.CubePacking.SquareSections.IntegratedArea
+public import SquarePacking.CubePacking.SquareSections.LocalChecks
+public import SquarePacking.CubePacking.SquareSections.Supports
 
 /-! # Twenty squares from 114 cubes
 

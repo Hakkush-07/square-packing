@@ -111,10 +111,13 @@ private theorem Central.near_line (C : Central s p₀ q₀) (D : Diagonal p q p�
 
 /-- The opposite-side chord is wholly inside the segment. Its parameter length is
 at least the reciprocal of the Euclidean length of the segment. -/
-theorem Central.chord (C : Central s p₀ q₀) (D : Diagonal p q p₀ q₀ b)
+theorem Central.crossing (C : Central s p₀ q₀) (D : Diagonal p q p₀ q₀ b)
     (hp : p ∉ s.openTile) (hq : q ∉ s.openTile) :
     ∃ l r : ℝ, 1 / √((q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2) ≤ r - l ∧
-      Ioo l r ⊆ Icc 0 1 ∧ ∀ t ∈ Ioo l r, along p q t ∈ s.openTile := by
+      Ioo l r ⊆ Icc 0 1 ∧ (∀ t ∈ Ioo l r, along p q t ∈ s.openTile) ∧
+      (∀ t, along p q t ∈ s.openTile → t ∈ Ioo l r) ∧
+      (r - l) * ((s.coord q).1 - (s.coord p).1) = 1 ∧
+      (s.coord p).1 + l * ((s.coord q).1 - (s.coord p).1) = -1 / 2 := by
   obtain ⟨hd, he⟩ := D.slope C
   obtain ⟨z, hz, hc⟩ := C.near_line D
   rw [along_coord] at hc
@@ -149,13 +152,27 @@ theorem Central.chord (C : Central s p₀ q₀) (D : Diagonal p q p₀ q₀ b)
   have hr : r ≤ 1 := by
     by_contra! h
     exact hq (by simpa [along] using inside 1 ⟨hz'.1.trans_le hz.2, h⟩)
-  refine ⟨l, r, ?_, fun _ ht => ⟨hl.trans ht.1.le, ht.2.le.trans hr⟩, inside⟩
+  have back (t : ℝ) (ht : along p q t ∈ s.openTile) : t ∈ Ioo l r := by
+    rw [UnitSquare.openTile, mem_preimage, along_coord] at ht
+    exact (iff' t).mpr (abs_lt.mpr ht.1)
+  have hw : r - l = 1 / d := by unfold l r; rw [← sub_div]; ring
+  refine ⟨l, r, ?_, fun _ ht => ⟨hl.trans ht.1.le, ht.2.le.trans hr⟩, inside,
+    back, by rw [hw]; exact div_mul_cancel₀ _ hd.ne', by
+    change A + ((-1 / 2 - A) / d) * d = _
+    rw [div_mul_cancel₀ _ hd.ne']
+    ring⟩
   have hlen : d ≤ √((q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2) := by
     rw [← axes_sq s]
     exact le_sqrt_of_sq_le (le_add_of_nonneg_right (sq_nonneg _))
-  have hw : r - l = 1 / d := by unfold l r; rw [← sub_div]; ring
   rw [hw]
   exact one_div_le_one_div_of_le hd hlen
+
+theorem Central.chord (C : Central s p₀ q₀) (D : Diagonal p q p₀ q₀ b)
+    (hp : p ∉ s.openTile) (hq : q ∉ s.openTile) :
+    ∃ l r : ℝ, 1 / √((q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2) ≤ r - l ∧
+      Ioo l r ⊆ Icc 0 1 ∧ ∀ t ∈ Ioo l r, along p q t ∈ s.openTile := by
+  obtain ⟨l,r,w,sub,mem,_⟩ := C.crossing D hp hq
+  exact ⟨l,r,w,sub,mem⟩
 
 /-- A disjoint row of `b` nearly diagonal squares forces a connecting segment
 to have length at least `b`. No order of the squares along the segment is assumed. -/

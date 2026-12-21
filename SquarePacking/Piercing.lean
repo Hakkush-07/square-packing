@@ -3,7 +3,7 @@ module
 public import SquarePacking.Piercing.Center
 public import SquarePacking.Piercing.Density
 public import SquarePacking.Piercing.Eleven
-public import SquarePacking.Piercing.Planar
+public import SquarePacking.Piercing.Planar.Disk.Annuli
 public import SquarePacking.Piercing.SideThree
 public import SquarePacking.Piercing.Steps
 
@@ -11,7 +11,8 @@ public import SquarePacking.Piercing.Steps
 
 * `Numbers` and `Transfer` cover finite sets, interior hits and products.
 * `Fractional` treats arbitrary finite Borel measures. `Fractional.Averaging`
-  gives the dual lower bound from moving test tiles.
+  gives the dual lower bound from moving test tiles. `Fractional.Continuity`
+  proves left continuity above the unit tile diameter.
 * `Density` gives the common limit and the periodic characterization.
 * `Planar` proves the sharp density 2/√3 and the uniqueness of the unit
   triangular lattice among periodic minimizers.

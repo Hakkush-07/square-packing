@@ -329,7 +329,7 @@ a contradiction. Attainment makes all four lower bounds strict.
 \clearpage
 \section{Reproduction}
 
-Run \file{bash verify.sh} in the \repo{}{\emph{finite verification package}}, optionally appending a tile count. C++ recomputes coverage and Python checks the budgets. A second calculation for 137 sums the two exceptional roots directly. For 189 it changes the length scale, first tilt cut and summation method.
+Run \file{bash verify.sh} in the \repo{}{\emph{finite verification package}}, optionally appending a tile count. C++ recomputes coverage and Python checks the budgets. A second calculation for 137 sums the two exceptional roots directly. For 189 it changes the length scale, first tilt cut and summation method. The companion script \file{geometry.py} checks the real inequalities with Z3.
 
 In Table~\ref{tab:runs} a root consists of two center intervals and one tilt band. The first three rows also count one aligned case per center pair. Deficits are measured before corrections.
 
@@ -360,7 +360,7 @@ At side twelve the two exceptional center cells have indices $(26,99)$ and $(125
 The supplementary calculation reduces these two shortfall estimates to $32\,433$ and $62\,498$. Table~\ref{tab:budget} uses the original, larger costs.
 
 \paragraph{Scope of formalization.}
-The Lean module \file{SquarePacking.Finite.SevenDeletions} proves both contact lemmas, the tilt reduction, the counting and compensation inequalities and the eight deductions. The geometric inputs come from the external checks and their interpretation above. For $93$ tiles these are the field cost bound, zero mass on oblique projection levels and coverage of tilted tiles.
+The Lean module \file{SquarePacking.Finite.SevenDeletions} constructs the measures from tagged segments. A correction may use its horizontal diameter with the same mass, since the test requires the whole disk to fit. Lean proves the contact and tilt reductions, constructs the payments from the local alternatives and derives all eight bounds. The external checks supply the interval estimates, the two-tile tests and the finite graph. For $93$ tiles Lean proves that oblique projection levels have zero mass.
 
 \begin{thebibliography}{9}
 \bibitem{lines}

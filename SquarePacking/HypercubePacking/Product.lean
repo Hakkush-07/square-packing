@@ -45,7 +45,7 @@ private theorem product_coord_left (q : UnitCube d) (r : UnitCube e) (p : Point 
   simp only [Fin.append_left]
   rfl
 
-private theorem product_coord_right (q : UnitCube d) (r : UnitCube e) (p : Point (d + e))
+theorem product_coord_right (q : UnitCube d) (r : UnitCube e) (p : Point (d + e))
     (i : Fin e) : (q.product r).coord p (Fin.natAdd d i) = r.coord (p ∘ Fin.natAdd d) i := by
   let v : Euclidean (d + e) := WithLp.toLp 2 (p - (q.product r).center)
   let u := (q.product r).orientation.symm v

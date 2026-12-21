@@ -1,6 +1,31 @@
 """Specialize de Winter's pinned geometric routines to a periodic wall."""
 
 
+def instrument(source, output):
+    """Check the endpoint contracts in both unmodified and specialized routines."""
+    code = source.read_text()
+
+    def after(marker, check):
+        nonlocal code
+        assert code.count(marker) == 1, marker
+        code = code.replace(marker, marker + "\n" + check)
+
+    after("R[i] = cdiv(W(G) * G * (D + j), 2 * D * s[i]);", """
+            bounds::level(D, j, s[i], w[i], r[i]);
+            assert(W(2) * R[i] * D * s[i] >= W(G) * G * (D + j));""")
+    after("I B = p.w[i] - y.z + (z >= 0 ? I(W(z) * p.f[i] / G) : fdiv(z * D, t));",
+          "    bounds::reach(D, p.t[0], p.t[1], t, p.s[i], p.w[i], h-y.q, y.z, min(A,B));")
+    after("B[i][j] = b;", """
+            bounds::marginal(D, p.t[i], p.delta, p.s[i], x.a[j].q, x.a[j].z, x.hi, b);""")
+    after("I cut = I(W(G) * G * (G + s - cdiv(b.b * G, D)) / (2 * s * (G + s)));",
+          "        bounds::wall(D, b.b, s, cut);")
+    after("Params(I a, I b) : t{a, b}, delta(b - a) {",
+          "        assert(0 <= a && a < b && b <= D);")
+    after("static I check(const Box &b, I T, int &maxd) {",
+          "    static_assert(G == bounds::G && D == (1 << 24) && P == 58 * E);")
+    output.write_text('#include "bounds.hpp"\n' + code)
+
+
 def specialize(source, output):
     code = source.read_text().split("static int verify(")[0]
 

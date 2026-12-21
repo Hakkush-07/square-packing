@@ -54,7 +54,8 @@ def cases(a,k,h):
                 yield canon(S,A,U,P,D)
 perp={(i,j):around[j]-{i,r} for (i,j),r in opp.items()}
 import subprocess,sys
-p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+if __name__ == '__main__':
+    p0=subprocess.Popen([sys.argv[1] if len(sys.argv)>1 else './pairtest'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
 @lru_cache(None)
 def run(inc,A):
  print(30,len(A),*[v for p in inc+A for v in p],file=p0.stdin,flush=True)
@@ -154,7 +155,7 @@ def nozero(c):
           and perp[i,j]&((set(U)-R)|set(A)) for i,j in U.items()):continue
    raise RuntimeError(('unresolved',c,chosen))
 
-def advanced(c):
+def advanced(c, test=run):
  S,A,U,P,D=c
  T,H,pairs=prepare(c)
  U=dict(U);D=dict(D);Q={i for i,j,l in P}
@@ -186,7 +187,7 @@ def advanced(c):
    t=tuple(z*6//5 if x else y*off//5 if y else z for x,y,z in zip(X,Y,Z))
    add.extend([t,mean([X,t]),mean([M[e[i]],t])])
   av=tuple(list(dict.fromkeys(avoid[:15]+add+avoid[15:]))[:64])
-  if run(inc,av)[0]:return "propagated"
+  if test(inc,av)[0]:return "propagated"
  # Five final patterns. Interchange the last axes if needed.
  assert len(P)==1
  swap=inc[0][1]!=0
@@ -197,7 +198,7 @@ def advanced(c):
  assert u[0]==0 and abs(u[2])==500
  def check(points):
     for p in points:
-       if not run(inc,(co(p),)+av[:63])[0]:raise RuntimeError(('side',c,p))
+       if not test(inc,(co(p),)+av[:63])[0]:raise RuntimeError(('side',c,p))
  check([(250,520,u[2]*w//500) for w in [0,100,150,200,250]])
  if T&set(edges[i]):
     expected=((0,1,2,7),(0,1,2,3,4,11),((6,0),(7,3),(9,5),(10,1)),((8,2,4),),((5,2),))

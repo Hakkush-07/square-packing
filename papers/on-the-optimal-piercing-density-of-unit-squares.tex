@@ -18,8 +18,8 @@ periodic minimizer up to isometry. If interior hits are required, the
 same infimum is never attained by a periodic set. The lower bound
 combines an average over moving squares with a constraint on the two
 empty circumdisks at a long Delaunay edge. Lean verifies the finite bounds, the closed
-periodic minimum and its rigidity, and the strict lower bound for periodic
-interior hits.
+periodic minimum and its rigidity, the strict lower bound for periodic
+interior hits and the optimal densities in disks.
 \end{abstract}
 
 \section{Introduction}
@@ -743,9 +743,9 @@ the periodic faces directly. It counts two faces per site by assigning
 each triangle to its middle vertex in lexicographic order. Disjoint
 interiors give $\sum_T A(T)\le V$, which suffices for the proof.
 A finite graph argument using signed crossings proves \eqref{eq:euler}.
-The scaled-lattice argument for the open periodic infimum and the
-large-disk corollary, including the annular construction, are given here
-as mathematical proofs only.
+The \href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/Piercing/Planar/Disk}{Lean proof of Corollary~\ref{cor:disk}}
+counts fundamental cells in overlapping annuli without translating the lattices.
+The separate argument for the open periodic infimum appears only here.
 
 \section*{Acknowledgments}
 
