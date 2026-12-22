@@ -89,10 +89,13 @@ private theorem feasibleSides_nonempty (n : ℕ) : (feasibleSides n).Nonempty :=
 private theorem feasibleSides_bddBelow (n : ℕ) : BddBelow (feasibleSides n) :=
   ⟨0, fun _ hx => hx.1⟩
 
-theorem isClosed_feasibleSides (n : ℕ) : IsClosed (feasibleSides n) := by
-  apply IsSeqClosed.isClosed
-  intro x s hx hs
-  let P (j : ℕ) : Packing (Fin n) (x j) (x j) := Classical.choice (hx j).2
+/-- For a convergent sequence of sides, pass to a common subsequence
+of all tile parameters. This also lets extra closed constraints on the
+tiles pass to the limit. -/
+theorem Packing.subseq_limit {n : ℕ} {x : ℕ → ℝ} {s : ℝ}
+    (P : ∀ j, Packing (Fin n) (x j) (x j)) (hs : Tendsto x atTop (𝓝 s)) :
+    ∃ (Q : Packing (Fin n) s s) (φ : ℕ → ℕ), StrictMono φ ∧
+      ∀ i, Tendsto (fun j => ((P (φ j)).tile i).parameters) atTop (𝓝 (Q.tile i).parameters) := by
   obtain ⟨R, hR⟩ := hs.bddAbove_range
   let tile (j : ℕ) := (P j).tile
   have hcent (j : ℕ) (i : Fin n) : (tile j i).center ∈ disk 0 (2 * R + 1) := by
@@ -107,8 +110,8 @@ theorem isClosed_feasibleSides (n : ℕ) : IsClosed (feasibleSides n) := by
     linarith [hz.1.2, hz.2.2, hR (mem_range_self j)]
   obtain ⟨Q, φ, hφ, hQ⟩ := exists_subseq_tile_parameters tile _ _ hcent
   have hlim := hs.comp hφ.tendsto_atTop
-  refine ⟨ge_of_tendsto' hs (fun j => (hx j).1), ⟨Q, fun i => ?_,
-    disjoint_openTile_of_tendsto hQ (fun j => (P (φ j)).disjoint)⟩⟩
+  refine ⟨⟨Q, fun i => ?_, disjoint_openTile_of_tendsto hQ (fun j => (P (φ j)).disjoint)⟩,
+    φ, hφ, hQ⟩
   rw [← (Q i).closure_openTile]
   apply closure_minimal _ (isClosed_Icc.prod isClosed_Icc)
   intro p hp
@@ -118,6 +121,12 @@ theorem isClosed_feasibleSides (n : ℕ) : IsClosed (feasibleSides n) := by
   obtain ⟨_, h⟩ := hrect.exists
   exact ⟨⟨h.1.1, ge_of_tendsto hlim (hrect.mono fun _ h => h.1.2)⟩,
     ⟨h.2.1, ge_of_tendsto hlim (hrect.mono fun _ h => h.2.2)⟩⟩
+
+theorem isClosed_feasibleSides (n : ℕ) : IsClosed (feasibleSides n) := by
+  apply IsSeqClosed.isClosed
+  intro x s hx hs
+  obtain ⟨Q, _⟩ := Packing.subseq_limit (fun j => Classical.choice (hx j).2) hs
+  exact ⟨ge_of_tendsto' hs (fun j => (hx j).1), ⟨Q⟩⟩
 
 theorem minimumSide_attained (n : ℕ) : minimumSide n ∈ feasibleSides n :=
   (isClosed_feasibleSides n).csInf_mem (feasibleSides_nonempty n) (feasibleSides_bddBelow n)

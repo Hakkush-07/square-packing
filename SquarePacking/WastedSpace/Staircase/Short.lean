@@ -20,8 +20,8 @@ namespace SquarePacking.WastedSpace.Staircase
 
 /-- A shorter stack needs a different root from the one used for arbitrary
 fractional parts. At the left endpoint its height is strictly too large. -/
-private theorem short_frame {n : ℕ} {h r b : ℝ} (eq : (n : ℝ) = h + r)
-    (hh : 1 ≤ h) (hr : 0 < r) (half : r ≤ 1 / 2) (hb : 0 < b) (small : b ≤ 1 / 1000000)
+theorem short_frame {n : ℕ} {h r b : ℝ} (eq : (n : ℝ) = h + r)
+    (hh : 1 ≤ h) (hr : 0 < r) (room : r + b ≤ h) (hb : 0 < b) (small : b ≤ 1 / 1000000)
     (right : 3 * (r + b) ≤ h * b ^ 2) :
     ∃ f : Frame, f.t ≤ b ∧ h * f.D = n + f.t := by
   let F (t : ℝ) := h ^ 2 * (1 + t ^ 2) - (n + t) ^ 2
@@ -62,7 +62,7 @@ theorem two_short {k : ℕ} {r u : ℝ} (hr : 0 < r) (half : r ≤ 1 / 2)
     linarith only [cube,mul_le_mul_of_nonneg_left sq up.le,
       mul_le_mul_of_nonneg_right hlo (sq_nonneg u),
       congrArg (fun x : ℝ => x * k) bk, show 0 < u ^ 3 by positivity]
-  obtain ⟨f,ft,height⟩ := short_frame (n := n) (by unfold h; ring) hh hr half
+  obtain ⟨f,ft,height⟩ := short_frame (n := n) (by unfold h; ring) hh hr (by linarith)
     (by unfold b; positivity) small right
   have nk : n ≤ k := by exact_mod_cast (show (n : ℝ) ≤ k by linarith)
   have split : (k : ℝ) - r = ((k - n : ℕ) : ℝ) + h := by

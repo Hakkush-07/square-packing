@@ -107,7 +107,7 @@ private theorem pitch_bound {i : ℕ} (hi : (i : ℝ) + 1 ≤ b.r) :
 private theorem above {z : Point} (h : f.M < f.Z z) (hx : z.1 ≤ f.m + 3) :
     0 < f.Y z := by
   rw [f.Z_eq] at h
-  linarith [mul_le_mul_of_nonneg_left hx f.ht.le, f.mhi, f.small, f.Mlo, f.mlarge, f.pnn]
+  linarith [mul_le_mul_of_nonneg_left hx f.ht.le, f.mhi, f.psmall, f.small, f.Mlo, f.mlarge, f.pnn]
 
 theorem upper_bounds {i j : ℕ} (h : Row b.r (f.m + 1) i j) {z : Point}
     (hz : z ∈ (f.upperRow i j).openTile) :
@@ -148,7 +148,7 @@ theorem upper_bounds {i j : ℕ} (h : Row b.r (f.m + 1) i j) {z : Point}
       (show 0 ≤ (f.m : ℝ) + 1 - i by linarith [b.r_le])
     have e' : ((f.m : ℝ) + 1 - i) * (f.p * f.t) ≤ 2 * f.p := by
       have hh : ((f.m : ℝ) + 1 - i) * f.t ≤ 2 := by
-        linarith [f.mhi, mul_nonneg inn f.ht.le, f.small]
+        linarith [f.mhi, f.psmall, mul_nonneg inn f.ht.le, f.small]
       linarith [mul_le_mul_of_nonneg_left hh f.pnn]
     have zl : f.M + i < z.2 := by
       unfold Frame.Z at low

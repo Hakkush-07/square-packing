@@ -31,12 +31,33 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-orientation-square-packing-near-integers.pdf"
   - type: unpublished
+    title: Three orientations are necessary at large noninteger optima
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf"
+  - type: unpublished
+    title: How many orientations does strict compression need?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/how-many-orientations-does-strict-compression-need.pdf"
+  - type: unpublished
     title: Tilt scales and one extra square
     authors:
       - given-names: Hakan
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tilt-scales-and-one-extra-square.pdf"
+  - type: unpublished
+    title: Which tilt thresholds can be sharp together?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/which-tilt-thresholds-can-be-sharp-together.pdf"
   - type: unpublished
     title: Seven deletions from a square grid
     authors:

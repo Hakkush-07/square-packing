@@ -44,28 +44,29 @@ theorem TransportDirection.lintegral_scaledSection (d : TransportDirection) {L :
 
 /-- Change of variables for a weighted integral on an arbitrary measurable
 physical section set, including the complement of the good set. -/
-theorem Packing.lintegral_normalizedDensity_section {ι : Type*} [Fintype ι] {a b : ℝ}
-    (P : Packing ι a b) (hE : 0 < P.waste) (T : ℝ) (d : TransportDirection)
+theorem Packing.lintegral_weightDensity_section {ι : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (hE : 0 < P.waste) (w : ι → ℝ) (d : TransportDirection)
     {S : Set Point} (hS : MeasurableSet S) (e : Point → ℝ≥0∞) :
     let L := P.waste ^ 2
     (∫⁻ p in d.scaledSection L ⁻¹' S,
-      ENNReal.ofReal (P.normalizedDensity T p) * e (d.scaledSection L p)) =
+      ENNReal.ofReal (rescaleField L L (P.weightDensity w) p) * e (d.scaledSection L p)) =
       ENNReal.ofReal L⁻¹ * ∫⁻ p in S, ENNReal.ofReal
-        (P.smallAngleDensity (T / P.waste) (d.physical p)) * e p := by
+        (P.weightDensity w (d.physical p)) * e p := by
   intro L
   have hL : 0 < L := sq_pos_of_pos hE
-  let ρ (z : Point) := ENNReal.ofReal (P.smallAngleDensity (T / P.waste) (d.physical z))
+  let ρ (z : Point) := ENNReal.ofReal (P.weightDensity w (d.physical z))
   let g := S.indicator fun z => ρ z * e z
   have he (p : Point) :
       (d.scaledSection L ⁻¹' S).indicator
-        (fun p => ENNReal.ofReal (P.normalizedDensity T p) * e (d.scaledSection L p)) p =
+        (fun p => ENNReal.ofReal (rescaleField L L (P.weightDensity w) p) *
+          e (d.scaledSection L p)) p =
         ENNReal.ofReal L * g (d.scaledSection L p) := by
     by_cases hp : d.scaledSection L p ∈ S
     · rw [indicator_of_mem (show p ∈ d.scaledSection L ⁻¹' S from hp)]
       dsimp only [g]
       rw [indicator_of_mem hp]
       simp only [ρ, TransportDirection.scaledSection,
-        d.physical.apply_symm_apply, normalizedDensity, rescaleField, ENNReal.ofReal_mul hL.le,
+        d.physical.apply_symm_apply, rescaleField, ENNReal.ofReal_mul hL.le,
         mul_assoc, L]
     · simp [g, indicator, hp]
   rw [← lintegral_indicator (hS.preimage (d.measurable_scaledSection L))]
@@ -73,6 +74,17 @@ theorem Packing.lintegral_normalizedDensity_section {ι : Type*} [Fintype ι] {a
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, d.lintegral_scaledSection hL,
     ← mul_assoc, ← ENNReal.ofReal_mul hL.le, show L * (L ^ 2)⁻¹ = L⁻¹ by field_simp,
     ← lintegral_indicator hS]
+
+theorem Packing.lintegral_normalizedDensity_section {ι : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (hE : 0 < P.waste) (T : ℝ) (d : TransportDirection)
+    {S : Set Point} (hS : MeasurableSet S) (e : Point → ℝ≥0∞) :
+    let L := P.waste ^ 2
+    (∫⁻ p in d.scaledSection L ⁻¹' S,
+      ENNReal.ofReal (P.normalizedDensity T p) * e (d.scaledSection L p)) =
+      ENNReal.ofReal L⁻¹ * ∫⁻ p in S, ENNReal.ofReal
+        (P.smallAngleDensity (T / P.waste) (d.physical p)) * e p :=
+  P.lintegral_weightDensity_section hE (fun i =>
+    if (P.tile i).inclination ≤ T / P.waste then (P.tile i).inclination ^ 2 else 0) d hS e
 
 def TransverseFlow.scaledPackingPhase {v : Point → ℝ} {s : ℝ} (F : TransverseFlow v s)
     {ι : Type*} (d : TransportDirection) (tile : ι → UnitSquare) (r L : ℝ) (p : Point) : ℂ :=
@@ -94,12 +106,13 @@ theorem TransverseFlow.measurable_scaledPackingPhase {ι : Type*} (d : Transport
 /-- A good set and a weighted prediction error for one transport direction. -/
 def Packing.DirectionalPhasePrediction {ι κ : Type*} [Fintype ι] {a b : ℝ}
     (P : Packing ι a b) (tile : κ → UnitSquare) (C K T R : ℝ) (d : TransportDirection)
-    (error : ℝ := R ^ 2 / P.waste ^ 2) (rate : ℝ := K * (R / P.waste)) : Prop :=
+    (error : ℝ := R ^ 2 / P.waste ^ 2) (rate : ℝ := K * (R / P.waste))
+    (loss : ℝ := T / R) : Prop :=
   let E := P.waste
   let r := K * (R / E)
   ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile r) s) (G : Set Point),
     d.ExteriorSection tile s ∧ MeasurableSet G ∧
-    (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * (T / R)) ∧
+    (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ ENNReal.ofReal (C * loss) ∧
     (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
       ‖d.phase tile (d.scaledSection (E ^ 2) p) - F.scaledPackingPhase d tile rate (E ^ 2) p‖ₑ) ≤
         ENNReal.ofReal (C * (error + T / E))

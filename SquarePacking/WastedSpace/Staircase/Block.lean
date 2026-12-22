@@ -58,33 +58,38 @@ structure Block (f : Frame) where
   r : ℕ
   width : W ∈ Ico f.w (f.w + f.t)
   rle : r ≤ f.m
-  rlo : (f.m : ℝ) - 6 ≤ r
-  reset : W - 2 + f.t * f.rise r ∈ Ico f.w (f.w + f.t)
+  rlo : (f.m : ℝ) - 6 - f.m * f.p ≤ r
 
 namespace Block
 
 variable {f : Frame}
 
-theorem choose {W : ℝ} (hW : W ∈ Ico f.w (f.w + f.t)) :
-    ∃ b : Block f, b.W = W := by
-  let z := ⌈(2 + f.w - W) / f.t - f.M - 4 * f.p - 2 * f.s⌉
-  have h := width_reset f.t f.w W f.M f.p f.s f.ht
-  change W - 2 + f.t * (f.M + (z : ℝ) + 4 * f.p + 2 * f.s) ∈ Ico f.w (f.w + f.t) at h
-  have lo : (f.m : ℝ) - 6 ≤ z := by
-    apply le_of_mul_le_mul_left _ f.ht
+theorem choose {ν W : ℝ} (pos : 0 < ν) (le : ν ≤ f.t) (ml : 1 ≤ ν * f.m)
+    (hW : W ∈ Ico f.w (f.w + ν)) :
+    ∃ b : Block f, b.W = W ∧ W - 2 + ν * f.rise b.r ∈ Ico f.w (f.w + ν) := by
+  let z := ⌈(2 + f.w - W) / ν - f.M - 4 * f.p - 2 * f.s⌉
+  have h := width_reset ν f.w W f.M f.p f.s pos
+  change W - 2 + ν * (f.M + (z : ℝ) + 4 * f.p + 2 * f.s) ∈ Ico f.w (f.w + ν) at h
+  have lo : (f.m : ℝ) - 6 - f.m * f.p ≤ z := by
+    apply le_of_mul_le_mul_left _ pos
     have u : f.M + 4 * f.p + 2 * f.s ≤ (f.m : ℝ) + 2 := by
       linarith [f.Mhi, f.shi, f.psmall]
-    linarith only [h.1, hW.2, f.mhi, mul_le_mul_of_nonneg_left u f.ht.le, f.ht]
+    have mh := (mul_le_mul_of_nonneg_right le (Nat.cast_nonneg _)).trans f.mhi
+    linarith only [h.1, hW.2, mh, mul_le_mul_of_nonneg_left u pos.le, pos,
+      mul_le_mul_of_nonneg_right ml f.pnn]
   have hi : (z : ℝ) ≤ f.m := by
-    apply le_of_mul_le_mul_left _ f.ht
+    apply le_of_mul_le_mul_left _ pos
     have u : (f.m : ℝ) + 1 ≤ f.M + 4 * f.p + 2 * f.s := by
       linarith [f.Mlo, f.pnn, f.sp]
-    linarith only [h.2, hW.1, f.mlo, mul_le_mul_of_nonneg_left u f.ht.le]
-  have nn : 0 ≤ z := by exact_mod_cast (show 0 ≤ (z : ℝ) by linarith [f.mlarge])
+    linarith only [h.2, hW.1, ml, mul_le_mul_of_nonneg_left u pos.le]
+  have nn : 0 ≤ z := by
+    have q := mul_le_mul_of_nonneg_left f.psmall (Nat.cast_nonneg f.m)
+    exact_mod_cast (show 0 ≤ (z : ℝ) by linarith [f.mlarge])
   have eq : (z.toNat : ℝ) = z := by exact_mod_cast Int.toNat_of_nonneg nn
-  refine ⟨⟨W, z.toNat, hW, ?_, by rwa [eq], ?_⟩, rfl⟩
+  refine ⟨⟨W, z.toNat, ⟨hW.1, by linarith [hW.2]⟩, ?_, by rwa [eq]⟩, rfl, ?_⟩
   · exact_mod_cast (show (z.toNat : ℝ) ≤ f.m by rwa [eq])
-  · rwa [f.rise_eq, eq]
+  · change W - 2 + ν * f.rise z.toNat ∈ _
+    rwa [f.rise_eq, eq]
 
 variable (b : Block f)
 
@@ -114,26 +119,25 @@ theorem height {z : Point} (hz : z ∈ b.region) : z.2 < 4 * f.m := by
   unfold Frame.X at hX
   linarith [f.width_le b.width.2, mul_le_mul_of_nonneg_right f.small y0, f.mlarge]
 
-/-- The part of the trapezoid removed at a step consists of the block
-and two unit-width strips. Its area minus the tile count in the block and
-the strip area is O(mp), uniformly over the reset interval. -/
-theorem area_step (h : ℝ) :
-    f.area b.W h ≤ b.count + 2 * (h - f.rise b.r) +
-      f.area (b.W - 2 + f.t * f.rise b.r) (h - f.rise b.r) + 40 * f.m * f.p := by
+/-- Area lost by one step including the two strips, measured at the
+actual slope ν. The width A includes the allowance for the difference
+between the slopes of the columns and the wall. -/
+theorem area_step (h : ℝ) {ν A : ℝ} (le : ν ≤ f.t)
+    (wu : A ≤ (f.m : ℝ) - 1 + 9 * f.p) (reset : ν * f.rise b.r ≤ 2 + ν) :
+    A * h + ν * h ^ 2 / 2 ≤ b.count + 2 * (h - f.rise b.r) +
+      (A - 2 + ν * f.rise b.r) * (h - f.rise b.r) +
+      ν * (h - f.rise b.r) ^ 2 / 2 + 45 * f.m * f.p := by
   let u := f.rise b.r
   have hu : 0 ≤ u := le_trans (Nat.cast_nonneg _) b.rise_ge
-  have wu : b.W ≤ (f.m : ℝ) - 1 + 7 * f.p := by
-    linarith [b.width.2, f.whi, f.t_le, f.ht]
-  have tu : f.t * u ≤ 2 + f.t := by
-    unfold u; linarith [b.reset.2, b.width.1]
-  have hh : f.t * u ^ 2 / 2 ≤ u + 2 := by
+  have hh : ν * u ^ 2 / 2 ≤ u + 2 := by
+    have tu : ν * u ≤ 2 + ν := reset
     linarith [mul_le_mul_of_nonneg_right tu hu, f.small]
-  have pu : f.p * u ≤ 3 * f.m * f.p :=
-    by have e : u ≤ 3 * f.m := by unfold u; linarith [b.rise_le, f.mlarge]
-       linarith [mul_le_mul_of_nonneg_left e f.pnn]
+  have pu : f.p * u ≤ 3 * f.m * f.p := by
+    have e : u ≤ 3 * f.m := by unfold u; linarith [b.rise_le, f.mlarge]
+    linarith [mul_le_mul_of_nonneg_left e f.pnn]
   have mu := mul_le_mul_of_nonneg_left (f.rise_hi b.r) (Nat.cast_nonneg f.m)
   change (f.m : ℝ) * u ≤ _ at mu
-  unfold Frame.area count
+  unfold count
   dsimp only [u] at hu mu hh pu
   linarith only [mul_le_mul_of_nonneg_right wu hu, mu, hh, pu, b.rlo, f.mp]
 

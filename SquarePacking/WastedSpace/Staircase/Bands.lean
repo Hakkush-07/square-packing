@@ -111,6 +111,40 @@ theorem grid_aux {A : Set ℝ} (ang : 0 ∈ A) (n : ℕ) {h W : ℝ} (hw : 0 ≤
     unfold area
     linarith [f.small]
 
+/-- Assemble a band for a prescribed number of stacks, retaining
+the contributions of both ends at every angle. -/
+theorem assemble_band {A : Set ℝ} {h ℓ W b : ℝ} {n J : ℕ} {p : ℝ → ℝ}
+    (ang : f.β ∈ A) (height : h * f.D = n + f.t)
+    (Wp : 0 ≤ W) (eq : ℓ = 2 * W + f.t * h + J * f.D)
+    (g : Supplies A (f.trapezoid W h) b p) :
+    Supplies A (box ℓ h) (b + J * (n : ℝ) + b)
+      (p + atAngle f.β (J * (n : ℝ)) + p) := by
+  have jp := Nat.cast_nonneg (α := ℝ) J
+  have jd := mul_le_mul_of_nonneg_left f.Dlo jp
+  let middle := {z | 0 < z.2 ∧ z.2 < h ∧ W < f.X z ∧ f.X z < W + J * f.D}
+  let right := {z | z ∈ box ℓ h ∧ W + J * f.D < f.X z}
+  let left := {z | z ∈ box ℓ h ∧ f.X z < W + J * f.D}
+  have mid : middle ⊆ left := by
+    rintro z ⟨y,y',a,b⟩
+    refine ⟨⟨?_,?_,y,y'⟩,b⟩
+    · unfold X at a; linarith [mul_pos f.ht y]
+    · unfold X at b; linarith [mul_lt_mul_of_pos_left y' f.ht]
+  have sub : f.trapezoid W h ⊆ left := by
+    rintro z ⟨x,a,y,y'⟩
+    refine ⟨⟨x,?_,y,y'⟩, by linarith⟩
+    unfold X at a; linarith [mul_lt_mul_of_pos_left y' f.ht]
+  have shift : ∀ z ∈ f.trapezoid W h, (ℓ - z.1, h - z.2) ∈ right := by
+    rintro z ⟨x,a,y,y'⟩
+    simp only [right, box, X, mem_ofPred_eq]
+    unfold X at a
+    exact ⟨⟨by linarith [mul_lt_mul_of_pos_left y' f.ht], by linarith, by linarith,
+      by linarith⟩, by linarith⟩
+  have strip := (f.stack_fit (Set.mem_singleton f.β) height W J).single ang
+  have half := Supplies.add g strip sub mid
+    (fun _ hu hv => (not_lt_of_ge hu.2.1.le) hv.2.2.1)
+  exact (half.add (T := box ℓ h) (g.halfTurn ℓ h shift)
+    (fun _ hz => hz.1) (fun _ hz => hz.1) (fun _ hl hr => (not_lt_of_ge hl.2.le) hr.2))
+
 /-- The stack count excludes the two end trapezoids, including the rounding
 of the number of stacks. Their fillings still contribute to the total. -/
 theorem band_with_counts {A : Set ℝ} (ang : f.β ∈ A) {h ℓ w₀ cost : ℝ} {n : ℕ}
@@ -135,30 +169,7 @@ theorem band_with_counts {A : Set ℝ} (ang : f.β ∈ A) {h ℓ w₀ cost : ℝ
   have jp := Nat.cast_nonneg (α := ℝ) J
   have jd := mul_le_mul_of_nonneg_left f.Dlo jp
   have le : (J : ℝ) ≤ ℓ := by linarith [mul_nonneg f.ht.le hh]
-  let middle := {z | 0 < z.2 ∧ z.2 < h ∧ W < f.X z ∧ f.X z < W + J * f.D}
-  let right := {z | z ∈ box ℓ h ∧ W + J * f.D < f.X z}
-  let left := {z | z ∈ box ℓ h ∧ f.X z < W + J * f.D}
-  have mid : middle ⊆ left := by
-    rintro z ⟨y,y',a,b⟩
-    refine ⟨⟨?_,?_,y,y'⟩,b⟩
-    · unfold X at a; linarith [mul_pos f.ht y]
-    · unfold X at b; linarith [mul_lt_mul_of_pos_left y' f.ht]
-  have sub : f.trapezoid W h ⊆ left := by
-    rintro z ⟨x,a,y,y'⟩
-    refine ⟨⟨x,?_,y,y'⟩, by linarith⟩
-    unfold X at a; linarith [mul_lt_mul_of_pos_left y' f.ht]
-  have shift : ∀ z ∈ f.trapezoid W h, (ℓ - z.1, h - z.2) ∈ right := by
-    rintro z ⟨x,a,y,y'⟩
-    simp only [right, box, X, mem_ofPred_eq]
-    unfold X at a
-    exact ⟨⟨by linarith [mul_lt_mul_of_pos_left y' f.ht], by linarith, by linarith,
-      by linarith⟩, by linarith⟩
-  have g := ends W hw'
-  have strip := (f.stack_fit (Set.mem_singleton f.β) height W J).single ang
-  have half := Supplies.add g strip sub mid
-    (fun _ hu hv => (not_lt_of_ge hu.2.1.le) hv.2.2.1)
-  apply (half.add (T := box ℓ h) (g.halfTurn ℓ h shift)
-    (fun _ hz => hz.1) (fun _ hz => hz.1) (fun _ hl hr => (not_lt_of_ge hl.2.le) hr.2)).lower
+  apply (f.assemble_band ang height Wp eq (ends W hw')).lower
   · unfold area
     linarith only [congrArg (fun x => x * h) eq, congrArg (fun x : ℝ => (J : ℝ) * x) height,
       mul_le_mul_of_nonneg_right le f.ht.le]
@@ -174,15 +185,12 @@ theorem band {A : Set ℝ} (ang : f.β ∈ A) {h ℓ w₀ cost : ℝ} {n : ℕ}
     Fits A (box ℓ h) (ℓ * h - ℓ * f.t - 2 * cost) :=
   (f.band_with_counts ang height hw hh wide ends).forget
 
-/-- The core may itself contain a different stack packing. -/
-theorem square_with_counts {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} (ang : f.β ∈ A)
-    {h L w₀ cost : ℝ} {n k : ℕ}
-    (core : Supplies A (box k k) b p)
-    (height : h * f.D = n + f.t) (split : L = k + h) (hw : 0 ≤ w₀) (hh : 0 ≤ h)
-    (wide : f.t * h + 2 * w₀ ≤ k)
-    (ends : ∀ W ∈ Icc w₀ (w₀ + 1), Fits A (f.trapezoid W h) (f.area W h - cost)) :
-    Supplies A (box L L) (b + (L ^ 2 - k ^ 2) - 2 * L * f.t - 4 * cost)
-      (p + atAngle f.β (L ^ 2 - k ^ 2 - 2 * L * f.t - 2 * (2 * (w₀ + 1) + f.t * h) * h)) := by
+/-- Join an integer core to two bands by turning the shorter band
+through a quarter turn. All signed angle counts are preserved. -/
+theorem assemble_square {A : Set ℝ} {b x y h L : ℝ} {p q r : ℝ → ℝ} {k : ℕ}
+    (core : Supplies A (box k k) b p) (split : L = k + h) (hh : 0 ≤ h)
+    (short : Supplies A (box k h) x q) (long : Supplies A (box L h) y r) :
+    Supplies A (box L L) (b + x + y) (p + q + r) := by
   have kle : (k : ℝ) ≤ L := by linarith
   let bot := {z | z ∈ box L L ∧ z.2 < k}
   let side := {z | z ∈ bot ∧ k < z.1}
@@ -199,12 +207,25 @@ theorem square_with_counts {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} (ang : f.β
     rintro z ⟨a,b,c,d⟩
     simp only [top, box, mem_ofPred_eq, zero_add]
     exact ⟨⟨a,b,by positivity,by linarith⟩,by linarith⟩
-  have s := (f.band_with_counts ang height hw hh wide ends).turn L 0 turn
-  have u := (f.band_with_counts ang height hw hh (wide.trans kle) ends).move 0 k up
+  have s := short.turn L 0 turn
+  have u := long.move 0 k up
   have base := core.add s grid (fun _ hz => hz.1)
     (fun _ h₁ h₂ => (not_lt_of_ge h₁.2.1.le) h₂.2)
-  apply (base.add (T := box L L) u (fun _ hz => hz.1) (fun _ hz => hz.1)
-    (fun _ h₁ h₂ => (not_lt_of_ge h₁.2.le) h₂.2)).lower
+  exact (base.add (T := box L L) u (fun _ hz => hz.1) (fun _ hz => hz.1)
+    (fun _ h₁ h₂ => (not_lt_of_ge h₁.2.le) h₂.2))
+
+/-- The core may itself contain a different stack packing. -/
+theorem square_with_counts {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} (ang : f.β ∈ A)
+    {h L w₀ cost : ℝ} {n k : ℕ}
+    (core : Supplies A (box k k) b p)
+    (height : h * f.D = n + f.t) (split : L = k + h) (hw : 0 ≤ w₀) (hh : 0 ≤ h)
+    (wide : f.t * h + 2 * w₀ ≤ k)
+    (ends : ∀ W ∈ Icc w₀ (w₀ + 1), Fits A (f.trapezoid W h) (f.area W h - cost)) :
+    Supplies A (box L L) (b + (L ^ 2 - k ^ 2) - 2 * L * f.t - 4 * cost)
+      (p + atAngle f.β (L ^ 2 - k ^ 2 - 2 * L * f.t - 2 * (2 * (w₀ + 1) + f.t * h) * h)) := by
+  have kle : (k : ℝ) ≤ L := by linarith
+  apply (assemble_square core split hh (f.band_with_counts ang height hw hh wide ends)
+    (f.band_with_counts ang height hw hh (wide.trans kle) ends)).lower
   · rw [split]
     linarith only [mul_nonneg hh f.ht.le]
   · intro x

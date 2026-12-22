@@ -22,7 +22,7 @@ namespace SquarePacking.WastedSpace
 
 open Filter
 
-private theorem below_powers {C : ℝ} (hc : 0 < C) :
+theorem below_powers {C : ℝ} (hc : 0 < C) :
     ∃ D > (0 : ℝ), ∀ {L r E : ℝ} {k : ℕ}, 1 ≤ L → L = k - r → 0 < r → r ≤ 1 / 2 →
       1 ≤ E → L ≤ C * E ^ 2 → r * L ≤ C * (E + E ^ 3 / L) →
       max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ)) ≤ D * E := by

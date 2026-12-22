@@ -6,7 +6,7 @@ A square of integer side $k$ holds exactly $k^2$ unit squares. How much area mus
 
 Tiles may rotate and translate independently. Their interiors must be disjoint, and their boundaries may touch. Write $P(x)$ for the maximum number of tiles in a square of side $x$, $W(a,b)$ for the least uncovered area in an $a\times b$ rectangle, $W(x)=W(x,x)=x^2-P(x)$, and $s(n)$ for the least square side that holds $n$ tiles. Let $c^\ast(k)$ be the largest number of deletions that still force side $k$. Then $D(k)=c^\ast(k)+1$ is the first count that permits a smaller square.
 
-For the corresponding questions with a limited number of angles, see [orientations and tilt](orientations.md). That page also gives [inclination counts for unrestricted packings](orientations.md#how-many-tiles-must-turn).
+For the corresponding questions with a limited number of angles, see [orientations and tilt](orientations.md). That page also gives [the exact criterion for two orientations at large counts](orientations.md#noninteger-optima) and [inclination counts for unrestricted packings](orientations.md#how-many-tiles-must-turn).
 
 ## Theorems
 
@@ -109,6 +109,8 @@ c^\ast(k)=\Theta(k^{3/8}).
 After three deletions, [the remaining six squares still need side three](https://doi.org/10.37236/1631). After the fourth, [five fit at side $2+1/\sqrt2$](https://erich-friedman.github.io/papers/squares/squares.html). Thus $c^\ast(3)=3$ and the jump in waste has size $D(3)=4$. In general the largest feasible count stabilizes just below $k$, so the uncovered area tends to $D(k)$ from the left.
 
 A horizontal cut through opposite sides of a tile uses at least one unit of width. In width strictly below an integer $a$, at most $a-1$ such chords fit side by side. In an integer rectangle of height $b$, counting the missing width across heights and applying the same small-angle estimate gives $b\lesssim E^{8/3}$, where $E=ab-N$ counts the tiles missing from the original grid.
+
+**Limiting the number of orientations.** With [at most three orientations](orientations.md#strict-compression), the deletion order increases to $k^{2/5}$. Four orientations suffice for the unrestricted order $k^{3/8}$.
 
 **Working estimate for the constant.** A refinement of [Ryu’s construction](https://doi.org/10.5281/zenodo.23278927) proposes
 
@@ -283,7 +285,7 @@ The lattice argument gives the one-tile exponent $-4/5$ independently of the Fou
 import SquarePacking
 ```
 
-The [packing model](../SquarePacking/Geometry/Basic.lean#L29) defines [containment and disjointness](../SquarePacking/Geometry/Basic.lean#L155) and [minimum waste](../SquarePacking/Geometry/Basic.lean#L241). The [threshold definitions](../SquarePacking/Deficiency/Basic.lean#L149) distinguish the final deletion count that forces side $k$ from the first that allows compression. The Lean name for $\lVert x\rVert$ is `SquarePacking.integerDistance`.
+The [packing model](../SquarePacking/Geometry/Basic.lean#L29) defines [containment and disjointness](../SquarePacking/Geometry/Basic.lean#L155) and [minimum waste](../SquarePacking/Geometry/Basic.lean#L241). The [threshold definitions](../SquarePacking/Deficiency/Basic.lean#L158) distinguish the final deletion count that forces side $k$ from the first that allows compression. The Lean name for $\lVert x\rVert$ is `SquarePacking.integerDistance`.
 
 For the extra $1/(84L)$ gain, Lean constructs the fine measure from `field16.txt` and proves that a signed shift along either axis gains at most $`649050539567\,|t|/32000000000`$ in mass. The proof includes integration of the new chords, reduction to aligned 23-cell windows, and a kernel check of the table sums. Lean [assembles the field](../SquarePacking/Finite/Patches.lean) from rectangle contributions and counts each supplement in overlaps. The [triangle estimate](../SquarePacking/Finite/Patches/Triangle.lean) uses planar Brunn–Minkowski. The external replays supply the cells and local coverage tests for both meshes. [Fine density](../SquarePacking/Finite/FineGrid.lean) · [Wall-gain theorem](../SquarePacking/Finite/FineGrid/Windows.lean) · [Kernel certificate](../SquarePacking/Finite/FineGrid/Certificate.lean) · [Verification guide](../docs/verification.md#finite-squares-and-half-integer-rectangles)
 
@@ -301,9 +303,9 @@ The [local Göbel bound](../SquarePacking/Finite/Goebel.lean) and [rigidity at e
 | Seven deletions at sides 7–14 | [Boundary limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean) · [Shared edges](../SquarePacking/Finite/SevenDeletions/Contact.lean) · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) · [Eight bounds](../SquarePacking/Finite/SevenDeletions.lean) · [External checks](../verification/external/seven-deletions/README.md) |
 | Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L163) · [Layers](../SquarePacking/Finite/Goebel.lean#L176) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L186) |
-| Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L61) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L164) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
+| Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L61) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L197) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
 | Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L249) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L138) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |
-| Deletion lower bound and exact left limit | [cStar_three_eighths](../SquarePacking/Deficiency.lean#L23) · [Count stabilization](../SquarePacking/Deficiency/Basic.lean#L206) · [tendsto_minimumWaste_left_cStar](../SquarePacking/Deficiency.lean#L32) |
+| Deletion lower bound and exact left limit | [cStar_three_eighths](../SquarePacking/Deficiency.lean#L23) · [Count stabilization](../SquarePacking/Deficiency/Basic.lean#L215) · [tendsto_minimumWaste_left_cStar](../SquarePacking/Deficiency.lean#L32) |
 | Deletion upper bound $O(k^{2/5})$ using Evan Daniel’s formalization of Ryu’s staircase | [cStar_isBigO_two_fifths](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L53) · [Source and attribution](../vendor/evand/README.md) |
 | Strip measure and rectangle bounds | [Total mass](../SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one enlarged tile](../SquarePacking/StripMeasure/Measure.lean#L77) · [One direction](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Both directions](../SquarePacking/StripMeasure/Rectangle.lean#L90) |
 | Minimum sides | [minimumSide_lower](../SquarePacking/StripMeasure.lean#L18) · [minimumSide_sq_sub_one](../SquarePacking/StripMeasure.lean#L70) · [Three squares](../SquarePacking/StripMeasure/SmallBox.lean#L89) |

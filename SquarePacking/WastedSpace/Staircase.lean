@@ -35,7 +35,7 @@ private theorem common {L x : ℝ} (hx : 4000000 ≤ x) (hL : 4 * x ^ 2 ≤ L) :
   have tl : 1 ≤ f.t * x := by linarith
   have mx : (f.m : ℝ) ≤ 2*x := by
     apply le_of_mul_le_mul_left _ f.ht
-    linarith [f.mhi,f.small]
+    linarith [f.mhi,f.psmall]
   have mh : 2 * f.m ≤ h := by nlinarith
   have hh : h ≤ 2 * x ^ 2 := by nlinarith
   have hk : h ≤ k := by linarith

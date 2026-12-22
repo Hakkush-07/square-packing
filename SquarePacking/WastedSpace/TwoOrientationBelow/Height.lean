@@ -23,7 +23,7 @@ namespace SquarePacking.WastedSpace.TwoOrientationBelow
 
 open Chords
 
-private theorem section_cost {K δ : ℝ} (hK : 0 < K) (hd : 0 < δ) :
+theorem section_cost {K δ : ℝ} (hK : 0 < K) (hd : 0 < δ) :
     ∃ C > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L) {a b : ℝ},
       1 ≤ L → 1 ≤ P.waste → 0 ≤ a → (∀ i, (P.tile i).inclination ≤ b) →
       (∀ i, (P.tile i).inclination ≤ a ∨ b ≤ (P.tile i).inclination) →
@@ -131,7 +131,7 @@ theorem separated_height :
       linarith only [congrArg (fun z => A * Real.sqrt B * (J+B) * P.waste * z) sq]
 
 
-private theorem distance_below {k : ℕ} {r L : ℝ} (hl : 1 ≤ L) (side : L = k - r)
+theorem distance_below {k : ℕ} {r L : ℝ} (hl : 1 ≤ L) (side : L = k - r)
     (hr : 0 < r) (half : r ≤ 1 / 2) : integerDistance L = r := by
   have hk : 1 ≤ k := by exact_mod_cast (show (1:ℝ) ≤ k by linarith)
   have e : L = ((k-1:ℕ) : ℝ) + (1-r) := by rw [Nat.cast_sub hk,Nat.cast_one]; linarith

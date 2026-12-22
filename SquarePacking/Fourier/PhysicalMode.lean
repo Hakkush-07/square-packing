@@ -14,7 +14,7 @@ open scoped ENNReal ContDiff
 
 namespace SquarePacking
 
-private def macroPackingFlow {ι : Type*} (d : TransportDirection) (tile : ι → UnitSquare)
+def macroPackingFlow {ι : Type*} (d : TransportDirection) (tile : ι → UnitSquare)
     (r : ℝ) {s L : ℝ} (hL : 0 < L) (F : TransverseFlow (d.velocity tile r) s) :
     TransverseFlow (d.sectionVelocity (rescaleField 1 L (transportSlope tile r))) (s / L) where
   position := (F.rescaled hL).position
@@ -27,7 +27,7 @@ private def macroPackingFlow {ι : Type*} (d : TransportDirection) (tile : ι �
     rw [← h]
     exact (F.rescaled hL).velocity t l
 
-private theorem macroPackingFlow_phase {ι : Type*} (d : TransportDirection) (tile : ι → UnitSquare)
+theorem macroPackingFlow_phase {ι : Type*} (d : TransportDirection) (tile : ι → UnitSquare)
     (r : ℝ) {w s L : ℝ} (hL : 0 < L) (F : TransverseFlow (d.velocity tile w) s) (p : Point) :
     F.scaledPackingPhase d tile r L p =
       gridPhase ((macroPackingFlow d tile w hL F).predictedLift

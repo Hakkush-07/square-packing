@@ -24,7 +24,7 @@ open Chords
 
 variable {L : ℝ} {n k : ℕ} (P : Packing (Fin n) L L)
 
-private theorem weight_bound {m : ℕ} (hl : 0 ≤ L) (s : Finset (Fin n)) {a D : ℝ}
+theorem weight_bound {m : ℕ} (hl : 0 ≤ L) (s : Finset (Fin n)) {a D : ℝ}
     (ha : 0 ≤ a) (hd : 0 ≤ D) (cap : ∀ i ∈ s, (P.tile i).inclination ≤ a)
     (width : ∀ y : ℝ, 0 ≤ y →
       volume (Icc 0 L ∩ TransportDirection.vertical.defectiveSection P.pinwheelCompletion y

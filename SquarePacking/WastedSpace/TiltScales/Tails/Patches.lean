@@ -70,7 +70,7 @@ private theorem strip {b : ℝ} {p : ℝ → ℝ}
     exact ⟨l,r,s,t.trans_le h⟩) (fun _ h => h.1) (fun _ u v => (not_lt_of_ge u.2.2.2.le) v.2)
   rwa [add_zero] at full
 
-private theorem beside {p q : ℝ → ℝ} {b d : ℝ} {M : ℕ}
+theorem beside {p q : ℝ → ℝ} {b d : ℝ} {M : ℕ}
     (a : Supplies A (box M k) b p) (g : Supplies A (box B k) d q) :
     Supplies A (box ((M : ℝ) + B) k) (b + d) (p + q) := by
   let U := {z | z ∈ box ((M : ℝ) + B) k ∧ (M : ℝ) < z.1}

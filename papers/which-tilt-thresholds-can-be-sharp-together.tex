@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\paperdetails[Sharp tilt thresholds]{Which tilt thresholds can be sharp together?}
+  {A square-root summability criterion for the limiting counts of tilted tiles}
+\allowdisplaybreaks[2]
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\dA}{\,\mathrm{d}p}
+\newcommand{\hh}{\mathbf h}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\source}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/#1.pdf}{\emph{#2}}}
+\newcommand{\lib}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/#1.lean}{#2}}
+\newcommand{\lean}[2]{\lib{TailProfiles/#1}{#2}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A packing can attain the sharp order of the tilt count at every rational
+exponent in $(0,2/5]$ and have limiting ratio zero at every irrational
+exponent. We characterize all possible profiles of lower limits. Their
+square roots must be summable, and every such profile occurs with actual
+limits. The proof combines a diagonal test restricted to one inclination
+band with a construction that sets the number of squares in each stack
+region. The best common coefficient at $q$ specified exponents has order
+$q^{-2}$.
+\end{abstract}
+
+\section{Sharpness at several thresholds}
+
+Pack $N$ unit squares in $[0,L]^2$ with disjoint interiors. Let $E=L^2-N$
+be the waste. Write $\theta_Q$ for the signed angle of tile $Q$ modulo
+$\pi/2$, chosen in $[-\pi/4,\pi/4)$, and $\alpha_Q=|\theta_Q|$.
+Consider a family with $E\le C L^{3/5}$ for a fixed $C$. Put
+\[
+ T(y)=\#\{Q:\alpha_Q\ge y\},\qquad
+ c_\beta=\liminf_{L\to\infty}\frac{T(L^{-\beta})}{L^{6/5+3\beta/2}},
+ \qquad 0<\beta\le 2/5 .
+\]
+The ratios are bounded by \cite[\S20]{A}. A positive lower limit requires
+a lower bound for every sufficiently large side in the family. The
+constant and the starting side can depend on the exponent.
+
+\begin{theorem}\label{main}
+A nonnegative profile $(c_\beta)_{0<\beta\le 2/5}$ occurs for some finite
+$C$ if and only if
+\begin{equation}\label{budget}
+ \boxed{\displaystyle K=\sum_{0<\beta\le2/5}\sqrt{c_\beta}<\infty .}
+\end{equation}
+The sum is the supremum over finite subsets. It is $O(\max(1,C))$, also
+when the lower limits are taken along any sequence of sides tending to
+infinity. Conversely, one can obtain actual limits along all large real
+sides with at most $g(L)$ orientations for any prescribed $g(L)\to\infty$.
+For $K\le 1/100$ one can also prescribe exactly $k^2+1$ tiles at
+$L=k+Dk^{-2/5}$ for any fixed $D\ge2000$ and every sufficiently large
+integer $k$.
+\end{theorem}
+
+For a fixed finite list, \cite[\S22]{A} asks for the fewest orientations
+giving positive lower limits. Here the values of the limits themselves
+are prescribed, including zero at every omitted exponent.
+
+\begin{theorem}\label{tail}
+For any individual packing, let $M\ge\max(1,E)$ and let $Y$ be a finite
+subset of $[M^{-2/3},\pi/4]$ with successive elements in ratio at least two.
+Then, with an absolute constant,
+\begin{equation}\label{tails}
+ \boxed{\displaystyle\sum_{y\in Y} y^{3/4}\sqrt{T(y)}\lesssim M .}
+\end{equation}
+\end{theorem}
+For a fixed finite set of distinct exponents, the thresholds $L^{-\beta}$
+are eventually separated as required. Take $M=\max(1,C)L^{3/5}$, divide
+\eqref{tails} by $L^{3/5}$ and take the lower limit. The lower limit of
+the finite sum dominates the sum of the lower limits. This gives the
+necessary part of Theorem~\ref{main}.
+
+\section{Local costs for one band}\label{costs}
+
+Put $M_0=\max(1,E)$ and let $0<s\le1$. We test the inclinations in
+$(s^2/4,s^2]$. Write $N_s$ for their number. The two quantities below
+measure the projections of the selected tiles and the cost of transporting
+phase information.
+
+For vertical and horizontal lines let $a_1(x)$ and $a_2(y)$ denote the
+maximum inclination of any closed tile meeting the line, with value zero
+on empty lines. Define
+\[
+ G_s=s^2\left(\big|\{x:8a_1(x)\ge s^2\}\big|
+             +\big|\{y:8a_2(y)\ge s^2\}\big|\right).
+\]
+Complete the exterior by upright grids as in \cite[\S2]{A}, and put
+$w(p)=|B(p,10)\cap U|$ for the uncovered region $U$. Extend $\alpha$ by
+zero on gaps. Write $g=\varphi*\alpha$, where $\varphi$ is a smooth
+probability kernel supported in $B(0,3)$ and positive on $\overline B(0,2)$.
+We recall the estimates
+\begin{equation}\label{geometry}
+ g\gtrsim\alpha_Q,\quad |g-\alpha_Q|\lesssim w\quad\text{on }Q,\qquad
+ |\nabla g|\lesssim w,\qquad \int w+\sum_Q\int_{\partial Q} w\lesssim E .
+\end{equation}
+Here and below integrals without a domain are over the plane. The
+estimates follow from local rigidity and bounded overlap. In particular
+$\int a_1+\int a_2\lesssim E$, by integrating the transverse derivative
+of $g$ on each line. Also $A=\sum_Q\alpha_Q^2\lesssim\int g^2\lesssim E^2$
+by the product of two perpendicular suprema.
+
+Let $\chi$ be a smooth even function with values in $[0,1]$, equal to
+one on $[-1,1]$ and zero off $[-2,2]$. Put
+$\sigma_s(u)=\int_0^u\chi(v/s)\,dv$. For $2s\le1$ define
+\[
+ q_s=2\big(\sec(\sigma_s(g))-1\big),\qquad
+ D_s=\int|\nabla q_s|,\qquad H_s=D_s/s .
+\]
+Set $H_s=0$ when $2s>1$. The transport rate will be $-q_s/2$.
+For every finite set of $s$ with successive ratios at least two,
+\begin{equation}\label{summed}
+ \sum_s(G_s+H_s)\lesssim E .
+\end{equation}
+Indeed on a line with maximum $a$ the sum of $s^2$ for $s^2\le8a$
+is $O(a)$. For the second cost the chain rule gives
+\[
+ \frac{|\nabla q_s|}{s}\lesssim
+ \min\{g/s,s/g\}\,|\nabla g|,
+\]
+with value zero at $g=0$. The derivative vanishes for $g\ge2s$ and
+is $O(g|\nabla g|)$ before division by $s$ elsewhere. At each point
+the factors on either side of $g$ sum geometrically. Integrate and
+use \eqref{geometry}.
+
+\begin{proposition}[Localized diagonal estimate]\label{diag}
+For every packing and every $0<s\le1$,
+\begin{equation}\label{local}
+ s^3 N_s\lesssim M_0/s^3+M_0^2\sqrt{s}+G_s H_s .
+\end{equation}
+\end{proposition}
+Since $s^4N_s\le16A\lesssim E^2$, we may assume $E\ge1$ and $s$ below
+a small absolute constant. We prove the estimate in the next two sections.
+
+\section{Transport at scale \texorpdfstring{$s$}{s}}
+
+Write $\lambda=s^2$, $\tau=\sqrt{s}$ and $e(t)=\exp(2\pi i t)$.
+Our test uses the window
+\[
+ \eta_s(a)=\chi(a/\lambda)-\chi(8a/\lambda),\qquad
+ \rho_s=\alpha^2\eta_s(\alpha),\qquad X_s=\int\rho_s .
+\]
+The factor $\eta_s$ equals one on $[\lambda/4,\lambda]$ and vanishes outside
+$[\lambda/8,2\lambda]$ for $a\ge0$. Thus $X_s\ge s^4N_s/16$.
+The two line-supremum integrals of $\rho_s$ sum to at most $4s^2G_s$.
+We also use the single-scale estimate of \cite[\S20]{A},
+\begin{equation}\label{small}
+ X_s\le\sum_{\alpha_Q\le4s^2}\alpha_Q^2
+ \lesssim 1+E/s^2+sE^2 .
+\end{equation}
+
+\paragraph{Two predicted phases.}
+Choose a Lipschitz function of the orientation equal to $\tan\theta$
+for $|\theta|\le\pi/16$ and zero near the diagonal. Extend it by zero
+on gaps and convolve with $\varphi$ to give $f_0$. As in \eqref{geometry},
+$|f_0|\lesssim g$, $|\nabla f_0|\lesssim w$ and
+$|f_0-\tan\theta_Q|\lesssim w$ on tiles with $\alpha_Q\le\pi/16$.
+For a sufficiently large absolute $K$ put
+$f=\sigma_{K\tau}(f_0)$, $\hh=(1,f)$ and $\vv=(-f,1)$.
+Take the smooth solutions
+\[
+ \hh\cdot\nabla P=\vv\cdot\nabla R=-q_s/2
+\]
+with zero incoming data from the left and bottom respectively.
+In particular the slope and the rate use different cutoffs.
+For $p$ on a tile centred at $(x_Q,y_Q)$ let
+$\xi_Q=e(x_Q+y_Q)$. We will prove
+\begin{equation}\label{prediction}
+ \sum_Q\int_Q\rho_s\,|1-\xi_Q e(-P-R)|
+ \lesssim E/s^2+s^{3/2}E^2+G_sD_s .
+\end{equation}
+
+\paragraph{Which flow lines can be discarded?}
+Consider horizontal paths $p_l(x)=(x,Y(x,l))$ starting at height $l$
+on a vertical line far to the left. Let $J=\partial_lY>0$.
+For any nonnegative integrable $b$ the path cost
+$I_b(l)=\int b(p_l(x))J(x,l)\,dx$ has integral $\int b$ over the labels.
+Since $J_x=f_yJ$, we have $|J-1|\lesssim I_w(l)$ uniformly in $x$.
+A set of labels of length $m$ consequently has image of length at most
+$m+O(E)$ on every section.
+
+First discard $I_w(l)\ge\tau$. On the remaining paths
+$1/2\le J\le2$, $\int w(p_l(x))\,dx\le2\tau$ and $g\lesssim\tau$
+by integrating its derivative from the incoming line. Thus $f=f_0$
+for $K$ large enough and every tile met has $\alpha_Q\lesssim\tau$.
+Discard also paths meeting either lateral edge of any such tile.
+The total width discarded so far is $O(E/\tau)$ on each section.
+Indeed the first set costs $O(E/\tau)$ by integration over labels.
+On a lateral edge the tangential derivative of the label has magnitude
+$|\sin\theta_Q-f\cos\theta_Q|/J\lesssim w$ on the remaining paths.
+Integrating over these parts of the edges bounds the length of their
+label images by $O(E)$, by \eqref{geometry}. Labels outside $[0,L]$
+can be discarded as well. Their paths inside the board occupy width
+$O(E)$, since $\int\sup_y|f(x,y)|\,dx\lesssim E$.
+
+The second exclusion is the one that retains the dependence on $s$.
+Discard $I_{|\nabla q_s|}(l)\ge b_0s^2$ for a small absolute $b_0>0$.
+This costs width $O(D_s/s^2+E)$. On every retained path, starting
+with $q_s=0$, we have $|q_s|\le4b_0s^2$. If the path met a tile of
+inclination greater than $s$, then $g\gtrsim s$ there. Monotonicity
+of $\sigma_s$ and $\sigma_s(s)=s$ would give $q_s\gtrsim s^2$,
+a contradiction. Multiplying all discarded widths by the integral of
+the line supremum of $\rho_s$ gives a total discarded mass bounded by
+\[
+ O\big(s^2G_s(E/\tau+D_s/s^2)\big)
+ =O\big(s^{3/2}E^2+G_sD_s\big).
+\]
+
+\paragraph{Error along a retained path.}
+Use coordinates $(r,u)\in[0,1]^2$ on a tile, so
+\[
+ p=(x_Q,y_Q)+\operatorname{Rot}_{\theta_Q}(r-1/2,u-1/2).
+\]
+The horizontal grid phase is $z_h=e(x-r)$ on tiles and $e(x)$ on gaps.
+It starts at one in the exterior grid. It is continuous along a retained
+path, since that path avoids lateral edges and the two formulas agree
+when $r=0,1$. On a tile the derivative of $x-r-P$ along the path is
+\[
+ 1-\cos\theta_Q-f\sin\theta_Q+q_s/2=O(sw).
+\]
+Indeed $|\sigma_s(g)-\alpha_Q|\le|g-\alpha_Q|$ for $\alpha_Q\le s$,
+and the derivative of the secant on $[-2s,2s]$ is $O(s)$. On gaps
+the derivative of $x-P$ is bounded. Consequently
+\[
+ |z_h-e(P)|\lesssim s\tau+\int\ind_U(p_l(x))\,dx .
+\]
+This integration is valid on each bounded segment, which meets only
+finitely many tiles. Intersections with the entry and exit edges are
+transverse. On every vertical section the second term integrates to
+$O(E)$ over the retained paths, by $1/2\le J\le2$ and change of variables.
+The weighted error on these paths is therefore
+$O(s\tau X_s+s^2G_sE)$. The same estimate holds vertically with
+$z_v=e(y-u)$ and $R$. On contributing tiles
+$z_hz_v=\xi_Q+O(s^2)$. Adding the discarded mass and using
+\eqref{small} proves \eqref{prediction}.
+
+\section{The diagonal test on one band}
+
+\paragraph{Phase derivatives.}
+We keep $D_s$ in the transverse estimates. In particular
+\begin{align*}
+ \sup_x\int|P_y|\,dy+\sup_y\int|R_x|\,dx&\lesssim D_s,
+ &\int|P_yR_x|&\lesssim D_s^2,\\
+ \int(|P_x|+|R_y|)&\lesssim E^2. &&
+\end{align*}
+Indeed $\dv(P_y\hh)=-(q_s)_y/2$ and
+$\dv(R_x\vv)=-(q_s)_x/2$. Integrating along paths with the Jacobian
+gives the slice bounds. The divergences with $|P_y|,|R_x|$ in place
+of $P_y,R_x$ have total variation $O(D_s)$ by the chain rule. Cut off
+the fields on outgoing sections beyond the supports of $f,q_s$, using
+the slice bounds for the new boundary terms. The interaction inequality
+of \cite[\S2]{A} gives the product bound as the sections recede.
+Finally $q_s\lesssim g^2$, $\|q_s\|_\infty\lesssim s^2$, $D_s\lesssim sE$
+and the two line-supremum integrals of $|f|$ are $O(E)$. These give the
+last estimate directly from the transport equations.
+
+\paragraph{Smoothing.}
+Set $U_1=e(-P)$, $V_1=e(-R)$, $F=U_1V_1$ and
+$\psi=\kappa_\ell*F$ with $\ell=s^{-3/2}$, using a fixed smooth
+probability kernel dilated to radius $\ell$. We claim
+\begin{equation}\label{mixed}
+ \|\psi_{xy}\|_1\lesssim s^{3/2}E^2 .
+\end{equation}
+In the identity
+\[
+ F_{xy}=\partial_y((U_1)_xV_1)+\partial_x(U_1(V_1)_y)
+         +(U_1)_y(V_1)_x-(U_1)_x(V_1)_y
+\]
+the first two terms put one derivative on the kernel, costing
+$O(E^2/\ell)$. The third costs $O(D_s^2)$. For the last, use
+\[
+ |P_xR_y|\lesssim q_s^2+q_s|f|(|P_y|+|R_x|)+f^2|P_yR_x| .
+\]
+The integral is $O(s^2E^2)$ by the preceding estimates. This proves
+\eqref{mixed}.
+
+Let $\omega_s=\alpha\ind_{\{\lambda/8\le\alpha\le2\lambda\}}$.
+Its two line-supremum integrals sum to at most $2G_s$. Uniformly in
+the translation $a$,
+\[
+ \int\omega_s(p)|\nabla F(p-a)|\dA\lesssim s^2E^2+G_sD_s .
+\]
+Use $\omega_s\le2s^2$ for $P_x,R_y$. For $P_y$ integrate first in
+$y$ using the translated slice bound and $\sup_y\omega_s(x,y)$.
+For $R_x$ exchange axes. Convolution gives the same estimate for
+$\int\omega_s(|\nabla\psi|+|D^2\psi|)$ since $\ell\ge1$.
+Integrating over segments of length at most $\ell$ and using
+$\rho_s\le2s^2\omega_s$ gives
+\[
+ \int\rho_s|\psi-F|\lesssim s^2\ell(s^2E^2+G_sD_s)
+ \lesssim s^{3/2}E^2 .
+\]
+The choice of $\ell$ balances this translation cost with the mixed
+derivative cost. Combined with \eqref{prediction} this bounds the
+difference between $X_s$ and $\sum_Q\int_Q\rho_s\xi_Q\psi$.
+
+\paragraph{The tile test.}
+For $S(t)=\sin(\pi t)/(\pi t)$ put
+$\nu_Q=-S(\cos\theta_Q+\sin\theta_Q)S(\cos\theta_Q-\sin\theta_Q)$.
+The test of \cite[\S5]{A} on each contributing tile gives
+\[
+ \left|\int_Q\psi e(x+y)+\nu_Q\xi_Q\int_Q\psi\right|
+ \lesssim\alpha_Q\int_Q(|\nabla\psi|+|D^2\psi|)+\int_Q|\psi_{xy}|.
+\]
+Weight by $\eta_s(\alpha_Q)$ and sum. Since
+$\nu_Q=\alpha_Q^2+O(\alpha_Q^3)$, the replacement of $\nu_Q$ by
+$\alpha_Q^2$ costs $O(s^2A)$. All that remains is to estimate the
+oscillatory integral in the first term.
+
+Replace the tile weights by $B=\eta_s(g)$ on the whole plane.
+The error is $O(E/\lambda)$ by \eqref{geometry} and the Lipschitz
+bound $O(1/\lambda)$, including the upright exterior tiles. Gaps
+cost at most $E$. We have $\|\nabla B\|_1\lesssim E/\lambda$.
+Integrate $B\psi e(x+y)$ by parts in $x$. The term differentiating $B$
+is already bounded. Integrate the term with $B\psi_x$ by parts in $y$.
+Since $B$ is compactly supported and $\|\psi_x\|_\infty\lesssim1/\ell$,
+the total is $O(E/\lambda+\|\psi_{xy}\|_1)$. We conclude that
+\[
+ s^4N_s/16\le X_s\lesssim E/s^2+s^{3/2}E^2+G_sD_s .
+\]
+Division by $s$ proves Proposition~\ref{diag}.
+
+\section{Taking square roots before summing}
+
+\begin{proof}[Proof of Theorem~\ref{tail}]
+Consider the finite set of square roots of the inclinations at least
+$M^{-2/3}$. Choose its largest element $s$ and discard the elements in
+$(s/2,s]$. Repeat until the set is empty. The chosen $s$ have successive
+ratios at least two and lie in $[M^{-1/3},1]$. The associated bands cover
+every tile counted by any of the tails. From \eqref{local},
+\[
+ \sum_s s^{3/2}\sqrt{N_s}
+ \lesssim
+ \sum_s\left(\sqrt{M}\,s^{-3/2}+M s^{1/4}\right)
+ +\left(\sum_s G_s\right)^{1/2}\left(\sum_s H_s\right)^{1/2}
+ \lesssim M .
+\]
+The two geometric sums are controlled at opposite ends of the range.
+For the last term we used Cauchy--Schwarz and \eqref{summed}.
+For every $y\in Y$, $\sqrt{T(y)}\le\sum_{s^2\ge y}\sqrt{N_s}$.
+Reversing the sums and using the separation of $Y$ gives
+\[
+ \sum_{y\in Y}y^{3/4}\sqrt{T(y)}
+ \le \sum_s\sqrt{N_s}\sum_{\substack{y\in Y\\ y\le s^2}}y^{3/4}
+ \lesssim\sum_s s^{3/2}\sqrt{N_s}.\qedhere
+\]
+\end{proof}
+
+\section{Constructing a prescribed profile}
+
+We prove the converse in Theorem~\ref{main}. Put $v=L^{1/5}$ and
+$R=v^3$. The main difficulty at the endpoint is that the outer bands of
+a nearly full packing can already contribute on the scale $L^{9/5}$.
+We first move their stacks strictly below the smallest threshold. We
+then choose the height of each inner rectangle before rounding its width.
+
+\paragraph{A band with two ends.}
+We recall the construction of \cite[\S\S5--7]{B}, using the explicit
+end estimate in \cite[\S22]{A}. For small $\theta>0$ set
+\[
+ t=\tan\theta,\quad m=\lceil1/t\rceil,\quad
+ \gamma=\arccos(1-t),\quad p=\sin\gamma,\quad w_*=(1-t)m+6p.
+\]
+Suppose $h=n\cos\theta+\sin\theta$ for an integer $n$, $h\ge2m$ and
+$\ell\ge th+2w_*$. In an $\ell\times h$ band use stacks at angle
+$-\theta$ and two end trapezoids. Only $0,-\theta,\gamma$ are needed.
+Each end costs at most $11m^2p+50hp$. The gap above and below the
+stacks costs at most $\ell t$ in total. In particular, at least
+\begin{equation}\label{stacks}
+ \ell h-\ell t-\big(2(w_*+1)+th\big)h
+\end{equation}
+tiles have the stack orientation. Indeed the equal end widths lie in
+$[w_*,w_*+1]$ and the number of stacks is
+$\lfloor(\ell-th-2w_*)\cos\theta\rfloor$.
+
+\paragraph{The outer bands.}
+Take $k_0=\lfloor L-5v^4\rfloor$ and $h=L-k_0\in[5v^4,6v^4]$.
+Put $n=\lfloor h\rfloor+2$. Solve $h\sqrt{1+t^2}=n+t$ with
+$1/2\le tv^2\le99/100$. Such a solution exists for large $v$, since at
+$t=u/v^2$ the difference of the sides is
+$h-n+(h/v^4)u^2/2+o(1)$, with opposite signs at the two endpoints.
+Thus $\theta=\arctan t<v^{-2}$. Use bands of lengths $L,k_0$ around
+a $k_0\times k_0$ core. The quarter turn between bands preserves the
+signed orientations.
+
+For large $v$, $m\le3v^2$, $p\le3/(2v)$, $Lt\le R$ and
+$2(w_*+1)+th\le16v^2$. The hypotheses of the band construction hold
+and the cost per end is at most $600R$. Together the bands lose at most
+$2402R$. By \eqref{stacks} the total band area exceeds the number of
+stack tiles by at most $220R^2$. All these stack tiles are below every
+threshold under consideration.
+
+\paragraph{One inner rectangle.}
+Fix an exponent $b$ with $c_b>0$ and put
+\[
+ s=L^{-b/2},\qquad a_b=2\sqrt{c_b}+\ind_{b=2/5}(1+4c_b),\qquad
+ u=a_b R,\qquad Z=c_b R^2/s^3 .
+\]
+The stack inclination will be $\theta=s^2$. For this fixed $b$,
+eventually
+\[
+ s\le1/2000,\qquad us^3\ge1,\qquad 200u^2\le Z,\qquad Zs^3\le u^2 .
+\]
+Indeed $Rs^3\to\infty$ below the endpoint, while $Rs^3=1$ at the
+endpoint, where $a_b\ge1$. The bounds on $Z$ follow from $s\to0$
+and $a_b\ge2\sqrt{c_b}$.
+
+Set $\Delta=1-\cos\theta$ and choose
+\[
+ d=\lfloor 3\Delta u/s\rfloor,\quad
+ n=\left\lceil\frac{d+\sin\theta}{\Delta}\right\rceil,\quad
+ H=n-d,\quad h=n\cos\theta+\sin\theta,\quad
+ B=\lfloor Z/H\rfloor .
+\]
+Here $s^4/3\le\Delta\le s^4/2$, so $3\Delta u/s\ge1$ and the floor is at
+least half its argument. In particular $n\ge3u/(2s)$ and
+$H-h=n\Delta-d-\sin\theta\in[0,\Delta)$. The two roundings give
+\[
+ u\le hs\le Hs\le6u,\quad 0\le H-h<\Delta\le s^2,\quad
+ Z-H<BH\le Z,\quad Bu\le Zs .
+\]
+The last inequality yields $Bs^2\le u$. For these angles,
+$t\le2s^2$, $m\le2/s^2\le2us$ and $p\le2s$. Consequently
+$h\ge2m$ and $2(w_*+1)+th\le20us$. There is room for the ends since
+$H\le6u/s\le6u^2$ and $BH>Z-H\ge194u^2$.
+
+Use the band in a $B\times H$ rectangle. Each end costs at most
+$11m^2p+50hp\le688u$. The middle loss is at most $Bt\le2u$, and
+the rounding strip costs at most $B(H-h)\le u$. Thus waste is at most
+$1400u$. By \eqref{stacks}, the number of stack tiles is between
+$Z-200u^2$ and $Z$. In fact the loss from $Z$ is at most
+$H+B(H-h)+Bt+20ush$. This bound also controls the number of other
+tiles in the rectangle.
+
+\paragraph{Fitting a finite list.}
+For any finite subset $F$ of the positive support let
+$J=2K+1+4K^2$, so that $\sum_{b\in F}a_b\le J$. For each fixed
+$b<2/5$, $B\le(c_b/a_b)R/s^2=o(L)$. At $2/5$ this bound is at
+most $L/4$. Thus, for large enough $L$ depending on $F$, the combined
+width is at most $L/2$. The heights are $O_K(v^4)$, so the rectangles
+fit side by side inside the core. All their dimensions are integers.
+Fill the remaining core with upright grid tiles. The total waste is at
+most
+\begin{equation}\label{cost}
+              (2402+1400J)R ,
+\end{equation}
+and the number of orientations is at most $3+2|F|$.
+
+\section{Exact limits, including zero coefficients}
+
+A finite $K$ implies countable support since each set
+$\{b:c_b\ge1/j\}$ is finite. Enumerate the positive support and use a
+growing finite prefix $F_L$. For each fixed prefix, the construction
+works eventually and $3+2|F_L|$ can be kept below $g(L)$. Choose
+increasing starting sides tending to infinity, beyond which the
+corresponding prefix meets both conditions. For finite support use
+the full list eventually. Empty support needs only the outer bands and
+the grid.
+
+Put $y=L^{-\beta}$ and $x_b=L^{-b}$. Uniformly over the prefixes and
+all $0<\beta\le2/5$,
+\[
+ \left|T(y)-\sum_{\substack{b\in F_L\\x_b\ge y}}c_bR^2 x_b^{-3/2}\right|
+ \le (220+200J^2)R^2 .
+\]
+Indeed each rectangle misses at most $200u^2$ stack tiles from its target
+and contains at most that many other tiles. The error estimate uses
+$\sum u^2\le J^2R^2$ and allows coincidences among the auxiliary angles.
+Multiplication by $y^{3/2}/R^2$ makes the error tend to zero for each
+fixed $\beta$. The remaining sum is
+\[
+ \sum_{\substack{b\in F_L\\ b\le\beta}} c_b L^{-3(\beta-b)/2}.
+\]
+Each summand is bounded by $c_b$ and $\sum_b c_b\le K^2$. Only the
+summand $b=\beta$ can have a nonzero limit. Dominated convergence
+therefore gives $c_\beta$, including at accumulation points omitted from
+the support.
+
+For $K\le1/100$, \eqref{cost} is below $3900R$. At $L=k+Dk^{-2/5}$
+one has $(L^2-k^2-1)/R\to2D\ge4000$. Delete the $O_D(R)$ surplus
+tiles. This changes every normalized tail by $o(1)$ and proves the last
+assertion of Theorem~\ref{main}. \hfill$\square$
+
+\begin{corollary}
+The positive support can be any at most countable subset of $(0,2/5]$.
+For a sufficiently large fixed waste allowance the best common lower
+coefficient at $q\ge1$ prescribed distinct exponents has order $q^{-2}$,
+uniformly in the exponents. Both assertions hold also with the prescribed
+tile count in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+Enumerate the desired set without repetitions and assign the $j$th term
+coefficient $4^{-j}/10000$ for $j\ge1$, with zero elsewhere. This includes
+the example of all rational exponents. For $q$ targets assign each
+$(100q)^{-2}$ and use at most $3+2q$ orientations. Conversely, a common
+lower coefficient $a$ satisfies $q\sqrt a\le K\lesssim\max(1,C)$.
+For the prescribed tile count the waste is $O_D(R)$.
+\end{proof}
+
+\paragraph{Verification.}
+Lean proves both directions of the \lean{Criterion}{profile criterion}.
+The proof of \lean{Diagonal}{Proposition~\ref{diag}} combines the
+\lean{Paths}{path exclusion}, the \lean{Prediction}{phase estimate}
+and the \lean{Detector}{diagonal test}. The
+\lean{Projections}{projection} and \lean{Variation}{variation} bounds
+lead to the \lean{Tails}{separated tails} and the
+\lean{Necessity}{lower-limit bound}. The \lean{Realize}{constructions}
+give \lean{Limit}{ordinary limits}, including the
+\lean{Examples}{rational and finite examples}.
+
+\begin{thebibliography}{9}
+\bibitem[A]{A} H.~Karakuş.
+\source{tilt-scales-and-one-extra-square}{Tilt scales and one extra square}.
+\bibitem[B]{B} H.~Karakuş.
+\source{three-orientations-suffice-for-optimal-order-square-packing}
+{Three orientations suffice for optimal-order square packing}.
+\end{thebibliography}
+\end{document}

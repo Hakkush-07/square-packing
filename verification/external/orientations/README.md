@@ -2,14 +2,15 @@
 
 [Results and proof status](../../../results/orientations.md#verification) · [All checks](../../../docs/verification.md#orientations-and-tilt)
 
-Run from the repository root with Python 3.10 or later. Both scripts use the standard library and stop on the first failure.
+Run from the repository root with Python 3.10 or later. All three scripts use the standard library and stop on the first failure.
 
 ```sh
 python3 -IBu verification/external/orientations/block.py
 python3 -IBu verification/external/orientations/signed_margin.py
+python3 -IBu verification/external/orientations/compression_angles.py
 ```
 
-The scripts test selected examples from the papers. Lean proves the [general staircase construction](../../../SquarePacking/WastedSpace/Orientations.lean) and [explicit signed bounds](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean) independently of both scripts.
+The scripts test selected examples from the papers. Lean proves the [general staircase construction](../../../SquarePacking/WastedSpace/Orientations.lean) and [explicit signed bounds](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean) independently of the examples. The compression script covers finite instances of the new constructions.
 
 ## Staircase blocks
 
@@ -37,3 +38,13 @@ J\int_Q H\ \ge\ J+17\varepsilon(\sec\alpha-1).
 ```
 
 The default run checks **960 strict margins and three upright normalizations**. The [Lean proof](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean#L41) gives the coefficient $17$ for every eligible placement with $0<\varepsilon\le1/200$ and $0\le\alpha\le1/100$. This strengthens the coefficient $16$ in the paper's direct argument. The script integrates the weight independently of the [section comparison](../../../SquarePacking/WastedSpace/GridThreshold/OverlapSections.lean) in Lean.
+
+## Strict compression
+
+[compression_angles.py](compression_angles.py) checks the two constructions in [How many orientations does strict compression need?](../../../papers/how-many-orientations-does-strict-compression-need.pdf). For ten values of $q$ from 16 through 203 and both budgets, it tests the first, last and one seeded interior value of $k$ rounding to that $q$. Each instance uses both band lengths.
+
+- The band dimensions, sampled column vertices and middle-row lengths are rational. The row check uses the same cut for every row and checks the active column count against the adjacent integer base levels.
+- In each wall, $p=\tan\alpha$ and $D=\sec\alpha$ are rational. The only new radical is $\sin\beta=\sqrt{1-(1-p)^2}$. The script uses integer square roots after clearing denominators. Contact is allowed.
+- As the incoming width varies over its interval, the row count can only be the floor or ceiling of the initial ceiling argument. For both counts the script checks the loss and height at both extreme widths, the reset at a representative width and the separating lines of all four tile families. For each fixed vertex the inequalities are affine in the indices, so it suffices to check the corner indices. The [Lean reset proof](../../../SquarePacking/WastedSpace/CompressionAngles/Alignment.lean#L65) covers all incoming widths satisfying its hypotheses.
+
+The default run covers **60 instances, 21,584 column vertices, 7,500 row tests, 180 walls, 360 block cases and 14,400 wall vertices**. Lean proves the [three-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L56) and [four-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) bounds independently. The script follows the paper's formulas. The Lean construction for four angles uses a slightly lower column ceiling and a different nominal block width, as described in the paper's final section.

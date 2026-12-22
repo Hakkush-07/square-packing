@@ -14,25 +14,28 @@ namespace SquarePacking
 
 universe u
 
-/-- The incoming-label loss is absorbed by the stopped-flow loss when the
-physical stopping parameter is at most one. The phase error on the other
-labels has the same order as for integer sides. -/
-theorem exists_pinwheel_directional_prediction_at_scales :
+/-- A separate envelope for the energy on each section can improve
+the loss from stopped trajectories. The original T/R bound is available
+without supplying such an envelope. -/
+theorem exists_pinwheel_directional_prediction_with_loss :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ}
       (P : Packing ι a b), 0 ≤ a → 0 ≤ b → ∀ (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R →
       R / P.waste ≤ δ → ∀ q : ℝ, 0 ≤ q → P.angularEnergy ≤ q * P.waste ^ 2 →
       ∀ {u : ℝ}, 0 < u → u ≤ K * (R / P.waste) → ∀ d : TransportDirection,
+      ∀ Z : ℝ, T / R ≤ Z ∨ (T / P.waste ≤ Z ∧
+        ∃ Y : ℝ → ℝ≥0∞, Measurable Y ∧ (∫⁻ y, Y y) ≤ ENNReal.ofReal (R * Z) ∧
+          ∀ p : Point, ENNReal.ofReal (P.smallAngleDensity (T / P.waste) (d.physical p)) ≤ Y p.2) →
       let r := K * (R / P.waste)
       let B := P.tiltBand u r * r ^ 2
       P.DirectionalPhasePrediction P.pinwheelCompletion C K T R d
-        (q * (R ^ 2 / P.waste ^ 2) + T / P.waste * (B / P.waste)) u := by
+        (q * (R ^ 2 / P.waste ^ 2) + T / P.waste * (B / P.waste)) u Z := by
   obtain ⟨K, δ, B, hK, hδ, hB, hv, hc, flow⟩ := exists_edgeAvoiding_flow.{u}
   obtain ⟨A, hA, phase⟩ := exists_pinwheel_band_prediction.{u}
   obtain ⟨D, hD, row⟩ := exists_pinwheel_section_density_bound.{u}
   obtain ⟨O, hO, outside⟩ := exists_pinwheel_outside_label_energy.{u}
-  let C := D * B.toReal + O + A * K + 16 * Real.pi * D
+  let C := (D + 1) * B.toReal + O + A * K + 16 * Real.pi * D
   refine ⟨C, K, min δ 1, by dsimp [C]; positivity, hK, lt_min hδ zero_lt_one, ?_⟩
-  intro ι _ a b P ha hb T R hE hT hR hδR q hq energy u hu hur d r' M
+  intro ι _ a b P ha hb T R hE hT hR hδR q hq energy u hu hur d Z budget r' M
   let tile := P.pinwheelCompletion
   unfold Packing.DirectionalPhasePrediction
   intro E r
@@ -98,21 +101,34 @@ theorem exists_pinwheel_directional_prediction_at_scales :
       ENNReal.ofReal_div_of_pos hτ, ENNReal.ofReal_mul ENNReal.toReal_nonneg,
       ENNReal.ofReal_toReal hB]
     simpa only [tile, vol] using hbsec y
+  have htr : T / E ≤ Z := budget.elim
+    (fun h => (div_le_div_of_nonneg_left hT hR hRE).trans h) And.left
+  have zp : 0 ≤ Z := ht.trans htr
+  have env : ∃ Y' : ℝ → ℝ≥0∞, Measurable Y' ∧
+      (∫⁻ y, Y' y) ≤ ENNReal.ofReal ((D + 1) * (R * Z)) ∧ ∀ p, ρ p ≤ Y' p.2 := by
+    rcases budget with normal | ⟨_, Y', m, cost, cover⟩
+    · refine ⟨Y, mY, hY.trans (ENNReal.ofReal_le_ofReal ?_), hrow⟩
+      have le := (div_le_iff₀' hR).mp normal
+      rw [show t * (D * E) = D * T by dsimp only [t, E]; field_simp]
+      linarith [mul_le_mul_of_nonneg_left le hD.le]
+    · exact ⟨Y', m, cost.trans (ENNReal.ofReal_le_ofReal
+        (le_mul_of_one_le_left (by positivity) (by linarith))), cover⟩
+  obtain ⟨V', mV', cost, cover⟩ := env
   have bad := weighted_sections_le (mU.preimage cl.measurable).compl mρ
-    (measurable_const (a := (1 : ℝ≥0∞))) mY hrow (fun y => by simpa using hsec y)
+    (measurable_const (a := (1 : ℝ≥0∞))) mV' cover (fun y => by simpa using hsec y)
   simp only [mul_one] at bad
   refine ⟨s, F, V, ⟨H.exterior_time, H.exterior_inclination⟩,
     mG.preimage (d.measurable_scaledSection L), ?_, ?_⟩
   · have h₁ : (∫⁻ p in (z ⁻¹' (F.label ⁻¹' U))ᶜ, μ p) ≤
-        ENNReal.ofReal ((D * B.toReal) * (T / R)) := by
+        ENNReal.ofReal (((D + 1) * B.toReal) * Z) := by
       have sc := P.lintegral_normalizedDensity_section hE T d
         (mU.preimage cl.measurable).compl (fun _ => 1)
       simp only [preimage_compl, mul_one] at sc
-      apply sc.le.trans ((mul_le_mul_right (bad.trans (mul_le_mul_left hY _)) _).trans_eq ?_)
-      rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ t * (D * E)),
+      apply sc.le.trans ((mul_le_mul_right (bad.trans (mul_le_mul_left cost _)) _).trans_eq ?_)
+      rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ (D + 1) * (R * Z)),
         ← ENNReal.ofReal_mul (by positivity : 0 ≤ (P.waste ^ 2)⁻¹)]
       congr 1
-      dsimp only [t, τ, E]
+      dsimp only [τ, E]
       field_simp
     have h₂ := outside ι P ha hb hE hT d r s F
     change (∫⁻ p in ((z ⁻¹' (F.label ⁻¹' U)) ∩ (z ⁻¹' (F.label ⁻¹' Icc 0 W)))ᶜ, μ p) ≤ _
@@ -120,9 +136,9 @@ theorem exists_pinwheel_directional_prediction_at_scales :
     apply (lintegral_union_le μ _ _).trans ((add_le_add h₁ h₂).trans ?_)
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     apply ENNReal.ofReal_le_ofReal
-    have htr : T / E ≤ T / R := div_le_div_of_nonneg_left hT hR hRE
     calc
-      _ ≤ (D * B.toReal + O) * (T / R) := by rw [add_mul]; gcongr
+      _ ≤ ((D + 1) * B.toReal + O) * Z := by
+        rw [add_mul _ O]; exact add_le_add le_rfl (mul_le_mul_of_nonneg_left htr hO.le)
       _ ≤ _ := by gcongr; dsimp [C]; linarith [show 0 ≤ A * K by positivity,
           show 0 ≤ 16 * Real.pi * D by positivity]
   · change (∫⁻ p in V, μ p * e (z p)) ≤ _
@@ -136,7 +152,7 @@ theorem exists_pinwheel_directional_prediction_at_scales :
       ← ENNReal.ofReal_add (by positivity) (by positivity),
       ← ENNReal.ofReal_mul (by positivity : 0 ≤ (P.waste ^ 2)⁻¹)]
     apply ENNReal.ofReal_le_ofReal
-    have b₀ : 0 ≤ D * B.toReal := by positivity
+    have b₀ : 0 ≤ (D + 1) * B.toReal := by positivity
     have b₁ : 0 ≤ A * K := by positivity
     have b₂ : 0 ≤ 16 * Real.pi * D := by positivity
     have hn : A * K ≤ C := by dsimp [C]; linarith
@@ -147,6 +163,22 @@ theorem exists_pinwheel_directional_prediction_at_scales :
         dsimp only [τ, t, E]; field_simp; ring
       _ ≤ C * (q * (R ^ 2 / E ^ 2)) + C * (T / E * (M / E) + T / E) := by gcongr
       _ = _ := by ring
+
+/-- The incoming-label loss is absorbed by the stopped-flow loss when the
+physical stopping parameter is at most one. The phase error on the other
+labels has the same order as for integer sides. -/
+theorem exists_pinwheel_directional_prediction_at_scales :
+    ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ (ι : Type u) [Fintype ι] {a b : ℝ}
+      (P : Packing ι a b), 0 ≤ a → 0 ≤ b → ∀ (T R : ℝ), 0 < P.waste → 0 ≤ T → 0 < R →
+      R / P.waste ≤ δ → ∀ q : ℝ, 0 ≤ q → P.angularEnergy ≤ q * P.waste ^ 2 →
+      ∀ {u : ℝ}, 0 < u → u ≤ K * (R / P.waste) → ∀ d : TransportDirection,
+      let r := K * (R / P.waste)
+      let B := P.tiltBand u r * r ^ 2
+      P.DirectionalPhasePrediction P.pinwheelCompletion C K T R d
+        (q * (R ^ 2 / P.waste ^ 2) + T / P.waste * (B / P.waste)) u := by
+  obtain ⟨C, K, δ, hC, hK, hδ, pred⟩ := exists_pinwheel_directional_prediction_with_loss.{u}
+  exact ⟨C, K, δ, hC, hK, hδ, fun ι _ {_ _} P ha hb T R hE hT hR hr q hq h {_} hu le d =>
+    pred ι P ha hb T R hE hT hR hr q hq h hu le d _ (Or.inl le_rfl)⟩
 
 /-- Matching cutoffs leave the intervening inclination band empty. -/
 theorem exists_pinwheel_directional_prediction_of_energy :

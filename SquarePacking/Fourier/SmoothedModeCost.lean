@@ -37,34 +37,42 @@ private theorem frequency_cost {μ ν M Λ r : ℝ} (hμ : 1 ≤ μ) (hν : 1 �
 
 /-- The complete derivative input to the packing detector, including the
 first-derivative and pure second-derivative errors of §6. -/
-theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
+theorem exists_smoothed_cost_of_grad {C D : ℝ} (hC : 0 ≤ C) (hD : 0 < D) :
     ∃ B > (0 : ℝ), ∀ {ι : Type*} (tile : ι → UnitSquare),
     (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
-    ∀ {E R V Λ h : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 0 < h → 2 * V / E ≤ 1 / 2 → R / E ≤ 1 →
+    ∀ {E R V Λ h : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 0 < h → 2 * V / E ≤ 1 / 2 →
     let G := rescaleField E (E ^ 2) (averagedInclination tile)
     ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H V → HasCompactSupport G →
     ContDiff ℝ ∞ f → HasCompactSupport f → ContDiff ℝ ∞ H → HasCompactSupport H →
     ∀ (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
       TransverseFlow (d.sectionVelocity f) (s d)) (m n M : ℝ), 1 ≤ |m| → 1 ≤ |n| →
     |m| ≤ M → |n| ≤ M → M * Λ ≤ 1 →
+    ∀ (weights : ι → ℝ), (∀ i, 0 ≤ weights i ∧ weights i ≤ 2 * Λ) →
+    ∀ {r : ℝ}, 0 ≤ r →
+    (∀ {k : Point → ℂ}, Measurable k →
+      let u := predictedMode F H m n
+      let W (v : Point) := ∫⁻ p, ENNReal.ofReal (tileField tile weights (E ^ 2 • p)) *
+        ‖spatialConvolution (directional v u) k p‖ₑ
+      let I := ∫⁻ z, ‖k z‖ₑ
+      W (1, 0) ≤ ENNReal.ofReal (D * (|m| * Λ + |n| * r)) * I ∧
+        W (0, 1) ≤ ENNReal.ofReal (D * (|n| * Λ + |m| * r)) * I) →
     let L := E ^ 2
     let Φ := spatialConvolution (predictedMode F H m n) (fun p => (spatialMollifier h p : ℂ))
     let ψ (z : Point) := Φ (L⁻¹ • z)
     ENNReal.ofReal (1 / (|m| * |n|)) *
         (∫⁻ z, ‖directional (0, 1) (directional (1, 0) ψ) z‖ₑ) +
-      (∫⁻ z, ENNReal.ofReal (tileDerivativeError |m| |n| (truncatedInclination tile 1 Λ z) ψ z)) ≤
-      ENNReal.ofReal (B * (L * (M * Λ + R / E) + (R + M * R ^ 2 + R / (E * h)) +
-        (Λ + R / E) / h)) := by
-  obtain ⟨D, hD, grad⟩ := exists_weighted_mode_derivative_bounds hC
+      (∫⁻ z, ENNReal.ofReal (tileDerivativeError |m| |n|
+        (tileField tile weights ((1 : ℝ) ^ 2 • z)) ψ z)) ≤
+      ENNReal.ofReal (B * (L * (M * Λ + r) + (R + M * R ^ 2 + R / (E * h)) +
+        (Λ + r) / h)) := by
   obtain ⟨K, hK, kernel⟩ := mollifier_norms
   obtain ⟨A, hA, mixed⟩ := exists_smoothed_mixed_mode_bound hC
   let B := 96 * D + 17 * A + 32 * D * K
   refine ⟨B, by dsimp [B]; positivity, ?_⟩
-  intro ι tile disj E R V Λ h hE hR hΛ hh hsmall hRE G f H fields kG cf kf cH kH s F
-    m n M hm hn hmM hnM hcut L Φ ψ
+  intro ι tile disj E R V Λ h hE hR hΛ hh hsmall G f H fields kG cf kf cH kH s F
+    m n M hm hn hmM hnM hcut weights hweights r hr grad L Φ ψ
   let μ := |m|
   let ν := |n|
-  let r := R / E
   let a := μ * Λ + ν * r
   let b := ν * Λ + μ * r
   let z := M * Λ + r
@@ -73,11 +81,10 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
   let u := predictedMode F H m n
   let X := directional (1, 0)
   let Y := directional (0, 1)
-  let J (v : Point → ℂ) := ∫⁻ p, ENNReal.ofReal (truncatedInclination tile E Λ p) * ‖v p‖ₑ
+  let J (v : Point → ℂ) := ∫⁻ p, ENNReal.ofReal (tileField tile weights (E ^ 2 • p)) * ‖v p‖ₑ
   have hμ : 0 < μ := zero_lt_one.trans_le hm
   have hν : 0 < ν := zero_lt_one.trans_le hn
   have hM : 0 ≤ M := (abs_nonneg _).trans hmM
-  have hr : 0 ≤ r := div_nonneg hR hE.le
   have hL : 0 < L := sq_pos_of_pos hE
   have ha : 0 ≤ a := by dsimp [a]; positivity
   have hb : 0 ≤ b := by dsimp [b]; positivity
@@ -98,7 +105,7 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
       spatialConvolution (directional v u) (directional v k) := by
     rw [first v, directional_convolve_kernel v (continuous_directional v cu₁) ck₁ sk]
   have estimates {b : Point → ℂ} (mb : Measurable b) :=
-    grad tile disj hE hR hΛ hsmall hRE fields kG cf kf cH kH s F m n mb
+    grad mb
   obtain ⟨k0, kx, ky⟩ := kernel hh
   have jx : J (X Φ) ≤ ENNReal.ofReal (D * a) := by
     rw [show X Φ = _ from first (1, 0)]
@@ -117,7 +124,7 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
   have jxy := mixed fields hE hR hh hsmall (contDiff_rescaleField _ _
     ((contDiff_averagedInclination tile disj).of_le (by simp))).continuous
     kG cf kf cH kH s F m n M hm hn hmM hnM
-  have bound := physical_mode_cost tile disj hE hΛ hμ hν cΦ
+  have bound := physical_mode_cost_weight tile disj hE hΛ hμ hν weights hweights cΦ
   apply bound.trans
   calc
     _ ≤ ENNReal.ofReal (16 * L / ν) * ENNReal.ofReal (D * a) +
@@ -167,6 +174,39 @@ theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
       exact ((add_le_add (add_le_add sumfirst le_rfl) pure).trans
         (add_le_add (add_le_add (mul_le_mul_of_nonneg_right hb₁ (mul_nonneg hL.le hz))
           (mul_le_mul_of_nonneg_right hb₂ hq)) (mul_le_mul_of_nonneg_right hb₃
-          (div_nonneg (add_nonneg hΛ hr) hh.le)))).trans_eq (by dsimp only [z, q, r]; ring)
+          (div_nonneg (add_nonneg hΛ hr) hh.le)))).trans_eq (by dsimp only [z, q]; ring)
+
+theorem exists_smoothed_mode_cost {C : ℝ} (hC : 0 ≤ C) :
+    ∃ B > (0 : ℝ), ∀ {ι : Type*} (tile : ι → UnitSquare),
+    (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+    ∀ {E R V Λ h : ℝ}, 0 < E → 0 ≤ R → 0 ≤ Λ → 0 < h → 2 * V / E ≤ 1 / 2 → R / E ≤ 1 →
+    let G := rescaleField E (E ^ 2) (averagedInclination tile)
+    ∀ {f H : Point → ℝ}, RescaledFieldBounds C E R G f H V → HasCompactSupport G →
+    ContDiff ℝ ∞ f → HasCompactSupport f → ContDiff ℝ ∞ H → HasCompactSupport H →
+    ∀ (s : TransportDirection → ℝ) (F : (d : TransportDirection) →
+      TransverseFlow (d.sectionVelocity f) (s d)) (m n M : ℝ), 1 ≤ |m| → 1 ≤ |n| →
+    |m| ≤ M → |n| ≤ M → M * Λ ≤ 1 →
+    let L := E ^ 2
+    let Φ := spatialConvolution (predictedMode F H m n) (fun p => (spatialMollifier h p : ℂ))
+    let ψ (z : Point) := Φ (L⁻¹ • z)
+    ENNReal.ofReal (1 / (|m| * |n|)) *
+        (∫⁻ z, ‖directional (0, 1) (directional (1, 0) ψ) z‖ₑ) +
+      (∫⁻ z, ENNReal.ofReal (tileDerivativeError |m| |n| (truncatedInclination tile 1 Λ z) ψ z)) ≤
+      ENNReal.ofReal (B * (L * (M * Λ + R / E) + (R + M * R ^ 2 + R / (E * h)) +
+        (Λ + R / E) / h)) := by
+  obtain ⟨D, hD, grad⟩ := exists_weighted_mode_derivative_bounds hC
+  obtain ⟨B, hB, bound⟩ := exists_smoothed_cost_of_grad hC hD
+  refine ⟨B, hB, ?_⟩
+  intro ι tile disj E R V Λ h hE hR hΛ hh hsmall hRE G f H fields kG cf kf cH kH s F
+    m n M hm hn hmM hnM hcut
+  apply bound tile disj hE hR hΛ hh hsmall fields kG cf kf cH kH s F m n M
+    hm hn hmM hnM hcut
+    (fun i => if (tile i).inclination ≤ 2 * Λ then (tile i).inclination else 0)
+    _ (div_nonneg hR hE.le)
+  · exact fun {_} mk => grad tile disj hE hR hΛ hsmall hRE fields kG cf kf cH kH s F m n mk
+  · intro i
+    split
+    · exact ⟨(tile i).inclination_nonneg, by assumption⟩
+    · exact ⟨le_rfl, by positivity⟩
 
 end SquarePacking.Fourier

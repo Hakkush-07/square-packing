@@ -69,10 +69,14 @@ def Frame.ofSlope (t : ℝ) (ht : 0 < t) (sm : t ≤ 1 / 1000000) : Frame :=
     cos_eq := Real.cos_arccos (by linarith) (by linarith)
     sin_nn := Real.sin_nonneg_of_nonneg_of_le_pi (Real.arccos_nonneg _) (Real.arccos_le_pi _)
     mlo := by rw [mul_comm]; exact (div_le_iff₀ ht).mp (Nat.le_ceil _)
-    mhi := by
+    size := by
       have b := Nat.ceil_lt_add_one (show 0 ≤ 1/t by positivity)
       have c := mul_lt_mul_of_pos_left b ht
       rw [mul_add, mul_one_div_cancel ht.ne'] at c
+      have h : 2 * t ≤ Real.sin (Real.arccos (1 - t)) := by
+        rw [Real.sin_arccos]
+        apply (Real.le_sqrt (by positivity) (by nlinarith)).mpr
+        nlinarith
       linarith }
 
 /-- Realize a positive solution of the squared stack equation. The height and

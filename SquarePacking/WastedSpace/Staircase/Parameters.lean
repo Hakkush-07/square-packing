@@ -19,7 +19,8 @@ open Set
 namespace SquarePacking.WastedSpace.Staircase
 
 /-- The central stacks use angle β and slope t = −tan β. The positive angle γ
-is shared by both staircase layers. -/
+is shared by both staircase layers. The slack in the upper bound on m
+allows the wall to be slightly less steep than the columns. -/
 structure Frame where
   t : ℝ
   β : ℝ
@@ -32,7 +33,7 @@ structure Frame where
   cos_eq : Real.cos γ = 1 - t
   sin_nn : 0 ≤ Real.sin γ
   mlo : 1 ≤ t * m
-  mhi : t * m ≤ 1 + t
+  size : t * m ≤ 1 + Real.sin γ / 2
 
 namespace Frame
 
@@ -67,6 +68,8 @@ theorem t_le : 100 * f.t ≤ f.p := by
   have h : f.t ≤ f.p ^ 2 := by nlinarith [f.psq, f.ht, f.small]
   nlinarith [f.psmall, f.pnn]
 theorem pp : 0 < f.p := by linarith [f.t_le, f.ht]
+
+theorem mhi : f.t * f.m ≤ 1 + f.p / 2 := f.size
 
 theorem ca : f.c * f.a = 1 := by unfold a; exact mul_one_div_cancel f.cpos.ne'
 theorem cs : f.c * f.s = f.p := by unfold s; linear_combination f.p * f.ca
@@ -134,7 +137,7 @@ theorem mp : 100 ≤ f.m * f.p := by
   linarith [f.mlo, mul_le_mul_of_nonneg_right f.t_le (Nat.cast_nonneg f.m)]
 theorem mt2 : (f.m : ℝ) * f.t ^ 2 ≤ 2 * f.t := by
   linarith [mul_le_mul_of_nonneg_left f.mhi f.ht.le,
-    mul_le_mul_of_nonneg_left f.small f.ht.le, f.ht]
+    mul_le_mul_of_nonneg_left f.psmall f.ht.le, f.ht]
 theorem cm : f.c * f.m = f.m - f.t * f.m := by unfold c; ring
 theorem wlo : (f.m : ℝ) - 1 + 5 * f.p ≤ f.w := by
   unfold w; linarith [f.cm, f.mhi, f.t_le, f.ht]

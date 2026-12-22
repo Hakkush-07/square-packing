@@ -29,18 +29,16 @@ theorem ae_unit_centerPhase (w : ι → ℝ) :
 
 /-- Unfolding the measure on position and center phase gives the exact
 physical normalization by the squared waste. -/
-theorem integral_cutoff_centerMode {Λ : ℝ} (hE : 0 < P.waste) (m n : ℤ)
+theorem integral_weighted_centerMode {w : ι → ℝ} (wp : ∀ i, 0 ≤ w i) (hE : 0 < P.waste) (m n : ℤ)
     {Φ : Point → ℂ} (mΦ : Measurable Φ) (hΦ : ∀ p, ‖Φ p‖ ≤ 1) :
-    (∫ q, q.2.1 ^ m * q.2.2 ^ n * Φ q.1 ∂P.cutoffPhaseMeasure Λ) =
-      (P.waste ^ 2)⁻¹ • P.cutoffModeMoment Λ m n (fun z => Φ ((P.waste ^ 2)⁻¹ • z)) := by
+    (∫ q, q.2.1 ^ m * q.2.2 ^ n * Φ q.1 ∂P.phaseEnergyMeasure w) =
+      (P.waste ^ 2)⁻¹ • P.weightedModeMoment w m n (fun z => Φ ((P.waste ^ 2)⁻¹ • z)) := by
   classical
   let L := P.waste ^ 2
   have hL : 0 < L := sq_pos_of_pos hE
-  let w (i : ι) := (P.tile i).inclination ^ 2 * saturationBump ((P.tile i).inclination / Λ)
   let f (p : Point) := (P.centerPhase p).1 ^ m * (P.centerPhase p).2 ^ n * Φ (L⁻¹ • p)
   have hw (p : Point) : 0 ≤ P.spreadDensity w p := mul_nonneg hL.le
-    (Finset.sum_nonneg fun i _ => indicator_nonneg (fun _ _ => mul_nonneg
-      (sq_nonneg _) saturationBump.nonneg) _)
+    (Finset.sum_nonneg fun i _ => indicator_nonneg (fun _ _ => wp i) _)
   have mp : Measurable (fun p : Point => L⁻¹ • p) := (continuous_id.const_smul L⁻¹).measurable
   have mD : Measurable (fun q : Point × (ℂ × ℂ) => q.2.1 ^ m * q.2.2 ^ n * Φ q.1) :=
     ((measurable_snd.fst.pow_const _).mul (measurable_snd.snd.pow_const _)).mul
@@ -90,6 +88,14 @@ theorem integral_cutoff_centerMode {Λ : ℝ} (hE : 0 < P.waste) (m n : ℤ)
     simp only [F, norm_smul, norm_mul, Fourier.centerMode, Fourier.norm_planeMode, one_mul]
     exact mul_le_of_le_one_right (norm_nonneg _) (hΦ _)
 
+theorem integral_cutoff_centerMode {Λ : ℝ} (hE : 0 < P.waste) (m n : ℤ)
+    {Φ : Point → ℂ} (mΦ : Measurable Φ) (hΦ : ∀ p, ‖Φ p‖ ≤ 1) :
+    (∫ q, q.2.1 ^ m * q.2.2 ^ n * Φ q.1 ∂P.cutoffPhaseMeasure Λ) =
+      (P.waste ^ 2)⁻¹ • P.cutoffModeMoment Λ m n (fun z => Φ ((P.waste ^ 2)⁻¹ • z)) :=
+  P.integral_weighted_centerMode (w := fun i => (P.tile i).inclination ^ 2 *
+    saturationBump ((P.tile i).inclination / Λ)) (fun _ => mul_nonneg (sq_nonneg _)
+    saturationBump.nonneg) hE m n mΦ hΦ
+
 end Packing
 
 namespace Fourier
@@ -116,14 +122,14 @@ theorem norm_averagedInverseMode_le (κ : Measure Point) [IsProbabilityMeasure �
 
 /-- The moment in the Fejér sum is precisely the tile moment estimated in
 physical coordinates. This holds for every spatial probability kernel. -/
-theorem translatedMoment_eq_packing {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
-    {Λ : ℝ} (hE : 0 < P.waste) (κ : Measure Point) [IsProbabilityMeasure κ]
+theorem translatedMoment_eq_weighted {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
+    {w : ι → ℝ} (wp : ∀ i, 0 ≤ w i) (hE : 0 < P.waste) (κ : Measure Point) [IsProbabilityMeasure κ]
     {Z : Point → ℂ × ℂ} (mZ : Measurable Z) (hZ : ∀ p, ‖(Z p).1‖ = 1 ∧ ‖(Z p).2‖ = 1)
-    (m n : ℤ) : translatedMoment (P.cutoffPhaseMeasure Λ) κ Z m n =
-      (P.waste ^ 2)⁻¹ • P.cutoffModeMoment Λ m n
+    (m n : ℤ) : translatedMoment (P.phaseEnergyMeasure w) κ Z m n =
+      (P.waste ^ 2)⁻¹ • P.weightedModeMoment w m n
         (fun z => averagedInverseMode κ Z m n ((P.waste ^ 2)⁻¹ • z)) := by
-  let ν := P.cutoffPhaseMeasure Λ
-  let : IsFiniteMeasure ν := ⟨(P.mass_cutoffPhaseMeasure_le Λ hE).trans_lt ENNReal.ofReal_lt_top⟩
+  let ν := P.phaseEnergyMeasure w
+  let : IsFiniteMeasure ν := ⟨(P.mass_phaseEnergyMeasure wp hE).trans_lt ENNReal.ofReal_lt_top⟩
   let φ (x : (Point × (ℂ × ℂ)) × Point) :=
     (x.1.2.1 / (Z (x.1.1 + x.2)).1) ^ m * (x.1.2.2 / (Z (x.1.1 + x.2)).2) ^ n
   have mp : Measurable (fun x : (Point × (ℂ × ℂ)) × Point => Z (x.1.1 + x.2)) :=
@@ -136,13 +142,23 @@ theorem translatedMoment_eq_packing {ι : Type*} [Fintype ι] {a b : ℝ} (P : P
     simp only [φ, norm_mul, norm_zpow, norm_div, hx.1, hx.2, (hZ _).1, (hZ _).2,
       div_one, one_zpow, mul_one, le_refl])
   change (∫ x, φ x ∂ν.prod κ) = _
-  rw [integral_prod _ iφ, ← P.integral_cutoff_centerMode hE m n
+  rw [integral_prod _ iφ, ← P.integral_weighted_centerMode wp hE m n
     (measurable_averagedInverseMode κ mZ m n) (norm_averagedInverseMode_le κ hZ m n)]
   apply integral_congr_ae (ae_of_all _ fun q => ?_)
   change (∫ e, φ (q, e) ∂κ) = q.2.1 ^ m * q.2.2 ^ n * ∫ e, _ ∂κ
   rw [← integral_const_mul]
   exact integral_congr_ae (ae_of_all _ fun e => by
     simp only [φ, div_eq_mul_inv, mul_zpow, inv_zpow, mul_inv_rev]; ring)
+
+theorem translatedMoment_eq_packing {ι : Type*} [Fintype ι] {a b : ℝ} (P : Packing ι a b)
+    {Λ : ℝ} (hE : 0 < P.waste) (κ : Measure Point) [IsProbabilityMeasure κ]
+    {Z : Point → ℂ × ℂ} (mZ : Measurable Z) (hZ : ∀ p, ‖(Z p).1‖ = 1 ∧ ‖(Z p).2‖ = 1)
+    (m n : ℤ) : translatedMoment (P.cutoffPhaseMeasure Λ) κ Z m n =
+      (P.waste ^ 2)⁻¹ • P.cutoffModeMoment Λ m n
+        (fun z => averagedInverseMode κ Z m n ((P.waste ^ 2)⁻¹ • z)) :=
+  translatedMoment_eq_weighted P (w := fun i => (P.tile i).inclination ^ 2 *
+    saturationBump ((P.tile i).inclination / Λ)) (fun _ => mul_nonneg (sq_nonneg _)
+    saturationBump.nonneg) hE κ mZ hZ m n
 
 /-- Fejér weights turn a uniform bound for the physical mixed moments into
 a bound for the smoothed detector against the normalized packing measure. -/

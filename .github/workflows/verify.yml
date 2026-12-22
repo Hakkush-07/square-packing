@@ -72,10 +72,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           sparse-checkout: verification/external/orientations
-      - name: Check the staircase blocks and the signed grid weight
+      - name: Check staircase blocks, the signed grid weight and strict compression
         run: |
           python3 -IBu verification/external/orientations/block.py
           python3 -IBu verification/external/orientations/signed_margin.py
+          python3 -IBu verification/external/orientations/compression_angles.py
 
   six-deletions:
     name: Six deletions (finite boards and uniform rectangles)

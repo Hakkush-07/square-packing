@@ -63,14 +63,15 @@ private theorem residual {x E C A δ q a b y z K M N : ℝ}
       gcongr
     _ = _ := by field_simp
 
-/-- A linear lower bound on either boundary discrepancy or energy at
-the first scale forces both populations by the same two interval tests. -/
-theorem TiltScales.populations_of_energy {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) (B : ℝ) :
+/-- At an independent scale x, a lower bound of order x⁵ for the sum of
+boundary discrepancy and truncated energy forces two populations. We use
+x = L^(1/5) away from integers and x = k^(1/8) under strict compression. -/
+theorem TiltScales.populations_at_scale {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) (B : ℝ) :
     ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
       ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
-      let x := L ^ (1 / 5 : ℝ)
+      ∀ x : ℝ,
       1 ≤ L → X ≤ x → P.waste ≤ C * x ^ 3 →
-      L * δ ≤ L * integerDistance L + P.smallAngleEnergy (B / x ^ 2) →
+      x ^ 5 * δ ≤ L * integerDistance L + P.smallAngleEnergy (B / x ^ 2) →
       b / x ^ 2 < u / x ∧
         c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
         c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) := by
@@ -110,10 +111,6 @@ theorem TiltScales.populations_of_energy {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ)
   obtain ⟨loss, sep⟩ := max_le_iff.mp upper
   have xp := zero_lt_one.trans_le one
   have lp := zero_lt_one.trans_le hl
-  have eq : L = x ^ 5 := by
-    unfold x
-    rw [← Real.rpow_mul_natCast lp.le]
-    norm_num
   have pair (y w : ℝ) (low : b ≤ y) (high : y ≤ Y) (hw : 0 < w) (stop : w * C ^ 2 ≤ q * y) :
       q * x ^ 9 ≤ w * C * (K * y) ^ 2 * x ^ 3 * P.tiltBand (K * b / x) (K * y / x) +
         (2 * a) ^ 2 * P.tiltBand (w / x ^ 2) (2 * a / x ^ 2) := by
@@ -132,7 +129,6 @@ theorem TiltScales.populations_of_energy {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ)
     have paid := (start.trans (add_le_add le_rfl inc)).trans
       (defect P hl (by positivity) le (div_le_div_of_nonneg_right low xp.le)
         cap' (show 0 < w / x ^ 2 by positivity))
-    rw [show L * δ = x ^ 5 * δ by rw [eq]] at paid
     apply residual one (P.waste_nonneg lp.le lp.le) waste hA hq small ha hb yp hw
       (by linarith only [(div_le_iff₀ hq).mp unit]) axial rate loss' stop (Nat.cast_nonneg _)
     simpa only [mul_div_assoc] using paid
@@ -160,6 +156,26 @@ theorem TiltScales.populations_of_energy {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ)
     rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
     apply le_of_mul_le_mul_right _ (pow_pos xp 3)
     linarith only [second]
+
+/-- A linear lower bound on either boundary discrepancy or energy at
+the first scale forces both populations by the same two interval tests. -/
+theorem TiltScales.populations_of_energy {C δ : ℝ} (hC : 0 < C) (hd : 0 < δ) (B : ℝ) :
+    ∃ a b u v c X : ℝ, 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧ 0 < X ∧
+      ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      let x := L ^ (1 / 5 : ℝ)
+      1 ≤ L → X ≤ x → P.waste ≤ C * x ^ 3 →
+      L * δ ≤ L * integerDistance L + P.smallAngleEnergy (B / x ^ 2) →
+      b / x ^ 2 < u / x ∧
+        c * x ^ 9 ≤ P.tiltBand (a / x ^ 2) (b / x ^ 2) ∧
+        c * x ^ 6 ≤ P.tiltBand (u / x) (v / x) := by
+  obtain ⟨a,b,u,v,c,X,ha,ab,hu,uv,hc,hX,H⟩ := populations_at_scale hC hd B
+  refine ⟨a,b,u,v,c,X,ha,ab,hu,uv,hc,hX,?_⟩
+  intro L n P x hl hx waste start
+  have eq : x ^ 5 = L := by
+    unfold x
+    rw [← Real.rpow_mul_natCast (zero_le_one.trans hl)]
+    norm_num
+  exact H P x hl hx waste (by rw [eq]; exact start)
 
 /-- For waste at most C L^(3/5) away from the integers, disjoint inclination
 intervals of orders L^(-2/5) and L^(-1/5) must contain at least c L^(9/5)

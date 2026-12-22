@@ -30,7 +30,7 @@ L\,\mathrm{dist}(L,\mathbb Z)
 \end{aligned}
 ```
 
-Put $x=L^{1/5}$, $\Lambda=a/x^2$ and $t=b/x$. Choose $a$ large and $b$ small so $E/\Lambda$ and $tE^2$ take up only a small fraction of the left side. The [proof in Lean](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L167) now applies this inequality twice to the same packing.
+Put $x=L^{1/5}$, $\Lambda=a/x^2$ and $t=b/x$. Choose $a$ large and $b$ small so $E/\Lambda$ and $tE^2$ take up only a small fraction of the left side. The [proof in Lean](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L183) now applies this inequality twice to the same packing.
 
 * Take $v=t$ and $d=z/x^2$ with $z$ small. The first interval is empty and $(d/v)E^2$ is small compared with the left side. The term for the second interval must be $\gtrsim x^5$. Its coefficient is $O(x^{-4})$, forcing $\Omega(x^9)$ tiles.
 * Take $d=2\Lambda$ and $v=Y/x$ with $Y$ large. The second interval is empty and $(d/v)E^2$ is again small. The coefficient of the first count is $dE(Kv)^2=O(x^{-1})$, forcing $\Omega(x^6)$ tiles.
@@ -49,7 +49,7 @@ m+Y/2\le 8r X(t)+D r E/t.
 
 Use the periodic weight of mean one on each unit cell that vanishes on the slits. Multiply each tile's deficit by $1-\min(1,\alpha_Q/t)$. The [cell comparison](../SquarePacking/WastedSpace/GridThreshold/Cells.lean#L87) uses ordinary local rigidity to bound the error of this replacement by $O(rE/t)$. In particular, $t$ may be much smaller than $r$.
 
-Suppose $E\le C L^{3/5}$. When $E\le Lr$, we have $m\ge kr\ge Lr/2$. More generally, if $m+Y/2\ge\delta Lr$, take $t=B L^{-2/5}$ with $B$ large enough that $D r E/t\le\delta Lr/2$. This gives $X(t)\ge\delta L/16$. The [same two interval tests](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L68) now give [both counts](../SquarePacking/WastedSpace/TiltScales/AboveGrid.lean#L23) without a lower bound on the distance to the nearest integer.
+Suppose $E\le C L^{3/5}$. When $E\le Lr$, we have $m\ge kr\ge Lr/2$. More generally, if $m+Y/2\ge\delta Lr$, take $t=B L^{-2/5}$ with $B$ large enough that $D r E/t\le\delta Lr/2$. This gives $X(t)\ge\delta L/16$. The [same two interval tests](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L162) now give [both counts](../SquarePacking/WastedSpace/TiltScales/AboveGrid.lean#L23) without a lower bound on the distance to the nearest integer.
 
 **Displaced tiles near the grid.** A tile is exceptional when each coordinate of its centre is more than $1/10$ from every half-integer. Use the [grid cutoff](../SquarePacking/WastedSpace/GridThreshold/Cells.lean#L250) with fixed large multiplier $K$. This gives weights $w_Q$ in $[0,1]$ supported on $\alpha_Q\le Br$ for a constant $B$ depending on $K$. Write $S$ for the weighted exceptional energy, $X_w$ for the weighted total energy and $H$ for the discarded energy. When $m\ge1$, the [signed estimate](../SquarePacking/WastedSpace/TiltScales/SignedCutoff.lean#L96) and [axial comparison](../SquarePacking/WastedSpace/TiltScales/Axial.lean#L130) give
 
@@ -91,7 +91,7 @@ Since $a_3\asymp L^{-1/5}$, the [energy bound](../SquarePacking/WastedSpace/Boun
 
 ## Constructing the populations
 
-Let $v=L^{1/5}$ and $R=v^3$. The [outer bands](../SquarePacking/WastedSpace/Staircase/Bands.lean#L178) have combined area $D$ between $v^9$ and $4v^9$. Their central stacks alone give at least $D-70v^6$ tiles at the smaller tilt. That leaves room for at most $70v^6$ tiles at the larger tilt in the bands. This area estimate avoids counting the tiles in each staircase block.
+Let $v=L^{1/5}$ and $R=v^3$. The [outer bands](../SquarePacking/WastedSpace/Staircase/Bands.lean#L218) have combined area $D$ between $v^9$ and $4v^9$. Their central stacks alone give at least $D-70v^6$ tiles at the smaller tilt. That leaves room for at most $70v^6$ tiles at the larger tilt in the bands. This area estimate avoids counting the tiles in each staircase block.
 
 **Varying the larger population.** Choose $v^6\le Z\le v^7$. Replace a rectangle in the upright core by stacks of inclination $\gamma\asymp 1/v$ with upright ends. The width is $B=\lceil Z/R\rceil$. Rounding an arbitrary stack height up to the next integer could waste order $B$ area across the rectangle, which can exceed $R$. Instead, put $\Delta=1-\cos\gamma$, $p=\sin\gamma$ and choose
 
@@ -146,6 +146,46 @@ example : budget {1 / 3, 1 / 6} = 6 := by
 example : budget {1 / 3, 1 / 4} = 7 := by
   norm_num [formula, Finset.image_insert, Finset.insert_union, Finset.card_insert_of_notMem]
 ```
+
+## Prescribing the limiting counts
+
+The [profile criterion](../results/orientations.md#prescribing-the-limiting-counts) fixes the leading coefficients, including the values at exponents omitted from the positive support. For the [rational example](../SquarePacking/WastedSpace/TailProfiles/Examples.lean#L18), enumerate the rationals in $(0,2/5]$ without repetition as $b_1,b_2,\ldots$ and take $c_{b_j}=4^{-j}/10000$ for $j\ge1$. The sum of the square roots is $1/100$, small enough even for the prescribed tile count.
+
+**Choosing the stack count.** Write $R=L^{3/5}$. The [two outer bands](../SquarePacking/WastedSpace/TailProfiles/Outer.lean) have stack inclination strictly less than $L^{-2/5}$. This matters if $c_{2/5}=0$. For each selected $b$ put $s=L^{-b/2}$ and target $Z=c_bR^2/s^3$ tiles of inclination $s^2$. The [inner rectangle](../SquarePacking/WastedSpace/TailProfiles/Patch.lean) has cost parameter
+
+```math
+u_b=R\left(2\sqrt{c_b}+\mathbf{1}_{b=2/5}(1+4c_b)\right).
+```
+
+Choose its integer height $H$ first, then take width $\lfloor Z/H\rfloor$. The waste is at most $1400u_b$ and the error in the stack count is at most $200u_b^2$. These bounds use the same rounding at the endpoint. Only the endpoint needs a reserve to ensure $u_b s^3\ge1$.
+
+**Passing to a countable set.** Use a [growing finite list](../SquarePacking/WastedSpace/TailProfiles/Selection.lean) $F_L$ that fits the core and the orientation cap. Since the sum of the $u_b$ is $O_K(R)$, the sum of their squares is $O_K(R^2)$. Counting both the [tiles above and below a threshold](../SquarePacking/WastedSpace/TailProfiles/Count.lean) controls all the auxiliary angles, even when some coincide. This gives
+
+```math
+\frac{T(L^{-\beta})}{L^{6/5+3\beta/2}}
+=\sum_{\substack{b\in F_L\\ b\le\beta}}c_b L^{-3(\beta-b)/2}
++O_K(L^{-3\beta/2}).
+```
+
+Only $b=\beta$ contributes in the limit. Since the $c_b$ are summable, [dominated convergence](../SquarePacking/WastedSpace/TailProfiles/Limit.lean) applies even at accumulation points. For $K\le1/100$ the waste is below $3900R$. At the prescribed sides the available area above $k^2+1$ is asymptotic to $2DR$. Removing the surplus tiles leaves the limits unchanged.
+
+**Why square roots appear.** For $M\ge\max(1,E)$ and a finite set $Y$ of thresholds at least $M^{-2/3}$ with successive ratios at least two, the [separated tail bound](../SquarePacking/WastedSpace/TailProfiles/Criterion.lean#L37) gives
+
+```math
+\sum_{y\in Y}y^{3/4}\sqrt{T(y)}\lesssim M.
+```
+
+Let $N_s$ count inclinations in $(s^2/4,s^2]$. For $M_0=\max(1,E)$, [Proposition 3](../papers/which-tilt-thresholds-can-be-sharp-together.pdf#page=2), [proved in Lean](../SquarePacking/WastedSpace/TailProfiles/Diagonal.lean#L28), gives
+
+```math
+s^3 N_s\lesssim M_0/s^3+M_0^2\sqrt{s}+G_sH_s.
+```
+
+The [projection cost](../SquarePacking/WastedSpace/TailProfiles/Projections.lean) $G_s$ charges $s^2$ per unit length of the projections of tiles with inclination at least $s^2/8$. The [transport cost](../SquarePacking/WastedSpace/TailProfiles/Variation.lean) $H_s$ measures the total variation of the saturated secant field divided by $s$ when $2s\le1$, and is zero otherwise. If the smoothed inclination at a point is $g>0$, the chain rule bounds its contribution by a constant times $\min(g/s,s/g)$ times the size of its gradient. The factors sum geometrically on either side of $g$.
+
+The [path estimate](../SquarePacking/WastedSpace/TailProfiles/Paths.lean) excludes trajectories whose accumulated variation is large enough to reach a tile tilted by more than $s$. The [phase estimate](../SquarePacking/WastedSpace/TailProfiles/Prediction.lean) and the [diagonal test](../SquarePacking/WastedSpace/TailProfiles/Detector.lean) retain the product $G_sH_s$. Each cost sums to $O(E)$ over separated scales. Taking square roots before summing lets Cauchy–Schwarz bound the sum of $\sqrt{G_sH_s}$ by $O(E)$. This gives the [band sum](../SquarePacking/WastedSpace/TailProfiles/Bands.lean) and then the [bound for tails](../SquarePacking/WastedSpace/TailProfiles/Tails.lean).
+
+Distinct fixed powers $L^{-\beta}$ eventually separate. Set $M=\max(1,C)L^{3/5}$, divide by $L^{3/5}$ and take [lower limits](../SquarePacking/WastedSpace/TailProfiles/Necessity.lean). Every finite sum of the square roots is then $O(\max(1,C))$. This works along any sequence of sides tending to infinity. Together with the [construction](../SquarePacking/WastedSpace/TailProfiles/Realize.lean) it proves the [criterion](../SquarePacking/WastedSpace/TailProfiles/Criterion.lean#L56).
 
 ## Counting the two orientations
 
@@ -219,6 +259,60 @@ A horizontal section of width $k-\delta$ can contain at most $k-1$ central chord
 
 For a prescribed count $n=k^2-m$, $0\le m\le k$, the verified consequence is $s(n)^2-n\ge\min\lbrace m,c k^{3/8}\rbrace$. The full proposed profile for $W(k-\delta)$ also has terms $k^{6/11}\delta^{3/11}$ and $k^{3/5}\delta^{2/5}$. Proving that profile requires the other two lower bounds and a matching packing construction. [Prescribed-count theorem](../SquarePacking/WastedSpace/BelowInteger.lean#L192)
 
+## Noninteger optima
+
+Let $L=k-r$ with $0<r<1$ and set $U=U(k,r)=\max\lbrace\sqrt k,(k^2r)^{1/3}\rbrace$. A two-orientation packing beating the $(k-1)$ by $(k-1)$ grid has [waste at least a constant times $U$](../SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean#L47). For $r\le1/2$ this follows from the lower bound below $k$. Otherwise the first extra tile above $k-1$ forces $1-r\gtrsim(k-1)^{-1/3}$, so the two-orientation bound above the grid gives the same conclusion.
+
+**One angle shared by many rectangles.** For $0<r\le2$, take $q$ to be the integer part of $\min\lbrace k^{1/7},(k/r)^{1/11}\rbrace$. In each band the main stacks leave two ends. Cut the ends into slices of height $q^3$. The inscribed rectangles have varying widths, each at least $4q^2$. The [rectangle lemma](../SquarePacking/WastedSpace/NonintegerOptima/Rectangle.lean#L58) fills each one with upright tiles and a single common tilt, losing at most $27q^2$ per rectangle. Its angle satisfies $\cos\gamma=1-q^{-2}$. In a band of height $h$ the [loss per end](../SquarePacking/WastedSpace/NonintegerOptima/Slices.lean#L53) is at most $34h/q$.
+
+Together the stacks and the four ends [cost at most $422k/q^4$](../SquarePacking/WastedSpace/NonintegerOptima/Construction.lean#L38). The [relative estimate](../SquarePacking/WastedSpace/NonintegerOptima/Upper.lean#L129) gives
+
+```math
+W_3(k-r)(k/2)^{1/33}\le6752\,U(k,r).
+```
+
+Thus the waste is [uniformly of smaller order than $U$](../SquarePacking/WastedSpace/NonintegerOptima/Upper.lean#L150). Moving the side down by $t=cU/k$ costs at most $2cU$ in area. Since $U^2\ge k$, we have $U(k,r+t)\le2U(k,r)$ for small $c$, even if the new side crosses an integer. This leaves room for [more tiles at the smaller side](../SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean#L104). At a noninteger minimum the count necessarily beats the smaller grid. This proves the [two-orientation criterion](../SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean#L49).
+
+**Allowing both signs.** Suppose $0<r\le1/2$ and all inclinations belong to $\lbrace a,b\rbrace$, with $a\le b$. The [middle-height and boundary estimates](../SquarePacking/WastedSpace/NonintegerOptima/Height.lean#L128) give
+
+```math
+L\lesssim E^2,\qquad rL\lesssim E+E^3/L.
+```
+
+When $b$ is much larger than $E/L$, most tiles have inclination $a$. A [bound on the energy of the low tiles](../SquarePacking/WastedSpace/NonintegerOptima/Energy.lean#L70) uses the gap $a\le b/2$ to replace the cutoff at $a$ by a smoother one at $b/2$. Their energy density is bounded by $a^2$. Losing width $O(E/v)$ at transport cutoff $v$ therefore costs $O(a^2LE/v)$. Choose $v$ a sufficiently large multiple of $E/L$ to absorb this term. A [unit-frequency estimate at the centres](../SquarePacking/WastedSpace/NonintegerOptima/Centers.lean#L162) then gives [the required energy bound](../SquarePacking/WastedSpace/NonintegerOptima/Separated.lean#L137). Reversing a tilt does not change the diagonal coefficient.
+
+At a noninteger unrestricted optimum with $0<r\le1/2$, the [count just below the minimum](../SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean#L89) bounds the actual waste by $o(U)$. Delete the tiles outside any two chosen inclinations. The remaining packing costs at least a constant times $U$ in waste, so the deleted tiles account for at least that order. For $r>1/2$, the [two forced tilt intervals above the lower grid](#tilted-tiles-above-a-grid) and the nearly upright majority give [three disjoint groups](../SquarePacking/WastedSpace/NonintegerOptima/Above.lean#L65). Even the smallest has order at least $L^{6/5}$. Together these arguments give [the exception count for every noninteger optimum at large counts](../SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean#L70).
+
+## Strict compression
+
+In the [deletion problem](../results/orientations.md#strict-compression), put the smaller square in the original integer container. Here $E=k^2-n$ counts deletions, including the cost of reducing the side. Lean's lower bounds only need the width to be strictly less than $k$. The height may still equal $k$.
+
+**Two small inclinations.** Write $A(t)$ for the sum of squared inclinations up to $t$ and $N(a,b)$ for the number of inclinations in $(a,b]$, counted with multiplicity. The [middle-height test](../SquarePacking/WastedSpace/CompressionAngles/Chords.lean#L23) pays for tiles above $b$ by projecting their union, tiles in $(a,b]$ individually, and tiles up to $a$ by the phase estimate. For suitable $K$ and small $t$ this gives
+
+```math
+k\lesssim E+A(\pi/4)+ak\bigl(E/t+A(Kt)\bigr)+bN(a,b)+E/b.
+```
+
+Take $Kt=E^{-2/3}$, $a$ a small multiple of $E^{-5/3}$ and $b$ a large multiple of $E/k$. Then $A(Kt)\lesssim E^{5/3}$. If $k/E^{5/2}$ is large, the middle band must contain order at least $k^2/E$ tiles. The projection estimate also puts a positive fraction of all tiles below $b$. The energy bound puts [at least half the grid count](../SquarePacking/WastedSpace/CompressionAngles/Low.lean#L150) below a suitable multiple of $E^{5/6}/k$, strictly below $a$.
+
+**Two larger inclinations.** Combine the [compression inequality](../SquarePacking/WastedSpace/CompressionAngles/Energy.lean#L23) with the tilt estimate at $\lambda=t=v=E^{-1/2}$ and $d=E^{-1}$. This gives
+
+```math
+k\lesssim E^{5/2}+N(E^{-1},2E^{-1/2}).
+```
+
+The interval lies above $b$. If no inclination exceeds its upper endpoint, the bounded-tilt estimate gives $A(\pi/4)\lesssim E^{3/2}$, forcing $k\lesssim E^{5/2}$ again. Thus [three inclinations cannot suffice](../SquarePacking/WastedSpace/CompressionAngles/Lower.lean#L96) when $E$ is a sufficiently small multiple of $k^{2/5}$.
+
+**Counting all four populations.** At $E=O(k^{3/8})$ the first two counts are $\Omega(k^2)$ and $\Omega(k^{13/8})$. Put $x=k^{1/8}$. Compression forces $A(B/x^2)\gtrsim x^5$ for sufficiently large $B$. The [two interval tests](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L69) apply with this choice of $x$ and give counts of order at least $x^9$ and $x^6$. For [any list of $j$ inclinations](../SquarePacking/WastedSpace/CompressionAngles/Populations.lean#L82) with $1\le j\le3$, one of the first $j+1$ intervals is missed.
+
+**Fitting the three-orientation packing.** Set $q=\lceil k^{1/5}\rceil$ and $W=4q^2$. Both bands use the same stack angle. A [common column angle](../SquarePacking/WastedSpace/CompressionAngles/Lift.lean) fits all four ends. The [tilted columns](../SquarePacking/WastedSpace/CompressionAngles/Columns.lean) meeting any row form an initial segment, leaving two gaps for [upright tiles](../SquarePacking/WastedSpace/CompressionAngles/Rows.lean). Counting the occupied slots by column gives the [loss per end](../SquarePacking/WastedSpace/CompressionAngles/Uniform.lean) of at most $32q^2$. The [assembled square](../SquarePacking/WastedSpace/CompressionAngles/Stacks.lean#L72) loses at most $146q^2$, so [Lean gives](../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L20) $D_3(k)\le150k^{2/5}$ for $k\ge10^{15}$.
+
+**Where the fourth angle saves tiles.** Take $q=\lceil k^{1/8}\rceil$, $B=q^5$ and $W=4q^4$. Rounding each upright row separately could cost order $q^4$. A [single aligned cut](../SquarePacking/WastedSpace/CompressionAngles/Alignment.lean#L30) controls the rounding error for every [interior row](../SquarePacking/WastedSpace/CompressionAngles/Middle.lean). The cut leaves three walls, one with a different slope. The [wall construction](../SquarePacking/WastedSpace/CompressionAngles/Wall.lean#L60) reserves extra width for the difference and resets each block using the actual slope. All [three walls](../SquarePacking/WastedSpace/CompressionAngles/Walls.lean) can then reuse the column angle with just one additional tilt.
+
+Each wall loses at most $1000q^3$ tiles relative to its area. Including the rows and columns gives a [loss per end](../SquarePacking/WastedSpace/CompressionAngles/EndBound.lean) of at most $4000q^3$. Both [bands](../SquarePacking/WastedSpace/CompressionAngles/Band.lean#L107) use the same four signed angles. The [whole square](../SquarePacking/WastedSpace/CompressionAngles/Square.lean#L23) loses at most $17000q^3$ tiles relative to $k^2$. Rounding $q$ gives [the bound](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) $D_4(k)\le18000k^{3/8}$ for $k\ge10^{32}$.
+
+**Counting the exceptions.** Start with the upright core, then include the long stacks, then the end columns and upright rows. The remaining regions have area of order at most $q^{13}$, $q^9$ and $q^6$, respectively. Passing from signed angles to [nested lists of inclinations](../SquarePacking/WastedSpace/CompressionAngles/Lists.lean#L48) gives all three matching upper bounds in one packing. Discarding further tiles gives the [interval of exact side lengths](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L55). Every packing below side $k$ in this interval has more than $ck^{2/5}$ tiles outside any three inclinations, by the [exception bound](../SquarePacking/WastedSpace/CompressionAngles/Populations.lean#L146).
+
 ## Adding squares to a grid
 
 At side $k+\varepsilon$, remove the interval $[0,\varepsilon)$ from each coordinate period and assign density $1/(1-\varepsilon)$ on the remainder. The product integrates to $k^2$ on the board. Its absolute error against uniform area on a rotated tile is at most $24\varepsilon$ for $0<\varepsilon\le1/2$. Daniel proved the sharper one-sided loss bound $8\varepsilon\theta^2$ for a tile of inclination $\theta$. His slit stability and Fourier estimates then give $s(k^2+m)-k\gtrsim\max\lbrace k^{-1/2},m^{3/8}k^{-5/8}\rbrace$ for $1\le m\le k$. [Original test](../SquarePacking/WastedSpace/AboveInteger.lean) · [Signed tile estimate](../vendor/evand/above-int/AboveInt/SignedTileBound.lean#L1869) · [Combined bound](../vendor/evand/above-int/AboveInt/SqrtAboveInteger.lean#L847)
@@ -289,4 +383,4 @@ The signed estimate gives $D\lesssim S$ and $S\gtrsim1$. Thus $M\lesssim SE$ and
 
 ## The paper and the Lean proof
 
-Both proofs use one diagonal mode and the energy estimate above. The paper integrates the phase error over a strip. Lean verifies the edge-flux bound separately and obtains the phase predictions using the November proof’s regularized fields, with an estimate for the characteristics it discards. It bounds the interaction of the two transported densities in incoming coordinates. For Fourier cancellation it uses centered primitives on the rectangle and bounds the cubic remainder in the tile response. The November proof used a product of Fejér kernels and a four-copy construction at half-integer sides. [Revised paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean phase predictions](../SquarePacking/Transport/RealPrediction.lean#L164) · [Transverse density bound](../SquarePacking/Transport/JointFlow.lean#L109) · [November version](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) · [Verification commands](verification.md#lean-proofs)
+Both proofs use one diagonal mode and the energy estimate above. The paper integrates the phase error over a strip. Lean verifies the edge-flux bound separately and obtains the phase predictions using the November proof’s regularized fields, with an estimate for the characteristics it discards. It bounds the interaction of the two transported densities in incoming coordinates. For Fourier cancellation it uses centered primitives on the rectangle and bounds the cubic remainder in the tile response. The November proof used a product of Fejér kernels and a four-copy construction at half-integer sides. [Revised paper](../papers/the-cost-of-half-a-unit-in-square-packing.pdf) · [Lean phase predictions](../SquarePacking/Transport/RealPrediction.lean#L197) · [Transverse density bound](../SquarePacking/Transport/JointFlow.lean#L109) · [November version](https://github.com/Hakkush-07/square-packing/tree/e12e5458523741d8fd8258ff3e1179d971898f19) · [Verification commands](verification.md#lean-proofs)

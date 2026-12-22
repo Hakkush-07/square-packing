@@ -18,27 +18,26 @@ open scoped ENNReal
 
 namespace SquarePacking
 
-/-- A uniform bound for every section of the packing on the positive side of the
-incoming boundary. The defect threshold is one half. -/
-theorem exists_real_phaseDefect_section_bound :
+/-- Section bound with a prescribed positive defect threshold 2m. -/
+theorem exists_section_bound_at {m : ℝ} (hm : 0 < m) :
     ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ {a b : ℝ} {n : ℕ}
       (P : Packing (Fin n) a b), 0 ≤ a → 0 ≤ b → ∀ (d : TransportDirection) {τ y : ℝ},
       0 < τ → τ ≤ δ → 0 ≤ y →
-      volume (Icc 0 (d.width a b) ∩ d.defectiveSection P.pinwheelCompletion y (1 / 2)) ≤
+      volume (Icc 0 (d.width a b) ∩ d.defectiveSection P.pinwheelCompletion y (m + m)) ≤
         ENNReal.ofReal (C * (P.waste / τ + P.smallAngleEnergy (K * τ))) := by
   obtain ⟨K, τ₀, B, hK, h₀, hB, hv, hangle, flow⟩ := exists_edgeAvoiding_flow.{0}
   obtain ⟨A, hA, phase⟩ := exists_trajectory_phase_control.{0}
   obtain ⟨L, hL, disp⟩ := exists_flow_displacement_bound.{0}
-  let δ := min τ₀ (min 1 (1 / (4 * A * K)))
+  let δ := min τ₀ (min 1 (m / (A * K)))
   have hδ : 0 < δ := lt_min h₀ (lt_min zero_lt_one (by positivity))
-  refine ⟨2 * L + B.toReal + 32 * Real.pi, K, δ, by positivity, hK, hδ, ?_⟩
+  refine ⟨2 * L + B.toReal + (2 * Real.pi * 4 / m), K, δ, by positivity, hK, hδ, ?_⟩
   intro a b n P ha hb d τ y hτ ht hy
   let tile := P.pinwheelCompletion
   let E := P.waste
   let Q := P.smallAngleEnergy (K * τ)
   let w := d.width a b
   let pad := L * E
-  let D := d.defectiveSection tile y (1 / 2)
+  let D := d.defectiveSection tile y (m + m)
   let T := Icc pad (w - pad) ∩ D
   have hE : 0 ≤ E := P.waste_nonneg ha hb
   have hQ : 0 ≤ Q := P.smallAngleEnergy_nonneg _
@@ -51,8 +50,8 @@ theorem exists_real_phaseDefect_section_bound :
   have hKτ := mul_le_mul_of_nonneg_left ht₀ hK.le
   have hcut : K * τ ≤ slopeCutoffAngle := (hKτ.trans hangle).trans
     (by unfold slopeCutoffAngle; linarith [Real.pi_pos])
-  have err : A * K * τ ^ 2 ≤ 1/4 := by
-    have h := (le_div_iff₀ (by positivity : 0 < 4 * A * K)).mp
+  have err : A * K * τ ^ 2 ≤ m := by
+    have h := (le_div_iff₀ (by positivity : 0 < A * K)).mp
       (ht.trans ((min_le_right ..).trans (min_le_right ..)))
     exact (mul_le_mul_of_nonneg_left (by nlinarith : τ ^ 2 ≤ τ) (mul_pos hA hK).le).trans
       (by linarith)
@@ -61,12 +60,10 @@ theorem exists_real_phaseDefect_section_bound :
   let G := F.position y '' F.survivingLabels d tile τ
   have hmT : MeasurableSet T :=
     measurableSet_Icc.inter (d.measurableSet_defectiveSection tile hd ..)
-  have good : volume (T ∩ G) ≤ ENNReal.ofReal (32 * Real.pi * (E + Q)) := by
-    rw [show 32 * Real.pi = 2 * Real.pi * 4 / (1 / 4) by ring]
-    apply H.defective_width hd (by norm_num : (0 : ℝ) < 1 / 4) hE hQ
+  have good : volume (T ∩ G) ≤ ENNReal.ofReal ((2 * Real.pi * 4 / m) * (E + Q)) := by
+    apply H.defective_width hd hm hE hQ
       (P.lintegral_phaseDriftDensity_pinwheel ha hb _) hmT
-    · rw [show (1 / 4 + 1 / 4 : ℝ) = 1 / 2 by norm_num]
-      exact inter_subset_right
+    · exact inter_subset_right
     intro l hl hx
     obtain ⟨⟨hlo, hhi⟩, _⟩ := hx
     have hm := disp _ tile hd _ (isCompact_Icc.prod isCompact_Icc) P.pinwheelCompletion_tilted
@@ -103,10 +100,21 @@ theorem exists_real_phaseDefect_section_bound :
   apply ENNReal.ofReal_le_ofReal
   have h₁ := le_add_of_nonneg_right (a := E / τ) hQ
   calc
-    2 * pad + (B.toReal * (E / τ) + 32 * Real.pi * (E + Q)) ≤
-        2 * L * (E / τ + Q) + (B.toReal * (E / τ + Q) + 32 * Real.pi * (E / τ + Q)) := by
+    2 * pad + (B.toReal * (E / τ) + (2 * Real.pi * 4 / m) * (E + Q)) ≤
+        2 * L * (E / τ + Q) + (B.toReal * (E / τ + Q) + (2 * Real.pi * 4 / m) * (E / τ + Q)) := by
           dsimp only [pad]; rw [← mul_assoc]; gcongr
           exact hdiv.trans h₁
     _ = _ := by ring
+
+/-- A uniform bound for every section of the packing on the positive side of the
+incoming boundary. The defect threshold is one half. -/
+theorem exists_real_phaseDefect_section_bound :
+    ∃ C K δ : ℝ, 0 < C ∧ 0 < K ∧ 0 < δ ∧ ∀ {a b : ℝ} {n : ℕ}
+      (P : Packing (Fin n) a b), 0 ≤ a → 0 ≤ b → ∀ (d : TransportDirection) {τ y : ℝ},
+      0 < τ → τ ≤ δ → 0 ≤ y →
+      volume (Icc 0 (d.width a b) ∩ d.defectiveSection P.pinwheelCompletion y (1 / 2)) ≤
+        ENNReal.ofReal (C * (P.waste / τ + P.smallAngleEnergy (K * τ))) := by
+  simpa only [show (1 / 4 + 1 / 4 : ℝ) = 1 / 2 by norm_num] using
+    exists_section_bound_at (by norm_num : (0 : ℝ) < 1 / 4)
 
 end SquarePacking

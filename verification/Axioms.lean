@@ -3759,6 +3759,406 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.WastedSpace.two_orientation_population
 
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.obstruction
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.three_inclinations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.three_inclinations
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.three_orientations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.three_orientations
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.populations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.populations
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.outside_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.outside_bounds
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.exception_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.exception_cost
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.column_height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.column_height
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.end_width' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.end_width
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.column_rounding' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.column_rounding
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.active_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.active_iff
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.aligned_cut' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.aligned_cut
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.wall_step' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.wall_step
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.slope_transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.slope_transfer
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.column' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.column
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.row_fit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.row_fit
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.pack' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.pack
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.count_active' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.count_active
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.cost
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.staircase_end' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.staircase_end
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.uniform_ends' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.uniform_ends
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.short_stack' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.short_stack
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.square_at_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.square_at_scale
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.three_witness' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.three_witness
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.three_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.three_bounds
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.wall_uniform' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.wall_uniform
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.End.cut_exists' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.End.cut_exists
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Cut.row_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Cut.row_count
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Cut.walls_fit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Cut.walls_fit
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Cut.bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Cut.bound
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Tilt.end_supply' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Tilt.end_supply
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Scale.band' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Scale.band
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Scale.square' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Scale.square
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.Scale.packing' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.Scale.packing
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.four_witness' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.four_witness
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.four_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.four_bounds
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.interval
+
+/-- info: 'SquarePacking.WastedSpace.CompressionAngles.optimal_inclinations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.CompressionAngles.optimal_inclinations
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.rectangles' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.rectangles
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.ends' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.ends
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.at_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.at_scale
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.three_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.three_upper
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.decay' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.decay
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.negligible' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.negligible
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.lower
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.improvement' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.improvement
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.closed_sides' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.closed_sides
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.side_attained' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.side_attained
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.exact_optimum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.exact_optimum
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.necessary' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.necessary
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.savings' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.savings
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.low_energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.low_energy
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.rough' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.rough
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.sharpen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.sharpen
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.refined' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.refined
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.joint' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.joint
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.two_inclinations' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.two_inclinations
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.above' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.above
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.exceptions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.exceptions
+
+/-- info: 'SquarePacking.WastedSpace.NonintegerOptima.distinct' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.NonintegerOptima.distinct
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.realize' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.realize
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.extra' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.extra
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.prescribed' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.prescribed
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.common_budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.common_budget
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.common_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.common_upper
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.occurs' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.occurs
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.projections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.projections
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.charge_sum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.charge_sum
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.path_filter' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.path_filter
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.phase_prediction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.phase_prediction
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.detector' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.detector
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.diagonal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.diagonal
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.localize' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.localize
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.tail_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.tail_bound
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.necessary' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.necessary
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.separated_tails' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.separated_tails
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.liminf_budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.liminf_budget
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.criterion' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.criterion
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.rational' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.rational
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.finite_limits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.finite_limits
+
+/-- info: 'SquarePacking.WastedSpace.TailProfiles.finite_extra' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.TailProfiles.finite_extra
+
 /-- info: 'SquarePacking.WastedSpace.simultaneous_tilt_populations' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

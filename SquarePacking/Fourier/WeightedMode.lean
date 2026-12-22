@@ -97,6 +97,68 @@ private theorem predictedMode_derivative (F : (d : TransportDirection) →
   simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs]
   ring
 
+/-- Combine longitudinal and transverse bounds, allowing the latter to
+depend on the projection of a selected inclination band. -/
+theorem weighted_mode_of_grad {D L Λ U X Y : ℝ} (hL : 0 ≤ L)
+    (hD : 2 * Real.pi * L ≤ D) (hΛ : 0 ≤ Λ) (hU : 0 ≤ U)
+    {H : Point → ℝ} (cf : ContDiff ℝ ∞ f) (cH : ContDiff ℝ ∞ H)
+    (F : (d : TransportDirection) → TransverseFlow (d.sectionVelocity f) (s d))
+    (m n : ℝ) {k : Point → ℂ} (mk : Measurable k)
+    {w : Point → ℝ≥0∞} (mw : Measurable w) (own : X ≤ L * Λ) (transverse : Y ≤ L * U)
+    (estimates : ∀ d : TransportDirection,
+      let q := fun (v : Point) p => ENNReal.ofReal
+        |fderiv ℝ ((F d).predictedLift (d.sectionRate H)) (d.physical.symm p) v|
+      let k' := fun p => ‖k p‖ₑ
+      (∫⁻ p, w p * lconvolution k' (q (0, 1)) volume p) ≤
+        ENNReal.ofReal X * (∫⁻ z, k' z) ∧
+      (∫⁻ p, w p * lconvolution k' (q (1, 0)) volume p) ≤
+        ENNReal.ofReal Y * (∫⁻ z, k' z)) :
+    let u := predictedMode F H m n
+    let W (v : Point) := ∫⁻ p, w p * ‖spatialConvolution (directional v u) k p‖ₑ
+    let I := ∫⁻ z, ‖k z‖ₑ
+    W (1, 0) ≤ ENNReal.ofReal (D * (|m| * Λ + |n| * U)) * I ∧
+      W (0, 1) ≤ ENNReal.ofReal (D * (|n| * Λ + |m| * U)) * I := by
+  intro u W I
+  let K := fun p => ‖k p‖ₑ
+  let q (d : TransportDirection) (v p : Point) :=
+    ENNReal.ofReal |liftDerivative F H d v p|
+  have mq (d : TransportDirection) (v : Point) : Measurable (q d v) :=
+    ((((smooth_lift F cf cH d).continuous_fderiv (by simp)).clm_apply
+      (continuous_const (y := d.physical.symm v))).comp d.physical.symm.continuous
+      ).abs.measurable.ennreal_ofReal
+  let J (d : TransportDirection) (v : Point) := ∫⁻ p, w p * lconvolution K (q d v) volume p
+  have both (v : Point) : W v ≤ ENNReal.ofReal (2 * Real.pi * |m|) * J .horizontal v +
+      ENNReal.ofReal (2 * Real.pi * |n|) * J .vertical v := by
+    apply weighted_convolution_majorant mk mw (mq _ _) (mq _ _) _ _ ENNReal.ofReal_ne_top
+      ENNReal.ofReal_ne_top
+    intro p
+    have bd := ENNReal.ofReal_le_ofReal (predictedMode_derivative F cf cH m n v p)
+    simpa only [u, q, ofReal_norm, ENNReal.ofReal_add (by positivity : 0 ≤
+      (2 * Real.pi * |m|) * |liftDerivative F H .horizontal v p|) (by positivity : 0 ≤
+      (2 * Real.pi * |n|) * |liftDerivative F H .vertical v p|), ENNReal.ofReal_mul
+      (by positivity : 0 ≤ 2 * Real.pi * |m|), ENNReal.ofReal_mul
+      (by positivity : 0 ≤ 2 * Real.pi * |n|)] using bd
+  have close {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : 0 ≤ x) (hy : 0 ≤ y)
+      {A B : ℝ≥0∞} (hA : A ≤ ENNReal.ofReal (L * x) * I)
+      (hB : B ≤ ENNReal.ofReal (L * y) * I) :
+      ENNReal.ofReal (2 * Real.pi * a) * A + ENNReal.ofReal (2 * Real.pi * b) * B ≤
+        ENNReal.ofReal (D * (a * x + b * y)) * I := by
+    apply (add_le_add (mul_le_mul_right hA _) (mul_le_mul_right hB _)).trans
+    rw [← mul_assoc, ← mul_assoc, ← add_mul, ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    apply mul_le_mul_left (ENNReal.ofReal_le_ofReal _) _
+    calc
+      _ = (2 * Real.pi * L) * (a * x + b * y) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hD (by positivity)
+  have improve {J : ℝ≥0∞} {A B : ℝ} (hj : J ≤ ENNReal.ofReal A * I) (hAB : A ≤ B) :
+      J ≤ ENNReal.ofReal B * I := hj.trans (mul_le_mul_left (ENNReal.ofReal_le_ofReal hAB) _)
+  constructor
+  · exact (both _).trans (close (abs_nonneg _) (abs_nonneg _) hΛ hU
+      (improve (estimates .horizontal).1 own) (improve (estimates .vertical).2 transverse))
+  · rw [add_comm (|n| * Λ)]
+    exact (both _).trans (close (abs_nonneg _) (abs_nonneg _) hU hΛ
+      (improve (estimates .horizontal).2 transverse) (improve (estimates .vertical).1 own))
+
 /-- Kernel form of the two weighted first-derivative estimates. Choosing
 the derivative of the mollifier as the kernel also bounds the pure second
 derivatives, with the same directional frequency weights. -/
@@ -126,26 +188,8 @@ theorem exists_weighted_mode_derivative_bounds {C : ℝ} (hC : 0 ≤ C) :
   intro ι tile htile E R V Λ hE hR hΛ hsmall hRE G f H bounds kG cf kf cH kH s F m n k mk u W I
   let K := fun p => ‖k p‖ₑ
   let w (p : Point) := ENNReal.ofReal (truncatedInclination tile E Λ p)
-  let q (d : TransportDirection) (v p : Point) :=
-    ENNReal.ofReal |liftDerivative F H d v p|
   have mw : Measurable w := ((measurable_tileField tile htile _).comp
     (continuous_id.const_smul (E ^ 2)).measurable).ennreal_ofReal
-  have mq (d : TransportDirection) (v : Point) : Measurable (q d v) :=
-    ((((smooth_lift F cf cH d).continuous_fderiv (by simp)).clm_apply
-      (continuous_const (y := d.physical.symm v))).comp d.physical.symm.continuous
-      ).abs.measurable.ennreal_ofReal
-  let J (d : TransportDirection) (v : Point) := ∫⁻ p, w p * lconvolution K (q d v) volume p
-  have both (v : Point) : W v ≤ ENNReal.ofReal (2 * Real.pi * |m|) * J .horizontal v +
-      ENNReal.ofReal (2 * Real.pi * |n|) * J .vertical v := by
-    apply weighted_convolution_majorant mk mw (mq _ _) (mq _ _) _ _ ENNReal.ofReal_ne_top
-      ENNReal.ofReal_ne_top
-    intro p
-    have bd := ENNReal.ofReal_le_ofReal (predictedMode_derivative F cf cH m n v p)
-    simpa only [u, q, ofReal_norm, ENNReal.ofReal_add (by positivity : 0 ≤
-      (2 * Real.pi * |m|) * |liftDerivative F H .horizontal v p|) (by positivity : 0 ≤
-      (2 * Real.pi * |n|) * |liftDerivative F H .vertical v p|), ENNReal.ofReal_mul
-      (by positivity : 0 ≤ 2 * Real.pi * |m|), ENNReal.ofReal_mul
-      (by positivity : 0 ≤ 2 * Real.pi * |n|)] using bd
   have estimates := grad ι tile htile hE hR hC hΛ hsmall bounds kG cf kf cH kH s F K mk.eNorm
   have own : 2 * Λ * (C + C / E * (C * R)) ≤ L * Λ := by
     calc
@@ -157,25 +201,7 @@ theorem exists_weighted_mode_derivative_bounds {C : ℝ} (hC : 0 ≤ C) :
   have transverse : C ^ 2 * R / (c * E) ≤ L * (R / E) := by
     rw [show C ^ 2 * R / (c * E) = C ^ 2 / c * (R / E) by ring]
     exact mul_le_mul_of_nonneg_right h₂ (div_nonneg hR hE.le)
-  have close {a b x y : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : 0 ≤ x) (hy : 0 ≤ y)
-      {A B : ℝ≥0∞} (hA : A ≤ ENNReal.ofReal (L * x) * I)
-      (hB : B ≤ ENNReal.ofReal (L * y) * I) :
-      ENNReal.ofReal (2 * Real.pi * a) * A + ENNReal.ofReal (2 * Real.pi * b) * B ≤
-        ENNReal.ofReal (D * (a * x + b * y)) * I := by
-    apply (add_le_add (mul_le_mul_right hA _) (mul_le_mul_right hB _)).trans
-    rw [← mul_assoc, ← mul_assoc, ← add_mul, ← ENNReal.ofReal_mul (by positivity),
-      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
-    apply mul_le_mul_left (ENNReal.ofReal_le_ofReal _) _
-    calc
-      _ = (2 * Real.pi * L) * (a * x + b * y) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hD (by positivity)
-  have improve {J : ℝ≥0∞} {A B : ℝ} (hj : J ≤ ENNReal.ofReal A * I) (hAB : A ≤ B) :
-      J ≤ ENNReal.ofReal B * I := hj.trans (mul_le_mul_left (ENNReal.ofReal_le_ofReal hAB) _)
-  constructor
-  · exact (both _).trans (close (abs_nonneg _) (abs_nonneg _) hΛ (div_nonneg hR hE.le)
-      (improve (estimates .horizontal).1 own) (improve (estimates .vertical).2 transverse))
-  · rw [add_comm (|n| * Λ)]
-    exact (both _).trans (close (abs_nonneg _) (abs_nonneg _) (div_nonneg hR hE.le) hΛ
-      (improve (estimates .horizontal).2 transverse) (improve (estimates .vertical).1 own))
+  exact weighted_mode_of_grad hL hD hΛ (div_nonneg hR hE.le) cf cH F m n mk mw
+    own transverse estimates
 
 end SquarePacking.Fourier

@@ -20,7 +20,7 @@ open Set
 
 namespace SquarePacking.WastedSpace.Staircase
 
-private theorem small_frame {s : ℝ} (sp : 0 < s) (su : s ≤ 1 / 2000) :
+theorem small_frame {s : ℝ} (sp : 0 < s) (su : s ≤ 1 / 2000) :
     ∃ f : Frame, f.β = -(s ^ 2) ∧ f.t ≤ 2 * s ^ 2 ∧
       s ^ 4 / 8 ≤ 1 - f.C ∧ 1 - f.C ≤ s ^ 2 ∧ f.m * s ^ 2 ≤ 4 ∧ f.p ≤ 2 * s ∧
       f.γ = Real.arccos (1 - Real.tan (s ^ 2)) := by
@@ -55,7 +55,7 @@ private theorem small_frame {s : ℝ} (sp : 0 < s) (su : s ≤ 1 / 2000) :
   refine ⟨f,beta,tu,?_,by rwa [e],?_,?_,rfl⟩
   · rw [e]; unfold x at d; linarith only [d]
   · change f.m * x ≤ 4
-    linarith [f.mhi, f.small, mul_le_mul_of_nonneg_right tl' (Nat.cast_nonneg (α := ℝ) f.m)]
+    linarith [f.mhi, f.psmall, mul_le_mul_of_nonneg_right tl' (Nat.cast_nonneg (α := ℝ) f.m)]
   · nlinarith [f.psq,sq_nonneg f.t,show f.t ≤ 2 * s ^ 2 from tu]
 
 private theorem patch_dimensions {s v : ℝ} (hv : 4000000 ≤ v)

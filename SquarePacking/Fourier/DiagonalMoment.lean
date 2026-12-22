@@ -93,18 +93,20 @@ theorem diagonal_mass_le_moment (ν : Measure (Point × (ℂ × ℂ))) [IsFinite
 
 end Fourier
 
-/-- The integrated center-phase error on a hard angular cutoff. The inputs
-are an exceptional mass, an interior phase error, and a bound on total mass. -/
-theorem Packing.centerPhase_error_integral {ι κ : Type*} [Fintype ι] {a b : ℝ}
+/-- A smaller measure can be used on the exceptional set without
+changing the estimate for the good trajectories. -/
+theorem Packing.weighted_centerPhase_error {ι κ : Type*} [Fintype ι] {a b : ℝ}
     (P : Packing ι a b) (Q : P.PlaneCompletion κ) (d : TransportDirection)
-    {T : ℝ} (hT : 0 ≤ T / P.waste) (hcut : T / P.waste ≤ slopeCutoffAngle)
+    {w : ι → ℝ} {T : ℝ}
+    (le : ∀ p, ENNReal.ofReal (P.spreadDensity w p) ≤ ENNReal.ofReal (P.normalizedDensity T p))
+    (hT : 0 ≤ T / P.waste) (hcut : T / P.waste ≤ slopeCutoffAngle)
     {Z : Point → ℂ} (mZ : Measurable Z) (hZ : ∀ p, ‖Z p‖ = 1)
     {G : Set Point} (mG : MeasurableSet G) {A B N : ℝ≥0∞}
-    (bad : (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ B)
+    (bad : (∫⁻ p in Gᶜ, ENNReal.ofReal (P.spreadDensity w p)) ≤ B)
     (good : (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
       ‖d.phase Q.tiles (d.scaledSection (P.waste ^ 2) p) - Z p‖ₑ) ≤ A)
     (mass : (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p)) ≤ N) :
-    (∫⁻ q, ‖d.component q.2 - Z q.1‖ₑ ∂P.smallPhaseMeasure T) ≤
+    (∫⁻ q, ‖d.component q.2 - Z q.1‖ₑ ∂P.phaseEnergyMeasure w) ≤
       ENNReal.ofReal (2 * Real.pi * (T / P.waste)) * N + A + 2 * B := by
   let ρ (p : Point) := ENNReal.ofReal (P.normalizedDensity T p)
   let g (p : Point) := d.phase Q.tiles (d.scaledSection (P.waste ^ 2) p)
@@ -115,13 +117,15 @@ theorem Packing.centerPhase_error_integral {ι κ : Type*} [Fintype ι] {a b : �
     (d.measurable_phase Q.tiles Q.disjoint).comp (d.measurable_scaledSection _)
   have mc : Measurable d.component := by
     cases d <;> first | exact measurable_fst | exact measurable_snd
-  rw [P.lintegral_smallPhaseMeasure T (D := fun q => ‖d.component q.2 - Z q.1‖ₑ)
+  rw [P.lintegral_phaseEnergyMeasure w (D := fun q => ‖d.component q.2 - Z q.1‖ₑ)
     ((mc.comp measurable_snd).sub (mZ.comp measurable_fst)).eNorm,
     ← lintegral_add_compl _ mG]
-  change (∫⁻ p in G, ρ p * ‖d.component (P.phasePoint p).2 - Z p‖ₑ) +
-    (∫⁻ p in Gᶜ, ρ p * ‖d.component (P.phasePoint p).2 - Z p‖ₑ) ≤ _
+  let μ (p) := ENNReal.ofReal (P.spreadDensity w p)
+  change (∫⁻ p in G, μ p * ‖d.component (P.phasePoint p).2 - Z p‖ₑ) +
+    (∫⁻ p in Gᶜ, μ p * ‖d.component (P.phasePoint p).2 - Z p‖ₑ) ≤ _
   apply add_le_add
-  · refine (lintegral_mono (g := fun p => ENNReal.ofReal c * ρ p + ρ p * ‖g p - Z p‖ₑ) ?_).trans ?_
+  · apply (lintegral_mono (fun p => mul_le_mul_left (le p) _)).trans
+    refine (lintegral_mono (g := fun p => ENNReal.ofReal c * ρ p + ρ p * ‖g p - Z p‖ₑ) ?_).trans ?_
     · intro p
       by_cases hz : P.normalizedDensity T p = 0
       · simp [ρ, hz]
@@ -139,7 +143,7 @@ theorem Packing.centerPhase_error_integral {ι κ : Type*} [Fintype ι] {a b : �
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
       exact add_le_add (mul_le_mul_right ((setLIntegral_le_lintegral ..).trans mass) _) good
   · calc
-      _ ≤ ∫⁻ p in Gᶜ, 2 * ρ p := by
+      _ ≤ ∫⁻ p in Gᶜ, 2 * μ p := by
         apply lintegral_mono
         intro p
         have hc' : ‖d.component (P.phasePoint p).2‖ = 1 := by cases d <;> exact norm_gridPhase _
@@ -148,8 +152,48 @@ theorem Packing.centerPhase_error_integral {ι κ : Type*} [Fintype ι] {a b : �
         have he' : ‖d.component (P.phasePoint p).2 - Z p‖ₑ ≤ 2 := by
           rw [← ofReal_norm, ← ENNReal.ofReal_ofNat (n := 2)]
           exact ENNReal.ofReal_le_ofReal (he.trans_eq (by norm_num))
-        simpa [ρ, mul_comm] using mul_le_mul_right he' (ρ p)
+        simpa [μ, mul_comm] using mul_le_mul_right he' (μ p)
       _ ≤ 2 * B := by rw [lintegral_const_mul' _ _ (by norm_num)]; gcongr
+
+/-- The integrated center-phase error on a hard angular cutoff. The inputs
+are an exceptional mass, an interior phase error, and a bound on total mass. -/
+theorem Packing.centerPhase_error_integral {ι κ : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (Q : P.PlaneCompletion κ) (d : TransportDirection)
+    {T : ℝ} (hT : 0 ≤ T / P.waste) (hcut : T / P.waste ≤ slopeCutoffAngle)
+    {Z : Point → ℂ} (mZ : Measurable Z) (hZ : ∀ p, ‖Z p‖ = 1)
+    {G : Set Point} (mG : MeasurableSet G) {A B N : ℝ≥0∞}
+    (bad : (∫⁻ p in Gᶜ, ENNReal.ofReal (P.normalizedDensity T p)) ≤ B)
+    (good : (∫⁻ p in G, ENNReal.ofReal (P.normalizedDensity T p) *
+      ‖d.phase Q.tiles (d.scaledSection (P.waste ^ 2) p) - Z p‖ₑ) ≤ A)
+    (mass : (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p)) ≤ N) :
+    (∫⁻ q, ‖d.component q.2 - Z q.1‖ₑ ∂P.smallPhaseMeasure T) ≤
+      ENNReal.ofReal (2 * Real.pi * (T / P.waste)) * N + A + 2 * B :=
+  P.weighted_centerPhase_error Q d (w := fun i =>
+    if (P.tile i).inclination ≤ T / P.waste then (P.tile i).inclination ^ 2 else 0)
+    (fun _ => le_rfl) hT hcut mZ hZ mG bad good mass
+
+/-- Shifting the predicted phase costs its weighted translation error. -/
+theorem Packing.weighted_shifted_centerPhase_error {ι : Type*} [Fintype ι] {a b : ℝ}
+    (P : Packing ι a b) (d : TransportDirection) {T : ℝ}
+    {ν : Measure (Point × (ℂ × ℂ))}
+    (hT : ν ≤ P.smallPhaseMeasure T) {Z : Point → ℂ} (mZ : Measurable Z) (e : Point)
+    {A B : ℝ≥0∞}
+    (center : (∫⁻ q, ‖d.component q.2 - Z q.1‖ₑ ∂ν) ≤ A)
+    (shift : (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p) * ‖Z p - Z (p + e)‖ₑ) ≤ B) :
+    (∫⁻ q, ‖d.component q.2 - Z (q.1 + e)‖ₑ ∂ν) ≤ A + B := by
+  have mc : Measurable d.component := by
+    cases d <;> first | exact measurable_fst | exact measurable_snd
+  refine (lintegral_mono (g := fun q : Point × (ℂ × ℂ) =>
+    ‖d.component q.2 - Z q.1‖ₑ + ‖Z q.1 - Z (q.1 + e)‖ₑ) (fun q => ?_)).trans ?_
+  · simpa only [← ofReal_norm, ← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)] using
+      ENNReal.ofReal_le_ofReal (norm_sub_le_norm_sub_add_norm_sub (d.component q.2) (Z q.1)
+        (Z (q.1 + e)))
+  · rw [lintegral_add_left (f := fun q : Point × (ℂ × ℂ) => ‖d.component q.2 - Z q.1‖ₑ)
+      ((mc.comp measurable_snd).sub (mZ.comp measurable_fst)).eNorm]
+    refine add_le_add center ((lintegral_mono' hT le_rfl).trans ?_)
+    rw [P.lintegral_smallPhaseMeasure T (D := fun q => ‖Z q.1 - Z (q.1 + e)‖ₑ)
+        ((mZ.comp measurable_fst).sub (mZ.comp (measurable_fst.add_const e))).eNorm]
+    exact shift
 
 /-- Shifting the predicted phase costs its weighted translation error. -/
 theorem Packing.shifted_centerPhase_error {ι : Type*} [Fintype ι] {a b : ℝ}
@@ -159,18 +203,7 @@ theorem Packing.shifted_centerPhase_error {ι : Type*} [Fintype ι] {a b : ℝ}
     (center : (∫⁻ q, ‖d.component q.2 - Z q.1‖ₑ ∂P.smallPhaseMeasure T) ≤ A)
     (shift : (∫⁻ p, ENNReal.ofReal (P.normalizedDensity T p) * ‖Z p - Z (p + e)‖ₑ) ≤ B) :
     (∫⁻ q, ‖d.component q.2 - Z (q.1 + e)‖ₑ ∂P.cutoffPhaseMeasure Λ) ≤ A + B := by
-  have mc : Measurable d.component := by
-    cases d <;> first | exact measurable_fst | exact measurable_snd
   apply (lintegral_mono' (P.cutoffPhaseMeasure_le_small hΛ hT) le_rfl).trans
-  refine (lintegral_mono (g := fun q : Point × (ℂ × ℂ) =>
-    ‖d.component q.2 - Z q.1‖ₑ + ‖Z q.1 - Z (q.1 + e)‖ₑ) (fun q => ?_)).trans ?_
-  · simpa only [← ofReal_norm, ← ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)] using
-      ENNReal.ofReal_le_ofReal (norm_sub_le_norm_sub_add_norm_sub (d.component q.2) (Z q.1)
-        (Z (q.1 + e)))
-  · rw [lintegral_add_left (f := fun q : Point × (ℂ × ℂ) => ‖d.component q.2 - Z q.1‖ₑ)
-      ((mc.comp measurable_snd).sub (mZ.comp measurable_fst)).eNorm,
-      P.lintegral_smallPhaseMeasure T (D := fun q => ‖Z q.1 - Z (q.1 + e)‖ₑ)
-        ((mZ.comp measurable_fst).sub (mZ.comp (measurable_fst.add_const e))).eNorm]
-    exact add_le_add center shift
+  exact P.weighted_shifted_centerPhase_error d le_rfl mZ e center shift
 
 end SquarePacking

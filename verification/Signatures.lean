@@ -273,6 +273,280 @@ example :
         (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
   two_orientation_compression_bounds
 
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      0 ≤ L → L < k → (Finset.univ.image fun i => (P.tile i).inclination).card ≤ 3 →
+      c * (k : ℝ) ^ (2 / 5 : ℝ) < (k : ℝ) ^ 2 - n :=
+  three_inclinations
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      0 ≤ L → L < k → P.UsesAtMost 3 → c * (k : ℝ) ^ (2 / 5 : ℝ) < (k : ℝ) ^ 2 - n :=
+  three_orientations
+
+open CompressionAngles in
+example {C : ℝ} (hC : 0 < C) :
+    ∃ B a b u v c : ℝ, 1 ≤ B ∧ 0 < a ∧ a < b ∧ 0 < u ∧ u < v ∧ 0 < c ∧
+      ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k),
+      let x := (k : ℝ) ^ (1 / 16 : ℝ)
+      P.StrictlyCompressed → P.waste ≤ C * x ^ 6 →
+      B / x ^ 11 < 1 / (B * x ^ 10) ∧ B / x ^ 10 < a / x ^ 4 ∧ b / x ^ 4 < u / x ^ 2 ∧
+      x ^ 32 / 2 ≤ P.tiltBand (-1) (B / x ^ 11) ∧
+      c * x ^ 26 ≤ P.tiltBand (1 / (B * x ^ 10)) (B / x ^ 10) ∧
+      c * x ^ 18 ≤ P.tiltBand (a / x ^ 4) (b / x ^ 4) ∧
+      c * x ^ 12 ≤ P.tiltBand (u / x ^ 2) (v / x ^ 2) :=
+  populations hC
+
+open CompressionAngles in
+example {C : ℝ} (hC : 0 < C) :
+    ∃ d > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k),
+      let x := (k : ℝ) ^ (1 / 16 : ℝ)
+      P.StrictlyCompressed → P.waste ≤ C * x ^ 6 → ∀ S : Finset ℝ,
+      (S.card ≤ 1 → d * x ^ 26 ≤ outside P S) ∧
+      (S.card ≤ 2 → d * x ^ 18 ≤ outside P S) ∧
+      (S.card ≤ 3 → d * x ^ 12 ≤ outside P S) :=
+  outside_bounds hC
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      0 ≤ L → L < k → ∀ S : Finset ℝ, S.card ≤ 3 →
+      c * (k : ℝ) ^ (2 / 5 : ℝ) < (k : ℝ) ^ 2 - n + outside P S :=
+  exception_cost
+
+open CompressionAngles in
+example {k : ℕ} (hk : 1000 ^ 5 ≤ (k : ℝ)) :
+    ∃ (L β α : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
+      (k : ℝ) ^ 2 - n ≤ 150 * (k : ℝ) ^ (2 / 5 : ℝ) ∧
+      ∀ i, (P.tile i).angle ∈ ({0, β, α} : Set ℝ) :=
+  three_witness hk
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L), 0 ≤ L → L < k → P.UsesAtMost 3 →
+        c * (k : ℝ) ^ (2 / 5 : ℝ) < (k : ℝ) ^ 2 - n) ∧
+      ∃ (L : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧ P.UsesAtMost 3 ∧
+        (k : ℝ) ^ 2 - n ≤ 150 * (k : ℝ) ^ (2 / 5 : ℝ) :=
+  three_bounds
+
+open CompressionAngles in
+example {k : ℕ} (hk : 10000 ^ 8 ≤ (k : ℝ)) :
+    ∃ (L : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧ P.UsesAtMost 4 ∧
+      (k : ℝ) ^ 2 - n ≤ 18000 * (k : ℝ) ^ (3 / 8 : ℝ) ∧
+      ShortLists P (3 * (k : ℝ) ^ (13 / 8 : ℝ)) (55 * (k : ℝ) ^ (9 / 8 : ℝ))
+        (23000 * (k : ℝ) ^ (3 / 4 : ℝ)) :=
+  four_witness hk
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (∀ {L : ℝ} {n : ℕ} (_P : Packing (Fin n) L L), 0 ≤ L → L < k →
+        c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (k : ℝ) ^ 2 - n) ∧
+      ∃ (L : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧ P.UsesAtMost 4 ∧
+        (k : ℝ) ^ 2 - n ≤ 18000 * (k : ℝ) ^ (3 / 8 : ℝ) :=
+  four_bounds
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      18000 * (k : ℝ) ^ (3 / 8 : ℝ) ≤ c / 2 * (k : ℝ) ^ (2 / 5 : ℝ) ∧
+      ∀ m : ℕ, 18000 * (k : ℝ) ^ (3 / 8 : ℝ) ≤ m → (m : ℝ) ≤ c * (k : ℝ) ^ (2 / 5 : ℝ) →
+        let n := k ^ 2 - m
+        (k : ℝ) - 1 < Real.sqrt n ∧ Real.sqrt n ≤ minimumSide n ∧
+        minimumSide n ≤ side 4 n ∧ side 4 n < side 3 n ∧ side 3 n = k ∧
+        ∀ {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L → L < k → ∀ S : Finset ℝ,
+          S.card ≤ 3 → c * (k : ℝ) ^ (2 / 5 : ℝ) < outside P S :=
+  interval
+
+open CompressionAngles in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ,
+      18000 * (k : ℝ) ^ (3 / 8 : ℝ) ≤ m → (m : ℝ) ≤ c * (k : ℝ) ^ (2 / 5 : ℝ) →
+        let n := k ^ 2 - m
+        ∀ P : Packing (Fin n) (minimumSide n) (minimumSide n),
+          4 ≤ (Finset.univ.image fun i => (P.tile i).inclination).card :=
+  optimal_inclinations
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 < r → r ≤ 2 →
+      orientationWaste 3 (k - r) ≤ 6752 * max ((k : ℝ) ^ (3 / 7 : ℝ))
+        ((k : ℝ) ^ (7 / 11 : ℝ) * r ^ (4 / 11 : ℝ)) :=
+  NonintegerOptima.three_upper
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 < r → r ≤ 2 →
+      orientationWaste 3 (k - r) * ((k : ℝ) / 2) ^ (1 / 33 : ℝ) ≤ 6752 * U k r :=
+  NonintegerOptima.decay
+
+open CompressionAngles NonintegerOptima in
+example {c : ℝ} (hc : 0 < c) :
+    ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 < r → r ≤ 2 →
+      orientationWaste 3 (k - r) ≤ c * U k r :=
+  NonintegerOptima.negligible hc
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {L r : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      L = k - r → 0 < r → r < 1 → (k - 1) ^ 2 < n → P.UsesAtMost 2 →
+      let t := c * U k r / k
+      0 ≤ L - t ∧ n + c * U k r ≤ (orientationPackingNumber 3 (L - t) : ℝ) :=
+  NonintegerOptima.improvement
+
+open CompressionAngles NonintegerOptima in
+example {b : ℕ} (hb : 1 ≤ b) (n : ℕ) : side b n ∈ sides b n :=
+  NonintegerOptima.side_attained hb n
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∀ᶠ n : ℕ in atTop, side 2 n = minimumSide n ↔ ∃ k : ℕ, minimumSide n = k :=
+  NonintegerOptima.exact_optimum
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∀ᶠ n : ℕ in atTop, (¬∃ k : ℕ, minimumSide n = k) →
+      ∀ P : Packing (Fin n) (minimumSide n) (minimumSide n), ¬P.UsesAtMost 2 :=
+  NonintegerOptima.necessary
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (¬∃ m : ℕ, side 2 n = m) →
+      let k := ⌈side 2 n⌉₊
+      let r := (k : ℝ) - side 2 n
+      c * U k r / k ≤ side 2 n - side 3 n ∧
+      side 2 n - side 3 n ≤ side 2 n - minimumSide n ∧
+      side 2 n - minimumSide n ≤ 580 * U k r / k :=
+  NonintegerOptima.savings
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {L r : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      L = k - r → 0 < r → r ≤ 1 / 2 → ∀ S : Finset ℝ, S.card ≤ 2 →
+      (∀ i, (P.tile i).inclination ∈ S) →
+      c * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ)) ≤ P.waste :=
+  NonintegerOptima.two_inclinations
+
+open CompressionAngles NonintegerOptima in
+example {C : ℝ} (hc : 1 ≤ C) :
+    ∃ d > (0 : ℝ), ∀ᶠ L : ℝ in atTop, ∀ {m n : ℕ} {u : ℝ} (P : Packing (Fin n) L L),
+      L = m + u → 1 ≤ m → m ^ 2 < n → 0 < u → u ≤ 1 / 2 →
+      P.waste ≤ C * (L ^ (1 / 5 : ℝ)) ^ 3 → ∀ S : Finset ℝ, S.card ≤ 2 →
+      d * (L ^ (1 / 5 : ℝ)) ^ 6 ≤ (outside P S : ℝ) :=
+  NonintegerOptima.above hc
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (¬∃ m : ℕ, minimumSide n = m) →
+      ∀ P : Packing (Fin n) (minimumSide n) (minimumSide n), ∀ S : Finset ℝ, S.card ≤ 2 →
+      let k := ⌈minimumSide n⌉₊
+      c * U k (k - minimumSide n) ≤ (outside P S : ℝ) :=
+  NonintegerOptima.exceptions
+
+open CompressionAngles NonintegerOptima in
+example :
+    ∀ᶠ n : ℕ in atTop, (¬∃ m : ℕ, minimumSide n = m) →
+      ∀ P : Packing (Fin n) (minimumSide n) (minimumSide n),
+        3 ≤ (Finset.univ.image fun i => (P.tile i).inclination).card :=
+  NonintegerOptima.distinct
+
+section TailProfiles
+
+open Tails TailProfiles Set
+open scoped Topology
+
+example {c : ℝ → ℝ} {K : ℝ} {g : ℝ → ℕ} (p : Profile c) (bd : Budget c K) (grow : Enough c g) :
+    ∃ (n : ℝ → ℕ) (P : ∀ L, Packing (Fin (n L)) L L),
+      (∀ᶠ L in atTop, (P L).waste ≤ wasteFactor K * cost L ∧ (P L).UsesAtMost (g L)) ∧
+      ∀ b ∈ Domain, Tendsto (fun L => ratio (P L) b) atTop (𝓝 (c b)) :=
+  TailProfiles.realize p bd grow
+
+example {c : ℝ → ℝ} {D : ℝ} {g : ℝ → ℕ} (p : Profile c) (bd : Budget c (1 / 100)) (hd : 2000 ≤ D)
+    (grow : Enough c g) :
+    ∃ (n : ℕ → ℕ) (P : ∀ k, Packing (Fin (n k)) (extraSide D k) (extraSide D k)),
+      (∀ᶠ k in atTop, n k = k ^ 2 + 1 ∧ (P k).UsesAtMost (g (extraSide D k))) ∧
+      ∀ b ∈ Domain, Tendsto (fun k => ratio (P k) b) atTop (𝓝 (c b)) :=
+  TailProfiles.extra p bd hd grow
+
+example {S : Set ℝ} (hs : S.Countable) (hd : S ⊆ Domain) :
+    ∃ c : ℝ → ℝ, Profile c ∧ Budget c (1 / 100) ∧ Function.support c = S :=
+  TailProfiles.prescribed hs hd
+
+example {F : Finset ℝ} (hd : ∀ b ∈ F, b ∈ Domain) :
+    Profile (common F) ∧ Budget (common F) (1 / 100) :=
+  TailProfiles.common_budget hd
+
+example {c : ℝ → ℝ} {K a : ℝ} (bd : Budget c K) {F : Finset ℝ}
+    (ne : F.Nonempty) (lo : ∀ b ∈ F, a ≤ c b) :
+    a ≤ (K / F.card : ℝ) ^ 2 :=
+  TailProfiles.common_upper bd ne lo
+
+example {c : ℝ → ℝ} (p : Profile c) (sum : Summable fun b => √(c b)) :
+    Occurs c :=
+  TailProfiles.occurs p sum
+
+example : ∃ A : ℝ, Diagonal A := TailProfiles.diagonal
+
+example : ∃ K ≥ 0, Localized K := TailProfiles.localize
+
+example : ∃ K ≥ (0 : ℝ), TailBound K := TailProfiles.separated_tails
+
+example :
+    ∃ K ≥ (0 : ℝ), ∀ {ι : Type*} [Preorder ι] [NeBot (atTop : Filter ι)]
+      {l : ι → ℝ} {m : ι → ℕ} (P : ∀ i, Packing (Fin (m i)) (l i) (l i)),
+      Tendsto l atTop atTop → ∀ {C : ℝ}, (∀ᶠ i in atTop, (P i).waste ≤ C * cost (l i)) →
+      ∀ {c : ℝ → ℝ}, Profile c →
+      (∀ b ∈ Domain, c b ≤ liminf (fun i => ratio (P i) b) atTop) → Budget c (K * max 1 C) :=
+  TailProfiles.liminf_budget
+
+example {c : ℝ → ℝ} (p : Profile c) :
+    Occurs c ↔ Summable fun b => √(c b) :=
+  TailProfiles.criterion p
+
+example {F : Finset ℝ} (hd : ∀ b ∈ F, b ∈ Domain) {D : ℝ} (big : 2000 ≤ D) :
+    ∃ (n : ℕ → ℕ) (P : ∀ k, Packing (Fin (n k)) (extraSide D k) (extraSide D k)),
+      (∀ᶠ k in atTop, n k = k ^ 2 + 1 ∧ (P k).UsesAtMost (3 + 2 * F.card)) ∧
+      ∀ b ∈ Domain, Tendsto (fun k => ratio (P k) b) atTop (𝓝 (common F b)) :=
+  TailProfiles.finite_extra hd big
+
+example {F : Finset ℝ} (hd : ∀ b ∈ F, b ∈ Domain) :
+    ∃ (n : ℝ → ℕ) (P : ∀ L, Packing (Fin (n L)) L L),
+      (∀ᶠ L in atTop, (P L).waste ≤ 3900 * cost L ∧ (P L).UsesAtMost (3 + 2 * F.card)) ∧
+      ∀ b ∈ Domain, Tendsto (fun L => ratio (P L) b) atTop (𝓝 (common F b)) :=
+  TailProfiles.finite_limits hd
+
+example {g : ℝ → ℕ} (grow : Tendsto g atTop atTop) :
+    ∃ (n : ℝ → ℕ) (P : ∀ L, Packing (Fin (n L)) L L),
+      (∀ᶠ L in atTop, (P L).waste ≤ 3900 * L ^ (3 / 5 : ℝ) ∧ (P L).UsesAtMost (g L)) ∧
+      ∀ b ∈ Domain, ∃ a : ℝ, 0 ≤ a ∧ (0 < a ↔ ∃ q : ℚ, (q : ℝ) = b) ∧
+        Tendsto (fun L => ((P L).tiltTail (L ^ (-b)) : ℝ) /
+          L ^ (6 / 5 + 3 * b / 2 : ℝ)) atTop (𝓝 a) :=
+  TailProfiles.rational grow
+
+end TailProfiles
+
+open CompressionAngles in
+example {P e : ℝ} (he : 0 ≤ e) (small : e < 1)
+    (p A ξ X : ℝ) :
+    let u := p - P * e
+    ∃ F ∈ Set.Ico X (X + 1), ∀ j : ℤ,
+      let r := ⌈P * (j + 1 - A)⌉
+      let L := F - (j + 1) * u - (ξ + r * (1 + e) - j * p)
+      Int.fract L ≤ e :=
+  aligned_cut he small p A ξ X
+
+open CompressionAngles in
+example {ν M T S s w₀ w : ℝ} (hv : 0 < ν) (hl : 1 ≤ ν * M)
+    (hu : ν * M ≤ 1 + ν) (width : w ∈ Set.Ico w₀ (w₀ + ν))
+    (lo : M + 1 ≤ T + 4 * S + 2 * s) (hi : T + 4 * S + 2 * s ≤ M + 3) :
+    let r := ⌈(2 + w₀ - w) / ν - T - 4 * S - 2 * s⌉
+    M - 6 ≤ (r : ℝ) ∧ (r : ℝ) ≤ M ∧
+    w - 2 + ν * (T + r + 4 * S + 2 * s) ∈ Set.Ico w₀ (w₀ + ν) :=
+  wall_step hv hl hu width lo hi
+
 example :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ, m ≤ k →
       let w := min (m : ℝ) (max (Real.sqrt k) (((k : ℝ) * m) ^ (1 / 3 : ℝ)))

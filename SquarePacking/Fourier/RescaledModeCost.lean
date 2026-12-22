@@ -42,18 +42,19 @@ private theorem lintegral_dilate {L : ℝ} (hL : 0 < L) (g : Point → ℝ≥0�
 /-- The physical mixed integral and rotated-tile errors are controlled by
 two weighted first derivatives, two weighted pure derivatives, and one
 unweighted mixed derivative on the macroscopic plane. -/
-theorem physical_mode_cost {ι : Type*} (tile : ι → UnitSquare)
+theorem physical_mode_cost_weight {ι : Type*} (tile : ι → UnitSquare)
     (disj : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
     {E Λ μ ν : ℝ} (hE : 0 < E) (hΛ : 0 ≤ Λ) (hμ : 0 < μ) (hν : 0 < ν)
+    (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i ∧ a i ≤ 2 * Λ)
     {Φ : Point → ℂ} (cs : ContDiff ℝ 2 Φ) :
     let L := E ^ 2
     let ψ (z : Point) := Φ (L⁻¹ • z)
     let X := directional (1, 0)
     let Y := directional (0, 1)
-    let w (p : Point) := ENNReal.ofReal (truncatedInclination tile E Λ p)
+    let w (p : Point) := ENNReal.ofReal (tileField tile a (E ^ 2 • p))
     let J (u : Point → ℂ) := ∫⁻ p, w p * ‖u p‖ₑ
     ENNReal.ofReal (1 / (μ * ν)) * (∫⁻ z, ‖Y (X ψ) z‖ₑ) +
-        (∫⁻ z, ENNReal.ofReal (tileDerivativeError μ ν (truncatedInclination tile 1 Λ z) ψ z)) ≤
+        (∫⁻ z, ENNReal.ofReal (tileDerivativeError μ ν (tileField tile a ((1 : ℝ) ^ 2 • z)) ψ z)) ≤
       ENNReal.ofReal (16 * L / ν) * J (X Φ) +
       ENNReal.ofReal (32 * L * Λ / ν) * J (Y Φ) +
       ENNReal.ofReal (16 * L / μ) * J (Y Φ) +
@@ -63,22 +64,20 @@ theorem physical_mode_cost {ι : Type*} (tile : ι → UnitSquare)
   intro L ψ X Y w J
   have hL : 0 < L := sq_pos_of_pos hE
   have hI := inv_pos.mpr hL
-  let t := truncatedInclination tile E Λ
+  let t (p : Point) := tileField tile a (E ^ 2 • p)
   have mt : Measurable t := (measurable_tileField tile disj _).comp
     (continuous_id.const_smul L).measurable
   have cap (p : Point) : 0 ≤ t p ∧ t p ≤ 2 * Λ := by
     by_cases h : ∃ i, L • p ∈ (tile i).openTile
     · obtain ⟨i, hi⟩ := h
-      dsimp only [t, truncatedInclination]
+      dsimp only [t]
       rw [tileField_of_mem _ disj _ hi]
-      split
-      · exact ⟨(tile i).inclination_nonneg, by assumption⟩
-      · exact ⟨le_rfl, by positivity⟩
-    · dsimp only [t, truncatedInclination]
+      exact ha i
+    · dsimp only [t]
       rw [tileField_of_outside tile _ (not_exists.mp h)]
       exact ⟨le_rfl, by positivity⟩
-  have ht (p : Point) : truncatedInclination tile 1 Λ (L • p) = t p := by
-    simp only [truncatedInclination, t, L, one_pow, one_smul]
+  have ht (p : Point) : tileField tile a ((1 : ℝ) ^ 2 • (L • p)) = t p := by
+    simp only [t, L, one_pow, one_smul]
   have scale (p : Point) : L⁻¹ • (L • p) = p := inv_smul_smul₀ hL.ne' p
   have h₁ (u p : Point) : ‖directional u ψ (L • p)‖ = L⁻¹ * ‖directional u Φ p‖ := by
     rw [show directional u ψ (L • p) = _ from directional_dilation u
@@ -109,7 +108,7 @@ theorem physical_mode_cost {ι : Type*} (tile : ι → UnitSquare)
     16 * L / μ * y p + 32 * L * Λ / μ * x p + 17 / (μ * ν) * xy p +
     16 / (μ * ν) * (xx p + yy p)
   let gb (z : Point) := 1 / (μ * ν) * ‖Y (X ψ) z‖ +
-    tileDerivativeError μ ν (truncatedInclination tile 1 Λ z) ψ z
+    tileDerivativeError μ ν (tileField tile a ((1 : ℝ) ^ 2 • z)) ψ z
   have pbound (p : Point) : L ^ 2 * gb (L • p) ≤ g p := by
     have ht₂ : t p ^ 2 ≤ 2 * Λ * t p := by
       simpa only [sq] using mul_le_mul_of_nonneg_right (cap p).2 (cap p).1
@@ -155,5 +154,30 @@ theorem physical_mode_cost {ι : Type*} (tile : ι → UnitSquare)
     have cx : ContDiff ℝ 1 (X ψ) :=
       (cp.fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
     exact measurable_const.mul (continuous_directional _ cx).measurable.eNorm
+
+theorem physical_mode_cost {ι : Type*} (tile : ι → UnitSquare)
+    (disj : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    {E Λ μ ν : ℝ} (hE : 0 < E) (hΛ : 0 ≤ Λ) (hμ : 0 < μ) (hν : 0 < ν)
+    {Φ : Point → ℂ} (cs : ContDiff ℝ 2 Φ) :
+    let L := E ^ 2
+    let ψ (z : Point) := Φ (L⁻¹ • z)
+    let X := directional (1, 0)
+    let Y := directional (0, 1)
+    let w (p : Point) := ENNReal.ofReal (truncatedInclination tile E Λ p)
+    let J (u : Point → ℂ) := ∫⁻ p, w p * ‖u p‖ₑ
+    ENNReal.ofReal (1 / (μ * ν)) * (∫⁻ z, ‖Y (X ψ) z‖ₑ) +
+        (∫⁻ z, ENNReal.ofReal (tileDerivativeError μ ν (truncatedInclination tile 1 Λ z) ψ z)) ≤
+      ENNReal.ofReal (16 * L / ν) * J (X Φ) +
+      ENNReal.ofReal (32 * L * Λ / ν) * J (Y Φ) +
+      ENNReal.ofReal (16 * L / μ) * J (Y Φ) +
+      ENNReal.ofReal (32 * L * Λ / μ) * J (X Φ) +
+      ENNReal.ofReal (17 / (μ * ν)) * (∫⁻ p, ‖Y (X Φ) p‖ₑ) +
+      ENNReal.ofReal (16 / (μ * ν)) * (J (X (X Φ)) + J (Y (Y Φ))) := by
+  apply physical_mode_cost_weight tile disj hE hΛ hμ hν
+    (fun i => if (tile i).inclination ≤ 2 * Λ then (tile i).inclination else 0) _ cs
+  intro i
+  split
+  · exact ⟨(tile i).inclination_nonneg, by assumption⟩
+  · exact ⟨le_rfl, by positivity⟩
 
 end SquarePacking.Fourier

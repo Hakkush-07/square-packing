@@ -139,6 +139,14 @@ theorem turn (h : Supplies A U b p) (x y : ℝ)
     disjoint_left.mp (hd hij) (pull i z h₁) (pull j z h₂), hc⟩
   simpa using inside _ (hu i (pull i z hz))
 
+theorem halfTurn (h : Supplies A U b p) (x y : ℝ)
+    (inside : ∀ z ∈ U, (x - z.1, y - z.2) ∈ V) : Supplies A V b p := by
+  have aux : Supplies A ((fun z : Point => (-z.2, z.1)) '' U) b p :=
+    h.turn 0 0 fun z hz => by simpa using mem_image_of_mem (fun z : Point => (-z.2, z.1)) hz
+  apply aux.turn x y
+  rintro _ ⟨z, hz, rfl⟩
+  simpa [sub_eq_add_neg] using inside z hz
+
 theorem toPacking {w h : ℝ} (hU : Supplies A (box w h) b p) :
     ∃ (n : ℕ) (P : Packing (Fin n) w h), b ≤ n ∧ (∀ i, (P.tile i).angle ∈ A) ∧
       ∀ θ, p θ ≤ ∑ i, if (P.tile i).angle = θ then (1 : ℝ) else 0 := by
@@ -190,12 +198,8 @@ theorem single {θ : ℝ} (h : Fits {θ} U b) (ha : θ ∈ A) :
   · simp [eq, atAngle, e, Ne.symm e]
 
 theorem halfTurn (h : Fits A U b) (x y : ℝ)
-    (inside : ∀ z ∈ U, (x - z.1, y - z.2) ∈ V) : Fits A V b := by
-  have aux : Fits A ((fun z : Point => (-z.2, z.1)) '' U) b :=
-    h.turn 0 0 fun z hz => by simpa using mem_image_of_mem (fun z : Point => (-z.2, z.1)) hz
-  apply aux.turn x y
-  rintro _ ⟨z, hz, rfl⟩
-  simpa [sub_eq_add_neg] using inside z hz
+    (inside : ∀ z ∈ U, (x - z.1, y - z.2) ∈ V) : Fits A V b :=
+  Supplies.halfTurn h x y inside
 
 theorem grid (ha : 0 ∈ A) (m n : ℕ) : Fits A (box m n) (m * (n : ℝ)) := by
   let f (i : Fin m × Fin n) := tileAt 0 i.1 i.2
