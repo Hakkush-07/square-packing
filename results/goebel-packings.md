@@ -25,6 +25,8 @@ Notice that **40 squares fit in a smaller container than the longer strip uses f
 
 These are sufficient cutoffs. For a longer strip without extensions, three orientations already suffice for $N>202$. For four staircases with at least one extension they suffice for $N>1300$.
 
+At 688, [retaining 108 boundary positions](#changing-the-outer-layer) reduces the maximum count by 16 to 20 tiles on a strictly smaller board.
+
 An unextended staircase can [resist local compression](square-packing.md#local-optimality-of-staircase-packings) even as the gap between its side and the optimum [tends to half a unit](#the-half-unit-saving).
 
 The tilted bands used for large packings also give [upper bounds for every tile count](#bounds-for-every-tile-count), including counts outside the Göbel families.
@@ -157,6 +159,50 @@ squares whenever $L^2-N\ge L-2$. This estimate measures the saving at large side
 
 [Proof in Section 5](../papers/smaller-squares-for-goebel-packings.pdf#page=5) · [Lean bound](../SquarePacking/Finite/Goebel/Savings.lean#L66) · [Lean limit](../SquarePacking/Finite/Goebel/Savings.lean#L101) · [Any fixed finite list of angles](orientations.md#a-fixed-set-of-angles)
 
+## Changing the outer layer
+
+**Can we beat the 688-square staircase just by rearranging its outer layer?** The original side is $14+9\sqrt2$. Remove the last step of each staircase and the outer layer of the tilted array. That frees 120 tiles. Even if we also let the tiles behind the teal cells move, **at most 672 tiles** fit on any strictly smaller board with those cells retained. A construction fits **668**.
+
+![The 688-square staircase and a smaller board with 668 tiles, at the same scale. Teal shows the 108 prescribed cells and gold shows the two ring packings.](../docs/assets/goebel-ring.svg)
+
+Measure the 48 staircase cells from the **new walls**. In each corner count rows and columns starting at 1 and keep the cells with $i+j=13$. Also keep the 60 boundary cells of a centred $16\times16$ array tilted by $45^\circ$. The rest of the packing may use arbitrary orientations.
+
+The fronts and rim enclose room for at most 568 tiles, including those on the boundary. The remaining space is the **ring**. After a slight expansion the proof uses 100 marked points, each covered by at most one ring tile. At most one tile per core corner can miss all the marks. This leaves at most $568+100+4=672$ tiles. The example on the right fills the core and puts 100 upright tiles in the ring at side $15+8\sqrt2$.
+
+### Loss for the whole staircase family
+
+Let $a,b$ be positive integers with $b\ge4$ and $a-1<b/\sqrt2<a+1$. The original packing has $N=2a(a+1)+b^2$ tiles at side $L_0=a+1+b/\sqrt2$. Let $M(a,b)$ be the largest count on any smaller board subject to retaining the four fronts $i+j=a$ and the rim of the centred tilted array of side $b-2$. Put $z=(1+b/\sqrt2-a)/2$. Then
+
+```math
+4(b-a)-C(z)\le N-M(a,b)\le4(b-a),\qquad
+C(z)=\begin{cases}
+4 & 0<z\le 3/8,\\
+8 & 3/8<z\le 3/4,\\
+12 & 3/4<z<1.
+\end{cases}
+```
+
+The loss is $(4-2\sqrt2)b+O(1)$ and is at least four for every $b\ge9$. For the construction, fill the tilted core and take all corner cells with $i+j\le a+1$, plus those with $i+j=a+2$ and $i,j\ge2$. The side is $\max\lbrace 2a,a+2+(b-2)/\sqrt2\rbrace$.
+
+### What must change in any improvement?
+
+Now allow **all** positions to change while keeping all $N$ tiles. Count a prescribed cell as vacant if no tile occupies it exactly on the proposed board. Let $r$ count vacant noncorner rim cells, $p$ vacant rim corners and $t$ vacant staircase-front cells. The area that tiles can carry across these exposed edges gives
+
+```math
+(\sqrt2+\pi)r+(2\sqrt2+3\pi/2)p+(2\sqrt2+3\pi/2-2)t
+\ge 4(b-a)-C(z).
+```
+
+Since $p\le4$, this gives a linear lower bound for the number of vacancies.
+
+```math
+r+p+t\ge\frac{(4-2\sqrt2)b-24}{2\sqrt2+3\pi/2-2}.
+```
+
+At **688** the weighted inequality requires an area of 16, so **at least three of the 108 positions must be vacated**. If all four rim corners remain, three vacancies must all be on the staircases. Changes confined to noncorner rim cells require at least four vacancies. These statements give no minimum displacement for a tile. Whether $s(688)<14+9\sqrt2$ remains open here.
+
+[Paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) · [LaTeX](../papers/changing-the-outer-layer-of-a-goebel-square.tex) · [668 coordinates](../verification/external/goebel/data/centers668.csv) · [Verification status](../docs/verification.md#changing-the-outer-layer)
+
 ## Which counts remain?
 
 For integer parts below 100 the [finite check](../verification/external/goebel/README.md#coverage) considers 16,254 choices of family, base and extension. The upright grid beats 6,159 and the other certificates beat 10,045. The remaining 50 choices give **39 distinct counts**. These are the limits of this comparison. Optimality at those counts is a separate question.
@@ -212,6 +258,7 @@ An entry marked “&lt;” gives a published upper bound. A smaller certificate 
 
 For **$L\ge100$**, Lean constructs a [strictly smaller packing](../SquarePacking/Finite/Goebel/Comparison.lean#L24) for all three families and their extensions. This proof uses no finite certificates. For smaller sides, the [combined cutoff theorem](../SquarePacking/Finite/Goebel/Cutoffs.lean#L116) takes the [finite comparisons](../verification/external/goebel/README.md#coverage) as explicit inputs. Together they give the common cutoffs of 688, 1,309 and 1,311 tiles.
 
+* For the [outer layer](#changing-the-outer-layer), Lean proves the [construction](../SquarePacking/Finite/Goebel/Ring/Construction.lean), [slice estimate](../SquarePacking/Finite/Goebel/Ring/Slice.lean) and [counting consequences](../SquarePacking/Finite/Goebel/Ring.lean). The [paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) supplies the geometric reduction to the marks and the area estimates. The [coordinate check](../verification/external/goebel/ring.py) covers the two illustrated layouts.
 * The [exact checker](../verification/external/goebel/README.md) verifies containment, disjointness, orientation counts, all 23 table rows and the finite cutoff comparisons below integer part 100.
 * For standard strips, the checker supplies [packings at integer parts 25 through 99](../SquarePacking/Finite/Goebel/Strips.lean#L26). Lean proves the quantitative bounds and all three cutoffs for every upright extension.
 * Given the two externally checked blocks, [Lean](../SquarePacking/Finite/Goebel/Composition.lean) proves the 1,309-square packing, strict comparison and all its upright extensions.

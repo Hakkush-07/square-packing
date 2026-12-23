@@ -6,6 +6,7 @@ public import SquarePacking.Finite.Goebel.Sharp
 public import SquarePacking.Finite.Goebel.Composition
 public import SquarePacking.Finite.Goebel.Cutoffs
 public import SquarePacking.Finite.Goebel.Savings
+public import SquarePacking.Finite.Goebel.Ring
 public import SquarePacking.Finite.Diamonds
 public import SquarePacking.Finite.Grid
 public import SquarePacking.Finite.HalfIntegers
@@ -26,5 +27,6 @@ All three Göbel families admit strict improvement from side 100 on.
 Finite packing inputs give the three common cutoffs and the sharper
 standard-strip cutoffs for all extensions.
 The family counts and uniform waste bound give the half-unit saving.
+The ring construction and mark-count argument concern prescribed cells.
 The upright–diamond estimates assume the geometric transition bounds.
 -/

@@ -1,15 +1,16 @@
-# Rational certificates for smaller Göbel packings
+# Exact certificates for Göbel packings
 
 [Results and figures](../../../results/goebel-packings.md) · [Paper](../../../papers/smaller-squares-for-goebel-packings.pdf) · [Lean assembly](../../../SquarePacking/Finite/Goebel/Composition.lean) · [Lean estimates](../../../SquarePacking/Finite/Goebel/Bands.lean) · [Averaging](../../../SquarePacking/Finite/Goebel/Average.lean)
 
-Run from the repository root with Python 3.10 or later. Both programs use only the standard library.
+Run from the repository root with Python 3.10 or later. All three programs use only the standard library.
 
 ```sh
 python3 -IB verification/external/goebel/verify.py --tiles
+python3 -IB verification/external/goebel/ring.py
 python3 -B verification/external/goebel/figures.py --check
 ```
 
-The first command checks 179 packings with 546,441 squares in total. Omitting the tile flag skips only the individual expansion of the rectangle certificates. The second command checks the [small examples](../../../results/goebel-packings.md), the three comparison figures and the [table of 23 bounds](../../../results/goebel-packings.md#individual-upper-bounds). The examples use the family formulas and share a common scale. Omit the check flag to regenerate the figures and table. The drawings use rounded coordinates.
+The first command checks 179 packings with 546,441 squares in total. Omitting the tile flag skips only the individual expansion of the rectangle certificates. The second checks the [two outer-layer layouts](#the-outer-layer-at-688) separately. The last checks the [small examples](../../../results/goebel-packings.md), the three comparison figures, the outer-layer diagram and the [table of 23 bounds](../../../results/goebel-packings.md#individual-upper-bounds). The examples use the family formulas and share a common scale. Omit the check flag to regenerate the figures and table. The drawings use rounded coordinates.
 
 ## Four blocks for 1,309 squares
 
@@ -39,6 +40,20 @@ The same right side works for the other three axes. The checker clears denominat
 The [standalone coordinates](data/packing.csv) give unscaled rational centres and half-angle tangents for every tile on the full board. A second test recovers the vertices, verifies unit lengths and containment, and uses directed edges to separate pairs with overlapping bounding boxes. The checker also requires exact agreement between this file and the block construction.
 
 Given the two block inputs, Lean proves that the pieces fit, that the side is strictly below $19+25/\sqrt2$ and that upright layers give $s(m^2+13)\le m+0.651401$ for every integer $m\ge36$. The coordinate calculations remain external.
+
+## The outer layer at 688
+
+The [outer-layer comparison](../../../results/goebel-packings.md#changing-the-outer-layer) uses exact quadratic coordinates. Each row of [centers668.csv](data/centers668.csv) gives a centre measured from the lower left corner, an angle in degrees and a region. For example the first two columns give $x=(x_a+x_b\sqrt2)/2$. The side is $15+8\sqrt2<14+9\sqrt2$.
+
+The [checker](ring.py) reconstructs the layout and requires agreement with the CSV. It builds the 48 staircase positions and the 60 rim positions independently from their defining equations. It checks all four walls and all 222,778 pairs of the 668 squares, and does the same for the 688-square reference layout. The two layouts contain 100 and 120 ring tiles respectively.
+
+For absolute centre differences $u,v$, the largest axis projection is $\max(u,v)$ for the upright axes and $(u+v)/\sqrt2$ for the tilted axes. Two parallel squares need separation at least one along one of their axes. For a mixed pair either set of axes suffices at separation $1/2+1/\sqrt2$. All comparisons reduce to integer signs and squares. Use the command below to regenerate the coordinates on standard output.
+
+```sh
+python3 -IB verification/external/goebel/ring.py --csv
+```
+
+The [Lean construction](../../../SquarePacking/Finite/Goebel/Ring/Construction.lean) covers the family. The [upper bound](../../../docs/verification.md#changing-the-outer-layer) uses a separate geometric argument.
 
 ## Additional comparisons
 

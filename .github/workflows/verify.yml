@@ -80,6 +80,7 @@ jobs:
       - name: Check Göbel certificates, figures and comparison table
         run: |
           python3 -IBu verification/external/goebel/verify.py --tiles
+          python3 -IBu verification/external/goebel/ring.py
           python3 -B verification/external/goebel/figures.py --check
       - name: Check staircase blocks, the signed grid weight and strict compression
         run: |

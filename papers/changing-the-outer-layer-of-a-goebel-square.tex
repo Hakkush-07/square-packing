@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Changing the outer layer of a Göbel square}
+  {Restrictions on repacking a staircase and its central block of diamonds}
+\newcommand{\repo}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/#1}{#2}}
+\definecolor{rim}{HTML}{45AA99}
+\definecolor{inside}{HTML}{D9E5EE}
+\definecolor{amber}{HTML}{F0B75F}
+\definecolor{markdot}{HTML}{B65C14}
+\newcommand{\layout}[1]{%
+\begin{tikzpicture}[scale=.262]
+\def\sz{13.36396103068}
+\foreach \sx in {-1,1}{\foreach \sy in {-1,1}{
+ \begin{scope}[xscale=\sx,yscale=\sy]
+ \foreach \i in {1,...,12}{
+   \pgfmathtruncatemacro{\mx}{13-\i}
+   \foreach \j in {1,...,\mx}{
+     \ifnum\j=\mx\def\co{rim}\else\def\co{inside}\fi
+     \filldraw[fill=\co,draw=white,line width=.15pt] (\sz-\i,\sz-\j)rectangle++(1,1);}}
+ \ifnum#1=0
+   \foreach \i in {1,...,13}{
+    \filldraw[fill=amber,draw=white,line width=.18pt](\sz-\i,\sz-14+\i)rectangle++(1,1);}
+ \fi
+ \end{scope}
+}}
+\begin{scope}[rotate=45]
+\foreach\i in {-8,...,7}{\foreach\j in {-8,...,7}{
+ \pgfmathtruncatemacro{\u}{max(abs(2*\i+1),abs(2*\j+1))}
+ \ifnum\u=15\def\co{rim}\else\def\co{inside}\fi
+ \filldraw[fill=\co,draw=white,line width=.15pt] (\i,\j)rectangle++(1,1);}}
+\foreach \rot in {0,90,180,270}{\begin{scope}[rotate=\rot]
+ \ifnum#1=0
+   \foreach \j in {-9,...,7}{
+     \filldraw[fill=amber,draw=white,line width=.18pt](8,\j)rectangle++(1,1);}
+ \else
+   \foreach \j in {-12,...,12}{
+     \filldraw[fill=markdot,draw=white,line width=.2pt](9,.70710678*\j)circle(5.7pt);}
+   \filldraw[fill=ink,draw=white,line width=.18pt](8.2,8.2)circle(7pt);
+ \fi
+\end{scope}}
+\end{scope}
+\draw[line width=.65pt,ink](-\sz,-\sz)rectangle(\sz,\sz);
+\end{tikzpicture}}
+
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+Can the 688-square Göbel staircase be made smaller by rearranging its 120 outer tiles?
+Even if everything except 108 boundary positions can change, a smaller board holds
+at most 672 squares. We construct a packing of 668 under the same restrictions.
+For a central array of side $b$ the loss is $(4-2\sqrt2)b+O(1)$.
+An area argument also bounds how many positions any unrestricted improvement must vacate.
+\end{abstract}
+
+\section{The question at 688}
+Göbel's square \cite{gobel,ellsworth} has four upright staircases around a tilted array.
+At side $14+9\sqrt2$ there are $4\cdot91+18^2=688$ tiles.
+This is the largest staircase count left by the comparisons in \cite{smaller}.
+Removing the last step of each staircase and the outer layer of the array frees
+$52+68=120$ tiles. We allow all orientations and impose no contact requirements.
+
+\begin{figure}[h]
+\centering
+\layout{0}\hspace{.5cm}\layout{1}
+\caption{Left, the 120 gold tiles form the original outer layer. Right, the 100 orange
+marks used after expansion. Each of the four dark points helps control one corner.
+Only the 108 teal cells are prescribed on the smaller board.}
+\end{figure}
+
+Measure cells from the walls of the \emph{proposed} board. In the lower left corner
+keep $[i-1,i]\times[j-1,j]$ for positive integers $i+j=13$. Reflect in the midlines
+to obtain all 48 staircase cells. Also keep the 60 cells on the rim of a centred
+$16\times16$ array rotated through $45^\circ$.
+
+\begin{theorem}\label{special}
+On any square of side less than $14+9\sqrt2$ these positions limit the total
+to $672$. They permit $668$ tiles at side $15+8\sqrt2$.
+Any smaller packing of all $688$ tiles must vacate at least three positions.
+\end{theorem}
+The question of a smaller packing of all 688 without restrictions remains open here.
+
+\newpage
+\section{The family and the construction}
+Let $a,b$ be positive integers with $b\ge4$ and $a-1<b\rho<a+1$, where
+$\rho=1/\sqrt2$. Set
+\[
+ L_0=a+1+b\rho,\quad N=2a(a+1)+b^2,\quad
+ h=(b-2)/2,\quad z_0=(1+b\rho-a)/2.
+\]
+The original corner cells have $i+j\le a+1$ and the central array has side $b$.
+On a board of side $L<L_0$ prescribe only the four \emph{fronts} $i+j=a$ and
+the \emph{rim} of the centred tilted array of side $b-2$. Write $M(a,b)$ for
+the largest count achievable on any such board. There are $4(a+b-4)$ prescribed cells.
+
+\begin{theorem}\label{main}
+The loss in passing to a smaller board satisfies
+\[
+ 4(b-a)-C(z_0)\ \le\ N-M(a,b)\ \le\ 4(b-a),\qquad
+ C(z)=\begin{cases}
+ 4& 0<z\le3/8,\\
+ 8& 3/8<z\le3/4,\\
+ 12& 3/4<z<1.
+ \end{cases}
+\]
+In particular $M(a,b)\le N-4$ for $b\ge9$.
+\end{theorem}
+
+\paragraph{A smaller packing.}
+Fill the tilted $(b-2)\times(b-2)$ core. In each corner use the cells
+\[
+ i+j\le a+1,\qquad\text{or}\qquad i+j=a+2\ \text{ with }\ i,j\ge2 .
+\]
+The groups fit in four corner squares of side $a$. No point in a group has
+coordinate sum greater than $a+2$ measured from its corner. The least such sum
+on the core is $L-(b-2)\rho$. We can therefore take
+\[
+ L=\max\{2a,\ a+2+(b-2)\rho\}<L_0.
+\]
+The strict inequality follows from $a<1+b\rho$ and $2\rho>1$.
+The count is $2a(a+1)+4(a-1)+(b-2)^2=N-4(b-a)$.
+
+\paragraph{The regions behind the prescribed cells.}
+Write $A$ for the union of the four filled staircases $i+j\le a$ and the filled core.
+The exposed boundary of each staircase inside the board lies in its front,
+including the vertices where consecutive cells touch. The core has the analogous
+property for its rim. The open interior of an additional tile is connected
+and cannot meet even the boundary of a prescribed tile, since this would force
+interior overlap. Hence each tile lies in $A$ or has interior disjoint from
+$\operatorname{int}A$. The first group has at most
+\[
+ E=2a(a-1)+(b-2)^2
+\]
+tiles by area. We call the second group the \emph{ring}. The original layer has
+$N-E=4(a+b-1)$ tiles. Our construction puts $8a-4$ in the ring.
+
+\paragraph{Strict separation.}
+Expand the board concentrically to $L_0$, moving the four staircases with the walls.
+A point of a new staircase in the old board has both inward coordinates
+strictly smaller in the old frame. It therefore has a neighbourhood in the old
+staircase relative to the old board. Thus even the closed ring tiles have positive
+clearance from the new walls and staircases.
+Dilate their centres about the board centre by a factor $1+\varepsilon$, leaving
+the tiles themselves unchanged. Any separating axis for two tiles, or a tile and
+the core, now gives a strict gap since the projected centre distance increases.
+For small enough $\varepsilon>0$ all previous clearances persist.
+
+\newpage
+\section{Marks along the four sides}
+Use coordinates $U=(x+y-L_0)\rho$, $V=(x-y)\rho$, so the core is $[-h,h]^2$.
+Set $w=\rho/2$ and $D=h+1+\rho$. On the right side of the core take marks
+\[
+ P_k=(h+1,k\rho),\qquad k\in\mathbb Z,
+\]
+and repeat by quarter turns. In the middle case of the table add a mark one unit
+inward from the midpoint of each board wall.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Range of $z_0$ & Indices on each side & Wall marks & Total\\
+\midrule
+$(0,3/8]$ & $|k|\le a-1$ & 0 & $8a-4$\\
+$(3/8,3/4]$ & $|k|\le a-1$ & 4 & $8a$\\
+$(3/4,1)$ & $|k|\le a$ & 0 & $8a+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By symmetry take a ring centre $(q,v)$ with $q\ge v\ge0$. Choose a nearest integer
+$k$ to $v/\rho$ and put $d=|v-k\rho|\le w$. The board and the inscribed disk
+give $q+v<L_0\rho-\rho=h+1+a\rho$. Since $b\rho<a+1$, this gives
+$v<(a+1/2)\rho$, so $0\le k\le a$. First suppose $P_k$ is retained.
+
+\paragraph{The middle and outer parts.}
+If $|q-h-1|\le w$, the inscribed disk covers $P_k$ since $\sqrt2w=1/2$.
+For $q>h+1+w$ consider the forbidden quadrants
+\[
+ U\ge D+|V-j\rho|,\qquad j\equiv a\pmod 2.
+\]
+Their vertices are exactly $(i,a-i)$ in coordinates inward from the corresponding
+board corner, with $j=2i-a$ up to sign. For $0<i<a$ each quadrant is in the
+staircase, and otherwise it misses the open board. The nearest such vertex level
+is within $\rho$ of $v$. At $q\ge D$ the distance to its quadrant is at most
+$\rho/\sqrt2=1/2$, impossible by strict separation.
+
+Put $e=D-q\in(0,w)$. Index $k$ cannot be a vertex index, since the vertex
+would be within $\sqrt{e^2+d^2}<1/2$ of the centre. The adjacent vertices then
+have indices $k\pm1$. If $d\ge e$, the nearer quadrant is at distance
+$(e+\rho-d)/\sqrt2\le1/2$. Indeed the perpendicular foot is on the ray because
+$e+d\le\rho$. Thus $d<e$. Relative to the missing upright cell centred at
+$(D,k\rho)$ the offsets along the inward wall axes are $(e\pm d)\rho$,
+both in $[0,1/2]$. In these coordinates the two adjacent quadrants are the ones
+in the next lemma, so the tile contains the inward vertex $P_k$.
+
+\begin{lemma}\label{missing}
+A unit square centred at $(u,z)\in[0,1/2]^2$ strictly avoiding the two quadrants
+$\{x\le-1/2,y\le1/2\}$ and $\{x\le1/2,y\le-1/2\}$ contains $(1/2,1/2)$.
+\end{lemma}
+\begin{proof}
+Exchange axes if needed so the edge directions are $(c,s),(-s,c)$ with $c\ge s\ge0$.
+Put $H=(c+s)/2$ and $\eta=H-1/2$. The separating axes give respectively
+\[
+ u>\eta\ \text{ or }\ c(u+1/2)+s(z-1/2)>1/2,\qquad
+ z>\eta\ \text{ or }\ c(u-1/2)+s(z+1/2)>1/2 .
+\]
+Indeed one may truncate either quadrant far beyond the square and use the edge
+normals of the two polygons. The other coordinate cannot separate, and a
+mixed-sign normal cannot bound the quadrant. For $s=0$ the coordinate axes
+suffice. Since $sH\le1/2$, the second condition forces $z>\eta$.
+For $u>\eta$ we get $cu+sz\ge(c+s)\eta\ge\eta$. Otherwise the first condition
+gives $cu+sz>(1-c+s)/2\ge\eta$. The projection of the vertex displacement on
+$(c,s)$ is thus in $[0,1/2]$, and on $(-s,c)$ it is in $[-1/2,1/2]$.
+\end{proof}
+
+\newpage
+\section{The inner side and the wall}
+\begin{lemma}\label{flat}
+Suppose a unit square with centre $(q,v)$ lies strictly to the right of the
+half-plane $U\le h$ and $q\le h+1$. It contains $(h+1,t)$ whenever
+$|t-v|\le3/8$. The same holds outside the finite core $[-h,h]^2$ if
+$q\ge v\ge0$, $v\le h$, $q\le h+1$ and $|t-v|\le\min(3/8,h-v)$.
+\end{lemma}
+\begin{proof}
+Let $c\ge s\ge0$ be the absolute edge components and $H=(c+s)/2$.
+For the half-plane, $q\ge h+H$. Each absolute projection is bounded by
+$p(1-H)+3r/8$ for $(p,r)=(c,s)$ or $(s,c)$. This is at most $1/2$ since
+\[
+ 1-2p(1-H)-3r/4=(1-p)^2+r(p-3/4)\ge0 .
+\]
+For $p\ge3/4$ both terms are nonnegative. Otherwise use $r\le1$ to bound their
+sum below by $(p-1/2)^2$.
+
+For the finite core put $m=h-v$. A leftmost vertex has tangential offset of
+magnitude $(c-s)/2$. If this is at most $m$, it is level with the core and
+$q\ge h+H$. Otherwise, over offsets $|\tau|\le m$, the horizontal slice has ends
+\[
+ U=q\pm1/(2c)+\sigma(s/c)\tau,\qquad \sigma\in\{-1,1\}.
+\]
+The whole slice is level with the core, so the left edge gives
+$q\ge h+1/(2c)+sm/c$. At $\tau=t-v$ the right edge reaches at least
+$h+1/c\ge h+1$. The left edge lies at or below $q$ in the $U$ coordinate
+since $sm<1/2$.
+\end{proof}
+Consequently, when $P_k$ is retained, the region $q<h+1-w$, $v\le h-w$
+is covered as well.
+
+\paragraph{When an endpoint has been removed.}
+Suppose $k=a$ and $z_0\le3/4$. Use wall coordinates $z=(q-v)\rho$ along the
+wall from its midpoint and $y=L_0/2-(q+v)\rho$ inward. In this frame $P_{a-1}$
+is $(z_0,1)$. Since $v\ge(a-1/2)\rho$,
+\[
+ y>1/2,\qquad y+z\le 1/2+z_0,\qquad 0\le z<z_0 .
+\]
+If $z_0\le3/8$, then $y\le1$ and Lemma~\ref{flat} at the wall gives $P_{a-1}$.
+For $3/8<z_0\le3/4$ and $y\le1$, one of $0,z_0$ lies within $z_0/2\le3/8$ of $z$.
+For $y>1$ the distance to the extra mark $(0,1)$ is at most
+$z+y-1\le z_0-1/2\le1/4$, so the inscribed disk contains it.
+
+\paragraph{What remains.}
+A tile missing every mark has offsets from the nearest core corner satisfying
+\[
+ X=q-h,\qquad Y=v-h,\qquad -w<Y\le X<1-w,\qquad X>w .
+\]
+Indeed the centre has distance at most $\sqrt2\max(X,0)$ from the core, which
+the inscribed disk strictly avoids. Both rotated coordinates are nonzero since
+$h\ge1$. Thus the signs of the coordinates specify a unique corner.
+We now show that each of these four corners accounts for at most one tile.
+
+\newpage
+\section{One exception at each corner}
+Consider a tile missing every mark. Work in the outward coordinates of its core
+corner, interchanging them to put the larger offset first. The point
+$C=(1/5,1/5)$ is unchanged by this interchange.
+
+\begin{lemma}\label{corner}
+We have $Y>-(\rho-1/2)$. If $Y\le w$, the tile contains $C$.
+\end{lemma}
+\begin{proof}
+For $0\le Y\le w$ the inscribed disk suffices, since
+\[
+ (X-1/5)^2+(Y-1/5)^2\le (1-w-1/5)^2+1/25<1/4 .
+\]
+It remains to treat $Y=-m<0$. As $v<h$, the inscribed disk gives $X>1/2$.
+Write $c\ge s\ge0$ and $H=(c+s)/2$ as in Lemma~\ref{flat}. If $X\ge H$ the
+flat-boundary estimate covers $P_k$ (the proof allows equality). Thus $X<H$.
+
+\begin{center}
+\begin{minipage}{.43\linewidth}
+\centering
+\begin{tikzpicture}[scale=3.25,font=\footnotesize]
+\fill[inside] (-.43,-.76) rectangle (0,0);
+\draw[ink,thick] (-.43,0)--(0,0)--(0,-.76);
+\draw[ink!55,dashed] (0,0)--(1.29,0) (0,0)--(0,.68);
+\node[ink] at (-.22,-.34) {core};
+\begin{scope}[shift={(.575,-.04)},rotate=24]
+ \filldraw[draw=flowgreen,line width=.9pt,fill=rim!19](-.5,-.5)rectangle(.5,.5);
+\end{scope}
+\draw[ink!55] (1,-.76)--(1,.69);
+\draw[line width=1.8pt,markdot] (1,-.398)--(1,.235);
+\foreach \y in {-.42893,.27817}{\filldraw[fill=markdot,draw=white](1,\y)circle(.024);}
+\fill[ink](.2,.2)circle(.019)node[above right,inner sep=2pt]{$C$};
+\fill[ink](.575,-.04)circle(.016)node[below,inner sep=3pt]{$(X,-m)$};
+\node[above] at (1,.69) {$U=h+1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+The leftmost vertex lies above the core. Its horizontal coordinate is between
+$-h$ and $h$ and it cannot pass below $-h$ since $v\ge0$ and $h\ge1$.
+Thus $s>0$, the edge directions are $(c,s),(-s,c)$ and $m<(c-s)/2$.
+At $V=h$ the left edge must pass to the right of $U=h$, giving
+\begin{equation}\label{edge}
+ cX>1/2+sm .
+\end{equation}
+The orange slice must fit between consecutive marks.
+\end{minipage}
+\end{center}
+
+On $U=h+1$ put $d'=1-X\in(w,1/2)$. For $t=V-v$ the conditions are
+$|cd'+st|\le1/2$ and $|-sd'+ct|\le1/2$. The larger lower endpoint is
+$(sd'-1/2)/c$. Subtracting it from the smaller upper endpoint gives length
+\[
+ \ell=\min\{1/c,\,(H-d')/(sc)\}.
+\]
+Let $n$ be the largest retained index. If $n=a$, then $(n+1)\rho>h+1$ by
+$b\rho<a+1$. If $n=a-1$, then $(n+1)\rho=a\rho=h+1+(1-2z_0)\rho\ge h+1-w$.
+By the circumscribed disk every point of the slice satisfies
+\[
+ |V|\le v+\sqrt{1/2-(d')^2}<h+\sqrt{3/8}<h+1-w\le(n+1)\rho .
+\]
+Thus every multiple of $\rho$ in the slice would be a retained mark.
+An interval of length at least $\rho$ contains such a multiple. Since
+$1/c>\rho$, avoidance forces $\ell<\rho$, or
+\begin{equation}\label{short}
+ X<1-H+\rho sc .
+\end{equation}
+Combining \eqref{edge} and \eqref{short} yields
+\[
+ m<\rho c^2-c/2-\frac{(1-c)^2}{2s}\le\rho-1/2,
+\]
+where $\rho c^2-c/2$ increases on $[\rho,1]$. This proves the offset bound.
+
+\newpage
+Put $A'=X-1/5$ and $B'=m+1/5$. Both are in $(0,1/2)$, so the first absolute
+projection of the displacement to $C$ satisfies $|-cA'+sB'|<1/2$.
+For the second use \eqref{short} and $m<\rho c^2-c/2$. Writing $u=c+s$, we get
+\[
+\begin{aligned}
+ sA'+cB' &<\tfrac45 s+(\rho+\tfrac15)c-\tfrac12-\tfrac12 sc\\
+ &=\tfrac45 u-\tfrac14(u^2-1)+(\rho-\tfrac35)c-\tfrac12\\
+ &\le \tfrac{13}{10}\sqrt2-\tfrac{27}{20}<\tfrac12 .
+\end{aligned}
+\]
+Indeed $4u/5-(u^2-1)/4$ increases up to $\sqrt2$, and $c\le1$.
+This proves that the tile contains $C$.
+\end{proof}
+
+\paragraph{Counting at a corner.}
+If every unmarked tile at this corner has smaller offset at most $w$, all
+contain $C$. Strict separation permits at most one. Otherwise take an unmarked
+centre with both offsets greater than $w$. In the original axis order, any other
+unmarked centre at this corner has at least one offset above $w$ and both
+above $-(\rho-1/2)$. Hence the squared distance between the centres is less than
+\[
+ (1-2w)^2+(1-w+\rho-1/2)^2<1 .
+\]
+This contradicts disjointness of their inscribed disks.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Strict separation permits one tile per mark. Adding four exceptions to the
+three rows of the table gives ring capacities $8a$, $8a+4$ and $8a+8$.
+Subtract from $4(a+b-1)$ to obtain the lower bound on the loss.
+The construction in Section~2 proves the upper bound.
+
+For $b\ge9$ let $d=b-a$. Then $d\ge\lfloor(1-\rho)b\rfloor\ge2$.
+If $d\ge4$ the uniform correction of $12$ suffices. For $d=2$ or $3$, use
+$z_0=(1+d-(1-\rho)b)/2$. At $d=2$ this is at most $(3-9(1-\rho))/2<3/8$,
+and at $d=3$ it is at most $(4-9(1-\rho))/2<3/4$.
+In every case at least four tiles are lost.
+\end{proof}
+
+For $(a,b)=(13,18)$, $z_0=(9\sqrt2-12)/2<3/8$. The ring has capacity
+at most $104$, giving $568+104=672$ in total. The construction has $100$
+ring tiles, giving $668$. In general $a=b\rho+O(1)$, so the loss is
+$(4-2\sqrt2)b+O(1)$.
+
+\section{Vacancies in an unrestricted improvement}
+Draw the same fronts and rim on any board of side $L<L_0$ holding all $N$ tiles.
+A position is vacant if no tile occupies it exactly. Let $r$ count vacant
+noncorner rim cells, $p$ vacant rim corners and $t$ vacant front cells.
+
+\begin{theorem}\label{vacancies}
+Every such improvement satisfies
+\[
+ (\sqrt2+\pi)r+(2\sqrt2+3\pi/2)p+(2\sqrt2+3\pi/2-2)t
+ \ \ge\ 4(b-a)-C(z_0).
+\]
+\end{theorem}
+
+\newpage
+\begin{proof}
+Since $N-(a+b\rho)^2=(a-b\rho)^2+2a>0$, area gives $L>a+b\rho$.
+In particular $L>2(a-1)$ and $L-(b-2)\rho>a$, so the filled regions defining
+$A$ have disjoint interiors and area $E$.
+
+The ring argument uses only avoidance of these regions. It bounds the number of
+tiles with interior disjoint from $\operatorname{int}A$ even when some prescribed
+cells are vacant. All other tiles must therefore contribute at least
+$4(b-a)-C(z_0)$ units of area outside $A$.
+
+For almost every point of this last area, join it inside its tile to an interior
+point of the tile in $\operatorname{int}A$. Choose the latter point so the segment
+misses every boundary vertex. On its last exit from $A$ towards the given point
+the segment crosses an exposed edge of a vacant cell. A retained cell would
+force an overlap. The given point lies in the exterior half-plane of that edge
+and within $\sqrt2$ of the edge, by the diameter of a tile.
+
+\begin{center}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.28,font=\footnotesize]
+\def\Rr{1.41421356}
+\fill[rim!28](0,0)--(0,-\Rr)arc(-90:0:\Rr)--(\Rr,1)arc(0:90:\Rr)--(0,1)--cycle;
+\fill[rim!46](-1,1)--(-2.4142,1)arc(180:90:\Rr)--(0,2.4142)arc(90:0:\Rr)--(0,1)--cycle;
+\fill[amber](0,1)--(0,2.4142)arc(90:0:\Rr)--cycle;
+\filldraw[fill=inside,draw=ink](-1,0)rectangle(0,1);
+\draw[flowgreen,line width=1.3pt](-1,1)--(0,1)--(0,0);
+\foreach \x/\y in {-2/1,0/-1}{
+  \filldraw[fill=white,draw=ink,dashed](\x,\y)rectangle++(1,1);
+  \node at (\x+.5,\y+.5){$1$};}
+\node at (-.5,.5){cell};
+\node at (.56,1.55){$\pi/2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+For one edge this neighbourhood has a $1\times\sqrt2$ rectangle and two quarter
+disks of radius $\sqrt2$, of total area $\sqrt2+\pi$. The neighbourhoods of two
+adjacent edges share at least the gold quarter disk. Their union thus has area at
+most $2\sqrt2+3\pi/2$.
+
+At a staircase front the two dashed unit cells can also be subtracted.
+Each lies in an end quarter disk, outside the shared one. Each is already in
+$A$ or beyond a board wall at an end of the front.
+\end{minipage}
+\end{center}
+Summing these bounds over the three types of vacancies gives the inequality.
+\end{proof}
+
+The weight of a front cell exceeds that of a noncorner rim cell, and each rim
+corner adds only $2$ to the front weight. Using $p\le4$, $C(z_0)\le12$ and
+$a<b\rho+1$ gives
+\[
+ r+p+t\ \ge\ \frac{(4-2\sqrt2)b-24}{2\sqrt2+3\pi/2-2}.
+\]
+For 688 the required area is $16$. The three weights are less than $4.56$,
+$7.55$ and $5.55$, respectively. Thus at least three cells must be vacant.
+If $p=0$, three vacancies must all be on the staircases. In particular, changes
+confined to noncorner rim positions require at least four. This completes
+Theorem~\ref{special}. The bound concerns exact positions and gives no minimum
+distance that any tile must move.
+
+\paragraph{Verification.}
+\repo{SquarePacking/Finite/Goebel/Ring.lean}{Lean} checks the construction,
+finite slice and projection bounds, and counting consequences. The geometric reduction to the
+mark cover and the area arguments are supplied here.
+An \repo{verification/external/goebel/ring.py}{exact checker} verifies the
+\repo{verification/external/goebel/data/centers668.csv}{668 coordinates} separately.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{gobel} F.~Göbel, \emph{Geometrical packing and covering problems},
+Mathematical Centre Tracts \textbf{106} (1979), 179--199.
+\bibitem{ellsworth} D.~Ellsworth,
+\href{https://kingbird.myphotos.cc/packing/squares_in_squares__G\%C3\%B6bel_squares.html}{Göbel squares}, illustrated catalogue.
+\bibitem{smaller} H.~Karakuş,
+\repo{papers/smaller-squares-for-goebel-packings.pdf}{Smaller squares for Göbel packings},
+working manuscript (2026).
+\end{thebibliography}
+\end{document}

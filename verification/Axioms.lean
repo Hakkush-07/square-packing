@@ -620,6 +620,126 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Goebel.sharp
 
+/-- info: 'SquarePacking.Goebel.Ring.front' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.front
+
+/-- info: 'SquarePacking.Goebel.Ring.construction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.construction
+
+/-- info: 'SquarePacking.Goebel.Ring.count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.count
+
+/-- info: 'SquarePacking.Goebel.Ring.smaller' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.smaller
+
+/-- info: 'SquarePacking.Goebel.Ring.example668' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.example668
+
+/-- info: 'SquarePacking.Goebel.Ring.packing668' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.packing668
+
+/-- info: 'SquarePacking.Goebel.Ring.finite_row' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.finite_row
+
+/-- info: 'SquarePacking.Goebel.Ring.flat' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.flat
+
+/-- info: 'SquarePacking.Goebel.Ring.missing_cell' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.missing_cell
+
+/-- info: 'SquarePacking.Goebel.Ring.endpoint' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.endpoint
+
+/-- info: 'SquarePacking.Goebel.Ring.corner_disk' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.corner_disk
+
+/-- info: 'SquarePacking.Goebel.Ring.short_slice' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.short_slice
+
+/-- info: 'SquarePacking.Goebel.Ring.corner_slice' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.corner_slice
+
+/-- info: 'SquarePacking.Goebel.Ring.corner_close' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.corner_close
+
+/-- info: 'SquarePacking.Goebel.Ring.corner_unique' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.corner_unique
+
+/-- info: 'SquarePacking.Goebel.Ring.Cover.capacity' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.Cover.capacity
+
+/-- info: 'SquarePacking.Goebel.Ring.loss' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.loss
+
+/-- info: 'SquarePacking.Goebel.Ring.cutoff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.cutoff
+
+/-- info: 'SquarePacking.Goebel.Ring.at688' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.at688
+
+/-- info: 'SquarePacking.Goebel.Ring.vacancies' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.vacancies
+
+/-- info: 'SquarePacking.Goebel.Ring.linear_vacancies' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.linear_vacancies
+
+/-- info: 'SquarePacking.Goebel.Ring.deficit688' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.deficit688
+
+/-- info: 'SquarePacking.Goebel.Ring.vacancies688' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.vacancies688
+
+/-- info: 'SquarePacking.Goebel.Ring.change688' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Ring.change688
+
 /-- info: 'SquarePacking.Goebel.staircase_waste' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

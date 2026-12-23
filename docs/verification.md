@@ -15,6 +15,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Local obstruction with layers, rigidity, counts and continuity | [Construction, incidence and motion checks](../verification/external/planar/goebel.py) |
 | [Smaller Göbel packings](../results/goebel-packings.md) | Assembly for 1,309, strict improvement from side 100, standard-strip extensions, the common cutoffs from the finite comparisons and the half-unit saving | [Rational packings and finite comparisons](#smaller-göbel-packings) below side 100 |
+| [Changing the outer layer](../results/goebel-packings.md#changing-the-outer-layer) | Construction, local inequalities, exceptional corners and the count from a mark cover and area estimates | [Exact coordinates and scope of the geometric inputs](#changing-the-outer-layer) |
 | [Bounds for every tile count](../results/goebel-packings.md#bounds-for-every-tile-count) | Two and three orientations, the strict half-unit bound, the grid corollary and sharpness of both powers | No external inputs |
 | [Upright squares and diamonds](../results/orientations.md#upright-squares-and-diamonds) | Waste and side comparisons given the geometric estimates | The [working manuscript](../papers/upright-squares-and-diamonds.pdf) derives the fractional-part, patch and transition bounds. |
 | [Original corner score](../results/square-packing.md#minimum-side-lengths-from-the-strip-measure) | Arbitrarily small parameters, the cap integral and the strict score comparison | [Support geometry and both shrinkings](../verification/external/planar/contact.py) |
@@ -110,7 +111,7 @@ The default runs test 33 whole staircase blocks, 960 signed margins, three norma
 
 ### Smaller Göbel packings
 
-The [rational certificates](../verification/external/goebel/README.md) specify 179 layouts. Check all 546,441 unit squares, the [23 comparisons](../results/goebel-packings.md#individual-upper-bounds) and the finite family reductions with Python 3.10 or later. The last command checks the introductory diagram, the three comparison figures and the results table against the formulas and data.
+The [rational certificates](../verification/external/goebel/README.md) specify 179 layouts. Check all 546,441 unit squares, the [23 comparisons](../results/goebel-packings.md#individual-upper-bounds) and the finite family reductions with Python 3.10 or later. The last command checks the introductory diagram, the three comparison figures, the outer-layer diagram and the results table against the formulas and data.
 
 ```sh
 lake build SquarePacking.Finite.Goebel.Composition SquarePacking.Finite.Goebel.Sharp
@@ -132,6 +133,20 @@ For the [general bounds](../results/goebel-packings.md#bounds-for-every-tile-cou
 [Goebel.Families](../SquarePacking/Finite/Goebel/Families.lean) checks the excess bound for all three count formulas and any number of upright extensions. [Goebel.Savings](../SquarePacking/Finite/Goebel/Savings.lean) proves the [half-unit saving and staircase limit](../results/goebel-packings.md#the-half-unit-saving) with the uniform three-orientation construction. Both results are entirely in Lean.
 
 [Diamonds](../SquarePacking/Finite/Diamonds.lean) constructs the smaller packing from the waste and fractional-part bounds for arbitrary upright–diamond packings. The geometric inputs to those bounds are under review. Its [near-grid result](../SquarePacking/Finite/Diamonds.lean#L106) uses only the general upper bound and area.
+
+### Changing the outer layer
+
+The [ring result](../results/goebel-packings.md#changing-the-outer-layer) has two distinct verification paths.
+
+```sh
+lake build SquarePacking.Finite.Goebel.Ring
+python3 -IB verification/external/goebel/ring.py
+```
+
+* **Construction.** [Construction](../SquarePacking/Finite/Goebel/Ring/Construction.lean) proves containment, pairwise disjoint interiors, the front indices, the total count and the strict side comparison for the whole family. At $(13,18)$, [packing668](../SquarePacking/Finite/Goebel/Ring.lean) gives a packing indexed by 668 tiles at the exact side. The independent [coordinate check](../verification/external/goebel/README.md#the-outer-layer-at-688) verifies both layouts in the figure, including the 108 prescribed positions.
+* **Upper bound.** [Local](../SquarePacking/Finite/Goebel/Ring/Local.lean) checks the projection inequalities and the endpoint cases. [Slice](../SquarePacking/Finite/Goebel/Ring/Slice.lean) derives the bound on a tilted square missing a finite row of equally spaced marks, including the case with deleted endpoints. [Marks](../SquarePacking/Finite/Goebel/Ring/Marks.lean) proves that the stated corner conditions allow at most one exceptional square at each corner and counts the tiles from a cover. [Ring](../SquarePacking/Finite/Goebel/Ring.lean) deduces the loss, the cutoff $b\ge9$ and the 672 bound from the cover and the enclosed-area inequality. It derives the vacancy bounds given the exterior-area estimate.
+
+The upper bound is **partially formalized**. The [manuscript](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) supplies the reduction from an arbitrary packing to strict separation, coverage by the indicated marks or corner conditions, and the area arguments for enclosed and crossing tiles. The CSV check establishes only the concrete packings.
 
 ### Planar geometry
 

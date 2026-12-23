@@ -1408,6 +1408,67 @@ example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (checks : CutoffChecks) :
 
 end GoebelCutoffs
 
+section GoebelRing
+
+open Goebel.Ring
+
+example {a b : ℕ} (ha : 1 ≤ a) (hb : 4 ≤ b) (bal : |(a : ℝ) - b * ρ| < 1) :
+    board a b < a + 1 + b * ρ ∧
+    (∃ P : Packing (Goebel.Ring.Index a b) (board a b) (board a b),
+      P.tile = placement (board a b)) ∧
+    Fintype.card (Goebel.Ring.Index a b) + 4 * b = original a b + 4 * a :=
+  smaller ha hb bal
+
+example {a i j : ℕ} (eq : i + j + 2 = a) :
+    ∃ p : Goebel.Ring.Corner a, address p = (i, j) := front eq
+
+example : Fintype.card (Goebel.Ring.Index 13 18) = 668 ∧ board 13 18 = 15 + 8 * √2 ∧
+    board 13 18 < 14 + 9 * √2 := example668
+
+example :
+    ∃ (P : Packing (Fin 668) (15 + 8 * √2) (15 + 8 * √2)) (e : Fin 668 ≃ Goebel.Ring.Index 13 18),
+      P.tile = placement (15 + 8 * √2) ∘ e := packing668
+
+example {X c s : ℝ} (hx : X < 1 - ρ / 2) (hs : 0 < s)
+    (sc : s ≤ c) (unit : c ^ 2 + s ^ 2 = 1) (free : MarkFree X c s) :
+    X < 1 - (c + s) / 2 + ρ * s * c := short_slice hx hs sc unit free
+
+example {q r : UnitSquare} (h : Exceptional q) (k : Exceptional r) :
+    ¬ Disjoint q.closedTile r.closedTile := corner_unique h k
+
+variable {ι : Type*} [Fintype ι] {tile : ι → UnitSquare} {a b n r p t : ℕ}
+
+example (ha : 1 ≤ a) (hb : 4 ≤ b) (cover : Goebel.Ring.Cover tile (marks a b))
+    (area : n ≤ enclosed a b + Fintype.card ι) :
+    n + 4 * b ≤ original a b + 4 * a + correction a b := loss ha hb cover area
+
+example (ha : 1 ≤ a) (hb : 9 ≤ b) (bal : |(a : ℝ) - b * ρ| < 1)
+    (cover : Goebel.Ring.Cover tile (marks a b)) (area : n ≤ enclosed a b + Fintype.card ι) :
+    n + 4 ≤ original a b := cutoff ha hb bal cover area
+
+example (cover : Goebel.Ring.Cover tile (marks 13 18)) (area : n ≤ 568 + Fintype.card ι) :
+    Fintype.card ι ≤ 104 ∧ n ≤ 672 := at688 cover area
+
+example (ha : 1 ≤ a) (hb : 4 ≤ b) (cover : Goebel.Ring.Cover tile (marks a b))
+    (outside : (original a b : ℝ) ≤ (enclosed a b : ℝ) + Fintype.card ι + budget r p t) :
+    4 * (b : ℝ) - 4 * a - correction a b ≤ budget r p t :=
+  vacancies ha hb cover outside
+
+example (bal : |(a : ℝ) - b * ρ| < 1) (hp : p ≤ 4)
+    (h : 4 * (b : ℝ) - 4 * a - correction a b ≤ budget r p t) :
+    (4 - 2 * √2) * b ≤ (2 * √2 + 3 * Real.pi / 2 - 2) * (r + p + t : ℝ) + 24 :=
+  linear_vacancies bal hp h
+
+example (h : 16 ≤ budget r p t) : 3 ≤ r + p + t ∧ (p = 0 → 4 ≤ r + t ∨ r = 0) :=
+  vacancies688 h
+
+example (cover : Goebel.Ring.Cover tile (marks 13 18))
+    (outside : (688 : ℝ) ≤ 568 + Fintype.card ι + budget r p t) :
+    16 ≤ budget r p t ∧ 3 ≤ r + p + t ∧ (p = 0 → 4 ≤ r + t ∨ r = 0) :=
+  change688 cover outside
+
+end GoebelRing
+
 example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (many : ⌊L⌋₊ ^ 2 < n) :
     L - 3 / 4 < L ^ 2 - n :=
   h.waste many

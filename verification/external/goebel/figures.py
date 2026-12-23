@@ -8,6 +8,7 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
+import ring
 from unit_squares import L, P, blocks, compose
 from verify import HERE, STAIRS, standard
 
@@ -212,6 +213,46 @@ def svg(n, row, packing):
     return "\n".join(lines) + "\n"
 
 
+def ring_svg():
+    """The two boards share a scale and have the same 108 required positions."""
+    def value(pair):
+        return pair[0]/2 + D*pair[1]
+
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 684" width="1200" height="684" '
+        'role="img" aria-labelledby="title description">',
+        '<title id="title">Changing the outer layer of the 688-square staircase</title>',
+        '<desc id="description">Both packings retain the 48 staircase and 60 central rim cells '
+        'in teal. The original has 120 gold ring tiles. The smaller board has 100.</desc>',
+        '<rect width="1200" height="684" rx="12" fill="#fff"/>',
+        '<path d="M600 26V658" stroke="#d5e0e5" stroke-width="2"/>',
+        f'<g font-family="Helvetica, Arial, sans-serif" fill="{INK}" text-anchor="middle">']
+    for x0, original, side, label in ((300, True, ring.GOBEL, "14 + 9√2"),
+                                      (900, False, ring.SIDE, "15 + 8√2")):
+        layout = list(ring.tiles(original))
+        paths = {color: [] for color in (PALETTE[0], PALETTE[1], GOLD)}
+        for x, y, angle, kind in layout:
+            color = {"rim": PALETTE[1], "stair": PALETTE[1], "ring": GOLD}.get(kind, PALETTE[0])
+            u, v = value(x), value(y)
+            if angle:
+                paths[color].append(f"M{u:.6f} {v-D:.6f}l{D:.6f} {D:.6f} -{D:.6f} {D:.6f} "
+                                    f"-{D:.6f} -{D:.6f}Z")
+            else:
+                paths[color].append(f"M{u-.5:.6f} {v-.5:.6f}h1v1h-1Z")
+        size = value(side)
+        half = size*10
+        count = sum(t[-1] == "ring" for t in layout)
+        lines += [
+            f'<g transform="translate({x0} 0)">',
+            f'<text y="45" font-size="27" font-weight="bold">{len(layout)} tiles</text>',
+            f'<g transform="translate({-half:.6f} {342+half:.6f}) scale(20 -20)" '
+            f'stroke="{INK}" stroke-width=".038">',
+            *(f'<path fill="{color}" d="{"".join(parts)}"/>' for color, parts in paths.items()),
+            f'<rect width="{size:.6f}" height="{size:.6f}" fill="none" stroke-width=".082"/></g>',
+            f'<text y="655" font-size="25">Side {label} · {count} in the ring</text></g>']
+    return "\n".join([*lines, '</g></svg>']) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check figures and table without writing")
@@ -220,6 +261,7 @@ def main():
         data = {int(row["N"]): row for row in csv.DictReader(f)}
     path, table = comparison_table(data)
     outputs = {path: table, DOCS / "assets" / "goebel-families.svg": families_svg()}
+    outputs[DOCS / "assets" / "goebel-ring.svg"] = ring_svg()
     cert = json.loads((HERE / "witnesses.json").read_text())
     for n in SHOWN:
         packing = four_blocks() if n == 1309 else layout(cert[f"n{n}"])
