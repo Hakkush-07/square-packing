@@ -80,6 +80,13 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/how-little-can-half-a-unit-cost.pdf"
   - type: unpublished
+    title: Unit squares in strips of width below two
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/unit-squares-in-strips-of-width-below-two.pdf"
+  - type: unpublished
     title: Thirteen squares that prevent compression
     authors:
       - given-names: Hakan

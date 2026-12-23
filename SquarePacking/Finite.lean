@@ -1,5 +1,6 @@
 module
 
+public import SquarePacking.Finite.Narrow
 public import SquarePacking.Finite.Patches
 public import SquarePacking.Finite.Goebel.Motion
 public import SquarePacking.Finite.Goebel.Sharp
@@ -28,5 +29,6 @@ Finite packing inputs give the three common cutoffs and the sharper
 standard-strip cutoffs for all extensions.
 The family counts and uniform waste bound give the half-unit saving.
 The ring construction and mark-count argument concern prescribed cells.
+For widths below two, the height test uses three local tile inequalities.
 The upright–diamond estimates assume the geometric transition bounds.
 -/

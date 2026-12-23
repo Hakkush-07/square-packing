@@ -620,6 +620,71 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Goebel.sharp
 
+/-- info: 'SquarePacking.Narrow.upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.upper
+
+/-- info: 'SquarePacking.Narrow.fits_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.fits_iff
+
+/-- info: 'SquarePacking.Narrow.odd_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.odd_iff
+
+/-- info: 'SquarePacking.Narrow.even_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.even_iff
+
+/-- info: 'SquarePacking.Narrow.strict_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.strict_iff
+
+/-- info: 'SquarePacking.Narrow.odd_threshold' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.odd_threshold
+
+/-- info: 'SquarePacking.Narrow.open_two' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.open_two
+
+/-- info: 'SquarePacking.Narrow.one_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.one_iff
+
+/-- info: 'SquarePacking.Narrow.two_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.two_iff
+
+/-- info: 'SquarePacking.Narrow.height_convex' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.height_convex
+
+/-- info: 'SquarePacking.Narrow.minimizing_slope' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.minimizing_slope
+
+/-- info: 'SquarePacking.Narrow.even_minimum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.even_minimum
+
+/-- info: 'SquarePacking.Narrow.open_capacity' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Narrow.open_capacity
+
 /-- info: 'SquarePacking.Goebel.Ring.front' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

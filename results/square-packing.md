@@ -35,6 +35,7 @@ Bui and McClenagan proved the general upper bound on square waste. The [three-or
 | [Increasing the side](#half-integer-rectangles) | $s(k^2+k-5)>L+1/(84L)$ for $L=k+1/2$, $k\ge16$. |
 | [Beating the grid](#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
 | [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $W(9.9)\ge6.01$. |
+| [Narrow rectangles](#narrow-rectangles) | Exact minimum height for every tile count at width $1\le W<2$. For odd counts an upright stack or a row of diamonds with upright ends is optimal. Even counts require one strictly convex minimization. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
 | [Smaller packings](#global-improvements-of-göbel-packings) | Every Göbel staircase, standard strip and longer strip admits a strict improvement above 688 tiles, including extensions. Two orientations suffice above 1,311. |
 | [Changing the outer layer](goebel-packings.md#changing-the-outer-layer) | With 108 specified cells of the 688-square staircase retained, the maximum on a smaller board lies between 668 and 672. For the family the loss is $(4-2\sqrt2)b+O(1)$, where $b$ is the original tilted array side. |
@@ -215,6 +216,43 @@ The paper also gives a counterexample to Nagamochi’s original scoring assertio
 
 [Paper](../papers/strip-measure.pdf) · [arXiv](https://arxiv.org/abs/2609.37410) · [Strip measure](../SquarePacking/StripMeasure/Measure.lean#L29) · [Rectangle theorem](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Related covering measures](related-problems.md#covering-measures)
 
+## Narrow rectangles
+
+How far can a row of unit squares be shortened if each square can turn independently? Let $H_n(W)$ be the least height of a **closed** rectangle of width $1\le W<2$ containing $n$ squares. For one or two squares the answer is $n$. For $n\ge3$ there are two candidates, an upright stack and a row that alternates between the walls.
+
+![Two optimal packings in width 1.91, shown sideways. The seven-square row has five diamonds and the six-square row has four squares tilted by 42.23 degrees.](../docs/assets/narrow-strips.svg)
+
+**Odd counts.** The tilted row has upright ends and $n-2$ diamonds. Each additional diamond costs $2\sqrt2-W$ in height.
+
+```math
+H_n(W)=\min\{n,\ 4-W+(n-2)(2\sqrt2-W)\}.
+```
+
+**Even counts.** The best tilt depends on the width. Set $x$ equal to the tangent of the tilt and write $z=x+1/x$. Then
+
+```math
+\begin{aligned}
+B_n(x)&=2+(2-W)x+(n-2)\left(\sqrt{z^2+2z}-\frac W2 z\right),\\
+H_n(W)&=\min\left\{n,\ \min_{0<x\le1} B_n(x)\right\}.
+\end{aligned}
+```
+
+The function $B_n$ is strictly convex with a unique minimizing slope in $(0,1)$. The odd formula uses $B_n(1)$. At width $1.91$, for example, seven squares need height about $6.68214$, while six need about $5.75936$. In both drawings the orange segments mark two consecutive separating lines.
+
+**Why parity matters.** Following [Evan Daniel’s separating-line method](https://evand.github.io/square-packing/rect/), order the tiles along the center line and charge each tile for its two neighboring separators. Replacing each absolute slope $t$ by the smaller of $t$ and $1/t$ gives a sequence that starts and ends at zero. Its total variation is at least twice its maximum. This gives the lower bound for even counts. With an odd number of interior squares, an alternating sum also constrains the two ends and forces the diamond bound.
+
+**When does the stack lose?** A height below $n$ is possible exactly when $W>W_n$. For odd $n$, $W_n=2\sqrt2-1+(3-2\sqrt2)/(n-1)$. For even $n$, minimize the width solving $B_n(x)=n$ over $0<x\le1$. The first four thresholds, starting at $n=3$, are approximately $1.914214$, $1.881649$, $1.871320$ and $1.861097$.
+
+**Open rectangles.** A finite packing in an open rectangle fits in a strictly smaller closed rectangle. For integers $L\ge3$ the maximum count in an open $2\times L$ rectangle is
+
+```math
+2+\left\lfloor\frac{(L-2)(1+\sqrt2)}{2}\right\rfloor.
+```
+
+For example, the open $2\times7$ rectangle holds eight squares. Closing the boundary permits two full columns and hence fourteen squares.
+
+[Paper](../papers/unit-squares-in-strips-of-width-below-two.pdf) · [Height and capacity theorems](../SquarePacking/Finite/Narrow.lean) · [Constructions](../SquarePacking/Finite/Narrow/Construction.lean) · [Verification and scope](../docs/verification.md#narrow-rectangles)
+
 ## Local optimality of staircase packings
 
 In [Göbel’s packing of 65 squares](https://squaremath.org/cases/65.html), keep just thirteen tiles. Four at each end constrain two vertices, and the segment joining the vertices must cross five tilted squares through opposite sides. These requirements force side at least $5+5/\sqrt2$ even if the other 52 tiles are removed. Each retained center may move by up to $1/25$ and each orientation by up to $2^\circ$. The container may translate freely.
@@ -323,6 +361,7 @@ For the [global improvements](goebel-packings.md#verification), the [finite chec
 | Six deletions | [Strict enlargement](../SquarePacking/Finite/StrictCover.lean) · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap and line density](../SquarePacking/Finite/SixDeletions/CapLine.lean) · [Extension to rectangles](../SquarePacking/Finite/SixDeletions/Extension.lean) · [Local interpolation](../SquarePacking/Finite/SixDeletions/Interpolation.lean) · [Side-nine cover](../SquarePacking/Finite/SixDeletions/Nine.lean) · [Probe limits](../SquarePacking/Finite/SixDeletions/ProbeLimits.lean) · [Rectangle and square bounds](../SquarePacking/Finite/SixDeletions.lean) · [External checks](../verification/external/six-deletions/README.md) |
 | Seven deletions at sides 7–14 | [Boundary limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean) · [Shared edges](../SquarePacking/Finite/SevenDeletions/Contact.lean) · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) · [Eight bounds](../SquarePacking/Finite/SevenDeletions.lean) · [External checks](../verification/external/seven-deletions/README.md) |
 | Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
+| Exact heights in narrow rectangles | [Odd counts](../SquarePacking/Finite/Narrow.lean#L52) · [Even counts](../SquarePacking/Finite/Narrow.lean#L67) · [Open capacity](../SquarePacking/Finite/Narrow.lean#L145) · [External tile bounds](../verification/external/narrow/README.md) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L163) · [Layers](../SquarePacking/Finite/Goebel.lean#L176) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L186) · [Outer layer](../SquarePacking/Finite/Goebel/Ring.lean) |
 | Small-angle estimate and phase transport | [Diagonal mode](../SquarePacking/Fourier/DiagonalRigidity.lean#L61) · [Phase predictions](../SquarePacking/Transport/RealPrediction.lean#L197) · [Transverse interaction](../SquarePacking/Transport/JointFlow.lean#L109) |
 | Strict compression of integer rectangles | [Chord count](../SquarePacking/Deficiency/ChordCounting.lean#L249) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L138) · [Rigidity](../SquarePacking/Fourier/IntegerRigidity.lean#L13) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) |

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 608" width="1024" height="608" role="img" aria-labelledby="title desc">
+<title id="title">Optimal packings at width 1.91</title>
+<desc id="desc">Seven and six squares, shown sideways at the same scale. Blue end squares are upright. Orange lines mark two contacts in each strip.</desc>
+<rect width="1024" height="608" fill="white" rx="12"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#20334b">
+<g transform="translate(38 0)">
+<text y="46" font-size="27" font-weight="bold">7 squares</text>
+<text x="948" y="46" text-anchor="end" font-size="24">Height ≈ 6.68214     ·     Tilt 45.00°</text>
+<g transform="translate(0 284) scale(114 -114)" stroke-width=".018">
+<rect width="6.6821356" height="1.91" stroke="#20334b" fill="none"/>
+<path d="M6.8021356 0h.14m-.07 0V1.91m-.07 0h.14" stroke="#7b919f" fill="none" stroke-width=".014"/>
+<text x="7.0021356" y="-.90" transform="scale(1 -1)" font-size=".18">Width 1.91</text>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#20334b" fill="#dce7f0" transform="translate(0.5000000 0.5000000) rotate(0.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(1.5042136 1.2028932) rotate(45.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(2.4226407 0.7071068) rotate(45.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(3.3410678 1.2028932) rotate(45.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(4.2594949 0.7071068) rotate(45.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(5.1779221 1.2028932) rotate(45.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#20334b" fill="#dce7f0" transform="translate(6.1821356 0.5000000) rotate(0.0000000)"/>
+<path d="M2.1476807,1.1392536L1.5678532,0.5594260" stroke="#bd570e" stroke-width=".036"/>
+<path d="M2.4862803,1.3505740L3.0661079,0.7707464" stroke="#bd570e" stroke-width=".036"/>
+</g></g>
+<g transform="translate(38 296)">
+<text y="46" font-size="27" font-weight="bold">6 squares</text>
+<text x="948" y="46" text-anchor="end" font-size="24">Height ≈ 5.75936     ·     Tilt 42.23°</text>
+<g transform="translate(0 284) scale(114 -114)" stroke-width=".018">
+<rect width="5.7593605" height="1.91" stroke="#20334b" fill="none"/>
+<path d="M5.8793605 0h.14m-.07 0V1.91m-.07 0h.14" stroke="#7b919f" fill="none" stroke-width=".014"/>
+<text x="6.0793605" y="-.90" transform="scale(1 -1)" font-size=".18">Width 1.91</text>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#20334b" fill="#dce7f0" transform="translate(0.5000000 0.5000000) rotate(0.0000000)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(1.4903427 1.2037199) rotate(42.2291911)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(2.4301828 0.7062801) rotate(42.2291911)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(3.3291776 1.2037199) rotate(42.2291911)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#26766b" fill="#d8eee7" transform="translate(4.2690178 0.7062801) rotate(42.2291911)"/>
+<rect x="-.5" y="-.5" width="1" height="1" stroke="#20334b" fill="#dce7f0" transform="translate(5.2593605 1.4100000) rotate(0.0000000)"/>
+<path d="M2.1299812,1.1090489L1.5228021,0.5579286" stroke="#bd570e" stroke-width=".036"/>
+<path d="M2.5248538,1.3459186L3.0759741,0.7387395" stroke="#bd570e" stroke-width=".036"/>
+</g></g>
+</g></svg>

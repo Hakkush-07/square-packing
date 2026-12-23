@@ -13,6 +13,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, local symmetries, signed trapezoids, finite selector directions, probe limits, the rectangle construction and the square and cube deductions | [Array checks, exact real inequalities and board replays](#six-deletions). The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Tagged measures, boundary ownership, the strict projection endpoint, compensation and the eight deductions | [Eight finite calculations and real inequalities](#seven-deletions) for interval credits and the local alternatives |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
+| [Narrow rectangles](../results/square-packing.md#narrow-rectangles) | Both constructions, the unique minimizing slope, the exact height test, the strict width test and the open capacity formula | [Three one-tile inequalities](#narrow-rectangles) for the lower bound. The paper treats uniqueness of the full packing. |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Local obstruction with layers, rigidity, counts and continuity | [Construction, incidence and motion checks](../verification/external/planar/goebel.py) |
 | [Smaller Göbel packings](../results/goebel-packings.md) | Assembly for 1,309, strict improvement from side 100, standard-strip extensions, the common cutoffs from the finite comparisons and the half-unit saving | [Rational packings and finite comparisons](#smaller-göbel-packings) below side 100 |
 | [Changing the outer layer](../results/goebel-packings.md#changing-the-outer-layer) | Construction, local inequalities, exceptional corners and the count from a mark cover and area estimates | [Exact coordinates and scope of the geometric inputs](#changing-the-outer-layer) |
@@ -108,6 +109,19 @@ Run `lake build SquarePacking.WastedSpace.TiltScales.SimultaneousTails` to build
 [CompressionAngles](../SquarePacking/WastedSpace/CompressionAngles.lean) proves both deletion bounds for [three](../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L56) and [four](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) orientations. Lean checks the two wall slopes, placement and tile counts through the [assembled square](../SquarePacking/WastedSpace/CompressionAngles/Square.lean#L23). The [same packing](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) attains all three bounds for tiles outside short lists of inclinations. The [interval proof](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L55) compares the optimal side lengths and bounds the exceptions throughout the interval.
 
 The default runs test 33 whole staircase blocks, 960 signed margins, three normalization identities and [60 compression instances](../verification/external/orientations/README.md#strict-compression). The examples are independent of the Lean proofs.
+
+### Narrow rectangles
+
+```sh
+lake build SquarePacking.Finite.Narrow
+python3 -m pip install z3-solver==4.15.4.0
+python3 -IBu verification/external/narrow/verify.py
+python3 -IBu verification/external/narrow/examples.py --check
+```
+
+[Lean](../SquarePacking/Finite/Narrow.lean) constructs both packings and proves strict convexity and uniqueness of the minimizing slope directly. The lower bound uses [three local inequalities](../SquarePacking/Finite/Narrow/Variation.lean#L20). The [external check](../verification/external/narrow/README.md) uses exact real arithmetic for these inequalities. The correspondence between the solver formulas and Lean is checked by inspection.
+
+The example script tests 174 layouts numerically and checks the two illustrations. The proof is independent of these examples. Section 7 of the [paper](../papers/unit-squares-in-strips-of-width-below-two.pdf) gives a separate analytic proof of geometric uniqueness when the optimum beats the upright stack.
 
 ### Smaller Göbel packings
 

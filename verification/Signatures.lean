@@ -1408,6 +1408,57 @@ example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (checks : CutoffChecks) :
 
 end GoebelCutoffs
 
+section NarrowStrip
+
+open Narrow Real
+
+variable {k : ℕ} {W H : ℝ}
+
+example (hk : 1 ≤ k) (lo : 1 ≤ W) (hi : W ≤ 2) (test : Admissible k W H) :
+    Nonempty (Packing (Fin (k + 2)) W H) := upper hk lo hi test
+
+example (h : LocalBounds) (lo : 1 ≤ W) (hi : W < 2) :
+    Nonempty (Packing (Fin (k + 2)) W H) ↔ Admissible k W H :=
+  fits_iff h lo hi
+
+example (h : LocalBounds) (odd : Odd k) (lo : 1 ≤ W) (hi : W < 2) :
+    Nonempty (Packing (Fin (k + 2)) W H) ↔
+      min ((k : ℝ) + 2) (4 - W + k * (2 * √2 - W)) ≤ H :=
+  odd_iff h odd lo hi
+
+example (h : LocalBounds) (even : Even k) (lo : 1 ≤ W) (hi : W < 2) :
+    Nonempty (Packing (Fin (k + 2)) W H) ↔
+      (k : ℝ) + 2 ≤ H ∨ ∃ x : ℝ, 0 < x ∧ x ≤ 1 ∧ height k W x ≤ H :=
+  even_iff h even lo hi
+
+example (h : LocalBounds) (lo : 1 ≤ W) (hi : W < 2) :
+    (∃ H : ℝ, H < (k : ℝ) + 2 ∧ Nonempty (Packing (Fin (k + 2)) W H)) ↔
+      ∃ x : ℝ, 0 < x ∧ x ≤ 1 ∧ (Odd k → x = 1) ∧ criticalWidth k x < W :=
+  strict_iff h lo hi
+
+example (h : LocalBounds) (odd : Odd k) (lo : 1 ≤ W) (hi : W < 2) :
+    (∃ H : ℝ, H < (k : ℝ) + 2 ∧ Nonempty (Packing (Fin (k + 2)) W H)) ↔
+      threshold k < W := odd_threshold h odd lo hi
+
+example (h : LocalBounds) (L : ℝ) :
+    (∃ W H : ℝ, 1 ≤ W ∧ W < 2 ∧ H < L ∧ Nonempty (Packing (Fin (k + 2)) W H)) ↔
+      2 + k * (2 * √2 - 2) < L := open_two h L
+
+example (hk : 1 ≤ k) (hi : W < 2) :
+    ∃! x : ℝ, x ∈ Set.Ioo 0 1 ∧ IsMinOn (height k W) (Set.Ioc 0 1) x :=
+  minimizing_slope hk hi
+
+example (h : LocalBounds) (hk : 1 ≤ k) (even : Even k) (lo : 1 ≤ W) (hi : W < 2) :
+    ∃! x : ℝ, x ∈ Set.Ioo 0 1 ∧ IsMinOn (height k W) (Set.Ioc 0 1) x ∧
+      ∀ H : ℝ, Nonempty (Packing (Fin (k + 2)) W H) ↔
+        min ((k : ℝ) + 2) (height k W x) ≤ H := even_minimum h hk even lo hi
+
+example (h : LocalBounds) {L : ℕ} (hL : 3 ≤ L) :
+    (∃ W H : ℝ, 1 ≤ W ∧ W < 2 ∧ H < L ∧ Nonempty (Packing (Fin (k + 2)) W H)) ↔
+      k + 2 ≤ 2 + ⌊((L : ℝ) - 2) * (1 + √2) / 2⌋₊ := open_capacity h hL
+
+end NarrowStrip
+
 section GoebelRing
 
 open Goebel.Ring

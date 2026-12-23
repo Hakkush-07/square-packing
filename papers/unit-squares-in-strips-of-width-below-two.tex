@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Unit squares in strips of width below two}
+  {Exact rectangle heights, critical widths and optimal configurations}
+\colorlet{sea}{flowgreen}
+\colorlet{brick}{gaporange}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/#1}{#2}}
+
+\newcommand{\stripunit}[4]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3]
+    \filldraw[fill=#4!10,draw=#4,thick](-.5,-.5) rectangle (.5,.5);
+  \end{scope}}
+
+\begin{document}
+\maketitle
+
+\noindent Let $H_n(W)$ be the least height of a closed rectangle of width
+$1\le W<2$ containing $n$ freely oriented unit squares with disjoint
+interiors. Clearly $H_1=1$, and we will see that $H_2=2$. Write
+\[
+ w=W/2,\quad \alpha=1-w,\quad z=x+1/x,\quad
+ F(z)=\sqrt{z^2+2z}-wz.
+\]
+The alternating packing with slope parameter $x$ will have height
+\[
+ B_n(x)=2+2\alpha x+(n-2)F(z).
+\]
+
+\begin{theorem}
+For every $n\ge3$,
+\[
+ H_n(W)=
+ \begin{cases}
+ \min\{n,\ 4-W+(n-2)(2\sqrt2-W)\},&n\text{ odd},\\[1mm]
+ \min\{n,\ \min_{0<x\le1} B_n(x)\},&n\text{ even}.
+ \end{cases}
+\]
+The odd second term is $B_n(1)$. For even $n$, $B_n$ is strictly convex
+with a unique minimizer in $(0,1)$. Whenever $H_n(W)<n$, the optimum
+is unique up to reflections and relabelling. The two end squares are
+aligned with the walls and all interior squares have a common orientation.
+\end{theorem}
+% Begin strip diagrams
+\begin{center}
+\begin{tikzpicture}[scale=1.60]
+\draw[ink,thick] (0,0) rectangle (6.6821356,1.91);
+\stripunit{0.5000000}{0.5000000}{0.0000000}{ink}
+\stripunit{1.5042136}{1.2028932}{45.0000000}{sea}
+\stripunit{2.4226407}{0.7071068}{45.0000000}{sea}
+\stripunit{3.3410678}{1.2028932}{45.0000000}{sea}
+\stripunit{4.2594949}{0.7071068}{45.0000000}{sea}
+\stripunit{5.1779221}{1.2028932}{45.0000000}{sea}
+\stripunit{6.1821356}{0.5000000}{0.0000000}{ink}
+\draw[brick,very thick] (2.1476807,1.1392536)--(1.5678532,0.5594260);
+\draw[brick,very thick] (2.4862803,1.3505740)--(3.0661079,0.7707464);
+\node[anchor=east,font=\small] at (-.15,0.955) {$n=7$};
+\end{tikzpicture}\par\smallskip
+\begin{tikzpicture}[scale=1.60]
+\draw[ink,thick] (0,0) rectangle (5.7593605,1.91);
+\stripunit{0.5000000}{0.5000000}{0.0000000}{ink}
+\stripunit{1.4903427}{1.2037199}{42.2291911}{sea}
+\stripunit{2.4301828}{0.7062801}{42.2291911}{sea}
+\stripunit{3.3291776}{1.2037199}{42.2291911}{sea}
+\stripunit{4.2690178}{0.7062801}{42.2291911}{sea}
+\stripunit{5.2593605}{1.4100000}{0.0000000}{ink}
+\draw[brick,very thick] (2.1299812,1.1090489)--(1.5228021,0.5579286);
+\draw[brick,very thick] (2.5248538,1.3459186)--(3.0759741,0.7387395);
+\node[anchor=east,font=\small] at (-.15,0.955) {$n=6$};
+\end{tikzpicture}
+\end{center}
+% End strip diagrams
+{\small\noindent Optimal packings at $W=1.91$, shown sideways. The five interior squares
+above have tilt $45^\circ$. The four below have tilt about $42.23^\circ$.
+Orange segments mark two consecutive separating lines.\par}
+
+\lead{Earlier work.} Evan Daniel's \href{https://evand.github.io/square-packing/rect/}{Square Packing Atlas, Squares in Rectangles, Sections 2--5}
+discusses Erich Friedman's June 2010 problem, proofs for three to five squares,
+the range $W\le2\sqrt2-1$ and Daniel's separating-line argument for odd
+counts at $1.87\le W<2$. We use his method with a total variation bound
+for even counts and an alternating sum for the remaining odd cases.
+
+\lead{Verification.} \repo{SquarePacking/Finite/Narrow.lean}{Lean} proves the
+packing criteria from \repo{verification/external/narrow/README.md}{three externally checked bounds}.
+Lean also proves uniqueness of the minimizing slope. Section~7 treats geometric uniqueness.
+
+\section{How wide must the strip be?}
+For $n\ge3$, let $W_n$ be the infimum of the widths of rectangles
+of height strictly below $n$ that admit $n$ unit squares with disjoint
+interiors. The squares may rotate independently. Define
+\[
+ z=x+x^{-1},\qquad
+ P_n(x)=2\,\frac{2x+(n-2)(\sqrt{z^2+2z}-1)}{2x+(n-2)z},
+ \qquad 0<x\le1 .
+\]
+\lead{Threshold formula.}
+A rectangle of width $W$ and some height strictly below $n$ works
+exactly when $W>W_n$, where
+\[
+ \boxed{\displaystyle W_n=
+ \begin{cases}
+ P_n(1)=2\sqrt2-1+\dfrac{3-2\sqrt2}{n-1}, & n\text{ odd},\\[2mm]
+ \min_{0<x\le1}P_n(x), & n\text{ even}.
+ \end{cases}}
+\]
+In the even case the minimum is strictly below $P_n(1)$, as
+$P_n'(1)>0$. The first four values, rounded, are
+$1.914214$, $1.881649$, $1.871320$, $1.861097$.
+In all cases $2\sqrt2-1<W_n\le P_n(1)$.
+Indeed $P_n(x)\to2$ at zero, and
+$\sqrt{z^2+2z}-(\sqrt2-1/2)z$ is increasing for $z\ge2$
+with value one at $z=2$.
+
+\lead{Consequence for the unit step.}
+To add $k$ tiles along a single new strip of width one, in an
+open $k$ by $k+1$ rectangle parallel to its length-$k$ side, $k\ge3$, their greatest penetration beyond
+that wall strip must exceed $W_k-1$. This tends to $2\sqrt2-2$.
+In particular an empty half-by-one notch alone does not supply
+such a strip. This obstruction concerns the added tiles in that
+one strip, and leaves open the possibility of distributing them
+among different regions.
+
+\lead{Separating normals.}
+Write $W=2w<2$ and $\alpha=1-w$. Every tile crosses $x=w$ in
+its interior. Order the tiles there from bottom to top. For each
+consecutive pair take a separating normal $(m_i,1)$ with the upper
+tile on the positive side. The common interior abscissa ensures
+that this normalization is possible. Set $m_0=m_n=0$. For a
+centered unit square $T$ denote its support function by $h_T$.
+Summing the separation inequalities and the two end half-heights
+gives the lower bound
+\[
+ H\ \ge\ \sum_{i=1}^n C(m_{i-1},m_i),\qquad
+ C(a,b)=\min_T\left[
+ h_T(a,1)+h_T(b,1)+(h_T(1,0)-w)|a-b|\right] .
+\]
+Indeed the horizontal centers relative to the strip midline have
+absolute value at most $w-h_T(1,0)$.
+
+Here the minimum ranges over all orientations, relaxing the width condition on each tile. To see the telescoping sum, denote the centers by $(u_i,y_i)$, with $u_i$ relative to the midline. Each pair requires
+\[
+ y_{i+1}-y_i\ge h_i(m_i,1)+h_{i+1}(m_i,1)-m_i(u_{i+1}-u_i).
+\]
+Thus $u_i$ has coefficient $m_i-m_{i-1}$. Bounding that term by its worst possible value gives $C$. Each $C$ is affine in $W$ for fixed slopes, since the width term is independent of orientation.
+
+\section{The three candidates for one tile}
+Let $s=\min(|a|,|b|)$, $t=\max(|a|,|b|)$ and $r_u=\sqrt{1+u^2}$.
+The minimum defining $C$ occurs with a tile side normal parallel
+to $(a,1)$, $(b,1)$ or $(1,0)$. In fact between these angles the
+sum of the three support terms, including the absolute-difference
+coefficient, has second derivative equal to its negative, so is
+concave.
+
+For equal signs the three candidate costs, in the order of
+alignment with the axes, with the smaller slope magnitude and
+with the larger, are
+\[
+  1+s+\alpha(t-s),\quad
+  r_s+\big((1+s)/r_s-w\big)(t-s),\quad
+  r_t+(1/r_t-w)(t-s).
+\]
+All three are at least $1+\alpha(t-s)$. For the last use $t-s\le r_t$.
+In particular $C(0,b)=1+\alpha |b|$. For opposite signs the
+axis-aligned candidate has cost $1+\alpha(s+t)$.
+The smaller of the two other candidates is
+\[
+ K(s,t)=\begin{cases}
+ r_s+(1/r_s-w)(s+t), & st\le1,\\
+ ((1+t)/r_t-w)(s+t), & st\ge1.
+ \end{cases}
+\]
+These formulas follow by projecting onto the chosen two tile axes.
+In the first case the difference between the candidate with $t$
+and the one with $s$ is
+$(r_t-r_s)(1-(s+t)/(r_s r_t))\ge0$.
+In the second case use $(1+t)/r_t\le(1+s)/r_s$ for $st\ge1$,
+which follows by squaring.
+
+For example, a tile with first normal $(s,1)/r_s$ has support
+\[
+ h_T(u,1)=\frac{|1+us|+|u-s|}{2r_s},
+ \qquad h_T(1,0)=\frac{1+s}{2r_s}.
+\]
+Evaluating at $u=s,t,-t$ gives the candidates above. With two tiles the two endpoint costs already force height at least two.
+
+The end tiles have a useful rigidity property. When $s=0<t$ the
+first two candidates give the same aligned square. The last exceeds
+their cost by $(r_t-1)(1-t/r_t)>0$. The strict concavity between
+candidate angles rules out every other orientation.
+
+\section{A bound by total variation}
+
+For $1\le W\le2$ write
+\[
+ F(z)=\sqrt{z^2+2z}-wz,\qquad m=F(2)=2\sqrt2-W,\qquad
+ f(u)=\min(u,1/u),\quad f(0)=0.
+\]
+Here $f$ acts on nonnegative arguments.
+Since $(z+1)^2>z^2+2z$, we have $F'(z)>\alpha$.
+For $0<X\le1$ put $R(X)=\min(1,F(X+1/X))$ and $R(0)=1$.
+For any $X\ge\max(f(s),f(t))$ in $[0,1]$ we claim
+\[
+              C(a,b)\ge R(X)+\alpha |f(s)-f(t)|.               \tag{1}
+\]
+The equal-sign and aligned candidates satisfy this with $1$
+in place of $R(X)$, since $f$ is $1$-Lipschitz.
+
+For $st\ge1$, $t\ge1$, write $u=1/t$. Then
+\[
+ K=F(u+1/u)+((1+t)/r_t-w)(s-u).
+\]
+Here $u\le f(s)\le s$, the coefficient is at least $\alpha$,
+and $F(u+1/u)\ge R(X)$. For $st\le1$ and $t>0$, put $v=f(t)$ so
+$0\le s\le v$. It suffices to bound
+\[
+ Q(s)=r_s+(1/r_s-w)(s+t)+\alpha s
+       \ \ge\ R(v)+\alpha v .
+\]
+The minimum on $[0,v]$ is at an endpoint. To see this, write
+\[
+ Q(s)-Q(0)=s\left[2\alpha-\frac{s}{1+r_s}
+                  \left(\frac{s+t}{r_s}-1\right)\right].
+\]
+Both factors in the product inside the brackets are nondecreasing.
+Their derivatives are $1/(r_s(1+r_s))$ and $(1-st)/r_s^3$.
+Thus if $Q(s)<Q(0)$ the factors are positive and the brackets stay
+strictly negative as $s$ increases. In this case $Q(v)<Q(s)$ if $s<v$.
+
+Now $Q(0)=1+\alpha t$. At $s=v$, if $t\ge1$
+then $K=F(v+1/v)$. If $t\le1$ then $s=t=v$, and $K\ge R(v)$
+by comparing $2v$ to $v+1/v$ when $1/r_v-w<0$, or directly
+using $r_v\ge1$ otherwise. This proves (1).
+
+Take $X=\max_{1\le i<n}f(|m_i|)$. The total variation of these
+values, including both end zeros, is at least $2X$. The two endpoint
+costs and (1) yield
+\[
+                 H\ge 2+2\alpha X+(n-2)R(X).                   \tag{2}
+\]
+The right side is at least $n$ for $W=\min_x P_n(x)$ by rearranging the
+definition of $P_n$. This proves the even lower bound.
+
+\section{Why odd counts have a different answer}
+Let $n\ge3$ be odd and $W=P_n(1)$. Then $W\le P_3(1)=\sqrt2+1/2<23/12$,
+so $\alpha\ge1/24$. The threshold identity gives $(n-2)(1-m)=2\alpha$.
+Write $g(u)=u-1$ for $0\le u\le1$ and
+$g(u)=1-1/u$ for $u\ge1$.
+We claim that each interior tile satisfies at least one of
+\begin{align*}
+ C(a,b)&\ge1+\alpha|f(s)-f(t)|,                            \tag{3}\\
+ C(a,b)&\ge m+\alpha|g(s)+g(t)| .                          \tag{4}
+\end{align*}
+We need only consider the opposite-sign candidate $K$ when it
+is the minimum. For $s\le1\le t$, (4) follows from (1).
+For $s\ge1$ use the formula with $u=1/t$ in Section 3
+and $s-u\ge2-1/s-1/t$. Suppose $s\le t\le1$. If $s\le1/2$, the product
+\[
+ \frac{s}{1+r_s}\left(\frac{s+t}{r_s}-1\right)
+\]
+is at most its value at $s=1/2$, $t=1$, by the monotonicity above
+whenever it is positive. That value is
+$(\sqrt5-2)(3/\sqrt5-1)<1/12\le 2\alpha$.
+The formula for $Q(s)-Q(0)$ therefore gives (3).
+
+For $1/2\le s\le t\le1$, the difference
+$K-m-\alpha(2-s-t)$ is nondecreasing in $w$, so set
+$w=\sqrt2-1/2$. At fixed $s$ the difference is affine in $t$.
+For $t=1$ and $t=s$ the second derivatives in $s$ are respectively
+$3s(s-1)/r_s^5$ and $(1+s^2-6s)/r_s^5$. Both are nonpositive, so it
+suffices to check the three corners. At $(s,t)=(1,1)$ the difference
+is zero. At $(1/2,1/2)$ it is $9/(2\sqrt5)-2>0$, and at
+$(1/2,1)$ it increases from this value by
+$(2/\sqrt5+2-2\sqrt2)/2>0$. This proves (4).
+
+If any interior tile satisfies (3), the proof of (2) gives
+$H\ge3+2\alpha X+(n-3)R(X)$. This is at least $n$ if $n=3$ or $R(X)=1$.
+Otherwise use $F(X+1/X)\ge m+\alpha(1-X)^2$, which follows from
+$F'\ge\alpha$ and $X+1/X-2=(1-X)^2/X$. The remaining inequality is
+\[
+  (n-3)(1-X)^2-2(1-X)+2/(n-2)\ge0.
+\]
+Otherwise sum (4) on all $n-2$ internal tiles. Their number is
+odd, so the alternating sum of $g(|m_i|)+g(|m_{i+1}|)$ is the
+sum of the two endpoint values. The sum of absolute values is
+at least the negative of this endpoint sum. Since $u-g(u)\ge1$,
+adding the endpoint costs gives
+$H\ge2+2\alpha+(n-2)m=n$.
+
+\section{From the threshold to all widths}
+
+The threshold proofs gave lower bounds for the sum of costs for \emph{every} sequence of slopes. Below the threshold, monotonicity in width gives height at least $n$, attained by the aligned stack. Take $W_n<W<2$ from now on.
+
+\lead{Even counts.} From (2), either the height is at least $n$ or it is at least $B_n(X)$. By definition of $P_n$ there exists an $x$ with $B_n(x)<n$ precisely when $W>\min_x P_n(x)$. It follows that $H_n(W)\ge\min_x B_n(x)$.
+
+\lead{One real minimization.} For $r=\sqrt{1+x^2}$ one has
+\[
+ x^3\frac{d^2}{dx^2}F(x+1/x)=
+        \frac{x^2(1+x)}{r^3}+\frac2r-2w>0.
+\]
+Indeed, even at $w=1$ positivity follows from
+\[
+ (1+x)(1+r)-2r^2=(1+x)(r-1)+2x(1-x)>0.
+\]
+Here $\sqrt{z^2+2z}=r(1+1/x)$, which also gives the derivative directly. Thus $B_n$ is strictly convex. The function diverges at zero and $B_n'(1)=2\alpha>0$, so its unique minimizer lies in the interior. It solves
+\[
+ 2\alpha=(n-2)(1/x^2-1)
+       \left[\frac{z+1}{\sqrt{z^2+2z}}-w\right].
+\]
+In particular $x>\sqrt{(n-2)/n}$, since the bracket exceeds $\alpha$.
+
+\lead{Odd counts.} Use the same sequence of slopes at two different parameter values in the cost function. At $W=P_n(1)$ the sum is at least $n$ by Section 4. At $W=2$ it is at least
+\[
+        2+(n-2)(2\sqrt2-2)
+\]
+by (1), since $F(z)\ge F(2)$ for $z\ge2$. This use of the cost at two is purely algebraic. No ordering of a packing at width exactly two is assumed.
+
+Since each cost at fixed slopes is affine in width, linear interpolation yields
+\[
+           H_n(W)\ge 4-W+(n-2)(2\sqrt2-W)=B_n(1).
+\]
+It remains to attain these bounds and check the nonconsecutive pairs.
+
+\section{The construction}
+For odd $n$ use $x=1$. For even $n$ choose the minimizer of $B_n$.
+Suppose $W_n<W<2$. Then $W>P_n(x)$.
+Put
+\[
+              r=\sqrt{1+x^2},\qquad d=(1+x)/r .
+\]
+Use alternating separating slopes
+$m_1=x,m_2=-1/x,m_3=x,\ldots$.
+The sequence starts and ends with absolute value $x$.
+Place the tiles alternately flush left and right, beginning at
+the left. The first and last tiles are aligned, the others all
+have the same orientation with side normal $(x,1)/r$.
+This is perpendicular to $(-1/x,1)$.
+Place consecutive tiles with equality in the prescribed normal
+separation. The vertical increments of the centers are
+\begin{align*}
+ E&=\tfrac12(1+x+r)-x(W-\tfrac12-d/2)
+       &&\text{at both ends},\\
+ D_t&=\sqrt{1+t^2}-t(W-d)
+       &&\text{for interior pairs},\quad t=x,1/x.
+\end{align*}
+The horizontal centers realize the extremal positions used in
+the cost formula. Each endpoint contributes $1+\alpha x$, and
+each interior tile contributes $F(x+1/x)$. Thus the resulting
+total height is
+\[
+         2+2\alpha x+(n-2)F(x+1/x)<n,
+\]
+by the choice $W>P_n(x)$.
+
+\lead{Checking clearance.}
+Each interior increment is at least $d/2$. Indeed, using $W\le2$
+and $r\le1+x^2/2$ gives
+\begin{align*}
+  2r(D_x-d/2)&=1+x+4x^2-2xWr
+      \ge(1-x)(1-2x+2x^2)\ge0,\\
+  2xr(D_{1/x}-d/2)&=4+x+x^2-2Wr
+      \ge x(1-x)\ge0.
+\end{align*}
+Also $E=D_x/2+1/2+\alpha x\ge d/2$ since $d\le\sqrt2$.
+Thus the end squares give the true bottom and top. Two or more
+increments give vertical separation at least $d$, enough for any
+nonconsecutive pair. The width also suffices since $W>2\sqrt2-1>d$.
+\hfill$\square$
+
+\lead{The angle.} The first normal $(x,1)/r$ makes angle $\arctan x$ with the vertical. For even $n$ its value varies with the width. We drew the diagrams by bisection in the derivative equation of Section~5. The proof is independent of the numerical examples.
+
+\section{Equality cases and an exact open capacity}
+
+\lead{Uniqueness in the tilted regime.}
+Assume $H_n(W)<n$. For odd $n$ equality in the interpolation in Section 5 forces equality in the cost sum at $W=2$ for the very same slopes. Each interior cost must attain $m=2\sqrt2-2$ there. For even $n$ equality in (2) forces $X$ to minimize $B_n$, with $R(X)<1$. Every interior term must be an equality in (1). We show that in both cases the two consecutive slopes have opposite signs, with magnitudes $X,1/X$ in some order, taking $X=1$ for the odd case.
+
+First, equal signs, a zero slope and the axis-aligned candidate are excluded by the strict inequality $R(X)<1$. If $st\ge1$, strict increase of $F$ forces $1/t=X$, and the coefficient $(1+t)/r_t-w$ is strictly greater than $\alpha$. Thus $s=1/t$. For $st\le1$, use $Q$ in Section 3. At zero its value is strictly above $R(X)+\alpha v$, so equality requires $s=v$ by the strict endpoint comparison there. If $t<1$, the final comparison using $2t<t+1/t$ is strict whenever the candidate is below one. Thus $t\ge1$, $s=1/t=X$.
+
+For even $n$ both end slopes must have magnitude $X$, since their sum of magnitudes alone would otherwise exceed $2X$. For odd $n$ every slope magnitude is one. The two interior normals at each tile are perpendicular, so both candidate orientations describe the same square. Strict concavity between the candidate angles excludes any others. The end tiles are uniquely aligned by the endpoint calculation in Section 2. All slope differences are nonzero. The horizontal extrema are therefore forced, as is equality in every separation. These data determine the construction up to reflection and labelling. \hfill$\square$
+
+\lead{Open rectangles with width two.}
+Taking $W\uparrow2$ gives
+\[
+        \lim_{W\uparrow2} H_n(W)=2+(n-2)(2\sqrt2-2),\quad n\ge2.
+\]
+Indeed the endpoint and interior costs give this lower bound for every $W<2$, and $x=1$ approaches it. An open $2$ by $k$ rectangle requires some smaller width and height. Thus for integral $k\ge3$ the maximum is exactly
+\[
+        \boxed{R(2,k)=2+\left\lfloor\frac{(k-2)(1+\sqrt2)}2\right\rfloor.}
+\]
+The expression inside the floor is irrational. In a closed rectangle of width exactly two one can instead use two adjacent columns.
+
+\end{document}

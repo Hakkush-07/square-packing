@@ -10,7 +10,7 @@ This collection studies how tightly unit squares, cubes and higher-dimensional h
 
 | Subject | What you’ll find |
 |---|---|
-| [Square packing](results/square-packing.md) | $W(k+1/2)=\Theta(k^{3/5})$, $c^{\ast}(k)=\Theta(k^{3/8})$, the sharp $25/4$ minimum from side $6.5$, grid thresholds, local rigidity and [smaller Göbel packings](results/goebel-packings.md) |
+| [Square packing](results/square-packing.md) | $W(k+1/2)=\Theta(k^{3/5})$, $c^{\ast}(k)=\Theta(k^{3/8})$, the sharp $25/4$ minimum from side $6.5$, grid thresholds, [narrow rectangles](results/square-packing.md#narrow-rectangles), local rigidity and [smaller Göbel packings](results/goebel-packings.md) |
 | [Orientations and tilt](results/orientations.md) | Waste with one, two or three orientations, thresholds near integer sides and the number of tiles that must turn |
 | [Finite cube packings](results/finite-cube-packing.md) | A proposed computer-assisted proof of $s_3(n)=3$ for $16\le n\le27$, small counts and exact intervals for every integer side from four onward |
 | [Cubic asymptotics](results/cubic-asymptotics.md) | Wasted volume at real side lengths, the cost of shrinking a cubic grid, and finite transfers from squares |

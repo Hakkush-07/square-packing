@@ -21,6 +21,7 @@ jobs:
             verification/external/sixteen
             verification/external/twenty-marks
             verification/external/planar
+            verification/external/narrow
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -31,6 +32,8 @@ jobs:
           python3 -IBu verification/external/seven-deletions/geometry.py
           python3 -IBu verification/external/square-packing/reduction.py
           python3 -IBu verification/external/square-sections/arithmetic.py
+      - name: Check single-tile inequalities for narrow rectangles
+        run: python3 -IBu verification/external/narrow/verify.py
       - name: Check Göbel packings, the contact square and slicing geometry
         run: |
           python3 -IBu verification/external/planar/goebel.py
@@ -178,6 +181,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Check narrow rectangle examples and diagrams
+        run: python3 -IBu verification/external/narrow/examples.py --check
       - name: Check Markdown math formatting
         run: python3 -IB verification/markdown_math.py
       - uses: leanprover/lean-action@v1
