@@ -66,12 +66,21 @@ jobs:
         run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
 
   orientations:
-    name: Orientation examples (exact arithmetic)
+    name: Orientation examples and Göbel packings (exact arithmetic)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: verification/external/orientations
+          sparse-checkout: |
+            /verification/external/orientations/
+            /verification/external/goebel/
+            /results/goebel-packings.md
+            /docs/assets/goebel-*.svg
+          sparse-checkout-cone-mode: false
+      - name: Check Göbel certificates, figures and comparison table
+        run: |
+          python3 -IBu verification/external/goebel/verify.py --tiles
+          python3 -B verification/external/goebel/figures.py --check
       - name: Check staircase blocks, the signed grid weight and strict compression
         run: |
           python3 -IBu verification/external/orientations/block.py

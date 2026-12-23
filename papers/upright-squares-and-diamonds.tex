@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Upright squares and diamonds}
+  {An explicit obstruction to optimal square packing at two fixed angles}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider packings of unit squares using only the upright orientation and
+a rotation through $45^\circ$. To beat the smaller integer grid, the side
+must exceed the preceding integer by more than $1/33$. At sides at least
+32 such a packing wastes more than a twentieth of the side length.
+This excludes the two prescribed angles alone at every noninteger optimum
+for at least a trillion tiles.
+\end{abstract}
+
+\section{Two prescribed orientations}
+Write $s(N)$ for the least side of a square containing $N$ unit squares with pairwise disjoint interiors. A diamond has inclination $45^\circ$. Orientations are taken modulo $90^\circ$.
+\begin{theorem}\label{main}
+Suppose a packing in $[0,L]^2$, $L=m+x$, $m=\lfloor L\rfloor$, $0<x<1$, uses only upright squares and diamonds. Put $E=L^2-N$. If $N>m^2$, then
+\[
+  \boxed{\quad x>1/33,\qquad L\ge32\ \Longrightarrow\ E>L/20.\quad}
+\]
+If $N\ge 10^{12}$ and $s(N)\notin\Z$, every optimum contains a square with inclination strictly between $0^\circ$ and $45^\circ$. A competitor with one freely chosen tilt and the upright orientation suffices.
+\end{theorem}
+
+The cutoff is sufficient. The asymptotic result for two freely chosen
+orientations \cite{optima} leaves their numerical cutoff open.
+The argument here uses the fixed angle difference to charge transitions
+between the two types of tile to empty area.
+\section{Transitions on lines}\label{transitions}
+Tile the exterior with upright squares by filling $\{u<0,v>0\}$ and its three quarter-turn images about the board center, ignoring boundaries.
+We ignore the null sets of lines along tile edges or through vertices
+and count only positive length chords. On each remaining horizontal or vertical line across the board, look at neighboring tiles in order, including the first exterior tiles. Count a transition whenever one tile is upright and the other is a diamond. Let $V$ be the integrated count, summed over both directions, and $V_s$ the part with gap length at most $\delta=1/5$.
+A horizontal line without diamonds loses at least $x$ in length. Every line with diamonds has at least two transitions. The vertical estimate is identical, so
+\[
+ 4(L-E/x)\le V\le V_s+10E. \tag{1}
+\]
+The upper estimate charges each longer gap at most five times its length in its direction.
+\paragraph{How many short transitions can a pair supply?}
+Let $K$ count unordered upright--diamond pairs (including exterior tiles) at Euclidean set distance at most $\delta$. Put $d=1/\sqrt 2$, $p=1/2+d$. For an upright center at the origin and a diamond center at $(B,A)$, reflect to have $A,B\ge0$. The horizontal gap, where both tiles meet a line at height $v$, is $B-p+|v-A|$. If $A\le1/2$, separation forces $B\ge p$, so there is no vertical contribution and the horizontal one is at most $2\delta$. Interchanging axes handles $B\le1/2$. Otherwise each gap function has only one linear piece on the common projection and contributes at most $\delta$. Thus
+\[
+ V_s\le 2\delta K. \tag{2}
+\]
+We next show $.096K\le4E$. Together with (1) and (2) this gives
+$V\le(80/3)E$.
+
+\section{Empty triangles at a change of orientation}\label{patch}
+Consider two unlike tiles at distance at most $D$. We use $(D,\ell)=(.20,.62)$ for counting pairs and $(.28,.58)$ for the grid estimate. Use the tile normal closest to the line of centers as local horizontal axis. Swap the two tiles if necessary and reflect so that the first tile is locally upright at the origin and the second is a local diamond at $(b,a)$ with
+\[
+ p\le b\le p+D,\qquad 0\le a\le(\sqrt2-1)b\le 1/2+(\sqrt2-1)D.
+\]
+Indeed the four possible separating axes are spaced by $45^\circ$ and each requires projected center separation at least $p$. The chosen axis maximizes the projection.
+\paragraph{A patch that no third tile can enter}
+From $h=\min(a,1/2)$ take the intervals up and down along $[-1/2,1/2]$ until the endpoint or length $\ell$, whichever comes first. For each resulting interval $[r,s]$, take
+\[
+ (1/2+t,y),\qquad r<y<s,\qquad 0<t<\min(y-r,s-y).
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.9,line width=.6pt]
+\foreach \x/\a/\b/\titletext in {0/.09/1.227107/Tip opposite the face,
+                                   3.9/.54/1.33/Tip above the face}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[ink,fill=softblue] (-.5,-.5) rectangle (.5,.5);
+ \draw[flowgreen,fill=flowgreen!20] (\b-.707107,\a)--(\b,\a+.707107)
+   --(\b+.707107,\a)--(\b,\a-.707107)--cycle;
+ \pgfmathsetmacro{\h}{min(.5,\a)}
+ \pgfmathsetmacro{\l}{max(-.5,\h-.62)}
+ \pgfmathsetmacro{\u}{min(.5,\h+.62)}
+ \draw[gaporange,fill=orange!58] (.5,\l)--(.5,\h)--({.5+(\h-\l)/2},{(\h+\l)/2})--cycle;
+ \draw[gaporange,fill=orange!58] (.5,\u)--(.5,\h)--({.5+(\u-\h)/2},{(\h+\u)/2})--cycle;
+ \draw[ink,dashed] (.5,\a)--(\b,\a);
+ \fill[ink] (0,0) circle (.023) (\b,\a) circle (.023);
+ \node[ink,font=\small] at (.79,-.83) {\titletext};
+ \end{scope}}
+\end{tikzpicture}
+\caption{Empty patches along one face for $\ell=.62$. The dots mark tile centres.}
+\end{figure}
+
+The orange triangles form one patch of area at least $\ell^2/4$. If neither interval reaches $\ell$, their lengths sum to one, so the sum of squares is at least $1/2\ge\ell^2$. Here $t\le .31$, $t<|y-a|$, $t+|y|<1/2$, and $|y-a|\le\ell+(\sqrt2-1)D<d$. The diamond starts at $b-d+|y-a|\ge1/2+|y-a|$, so the patch misses both tiles. Suppose a third tile containing a patch point has center $(X,Y)$.
+\begin{itemize}\setlength\itemsep{2pt}\setlength\topsep{2pt}
+\item If locally upright, $|Y|<1$ forces $1\le X\le1+t$. Then $|X-b|<1/2$ and $|Y-a|<p$. Neither coordinate reaches $p$, and their sum is below $1+d=\sqrt2p$, contradicting separation from the diamond.
+\item If a local diamond, $|X|+|Y|<1+d$, $|Y|<p$ and $X>-p$. Separation from the first tile forces $p\le X\le p+t$. Then $|X-b|\le.31$ and $|Y-y|\le t$. Thus $|X-b|+|Y-a|<.62+d<\sqrt2$, contradicting separation of the two diamonds.
+\end{itemize}
+\paragraph{Multiplicity for $D=.20$}
+A patch point lies in front of only one face of its first tile. Two partners on that face would have local center differences of sum at most $.2+1+.4(\sqrt2-1)<\sqrt2$, impossible. Each first center is within $\sqrt{.81^2+.19^2}<.84$ of the point, since $|y|<.5-t$. Five centers would have two separated by an angle at most $72^\circ$ there and distance at most $\max(.84,1.68\sin36^\circ)<1$. The incircles forbid this. Hence the patches cover each point at most four times. All empty area lies inside the board, so $.096K\le4E$.
+\section{Beating the smaller grid}\label{grid}
+To prove $x>1/33$ when $N>m^2$, suppose instead that $x\le1/33$. Set $h(u)=\mathbf1_{\{u\}<x}$, $C=1-h$, $A=1-x$, $H(u,v)=C(u)C(v)$. Here $\{u\}$ is fractional part. The sets $h=1$ are periodic slits. Integrals below use area on the board or length on the indicated lines. Write $T$ for the diamond union and $Y$ for the uncovered area off both sets of slits. Every upright tile has $H$-mass $A^2$, and the board has mass $m^2A^2$. Subtraction gives
+\[
+ A^2(N-m^2)+Y=\int_T \big[A(h(u)-x)+C(u)(h(v)-x)\big]. \tag{3}
+\]
+\paragraph{Two local estimates}
+Every patch in Section~\ref{patch} has projection widths at most one, with sum $\le1.42$. In the local frame they are at most $.31$ and $1$. In the rotated frame use $0<1/2+t\pm y<1$ to get widths at most $d$ each. Hence slit loss is at most $1.42x$, giving $.053K\le4Y$ since $.62^2/4-1.42/33>.053$.
+
+Use full unit grid cells based at integer points, including cells crossing the board boundary. Count in $B$ those meeting $T$ whose vertical enlargement by $.2$ at both ends meets an upright tile. Count exterior upright tiles as well. Section~\ref{waste} proves $.041B\le12Y$.
+\paragraph{Lines off the slits}
+Integrate the horizontal term of (3) on $C(v)=1$ and the vertical term on $C(u)=1$. On each such line, the coefficient of $h-x$ is at most one.
+Join consecutive diamond intervals across \emph{all} intervening empty gaps into runs. A run stops only at an upright tile, which may be exterior.
+Each run therefore contributes two transitions. For every interval $I$, $\int_I(h-x)\le x(1-x)$ by discarding full periods and bounding the positive part on the remainder.
+
+A gap of length $g>.2$ loses at most $(g+1)x$ in slits, leaving at least $(1-6x)g$. Hence the total number of long transitions integrated on these lines is at most $10Y/(1-6x)$, counting both directions. Each such transition sees one run end. The integrated run count is at most
+\[
+ V_s/2+5Y/(1-6x)\le K/5+5Y/(1-6x).
+\]
+When the filled gaps are removed, positive errors occur only off both sets of slits, at cost at most $xY$ in each direction. For the vertical contribution retain also the negative term $-AZ$, where $Z$ is the area of vertically filled gaps on $C(u)=1$, $h(v)=1$.
+\paragraph{Account for the remaining horizontal term}
+On $h(v)=1$ each of the $B$ counted cells contributes at most $x^2$ by the two slit widths. For every other cell meeting $T$ the integral of $h(u)-x$ over the full unit width is zero. Points of this cell outside $T$ are empty, since an upright tile there would make the cell counted. Only those on $C(u)=1$ can give a positive error, at most $x$ per area. Their vertical gaps are either short between diamonds (covered by $Z$) or long, since no upright is within $.2$ vertically. The total extra cost is at most $x^2B+xZ+xY/(1-6x)$. As $x<A$, the $Z$ terms together are nonpositive.
+
+Thus (3) is bounded above by
+\[
+ \left(x(1-x)\left[\frac{4}{5\cdot .053}+\frac{5}{1-6x}\right]+2x+\frac{12x^2}{.041}+\frac{x}{1-6x}\right)Y
+ \le .990Y.
+\]
+The coefficient increases up to $x=1/33$. This contradicts $N>m^2$, even when $Y=0$.
+\section{Counting cells and estimating the waste}\label{waste}
+\paragraph{Proof of the cell estimate}
+For each counted cell, join a point of a diamond in the cell to a point of an upright tile in its vertical enlargement. Somewhere on this segment a point $q$ is equidistant from the two unions of tiles. If that distance is at least $.14$, the open disk there of radius $.14$ is empty and contributes at least $\pi(.14)^2-.56x>.041$ to $Y$. The exterior tiling ensures all empty areas are inside the board.
+
+Otherwise take a nearest tile of each type. The pair has distance at most $.28$. Use the patch from Section~\ref{patch} with $D=.28$. Its area off the slits is at least $.58^2/4-1.42x>.041$. To check locality, in that frame the coordinates of $q$ satisfy
+\[
+ |q_1-1/2|\le .14,\qquad |q_2-a|\le(1+\sqrt2)\cdot.14<.339 .
+\]
+Indeed $q$ lies within $.14$ of both tiles, so $q_1\le.64$ and $q_1-|q_2-a|\ge b-d-\sqrt2\cdot.14$. Also $q_1\ge b-d-.14$. The patch differs from $q$ by at most $.43$ horizontally and $.919$ vertically. The latter uses $|y-a|\le.58$ for $a\le1/2$, and $-.08\le y\le.5$, $.16\le q_2\le.64$ otherwise. Even after a $45^\circ$ change of frame, both differences are less than one since $1.349<\sqrt2$.
+
+Thus the charged region lies in the original cell enlarged by $1$ horizontally and $1.2$ vertically on both sides. Such rectangles overlap at most $3\cdot4$ times almost everywhere. This proves $.041B\le12Y$.
+\paragraph{A second use of the run count}
+Keep $h,C,A,H,Y$ from Section~\ref{grid}, now for any $0<x<1$. This time include \emph{all} horizontal lines and only vertical lines on $C(u)=1$. Again fill every gap between consecutive diamonds. Together the two integrated run counts are at most $V/2$. For the horizontal term of (3) each removed gap contributes at most $Ax$ per unit of empty area in positive error. In the vertical term positive error is possible only off both sets of slits. Thus
+\[
+ A^2(N-m^2)+Y\le xA V/2+AxE+xY .
+\]
+Substitute $N-m^2=2xL-x^2-E$ and divide by $A$. This gives
+\[
+ \boxed{\quad x(1-x)(2L-x)\le E-Y+xV/2 .\quad} \tag{4}
+\]
+For $1/33<x\le1/25$ the short transitions are paid entirely by $Y$. Indeed the same patch estimate as in Section~\ref{grid} gives
+\[
+ 4Y\ge(.096-1.42x)K\ge .8xK\ge 2x V_s.
+\]
+Hence by (1) the right side of (4) is at most $(1+5x)E$. For $1/25\le x\le1/10$ it is at most $(1+40x/3)E$ by the bound on $V$. For larger $x$, (1) directly gives $L\le(1/x+20/3)E$.
+\section{The numerical cutoff}
+\paragraph{Completing the lower bound}
+For each of the first two ranges, write $a=5$ or $40/3$ respectively. Equation (4) gives
+\[
+ L-x/2\le \frac{1/x+a}{2(1-x)} E .
+\]
+The coefficient decreases in each range, since $2x+ax^2<1$. Its maxima at $1/33$ and $1/25$ are $627/32$ and $2875/144$, respectively. Thus for $L\ge32$,
+\[
+ E\ge \frac{144}{2875}(L-1/20)> L/20.
+\]
+The last range $x>1/10$ already gives $E>3L/50$. This completes the restricted estimate.
+
+\paragraph{A two-band comparison}
+Suppose an upright--diamond packing attains the nonintegral optimum $L=s(N)\ge10^6$.
+Then $N>m^2$, since otherwise the grid would fit. Hence $x>1/33$ and $E>L/20$.
+Use the construction of \cite{bands} at $L'=L-1/2000=m+y$, so $0<y<x$. Put $n=8000$ and $c=\sqrt{1-s^2}$. Solve $nc+s=n-1+y=:H_0$ for $0<s<.016$. At $s=.016$ one has $n(1-c)\ge ns^2/2=1.024>1+s$, giving existence.
+
+Leave an upright grid of side $a=m-n+1$ in a corner. The remaining bands
+have height $H_0$ and lengths $W=L',a$ after a quarter turn.
+As in \cite[Section 4]{bands}, a stack of $i$ tiles fits for starting
+coordinates $ics\le z\le cW+sH_0-1-ics$. Here $W\ge c+is$ and $H_0\ge s+ic$
+for $1\le i\le n$. Summing these interval lengths gives mean count
+$ncW-n(1+sc-s^2)$ per band. Including the grid, mean waste is $s(L'+a)+2n(1+sc-s^2)$. This is at most $.032L+16256$. If $M$ is the random tile count, then
+\[
+  L^2-\mathbb E M
+  \le L^2-(L')^2+.032L+16256
+  <.033L+16256\le .049256L<L/20.
+\]
+Thus some choice of shifts gives more than $N$ tiles at side $L'<L$.
+Discard the surplus. This contradicts optimality, and $s(N)\ge\sqrt N$
+gives the stated cutoff. \hfill$\square$
+
+\paragraph{Near a perfect square}
+For $m\ge10^6$ and $1\le j\le m/100$, the variable stack height
+of \cite[Corollary~5]{bands} gives a packing with at most two orientations.
+Since $(2m)^{1/3}>125$, its side can be bounded by
+\[
+ m<s(m^2+j)\le s_2(m^2+j)\le m+\frac{j}{2m}+\frac{3}{(2m)^{1/3}}
+ < m+\frac{1}{200}+\frac{3}{125}<m+\frac{1}{33}.
+\]
+The first inequality follows from area. Section~\ref{grid} rules out
+every upright--diamond optimum in this interval directly.
+
+\smallskip\noindent\textbf{Proof status.}
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Diamonds.lean}{Lean inequalities}
+deduce the waste bound from the fractional-part, transition, patch and run
+estimates. Lean also verifies the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Assembly.lean}{two-band packing},
+the comparison at $L-1/2000$ and the bound near a perfect square.
+The geometric estimates and periodic test remain manuscript proofs.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\small
+\bibitem{optima} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf}{Three orientations are necessary at large noninteger optima},
+working manuscript (2026).
+\bibitem{bands} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/smaller-squares-for-goebel-packings.pdf}{Smaller squares for Göbel packings},
+Sections 4 and 6, working manuscript (2026).
+\end{thebibliography}
+\end{document}

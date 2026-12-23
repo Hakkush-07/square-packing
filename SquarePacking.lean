@@ -17,7 +17,7 @@ public import SquarePacking.WastedSpace
 public import SquarePacking.WastedSpace.BelowInteger
 public import SquarePacking.WastedSpace.Chords
 public import SquarePacking.WastedSpace.CompressionAngles
-public import SquarePacking.WastedSpace.FixedOrientations
+public import SquarePacking.WastedSpace.FixedOrientations.Improvement
 public import SquarePacking.WastedSpace.GridThreshold
 public import SquarePacking.WastedSpace.NonintegerOptima
 public import SquarePacking.WastedSpace.Orientations

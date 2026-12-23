@@ -176,6 +176,19 @@ example (S : Finset Real.Angle) {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
       (∀ i, orientation (P.tile i).angle ∈ S) → c * (k + r) ≤ P.waste :=
   fixed_orientations_linear S hr hr'
 
+example (S : Finset Real.Angle) :
+    ∃ δ > (0 : ℝ), ∃ c > (0 : ℝ), ∀ {k n : ℕ} {r : ℝ},
+      1 ≤ k → k ^ 2 < n → 0 < r → r < 1 → ∀ P : Packing (Fin n) (k + r) (k + r),
+      (∀ i, orientation (P.tile i).angle ∈ S) → δ ≤ r ∧ c * (k + r) ≤ P.waste :=
+  fixed_orientations_above_grid S
+
+example (S : Finset Real.Angle) :
+    ∃ c > (0 : ℝ), ∀ᶠ L : ℝ in atTop, (¬∃ k : ℕ, L = k) →
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), (∀ i, orientation (P.tile i).angle ∈ S) →
+      ∃ T : ℝ, 0 ≤ T ∧ T < L ∧ (⌊L⌋₊ ^ 2 < n → T = L - c) ∧
+        ∃ (β : ℝ) (Q : Packing (Fin n) T T), ∀ i, (Q.tile i).angle = 0 ∨ (Q.tile i).angle = β :=
+  fixed_orientations_improvement S
+
 example :
     ∃ c > (0 : ℝ), ∀ {L : ℝ} {k n : ℕ} (P : Packing (Fin n) L L) {r θ b : ℝ},
       1 ≤ L → L = k + r → 0 ≤ r → r ≤ 1 → 0 < b → b ≤ 1 →
@@ -1262,6 +1275,187 @@ example {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
       ∀ (k : ℕ) (L : ℝ), Goebel.Selection i j b k r L →
         a + (1 : ℝ) + b * (√2 / 2) + k ≤ L :=
   Goebel.staircase_obstruction ha hb lo hi exc
+
+example (n : ℕ) {W H c s : ℝ} (height : n * c + s = H) :
+    ∃ t ∈ Set.Ico (0 : ℝ) 1, n * c * W - n * (1 + s * c - s ^ 2) ≤
+      ∑ i ∈ Finset.range n, ((Goebel.Bands.positions ((i + 1 : ℝ) * c * s)
+        (c * W + s * H - 1 - (i + 1 : ℝ) * c * s) t).card : ℝ) :=
+  Goebel.Bands.band_count n height
+
+section FourBlocks
+
+open WastedSpace.Staircase
+
+example (a : Fits Set.univ (box (21 + 651401 / 1000000) (11 + 651401 / 1000000)) 237)
+    (b : Fits Set.univ (box (12 + 651401 / 1000000) (25 + 651401 / 1000000)) 307) :
+    minimumSide 1309 ≤ 36 + 651401 / 1000000 ∧
+      36 + 651401 / 1000000 < 19 + 25 / Real.sqrt 2 :=
+  Goebel.Composition.improve1309 ⟨a, b⟩
+
+example (blocks : Goebel.Composition.Blocks) {m : ℕ} (hm : 36 ≤ m) :
+    minimumSide (m ^ 2 + 13) ≤ m + 651401 / 1000000 :=
+  Goebel.Composition.upper blocks hm
+
+end FourBlocks
+
+example {m x d : ℝ} (hm : 100 ≤ m) (hx : 1 / 2 < x) (hx' : x < 1)
+    (hd : d < (2 * x - 1) * m + 1 / 2) :
+    ∃ y c s : ℝ, 1 / 2 < y ∧ y < x ∧ 0 < c ∧ 0 < s ∧ s < 1 / 3 ∧
+      c ^ 2 + s ^ 2 = 1 ∧ 15 * c + s = 14 + y ∧ d < Goebel.Bands.excess m y c s :=
+  Goebel.Bands.improve hm hx hx' hd
+
+example {m : ℝ} (hm : 100 ≤ m) :
+    ∃ c s : ℝ, 0 < c ∧ 0 < s ∧ s < 289 / 1000 ∧ c ^ 2 + s ^ 2 = 1 ∧
+      15 * c + s = 14 + 13 / 20 ∧
+      (Real.sqrt 2 - 1) * m + 2 - 2 * Real.sqrt 2 < Goebel.Bands.excess m (13 / 20) c s :=
+  Goebel.Bands.standard hm
+
+section SideBounds
+
+open WastedSpace.Staircase WastedSpace.CompressionAngles
+
+example {L c s : ℝ} {a q : ℕ} (hc : 0 < c) (hs : 0 < s) (unit : c ^ 2 + s ^ 2 = 1)
+    (height : q * c + s = L - a) (wide : c + q * s ≤ a) :
+    Fits {0, Real.arccos c} (box L L) ((L - s) ^ 2 - q * (2 + s * c - 2 * s ^ 2)) :=
+  Goebel.Bands.square hc hs unit height wide
+
+example {n : ℕ} (hn : 0 < n) :
+    let L := Real.sqrt n + 3 / (2 * Real.sqrt n) ^ (1 / 3 : ℝ)
+    ∃ β : ℝ, Fits {0, β} (box L L) n :=
+  Goebel.two_fits hn
+
+example {n : ℕ} (hn : 0 < n) :
+    minimumSide n ≤ side 2 n ∧ side 2 n ≤ Real.sqrt n + 3 / (2 * Real.sqrt n) ^ (1 / 3 : ℝ) :=
+  ⟨WastedSpace.NonintegerOptima.minimum_le (by decide) n, Goebel.side_two hn⟩
+
+example {k : ℕ} (hk : 0 < k) (j : ℕ) :
+    side 2 (k ^ 2 + j) ≤ k + j / (2 * (k : ℝ)) + 3 / (2 * (k : ℝ)) ^ (1 / 3 : ℝ) :=
+  Goebel.above_grid hk j
+
+example {n : ℕ} (hn : 10000 ≤ n) : side 2 n < Real.sqrt n + 1 / 2 :=
+  Goebel.side_half hn
+
+example {n : ℕ} (hn : 0 < n) :
+    side 3 n ≤ Real.sqrt n + 1000 / (n : ℝ) ^ (1 / 5 : ℝ) :=
+  Goebel.side_three hn
+
+example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, let n : ℕ := k ^ 2 + 1
+    c / (n : ℝ) ^ (1 / 6 : ℝ) ≤ side 2 n - Real.sqrt n ∧
+    c / (n : ℝ) ^ (1 / 5 : ℝ) ≤ minimumSide n - Real.sqrt n :=
+  Goebel.sharp
+
+end SideBounds
+
+section GoebelCutoffs
+
+open Real Goebel WastedSpace.CompressionAngles WastedSpace.Staircase
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) : Irrational L := h.irrational
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (large : 100 ≤ L) :
+    ∃ T β : ℝ, 0 ≤ T ∧ T < L ∧ Fits {0, β} (box T T) n :=
+  h.replacement large
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (large : 100 ≤ L) : side 2 n < L :=
+  h.improve large
+
+example {k m : ℕ} (hk : 2 ≤ k) (km : k ≤ m) :
+    Goebel.Family (m + √2 / 2) (stripCount k + (m ^ 2 - k ^ 2)) ∧
+      stripCount k + (m ^ 2 - k ^ 2) ≤ stripCount m :=
+  ⟨standard_layers hk km, stripCount_extension hk km⟩
+
+example : stripCount 24 = 586 ∧ stripCount 32 = 1037 ∧ stripCount 36 = 1311 :=
+  stripCount_thresholds
+
+example {m : ℕ} (hm : 100 ≤ m) : side 2 (stripCount m) ≤ m + 13 / 20 :=
+  standard_large hm
+
+example (free : ∀ m : ℕ, 25 ≤ m → m < 33 →
+    ∃ T < (m : ℝ) + √2 / 2, T ∈ feasibleSides (stripCount m))
+    (three : ∀ m : ℕ, 33 ≤ m → m < 37 →
+      (m : ℝ) + 702259 / 1000000 ∈ sides 3 (stripCount m))
+    (two : ∀ m : ℕ, 37 ≤ m → m < 100 →
+      (m : ℝ) + (if 61 ≤ m then 13 / 20 else if 52 ≤ m then 2 / 3 else 702259 / 1000000)
+        ∈ sides 2 (stripCount m)) : StripChecks :=
+  ⟨free, three, two⟩
+
+example (checks : StripChecks) {m : ℕ} :
+    (33 ≤ m → side 3 (stripCount m) ≤ m + 702259 / 1000000) ∧
+    (37 ≤ m → side 2 (stripCount m) ≤ m + 702259 / 1000000) ∧
+    (52 ≤ m → side 2 (stripCount m) ≤ m + 2 / 3) ∧
+    (61 ≤ m → side 2 (stripCount m) ≤ m + 13 / 20) :=
+  checks.bounds le_rfl
+
+example (checks : StripChecks) {k m : ℕ} (hk : 2 ≤ k) (km : k ≤ m) :
+    let n := stripCount k + (m ^ 2 - k ^ 2)
+    (586 < n → minimumSide n < m + √2 / 2) ∧
+    (1037 < n → side 3 n < m + √2 / 2) ∧
+    (1311 < n → side 2 n < m + √2 / 2) :=
+  checks.extensions hk km
+
+example (strips : StripChecks)
+    (stairs : ∀ a b : ℕ, 1 ≤ a → 1 ≤ b → b < 100 →
+      (a = ⌊(b : ℝ) / √2⌋₊ ∨ a = ⌊(b : ℝ) / √2⌋₊ + 1) →
+      SmallCases (a + 1 + b / √2) (2 * a * (a + 1) + b ^ 2))
+    (longer : ∀ k : ℕ, 2 ≤ k → k < 100 →
+      SmallCases (2 + (stripFloor k + 2) / √2) (stripCount k + 1)) : CutoffChecks :=
+  ⟨strips, stairs, longer⟩
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (checks : CutoffChecks) :
+    (688 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
+    (1311 < n → side 2 n < L) :=
+  h.cutoffs checks
+
+end GoebelCutoffs
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (many : ⌊L⌋₊ ^ 2 < n) :
+    L - 3 / 4 < L ^ 2 - n :=
+  h.waste many
+
+example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (many : ⌊L⌋₊ ^ 2 < n)
+    (hL : 2000 ^ 5 + 1 ≤ L) :
+    1 / 2 - 1000 * L ^ (-(2 / 5) : ℝ) ≤ L - minimumSide n :=
+  h.saving many hL
+
+example {a b : ℕ} {L : ℝ} (h : |(a : ℝ) - b / Real.sqrt 2| < 1)
+    (side : L = a + 1 + b / Real.sqrt 2) (hL : 2000 ^ 5 + 1 ≤ L) :
+    let n := 2 * a * (a + 1) + b ^ 2
+    1 / 2 - 1000 * L ^ (-(2 / 5) : ℝ) ≤ L - minimumSide n ∧
+      L - minimumSide n ≤ 1 / 2 + 1 / L :=
+  Goebel.staircase_saving h side hL
+
+example {a b : ℕ → ℕ} {L : ℕ → ℝ}
+    (h : ∀ i, |(a i : ℝ) - b i / Real.sqrt 2| < 1)
+    (side : ∀ i, L i = a i + 1 + b i / Real.sqrt 2) (grow : Tendsto L atTop atTop) :
+    Tendsto (fun i => L i - minimumSide (2 * a i * (a i + 1) + b i ^ 2)) atTop (nhds (1 / 2)) :=
+  Goebel.staircase_limit h side grow
+
+example {L x E Y V Vₛ K : ℝ} (hL : 32 ≤ L) (hx : 1 / 33 < x)
+    (hE : 0 ≤ E) (hY : 0 ≤ Y) (hK : 0 ≤ K)
+    (lower : 4 * (x * L - E) ≤ x * V) (upper : V ≤ Vₛ + 10 * E)
+    (pairs : Vₛ ≤ 2 / 5 * K) (patch : 96 / 1000 * K ≤ 4 * E)
+    (slits : (96 / 1000 - 142 / 100 * x) * K ≤ 4 * Y)
+    (runs : x * (1 - x) * (2 * L - x) ≤ E - Y + x * V / 2) :
+    L / 20 < E :=
+  Diamonds.waste hL hx hE hY hK lower upper pairs patch slits runs
+
+example {L x N : ℝ} (hL : 10 ^ 6 ≤ L) (hx : 1 / 33 < x) (hx' : x < 1)
+    (hN : L / 20 < L ^ 2 - N) :
+    let W := L - 1 / 2000
+    let a := L - x - 7999
+    ∃ c s : ℝ, 0 < c ∧ 0 < s ∧ s < 16 / 1000 ∧ c ^ 2 + s ^ 2 = 1 ∧
+      8000 * c + s = W - a ∧ N < W ^ 2 - (s * (W + a) + 16000 * (1 + s * c - s ^ 2)) :=
+  Diamonds.comparison hL hx hx' hN
+
+example {m n : ℕ} {L x : ℝ} (eq : L = m + x) (hL : 10 ^ 6 ≤ L)
+    (hx : 1 / 33 < x) (hx' : x < 1) (hN : L / 20 < L ^ 2 - n) :
+    WastedSpace.CompressionAngles.side 2 n ≤ L - 1 / 2000 :=
+  Diamonds.replacement eq hL hx hx' hN
+
+example {m j : ℕ} (hm : 10 ^ 6 ≤ m) (hj : 1 ≤ j) (few : 100 * j ≤ m) :
+    (m : ℝ) < minimumSide (m ^ 2 + j) ∧
+      WastedSpace.CompressionAngles.side 2 (m ^ 2 + j) < m + 1 / 33 :=
+  Diamonds.near_grid hm hj few
 
 namespace Goebel
 open Real Set Finset

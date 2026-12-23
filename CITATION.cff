@@ -38,6 +38,13 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf"
   - type: unpublished
+    title: Upright squares and diamonds
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/upright-squares-and-diamonds.pdf"
+  - type: unpublished
     title: How many orientations does strict compression need?
     authors:
       - given-names: Hakan
@@ -79,6 +86,13 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/thirteen-squares-that-prevent-compression.pdf"
+  - type: unpublished
+    title: Smaller squares for Göbel packings
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/smaller-squares-for-goebel-packings.pdf"
   - type: unpublished
     title: The cost of shrinking a perfectly tiled square
     authors:

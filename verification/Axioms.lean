@@ -530,6 +530,226 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumWaste_le_five_iff
 
+/-- info: 'SquarePacking.Goebel.Composition.upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Composition.upper
+
+/-- info: 'SquarePacking.Goebel.Composition.improve1309' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Composition.improve1309
+
+/-- info: 'SquarePacking.Goebel.Bands.stack_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.stack_interval
+
+/-- info: 'SquarePacking.Goebel.Bands.band_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.band_count
+
+/-- info: 'SquarePacking.Goebel.Bands.improve' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.improve
+
+/-- info: 'SquarePacking.Goebel.Bands.standard' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.standard
+
+/-- info: 'SquarePacking.Goebel.Bands.band' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.band
+
+/-- info: 'SquarePacking.Goebel.Bands.square' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.square
+
+/-- info: 'SquarePacking.Goebel.Bands.fifteen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.fifteen
+
+/-- info: 'SquarePacking.Goebel.Bands.improve_fits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.improve_fits
+
+/-- info: 'SquarePacking.Goebel.Bands.variable_stacks' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Bands.variable_stacks
+
+/-- info: 'SquarePacking.Goebel.fit_side' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.fit_side
+
+/-- info: 'SquarePacking.Goebel.two_fits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.two_fits
+
+/-- info: 'SquarePacking.Goebel.side_two' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.side_two
+
+/-- info: 'SquarePacking.Goebel.above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.above_grid
+
+/-- info: 'SquarePacking.Goebel.side_half' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.side_half
+
+/-- info: 'SquarePacking.Goebel.side_three' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.side_three
+
+/-- info: 'SquarePacking.Goebel.sharp' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.sharp
+
+/-- info: 'SquarePacking.Goebel.staircase_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.staircase_waste
+
+/-- info: 'SquarePacking.Goebel.Family.excess' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.excess
+
+/-- info: 'SquarePacking.Goebel.Family.waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.waste
+
+/-- info: 'SquarePacking.Goebel.staircase_pos' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.staircase_pos
+
+/-- info: 'SquarePacking.Goebel.Family.irrational' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.irrational
+
+/-- info: 'SquarePacking.Goebel.standard_floor' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.standard_floor
+
+/-- info: 'SquarePacking.Goebel.standard_layers' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.standard_layers
+
+/-- info: 'SquarePacking.Goebel.stripCount_extension' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.stripCount_extension
+
+/-- info: 'SquarePacking.Goebel.stripCount_thresholds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.stripCount_thresholds
+
+/-- info: 'SquarePacking.Goebel.stripCount_sub_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.stripCount_sub_one
+
+/-- info: 'SquarePacking.Goebel.Family.replacement' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.replacement
+
+/-- info: 'SquarePacking.Goebel.Family.improve' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.improve
+
+/-- info: 'SquarePacking.Goebel.standard_large' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.standard_large
+
+/-- info: 'SquarePacking.Goebel.side_le_of_subcount' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.side_le_of_subcount
+
+/-- info: 'SquarePacking.Goebel.StripChecks.bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.StripChecks.bounds
+
+/-- info: 'SquarePacking.Goebel.StripChecks.improve' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.StripChecks.improve
+
+/-- info: 'SquarePacking.Goebel.StripChecks.extensions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.StripChecks.extensions
+
+/-- info: 'SquarePacking.Goebel.Family.cutoffs' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.cutoffs
+
+/-- info: 'SquarePacking.Goebel.saving_of_waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.saving_of_waste
+
+/-- info: 'SquarePacking.Goebel.Family.saving' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.Family.saving
+
+/-- info: 'SquarePacking.Goebel.staircase_saving' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.staircase_saving
+
+/-- info: 'SquarePacking.Goebel.staircase_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Goebel.staircase_limit
+
+/-- info: 'SquarePacking.Diamonds.waste' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Diamonds.waste
+
+/-- info: 'SquarePacking.Diamonds.comparison' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Diamonds.comparison
+
+/-- info: 'SquarePacking.Diamonds.replacement' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Diamonds.replacement
+
+/-- info: 'SquarePacking.Diamonds.near_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Diamonds.near_grid
+
 /-- info: 'SquarePacking.Goebel.staircase_obstruction' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -3688,6 +3908,21 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.WastedSpace.waste_of_inclination_gap
+
+/-- info: 'SquarePacking.WastedSpace.finite_orientation_gap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.finite_orientation_gap
+
+/-- info: 'SquarePacking.WastedSpace.fixed_orientations_above_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fixed_orientations_above_grid
+
+/-- info: 'SquarePacking.WastedSpace.fixed_orientations_improvement' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.fixed_orientations_improvement
 
 /-- info: 'SquarePacking.WastedSpace.fixed_orientations_linear' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/

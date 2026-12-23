@@ -2,7 +2,7 @@
 
 Hakan Karakuş · [Square Packing](../README.md) · [BibTeX citations](citations.bib) · [Verification guide](../docs/verification.md)
 
-Each title opens the local PDF. The topic links lead to the results and their Lean proofs.
+Each title opens the local PDF. The topic links lead to the results and their verification status.
 
 | Topic | Paper | Source or preprint | BibTeX key |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Each title opens the local PDF. The topic links lead to the results and their Le
 | [One, two and three orientations](../results/orientations.md#the-cost-of-limiting-orientations) | [Three orientations suffice for optimal-order square packing](three-orientations-suffice-for-optimal-order-square-packing.pdf) (working manuscript) | [LaTeX](three-orientations-suffice-for-optimal-order-square-packing.tex) | `karakus2026threeorientations` |
 | [Two orientations near integers](../results/orientations.md#two-orientations-near-integers) | [Two-orientation square packing near integers](two-orientation-square-packing-near-integers.pdf) (working manuscript) | [LaTeX](two-orientation-square-packing-near-integers.tex) | `karakus2026twoorientations` |
 | [Noninteger optima](../results/orientations.md#noninteger-optima) | [Three orientations are necessary at large noninteger optima](three-orientations-are-necessary-at-large-noninteger-optima.pdf) (working manuscript) | [LaTeX](three-orientations-are-necessary-at-large-noninteger-optima.tex) | `karakus2026nonintegeroptima` |
+| [Two fixed orientations](../results/orientations.md#upright-squares-and-diamonds) | [Upright squares and diamonds](upright-squares-and-diamonds.pdf) (working manuscript) | [LaTeX](upright-squares-and-diamonds.tex) | `karakus2026diamonds` |
 | [Strict compression](../results/orientations.md#strict-compression) | [How many orientations does strict compression need?](how-many-orientations-does-strict-compression-need.pdf) (working manuscript) | [LaTeX](how-many-orientations-does-strict-compression-need.tex) | `karakus2026compressionangles` |
 | [How many tiles must turn?](../results/orientations.md#how-many-tiles-must-turn) | [Tilt scales and one extra square](tilt-scales-and-one-extra-square.pdf) (working manuscript) | [LaTeX](tilt-scales-and-one-extra-square.tex) | `karakus2026tiltscales` |
 | [Limiting tilt counts](../results/orientations.md#prescribing-the-limiting-counts) | [Which tilt thresholds can be sharp together?](which-tilt-thresholds-can-be-sharp-together.pdf) (working manuscript) | [LaTeX](which-tilt-thresholds-can-be-sharp-together.tex) | `karakus2026tailprofiles` |
@@ -18,6 +19,7 @@ Each title opens the local PDF. The topic links lead to the results and their Le
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | [Seven deletions from a square grid](seven-deletions-from-a-square-grid.pdf) | [LaTeX](seven-deletions-from-a-square-grid.tex) | `karakus2026sevendeletions` |
 | [Sharp half-integer minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | [How little can half a unit cost?](how-little-can-half-a-unit-cost.pdf) | [LaTeX](how-little-can-half-a-unit-cost.tex) | `karakus2026finitewaste` |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | [Thirteen squares that prevent compression](thirteen-squares-that-prevent-compression.pdf) | [LaTeX](thirteen-squares-that-prevent-compression.tex) | `karakus2026thirteen` |
+| [Global Göbel improvements](../results/goebel-packings.md) and [bounds for every tile count](../results/goebel-packings.md#bounds-for-every-tile-count) | [Smaller squares for Göbel packings](smaller-squares-for-goebel-packings.pdf) (working manuscript) | [LaTeX](smaller-squares-for-goebel-packings.tex) | `karakus2026goebel` |
 | [Planar deficiency](../results/square-packing.md#the-cost-of-shrinking-a-perfectly-tiled-square) | [The cost of shrinking a perfectly tiled square](the-cost-of-shrinking-a-perfectly-tiled-square.pdf) | [LaTeX](the-cost-of-shrinking-a-perfectly-tiled-square.tex) | `karakus2026shrinking` |
 | [Strip measure](../results/square-packing.md#minimum-side-lengths-from-the-strip-measure) | [A counterexample to Nagamochi’s scoring lemma and a new rectangle packing bound](strip-measure.pdf) | [arXiv 2609.37410](https://arxiv.org/abs/2609.37410) | `karakus2026stripmeasure` |
 | [Cube transfer](../results/cubic-asymptotics.md#packing-cubes-in-three-dimensions) | [From square packing to cube packing](from-square-packing-to-cube-packing.pdf) | [LaTeX](from-square-packing-to-cube-packing.tex) | `karakus2026cubetransfer` |
@@ -37,6 +39,8 @@ Section 10 of the cubic asymptotics manuscript gives the unconditional $O(L^{3/2
 ## Typesetting
 
 The manuscripts with local sources share [squarepacking.sty](squarepacking.sty) for page geometry, typography and theorem styles. Each title block contains only the paper title and the author’s name. The strip-measure preprint is provided as a PDF.
+
+The first diagram in *Smaller squares for Göbel packings* reads the [certified CSV](../verification/external/goebel/data/packing.csv) directly from the repository.
 
 Run the following command from `papers/` with latexmk 4.84 or newer. It keeps working files in `.build/papers/` at the repository root and copies the finished PDFs beside their sources.
 

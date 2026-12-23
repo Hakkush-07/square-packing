@@ -114,7 +114,8 @@ theorem waste_of_inclination_gap :
   unfold L at row
   linarith only [row, mul_le_mul_of_nonneg_left bound hr]
 
-private theorem finite_gap (S : Finset Real.Angle) :
+/-- In a fixed finite list, the nonupright inclinations stay away from zero. -/
+theorem finite_orientation_gap (S : Finset Real.Angle) :
     ∃ b > (0 : ℝ), ∀ q : UnitSquare, orientation q.angle ∈ S →
       q.inclination = 0 ∨ b ≤ q.inclination := by
   classical
@@ -145,7 +146,7 @@ the constant is uniform in the integer part, tile count and positions. -/
 theorem fixed_orientations_linear (S : Finset Real.Angle) {r : ℝ} (hr : 0 < r) (hr' : r < 1) :
     ∃ c > (0 : ℝ), ∀ {k n : ℕ} (P : Packing (Fin n) (k + r) (k + r)),
       (∀ i, orientation (P.tile i).angle ∈ S) → c * (k + r) ≤ P.waste := by
-  obtain ⟨b,hb,gap⟩ := finite_gap S
+  obtain ⟨b,hb,gap⟩ := finite_orientation_gap S
   obtain ⟨C,hC,applyGap⟩ := waste_of_inclination_gap
   refine ⟨r * b / (b + C * r),by positivity,?_⟩
   intro k n P h

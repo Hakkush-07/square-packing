@@ -1,0 +1,224 @@
+# Smaller squares for Göbel packings
+
+[Square packing](square-packing.md) · [Local obstruction](square-packing.md#local-optimality-of-staircase-packings) · [Orientations and tilt](orientations.md) · [Paper](../papers/smaller-squares-for-goebel-packings.pdf) · [Verification](#verification)
+
+Göbel packings use unit squares in two orientations. The pale blue squares are parallel to the walls. Each gold **diamond** is a unit square turned through $45^\circ$. All four examples below use the same scale.
+
+![Six diamonds in a standard strip of 38 tiles, seven in a longer strip of 39, a four-by-four diamond block in a staircase packing of 40, and the same packing extended to 53 tiles.](../docs/assets/goebel-families.svg)
+
+* **Standard strip (38).** Two staircases face each other across a diagonal row of six diamonds. Each staircase has rows of 5, 4, 3, 2 and 1 upright squares. Two more upright squares fill the other corners.
+* **Longer strip (39).** Keep the same two staircases and corner squares, then enlarge the container just enough to fit a seventh diamond in the row.
+* **Four staircases (40).** In a Göbel square, a staircase fills each corner. Here the four staircases surround a $4\times4$ block of diamonds, giving $4(3+2+1)+16=40$ tiles.
+* **Upright extension (53).** Increase the side by one. The green row across the top adds seven squares and the column on the right adds six more. Any of the three families can be extended repeatedly.
+
+Notice that **40 squares fit in a smaller container than the longer strip uses for 39**. The staircase has side $4+2\sqrt2$, while the longer strip has side $2+7/\sqrt2$. Removing any one square from the staircase gives a strictly better packing of 39.
+
+## When can these packings be improved?
+
+**Every Göbel staircase, standard Göbel strip and longer Göbel strip with more than 688 tiles admits a strictly smaller packing.** This includes any number of upright extensions. Above 1,311 tiles an upright grid and a single other tilt suffice for all three families.
+
+| Family | Unrestricted orientations | At most three | At most two |
+| --- | ---: | ---: | ---: |
+| Four staircases | $N>688$ | $N>1309$ | $N>1309$ |
+| Standard strip | $N>586$ | $N>1037$ | $N>1311$ |
+| Longer strip | All counts | $N>582$ | $N>1309$ |
+
+These are sufficient cutoffs. For a longer strip without extensions, three orientations already suffice for $N>202$. For four staircases with at least one extension they suffice for $N>1300$.
+
+An unextended staircase can [resist local compression](square-packing.md#local-optimality-of-staircase-packings) even as the gap between its side and the optimum [tends to half a unit](#the-half-unit-saving).
+
+The tilted bands used for large packings also give [upper bounds for every tile count](#bounds-for-every-tile-count), including counts outside the Göbel families.
+
+## Selected constructions
+
+Each board fills its own frame. The numbers above it give its side. Gold marks diamonds in the original packings.
+
+### 1,309 squares in four rectangles
+
+![Göbel's 25 by 25 diamond block and a smaller packing in which two blocks of 237 and 307 tiles meet two upright grids.](../docs/assets/goebel-1309.svg)
+
+The four-staircase packing with $a=18$ and $b=25$ uses a central block of 625 diamonds. The replacement gives
+
+```math
+s(1309)\le36.651401<19+25/\sqrt2\approx36.67766953.
+```
+
+Here the colours on the right distinguish two blocks and two upright grids. Write $f=0.651401$. The two blocks gain six and seven squares over their respective integer grids.
+
+| Part | Width | Height | Tiles |
+| --- | ---: | ---: | ---: |
+| A, upper left | $21+f$ | $11+f$ | 237 |
+| B, lower right | $12+f$ | $25+f$ | 307 |
+| Lower left grid | 24 | 25 | 600 |
+| Upper right grid | 15 | 11 | 165 |
+
+Both blocks derive from a [972-square layout](../verification/external/goebel/README.md#sources-and-licenses). Extending the sloping band in A by four columns adds 34 squares. Adding 36 upright squares brings the gain to 70, while the corresponding integer grid grows by 69. After adjusting the contacts and reflecting the result, B gains the extra tile that makes the construction work.
+
+The 1,309-square certificate uses 227 distinct orientations, including very small variations in tilt. The one-tilt constructions use a different method. Upright extensions give the full sequence
+
+```math
+s(m^2+13)\le m+0.651401\qquad(m\ge36).
+```
+
+[Paper and diagram](../papers/smaller-squares-for-goebel-packings.pdf#page=2) · [Exact coordinates](../verification/external/goebel/data/packing.csv) · [Lean assembly](../SquarePacking/Finite/Goebel/Composition.lean) · [Block and vertex checks](../verification/external/goebel/unit_squares.py)
+
+### 1,544 squares with one tilt
+
+![A central 28 by 28 block of diamonds replaced by a 29 by 29 upright grid and two bands with the same tilt.](../docs/assets/goebel-1544.svg)
+
+In the remaining figures pale blue marks upright tiles and the other colours distinguish tilts modulo a quarter turn. The side falls from $20+14\sqrt2$ to **39.76389521**. Each band has 25 stacks, with heights 8, 9 and then 11 for the remaining 23. Copying one band by a quarter turn preserves its tile orientation. Thirteen upright columns fill the join. Counting the grid, the two bands and the join gives
+
+```math
+29^2+2(270+17)+129=1544.
+```
+
+The [worked construction](../papers/smaller-squares-for-goebel-packings.pdf#page=3) specifies all 74 rectangles. The [checker](../verification/external/goebel/verify.py) reconstructs them from that recipe. An upright extension would give 1,623 tiles. A separate layout fits **1,624** at the same increased side of 40.76389521.
+
+### 1,102 squares in place of a strip
+
+![A diagonal strip of 44 diamonds and a smaller packing with an upright core and two bands of different heights.](../docs/assets/goebel-1102.svg)
+
+The first standard strip covered by the three-orientation bound has side $33+1/\sqrt2$. The replacement uses a $22\times27$ upright core and has side **33.69959631**.
+
+## Bounds for standard strips
+
+Let $s_j(N)$ denote the minimum side for $N$ squares when at most $j$ orientations are allowed. For the standard strip at side $m+1/\sqrt2$ the count is
+
+```math
+N_m=m^2-m+3+\lfloor(m-2)\sqrt2\rfloor.
+```
+
+| Integer part | Upper bound | Orientations allowed |
+| ---: | --- | ---: |
+| $m\ge33$ | $s_3(N_m)\le m+0.702259$ | 3 |
+| $m\ge37$ | $s_2(N_m)\le m+0.702259$ | 2 |
+| $m\ge52$ | $s_2(N_m)\le m+2/3$ | 2 |
+| $m\ge61$ | $s_2(N_m)\le m+13/20$ | 2 |
+
+At side $m+x$ the **excess** is $N-m^2$. An upright extension adds $2m+1$ tiles and preserves the excess. For standard strips, increasing $m$ by one raises $\lfloor(m-2)\sqrt2\rfloor$ by at least one. The excess $N_m-m^2$ therefore never decreases. At the same side $m+1/\sqrt2$, a strip extended from $k$ has
+
+```math
+N_k+(m^2-k^2)\le N_m\qquad(2\le k\le m).
+```
+
+So a replacement for the strip at $m$ also works for every earlier strip extended to $m$. The three count cutoffs come from $N_{24}=586$, $N_{32}=1037$ and $N_{36}=1311$.
+
+For $m\ge100$ the proof averages over a translation of tilted stacks in the two bands around an upright grid. The stacks shorten near the ends. For the last row it suffices to make the mean count strictly greater than $N_m-1$, since every actual count is an integer.
+
+[Extension inequality](../SquarePacking/Finite/Goebel/Families.lean#L200) · [Bound from 100 onward](../SquarePacking/Finite/Goebel/Comparison.lean#L52) · [All four bounds](../SquarePacking/Finite/Goebel/Strips.lean#L42) · [Count cutoffs](../SquarePacking/Finite/Goebel/Strips.lean#L93)
+
+## Bounds for every tile count
+
+How close can we get to the area bound $\sqrt N$ if we start with just the number of tiles? For every integer $N\ge1$ the two-band construction gives
+
+```math
+s(N)\le s_2(N)\le \sqrt N+\frac{3}{(2\sqrt N)^{1/3}}.
+```
+
+**One freely chosen tilt and the upright direction suffice.** Set $X=\sqrt N$, $t=(2X)^{1/3}$ and $L=X+3/t$. Use the next integer grid if it fits. Otherwise take stacks of at most $q=\lceil t^2/2\rceil$ squares around an upright grid of side $a=\lfloor X\rfloor+1-q$. Choose the tilt so that its cosine $c$ and sine $s$ satisfy $qc+s=L-a$. Averaging the two band counts and adding the grid gives
+
+```math
+M=(L-s)^2-q(2+sc-2s^2)>N.
+```
+
+Some pair of shifts therefore fits all $N$ tiles. Taller stacks allow a smaller tilt but lose more squares at the ends of each band. The choice of $q$ balances these costs.
+
+* **A strict half-unit bound.** For $N\ge10000$, $s_2(N)<\sqrt N+1/2$. Taking 15 levels gives this earlier threshold. The variable-height error first falls below $1/2$ at $N=11665$.
+* **Adding tiles to a grid.** For $k\ge1$ and $j\ge0$, the inequality $\sqrt{k^2+j}\le k+j/(2k)$ gives $s_2(k^2+j)\le k+j/(2k)+3/(2k)^{1/3}$. For instance, 1,000,001 tiles fit at side less than $1000.239$.
+* **Three orientations.** For every $N\ge1$, $s_3(N)\le\sqrt N+1000/N^{1/5}$. The [three-orientation waste bound](../SquarePacking/WastedSpace/Orientations.lean#L125) gives this for $\sqrt N\ge2000^5$. The two-band bound covers smaller counts. The error decays faster, with a much larger constant.
+
+**Both powers are sharp.** At $N=k^2+1$ the gaps above $\sqrt N$ have order $N^{-1/6}$ with two orientations and $N^{-1/5}$ even with unrestricted rotations. This follows from the [cost of the first extra tile](orientations.md#upper-bounds-for-every-tile-count). At $N=k^2$ both gaps are zero.
+
+[Theorem 4 and Corollary 5](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean construction](../SquarePacking/Finite/Goebel/Variable.lean#L69) · [Lean side bounds](../SquarePacking/Finite/Goebel/Upper.lean) · [Sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
+
+## The half-unit saving
+
+For **unextended four-staircase packings**, the difference between the original side $L$ and the minimum side $s(N)$ tends to **exactly $1/2$** as $L$ grows. To see why, write $t=a-b/\sqrt2$. The staircase formulas give
+
+```math
+L=a+1+b/\sqrt2,\qquad N=2a(a+1)+b^2,\qquad L^2-N=L-t(t+1).
+```
+
+Since $|t|<1$, the waste lies between $L-2$ and $L+1/4$. The upper end gives $L-s(N)\le1/2+1/L$ by the area bound. The lower end suffices for the estimate below, even when the smaller grid already accommodates all $N$ tiles.
+
+**All three families, including extensions.** Suppose $N>\lfloor L\rfloor^2$. The [count formulas](../SquarePacking/Finite/Goebel/Families.lean#L155) give $L^2-N>L-3/4$. For $L\ge2000^5+1$ this yields
+
+```math
+L-s(N)\ge \frac12-1000L^{-2/5}.
+```
+
+Indeed, at $T=L-1/2+1000L^{-2/5}$ the [three-orientation construction](orientations.md#the-cost-of-limiting-orientations) fits at least
+
+```math
+T^2-1800T^{3/5}\ge L^2-L+200L^{3/5}\ge N
+```
+
+squares whenever $L^2-N\ge L-2$. This estimate measures the saving at large sides. The cutoff of 688 uses the separate finite comparisons and tilted bands above.
+
+[Proof in Section 5](../papers/smaller-squares-for-goebel-packings.pdf#page=5) · [Lean bound](../SquarePacking/Finite/Goebel/Savings.lean#L66) · [Lean limit](../SquarePacking/Finite/Goebel/Savings.lean#L101) · [Any fixed finite list of angles](orientations.md#a-fixed-set-of-angles)
+
+## Which counts remain?
+
+For integer parts below 100 the [finite check](../verification/external/goebel/README.md#coverage) considers 16,254 choices of family, base and extension. The upright grid beats 6,159 and the other certificates beat 10,045. The remaining 50 choices give **39 distinct counts**. These are the limits of this comparison. Optimality at those counts is a separate question.
+
+| Source | Counts left by the unrestricted comparison |
+| --- | --- |
+| Four staircases | 5, 40, 65, 89, 124, 148, 233, 265, **688** |
+| Standard strips | 5, 10, 27, 38, 52, 67, 104, 125, 149, 174, 201, 231, 296, 331, 369, 408, 493, 586 |
+| Longer strips | None |
+| Additional counts from upright extensions | 82, 101, 122, 145, 170, 173, 197, 200, 226, 257, 290, 325, 362 |
+
+Deleting squares from a beaten packing preserves its strict improvement at the stated side. For every remaining case the checker tests all smaller positive excesses. Deletions add no further counts.
+
+The two largest former staircase exceptions both had a $25\times25$ block of diamonds. For 1,237, four upright extensions of the [973-square certificate](../verification/external/goebel/data/units.json) give $s(1237)\le35.666638353929<18+25/\sqrt2$. For 1,309 the four rectangles above give a direct improvement. The largest remaining staircase has $a=13$, $b=18$ and side $14+9\sqrt2$.
+
+## Individual upper bounds
+
+The column “Side certified here” gives exact rational upper bounds for $s(N)$. The orientation count describes each of these packings. For instance, 1,384 tiles fit with three orientations at 37.69647602 and with two at 37.70225900.
+
+At 861 tiles the three-orientation packing improves on the Göbel staircase. [SquareMath](https://squaremath.org/cases/861.html) credits Sergio Fernández Rubio (GeiserX) with a smaller verified packing of side 29.79613087702605.
+
+| Tiles | Comparison | Family side, rounded | Other listed value | Side certified here | Orientations |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 861 | Staircase | 29.84924240 | 29.79613087702605 | 29.83608424 | 3 |
+| 1,102 | Strip | 33.70710678 | — | 33.69959631 | 3 |
+| 1,170 | Strip | 34.70710678 | — | 34.70086004 | 3 |
+| 1,239 | Strip | 35.70710678 | — | 35.70086004 | 3 |
+| 1,309 | Staircase | 36.67766953 | — | 36.651401 | 227 |
+| 1,311 | Strip | 36.70710678 | — | 36.70225805 | 3 |
+| 1,384 | Strip | 37.70710678 | — | 37.69647602 | 3 |
+| 1,453 | Main list | — | 38.62799971540531 | 38.62577853 | 3 |
+| 1,459 | Strip | 38.70710678 | — | 38.68692374 | 2 |
+| 1,537 | Strip | 39.70710678 | — | 39.68920999 | 2 |
+| 1,544 | Staircase | 39.79898987 | — | 39.76389521 | 2 |
+| 1,616 | Strip | 40.70710678 | — | 40.68777000 | 3 |
+| 1,624 | Staircase | 40.79898987 | — | 40.76389521 | 2 |
+| 1,698 | Strip | 41.70710678 | — | 41.69318004 | 2 |
+| 1,781 | Strip | 42.70710678 | — | 42.68604028 | 3 |
+| 1,866 | Strip | 43.70710678 | — | 43.67684835 | 3 |
+| 1,867 | Longer strip | 43.71930009 | — | 43.68626129 | 3 |
+| 1,954 | Strip | 44.70710678 | — | 44.68070006 | 2 |
+| 2,043 | Strip | 45.70710678 | 45.69642783940993 | 45.67394671 | 3 |
+| 2,135 | Strip | 46.70710678 | 46.69429881401871 | 46.68200206 | 3 |
+| 2,938 | Strip | 54.70710678 | — | 54.65877406 | 2 |
+| 4,009 | Staircase | 63.81980515 | &lt;63.78564927 | 63.73301104 | 3 |
+| 9,465 | Staircase | 97.79036790 | &lt;97.70584 | 97.66269050 | 2 |
+
+The remaining comparison values come from David Ellsworth’s [Göbel squares](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_squares.html), [Göbel strips](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_strips.html) and [main catalogue](https://kingbird.myphotos.cc/packing/squares_in_squares.html), as consulted on 23 December 2026. The family comparisons use the exact formulas. The main catalogue gives the separate comparison for 1,453 and credits David Ellsworth and Grigoriy Dyachkov for the other value at 2,043. The strip catalogue credits Ellsworth for 2,135.
+
+An entry marked “&lt;” gives a published upper bound. A smaller certificate improves that stated bound while the exact side of the earlier layout may be smaller still. These comparisons make no claim of priority or optimality. In particular, the 1,765-tile certificate used in the cutoff proof adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). Its side 42.488224 exceeds their listed 42.48797851186022.
+
+## Verification
+
+For **$L\ge100$**, Lean constructs a [strictly smaller packing](../SquarePacking/Finite/Goebel/Comparison.lean#L24) for all three families and their extensions. This proof uses no finite certificates. For smaller sides, the [combined cutoff theorem](../SquarePacking/Finite/Goebel/Cutoffs.lean#L116) takes the [finite comparisons](../verification/external/goebel/README.md#coverage) as explicit inputs. Together they give the common cutoffs of 688, 1,309 and 1,311 tiles.
+
+* The [exact checker](../verification/external/goebel/README.md) verifies containment, disjointness, orientation counts, all 23 table rows and the finite cutoff comparisons below integer part 100.
+* For standard strips, the checker supplies [packings at integer parts 25 through 99](../SquarePacking/Finite/Goebel/Strips.lean#L26). Lean proves the quantitative bounds and all three cutoffs for every upright extension.
+* Given the two externally checked blocks, [Lean](../SquarePacking/Finite/Goebel/Composition.lean) proves the 1,309-square packing, strict comparison and all its upright extensions.
+* [Lean](../SquarePacking/Finite/Goebel/Bands.lean) proves the stack interval criterion, solves the height equation and checks the mean excess formula and large-size inequalities. The [averaging lemma](../SquarePacking/Finite/Goebel/Average.lean) gives one common shift for all stack heights in each band. The [assembly proof](../SquarePacking/Finite/Goebel/Assembly.lean) places the squares, verifies disjoint interiors and fits the two bands around the grid.
+* The [bounds for every tile count](../SquarePacking/Finite/Goebel/Upper.lean) are proved entirely in Lean, including the [choice of stack height](../SquarePacking/Finite/Goebel/Variable.lean) and the conversion from a waste estimate to a packing of the requested count.
+* Lean proves the [excess and waste bounds](../SquarePacking/Finite/Goebel/Families.lean) and the [half-unit saving](../SquarePacking/Finite/Goebel/Savings.lean) directly from the family formulas. These proofs use no finite packing certificates.
+
+[Proof in Sections 3 and 4](../papers/smaller-squares-for-goebel-packings.pdf#page=4) · [LaTeX](../papers/smaller-squares-for-goebel-packings.tex) · [Run the checks](../docs/verification.md#smaller-göbel-packings)
+
+The [upright-and-diamond obstruction](orientations.md#upright-squares-and-diamonds) considers arbitrary arrangements using those two prescribed angles. It has a separate proof and a much larger explicit cutoff.

@@ -6,7 +6,7 @@ A square of integer side $k$ holds exactly $k^2$ unit squares. How much area mus
 
 Tiles may rotate and translate independently. Their interiors must be disjoint, and their boundaries may touch. Write $P(x)$ for the maximum number of tiles in a square of side $x$, $W(a,b)$ for the least uncovered area in an $a\times b$ rectangle, $W(x)=W(x,x)=x^2-P(x)$, and $s(n)$ for the least square side that holds $n$ tiles. Let $c^\ast(k)$ be the largest number of deletions that still force side $k$. Then $D(k)=c^\ast(k)+1$ is the first count that permits a smaller square.
 
-For the corresponding questions with a limited number of angles, see [orientations and tilt](orientations.md). That page also gives [the exact criterion for two orientations at large counts](orientations.md#noninteger-optima) and [inclination counts for unrestricted packings](orientations.md#how-many-tiles-must-turn).
+Write $s_j(n)$ for the minimum side with at most $j$ orientations. For more on these restrictions, see [orientations and tilt](orientations.md). That page also gives [the exact criterion for two orientations at large counts](orientations.md#noninteger-optima) and [inclination counts for unrestricted packings](orientations.md#how-many-tiles-must-turn).
 
 ## Theorems
 
@@ -22,6 +22,7 @@ Write $\lVert x\rVert$ for distance to the nearest integer and $A=\max(a\lVert b
 | Narrowing one side | If $N$ unit squares fit in width strictly below $a$ at height $b$, then $ab-N\gtrsim b^{3/8}$ for positive integers $a,b$. |
 | A shortfall of at most half a unit | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for large integers $k$ and $0<\delta\le1/2$. |
 | [Adding tiles to the grid](#adding-squares-to-a-grid) | $s(k^2+1)-k\asymp k^{-2/5}$. For $1\le m\le k$ the sharp order is $k^{-2/5}+m/k$. |
+| [Upper bounds for every tile count](goebel-packings.md#bounds-for-every-tile-count) | For $n\ge1$, $s(n)-\sqrt n\le\min(3/(2\sqrt n)^{1/3},1000/n^{1/5})$. The gap is strictly below $1/2$ for $n\ge10000$. |
 
 Bui and McClenagan proved the general upper bound on square waste. The [three-orientation construction](orientations.md#verification) gives a Lean proof of this bound and the matching upper bound for extra tiles. The deletion upper bound uses Ryu’s staircase. [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484) · [Ryu](https://doi.org/10.5281/zenodo.23278927) · [Further estimates near an integer](#approaching-an-integer-from-below)
 
@@ -35,6 +36,7 @@ Bui and McClenagan proved the general upper bound on square waste. The [three-or
 | [Beating the grid](#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
 | [Strict side bounds](#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $W(9.9)\ge6.01$. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
+| [Smaller packings](#global-improvements-of-göbel-packings) | Every Göbel staircase, standard strip and longer strip admits a strict improvement above 688 tiles, including extensions. Two orientations suffice above 1,311. |
 | [Six deletions](#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge9$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
 | [Seven deletions](#seven-deletions-from-a-square-grid) | $s(k^2-7)=k$ for $11\le k\le14$. Strict lower bounds for $7\le k\le10$ include $s(93)>9.975$. |
 | [One deletion](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for every integer $k\ge2$. |
@@ -228,6 +230,18 @@ The 65-square arrangement still allows a row to slide. This result concerns a ne
 
 [Paper and diagram](../papers/thirteen-squares-that-prevent-compression.pdf) · [LaTeX source](../papers/thirteen-squares-that-prevent-compression.tex) · [Lean proof](../SquarePacking/Finite/Goebel.lean#L163)
 
+## Global improvements of Göbel packings
+
+**Every Göbel staircase, standard strip and longer strip with more than 688 tiles admits a strictly smaller packing**, including after any number of upright extensions. For 1,309 tiles the four staircases resist small perturbations, yet a different arrangement reduces the side from $19+25/\sqrt2$ to **36.651401**.
+
+![The four-staircase Göbel packing of 1,309 squares and a smaller packing built from two blocks and two upright grids.](../docs/assets/goebel-1309.svg)
+
+The two coloured blocks on the right gain six and seven tiles over their integer grids. The resulting bound extends to $s(m^2+13)\le m+0.651401$ for every integer $m\ge36$. For unextended four-staircase packings the [saving in side length](goebel-packings.md#the-half-unit-saving) tends to $1/2$ as the side grows.
+
+The [Göbel results page](goebel-packings.md) includes [23 comparisons](goebel-packings.md#individual-upper-bounds), the [one-tilt packing of 1,544 squares](goebel-packings.md#1544-squares-with-one-tilt) and the [39 counts left by the test](goebel-packings.md#which-counts-remain).
+
+[Paper](../papers/smaller-squares-for-goebel-packings.pdf) · [LaTeX](../papers/smaller-squares-for-goebel-packings.tex) · [Verification status](goebel-packings.md#verification)
+
 ## Approaching an integer from below
 
 The cost $W(k-\delta)$ uses the area of the **smaller** square. Even a shortfall that tends to zero leaves a uniform lower bound of order $k^{3/8}$. How large must the shortfall become before it changes this order?
@@ -262,6 +276,8 @@ s(k^2+m)-k\asymp k^{-2/5}+m/k.
 
 Lean proves both bounds with constants independent of $k,m$. The lower bound allows arbitrary rotations. The [upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) follows from a construction using only three orientations. [Manuscript](../papers/one-more-square-above-a-grid.pdf) · [Proof guide](../docs/wasted-space.md#adding-squares-to-a-grid) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
 
+The [two tilted bands](goebel-packings.md#bounds-for-every-tile-count) give an explicit estimate with $k\ge1$ and **any** $m\ge0$. Upright squares and one tilt suffice at side $k+m/(2k)+3/(2k)^{1/3}$. With one extra tile, the lower bounds above and their [two-orientation counterpart](orientations.md#adding-tiles-to-a-grid) show that the uniform bounds for $s(n)-\sqrt n$ and $s_2(n)-\sqrt n$ have [sharp exponents](../SquarePacking/Finite/Goebel/Sharp.lean#L52).
+
 The earlier working arguments give the following estimates for $0<\delta\le1/2$.
 
 | Question | Proposed estimate | Argument |
@@ -292,6 +308,8 @@ For the extra $1/(84L)$ gain, Lean constructs the fine measure from `field16.txt
 The [continuous checks](../verification/external/square-packing/reduction.py) cover the angular bins, integer periods and the small-tilt estimates for the wall. The grid comparison also needs the cited bounds. [Checker](../verification/external/square-packing/README.md) · [Paper](../papers/how-little-can-half-a-unit-cost.pdf) · [Cited bounds](../SquarePacking/Finite/Endpoints.lean)
 
 The [local Göbel bound](../SquarePacking/Finite/Goebel.lean) and [rigidity at equality](../SquarePacking/Finite/Goebel/Rigidity.lean) use only the hypotheses on the selected tiles. Lean also proves the [counts and continuity](../SquarePacking/Finite/Goebel/Motion.lean). [Exact coordinate checks](../verification/external/planar/README.md#göbel-packings) verify the full construction, the selected rows and columns, the sliding row and the eight-square motion.
+
+For the [global improvements](goebel-packings.md#verification), the [finite checker](../verification/external/goebel/README.md) verifies rational layouts and comparisons below side 100. Lean proves the [1,309-square assembly from two blocks](../SquarePacking/Finite/Goebel/Composition.lean) and derives the [common cutoffs](../SquarePacking/Finite/Goebel/Cutoffs.lean#L116) and [standard-strip cutoffs](../SquarePacking/Finite/Goebel/Strips.lean#L93) from the finite inputs. The [strict improvement from side 100](../SquarePacking/Finite/Goebel/Comparison.lean), [half-unit limit](../SquarePacking/Finite/Goebel/Savings.lean) and [bounds for every tile count](../SquarePacking/Finite/Goebel/Upper.lean) are proved entirely in Lean.
 
 | Formal result | Lean declarations and proofs |
 | --- | --- |

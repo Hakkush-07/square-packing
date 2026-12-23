@@ -1,0 +1,645 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 684" width="1200" height="684" role="img" aria-labelledby="title description">
+<title id="title">Two packings of 1309 unit squares</title>
+<desc id="description">Göbel square on the left and a smaller square of side 36.651401 on the right. Colours on the right distinguish the two blocks and grids. Each board fills its own frame.</desc>
+<rect width="1200" height="684" rx="12" fill="#fff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#20334b">
+<path d="M600 32V652" stroke="#d5e0e5" stroke-width="2"/>
+<g transform="translate(34 0)">
+<text y="49" font-size="26" font-weight="bold">Göbel square</text>
+<text x="532" y="49" text-anchor="end" font-size="26" fill="#20334b">≈ 36.67766953</text>
+<g transform="translate(0 74) scale(14.504738355029229)" stroke="#20334b" stroke-width=".042">
+<g transform="matrix(0.70710678119 0.70710678119 -0.70710678119 0.70710678119 18.338834765 0.66116523517)"><rect width="25" height="25" fill="#f0b75f"/><path d="M1 0v25M2 0v25M3 0v25M4 0v25M5 0v25M6 0v25M7 0v25M8 0v25M9 0v25M10 0v25M11 0v25M12 0v25M13 0v25M14 0v25M15 0v25M16 0v25M17 0v25M18 0v25M19 0v25M20 0v25M21 0v25M22 0v25M23 0v25M24 0v25M0 1h25M0 2h25M0 3h25M0 4h25M0 5h25M0 6h25M0 7h25M0 8h25M0 9h25M0 10h25M0 11h25M0 12h25M0 13h25M0 14h25M0 15h25M0 16h25M0 17h25M0 18h25M0 19h25M0 20h25M0 21h25M0 22h25M0 23h25M0 24h25" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 0)"><rect width="18" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1M17 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 35.67766953)"><rect width="18" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1M17 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 18.67766953 0)"><rect width="18" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1M17 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 18.67766953 35.67766953)"><rect width="18" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1M17 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 1)"><rect width="17" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 34.67766953)"><rect width="17" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 19.67766953 1)"><rect width="17" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 19.67766953 34.67766953)"><rect width="17" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1M16 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 2)"><rect width="16" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 33.67766953)"><rect width="16" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 20.67766953 2)"><rect width="16" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 20.67766953 33.67766953)"><rect width="16" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1M15 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 3)"><rect width="15" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 32.67766953)"><rect width="15" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 21.67766953 3)"><rect width="15" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 21.67766953 32.67766953)"><rect width="15" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1M14 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 4)"><rect width="14" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 31.67766953)"><rect width="14" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 22.67766953 4)"><rect width="14" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 22.67766953 31.67766953)"><rect width="14" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1M13 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 5)"><rect width="13" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 30.67766953)"><rect width="13" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 23.67766953 5)"><rect width="13" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 23.67766953 30.67766953)"><rect width="13" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1M12 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 6)"><rect width="12" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 29.67766953)"><rect width="12" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 24.67766953 6)"><rect width="12" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 24.67766953 29.67766953)"><rect width="12" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1M11 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 7)"><rect width="11" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 28.67766953)"><rect width="11" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 25.67766953 7)"><rect width="11" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 25.67766953 28.67766953)"><rect width="11" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1M10 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 8)"><rect width="10" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 27.67766953)"><rect width="10" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 26.67766953 8)"><rect width="10" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 26.67766953 27.67766953)"><rect width="10" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1M9 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 9)"><rect width="9" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 26.67766953)"><rect width="9" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 27.67766953 9)"><rect width="9" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 27.67766953 26.67766953)"><rect width="9" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1M8 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 10)"><rect width="8" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 25.67766953)"><rect width="8" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 28.67766953 10)"><rect width="8" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 28.67766953 25.67766953)"><rect width="8" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1M7 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 11)"><rect width="7" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 24.67766953)"><rect width="7" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 29.67766953 11)"><rect width="7" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 29.67766953 24.67766953)"><rect width="7" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1M6 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 12)"><rect width="6" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 23.67766953)"><rect width="6" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 30.67766953 12)"><rect width="6" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 30.67766953 23.67766953)"><rect width="6" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1M5 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 13)"><rect width="5" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 22.67766953)"><rect width="5" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 31.67766953 13)"><rect width="5" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 31.67766953 22.67766953)"><rect width="5" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1M4 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 14)"><rect width="4" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 21.67766953)"><rect width="4" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 32.67766953 14)"><rect width="4" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 32.67766953 21.67766953)"><rect width="4" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1M3 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 15)"><rect width="3" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 20.67766953)"><rect width="3" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 33.67766953 15)"><rect width="3" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 33.67766953 20.67766953)"><rect width="3" height="1" fill="#dbe7ef"/><path d="M1 0v1M2 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 16)"><rect width="2" height="1" fill="#dbe7ef"/><path d="M1 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 19.67766953)"><rect width="2" height="1" fill="#dbe7ef"/><path d="M1 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 34.67766953 16)"><rect width="2" height="1" fill="#dbe7ef"/><path d="M1 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 34.67766953 19.67766953)"><rect width="2" height="1" fill="#dbe7ef"/><path d="M1 0v1" fill="none"/></g>
+<g transform="matrix(1 0 0 1 0 17)"><rect width="1" height="1" fill="#dbe7ef"/></g>
+<g transform="matrix(1 0 0 1 0 18.67766953)"><rect width="1" height="1" fill="#dbe7ef"/></g>
+<g transform="matrix(1 0 0 1 35.67766953 17)"><rect width="1" height="1" fill="#dbe7ef"/></g>
+<g transform="matrix(1 0 0 1 35.67766953 18.67766953)"><rect width="1" height="1" fill="#dbe7ef"/></g>
+<rect width="36.6776695296637" height="36.6776695296637" fill="none" stroke-width="0.13788597567542746"/></g>
+<rect x="0" y="632" width="18" height="18" rx="3" fill="#f0b75f" stroke="#20334b"/><text x="26" y="649" font-size="19">625 × 45°</text>
+<rect x="255" y="632" width="18" height="18" rx="3" fill="#dbe7ef" stroke="#20334b"/><text x="281" y="649" font-size="19">684 × 0°</text>
+</g>
+<g transform="translate(634 0)">
+<text y="49" font-size="26" font-weight="bold">1309 squares</text>
+<text x="532" y="49" text-anchor="end" font-size="26" fill="#006657">36.651401</text>
+<g transform="translate(0 74) scale(14.515134087234483)" stroke="#20334b" stroke-width=".042">
+<g transform="translate(0 36.651401) scale(1 -1)">
+<g transform="matrix(1 0 -0 1 20.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 18.651400926 25.008818894)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 17.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 18.651400926 26.009147748)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 20.651400926 28)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.651400926 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 16.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 29)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 17.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 18.651400926 27.009383545)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 19.651400926 28)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 16.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 15.651400926 25.000793243)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 17.651400926 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 18.588914926 28)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 19.300322083 28.833408094)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 30.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 20.000245401 29.691017439)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 14.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 15.651400926 26.00107123)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.932753183 0.36051560244 -0.36051560244 0.932753183 16.718647743 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90288994292 0.42987178435 -0.42987178435 0.90288994292 17.471352127 27.914277594)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.646161395 31.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 18.11758732 28.883219499)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 14.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 13.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 18.828994476 29.716627593)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 19.71340379 30.661778168)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.648177881 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 32.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90805496647 0.41885102109 -0.41885102109 0.90805496647 16.333519298 27.92140022)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90288994292 0.42987178435 -0.42987178435 0.90288994292 17.030483834 28.811932027)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 13.651400926 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 12.651400926 25.006156788)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9034475205 0.42869870271 -0.42869870271 0.9034475205 17.676711826 29.780888959)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90688094853 0.42138693049 -0.42138693049 0.90688094853 18.384656079 30.621594838)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90898274063 0.41683375251 -0.41683375251 0.90898274063 19.085960448 31.48541002)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.525909314 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.651400926 32.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.636934287 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.215956963 27.902059591)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 11.651400926 25.00024828)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90805496647 0.41885102109 -0.41885102109 0.90805496647 15.901363664 28.823318277)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90968147654 0.41530664723 -0.41530664723 0.90968147654 16.586328919 29.725820309)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.93105343601 0.36488285695 -0.36488285695 0.93105343601 12.72034749 26.006817928)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91080318383 0.41284084139 -0.41284084139 0.91080318383 17.240753491 30.700237869)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.452910793 26.934012083)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.651400926 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 19.634166626 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91112742649 0.4121247538 -0.4121247538 0.91112742649 17.959062669 31.537756056)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90922381774 0.41630763776 -0.41630763776 0.90922381774 18.675792011 32.410747651)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.109884011 27.909367768)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 10.651400926 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.79993166 28.811427359)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.478601892 29.738700392)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9228999928 0.38503974247 -0.38503974247 0.9228999928 11.649221143 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 16.169215894 30.639504891)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.354308073 26.937349473)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.651400926 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 16.827220479 31.612574968)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.041603285 27.845508728)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 9.6514009261 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149561945 0.41130978074 -0.41130978074 0.91149561945 17.546740164 32.449775367)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90922381582 0.41630764194 -0.41630764194 0.90922381582 18.260207911 33.325344468)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.698576503 28.820864413)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 20.381279374 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.388624152 29.722924004)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91770534137 0.39726176059 -0.39726176059 0.91770534137 10.558490731 26.017461237)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.067294384 30.650197037)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 18.651400926 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.263807673 26.92273135)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.757908386 31.551001536)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.943000565 27.848846118)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 16.415912971 32.524071613)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.630295744 28.757005446)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.95912683614 0.28297652235 -0.28297652235 0.95912683614 8.69227409 25.002650414)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 19.381243755 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91197843219 0.41023814939 -0.41023814939 0.91197843219 17.134779141 33.362266614)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91551596047 0.40228165024 -0.40228165024 0.91551596047 9.5043603005 25.935389717)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.287268994 29.732361058)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 17.651400926 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.977316643 30.634420649)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.161121491 26.935118079)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.655986876 31.561693681)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.852500164 27.834227995)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 15.346600878 32.462498181)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 18.381206128 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.531693056 28.760342763)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.94253033526 0.33412058768 -0.33412058768 0.94253033526 7.6519482668 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91252659655 0.40901737198 -0.40901737198 0.91252659655 16.003572637 33.437857097)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.218988235 29.668502091)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91362081171 0.40656735287 -0.40656735287 0.91362081171 8.4019365978 25.95850157)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.95889930046 0.28374659746 -0.28374659746 0.95889930046 16.692332691 34.454494879)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.1020341597 26.850885601)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.875961486 30.643857702)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.566009135 31.545917294)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.7498139829 27.846614724)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 17.381136374 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 14.244679367 32.473190326)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.441192656 28.74572464)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.93053236266 0.3662096695 -0.3662096695 0.93053236266 6.5915970693 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.9131636207 0.40759318178 -0.40759318178 0.9131636207 14.933618839 33.377705744)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.120385548 29.671839408)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91270830974 0.40861172442 -0.40861172442 0.91270830974 7.3150533665 25.941288299)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91252659655 0.40901737198 -0.40901737198 0.91252659655 15.678453807 34.387989131)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.807680727 30.579998735)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.9953569483 26.872116833)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.6907266513 27.762382246)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.464653977 31.555354347)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.99993243247 0.011624564018 -0.011624564018 0.99993243247 16.213203339 35.639843848)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 13.154701627 32.457413939)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.3385064745 28.758111369)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91603803273 0.40109141426 -0.40109141426 0.91603803273 5.5177100888 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91458695389 0.40438929732 -0.40438929732 0.91458695389 13.830255384 33.391593375)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.029885147 29.657221285)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91217833242 0.4097934722 -0.4097934722 0.91217833242 6.2244232476 25.93009922)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.92869001088 0.37085693157 -0.37085693157 0.92869001088 14.571221385 34.351853984)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.70907804 30.583336052)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.9064376609 26.853994812)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 11.396373219 31.49149538)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.5840494399 27.783613478)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 15.052268897 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.2794191429 28.673878891)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 12.053346469 32.466850992)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91475502239 0.40400897146 -0.40400897146 0.91475502239 4.4221374473 25.006183934)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91691185657 0.39908977347 -0.39908977347 0.91691185657 12.737897511 33.381091589)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.9271989661 29.669608014)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91187695825 0.41046365613 -0.41046365613 0.91187695825 5.1315304165 25.922567207)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.92869001088 0.37085693157 -0.37085693157 0.92869001088 13.487247022 34.369855973)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.6185776391 30.56871793)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.8146285189 26.842276986)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.297770531 31.494832697)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 14.052268897 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.4951301526 27.765491457)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 10.98506571 32.402992025)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.1727419315 28.695110123)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 3 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.8681116345 29.585375536)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91919769932 0.39379638085 -0.39379638085 0.91919769932 11.636919343 33.396964686)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91170310214 0.4108496727 -0.4108496727 0.91170310214 4.0322737196 25.928382442)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91691185657 0.39908977347 -0.39908977347 0.91691185657 12.424724994 34.335399296)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.5158914578 30.581104658)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 4.72106637 26.834443989)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 13 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.2072701307 31.480214574)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.4033210105 27.75377363)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 9.8864630229 32.406329342)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 2 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.0838226442 28.676988102)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.92559125925 0.3785245313 -0.3785245313 0.92559125925 10.558958989 33.347285136)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.7614344231 29.606606767)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.4568041261 30.49687218)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91140906978 0.41150152798 -0.41150152798 0.91140906978 2.9031519779 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149882305 0.41130268121 -0.41130268121 0.91149882305 3.6213704793 26.840061373)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 12 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 11.025635221 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.1045839494 31.492601303)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 4.3097588616 27.745940634)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 8.7959626223 32.391711219)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 4.9920135021 28.665270275)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.92559125925 0.3785245313 -0.3785245313 0.92559125925 9.4748954575 33.356266666)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.6725151358 29.588484747)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.3501269147 30.518103412)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 1.310594679 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 11 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 10.025635221 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.0454966177 31.408368825)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91140906978 0.41150152798 -0.41150152798 0.91140906978 2.4116875824 26.875305806)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91123166098 0.41189423403 -0.41189423403 0.91123166098 3.2101166124 27.751582222)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 7.693276441 32.404097948)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91091679517 0.41259010201 -0.41259010201 0.91091679517 3.8984522561 28.657437686)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.92559125925 0.3785245313 -0.3785245313 0.92559125925 8.3981779966 33.347285136)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91018358631 0.41420506904 -0.41420506904 0.91018358631 4.5807106058 29.576769001)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 10 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.2595883714 30.499250712)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 9.0000000001 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.9372001504 31.428869377)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 6.6325698533 32.31913479)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91043229785 0.41365810886 -0.41365810886 0.91043229785 2.0804428943 27.822950868)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90972405036 0.41521338152 -0.41521338152 0.90972405036 2.7982258961 28.662815474)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90831633476 0.41828391795 -0.41828391795 0.90831633476 3.4858698869 29.568357984)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 9.0000000001 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.99994326029 0.010652520808 -0.010652520808 0.99994326029 7.0263302566 33.640805145)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 8.0000000001 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90456294607 0.426340095 -0.426340095 0.90456294607 4.1679041999 30.487589089)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 4.8400553907 31.407035661)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.91149664483 0.41130750839 -0.41130750839 0.91149664483 5.5176671696 32.336654326)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.89873719331 0.43848769351 -0.43848769351 0.89873719331 1.6670849937 28.733519567)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.89873719331 0.43848769351 -0.43848769351 0.89873719331 2.372829268 29.567571188)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 8.0000000001 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 7.0000000001 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.99994326029 0.010652520808 -0.010652520808 0.99994326029 6.0262735137 33.640805145)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90653702259 0.42212631601 -0.42212631601 0.90653702259 3.0467011631 30.46694937)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90173662188 0.43228586 -0.43228586 0.90173662188 3.7277114973 31.385511198)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.93780734543 0.34715613614 -0.34715613614 0.93780734543 4.3664339799 32.366437445)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 4e-15 -4e-15 1 5.0000000001 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 7.0000000001 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 6.0000000001 34.651271098)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.87103170371 0.49122680213 -0.49122680213 0.87103170371 1.2125092052 29.623183722)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.87103170371 0.49122680213 -0.49122680213 0.87103170371 1.8969705617 30.445232635)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.90653702259 0.42212631601 -0.42212631601 0.90653702259 2.5429673086 31.33548608)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(0.99815384265 0.060736368125 -0.060736368125 0.99815384265 3.0607363682 32.592510715)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 6.0000000001 35.65129499)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 5.0000000001 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 4 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 31.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 5.0000000001 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 3 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 2 32.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 4 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 32.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 4 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 2 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 3 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 3 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 2 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 2 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 0.30346459484 26)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 0.51468377133 28)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 25)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 2e-15 27)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 2e-15 29)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 30.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 31.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 32.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 33.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 34.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 1e-15 35.651400926)"><rect width="1" height="1" fill="#56bda9"/></g>
+<g transform="matrix(1 0 -0 1 25.000014 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 26.000028 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 25.000014 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 8.19e-12 -8.19e-12 1 25.008833017 22.643660897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 27.000042 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 26.000028 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 25.000014001 21.643646897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 7.2e-14 -7.2e-14 1 26.009175876 22.643660897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 28.000056001 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 27.000042 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -1.30908e-10 1.30908e-10 1 25.000014001 20.643632897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 29.000070001 24.64368765)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 7e-14 -7e-14 1 26.000028001 21.643646897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 27.009425676 22.643660897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 28.000056001 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 7e-14 -7e-14 1 26.000028001 20.643632897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -1.48164e-10 1.48164e-10 1 25.000807254 19.643618897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 27.000042001 21.643646897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9044537606 -0.4265716762 0.4265716762 0.9044537606 28.000060161 22.571724287)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90501110418 -0.42538794213 0.42538794213 0.90501110418 28.831751072 23.285568504)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 30.64343565 24.643687654)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90323400075 -0.42914838913 0.42914838913 0.90323400075 29.689416937 23.989814203)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -7.4074e-11 7.4074e-11 1 25.000014 18.643604897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 7e-14 -7e-14 1 26.001099245 19.643618897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91982754055 -0.39232294816 0.39232294816 0.91982754055 27.000044185 20.723803171)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90445359354 -0.42657203041 0.42657203041 0.90445359354 27.917173656 21.46790426)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 4.90144e-10 -4.90144e-10 1 31.64344965 24.643687649)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9044537606 -0.4265716762 0.4265716762 0.9044537606 28.890167807 22.114661757)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 7e-14 -7e-14 1 26.000028 18.643604896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -7.4078e-11 7.4078e-11 1 25.000014 17.643590897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90501110418 -0.42538794213 0.42538794213 0.90501110418 29.722037091 22.828820092)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9034475205 -0.42869870271 0.42869870271 0.9034475205 30.665849573 23.713732101)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91265681515 -0.40872672749 0.40872672749 0.91265681515 27.00004425 19.636738694)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 32.64346365 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91245405987 -0.40917916446 0.40917916446 0.91245405987 27.915881088 20.322546722)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90445060507 -0.42657836677 0.42657836677 0.90445060507 28.814176434 21.025501857)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4.9464e-11 4.9464e-11 1 26.000028 17.643590896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -9.8692e-11 9.8692e-11 1 25.000014 16.643576896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90445060216 -0.42657837293 0.42657837293 0.90445060216 29.78716915 21.672255094)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90501110413 -0.42538794224 0.42538794224 0.90501110413 30.618734411 22.385711696)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90463205512 -0.42619343595 0.42619343595 0.90463205512 31.483012598 23.084950839)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91200975662 -0.41016850663 0.41016850663 0.91200975662 27.000044256 18.513885059)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 4.1446e-11 -4.1446e-11 1 32.643463655 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 9.662e-12 -9.662e-12 1 33.643477655 24.637279204)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91265681515 -0.40872672749 0.40872672749 0.91265681515 27.902242333 19.204624131)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -3.59248e-10 3.59248e-10 1 25.000262284 15.643562897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91245405995 -0.40917916428 0.40917916428 0.91245405995 28.818067693 19.890437307)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90648111285 -0.42224636417 0.42224636417 0.90648111285 29.71947617 20.589471903)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92211930025 -0.38690566824 0.38690566824 0.92211930025 26.002761338 16.721455433)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90648111285 -0.42224636417 0.42224636417 0.90648111285 30.694395222 21.238528973)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9116040668 -0.4110693681 0.4110693681 0.9116040668 26.914482868 17.436000111)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 5.8e-14 -5.8e-14 1 34.643491655 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643477655 23.634497504)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90852823534 -0.41782346222 0.41782346222 0.90852823534 31.529418985 21.952750458)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90922381774 -0.41630763776 0.41630763776 0.90922381774 32.408376078 22.676105922)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91200975662 -0.41016850663 0.41016850663 0.91200975662 27.905961504 18.090135726)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -3.59248e-10 3.59248e-10 1 25.000014 14.643548897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91265681507 -0.40872672766 0.40872672766 0.91265681507 28.808182173 18.780864638)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91245405957 -0.40917916513 0.40917916513 0.91245405957 29.724000196 19.466681103)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260433 -0.40543786731 0.40543786731 0.91412260433 26.000030238 15.638348543)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91089770156 -0.41263225431 0.41263225431 0.91089770156 30.632860375 20.15695559)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260459 -0.40543786672 0.40543786672 0.91412260459 26.920284284 16.324151694)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 5.6e-14 -5.6e-14 1 34.643491655 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91089770156 -0.41263225431 0.41263225431 0.91089770156 31.610526329 20.811911128)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90829069677 -0.41833958713 0.41833958713 0.90829069677 27.825525697 17.023678596)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 25.000014 13.643534896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91149561945 -0.41130978074 0.41130978074 0.91149561945 32.45128054 21.547038319)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90922381774 -0.41630763776 0.41630763776 0.90922381774 33.317943915 22.260516001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91200975652 -0.41016850686 0.41016850686 0.91200975652 28.813362809 17.669686196)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643505655 24.381620712)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91316082825 -0.40759943787 0.40759943787 0.91316082825 29.716727048 18.359900806)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91395166344 -0.40582306108 0.40582306108 0.91395166344 26.012356066 14.530129028)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91373895119 -0.40630177094 0.40630177094 0.91373895119 30.634480198 19.045364224)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 6.4e-14 -6.4e-14 1 34.643491655 22.643660897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260433 -0.40543786731 0.40543786731 0.91412260433 26.910964228 15.225686919)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91405559515 -0.40558891624 0.40558891624 0.91405559515 31.547484398 19.733808972)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260459 -0.40543786672 0.40543786672 0.91412260459 27.831297884 15.911669565)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91429251018 -0.40505457141 0.40505457141 0.91429251018 32.52767265 20.392916051)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260399 -0.40543786808 0.40543786808 0.91412260399 28.746771599 16.599592922)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.96353687069 -0.26757559457 0.26757559457 0.96353687069 24.000001618 8.6799264062)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2.559488e-09 2.559488e-09 1 35.643505652 23.381571093)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91451484132 -0.40455235139 0.40455235139 0.91451484132 33.362400559 21.116867785)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599129 -0.40398413481 0.40398413481 0.91476599129 25.924882333 13.473369487)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260421 -0.40543786759 0.40543786759 0.91412260421 29.730121463 17.257411386)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 21.643646897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91419235416 -0.40528056899 0.40528056899 0.91419235416 30.632220681 17.95126669)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91411642082 -0.40545180871 0.40545180871 0.91411642082 26.92691738 14.124644157)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9143091426 -0.4050170265 0.4050170265 0.9143091426 31.549516934 18.638487111)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260433 -0.40543786731 0.40543786731 0.91412260433 27.825179241 14.82042287)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91443223834 -0.40473902887 0.40473902887 0.91443223834 32.462402746 19.327837874)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 22.381519464)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260429 -0.4054378674 0.4054378674 0.91412260429 28.745433286 15.506226021)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.94611988134 -0.32381656865 0.32381656865 0.94611988134 24.00000189 7.6438671711)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9147710599 -0.40397265746 0.40397265746 0.9147710599 33.450071925 19.984273328)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260424 -0.40543786751 0.40543786751 0.91412260424 29.660907001 16.194149377)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892739 -0.40291153594 0.40291153594 0.91523892739 24.959392768 8.4028964885)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.95889930046 -0.28374659746 0.28374659746 0.95889930046 34.44425109 20.684730651)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 26.839102831 13.068115503)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91425100141 -0.4051482524 0.4051482524 0.91425100141 30.644546462 16.8518394)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91440087099 -0.40480989011 0.40480989011 0.91440087099 31.546896494 17.545771879)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260417 -0.40543786767 0.40543786767 0.91412260417 27.841150939 13.719378518)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 35.643506897 21.38143571)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91453071357 -0.4045164693 0.4045164693 0.91453071357 32.464339429 18.233242822)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260429 -0.4054378674 0.4054378674 0.91412260429 28.739314643 14.414979327)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.93381973066 -0.35774391766 0.35774391766 0.93381973066 24.000002041 6.5875918116)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91496381254 -0.40353589895 0.40353589895 0.91496381254 33.378050708 18.922561111)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260424 -0.40543786751 0.40543786751 0.91412260424 29.659568689 15.100782478)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193544 -0.4036988314 0.4036988314 0.91489193544 24.944680223 7.3167475584)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9147710599 -0.40397265746 0.40397265746 0.9147710599 34.401170453 19.662527316)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91432563999 -0.40497978228 0.40497978228 0.91432563999 30.575500442 15.788502685)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193548 -0.40369883129 0.40369883129 0.91489193548 25.874444798 7.9995266973)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 27.753239388 12.662671447)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91452656982 -0.40452583737 0.40452583737 0.91452656982 31.559432642 16.446409812)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.99993243247 -0.011624564018 0.011624564018 0.99993243247 35.631948572 20.213486242)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91463240534 -0.40428648641 0.40428648641 0.91463240534 32.461833582 17.140724802)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260432 -0.40543786735 0.40543786735 0.91412260432 28.755286341 13.313934974)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91973338318 -0.39254363308 0.39254363308 0.91973338318 24.000005141 5.5174570216)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9153088347 -0.40275269971 0.40275269971 0.9153088347 33.380646178 17.827941319)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91412260419 -0.40543786764 0.40543786764 0.91412260419 29.653450045 14.009535783)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9145926655 -0.40437637941 0.40437637941 0.9145926655 24.933335713 6.2287130846)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92869001088 -0.37085693157 0.37085693157 0.92869001088 34.34394261 18.550955226)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9144863116 -0.40461683838 0.40461683838 0.9144863116 30.574524965 14.694974861)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205859 -0.4043325145 0.4043325145 0.91461205859 25.859414137 6.9126566411)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91464286546 -0.40426282127 0.40426282127 0.91464286546 31.49055591 15.383199988)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193523 -0.40369883186 0.40369883186 0.91489193523 26.789018272 7.5950714656)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 15.000210001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 28.667248035 12.256937755)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91472091483 -0.4040861888 0.4040861888 0.91472091483 32.474411677 16.041683989)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91419770307 -0.40526850321 0.40526850321 0.91419770307 24.000002236 4.4302754088)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91583580863 -0.40155294998 0.40155294998 0.91583580863 33.379210817 16.735225782)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599123 -0.40398413495 0.40398413495 0.91476599123 29.670528172 12.907064707)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91345148406 -0.40694764562 0.40694764562 0.91345148406 24.925640273 5.1387216092)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92081354452 -0.39000309771 0.39000309771 0.92081354452 34.332674079 17.476240668)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599132 -0.40398413474 0.40398413474 0.91476599132 30.569039705 13.603450014)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91192805247 -0.41035012747 0.41035012747 0.91192805247 25.847958314 5.8243696806)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599135 -0.40398413466 0.40398413466 0.91476599135 31.489656886 14.2900729)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 14.000196001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205859 -0.4043325145 0.4043325145 0.91461205859 26.772536724 6.5049202745)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599124 -0.40398413492 0.40398413492 0.91476599124 32.405490289 14.978808425)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193523 -0.40369883186 0.40369883186 0.91489193523 27.702143433 7.1873339612)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 3.0000420001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 29.582030584 11.852956457)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91676138891 -0.39943529615 0.39943529615 0.91676138891 33.393791356 15.635540408)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91259184804 -0.40887176337 0.40887176337 0.91259184804 24.923115776 4.0450844827)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92081354452 -0.39000309771 0.39000309771 0.92081354452 34.332674079 16.390229274)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599146 -0.40398413443 0.40398413443 0.91476599146 30.585307054 12.503074879)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91151934663 -0.41125719534 0.41125719534 0.91151934663 25.839101908 4.7317623396)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.64349165 13.000182001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599123 -0.40398413494 0.40398413494 0.91476599123 31.483818503 13.199460224)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586505 -0.41446365494 0.41446365494 0.91006586505 26.760308522 5.414923522)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599125 -0.40398413489 0.40398413489 0.91476599125 32.404435684 13.886083109)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 2.0000280001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205892 -0.40433251376 0.40433251376 0.91461205892 27.683875254 6.0931483163)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91789891185 -0.39681429866 0.39681429866 0.91789891185 33.327426629 14.57165774)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193523 -0.40369883186 0.40369883186 0.91489193523 28.613487332 6.7755596301)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 30.496809382 11.448966666)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90855566811 -0.41776380642 0.41776380642 0.90855566811 25.000016284 2.9148871896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91149882305 -0.41130268121 0.41130268121 0.91149882305 25.836803047 3.6333475861)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 6.89028e-10 -6.89028e-10 1 34.64349165 12.000168001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 11.000154001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599104 -0.40398413538 0.40398413538 0.91476599104 31.500085935 12.099085052)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91151934663 -0.41125719534 0.41125719534 0.91151934663 26.749825054 4.3187063856)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 1.0000140001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599119 -0.40398413504 0.40398413504 0.91476599119 32.398597301 12.795470433)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586529 -0.41446365442 0.41446365442 0.91006586529 27.672397184 5.0048676786)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9203173502 -0.39117256412 0.39117256412 0.9203173502 33.331986802 13.476452841)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205892 -0.40433251376 0.40433251376 0.91461205892 28.597723591 5.6870536135)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193523 -0.40369883186 0.40369883186 0.91489193523 29.527337659 6.3694655492)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 25.000014 1.3106130274)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 11.000154001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 10.00014)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 31.41158818 11.044976876)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90855566811 -0.41776380642 0.41776380642 0.90855566811 25.872110888 2.4177940908)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90826532497 -0.41839466948 0.41839466948 0.90826532497 26.746421176 3.2178718221)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 32.414864817 11.695095224)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586543 -0.4144636541 0.4144636541 0.91006586543 27.657583752 3.899157839)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92031734983 -0.39117256499 0.39117256499 0.92031734983 33.32848872 12.391342747)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586562 -0.4144636537 0.4144636537 0.91006586562 28.577338758 4.5791184912)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 10.000140001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205892 -0.40433251376 0.40433251376 0.91461205892 29.501093965 5.2572574508)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.64347765 9.0001260002)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193523 -0.40369883186 0.40369883186 0.91489193523 30.430725333 5.9396602362)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 26.000028 1.0000140001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91476599118 -0.40398413506 0.40398413506 0.91476599118 32.324712539 10.637240837)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90826532497 -0.41839466948 0.41839466948 0.90826532497 26.819022132 2.0834127334)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90826532497 -0.41839466948 0.41839466948 0.90826532497 27.659196618 2.7973995564)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586557 -0.41446365381 0.41446365381 0.91006586557 28.565870283 3.4807534012)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.64349165 9.0001260002)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 32.643464897 7.0387175388)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 8.0001120001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586573 -0.41446365345 0.41446365345 0.91006586573 29.485625289 4.1607140536)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91461205872 -0.4043325142 0.4043325142 0.91461205872 30.409480307 4.8388075575)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193533 -0.40369883164 0.40369883164 0.91489193533 31.339121671 5.5212059242)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90826532497 -0.41839466948 0.41839466948 0.90826532497 27.727300173 1.6650122063)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.90824856743 -0.4184310454 0.4184310454 0.90824856743 28.568045277 2.3802354058)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 8.0001120001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 7.000098)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4.4276e-11 4.4276e-11 1 32.643464897 6.0387035387)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586532 -0.41446365435 0.41446365435 0.91006586532 29.474751161 3.0636540142)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586573 -0.41446365345 0.41446365345 0.91006586573 30.394535892 3.7436799329)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91489193418 -0.40369883424 0.40369883424 0.91489193418 31.3248579 4.4344592904)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 32.643464897 5.0000700002)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 7.000098)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 6.0000839999)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.87280796215 -0.48806378806 0.48806378806 0.87280796215 28.617354553 1.2140210129)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.87280796194 -0.48806378843 0.48806378843 0.87280796194 29.441230028 1.899063131)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91006586532 -0.41446365435 0.41446365435 0.91006586532 30.336906291 2.5439557394)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.99641210257 -0.084634046706 0.084634046706 0.99641210257 31.56240418 3.0846766145)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 6.0000839999)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 5.0000700002)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 32.643464897 4.0000560006)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -3.350338e-09 3.350338e-09 1 30.6434369 1.0000140017)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 5.00007)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 32.643464897 3.0000420005)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2.8676e-11 2.8676e-11 1 31.643450897 2.0000280004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 4.0000560004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 3.368392e-09 -3.368392e-09 1 31.6434509 1.0000139969)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 4.0000560001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 32.643464897 2.0000280004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 3.0000420005)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 3.0000420004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 32.643464897 1.0000140003)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 2.0000280004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 2.0000280004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 1.0000140003)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 1.0000140003)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 25.000014 0.30346884341)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 27.000042 0.51469097697)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 7.1774e-11)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 1.43548e-10 -1.43548e-10 1 26.000028 5.1515070764e-21)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2e-15 2e-15 1 28.000056 7.1775e-11)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 29.643422897 1.71775e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 30.643436897 1.71774e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 31.643450897 1.71771e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 32.643464897 1.71771e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 33.643478897 7.177e-11)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 34.643492897 1.71771e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 2e-15 -2e-15 1 35.643506897 1.71769e-10)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 1.0000140003)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 2.0000280004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 3.0000420005)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 4.0000560006)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 5.0000700004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 6.0000840004)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 7.0000980005)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 8.0001120006)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.64350565 9.0001260007)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 10.000140001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 11.000154001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.64350565 12.000168001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.64350565 13.000182001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 14.000196001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 15.000210001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 16.000224001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.64350565 17.000238001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 18.000252001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 35.643506897 19.000266001)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 24 24.643688897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 24 23.643674897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4e-15 4e-15 1 24 22.643660897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -6e-15 6e-15 1 24 21.643646897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -2.47478e-10 2.47478e-10 1 24 20.643632897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 1.50446e-10 -1.50446e-10 1 24 19.643618896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 18.643604896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4.9458e-11 4.9458e-11 1 24 17.643590897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -4.67032e-10 4.67032e-10 1 24 16.643576896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 15.643562896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 14.643548896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 -3.5925e-10 3.5925e-10 1 24 13.643534897)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 12.643520896)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 11.643506895)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 10.643492895)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 -0 1 24 9.6434788957)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.93104045224 -0.36491598525 0.36491598525 0.93104045224 25.000016072 12.712478372)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.93104045242 -0.36491598479 0.36491598479 0.93104045242 25.000016072 11.638396147)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541081 -0.38964434051 0.38964434051 0.92096541081 25.93488984 12.357303772)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92031712042 -0.39117310474 0.39117310474 0.92031712042 25.010001519 10.560831978)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066282 -0.39409277681 0.39409277681 0.91907066282 25.92524822 11.259898437)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541081 -0.38964434051 0.38964434051 0.92096541081 26.849160763 11.951800376)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892756 -0.40291153555 0.40291153555 0.91523892756 24.938862376 9.504560657)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91463511667 -0.40428035242 0.40428035242 0.91463511667 25.927712789 10.163728578)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066326 -0.3940927758 0.3940927758 0.91907066326 26.839328122 10.854131094)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541078 -0.38964434059 0.38964434059 0.92096541078 27.763307835 11.546004244)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892736 -0.40291153599 0.40291153599 0.91523892736 25.854114117 9.1016434806)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91463511667 -0.40428035242 0.40428035242 0.91463511667 26.842495798 9.7597481853)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066326 -0.3940927758 0.3940927758 0.91907066326 27.754164013 10.450126806)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541078 -0.38964434059 0.38964434059 0.92096541078 28.678202362 11.141974801)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892736 -0.40291153599 0.40291153599 0.91523892736 26.768980407 8.69785073)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91418310701 -0.40530142715 0.40530142715 0.91418310701 27.757524582 9.3563238078)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066326 -0.3940927758 0.3940927758 0.91907066326 28.668995769 10.046112875)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541114 -0.38964433973 0.38964433973 0.92096541114 29.593092806 10.737935705)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 27.683554866 8.2933950636)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 28.674107623 8.9499546235)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066326 -0.3940927758 0.3940927758 0.91907066326 29.583827524 9.6420989433)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541114 -0.38964433973 0.38964433973 0.92096541114 30.50798325 10.333896608)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 28.596683836 7.8856558787)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 29.587236593 8.5422154387)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066333 -0.39409277564 0.39409277564 0.91907066333 30.497045171 9.2343207205)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541111 -0.38964433981 0.38964433981 0.92096541111 31.421277785 9.9260854159)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 29.508035017 7.4738783345)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9152389279 -0.40291153477 0.40291153477 0.9152389279 30.498587774 8.1304378943)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91907066333 -0.39409277564 0.39409277564 0.91907066333 31.40852386 8.8224870444)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541124 -0.3896443395 0.3896443395 0.92096541124 32.332852972 9.5142103622)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 30.421900995 7.0678133129)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.9152389279 -0.40291153477 0.40291153477 0.9152389279 31.412459457 7.7243858284)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.92096541124 -0.3896443395 0.3896443395 0.92096541124 32.332852971 8.4283780527)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(0.91523892762 -0.40291153541 0.40291153541 0.91523892762 31.325298207 6.6379678257)"><rect width="1" height="1" fill="#afa0df"/></g>
+<g transform="matrix(1 0 0 1 0 0)"><rect width="24" height="25" fill="#dbe7ef"/><path d="M1 0v25M2 0v25M3 0v25M4 0v25M5 0v25M6 0v25M7 0v25M8 0v25M9 0v25M10 0v25M11 0v25M12 0v25M13 0v25M14 0v25M15 0v25M16 0v25M17 0v25M18 0v25M19 0v25M20 0v25M21 0v25M22 0v25M23 0v25M0 1h24M0 2h24M0 3h24M0 4h24M0 5h24M0 6h24M0 7h24M0 8h24M0 9h24M0 10h24M0 11h24M0 12h24M0 13h24M0 14h24M0 15h24M0 16h24M0 17h24M0 18h24M0 19h24M0 20h24M0 21h24M0 22h24M0 23h24M0 24h24" fill="none"/></g>
+<g transform="matrix(1 0 0 1 21.651401 25.651401)"><rect width="15" height="11" fill="#dbe7ef"/><path d="M1 0v11M2 0v11M3 0v11M4 0v11M5 0v11M6 0v11M7 0v11M8 0v11M9 0v11M10 0v11M11 0v11M12 0v11M13 0v11M14 0v11M0 1h15M0 2h15M0 3h15M0 4h15M0 5h15M0 6h15M0 7h15M0 8h15M0 9h15M0 10h15" fill="none"/></g>
+</g>
+<rect width="36.651401" height="36.651401" fill="none" stroke-width="0.13778722180451128"/></g>
+<rect x="0" y="632" width="18" height="18" rx="3" fill="#56bda9" stroke="#20334b"/><text x="26" y="649" font-size="19">Block A · 237</text>
+<rect x="179" y="632" width="18" height="18" rx="3" fill="#afa0df" stroke="#20334b"/><text x="205" y="649" font-size="19">Block B · 307</text>
+<rect x="358" y="632" width="18" height="18" rx="3" fill="#dbe7ef" stroke="#20334b"/><text x="384" y="649" font-size="19">Grids · 765</text>
+</g>
+</g></svg>

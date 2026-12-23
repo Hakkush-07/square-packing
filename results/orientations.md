@@ -17,8 +17,11 @@ Here $k$ is a large integer. Away from integers, we assume $\mathrm{dist}(L,\mat
 | Question | Result |
 | --- | --- |
 | [How much waste is unavoidable?](#the-cost-of-limiting-orientations) | Away from integers, $W_1(L)\asymp L$, $W_2(L)\asymp L^{2/3}$ and $W_j(L)\asymp L^{3/5}$ for $j\ge3$. |
+| [How much side length suffices for $N$ tiles?](#upper-bounds-for-every-tile-count) | Above $\sqrt N$, the extra side is at most $3/(2\sqrt N)^{1/3}$ with two orientations and $1000/N^{1/5}$ with three, for every $N\ge1$. |
 | [What changes near an integer?](#two-orientations-near-integers) | For two orientations the transition scales are $k^{-1/3}$ above $k$ and $k^{-1/2}$ below it. |
 | [When do two orientations attain the minimum side?](#noninteger-optima) | For all sufficiently large $n$, $s_2(n)=s(n)$ exactly when $s(n)$ is an integer. Every noninteger optimum in this range uses at least three distinct inclinations. |
+| [Can a fixed finite list of angles suffice?](#a-fixed-set-of-angles) | At every sufficiently large noninteger side, an upright grid and one freely chosen tilt can improve any packing using that list. |
+| [What if the angles are fixed at zero and 45 degrees?](#upright-squares-and-diamonds) | For $N\ge10^{12}$ a noninteger optimum requires a tile strictly between these inclinations. The geometric proof is under review. |
 | [How many deletions let the grid shrink?](#strict-compression) | For a $k\times k$ grid, the minimum has order $k^{1/2}$ with two orientations, $k^{2/5}$ with three and $k^{3/8}$ with four or more. |
 | [When does one extra tile fit?](#adding-tiles-to-a-grid) | The extra side needed for $k^2+1$ tiles has order $1$ with one orientation, $k^{-1/3}$ with two and $k^{-2/5}$ with three or more. |
 
@@ -57,7 +60,24 @@ Place an integer grid in a corner and fill the two remaining bands with parallel
 
 The block shown has 2,041 tiles, with $q=8$ and width offset $1/2$ in the [exact check](../verification/external/orientations/README.md#staircase-blocks). The dots mark the starting vertices. In the upper layer the next tile advances one unit along its edge and slides a little in the perpendicular direction. This changes the slope of the row of starting vertices while preserving the tile orientation. The row count resets the output width to the interval needed by the next block.
 
+### Upper bounds for every tile count
+
+An upright grid and two bands sharing a single tilt give $s_2(N)<\sqrt N+1/2$ for **every $N\ge10000$**. Allowing the stack height to depend on $N$ gives the first bound below. The second follows by combining it with the three-orientation waste estimate.
+
+```math
+s_2(N)-\sqrt N\le \frac{3}{(2\sqrt N)^{1/3}},
+\qquad
+s_3(N)-\sqrt N\le \frac{1000}{N^{1/5}}
+\qquad(N\ge1).
+```
+
+The powers $N^{-1/6}$ and $N^{-1/5}$ are sharp as uniform orders. At $N=k^2+1$, the [one-extra-tile bounds](#adding-tiles-to-a-grid) have these orders, while $\sqrt{k^2+1}-k\le1/(2k)$. At perfect squares both gaps vanish.
+
+[Choosing the stack height](goebel-packings.md#bounds-for-every-tile-count) · [Theorem 4](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean proof of sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
+
 ### A fixed set of angles
+
+**Fix any finite list $S$ of orientations.** At every sufficiently large noninteger side $L$, any packing using only $S$ admits a strictly smaller square for the same tiles. The replacement uses the upright orientation and at most one freely chosen tilt. The threshold depends on $S$.
 
 If every nonzero inclination is at least $\theta_0>0$, then at $L=k+r$, $0<r<1$, the projection bound limits the measure of heights meeting tilted tiles to $CE/\theta_0$. Almost every other horizontal line loses at least $r$, since its covered length is integral. Hence
 
@@ -65,7 +85,11 @@ If every nonzero inclination is at least $\theta_0>0$, then at $L=k+r$, $0<r<1$,
 E\ge \frac{r\theta_0 L}{\theta_0+Cr}.
 ```
 
-Thus a fixed finite set of orientations forces linear waste at any fixed nonzero fractional part.
+The key is to make this bound uniform in $r$. If $N\le k^2$, the grid at side $k$ already wins. If $N>k^2$, the [signed grid test](../SquarePacking/WastedSpace/OrientationThreshold/Test.lean#L208) forces some inclination in $(0,Dr]$ for small $r$. A fixed list has a positive gap above zero, so $r$ is bounded away from zero. The displayed estimate now gives $E\ge c_S L$ for a constant $c_S>0$.
+
+In this second case the saving is at least **$c_S/4$** for all sufficiently large $L$. Reducing the side by $c_S/4$ costs at most $c_S L/2$ in area. The new packing wastes only $O(L^{2/3})$, so there is room for all $N$ squares. This covers [upright squares and diamonds](#upright-squares-and-diamonds) without giving a numerical cutoff.
+
+[Proof of Theorem 3](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean proof](../SquarePacking/WastedSpace/FixedOrientations/Improvement.lean#L55)
 
 [Three orientations suffice for optimal-order square packing](../papers/three-orientations-suffice-for-optimal-order-square-packing.pdf) · [LaTeX](../papers/three-orientations-suffice-for-optimal-order-square-packing.tex) · [Block checks](../verification/external/orientations/README.md#staircase-blocks)
 
@@ -121,7 +145,7 @@ U(k,r)=\max\lbrace\sqrt k,(k^2r)^{1/3}\rbrace.
 
 Thus the angles $0,\theta,-\theta$ cannot suffice. The result gives no numerical cutoff for $n$. Some [intervals of counts](#strict-compression) require at least four inclinations.
 
-**Question left open here.** Does a fixed number of orientations suffice to attain the exact maximum tile count at every side length?
+**Question left open here.** Does a fixed number of orientations suffice to attain the exact maximum tile count at every side length if the angles can be chosen anew for each side?
 
 ### A smaller square with more tiles
 
@@ -141,6 +165,22 @@ s_2(n)-s_3(n)\asymp s_2(n)-s(n)\asymp U(k,r)/k.
 ```
 
 [Three orientations are necessary at large noninteger optima](../papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf) · [LaTeX](../papers/three-orientations-are-necessary-at-large-noninteger-optima.tex) · [Proof guide](../docs/wasted-space.md#noninteger-optima)
+
+## Upright squares and diamonds
+
+An explicit cutoff is available for two **prescribed** orientations. Suppose every tile is upright or turned through $45^\circ$. Write $L=m+x$ with $m=\lfloor L\rfloor$ and $0<x<1$. The working manuscript gives
+
+```math
+N>m^2\ \Longrightarrow\ x>1/33,\qquad N>m^2\ \text{ and }\ L\ge32\ \Longrightarrow\ E>L/20.
+```
+
+The restriction on $x$ holds at every side. The proof counts transitions from upright tiles to diamonds on horizontal and vertical lines. Short gaps force empty triangles beside a tile. Counting those triangles off periodic strips gives the restriction on $x$ and then the linear waste bound.
+
+For **$N\ge10^{12}$ with $s(N)$ noninteger**, every optimum must contain a tile with inclination strictly between $0^\circ$ and $45^\circ$. Otherwise $L=s(N)\ge10^6$ and a grid with two tilted bands fits the tiles at side $L-1/2000$. The [variable-height construction](goebel-packings.md#bounds-for-every-tile-count) gives $m<s(m^2+j)\le s_2(m^2+j)<m+1/33$ for integers $m\ge10^6$ and $1\le j\le m/100$.
+
+The [freely chosen pair of orientations](#noninteger-optima) has a separate asymptotic theorem. For the more structured [Göbel packings](goebel-packings.md), explicit improvements start at much smaller counts.
+
+[Working manuscript](../papers/upright-squares-and-diamonds.pdf) · [LaTeX](../papers/upright-squares-and-diamonds.tex) · [Conditional Lean estimates](../SquarePacking/Finite/Diamonds.lean)
 
 ## Strict compression
 
@@ -288,9 +328,11 @@ The sum is the supremum over finite subsets. The construction gives ordinary lim
 
 ## Verification
 
-The tables link the results on this page to their Lean proofs. The [paper index](../papers/README.md) lists the six working manuscripts. The [finite checks](../verification/external/orientations/README.md) test examples of staircase blocks, signed margins and compression constructions independently. No Lean theorem depends on those examples.
+The tables link the results on this page to their Lean proofs. The [paper index](../papers/README.md) lists the working manuscripts. The [finite checks](../verification/external/orientations/README.md) test examples of staircase blocks, signed margins and compression constructions independently. No Lean theorem depends on those examples.
 
 [Run the checks](../docs/verification.md#orientations-and-tilt) · [Lean library](../docs/lean.md) · [Unrestricted waste estimates](../docs/wasted-space.md)
+
+For [upright squares and diamonds](#upright-squares-and-diamonds), Lean proves the [waste inequality](../SquarePacking/Finite/Diamonds.lean#L34) given the geometric estimates and constructs the [smaller replacement](../SquarePacking/Finite/Diamonds.lean#L88) given the waste and fractional-part bounds. The transitions, empty patches and periodic test remain manuscript proofs under review. The [near-grid bound](../SquarePacking/Finite/Diamonds.lean#L106) is unconditional.
 
 ### Waste and minimum side
 
@@ -298,8 +340,10 @@ The tables link the results on this page to their Lean proofs. The [paper index]
 | --- | --- |
 | Staircase construction | [Two layers](../SquarePacking/WastedSpace/Staircase/) · [Repeating blocks](../SquarePacking/WastedSpace/Staircase/Ends.lean) · [Assembling bands](../SquarePacking/WastedSpace/Staircase/Bands.lean) |
 | Waste upper bounds | [$W_2(L)\le36L^{2/3}$](../SquarePacking/WastedSpace/Orientations.lean#L115) for $L\ge4000000^3$ and [$W_3(L)\le1800L^{3/5}$](../SquarePacking/WastedSpace/Orientations.lean#L125) for $L\ge2000^5$ |
+| Upper bounds for prescribed counts | [Two orientations](../SquarePacking/Finite/Goebel/Upper.lean#L65) · [Above a grid](../SquarePacking/Finite/Goebel/Upper.lean#L71) · [Strict half-unit bound](../SquarePacking/Finite/Goebel/Upper.lean#L91) · [Three orientations](../SquarePacking/Finite/Goebel/Upper.lean#L163) |
 | Waste away from integers | [One orientation](../SquarePacking/WastedSpace/Chords.lean#L105) · [Two orientations](../SquarePacking/WastedSpace/TwoOrientationLower.lean#L110) · [Three or more](../SquarePacking/WastedSpace/Orientations.lean#L150) |
-| Lower bounds | [Signed chords](../SquarePacking/WastedSpace/Chords/Obstruction.lean#L119) · [Two freely chosen orientations](../SquarePacking/WastedSpace/TwoOrientationLower.lean#L86) · [Gap above zero](../SquarePacking/WastedSpace/FixedOrientations.lean#L74) · [Fixed finite set](../SquarePacking/WastedSpace/FixedOrientations.lean#L145) |
+| Lower bounds | [Signed chords](../SquarePacking/WastedSpace/Chords/Obstruction.lean#L119) · [Two freely chosen orientations](../SquarePacking/WastedSpace/TwoOrientationLower.lean#L86) · [Gap above zero](../SquarePacking/WastedSpace/FixedOrientations.lean#L74) |
+| Fixed finite list | [Fixed fractional part](../SquarePacking/WastedSpace/FixedOrientations.lean#L146) · [Uniform bound above the grid count](../SquarePacking/WastedSpace/FixedOrientations/Improvement.lean#L26) · [Smaller packing with one free tilt](../SquarePacking/WastedSpace/FixedOrientations/Improvement.lean#L55) |
 | Two orientations near integers | [Bounds above $k$](../SquarePacking/WastedSpace/TwoOrientationAbove.lean#L79) · [Bounds below $k$](../SquarePacking/WastedSpace/TwoOrientationBelow.lean#L63) · [Construction above](../SquarePacking/WastedSpace/TwoOrientations.lean#L22) · [Construction below](../SquarePacking/WastedSpace/TwoOrientations.lean#L94) |
 | Deletions with two orientations | [Strict compression](../SquarePacking/WastedSpace/TwoOrientationBelow.lean#L100) · [Prescribed counts for $0\le m\le k$](../SquarePacking/WastedSpace/TwoOrientationBelow.lean#L138) |
 | Noninteger optima | [Attainment](../SquarePacking/WastedSpace/NonintegerOptima/Sides.lean#L58) · [Exact criterion](../SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean#L49) · [Three inclinations](../SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean#L110) · [Tiles outside any pair](../SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean#L70) |
