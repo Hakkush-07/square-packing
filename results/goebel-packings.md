@@ -131,7 +131,7 @@ Some pair of shifts therefore fits all $N$ tiles. Taller stacks allow a smaller 
 
 **Both powers are sharp.** At $N=k^2+1$ the gaps above $\sqrt N$ have order $N^{-1/6}$ with two orientations and $N^{-1/5}$ even with unrestricted rotations. This follows from the [cost of the first extra tile](orientations.md#upper-bounds-for-every-tile-count). At $N=k^2$ both gaps are zero.
 
-[Theorem 4 and Corollary 5](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean construction](../SquarePacking/Finite/Goebel/Variable.lean#L69) · [Lean side bounds](../SquarePacking/Finite/Goebel/Upper.lean) · [Sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
+[Theorem 4 and Corollary 5](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean construction](../SquarePacking/Finite/Goebel/Variable.lean#L112) · [A common tilt for all large grids](orientations.md#one-tilt-for-all-large-grids) · [Lean side bounds](../SquarePacking/Finite/Goebel/Upper.lean) · [Sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
 
 ## The half-unit saving
 
@@ -252,7 +252,7 @@ At 861 tiles the three-orientation packing improves on the Göbel staircase. [Sq
 
 The remaining comparison values come from David Ellsworth’s [Göbel squares](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_squares.html), [Göbel strips](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_strips.html) and [main catalogue](https://kingbird.myphotos.cc/packing/squares_in_squares.html), as consulted on 23 December 2026. The family comparisons use the exact formulas. The main catalogue gives the separate comparison for 1,453 and credits David Ellsworth and Grigoriy Dyachkov for the other value at 2,043. The strip catalogue credits Ellsworth for 2,135.
 
-An entry marked “&lt;” gives a published upper bound. A smaller certificate improves that stated bound while the exact side of the earlier layout may be smaller still. These comparisons make no claim of priority or optimality. In particular, the 1,765-tile certificate used in the cutoff proof adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). Its side 42.488224 exceeds their listed 42.48797851186022.
+An entry marked “&lt;” gives a published upper bound. A smaller certificate improves that stated bound while the exact side of the earlier layout may be smaller still. These comparisons make no claim of priority or optimality. In particular, the 1,765-tile certificate used in the cutoff proof adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). Its side 42.488224 exceeds their listed 42.48797851186022. The rational certificate also gives a [two-orientation bound for one extra tile](orientations.md#one-extra-tile-below-the-half-unit-threshold) at every grid size $k\ge42$.
 
 ## Verification
 

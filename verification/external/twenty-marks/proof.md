@@ -36,7 +36,7 @@ The first enumeration uses symmetry on the placements of one or two face marks. 
 It follows that every mark inside $K$ satisfies one of three conditions.
 
 ```math
-y=-.5,\qquad x=-.5\ \text{and}\ y<.5,\qquad x=y=.5 .
+y=-.5,\qquad x=-.5\;\text{and}\;y<.5,\qquad x=y=.5 .
 ```
 
 Choose $\delta<.5$ above every mark coordinate $y<.5$. Rotate $K$ about $z$ by a small positive angle $\theta$ and translate its centre by $(\delta\sin\theta,2\sin\theta,0)$ in the rotating frame. For $t=\tan(\theta/2)$ and $s=\sin\theta$ the first two inverse coordinates are exactly

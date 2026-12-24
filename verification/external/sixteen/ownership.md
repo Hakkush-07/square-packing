@@ -51,8 +51,8 @@ Charge one unit to each face for each ordinary covered corner, grouped or direct
 There are only six face centres, so $f+2k+3a\le6$. Summing the charges over the six faces gives
 
 ```math
-30\ \ge\ 3(m-a)+2(g+w)+f
-   \ =\ 32+m-3a-f-2k\ \ge\ 26+m .
+30\;\ge\;3(m-a)+2(g+w)+f
+   \;=\;32+m-3a-f-2k\;\ge\;26+m .
 ```
 
 Thus five misses with distinct midpoint owners is impossible. With four misses all twelve midpoints have different owners, every face receives five units, and equality allocates every face centre. If there is no group and $k>0$, the census has 303 possibilities. The shared-origin and cross-edge arguments remove 15 and 4 respectively, and the two pair searches remove 219 and 65. With no group and $k=0$, following forced points along the single-face assignments produces a cycle or two forbidden full rectangles. On a cycle each tile contains a point of one curve and the initial segment of the next. Choosing the smallest endpoint parameter forces a point into two tiles. Hence at least one grouped edge is necessary. [Census and pair tests](forced-points/pairs.py) · [Curve inequalities](forced-points/arc.cpp) · [Local results](forced-points/expected.txt)
@@ -86,8 +86,8 @@ The factor $\rho^2$ in the positive term matters for equality. The [interval ver
 There are eleven midpoint owners. If all eleven each met only one midpoint, the distinct-owner charge inequality above would give $30\ge31$. Thus all twelve midpoints are occupied and exactly one tile $D$ owns two. Leave $D$ out of the face charges and let $b$ count its face centres. The other ten midpoint owners give
 
 ```math
-30\ \ge\ 3(5-a)+2(10-f-k)+f
-   \ =\ 35-3a-f-2k\ \ge\ 29+b.
+30\;\ge\;3(5-a)+2(10-f-k)+f
+   \;=\;35-3a-f-2k\;\ge\;29+b.
 ```
 
 In particular $b\le1$. Opposite edges of one face would give $D$ its centre by convexity. That face would then require five units with no face assignment and at most two contributing edges. With three ordinary corners the edges cannot both use the only available target, and with four corners neither edge can use a target. Skew edges and parallel edges on opposite sides of $K$ leave two symmetry types. For each, prescribe the two midpoints and either zero or one specified face centre. All seven choices in each type are excluded. [The signed-view proof](../../../SquarePacking/CubePacking/Sixteen/Double.lean) exhausts the four types, computes the opposite midpoint average and proves that even one centre in the repeated tile forces all faces to have charge five. [The face enumeration](local/boards.py) gives charge at most four for that opposite pair. Thus the two edges of $D$ meet at a vertex. [Fourteen disjoint-edge tests](forced-points/pairs.py) · [Expected output](forced-points/expected.txt)

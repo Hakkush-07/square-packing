@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz,array}
+\usepackage{squarepacking}
+\paperdetails[Middle angles]{Middle angles in square packing}{Split contacts and a second variation bound for square deficiency}
+\colorlet{sea}{flowgreen}
+\colorlet{brick}{gaporange}
+\newcommand{\parthead}[2]{\section*{#1\quad #2}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries #1}\enspace\ignorespaces}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\checks}{\repo/verification/external/coefficients}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cs}{c^\ast}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bG}{\mathbf G}
+\newcommand{\ee}{e_0}
+\newcommand{\mainnote}{\repo/papers/separating-the-two-directions-in-square-packing.pdf}
+\newcommand{\coeff}{\repo/SquarePacking/Deficiency/Coefficients}
+\allowdisplaybreaks
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A contact between two staggered rows can split a tile side in two.
+We estimate the cost of such a split using the vertical phase along
+the rows. Outside these rows, a full edge can contribute to the charges
+at either endpoint. We show how to assign these contributions when
+the middle angles carry twice their previous weight. This gives a
+proposed improvement to the asymptotic lower coefficient for square
+deficiency.
+\end{abstract}
+
+This addendum uses the notation and estimates of
+\href{\mainnote}{\emph{Separating the two directions in square packing}},
+called the main note. The main note is independent of this argument.
+
+\lead{The lower bound.}
+Write $\cs(k)$ for the largest number of squares that can be deleted from
+a $k\times k$ grid while the remaining unit squares still require side $k$,
+even with arbitrary rotations. The proposed estimate is
+\[
+ \boxed{\displaystyle
+ \liminf_{k\to\infty}\frac{\cs(k)}{k^{3/8}}\ge
+ \left(\frac{439804651110400000}{2644666443}\right)^{1/8}
+ =10.65641472\ldots .}
+\]
+Even without the integer computation the proposed bound is
+$(2^{40}\sqrt{15}/30375)^{1/8}>10$.
+
+\lead{The idea.}
+The main note divides the available variation among three angle ranges.
+Here we charge twice as much for the middle range. When
+one edge of a tile meets two edges on the other side, the gap estimate
+for a single contact can be weak. But if the two overlaps are both
+substantial, the staggered arrangement persists along a long row.
+A phase estimate across the row then controls how the two gaps can
+differ. This gives a stronger estimate on their sum.
+
+\lead{Proof and scope.}
+Sections A--B change the high-angle measurement and control the phase.
+Sections C--E treat persistent rows. Sections F--G.2 assign the
+costs of the remaining contacts and account for the two perpendicular
+strips. Sections H--K pass to the sampled columns and optimize.
+The \href{\coeff/Charging.lean}{finite charging inequalities} and
+\href{\coeff/Middle.lean}{coefficient deduction} are proved in Lean.
+The passage from the packing to the incidence and wall hypotheses
+is a manuscript argument. The \href{\checks/separated.py}{numerical check}
+covers the main recurrence and the arithmetic in Section K.
+
+\parthead{A}{A companion budget for the middle angles}
+We use the notation of Sections 1--17 in the main note. We improve the price of the peaks needed on the finitely many marked strips of Section 16. Recall the scales
+\[
+\begin{gathered}
+ d=E^{-2/3},\quad e_0=E^{-1/3},\quad R=E^{4/3},\quad X=E^{5/3},\\
+ \nu=E^{-5/6}<\lambda=E^{-3/4}<d<\mu=E^{-1/2}.
+\end{gathered}
+\]
+
+For the chord estimate also use the vector field of Section 1 with cap radius $\lambda=E^{-3/4}$ in place of $\delta$. Denote its smoothing by $\bG_\lambda$. In Section 16 the replacement of actual inclination by $\min(|\bG_\lambda|,\nu)$ remains valid, since $\nu\ll\lambda$, using the identical approximation bound. For each wall use the smaller $l'_s$ of the two tangential variation costs from Section 7 with these fields. Thus
+\[
+ L'=\sum_s l'_s\le L,\qquad E L'\le\|\partial_x\bG_\lambda\|_1+\|\partial_y\bG_\lambda\|_1.
+\]
+Write $\bG^a$ for the same vector smoothing with cap $a$, using a common kernel $K_r$ in all cases. In particular $\bG^\lambda=\bG_\lambda$. Several other caps will be used in the proof, independently of $\delta$. The price of the chosen strips uses the high vector
+\[
+ \mathbf H=\bG^\omega-\bG^\mu,\qquad
+ \omega=\ee\Lambda,\quad \Lambda\longrightarrow\infty
+ \quad\text{arbitrarily slowly}.
+\]
+Use $T_h,N_h$ of Section 11 with $|g_x|{\bf1}_{g>\mu},|g_y|{\bf1}_{g>\mu}$ replaced by $|\partial_x\mathbf H|,|\partial_y\mathbf H|$, respectively, and similarly after rotation. For the prices $H_s$, count mass on the union of the whole strips marked in Section 8 at threshold $1/j$ intersecting the truncated half of the board used in Section 16. Take limits on a subsequence at every fixed integer $j$ and then $j\to\infty$. These are increasing and finite by Section 1 applied to the two caps. Denote their sum by $H'$. Thus a strip meeting the truncation boundary is included in full. The prices are fixed before the sampling parameter $A$.
+
+We construct a second cap $b_E(x)$ on the chosen strips at each wall such that, in the final limit of Section J,
+\[
+ L'+H'+\frac4X\sum_s\int b_E(x)\dd x\le4+o(1).
+\]
+Columns of arbitrarily small total width relative to $X$ may be excluded. On the others, sampled as in Section 10, the limiting tilt on every chosen strip satisfies $|u|\le\limsup b_E+o(1)$ with arbitrarily small final error. Combining with $a_E$ gives a middle cost $B'$ satisfying
+\[
+ L'+2B'+H'\le4
+\]
+in the final limit. A horizontal contact split into two unequal faces can have a lower area cost for an angular jump. Near a marked strip such a split persists across many columns. Vertical phase transport controls the difference of the two face gaps.
+
+\parthead{A.1}{Changing the high measurement}
+In Section 11 use $v=|\mathbf H|$ in place of $(g-\mu)_+$. We have
+\[
+ |v-(\min(g,\omega)-\mu)_+|\lesssim_r w .
+\]
+Indeed on tiles each vector differs from its tile value by $O_r(w)$ by Section 1, and the identity is exact on tile values. At a gap point the same approximation holds relative to any tile meeting the kernel, by local rigidity and the gap estimate. If none meets it, both sides are zero.
+
+Require also that all tile angles in the unit neighborhood of a sampled column are at most $K'd$, with $K'$ chosen large. By the fixed smoothing of $\alpha$ and the line estimate of Section 1, this removes width $O(X/K')$. It ensures $v=0$ on the sampled columns.
+
+\lead{The peak estimate.}
+Only $\min(M,K\ee)$ is needed in Section 11, with $K$ fixed and
+larger than the threshold in the one-sided weight of Section 13.
+Here $M$ is the maximum along a horizontal trajectory. We cannot
+simply integrate the preceding pointwise error after division by
+$\ee$. Instead use a fixed smooth nonnegative convolution $G_0$ of
+$\alpha$ as in Section 1. It dominates a constant times the
+inclination of every tile within distance one. Indeed a fixed
+positive portion of any such tile lies within distance $7/4$,
+where the kernel has a positive lower bound. Also
+$\int|\nabla G_0|=O(E)$. Thus
+\[
+ \int_{\mathcal G_1}\sup_x G_0(x,Y(x,y))\dd y
+ \lesssim \int|D_hG_0|=O(E).
+\]
+Here we integrate along each trajectory from the exterior and use
+the good relative Jacobian when changing variables.
+Discard good labels that pass within distance one of a tile with
+$\alpha>\omega$. Their length is $O(E/\omega)=o(R)$.
+The lost contribution for the truncated maximum after division by
+$\ee$ is at most $K\cdot o(R)$.
+
+On every remaining trajectory, $\bG^\omega=\bG^\delta$ throughout
+because all tile angles seen by the kernel are at most $\omega$.
+Thus $v\ge g-\mu$. The variation proof of Section 11 gives the
+required estimate for $\min(M,K\ee)$ with the modified $T_h$.
+This truncation controls both the measure where $M>K\ee$ and the
+one-sided weight loss $\min(1,M/(D\ee))$ for each $0<D<K$.
+The auxiliary exclusion here does not redefine either good set.
+
+\parthead{A.2}{Endpoint errors and localization}
+In Section 13.1, at the two endpoints $g\le K\ee<\omega$, the substitution of $v$ costs $O_r(E)$ in the unscaled integral of absolute endpoint differences by the good Jacobian. This is $o(hE)$ for the shift $h$ there. In Section 13.2 use $|\partial_i v|\le |\partial_i\mathbf H|$, $\int v\lesssim E^2/\sqrt\mu+O_r(E)$ and $\|v\|_\infty\le\omega$. In particular, the Jacobian exclusion now costs $O_r(\Lambda\sqrt{\ee})hE=o(hE)$ since $v_2\le\omega$. This proves the same comparison and list prices with $H_s$ as defined above, since any finite family selected in Section 16 is included at a sufficiently large fixed $j$.
+
+\lead{Localization.}
+Take the bottom wall and its chosen horizontal strips. Enlarge them by $MR$ on both sides in the normal direction, with $M$ large and fixed. Each component has two outer margins of width $MR$ free of the chosen strips in their interiors, and has length $O_M(R)$ with the fixed number of strips understood. Extension across the board boundary is allowed. The opposite wall's components are disjoint by the truncation in Section 16. Discard every whole window of Section B meeting the $10/d$ neighborhood of any enlarged vertical component of either perpendicular wall. Apply the same exclusion to all perpendicular strips counted at the chosen large fixed $j$. The total discarded width is $O_{M,j}(R)=o(X)$. Interchange coordinates for the vertical walls.
+
+\lead{Why the middle scale appears.}
+If the new cap bounds the peak of a column on the selected strips,
+those strips still contain the middle angles needed in the phase
+primitive of Section 16. The rest of the proof will compare nearby
+columns on a window of length $\kappa/d$. This is short enough that
+the normal phase changes very little horizontally. At a split side,
+that information also constrains the positions of the neighboring
+tile centers.
+\begin{center}
+\begin{tikzpicture}[x=1.44cm,y=1.17cm,font=\small]
+\foreach \i in {0,...,5}{
+ \filldraw[fill=ink!5,draw=ink] (\i,0) rectangle ++(1,1);
+ \filldraw[fill=sea!6,draw=sea] (\i+.36,1) rectangle ++(1,1);
+}
+\draw[brick,line width=2pt] (2,1)--(2.36,1);
+\draw[sea,line width=2pt] (2.36,1)--(3,1);
+\node[brick,below] at (2.18,.98) {$p$};
+\node[sea,below] at (2.68,.98) {$1-p$};
+\node[ink] at (2.5,.33) {$i$};
+\node[ink] at (1.86,1.5) {$i-1$};
+\node[ink] at (2.86,1.5) {$i$};
+\end{tikzpicture}
+
+{\small The limiting staggered rows. The two overlap lengths
+determine the weights in Section D.}
+\end{center}
+
+\parthead{B}{Vertical phase across a short horizontal window}
+In any of these enlarged components we need a common phase estimate. Temporarily fix $\kappa>0$ small, with the slow limit specified in Section K. Partition the horizontal axis into windows of length $T=\kappa/d$. The window weight will be denoted by $w_W$. Use the predictor $G(x,y)=-\int_{-\infty}^{y}q(g(x,t))\dd t$ and ordinary cutoff of Section 4 at height $\mu$. We have
+\[
+ \int\sup_y|G_x|\dd x\lesssim\mu E,\quad
+ \|G_y\|_\infty=O(\mu^2),\quad
+ \int|D_v G+q|\lesssim_r\mu E^2=o(X).
+\]
+Label vertical characteristics by abscissa at a fixed reference height of the component, and write their abscissas at height $y$ as $F_y(s)$, with Jacobian $J$. Integration of the Jacobian equation gives $\int\sup_y|J-1|\dd s=O_r(E)$. The integrated variation along labels of $J P D_1(\phi_v-G)$ is
+$O_r(E)+O(E/\mu)+O_r(\mu E^2)=o(X)$ by Sections 4 and 10.1. The product starts at zero in the exterior. The same estimate holds for $J(1-P)$. Thus except on a set of labels of width $o(X)$ one has $\dist(\phi_v-G,\Z)=o(1)$ at almost every height.
+
+Also $\int\int_{\rm component} |f(F_y(s),y)|\dd y\dd s\lesssim_M ER$. To see this, integrate velocity along the flow, inserting $J$ at error $O_{r,M}(\delta ER)=o(ER)$. Use $\int\sup_y|f|\dd x\lesssim E$ uniformly in $r$, since the fixed-radius smoothing of $\alpha$ in Section 1 controls even the supremum of tile angles within distance one by a constant factor if a sufficiently large fixed kernel is used.
+
+Except on windows of total width $O_M(X/D)$, some label in the window has total absolute drift at most $D/d$, for large fixed $D$. On its enlargement by $3D/d$ the bad-label measure and the integral of $\sup_y|J-1|$ are $o(T)$ after discarding $o(X)$ more window width, by bounded overlap at fixed parameters. Thus all labels of the enlargement have displacement at most $2D/d$, and their images cover the original window at every height with $o(T)$ bad length. We may also require $\int_{\rm window}\sup_y |G_x|=o(1)$ by the first estimate above. At almost every fixed height the vertical phase therefore agrees, up to $o(1)$ off length $o(T)$, with a common value across the window. That value changes by $o(1)$ over bounded height distances.
+
+\parthead{B.1}{A small correction on bad vertical trajectories}
+We may also require every label in that enlargement to have total absolute drift $\le 2D/d$ in the component. Indeed all trajectories there lie in the window enlarged by $6D/d$. The difference of their total absolute drifts is bounded by the integral of $|f_x|$ in this enlarged window, and the condition that it be at most $D/d$ removes width $O_{\kappa,D,r}(E)=o(X)$ by bounded overlap.
+
+Write $\zeta=1-\chi_v$ for the transported indicator of bad vertical labels of Section 10.1, of total width $o(R)$ at each reference height. For each window and component let $b_W$ be the width of such labels in its $3D/d$ enlargement plus the integral there of $\sup_y |J-1|$. By bounded overlap at fixed parameters,
+\[
+ \sum b_W=o(R),\qquad
+ \int_W\zeta(x,y)\dd x\le b_W,\qquad
+ \int_{W\times{\rm component}}\zeta |f|\lesssim_D b_W/d .
+\]
+The last two estimates follow by change of variables on each section and the total drift bound. Take $\Lambda$ tending to infinity sufficiently slowly that $\omega\sum b_W=o(E)$, even allowing fixed factors from any parameters below. Discard windows with $\omega b_W>\kappa^2$, of total width $o(X)$.
+
+For a smooth weight $0\le w_W\le1$ supported in the window with derivative $O(1/T)$ consider
+\[
+ Z_W(y)=\int w_W\zeta H_1\dd x ,
+\]
+where $H_1$ is the first component of $\mathbf H$. We have $|Z_W|\le\omega b_W$. As $D_v\zeta=0$, its distributional derivative equals
+\[
+ \int w_W\zeta\,\partial_y H_1\dd x-
+ \int \zeta\,\partial_x(w_W f H_1)\dd x .
+\]
+Indeed $\partial_y\zeta=f\partial_x\zeta$. Smooth approximation on initial labels justifies the calculation, so $Z_W$ has an absolutely continuous representative. The second term has total integrated absolute value $o(E)$ summed over working components and windows. When differentiating the product $w_W f H_1$, the three terms cost respectively $O_{\kappa,D}(\omega\sum b_W)$ by the last drift estimate, $O_r(\omega E)$, and $O(\delta E)$ by Section 1.
+
+\parthead{C}{Persistent split rows}
+For every integer $j$ let $h_j$ be the sum of the greatest absolute inclination and the total gap area on the vertical slab $|x-j|\le 40$, counting tiles meeting it. Then $\sum_j h_j\lesssim E$ by the fixed-radius smoothing and line supremum estimate in Section 1. Discard windows where the sum over $j$ within distance $10$ of the window exceeds $K\kappa$. Their total width is $O(X/K)$. Hold $K$ large and fixed. All estimates below apply to the remaining windows. Fix $0<\rho<1/20$, and take $\kappa$ sufficiently small depending on $K,\rho$.
+
+Along a vertical line list consecutive tiles traversed from bottom to top. An intervening gap has length denoted by $e$. A pair with $e\le1/10$ whose centers differ horizontally by an absolute amount in $[\rho,1-\rho]$ generates two persistent rows across the window. More precisely, after possibly reversing the horizontal direction for the initial indexing, label a lower row $(x_i,y_i)$ and upper row $(x'_i,Y_i)$ so $x'_i-x_i=p+O_\rho(K\kappa)$, $\rho\le p\le1-\rho$, and $x$ increases in both rows. Consecutive center differences in each row are $(1,0)+O_\rho(h_j)$ and $Y_i-y_i=1+O_\rho(h_j)$, with $j$ the nearest integer to $x_i$. If the upper tile initially lies to the left, use $p$ equal to one minus that horizontal distance, labeling it as $i-1$.
+
+\lead{Justification.}
+In a limiting exact tiling with horizontal sides, the initial pair has center height difference one, since the centers have vertical separation at most $1.1$ and the horizontal projections overlap by at least $\rho$. On an interior vertical line across this overlap there is no room for another tile. With the upper tile extending to the right, the next lower tile on the right is forced flush under the overhanging upper tile and to the right of the lower tile. Then the next upper tile is forced above this one. Indeed a point just below the overhang and just to the right of the lower tile must be covered, and the two old tiles forbid extension beyond either line. Continue on the left by interchanging the roles. This determines the next pair exactly. By compactness the corresponding centers in a near tiling are uniformly close to the prescribed locations, as long as the horizontal offset stays in $[\rho/2,1-\rho/2]$.
+
+The errors are $O_\rho(h_j)$. For two of these limiting neighbors take an inner interval of their overlap of length at least $\rho/4$. No other tile enters the gap there, by compactness, taking the inner interval well away from the endpoints. The side graphs differ from the corresponding flat faces by $O(h_j)$. Their nonnegative gap has integral at most $h_j$, giving the claimed normal separation by averaging. Applying this in both directions proves the step estimates. The cumulative error is $O_\rho(K\kappa)$ because the row advances by at least $1/2$ per step. This closes the induction, including a two-unit extension at the ends.
+
+\parthead{D}{Charging an entire split}
+Each row pair stays in two horizontal rows up to $O_\rho(K\kappa)$, including all center heights. Its interface lies in a horizontal slab of half-width $1/8$ about the initial contact height in the flat model. Distinct such slabs are disjoint. Indeed, at an interior abscissa away from endpoints of both pairs' horizontal tile projections, a height difference less than $1/3$ between the contact heights forces the upper tiles to coincide and the lower tiles to coincide by disjoint interiors. The two neighbors in each row are then unique by the argument in C, with offset still in $[\rho/2,1-\rho/2]$. Equal pairs are listed only once.
+
+In Sections D--E let $w=w_W$ be a smooth weight compactly supported in the window, obtained by rescaling a fixed nonnegative function on $(0,1)$ bounded by one, of mean $m$ arbitrarily close to one. Extend the signed angle through gaps along vertical lines by the value on the preceding tile, denoting the resulting field by $\theta^\#$. Put
+\[
+ v(y)=\int w(x)\theta^\#(x,y)\dd x .
+\]
+For a generating pair of rows let $a,b$ be its values on the bottom and top edges of the slab. Up to errors $O_{\rho,K,w}(\kappa^2)+o(1)$ these are $\sum_i w(x_i)\theta_i$ and $\sum_i w(x_i)\theta'_i$. Indeed gaps or edge ambiguity on either section have total width $O_\rho(K\kappa)$ by the step estimates, the maximal inclination is $O(K\kappa)$, and weight variation over a tile is $O_w(1/T)$.
+
+Let $m_L,m_R$ be the sums weighted by $w(x_i)$ of the midpoint gaps of the lower tile's top face against upper tiles $i-1,i$ respectively, evaluated on the affine continuations of the faces. Use nominal horizontal intervals of lengths $p,1-p$ on $[x_i-1/2,x_i+1/2]$, in that order. Put $F$ equal to the actual gap area in the slab between the indicated faces over their common horizontal domains within the window, only for $w_W(x_i)>0$ and trimming $C_\rho K\kappa$ inward at both ends. To leading order,
+\[
+ \begin{split}
+  F&\ge p m_L+(1-p)m_R,\\
+  2m_L&\ge p|b-a|,\qquad 2m_R\ge(1-p)|b-a|,\\
+  2(m_L-m_R)&=a+b .
+ \end{split}
+\]
+In these three formulas allow additive errors $O_{\rho,K,w}(\kappa^2)+o(1)$ per slab, with $o(1)$ as $E\to\infty$ at fixed parameters. The bounds on $F,m_L,m_R$ follow by affine integration and nonnegativity on the trimmed overlap. In particular a nonnegative affine gap on an interval of length $p$ has midpoint value at least $p/2$ times its absolute slope. Apply the triangle inequality to the weighted slope differences, shifting the upper indices by one when necessary. Moving endpoints by $O_\rho(K\kappa)$ costs $O_\rho(K\kappa\,h_j)$ per cell as all gaps and slopes are $O_\rho(h_j)$. For the trimming, all tiles involved lie between concentric
+axis-parallel squares of sides $1\pm O(h_j)$. A third tile containing
+a point of the trimmed gap would have its inner square overlapping both
+displayed inner squares in the horizontal projection, by the trimming.
+It overlaps at least one vertically since the gap is $O_\rho(h_j)$.
+This contradicts disjoint interiors. The trimming constant is chosen
+larger than the constants in the center and face errors.
+
+\parthead{E}{The role of phase coherence}
+The two midpoint expressions before weighting are, to the indicated accuracy,
+\[
+ Y_{i-1}-y_i-1+\tfrac{1-p}{2}(\theta_i+\theta'_{i-1}),
+ \qquad
+ Y_i-y_i-1-\tfrac p2(\theta_i+\theta'_i).
+\]
+The face slopes differ from angles by $O(h_j^3)$, and the intercept corrections are $O(h_j^2)$. Reindexing the angle sums costs $O_w(K\kappa/T)$. We must therefore bound $\sum_i w(x_i)(Y_{i-1}-Y_i)$.
+
+Apply B at an ordinary height through the central portions of all upper tiles. Within a tile $\phi_v$ equals $Y_i-1/2+O(\alpha_i')$ modulo one. Since $\sum_i\alpha_i'=O(K\kappa)$, all but $o(T)$ of the $Y_i$ agree to $o(1)$ modulo one. Their total range is less than $1/4$, so the same holds as real numbers with an appropriate common representative. Summation by parts with weight differences $O_w(1/T)$ gives $o(1)$ for the required sum. This proves the last relation of D.
+
+Writing $z=|b-a|$, the three relations imply
+\[
+ 2F\ge\max\{p z-(1-p)(a+b),\ (1-p)z+p(a+b)\}
+       \ge \big||a|-|b|\big|.
+\]
+For the last inequality use $\min(|a-b|,|a+b|)=\big||a|-|b|\big|$. One of the two displayed expressions is a convex combination of $|a-b|$ and $|a+b|$. The maximum also dominates $\rho\max(|a|,|b|)$, by taking the expression with a nonnegative contribution from $a+b$.
+
+Declare the slab active if $\max(|a|,|b|)>\rho\kappa$. There are $O_K(\rho^{-2})$ active slabs per window, since each then costs at least $\rho^2\kappa/4$ by choosing $\kappa$ sufficiently small and $E$ large. Mark the face pairs counted in their $F$, marking both upper neighbors of every contributing lower tile and using the trimmed domains. Their gap regions, over all windows and walls, are disjoint since we use only the enlarged components and discarded windows near perpendicular components. Write $\mathcal V$ for their union. We will use only slabs lying in the component, choosing the two outer evaluation heights in its margins off all slabs. A slab touching the edge of the component can be ignored by choosing these heights at least two units from the edge.
+
+\parthead{F}{An averaged angle outside the slabs}
+Use a cap $a=\sqrt\kappa$ and put
+\[
+ A_1=(\bG^a-\bG^\lambda)_1,\qquad
+ u_W(y)=\int w_W A_1\dd x-Z_W(y).
+\]
+Here $\kappa\to0$ sufficiently slowly, after fixing $K,\rho$, so that $K\kappa<a$, $\omega<a$. Use $r<1/100$. On the bottom and top edges of each split slab, $u_W$ differs from $v$ by $O_{\rho,K,w}(\kappa^2)+o(1)$ uniformly. Indeed $|Z_W|\le\kappa^2$, and subtracting the low vector costs at most $\lambda T=o(1)$. Throughout the smoothing radius the angle still agrees with the same row values except for horizontal gaps and edge ambiguity of total width $O_\rho(K\kappa)$ on each section. For a horizontal translation use the weight translated instead, at cost $O_w(K\kappa/T)$. The bound on the inclination here is $O(K\kappa)$. This is the argument of D also for the smoothed field.
+
+Across inactive slabs the change of $(|u_W|-2\rho\kappa)_+$ therefore vanishes for small $\kappa$, large $E$. Across active slabs its absolute change is at most $2F+O_{\rho,K,w}(\kappa^2)+o(1)$ by E. For the variation outside the split slabs, define
+\[
+ D_0=\sum\int w_W |\partial_y A_1-\zeta\partial_y H_1|\dd x\dd y ,
+\]
+using only working windows with positive peak as specified in H, inside the component between the chosen outer heights and outside all its split slabs. Add the rotated versions as usual. By B.1 this controls the total outside variation up to $o(E)$.
+
+Let $E H'_E$ denote the total (unnormalized) high charges on the strips at fixed $j$ of A, omitting for horizontal strips the charges $\zeta |\partial_y\mathbf H|$ on active slabs and similarly after rotation. This omission is $o(E)$, since $|\nabla\mathbf H|\lesssim_r\omega$, the bad width at any height is at most $b_W$, and each window has boundedly many active slabs by E. In particular on working horizontal windows there are no high charges on $|\partial_y\mathbf H|$ other than those with weight $\zeta$ outside active slabs.
+
+\parthead{G}{The joint estimate}
+For each fixed test side $M_1>2$ we show
+\begin{equation}\label{middlejoint}
+ \|\partial_x\bG_\lambda\|_1+\|\partial_y\bG_\lambda\|_1
+ +E H'_E+2(1-2\rho)D_0+4|\mathcal V|
+ \le \big[(4+C_{M_1}\rho)(1+20/M_1)^2+o(1)\big] E .
+\end{equation}
+In this estimate $C_{M_1}$ is independent of $r$, and one can let $\rho\downarrow0$ before $M_1\to\infty$. First fix $M_1,r$. We use the local proof of Sections 1--2 with an additional allowance $C_{M_1,r}\lambda$ per marked pair meeting the enlarged test square. The number of such pairs globally is $O_\rho(X)$ since each active slab costs $\rho^2\kappa/4$ and uses $O(T)$ pairs. Hence these allowances integrate to $o(E)$ after averaging translations.
+
+In the compactness argument take the extra allowance for low
+jumps to be at least $4\lambda$ per marked contact. This pays the bound $2\ell_e^2$ times a raw low jump of at most $2\lambda$. Subtract it
+before dividing by $\varepsilon$. If marks occur and
+$\lambda/\varepsilon$ diverges, the allowance alone suffices since
+normalized jumps are bounded. Otherwise the limit of that ratio
+can be taken on a subsequence.
+
+On a failure sequence with $\kappa\to0$, local gap area $\varepsilon$ in the enlarged test square tends to zero. Indeed the smooth terms are $O_{M_1,r}(a)$, the marked gaps are $O_\rho(K\kappa)$ and only boundedly many face pairs occur there. Take a local limit as in Section 2. If the limiting orientation is away from the axes then the normalized smooth terms tend to zero and there is no marked pair. In the aligned case normalize the signed capped fields separately after subtracting reference tile values, as in Section 2. Their gradients converge uniformly after normalization and smoothing. The three ranges on positive absolute inclinations,
+\[
+ [0,\lambda],\quad(\mu,\omega],\quad
+ (\lambda,a]\setminus(\mu,\omega],
+\]
+give respectively the first component of the low field, $H_1$, and $A_1-H_1$. Since the underlying functions of signed angle are nondecreasing with sum Lipschitz of constant one, their absolute jumps add. Denote the three limiting absolute jumps by $l_e',h_e,b_e$ across interface $e$ of length $\ell_e$.
+
+A marked contact has length in $[\rho/2,1-\rho/2]$ in the limit. All marked gap regions in the test square are supported in shrinking neighborhoods of marked segments. The thin rectangles for unmarked segments can be trimmed away from these, as in Section 2. If $\tau$ is the limiting fraction of $\varepsilon$ assigned to marked area in the test square,
+\[
+ \sum_{\rm unmarked}\ell_e^2(l'_e+h_e+b_e)\le2(1-\tau).
+\]
+\parthead{G.1}{Assigning each contact to a side}
+
+\lead{Locality of the assignment.}
+Work first in the aligned limiting tiling. Each derivative of a piecewise
+constant field is a signed measure on the interfaces normal to that
+direction. After convolution, the absolute contribution of a jump of
+size $x$ on a segment of length $p$ is at most $px$ in the integral
+over the test square. A variable weight bounded by $c$ on its convolution
+support changes this to at most $cpx$. This estimate follows from
+positivity and unit mass of the common kernel. It also works for weights
+depending on the packing, since the normalized smoothed gradients
+converge uniformly on the test square.
+
+If the square meets a working horizontal window in the support of
+$D_0$ or a marked horizontal contact, orient the coordinates as at that
+wall. The exclusion in A.2 leaves a distance tending to infinity to
+perpendicular working regions and to their fixed-$j$ high strips.
+The opposite wall is separated by the midline truncation. The support
+of the rescaled weight is a distance tending to infinity from the
+window ends. These statements hold on every fixed enlargement of the
+test square. Interchange coordinates for a vertical window. With no such
+window, ordinary high charges at an intersection are still safe. With
+strip indicators $s,t$ for the two directions, the coefficients of
+$|\partial_x\mathbf H|$ and $|\partial_y\mathbf H|$ are at most
+\[
+ s\chi_h+t(1-\chi_h)\le1,\qquad
+ s(1-\chi_v)+t\chi_v\le1.
+\]
+An omitted term only reduces these bounds. The low field is counted
+globally once.
+
+\lead{Ordinary splits.}
+Group horizontal contacts by the top face of the lower tile, vertical
+contacts by the right face of the left tile. On reflection or rotation
+make these choices in the local coordinates just fixed. Group every
+such face of a tile meeting the unit enlargement of the test square,
+including its entire contact even if only part contributes. Include
+also the full perpendicular edges used below, once each. All these
+segments are in the fixed inner region used for the area estimate.
+
+Suppose the lengths on a split face are $p,q$ with $p+q=1$. The
+neighbors have disjoint unit projections on the same line, so there
+are exactly two. They share a full perpendicular edge whose endpoint
+lies strictly inside the chosen face. Write $x,y$ for the jumps on the
+two parts in one scalar channel, and $h$ for the jump on the full
+edge. The reverse triangle inequality gives $|x-y|\le h$. In fact
+\begin{equation}\label{fee}
+ px+qy\le 2(p^2x+q^2y)+h/8.
+\end{equation}
+Take $p\le q$ by exchanging the two parts. The excess on the left is
+$p(1-2p)(x-y)-(1-2p)^2y$, and $0\le p(1-2p)\le1/8$.
+
+Assign the last term of \eqref{fee} to that specific endpoint.
+At the endpoint the two neighbors occupy both quadrants on one side.
+Only one tile on the other side can have the endpoint in the relative
+interior of its face, since two would overlap. Thus different splits
+choose different pairs consisting of a full edge and one of its two
+endpoints. The two possible fees add to at most $h/4$. An ordinary
+full edge therefore spends at most $h+h/4\le2h$, including its own
+direct cost. An edge with increased direct cost will have no such
+fees in that channel.
+
+\lead{Marked pairs.}
+The limit length of a marked contact is in
+$[\rho/2,1-\rho/2]$. Both pieces of the same top face were marked
+together. Its limiting horizontal interface has only a normal
+derivative. Its distance from the edges of the active slab is at
+least $1/10$ for sufficiently small $\kappa$, and $r<1/100$.
+The full convolution therefore misses $D_0$ and the retained normal
+high charge. No perpendicular strip can reintroduce that charge.
+The low estimate still uses \eqref{fee} on the complete split.
+Its two squared-length terms are paid separately by the marked-pair
+allowances, since each raw low jump is at most $2\lambda$. Its endpoint
+fee is charged in the low channel on an unmarked full edge.
+
+\parthead{G.2}{The simultaneous estimate}
+Suppose a term of $D_0$ is present, with the window horizontal.
+On its support the derivative decomposes as
+\[
+ \partial_y A_1-\zeta\partial_y H_1
+ =\partial_y(A_1-H_1)+(1-\zeta)\partial_y H_1 .
+\]
+The middle channel uses only horizontal contacts. If a limiting
+horizontal contact has length strictly between $\rho$ and $1-\rho$,
+so does the other piece on its top face. A compact interior interval
+of overlap in the approximating packing gives consecutive tiles with
+gap less than $1/10$ and center offset in $(\rho,1-\rho)$. By C and D
+these generate a split slab containing both convolutions. Neither can
+contribute to $D_0$, even for an inactive slab. If the slab meets a
+component boundary, the two-unit clearance at the evaluation heights
+gives the same exclusion.
+
+On horizontal contacts with $\ell_e\ge1-\rho$ the middle cost is
+at most $2(1-2\rho)\ell_e b_e\le2\ell_e^2 b_e$.
+Those of length at most $\rho$ cost $O_{M_1}(\rho)$ in total.
+Indeed only boundedly many tiles meet the fixed enlargement. Their
+normalized jumps are uniformly bounded independently of $r$ and
+$\rho$. Otherwise take a further limit and join the limiting centers
+by a finite chain of positive-length crossings, as in Section 2 of
+the main note. The affine gaps bound the angular difference by a
+fixed multiple of $\varepsilon$ along that subsequence, a contradiction.
+
+\lead{High charges.}
+Pass to a subsequence for the following alternatives.
+If there is no good vertical label in the test square then $\zeta=1$
+there. The term of $D_0$ contains no high jump. All the high charges
+are ordinary and \eqref{fee} applies to both directions, omitting
+the entire marked sides.
+
+Otherwise choose a point on a good vertical trajectory in each test
+square. Section 10.2 of the main note gives convergence in mean of the
+vertical character to a constant on a box about that point containing
+the fixed enlargement, after taking a subsequence of constants.
+In the aligned limit each tile has vertical phase equal to the
+ordinate of its bottom edge modulo one, up to a common translation.
+Thus the ordinates all agree modulo one. Two tiles sharing a positive
+vertical segment have bottom ordinates differing by strictly less
+than one, hence equal. Every such vertical segment is full.
+In particular a horizontal full edge cannot be used to pay a fee
+for a vertical split anywhere in the enlarged region.
+
+The normal high coefficient on the outside term is bounded by
+\[
+ \zeta+2(1-2\rho)w_W(1-\zeta)\le 2(1-2\rho).
+\]
+Elsewhere it is at most one. The long horizontal contacts therefore
+cost at most $2\ell_e^2 h_e$ and the short ones together cost
+$O_{M_1}(\rho)$. Intermediate unmarked splits use \eqref{fee}.
+They charge only full vertical edges, whose direct coefficient is at
+most one. This is exactly where the common-phase conclusion is used.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}
+>{\raggedright\arraybackslash}p{.32\linewidth}
+>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+Contact or region & Direct charge & Endpoint or area assignment\\
+\midrule
+Ordinary split, either direction &
+$2(p^2x+q^2y)$ & $h/8$ on the shared full edge at the split\\[3pt]
+Ordinary full edge & At most $h$ & At most two fees of $h/8$\\[3pt]
+Increased normal charge & Long pieces use $2\ell_e^2$ times the jump &
+Short pieces enter the error. No fee on an increased full edge\\[3pt]
+Marked pair of pieces & Low allowance only &
+Both normal terms omitted. Count trimmed area once\\[3pt]
+Crossing of perpendicular strips & Complementary high weights &
+No marked area or outside term there\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The assignments are made separately in the additive jump channels.
+Each unmarked segment consequently pays at most twice its squared
+length times the sum of its three jumps, apart from the short-piece
+error. Including the marked area gives
+$4(1-\tau)+4\tau+C_{M_1}\rho$ after normalization, in addition to
+the allowances already removed. Integrating over translations proves
+\eqref{middlejoint}. The diagonal in K permits the smoothing radius
+to decrease while preserving this estimate.
+
+\parthead{H}{From the window estimate to the cap}
+Choose an outer height in each component margin at least two units from either end and outside the slabs with $|u_W|\le 2\rho\kappa$. Failure costs at most $O_\rho(X/M)$ window width per margin. Indeed the available heights have length at least $cMR$ because the slabs have width $1/4$ and distinct interfaces have separation at least $1/3$ for small $\kappa$ by the same uniqueness argument. If all these heights fail, integrate the convolution of $\alpha$ restricted to $\alpha\ge\rho d$ on the window. This costs at least $cMR\rho\kappa$, since $|Z_W|\le\kappa^2$. The total integral over these angles is $O_\rho(RXd)$ by the dyadic bound of Section 6 above $\rho d$ and Section 1 above $E^{-1/4}$. Division by the required cost and multiplication by $T$ give the assertion.
+
+Let $P_W$ be the supremum of $(|u_W|-2\rho\kappa)_+$ between the chosen heights outside the slabs, over all components of the wall. Define $b_E(x)=P_W/(m\kappa)$ throughout this window. Windows with $P_W=0$ need no charges. The number with $P_W>0$ is $O_\rho(E/\kappa)$ since each requires $\sum h_j\gtrsim\rho\kappa$. Use the extra charges only from these windows.
+
+The truncated value starts and ends at zero in each component, so $2P_W$ is bounded by total variation outside slabs plus the changes across them. By E and F,
+\[
+ 2\sum_W P_W
+ \le D_0+2|\mathcal V|+O_{\rho,K,w,M}(\kappa E)+o(E).
+\]
+Since $T/X=\kappa/E$, multiply the last inequality by $2(1-2\rho)$ and use \eqref{middlejoint} to obtain
+\[
+ L'+H'_E+\frac{4m(1-2\rho)}X\sum_s\int b_E
+ \le (4+C_{M_1}\rho)(1+20/M_1)^2+O(\rho)+o(1).
+\]
+\parthead{I}{Sampling under either cap}
+Summed over windows, the vertical variation of $u_W$ is $O(E)$ on the components by Section 1 and B.1, without excluding slabs. Replacing $u_W$ inside a slab by its value at the lower edge thus costs a total $O(E)$ in $L^1(\dd y)$ summed over windows. Upon dividing by $mT$ and integrating in $x$ this is still $O(E)$. Uniformly, $u_W/(mT)$ differs from the $w_W$-weighted horizontal average of the signed field $(\bG^a)_1$ by at most $(\kappa d+\lambda)/m$. The signed angle differs from that horizontal average by $O(TE+E^2)$ in integrated absolute value on the working windows. Indeed there $(\bG^a)_1$ is the smoothed signed angle. Use the translation estimate for the first-order angular coordinate $\sin(4\theta)/4$ of Section 6 after fixed smoothing, whose $L^1$ error from the raw angular coordinate is $O(E)$. The raw coordinate differs from signed angle by $O(\alpha^2)$ on the full angle chart, summing to $O(E^2)$ by Section 1. All these errors are $o(RXd)$.
+
+It follows on each fixed chosen strip that
+\[
+ \int_{\text{working columns}}\frac1R
+ \int_J\left(\frac{|\theta(x,y)|}{d}-b_E(x)-\frac{3\rho}{m}\right)_+
+     \dd y\dd x=o(X).
+\]
+The slack from $2\rho/m$ to $3\rho/m$ absorbs $(\kappa+\lambda/d)/m$ pointwise. These bounds need no small error per exceptional column.
+
+Impose the last displayed requirement in mean on sampled columns by discarding $o(X)$ more width, with the slack $3\rho/m$. The cost of all previous exclusions can be arbitrarily small compared to $X$, by first choosing the tolerance in Section 16, then small $\rho$, then large $K,M,D$ and finally small $\kappa$ in a diagonal limit. We retain the original requirement $a_E\le K'$ for large fixed $K'$ by Markov. The same section proofs as in Section 10 work with this larger fixed bound throughout. Use Section 16 with $2A$ there increased to $K'$ and choose $K'$ before choosing the finite strips.
+
+\parthead{J}{Using the second budget}
+In Section 17 use $n$ bins per unit of $z$, sampling with threshold $\min(a_E,b_E)\le A(i-1)/n$ for bin $i\ge 2$ and omitting bin $i=1$. Choose $3\rho/m<A/n$ for the fixed $n$. Before passing to limits, take a subsequence on which the minimizing cap at each sampled column is fixed. There are only finitely many choices. The corresponding bound from Section 10 or from I ensures $|u_i|\le A z_i$ almost everywhere. At a good column the remaining nonzero tests require $1\le i-1<n\min(a_E,b_E)/A$, so their total weight is at most $\min(a_E,b_E)$. Omitting the first bin costs $O(A/n)$ in the weighted mean. For each wall use the price
+\[
+ B'_s=\frac{2}{X}\int_{\mathrm{working}}\min(a_E,b_E)\dd x\le B_s+o(1).
+\]
+First fix the error tolerance, take $K'$ large, exclude all $a_E>K'$ and fix the finite strips. The excluded columns cost $O_A(X/K')$ in the summed section tests since their total weight is at most $16A/15$. For the remaining columns proceed as in Section 17. Take $j$ large enough to include the chosen strips and approximate $H'$ by the fixed-$j$ totals. Then take $n,M_1$ large, $\rho$ small with $3\rho/m<A/n$, and $K,M,D$ large. Let $m\to1$ and all errors tend to zero. By Section H we have $L'+2B'+H'\le4$ in these limits. The fixed limiting $H'$ was chosen before $A$. In the Cauchy estimate of Section 17 one can replace $L'B'$ by $(4-H')^2/8$, which depends only on $H'$, so the subsequent choice of $A$ there remains valid.
+Consequently $L'B'(H')^{2/3}\le9/8$ by weighted AM--GM, attained in this relaxation at $(L',B',H')=(3/2,3/4,1)$.
+Equivalently, put $u=\sqrt A$ and $c=c_0/(2\sqrt{m_*})$.
+For every $u>0$ with $u^3 cH'\le256/5$ the squared wall estimate gives
+\[
+ \tfrac56Yu^2(32/5-u^3cH'/8)^2
+ \le L'B'\le (4-H')^2/8 .
+\]
+Double both sides. This is precisely the main estimate with $2Y$
+and both relaxed budgets equal to $(4-H')/2$. Thus the dependence
+of the two sampled costs on $u$ causes no exchange of quantifiers.
+The resulting lower coefficient is $2^{3/8}$ times the corresponding
+coefficient in Section 17.
+
+\parthead{K}{Limits and numerical consequences}
+Here is one way of making a common diagonal choice.
+Write $L_0=\log(2+E)$ and set $\Lambda=L_0^{1/8}$.
+At each fixed smoothing radius $r$ and fixed window parameter
+$\kappa$, Section 10.1 bounds the bad width at a reference section
+by $O_r(R/\sqrt{L_0})$. Thus the enlarged windows in B.1 have
+$\sum b_W=O_{r,\kappa,D,M,j}(R/\sqrt{L_0})$ by bounded overlap.
+In particular $\omega\sum b_W=o(E)$ even after multiplication
+by any fixed constants required in the derivative or slab bounds.
+
+Take a countable set of parameter choices with integer strip counts,
+$j,M_1,K,K',M,D$, rational $\rho$, and a sequence of smooth weights
+whose means tend to one. The estimates for fixed parameters are
+uniform in the positions of the strips. At stage $i$ use
+$r=1/(101+i)$ and the first $i$ choices. Take $\kappa$ sufficiently
+small for these choices, then $E$ sufficiently large. In particular
+one can make all residual errors from the row estimates that tend
+to zero with $E$ smaller than $\kappa^2/i$ per slab. The local estimate
+of G for fixed $r$ holds to arbitrary tolerance for all sufficiently
+small $\kappa$ and then all sufficiently large $E$, by its
+contradiction argument. Impose also the original estimates at this
+radius and $1/r\le\log(2+E)$. Increase the starting sizes of the
+stages as needed. This fixes the diagonal before extracting the
+high-angle limits on the common nested strip selections.
+No choice of $A$ is used here.
+
+\lead{Final calculation.}
+At the choice of $A$ in Section 17 the new bound on the product
+changes $9/4$ there to $9/8$. The eighth power thus acquires a
+factor of eight. With Appendix P and the integer inequality this gives
+\[
+ \left(\frac{128}{15}\right)^3
+ \left(\frac{128}{5c_0}\right)^2\cdot 2\cdot8
+ =\frac{439804651110400000}{2644666443},
+ \qquad c_0=\frac{19794}{100000}.
+\]
+With Appendix P and the elementary inequality in Section 18.1,
+the eighth power is $2^{40}\sqrt{15}/30375$. Either version
+would imply $s(k^2-\lfloor 10 k^{3/8}\rfloor)=k$ for every
+sufficiently large integer $k$. No explicit starting integer follows.
+\end{document}

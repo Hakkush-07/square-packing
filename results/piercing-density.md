@@ -223,10 +223,10 @@ This condition concerns **every pair**. The argument identifies contacts whose l
 
 ```math
 \rho_d\le \sqrt m
-\left(\max\left\{
+\left(\max\left\lbrace
 \frac{\lfloor m^2/4\rfloor}{m},
 \frac{(d-1)(d+2)}{3m}
-\right\}\right)^{d/2}.
+\right\rbrace\right)^{d/2}.
 ```
 
 This recovers $2/\sqrt3$ in the plane and 2 in space. In large dimension a probabilistic argument gives a smaller upper bound,

@@ -25,7 +25,7 @@ For $N\ge1$, every rectangular box with three lengths in $[N,2N]$ admits a packi
 
 ```math
 W_3(L)\le C L^{3/2}\quad(L\ge1),\qquad
-W_3(k+r)\le C k^{3/2}\quad(k\ge1,\ 0\le r\le1).
+W_3(k+r)\le C k^{3/2}\quad(k\ge1,\;0\le r\le1).
 ```
 
 The second estimate holds even if the fractional part varies with $k$. [Box theorem](../SquarePacking/CubePacking/CubicWaste.lean#L36) · [Pointwise bound](../SquarePacking/CubePacking/CubicWaste.lean#L82) · [Asymptotic bound](../SquarePacking/CubePacking/CubicWaste.lean#L87) · [Uniform estimate](../SquarePacking/CubePacking/CubicWaste.lean#L97) · [Half-integers](../SquarePacking/CubePacking/CubicWaste.lean#L104)
@@ -98,7 +98,7 @@ A change of scale in the tilted rows proposes, uniformly for large $k$ and $0<\d
 
 ```math
 W_3(k-\delta)\lesssim
-\max\{k^{14/11},\,k^{3/2}\delta^{5/16}\}.
+\max\lbrace k^{14/11},\,k^{3/2}\delta^{5/16}\rbrace.
 ```
 
 The two costs agree at $\delta=k^{-8/11}$. Taking the left limit would give $D_3(k)=O(k^{14/11})$. The construction chooses $p=\min(k^{1/11},\delta^{-1/8})$ and $\lambda=k/p^{11}$. It packs long prisms with integral bases and then narrows the end pieces. The uniform estimates in $\lambda$, integer cuts and thin ends still need review. [Higher-dimensional extension](hypercube-packing.md#comparable-boxes-and-compression-near-an-integer)

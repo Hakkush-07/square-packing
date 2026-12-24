@@ -21,8 +21,14 @@ def math_error(tex):
         return "omit dollar delimiters inside math"
     if re.search(r"\\(?:operatorname|rm)(?![a-zA-Z])", tex):
         return r"use \mathrm{...} for upright names on GitHub"
+    # Prefer named delimiters in display math too. Skip double backslashes
+    # so row separators followed by whitespace do not trigger the check.
     depth = 0
     for token in re.findall(r"\\.|[{}]", tex):
+        if token in (r"\{", r"\}"):
+            return r"use \lbrace and \rbrace or parentheses for visible braces"
+        if token == "\\ ":
+            return r"use a named space such as \quad instead of an escaped space"
         if token == "{":
             depth += 1
         elif token == "}":
@@ -31,6 +37,14 @@ def math_error(tex):
                 break
     if depth:
         return "unbalanced braces in math"
+    environments = []
+    for action, name in re.findall(r"\\(begin|end)\{([a-zA-Z*]+)\}", tex):
+        if action == "begin":
+            environments.append(name)
+        elif not environments or environments.pop() != name:
+            return f"unmatched end of {name} in math"
+    if environments:
+        return f"unclosed {environments[-1]} in math"
 
 
 def inline_errors(line):

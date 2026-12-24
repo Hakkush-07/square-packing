@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\paperdetails{Extra squares and a fixed tilt}
+  {Uniform additive gaps above a grid and one pair of orientations for all large grids}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\lean}[2]{\href{\repo/SquarePacking/#1.lean}{#2}}
+\newcommand{\ws}[2]{\lean{WastedSpace/#1}{#2}}
+\newcommand{\band}[2]{\lean{Finite/Goebel/#1}{#2}}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much room do the first $m$ extra unit squares need above a $k\times k$
+grid? After subtracting $k+m/(2k)$, the positive remainder has order
+$k^{-2/5}$ with unrestricted orientations or with three, and $k^{-1/3}$
+with two. The estimates hold uniformly up to $m=(2-\eta)k$ for fixed
+$\eta>0$. For $m=\lfloor\alpha k\rfloor$, a single pair of orientations
+suffices below side $k+\alpha/2+\Delta$ for every integer
+$k\ge 27/(2\Delta^3)$. We give the pair explicitly.
+\end{abstract}
+
+\section{The additive gap}
+Let $s_j(n)$ be the least side of a square containing $n$ closed unit
+squares with disjoint interiors and at most $j$ orientations modulo
+$\pi/2$. Write $s=s_\infty$ for the unrestricted minimum. At a given
+side $L$, let $W_j(L)$ denote the minimum uncovered area under the same
+restriction. Thus $W_j(L)=L^2-N_j(L)$, where $N_j(L)$ is the largest
+admissible count. Write $W=W_\infty$.
+
+\begin{theorem}\label{gap}
+Fix $0<\eta<2$. For integers $1\le m\le(2-\eta)k$, put $n=k^2+m$
+and $y=k+m/(2k)$. As $k\to\infty$, uniformly in $m$,
+\[
+\begin{aligned}
+s(n)-y&\asymp_\eta s_3(n)-y\asymp_\eta k^{-2/5},\\
+s_2(n)-y&\asymp_\eta k^{-1/3}.
+\end{aligned}
+\]
+The same estimates hold with $\sqrt n$ in place of $y$.
+\end{theorem}
+
+For $m$ much larger than $k^{3/5}$, a bound of order $m/k+k^{-2/5}$
+for $s(n)-k$ leaves the coefficient of $m/k$ undetermined. The theorem
+fixes that coefficient at $1/2$. For $1\le m\le k$ one may take $\eta=1$.
+The exclusion near the next grid matters. At $m=2k$, that grid gives
+$s_j(n)\le k+1=y$ and $y-\sqrt n=1/(y+\sqrt n)$.
+
+\paragraph{Upper bounds.}
+The \band{Upper}{two-band and staircase bounds} for every $n\ge1$ give
+\[
+s_2(n)\le\sqrt n+\frac{3}{(2\sqrt n)^{1/3}},\qquad
+s(n)\le s_3(n)\le\sqrt n+\frac{1000}{n^{1/5}} .
+\]
+Since $k\le\sqrt n\le y$, these give the upper estimates for both
+choices of baseline. The main question is how much waste survives
+at the least possible side when $m/k$ tends to zero.
+
+For a fixed proportion $m=\lfloor\alpha k\rfloor$, the two-orientation
+bound tends to the optimal offset $\alpha/2$. It allows the angle to
+change with $k$. Section~3 shows how to choose a single tilt once
+the tolerance is specified. Section~4 compares the first grid sizes
+guaranteeing the required accuracy.
+
+\newpage
+\section{Waste just above the grid}
+
+For large $k$ and $0<r\le1/2$ we use
+\begin{equation}\label{near}
+ W(k+r)\asymp\min\{kr,k^{3/5}\},\qquad
+ W_2(k+r)\asymp\min\{kr,k^{2/3}\}.
+\end{equation}
+The first estimate is Gerko's Theorem~3(a)~\cite{gerko}. We give a
+\ws{AboveGridWaste}{derivation from the grid and diagonal estimates}.
+The second is the \ws{TwoOrientationAbove}{two-orientation transition bound}.
+
+Write $L=k+r$ and let $E=L^2-N$ be the waste of a packing. If $E\ge kr$,
+the desired lower bound follows. Otherwise $N-k^2>Lr$. Put
+$A(t)=\sum_{\gamma_i\le t}\gamma_i^2$, where $\gamma_i$ is the
+inclination of tile $i$ to the nearest axis.
+
+\paragraph{Why the factor $r$ matters.}
+In each coordinate give the first $r$ units of every unit interval
+weight zero and the rest weight $1/(1-r)$. The product weight integrates
+to $k^2$ on the board, since the last fractional interval has weight
+zero. Each upright tile has mass one. The
+\ws{TiltScales/GridEnergy}{grid estimate} bounds the total deficit in
+tile mass. It charges inclinations at most $t$ to their squared angles
+and bounds the remaining error using the uncovered area. Dropping a
+nonnegative term on the left gives
+\[
+ N-k^2\le8rA(t)+DrE/t\qquad(t>0).
+\]
+Both terms on the right contain $r$, even if $t$ is much smaller than
+$r$. Take $x=k^{1/5}$ and $t=x^{-2}$. Cancel $r$ and use the
+\lean{Fourier/DiagonalRigidity}{diagonal energy bound} at scale $1/x$ to obtain
+\[
+ k\le 8A(x^{-2})+DEx^2
+ \le 8C(1+Ex^2+E^2/x)+DEx^2.
+\]
+On division by $k=x^5$ the right side becomes
+$8C/k+(8C+D)u+8Cu^2$, where $u=E/x^3$. Thus $u$ is bounded away from
+zero. The grid and the \ws{Orientations}{three-orientation construction}
+supply the matching upper bounds.
+
+\begin{proof}[Lower bounds in Theorem~\ref{gap}]
+Take $(j,p)=(\infty,2/5)$ or $(2,1/3)$ and set $L=s_j(n)=k+r$.
+The \ws{GridThreshold}{unrestricted} and
+\ws{OrientationThreshold/Cap}{two-orientation} first-extra-tile
+bounds give $r\gtrsim k^{-p}$. The upper bounds on page~1 give
+$r\le1-\eta/2+O(k^{-p})\le1-\eta/4$ for large $k$.
+
+If $r\le1/2$, then $kr\gtrsim k^{1-p}$, so \eqref{near} gives
+$W_j(L)\gtrsim k^{1-p}$. Otherwise $\dist(L,\mathbb Z)\ge\eta/4$,
+and the waste bounds away from integers for
+\ws{RealSides}{arbitrary rotations} and \ws{TwoOrientationLower}{two angles}
+give $W_j(L)\gtrsim_\eta k^{1-p}$.
+
+An optimal side may accommodate more than $n$ tiles. Hence the
+inequality we need is $L^2-n\ge W_j(L)$. Since $y^2-n=m^2/(4k^2)\le1$,
+\[
+ L-y=\frac{L^2-n-(y^2-n)}{L+y}
+ \ge \frac{W_j(L)-1}{L+y}\gtrsim_\eta k^{-p}.
+\]
+This also bounds $L-\sqrt n$ from below. Finally $s_3(n)\ge s(n)$.
+\end{proof}
+
+\newpage
+\section{One tilt for every sufficiently large grid}
+\begin{theorem}\label{fixed}
+Let $0<\alpha<2$ and $0<\Delta<1-\alpha/2$. There are an angle $\theta$
+and a number $h<\alpha/2+\Delta$, both independent of $k$, such that
+$k^2+\lfloor\alpha k\rfloor$ squares fit at side $k+h$ with orientations
+$0,\theta$ for every integer
+\[
+ k\ge K=\left\lceil\frac{27}{2\Delta^3}\right\rceil .
+\]
+For rational inputs, $\cos\theta$ and $\sin\theta$ can be obtained with
+rational arithmetic and one square root.
+\end{theorem}
+
+The \band{Assembly}{two-band packing lemma} uses integers $a,q>0$ and
+$c,u>0$ with $c^2+u^2=1$. If $L-a=qc+u$ and $c+qu\le a$, an upright
+core and two bands at $\theta=\arccos c$ give a count at least
+\begin{equation}\label{count}
+ M(L)=(L-u)^2-q(2+uc-2u^2).
+\end{equation}
+To see the count, turn one band by a quarter turn. Both bands now have
+height $H=qc+u$, with widths $W=a,L$. In coordinates rotated through
+$\theta$, a unit-width strip starting at $z$ admits a stack of at least
+$i$ tiles, $1\le i\le q$, precisely when
+\[
+ icu\le z\le cW+uH-1-icu .
+\]
+Taking all starts in $\mathbb Z-\lambda$ for a common uniform shift
+$\lambda\in[0,1)$ gives a mean count equal to the sum of these interval
+lengths, namely $qcW-q(1+uc-u^2)$. Add the two means and $a^2$ to
+obtain~\eqref{count}. Some pair of shifts attains at least this value.
+See also \href{\repo/papers/smaller-squares-for-goebel-packings.pdf}{\emph{Smaller squares for G\"obel packings}}, Section~4.
+
+\begin{proof}
+Set $t_0=3/\Delta$ and choose
+\[
+ t=t_0+\frac{\alpha}{3(t_0+1)^2},\qquad r=\frac1t,\qquad
+ q=\left\lceil\frac{t^2}2\right\rceil,\qquad h=\frac\alpha2+3r.
+\]
+The small increase in $t$ makes $h<\alpha/2+\Delta$. Since
+$3<t_0<t<t_0+1$, we have
+$t^3-t_0^3<3(t_0+1)^2(t-t_0)=\alpha$, so $t^3<2K+\alpha$.
+
+Put $H=q-1+h$ and $z=2r-r^2$. We have $1<H<q$ and $0<z<1$.
+The function $f(v)=q\sqrt{1-v^2}+v$ satisfies $f(0)>H$ and $f(z)<H$,
+because
+\[
+ q(1-\sqrt{1-z^2})\ge qz^2/2
+ \ge (2-r)^2/4>1-r-r^2>q-H+z.
+\]
+Choose $0<u<z$ with $f(u)=H$ and put $c=\sqrt{1-u^2}$. Solving for
+these coordinates gives
+\[
+ B=q^2+1-H^2,\qquad
+ u=\frac{H+q\sqrt B}{q^2+1},\qquad
+ c=\frac{qH-\sqrt B}{q^2+1}.
+\]
+The other root for $u$ is negative since $H<q$.
+
+For $k\ge K$ put $a=k+1-q$, $X=k+\alpha/2$ and $L=k+h=X+3r$.
+The inequalities $2q+1<t^2+3<t^3/2<X<k+1$ imply $a>q+1>c+qu$.
+Also $L-a=H=qc+u$. The bands grow longer as $k$ increases, while their
+height, stack limit and tilt stay fixed.
+
+\newpage
+It remains to bound the loss in~\eqref{count}. On $0\le v\le1$ put
+$F(v)=t^3v+q(2+v-2v^2)$. Its derivative is at least $t^3-3q>0$.
+Using $tz=2-r$ and $tr=1$ gives
+\[
+\begin{aligned}
+ F(u)&<F(z)<2t^2-t+(t^2/2+1)(2+z-2z^2)\\
+ &=3t^2+\tfrac32+z-2z^2-(2-r)^2<3t^2.
+\end{aligned}
+\]
+The last inequality follows from $z-2z^2\le1/8$ and $2-r>5/3$.
+Since $u<3r$, $c\le1$ and $2X>t^3$,
+\[
+\begin{aligned}
+ M(L)-X^2&=2X(3r-u)+(3r-u)^2-q(2+uc-2u^2)\\
+ &\ge 3t^2-F(u)>0.
+\end{aligned}
+\]
+Now $X^2=k^2+\alpha k+\alpha^2/4$. Discard any surplus tiles.
+\end{proof}
+
+\section{The starting grid}
+
+For fixed $\alpha$, write $K_{\rm free},K_{\rm pair},K_{\rm fixed}$ for the
+least indices from which all the counts in Theorem~\ref{fixed} fit
+strictly below $k+\alpha/2+\Delta$, respectively with arbitrary
+orientations, with two chosen for each $k$, and with a common pair
+$\{0,\theta\}$.
+\begin{corollary}
+As $\Delta\downarrow0$,
+\[
+ K_{\rm free}\asymp_\alpha\Delta^{-5/2},\qquad
+ K_{\rm pair}\asymp_\alpha K_{\rm fixed}\asymp_\alpha\Delta^{-3}.
+\]
+\end{corollary}
+\begin{proof}
+Take $\eta=2-\alpha$ in Theorem~\ref{gap}. Rounding $\alpha k$ down
+changes the linear term by at most $1/(2k)$. The residual above
+$k+\alpha/2$ therefore lies between $a k^{-p}$ and $b k^{-p}$ for large
+$k$, with $p=2/5$ or $1/3$. Testing $k=\lfloor(a/\Delta)^{1/p}\rfloor$
+gives a failure, while every $k>(b/\Delta)^{1/p}$ succeeds. Use
+$K_{\rm pair}\le K_{\rm fixed}$ and Theorem~\ref{fixed} for the common pair.
+\end{proof}
+
+\paragraph{Verification.}
+The linked estimates and the \lean{Finite/UniformGap}{uniform gap},
+\band{FixedTilt}{explicit tilt} and \lean{Finite/GridCutoffs}{cutoff bounds}
+are proved in Lean. The \href{\repo/verification/external/orientations/fixed_tilt.py}{calculator}
+evaluates the formulas exactly for rational inputs.
+
+\begin{thebibliography}{1}
+\bibitem{gerko} A. Gerko (contributor), \emph{Wasted area in a square packed
+with unit squares}, \href{https://hexagonmath.org/2611.01452v1}{Hexagon 2611.01452v1}
+(2026), Theorem~3(a).
+\end{thebibliography}
+\end{document}

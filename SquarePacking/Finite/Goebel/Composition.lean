@@ -107,14 +107,23 @@ theorem layer {A : Set ℝ} (ha : 0 ∈ A) (m : ℕ) {f d : ℝ} (hf : 0 ≤ f)
     · exact h.not_ge y.le
     · exact h.not_ge x.le
 
+/-- Repeated upright layers preserve both the allowed angles and the excess over the grid. -/
+theorem extend {A : Set ℝ} (ha : 0 ∈ A) {k m : ℕ} (km : k ≤ m)
+    {f d : ℝ} (hf : 0 ≤ f)
+    (base : Fits A (box (k + f) (k + f)) ((k : ℝ) ^ 2 + d)) :
+    Fits A (box (m + f) (m + f)) ((m : ℝ) ^ 2 + d) := by
+  induction m, km using Nat.le_induction with
+  | base => exact base
+  | succ i _ ih => simpa only [Nat.cast_succ] using layer ha i hf ih
+
 /-- Given the two external inputs the side bound holds after any number of layers. -/
 theorem upper (blocks : Blocks) {m : ℕ} (hm : 36 ≤ m) :
     minimumSide (m ^ 2 + 13) ≤ m + offset := by
   have hf : 0 ≤ offset := by norm_num [offset]
   have h : Fits univ (box (m + offset) (m + offset)) ((m : ℝ) ^ 2 + 13) := by
-    induction m, hm using Nat.le_induction with
-    | base => norm_num; exact join blocks
-    | succ k _ ih => simpa using layer (mem_univ 0) k hf ih
+    apply extend (mem_univ 0) hm hf
+    norm_num
+    exact join blocks
   obtain ⟨n, P, hn, _⟩ := h.toPacking
   have hp : 0 ≤ (m : ℝ) + offset := by positivity
   apply minimumSide_le_iff.mpr

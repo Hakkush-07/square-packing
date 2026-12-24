@@ -1,5 +1,6 @@
 module
 
+public import SquarePacking.Finite.Goebel.Composition
 public import SquarePacking.Finite.Goebel.Variable
 public import SquarePacking.WastedSpace.NonintegerOptima.Sides
 import Mathlib.Tactic.Linarith
@@ -171,5 +172,17 @@ theorem side_three {n : ℕ} (hn : 0 < n) :
   obtain ⟨hl, P, S, size, ang⟩ := side_attained (by decide : 1 ≤ 2) n
   have le : side 3 n ≤ side 2 n := side_le ⟨hl, P, S, size.trans (by decide), ang⟩
   exact le.trans ((side_two hn).trans (add_le_add_right (three_small (by positivity) small) _))
+
+/-- Extending the external o39 certificate by upright borders keeps the same
+two orientations and beats the half-unit threshold at every grid size from 42. -/
+theorem one_extra_from_42 {β : ℝ}
+    (base : Fits {0, β} (box 42.488224 42.488224) 1765) {k : ℕ} (hk : 42 ≤ k) :
+    Fits {0, β} (box (k + 0.488224) (k + 0.488224)) ((k : ℝ) ^ 2 + 1) ∧
+      side 2 (k ^ 2 + 1) ≤ k + 0.488224 ∧ (k : ℝ) + 0.488224 < k + 1 / 2 := by
+  have fit : Fits {0, β} (box (k + 0.488224) (k + 0.488224)) ((k : ℝ) ^ 2 + 1) := by
+    apply Composition.extend (by simp) hk (by norm_num)
+    convert base using 1 <;> norm_num
+  refine ⟨fit, fit_side (β := β) (by positivity) ?_, by linarith⟩
+  simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_pow] using fit
 
 end SquarePacking.Goebel

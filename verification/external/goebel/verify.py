@@ -269,6 +269,10 @@ def main():
             assert n == row["count"] and t == row["angles"] <= 3
         except (AssertionError, ValueError) as error:
             raise ValueError(f"invalid packing {key}") from error
+        if key == "o39":
+            # Direct two-orientation bound for one square beyond the 42 by 42 grid.
+            assert n == 42**2 + 1 and t == 2 and len(pieces) == 49
+            assert side == Q(1327757, 31250) < Q(85, 2)
         cert[key] = side, n, t
     # Isolated Python (-I) omits the script directory from the import path.
     sys.path.insert(0, str(HERE))

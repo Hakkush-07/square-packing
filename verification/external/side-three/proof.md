@@ -9,7 +9,7 @@ Only three units of the total weight $54$ are left over after $17\cdot3=51$. We 
 Let $m$ count the tiles missing every edge midpoint. Each of these uses at least three light marks. Each of the other tiles needs a light mark and an edge midpoint. There are only 30 light marks and 12 midpoints, so
 
 ```math
-17+2m\le30,\qquad 17-m\le12,\qquad m\in\{5,6\}.
+17+2m\le30,\qquad 17-m\le12,\qquad m\in\lbrace5,6\rbrace.
 ```
 
 For $m=6$, the other eleven tiles can use at most one extra light mark between them. We first count the edges they can occupy, then use a geometric test on opposite edges of a face. See [the six-tile case](#six-tiles-missing-every-midpoint).
@@ -23,7 +23,7 @@ For the computer-assisted proof of $s_3(17)=3$, cite revision `f87a048` using th
 A tile that misses every edge midpoint and has a centre coordinate of absolute value at least $1/2$ occupies a corner. Reflect the centre into the positive octant. Lean proves that the tile contains the following square and its two coordinate permutations.
 
 ```math
-[1/2,31/40]^2\times\{1/2\}.
+[1/2,31/40]^2\times\lbrace1/2\rbrace.
 ```
 
 The [corner-patch theorem](../../../SquarePacking/CubePacking/SideThree/Patch.lean#L19) follows by convexity from seven vertices. A [chord estimate](../../../SquarePacking/CubePacking/Geometry/Sections.lean#L228) with length $2(\sqrt2-1)$ handles the three vertices adjacent to the shared corner. The opposite vertices require two additional arguments.
@@ -70,8 +70,8 @@ Lean proves the [split-corner test](../../../SquarePacking/CubePacking/SideThree
 Suppose a tile contains a face centre as its only light mark. Choose two opposite edges of that face. If the tile misses both midpoints, Lean proves that it meets a short segment on one of those edges or a parallel segment displaced outwards by $1/10$. With the face centre at $(1/2,0,0)$, the four possible segments are
 
 ```math
-\{(1/2,t,\pm1/2):|t|\le 7/40\},\qquad
-\{(3/5,t,\pm1/2):|t|\le 93/500\}.
+\lbrace(1/2,t,\pm1/2):|t|\le 7/40\rbrace,\qquad
+\lbrace(3/5,t,\pm1/2):|t|\le 93/500\rbrace.
 ```
 
 The [face test](../../../SquarePacking/CubePacking/Seventeen/FaceTest.lean#L23) uses a [377-node subdivision](../../../SquarePacking/CubePacking/Seventeen/FaceTest/Inner.lean#L44) near the container centre. The key case farther out compares two vertical lines separated by $207/500$. If the tile misses both shifted marks on one line, the unit chord test on the other line forces a hit at height $1/2$ or $-1/2$. The checker verifies [576 regions](../side-three-covers/face.txt) in 13 branches. Lean proves the [chord implication](../../../SquarePacking/CubePacking/Seventeen/FaceTest/Paired.lean#L46). The [certificate generator](../../generators/seventeen/seventeen_face.py) is optional.
@@ -103,6 +103,6 @@ The [external checks](README.md) reproduce the finite searches. Lean proves the 
 
 Lean checks the [reduction by cube symmetries](../../../SquarePacking/CubePacking/Seventeen/Views.lean#L27) and proves that no assignment of edges to corners and faces satisfies all the rules. The [finite contradiction](../../../SquarePacking/CubePacking/Seventeen/Obstructions.lean#L26) uses 41,041 resolution steps checked by the Lean kernel. The [trace generator](../../generators/seventeen/seventeen.py) is optional.
 
-Given the five finite covers, the oblique coefficient check, the [moving-point lemma](../../../SquarePacking/CubePacking/SideThree/Motion.lean#L57) and [six local geometric implications](../../../SquarePacking/CubePacking/Seventeen/Relay.lean#L78), Lean proves the [minimum side for 17](../../../SquarePacking/CubePacking/Seventeen.lean#L36), the [full interval](../../../SquarePacking/CubePacking/Seventeen.lean#L41) and the [deletion bound](../../../SquarePacking/CubePacking/Seventeen.lean#L46). The [independent proofs](../../../docs/verification.md#checking-a-side-three-result-on-its-own) need only the orientation check for 19 cubes and no external input for 22.
+Given the five finite covers, the oblique coefficient check, the [moving-point lemma](../../../SquarePacking/CubePacking/SideThree/Motion.lean#L57) and [six local geometric implications](../../../SquarePacking/CubePacking/Seventeen/Relay.lean#L78), Lean proves the [minimum side for 17](../../../SquarePacking/CubePacking/Seventeen.lean#L37), the [full interval](../../../SquarePacking/CubePacking/Seventeen.lean#L42) and the [deletion bound](../../../SquarePacking/CubePacking/Seventeen.lean#L47). The [independent proofs](../../../docs/verification.md#checking-a-side-three-result-on-its-own) need only the orientation check for 19 cubes and no external input for 22.
 
 The [16-cube verification guide](../sixteen/README.md) describes the additional ownership and common-face arguments for the proposed bound at 16.

@@ -240,7 +240,7 @@ For large waste, put $\tau=E^{-1/3}$. Both error terms then equal $E^{5/3}$, and
 Write $\lVert t\rVert$ for the distance to the nearest integer. Since $\lvert e(t)-1\rvert=2\sin(\pi\lVert t\rVert)\ge4\lVert t\rVert$, the boundary estimate yields
 
 ```math
-P=\max\{a\lVert b\rVert,b\lVert a\rVert\}\lesssim E+E^{5/3}.
+P=\max\lbrace a\lVert b\rVert,b\lVert a\rVert\rbrace\lesssim E+E^{5/3}.
 ```
 
 Every packing therefore has $E\gtrsim\min\lbrace P,P^{3/5}\rbrace$. For a square put $p=x\lVert x\rVert$. Taking the best packing gives $W(x)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. At $x=k+\tfrac12$ the distance is exactly $1/2$. More generally, at $x=k+r$ with $0<r<1$ fixed it is $\min(r,1-r)$, giving $W(k+r)=\Theta_r(k^{3/5})$ by the [two-sided bound in Lean](../SquarePacking/WastedSpace/Orientations.lean#L150). [Rectangle and square lower bounds](../SquarePacking/WastedSpace.lean#L19) · [Fixed fractional part](../SquarePacking/WastedSpace.lean#L65)
@@ -356,6 +356,44 @@ For the cutoff at inclination scale $K\varepsilon$, let $X$ be the retained angu
 At the transport scale $\tau=\sqrt{\varepsilon}$, the averaged excess secant has total variation at most $C(\varepsilon E+\tau Y)$. The predicted phase on each board section differs from the tile phase in $L^1$ by at most $C(E+Y/\tau)$. Averaging the two predictions at radius $1/\varepsilon$ gives a smooth diagonal test $\psi$. Its weighted centre error is at most $C_K(\varepsilon E^2+\tau EY)$, and $\int_{\mathbb R^2}|\psi_{xy}|\le C\varepsilon E^2$. The inclination-weighted first and pure second derivatives on the tiles also cost at most $C_K(\varepsilon E^2+\tau EY)$. Together these prove the Fourier estimate for arbitrary square packings. [Section prediction](../SquarePacking/WastedSpace/GridThreshold/PhasePrediction.lean) · [Smoothed centre error](../SquarePacking/WastedSpace/GridThreshold/SmoothedCenters.lean) · [Mixed derivative](../SquarePacking/WastedSpace/GridThreshold/SmoothedMixed.lean) · [Tile derivative estimates](../SquarePacking/WastedSpace/GridThreshold/SmoothedDerivatives.lean)
 
 Combining the tile sign, transverse count and Fourier estimate proves the waste obstruction and the lower bound $s(k^2+m)-k\ge a(k^{-2/5}+m/k)$ for all $1\le m\le k$. The grid count remains exactly $k^2$ for $0\le t<a k^{-2/5}$ at side $k+t$, so $W(k+t)=2kt+t^2$ there. For the matching upper bound Lean uses the [three-orientation construction](../results/orientations.md#the-cost-of-limiting-orientations). It supplies the waste estimate needed to invert the count and gives an actual packing of exactly $k^2+m$ tiles. [Uniform side lower bound](../SquarePacking/WastedSpace/GridThreshold.lean#L437) · [Exact grid plateau](../SquarePacking/WastedSpace/GridThreshold.lean#L481) · [Extra-tile construction](../SquarePacking/WastedSpace/OrientationThreshold.lean#L162) · [Minimum side](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
+
+### The uniform additive gap
+
+Let $L=k+r$ with $0<r\le1/2$ and let $E$ be the uncovered area in a packing of $N$ tiles. Either $E\ge kr$, or $N-k^2>Lr$. In the second case the [grid estimate](../SquarePacking/WastedSpace/TiltScales/GridEnergy.lean#L80) controls the surplus using the sum $A(t)$ of squared inclinations up to $t$. Put $x=k^{1/5}$ and take $t=x^{-2}$. Cancelling $r$ and using the [diagonal estimate](../SquarePacking/Fourier/DiagonalRigidity.lean#L61) at scale $1/x$ gives
+
+```math
+k\le8A(x^{-2})+DEx^2
+\le 8C(1+Ex^2+E^2/x)+DEx^2.
+```
+
+Divide by $k=x^5$. The right side is $8C/k+(8C+D)u+8Cu^2$ with $u=E/x^3$, so $u$ is bounded away from zero for large $k$. This [proves](../SquarePacking/WastedSpace/AboveGridWaste.lean#L89) the lower bound of order $\min\lbrace kr,k^{3/5}\rbrace$ in [Gerko's Theorem 3(a)](https://hexagonmath.org/pdf/2611.01452v1#page=2). The grid and the three-orientation staircase give the matching upper bound.
+
+For $n=k^2+m$ with $1\le m\le(2-\eta)k$, take $L$ to be the optimal side under the chosen orientation limit. The [first extra tile](#adding-squares-to-a-grid) forces $L-k\gtrsim k^{-p}$ with $p=2/5$ for unrestricted packings and $p=1/3$ for [two orientations](#adding-tiles-with-one-or-two-orientations). When $L-k\le1/2$, the transition bounds give waste of order at least $k^{1-p}$. Otherwise the [all-count upper bounds](../results/orientations.md#upper-bounds-for-every-tile-count) keep $L$ at distance at least $\eta/4$ from the next integer for large $k$, and the same lower order follows from the bounds away from integers.
+
+Write $y=k+m/(2k)$. The prescribed count leaves at least the minimum waste at $L$, while $y^2-n\le1$. Thus $L^2-y^2\gtrsim_\eta k^{1-p}$, and division by $L+y$ gives the [additive lower bound](../SquarePacking/Finite/UniformGap.lean#L156). Three orientations attain the unrestricted order.
+
+For $m=\lfloor\alpha k\rfloor$, rounding changes $y$ by at most $1/(2k)$. The [fixed-tilt construction](../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) chooses the stack height and tilt before the grid size. The [cutoff bounds](../SquarePacking/Finite/GridCutoffs.lean#L88) show that this restriction preserves the order of the starting grid for two orientations. [Paper](../papers/extra-squares-and-a-fixed-tilt.pdf)
+
+## Averaging the ends of tilted rows
+
+How much of the extra area at side $k+3/5$ can we fill using one tilt alongside the upright grid? Write $G_2(k)$ for the largest integer $r$ such that $s_2(k^2+r)<k+3/5$. For every integer $k\ge1$, put $x=(5k)^{1/3}$. Then
+
+```math
+G_2(k)>\frac65 k-\frac65 x^2-2x+\frac52,
+\qquad W_2(k+3/5)<4k^{2/3}.
+```
+
+The first estimate is strict in both the count and the side. The tilt can depend on $k$. For [fixed tilts and smaller starting sizes](../results/orientations.md#tilted-rows-below-three-fifths), choose the rows and the columns at each end explicitly.
+
+![A strip with 27 rows of 14 tilted squares and 35 upright squares at each end.](assets/tilted-row-strip.svg)
+
+This strip holds $27\cdot14+2\cdot35=448$ squares. Its gain over the $13\times34$ grid is six. Two strips [joined by a quarter turn](../SquarePacking/Finite/TiltedRows/Join.lean#L43) contribute the sum of their gains without introducing another tilt.
+
+For the general bound, choose $N$ squares per row with cosine $c$ and sine $\sigma$ so that $Nc+\sigma=N-2/5$. The strip has nominal width $N-1$. Reserve at least one unit of space along its length after fitting the rows. Slide them together by a uniform amount $u$ in $[0,1]$. The supporting line at one end gives an upright column of height $\lfloor a+u\rfloor$, with mean $a$. At the other end the lift decreases by $u$. [Averaging both sets of columns](../SquarePacking/Finite/TiltedRows/Average.lean#L36) removes every floor from the estimate. Each strip has a position attaining at least its mean.
+
+The leading loss relative to $6k/5$ is $4k/\sqrt{5N}+2N$, minimized at $N=x^2/5$. The choice $N=\lfloor x^2/5+2x/3+1/2\rfloor$ controls the next term as well for $k\ge47$. The [scalar checks](../verification/external/tilted-rows/arithmetic.py) leave a strict margin in the count. [Continuity](../SquarePacking/Finite/TiltedRows/Envelope.lean#L105) then lets us reduce the side and choose the rows and lifts again. For smaller $k$ the grid or the strip above suffices.
+
+Finally $W_2(k+3/5)\le6k/5+9/25-G_2(k)$. The closed bound implies the stated waste estimate for $k\ge512$. The [integer check](../verification/external/tilted-rows/certificates.py) handles the smaller boards with at most one tilt in addition to upright. [Paper](../papers/tilted-rows-above-a-square-grid.pdf#page=5) · [Lean waste bound](../SquarePacking/Finite/TiltedRows/Envelope.lean#L146)
 
 ## Adding tiles with one or two orientations
 

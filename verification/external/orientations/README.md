@@ -2,15 +2,27 @@
 
 [Results and proof status](../../../results/orientations.md#verification) · [All checks](../../../docs/verification.md#orientations-and-tilt)
 
-Run from the repository root with Python 3.10 or later. All three scripts use the standard library and stop on the first failure.
+Run from the repository root with Python 3.10 or later. All four scripts use the standard library and stop on the first failure.
 
 ```sh
 python3 -IBu verification/external/orientations/block.py
 python3 -IBu verification/external/orientations/signed_margin.py
 python3 -IBu verification/external/orientations/compression_angles.py
+python3 -IBu verification/external/orientations/fixed_tilt.py --test
 ```
 
 The scripts test selected examples from the papers. Lean proves the [general staircase construction](../../../SquarePacking/WastedSpace/Orientations.lean) and [explicit signed bounds](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean) independently of the examples. The compression script covers finite instances of the new constructions.
+
+## One common tilt
+
+[fixed_tilt.py](fixed_tilt.py) evaluates [Theorem 2](../../../papers/extra-squares-and-a-fixed-tilt.pdf#page=3) for rational $\alpha,\Delta$. Each tilt coordinate is represented as $x+y\sqrt B$ with rational coefficients. The script checks the unit vector, band dimensions, side offset and count with exact arithmetic. The [Lean proof](../../../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) covers all real parameters in the stated range and every eligible grid size.
+
+```sh
+python3 -IBu verification/external/orientations/fixed_tilt.py 1/2 1/10
+python3 -IBu verification/external/orientations/fixed_tilt.py 1/2 1/10 --k 14000
+```
+
+The first command uses $K=13500$. Both give $q=451$ and $h=242173/691924$. The core side changes from $13050$ to $13550$, while the tilt stays fixed. The `--test` option compares the parameters at $K$ and $K+1009$ for 741 pairs of inputs.
 
 ## Staircase blocks
 
@@ -34,7 +46,7 @@ python3 -IBu verification/external/orientations/block.py 8 29/3
 Let $J$ be the raw mass of one full period cell and $H$ the weight normalized by $J$. For slit widths $\varepsilon=1/200,1/1000,1/10000$ the script first checks the mass of a translated upright square. It then tests both signs of $\alpha=2\arctan(1/q)$ for $q=200,331,1000,10000$, eight offsets near a slit and five offsets in the other direction. Rational arithmetic checks
 
 ```math
-J\int_Q H\ \ge\ J+17\varepsilon(\sec\alpha-1).
+J\int_Q H\;\ge\;J+17\varepsilon(\sec\alpha-1).
 ```
 
 The default run checks **960 strict margins and three upright normalizations**. The [Lean proof](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean#L41) gives the coefficient $17$ for every eligible placement with $0<\varepsilon\le1/200$ and $0\le\alpha\le1/100$. This strengthens the coefficient $16$ in the paper's direct argument. The script integrates the weight independently of the [section comparison](../../../SquarePacking/WastedSpace/GridThreshold/OverlapSections.lean) in Lean.

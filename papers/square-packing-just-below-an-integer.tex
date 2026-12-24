@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[Just below an integer]{Square packing just below an integer}{Signed blocks, a smaller error term and the interval of limit points}
+\colorlet{sea}{flowgreen}
+\colorlet{brick}{gaporange}
+\newcommand{\parthead}[2]{\section*{#1\quad #2}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries #1}\enspace\ignorespaces}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\checks}{\repo/verification/external/coefficients}
+\newcommand{\srcb}{\repo/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}
+\newcommand{\ka}{Karaku\c{s}}
+\allowdisplaybreaks
+\newcommand{\srcc}{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\as}{\asymp}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\cst}{C_{\rm H}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We reverse the main tilt in a construction of Hiroaki Hosono
+(wand125) and vary the integer starting heights of the wall blocks.
+This preserves Hosono's leading coefficient and reduces the upper
+error term to \(O(k^{1/3})\). Independently, a join losing one tile
+shows that the limit points of normalized square deficiency form an
+interval.
+\end{abstract}
+
+For an integer \(k\ge1\), write \(D(k)\) for the minimum number of deletions from
+\(k^2\) unit squares that allow a packing in a square of side strictly below \(k\).
+Tiles may rotate freely and have pairwise disjoint interiors. Then \(D(1)=1\) and
+\(D(k)=c^*(k)+1\). Put \(p=3/8\) and \(a_k=D(k)/k^p\).
+The two normalizations with \(D\) and \(c^*\) have the same limit points.
+
+\begin{theorem}
+As \(k\) tends to infinity through the integers,
+\[
+ D(k)\le \cst k^{3/8}+O(k^{1/3}),\qquad
+ \cst=\frac{64}{18^{3/8}}=21.649744958\ldots .
+\]
+After division by \(k^{3/8}\), this gives the one-sided estimate
+\(a_k\le\cst+O(k^{-1/24})\).
+\end{theorem}
+
+\lead{What changes.}
+\href{https://github.com/jlevy/squares/issues/1249}{Hiroaki Hosono (wand125)}
+obtains the same leading constant in \href{\srcc}{Theorem 2}
+with error \(O(k^{7/20})\). We reverse the main tilt. This lets the second block
+touch the first with no intervening channel. We then vary the integer height
+at which each block in a wall starts. This controls the cumulative rounding error.
+Section 9 computes the actual limiting cost for this family, and shows why varying
+the three leading scales alone cannot lower \(\cst\).
+
+\lead{What can be said about the limit.}
+Sections 1--2 give the exact inequality
+\[
+ D(m+n)\le D(m)+D(n)+1 .
+\]
+It implies that the set of subsequential limits of \(a_k\) is the entire closed
+interval between its liminf and limsup. We give a sufficient criterion for
+convergence in terms of two integer dilations and an example explaining why
+the additive inequality alone cannot establish convergence.
+The unrestricted limit and its value remain open here.
+
+\lead{Sources and scope.}
+The lower order \(D(k)\gtrsim k^{3/8}\) is due to
+\href{\srcb}{Hakan \ka}. The upper exponent is due to
+\href{https://github.com/squarepacker/k2-minus-c-upper/blob/v1.1/paper/paper.tex}{Sungjoon Ryu}.
+Our geometry builds on the tilted columns of
+\href{https://arxiv.org/abs/2508.04603v2}{Hong Duc Bui}, Ryu's bands, and
+\href{\srcc}{Hosono's two-block construction and cut identities, \S\S2--6}.
+We rederive the geometry needed for the signed tilt and raised starts.
+The proof is asymptotic. It gives no explicit cutoff for \(k\).
+
+\lead{Reading guide.}
+The first two sections concern arbitrary packings. Sections 3--4 give the local
+geometry, including the exact correction for the last cut. Sections 5--7
+estimate the cost of filling the two sloping margins at each band end.
+Sections 8--9 assemble and optimize the construction.
+
+\parthead{1}{Joining two compressed squares}
+\textbf{Proposition.} For positive integers \(m,n\) one has
+\begin{equation}\label{addition}
+ D(m+n)+1\le (D(m)+1)+(D(n)+1).
+\end{equation}
+Choose \(0<\varepsilon<1\) small enough that the two optimal counts fit in sides
+\(m-\varepsilon\) and \(n-\varepsilon\). In the box of side \(S=m+n-\varepsilon\),
+use the following four rectangles.
+
+\begin{center}
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.01,font=\small]
+\filldraw[fill=sea!9,draw=sea] (0,0) rectangle (2.66,2.66);
+\filldraw[fill=sea!9,draw=sea] (3,3) rectangle (4.66,4.66);
+\fill[ink!6] (0,2.66) rectangle (3,4.66);
+\fill[ink!6] (2.66,0) rectangle (4.66,3);
+\foreach \x in {0,1,2,3}{\draw[ink] (\x,2.66)--(\x,4.66);}
+\foreach \y in {2.66,3.66,4.66}{\draw[ink] (0,\y)--(3,\y);}
+\foreach \x in {2.66,3.66,4.66}{\draw[ink] (\x,0)--(\x,3);}
+\foreach \y in {0,1,2,3}{\draw[ink] (2.66,\y)--(4.66,\y);}
+\filldraw[fill=brick!9,dashed,draw=brick,thick] (2,2.66) rectangle (3,3.66);
+\filldraw[fill=brick,draw=brick] (2.66,2.66) rectangle (3,3);
+\node[sea] at (1.33,1.33) {\(m-\varepsilon\)};
+\node[sea] at (3.83,3.83) {\(n-\varepsilon\)};
+\draw[ink,thick] (0,0) rectangle (4.66,4.66);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\textcolor{sea}{Lower left.} Place the first packing in \([0,m-\varepsilon]^2\).
+
+\medskip
+\textcolor{sea}{Upper right.} Place the second in \([m,S]^2\).
+
+\medskip
+\textcolor{ink}{Upper left.} Tile \([0,m]\times[m-\varepsilon,S]\) with an \(m\times n\) grid.
+
+\medskip
+\textcolor{ink}{Lower right.} Tile \([m-\varepsilon,S]\times[0,m]\) with an \(n\times m\) grid.
+\end{minipage}
+\end{center}
+
+\noindent
+The two grids overlap in the red square \([m-\varepsilon,m]^2\). Removing
+the dashed unit tile from the upper grid clears it. All other intersections
+are confined to boundaries. The count is
+\[
+ (m^2-D(m))+(n^2-D(n))+2mn-1,
+\]
+which proves \eqref{addition}. The schematic shows the boxes reserved for the
+two input packings, with the overlap exaggerated.
+
+\lead{A bound on upward changes.}
+The known upper order gives \(D(r)+1\le C r^p\) for some \(C\) and all \(r\ge1\).
+Consequently, for \(k,r\ge1\),
+\begin{equation}\label{growth}
+ a_{k+r}\le \left(\frac{k}{k+r}\right)^p a_k+
+ C\left(\frac r{k+r}\right)^p .
+\end{equation}
+In particular upward steps tend to zero. The explicit inequality
+\(D(k+1)\le D(k)+2\) also follows directly from \eqref{addition}.
+
+\lead{No gaps in the limit set.}
+Let \(l=\liminf a_k\), \(u=\limsup a_k\). They are finite. If \(l<b<u\),
+there are arbitrarily late crossings from below \(b\) to at least \(b\).
+At the first such crossing the overshoot tends to zero by \eqref{growth}.
+Both endpoints are limit points too, proving the assertion.
+In fact each interior value recurs on intervals of positive relative length
+at any fixed tolerance. Take the first crossing of \(b+\delta\) after a value
+below \(b-\delta\). From the last such low value up to this crossing,
+\eqref{growth} forces a length at least \((2\delta/C)^{1/p}\) times the crossing
+index. All intervening terms lie in \([b-\delta,b+\delta)\).
+
+\parthead{2}{What would force convergence?}
+Equation \eqref{growth} shows that it suffices to attain the liminf along
+a sequence of scales \(k_j\) with \(k_{j+1}/k_j\to1\).
+There is a useful version with just two fixed dilation factors.
+
+\lead{A sufficient criterion.}
+Suppose, for some \(\delta>0\), that the two estimates
+\begin{equation}\label{dilations}
+ \begin{split}
+ D(2k)&\le 2^p D(k)+O(k^{p-\delta}),\\
+ D(3k)&\le 3^p D(k)+o(k^p)
+ \end{split}
+\end{equation}
+hold as \(k\to\infty\). Then \(D(k)/k^p\) converges.
+The same conclusion holds for any multiplicatively independent pair of
+integer factors greater than one. Only the first factor needs the power saving.
+
+\lead{Proof.}
+Given \(\eta>0\), choose \(J\) so that
+\(\{j\log_2 3\bmod 1:0\le j\le J\}\) has every circular gap less than \(\eta\).
+This uses density of an irrational rotation.
+Take \(k_0\) arbitrarily large with \(a_{k_0}<l+\eta\).
+The second estimate applied at most \(J\) times gives
+\(a_{3^j k_0}<l+2\eta\) for all \(j\le J\) once \(k_0\) is large.
+For \(x\ge k_0\), iterating the first estimate costs at most
+\[
+ a_{2^i x}-a_x\le C_1\sum_{s=0}^{i-1}(2^s x)^{-\delta}
+ \le C_1 k_0^{-\delta}/(1-2^{-\delta}).
+\]
+Choose \(k_0\) so that this is less than \(\eta\).
+For every sufficiently large \(N\), the circular gap property supplies
+\(0\le j\le J\) and \(i\ge0\) with \(2^{-\eta}N\le k=2^i3^j k_0\le N\).
+Indeed take the nearest preceding residue to \(\log_2(N/k_0)\), then use the integer
+part of \(\log_2(N/(3^j k_0))\).
+Applying \eqref{growth}, or using \(a_k\) directly if \(k=N\), gives
+\[
+ a_N\le l+3\eta+C(1-2^{-\eta})^p.
+\]
+Let \(\eta\downarrow0\). The proof needs the second estimate only along
+finitely many successive multiples of arbitrarily good starting values,
+with the required number of multiples tending to infinity as \(\eta\) decreases.
+
+\lead{Even a dyadic estimate alone can fail to force a limit.}
+For an abstract example let \(\omega=2\pi/\log 2\),
+\(f(0)=0\), and define
+\[
+ f(x)=x^p(1+10^{-3}\sin(\omega\log x)),\qquad
+ E(k)=\ceil{f(k)}\quad(x>0,\ k\ge1).
+\]
+The function is increasing and concave. Indeed \(\omega<10\), and the oscillatory
+parts of \(x^{1-p} f'\) and \(x^{2-p}f''\) have absolute values less than
+\(0.011\) and \(0.104\), respectively, against constant terms \(p\) and \(p(p-1)\).
+Concavity and \(f(0)=0\) imply subadditivity, preserved by the ceiling.
+Also \(E(2k)\le 2^p E(k)+1\) since \(f(2x)=2^p f(x)\).
+Yet along \(k=\floor{2^{j+s}}\) the normalized value tends to
+\(1+10^{-3}\sin(2\pi s)\) for each fixed \(0\le s<1\).
+This example concerns the logical strength of the estimates.
+It says nothing about whether square packings actually oscillate.
+
+\parthead{3}{A block with either sign of tilt}
+We turn to the upper bound. Write \(\mathcal T(\chi,z,L)\) for
+\(0\le x\le L,\ 0\le y\le r(x)=\chi+zx\), with \(z>0\).
+A cut of slope parameter \(T\) is the line \(x=s-Ty\).
+For \(0<|T|<1\), put
+\[
+ \begin{gathered}
+ \lambda=\sqrt{1+T^2},\quad a=1/\lambda,\quad u=Ta,\quad q=1-a,
+ \quad d=1+zT>0,\quad v_0=(-u)_+,\\
+ w=dv_0+(u-za)_+,\qquad Z=\frac{qd}{z\lambda},\qquad
+ \kappa=(\lambda-1)Z=\frac{q^2d}{z},\qquad c_0=|T|+\lambda-1+\kappa .
+ \end{gathered}
+\]
+Take integers \(M\ge1,\ 0\le B<M,\ P\ge0\). Assume
+\begin{equation}\label{slack}
+ \eta=r(s)-(Ma+Bq)d-w\ge0.
+\end{equation}
+Use \(c\ge c_0\).
+The left boundary is \(X_-(y)=s-Ty\) at heights \(y\ge B\).
+Below \(B\) it may be a continuous piecewise affine continuation.
+Take the right boundary
+\begin{equation}\label{cut}
+ X_+(y)=X_-(y)+P+c+\kappa(y-B)_+.
+\end{equation}
+There is also a truncated version in which the last term is
+\(\kappa\min((y-B)_+,J)\), \(J=P/Z\).
+We will always keep the used portions inside \(0\le x\le L\), with
+the portion below \(B\) entirely below the ceiling.
+
+For use in a chain, the two cuts at heights \(y\ge B\) have parameters
+\(T\) and \(T-\kappa\) up to any truncation. In particular, a negative \(T\)
+grows in magnitude from one block to the next. This will make a positive
+starting height possible in the second main block of \S8.
+
+\lead{Above the starting height.}
+The following placement gives \(P(M-B)\) tiles for either choice of right boundary.
+Use the coordinate \(\xi=x+Ty\), in which the ceiling reads \(dy\le\chi+z\xi\).
+For \(0\le i<P\) let \(J_i=\min(M,B+\floor{i/Z})\).
+Start a column at \((\xi,y)=(s+i\lambda,J_i+v_0)\) and place \(M-J_i\)
+squares with edges \((a,u),(-u,a)\) in the original coordinates, continuing along
+the second edge. For \(B\le j<M\) put \(p_j=\min(P,\ceil{(j+1-B)Z})\).
+Start a row of \(P-p_j\) ordinary squares at height \(j\) and abscissa
+\[
+ x_j=s+p_j\lambda-jT+(-T)_+ .
+\]
+Skip empty rows and columns. Each column stays in its own \(\xi\)-cell and has
+\(y\ge J_i\). Exactly \(p_j\) columns have \(J_i\le j\). These lie to the left
+of the row in \(\xi\), and the other columns start at or above \(j+1\).
+This proves disjointness and the count, since \(\sum_i(M-J_i)=\sum_{j=B}^{M-1}p_j\).
+
+To check the roof, maximize \(dy-z\xi\) on a column. Moving
+along its first edge changes this quantity by
+\(du-z\lambda=u-za\), while each second edge adds \(ad\).
+The maximum is therefore
+\[
+ (Ma+J_iq)d+w-z(s+i\lambda)\le\chi ,
+\]
+since \((J_i-B)qd\le zi\lambda\) and \(\eta\ge0\).
+The offset \(v_0\) keeps the lowest vertex at height \(J_i\).
+For a nonempty row, \(zp_j\lambda\ge(j+1-B)qd\).
+Hence \(r(x_j)\ge (Ma+(j+1)q)d+w-(j+1)zT\ge j+1\).
+This uses \(-jT+(-T)_+\ge-(j+1)T\).
+
+A column has \(\xi\le s+i+\lambda+\kappa(J_i-B+1)\) when nonempty.
+A row has \(\xi\le s+P+(\lambda-1)p_j+|T|\).
+These give \eqref{cut}, and \(\xi\le s+P\lambda+c\) also holds for both,
+proving the truncated version. The two offsets \(v_0\) and \((-T)_+\) are needed
+when the tilt is negative.
+
+\parthead{4}{Area accounting and the lower rows}
+For \(j<B\), a row of \(P\) unit tiles fits if the oscillation of \(X_-\)
+on \([j,j+1]\) is at most \(c\), since the region has constant width \(P+c\).
+In a chain we will also fill several consecutive such regions together.
+The area formulas here charge \(P\) tiles per lower row to each block.
+They remain valid in sum when these rows are merged.
+
+\lead{Untruncated right boundary.}
+Let
+\[
+ T'=T-\kappa,\quad d'=1+zT',\qquad
+ s'=s+P+c-\kappa B,\qquad e=r(s')-Md'.
+\]
+Suppose both cuts meet the roof above \(B\) and \(d'>0\).
+For a region between cuts, write \(\loss\) for its area minus its assigned count \(MP\).
+Then
+\begin{align}
+ \loss&=Mc+\frac{\kappa(M-B)^2}{2}+\frac{e^2}{2zd'}
+            -\frac{(r(s)-Md)^2}{2zd}\notag\\
+ &=Mc+\frac{(M-B)q}{z}(w+\eta)+\frac{e^2}{2zd'}
+             -\frac{(w+\eta)^2}{2zd} .\label{loss}
+\end{align}
+To verify the first line, integrate \eqref{cut} in height from \(0\) to \(M\).
+For a cut \(X=s-Ty\) the signed area under the roof on its left is obtained by
+integrating \(X(y)-(y-\chi)/z\) up to \(r(s)/d\), allowing the roof to extend
+to negative \(x\). Replacing that upper limit by \(M\) misses the triangular
+correction \((r(s)-Md)^2/(2zd)\) for either sign of \(r(s)-Md\).
+Subtract the two cut formulas. The continuation below \(B\) contributes only
+through the width there. For the second line use
+\(r(s)-Md=w+\eta-(M-B)qd\).
+The advance of the cut is governed by
+\begin{equation}\label{advance}
+ zP=(M-B)q d-(M-B)z\kappa+e-w-\eta-zc .
+\end{equation}
+
+\lead{Truncated boundary.}
+Suppose \(P\le (M-B)Z\), put \(V=s+P\lambda+c\) and \(Y=r(V)/d\).
+By \eqref{slack} and \(zP\lambda=qdJ\),
+\[
+ Y=Ma+Bq+qJ+(w+\eta+zc)/d\ge B+J.
+\]
+The upper segment of the right boundary is \(V-Ty\). Using this parallel line
+over the whole height overcounts the area by
+\[
+ \underbrace{B P(\lambda-1)}_{\text{rectangle below } B}
+        +\underbrace{\kappa J^2/2}_{\text{triangle above } B}.
+\]
+The common continuation below \(B\) does not change this difference of widths.
+Integrating the parallel cuts and using \(z(P\lambda)^2/d=\kappa J^2\) gives
+\begin{align}
+ \loss_{\rm tr}
+ &=\frac{r(s)}{d}(P\lambda+c)+\frac{z(P\lambda+c)^2}{2d}
+      -MP-BP(\lambda-1)-\frac{\kappa J^2}{2}\notag\\
+ &=(Ma+Bq+qJ)c+(P\lambda+c)\frac{w+\eta}{d}
+       +\frac{zc^2}{2d}.
+ \label{trunc}
+\end{align}
+In particular the coefficient of \(c\) is at most \(M\).
+
+\lead{Reproducible checks.}
+The accompanying \href{\checks/blocks.py}{\texttt{blocks.py}} uses rational coordinates to test
+288 nonempty blocks with 11,232 tiles in total. It checks pairwise separation,
+containment, the count and the polygon area against \eqref{loss} and \eqref{trunc}.
+Each example uses a straight continuation below \(B\), with both
+\(\eta=0\) and \(\eta=qd/2\) tested.
+The asymptotic estimates and the merging of rows in a chain rely on the proof.
+
+\parthead{5}{Two elementary fillings}
+Use a large real parameter \(n\), eventually \(n=(k/18)^{1/48}\).
+Set \(H=n^{19}\) and \(R=n^{16}\). Throughout the proof the constants in
+comparisons are fixed and positive. An axis-aligned grid in a polygon with a
+bounded number of sides loses at most \(O(1+\text{perimeter})\) in area, since the
+uncovered part is in a \(\sqrt2\)-neighborhood of its boundary.
+
+\lead{Small trapezoids.}
+A trapezoid \(\mathcal T(\chi,z,L)\) with
+\(\chi\as R,\ z\as n^{-6},\ 0\le L=O(H)\) can be packed with loss \(O(R)\).
+For \(L\le 5R\) use a grid. Otherwise take \(B=0,\ T_0=n^{-3}\).
+Use consecutive untruncated blocks with \(c=c_0\), where the new tangent
+is always \(T'=T-\kappa\). For the first cut take
+\[
+ M=\ceil{\frac{r(R)-w}{ad}},\qquad s=\frac{Mad+w-\chi}{z}
+   =R+O(n^6).
+\]
+Given a cut, choose the nearest integer \(M'\) to \((Md'-w')/(a'd')\),
+where primes mean the next tangent. Try
+\[
+ P=\ceil{\frac{M'a'd'+w'-\chi}{z}-s-c},\qquad s'=s+P+c.
+\]
+If \(s'\le L-R\), accept it and continue. Otherwise stop without using
+this last block. The slack of the next accepted cut is in \([0,z)\).
+The trial has \(|e|=O(1)\) by rounding.
+
+Here are details that keep the iteration uniform. While \(T\) is between
+a fixed small multiple of \(n^{-3}\) and \(n^{-3}\), one has \(M\as R\)
+by \eqref{slack}. Equation \eqref{advance} gives \(P\as R T^2/z\).
+The main term \(Mq d\) dominates since \(R T^2\as n^{10}\).
+Also \(\kappa\as T^4/z\), so
+\[
+ 0<1/T'-1/T=\kappa/(TT')\lesssim P/R.
+\]
+The implied constant can be fixed independently of the small multiple,
+since \(T'/T=1+o(1)\) and \(Pz/(Mq)=1+o(1)\) for each such multiple.
+Summing up to the first exit gives \(1/T\le n^3+O(H/R)=O(n^3)\).
+Taking the small multiple sufficiently small rules out an exit. Thus all
+steps have size comparable to \(R\), and their number is \(O(n^3)\).
+The cuts stay inside the base as their horizontal displacement is \(O(Rn^{-3})\).
+Each block costs \(O(Rn^{-3}+n^6)=O(Rn^{-3})\) by \eqref{loss}.
+Both end polygons have perimeter \(O(R)\), proving the estimate.
+
+\lead{A short curved edge.}
+Suppose \(0\le y\le B\), with \(B=O(n^{17})\) integral, and
+\(0\le x\le f(y)\), where \(f\as R\) is Lipschitz with constant \(O(n^{-6})\).
+The loss is \(O(R)\).
+Cut into slabs of integer height \(\floor{n^3}\), with one possible shorter slab.
+Using the minimum width of each costs \(O(Bn^{-3})\) in all.
+Fill an integer width in each slab by a grid, leaving width \(w\in[n^2,n^2+1)\).
+In a full slab use rows of \(b=\ceil{w}\) squares tilted by
+\(\theta=O(1/n)\) with \(b\cos\theta+\sin\theta=w\), obtained by continuity
+between \(0\) and \(3/n\).
+Space rows vertically by \(\sec\theta\), which separates their projections on
+the normal. Each row spans height \(b\sin\theta+\cos\theta=O(n)\).
+The end regions have perimeter \(O(n^2)\) and the loss per row away from
+the ends is \(w\sec\theta-b=\tan\theta=O(1/n)\).
+Thus a full slab loses \(O(n^2)\) after gridding its ends. In a short slab
+grid the entire width at cost \(O(n^3)\). Summing gives \(O(R)\).
+
+\parthead{6}{The two long walls}
+The essential auxiliary estimate applies to a trapezoid \(\mathcal T(\chi,z,L)\) with
+\begin{equation}\label{wallrange}
+ \chi\as H,\qquad z=2v n^{-12}+O(n^{-18}),\qquad 5R\le L=O(n^{24}),
+\end{equation}
+where \(v>0\) is a fixed scale parameter. For fixed \(r_0>0\) we construct a packing of loss
+\begin{equation}\label{wallcost}
+ 2(r_0+v/r_0)n^{-6}L+O(n^{17}).
+\end{equation}
+When \(r_0=\sqrt v\), the error improves to \(O(n^{16})\).
+The estimate controls the absolute error in the loss of this particular packing.
+
+The reason for raising the starts is that a fixed integer height can give an
+exit error \(e\) of order one in \eqref{loss}. The term \(e^2/(2zd')\)
+could then cost order \(n^{12}\) at each of order \(n^5\) cuts.
+We first determine where a cut should end and then fit the integer parameters
+of its successor to it. The available rows below the starts must be shared.
+
+\lead{Choice of cuts.}
+Start at \(s=R,\ T=T_0=2r_0 n^{-6}\), with previous starting height \(B_-=0\).
+The first boundary is \(X_0(y)=R-T_0 y\).
+At each stage the current left boundary agrees with \(s-Ty\) above \(B_-\).
+Choose
+\begin{align}
+ M&=\floor{\frac{r(s)-w-B_-qd}{ad}},&
+ B&=\floor{\frac{r(s)-w-Mad}{qd}}.\label{Bchoice}
+\end{align}
+Then \(B_-\le B< B_-+a/q\) and \(0\le\eta<qd\).
+With \(c=c_0,\ T'=T-\kappa\), try
+\[
+ P=\floor{\frac{Md'-r(s)}{z}-c+\kappa B},\qquad
+ s'=s+P+c-\kappa B .
+\]
+Thus \(-z<e\le0\). If \(s'\le L-2R\), accept this untruncated block
+and its full boundary \eqref{cut}. Continue with \(s',T',B\).
+If the trial fails, finish with one truncated block, retaining \(M,B\) but using
+\begin{equation}\label{last}
+ P=\min\big(\floor{(M-B)Z},\floor{L-2R-s}\big),\qquad
+ c=T_0+\lambda-1+\kappa .
+\end{equation}
+
+\lead{Uniformity.}
+While \(T_0/2\le T\le T_0\) and \(B_-\le\chi/3\), the formulas give
+\[
+ M\as H,\quad M-B\as H,\quad
+ q\as n^{-12},\quad \kappa\as n^{-12},\quad
+ P\as H,\quad s'-s\as H
+\]
+for every trial, by \eqref{advance} and \(B-B_-=O(n^{12})\).
+Indeed \(M=\chi+O(n^{12}+Hn^{-12})\) since \(zs=O(n^{12})\).
+Only \(O(n^5)\) trials fit. The total decrease in \(T\) is \(O(n^{-7})\),
+and \(B=O(n^{17})\), excluding a first exit from either range.
+In particular \(T=T_0+O(n^{-7})\).
+The upper intercept \(s\) differs from the actual bottom intercept by at most
+\(\sum\kappa B=O(n^{10})\). Horizontal displacements along any cut are
+\(O(T_0 H)=O(n^{13})\). These are \(o(R)\), so all accepted cuts stay inside
+the base and meet the roof far above the starting heights.
+
+\parthead{7}{Why the wall error is small}
+\lead{Rows below the starts.}
+Every boundary is continuous, with slopes in \([-T_0,0]\). On a unit
+row \(j\le y\le j+1\), the blocks for which \(j<B\) form a suffix,
+because all \(B\)'s are integers and nondecreasing.
+On this suffix the two outer cuts are translates, separated horizontally by
+\(\sum(P+c)\). The suffix, if nonempty, includes the final block
+where \(c\ge T_0\). Since a cut moves by at most \(T_0\) across the row,
+a single row of \(\sum P\) tiles fits inside this union. This accounts for
+exactly the lower-row counts in \S4. There is no rounding at internal joins.
+
+\lead{The last block and the ends.}
+For a regular trial \eqref{advance} yields
+\begin{equation}\label{step}
+ P=(M-B)q/z+O(n^7)=(M-B)Z+O(n^7).
+\end{equation}
+Indeed \((M-B)\kappa=O(n^7)\), \(w/z=O(n^6)\), and
+\(\big|q/z-Z\big|=O(n^{-12})\).
+For a rejected trial \(L-2R-s<P_{\rm trial}+c_0-\kappa B\).
+Hence the truncated choice \eqref{last} satisfies
+\(L-2R-s-P=O(1+n^7)\), and the rightmost cut leaves width
+\(2R+O(n^{13})\) at every height up to its roof intersection.
+The last-block cost in \eqref{trunc} is \(O(Hn^{-6})=O(n^{13})\).
+
+The left polygon up to height \(\chi\) is a small trapezoid after swapping
+coordinates and reversing height. Its widths are \(R+O(n^{13})\) and its
+slope in absolute value is \(T_0\). The remaining triangle has perimeter \(O(R)\).
+At the right, up to the last starting height \(B\), the width is Lipschitz
+with constant \(T_0\). Use the short curved-edge estimate of \S5.
+From \(B\) to the roof intersection \(Y\), split at \(B+J\).
+Each piece, viewed along the height, is a small trapezoid of slope
+\(T-\kappa\) or \(T\) and width comparable to \(R\).
+The triangle above \(Y\) has perimeter \(O(R)\).
+Thus all the end fillings together cost \(O(n^{16})\).
+
+\lead{Summation.}
+In an untruncated block, \(c=T+O(n^{-12})\), \(w=T+O(n^{-12})\),
+and \(\eta=O(n^{-12})\). By \eqref{step},
+\[
+ M=Pz/q+B+O(n^7),\qquad
+ Tz/q=2z/T+O(n^{-18}).
+\]
+In particular \(BT=O(n^{11})\). Substitution into the exact formula
+\eqref{loss} gives, uniformly,
+\[
+ \loss=P\big(T+2z/T\big)+O(n^{11}).
+\]
+There are \(O(n^5)\) terms and their \(P\)'s sum to \(L+O(H)\), by
+\eqref{step}, the intercept updates and the length \(O(H)\) of the last block.
+At \(T=T_0+O(n^{-7})\) we have
+\[
+ T+2z/T=2(r_0+v/r_0)n^{-6}+O(n^{-7}).
+\]
+For \(r_0=\sqrt v\), use
+\[
+ T+2z/T=2\sqrt{2z}+\frac{(T-\sqrt{2z})^2}{T}
+       =4\sqrt v\,n^{-6}+O(n^{-8}).
+\]
+Since \(L=O(n^{24})\), these estimates prove \eqref{wallcost} and its
+improved error at the stationary choice.
+
+\parthead{8}{Joining the two main blocks directly}
+Let \(k=18n^{48}\), with \(n\) real. Fix \(b_0,v>0\) and put
+\[
+ b=\ceil{3b_0 n^{30}},\qquad t_b=1/b+1/b^3,\qquad
+ \gamma=\frac{1-t_b^2}{1+t_b^2},\quad \sigma=\frac{2t_b}{1+t_b^2},\quad
+ z=\sigma/\gamma,\quad W=b\gamma+\sigma .
+\]
+Then \(0<\varepsilon=b-W=O(b^{-3})\), \(z=2/b+O(b^{-3})\).
+In side \(k-\varepsilon\) use a \((k-b)\)-square grid in the lower left, a vertical
+band of width \(W\) on the right, and the remaining horizontal band above the grid.
+In local coordinates the bands are \([0,W]\times[0,\ell]\) with
+\((S,\ell)=(k,k-\varepsilon)\) and \((k-b,k-b)\), respectively.
+
+\lead{Central rows.}
+Choose an integer \(m\) below and put \(N=S-2m\).
+The end trapezoids \(\mathcal T(\chi,z,W)\) are related by a half-turn, with
+\[
+ \chi=\frac{\ell-N/\gamma-zW}{2}=\frac{m}{\gamma}-D_0,\qquad
+ D_0=\frac{S/\gamma+zW-\ell}{2}=1+O(n^{-12}).
+\]
+Between them place \(N\) rows, each of \(b\) squares, with first corners
+\((\sigma,\chi+z\sigma+j/\gamma)\), \(0\le j<N\), extending along
+\((\gamma,\sigma)\), with second edge \((-\sigma,\gamma)\).
+Their horizontal span is \(W\), and the projections onto \(y-zx\)
+are consecutive intervals of length \(1/\gamma\).
+The difference between \(mb\) and one end area is exactly
+\begin{equation}\label{central}
+ mb-W(\chi+zW/2)
+   =\tfrac12(bS-W\ell+Nz)=\frac{6}{b_0}n^{18}+O(1),
+\end{equation}
+using \(W/\gamma=b+z\) and \(m=O(n^{24})\).
+
+\lead{Scales.}
+For intuition, a strip of width \(b\) costs order \(k/b\) at one end before
+we fill it. At main tilt magnitude \(t\), the end costs order \(bt\) in
+the two main blocks and \(t^{-3/2}\) in the walls. Balancing all three
+gives \(b\as k^{5/8}\), \(t\as k^{-1/4}\) and \(m\as t^{-2}\).
+The choice of \(n\) writes these as integral powers.
+
+\lead{First block.}
+Use the notation of \S3 with the \emph{negative} tangent \(T_1=-2v n^{-12}\).
+Set \(s_1=H=n^{19}\), \(B_1=0\), and
+\[
+\begin{aligned}
+ m=M_1&=\ceil{\frac{D_0+w_1-zH}{1/\gamma-a_1d_1}}, & T_2&=T_1-\kappa_1,\\
+ P_1&=\floor{\frac{m d_2-\chi}{z}-H-c_1}, & s_2&=H+P_1+c_1 .
+\end{aligned}
+\]
+In the main blocks \(c_i\) is the minimum \(c_0\) for the indicated tilt.
+The intercept formula for \(\chi\) now fixes the roof. The positive denominator is \(2v^2n^{-24}(1+O(n^{-12}))\), so that
+\[
+\begin{gathered}
+ m=\frac{n^{24}}{2v^2}(1+O(n^{-11})),\qquad
+ \chi=m-1+O(n^{-12}),\\
+ 0\le\eta_1=O(n^{-24}),\qquad -z<r(s_2)-m d_2\le0 .
+\end{gathered}
+\]
+Thus \(P_1\sim b/2\) and \(N>0\) for large \(n\).
+The right boundary is precisely \(x=s_2-T_2 y\).
+
+\parthead{8.1}{The raised second block}
+Choose
+\[
+ M_2=m+1,\qquad
+ B_2=\floor{\frac{r(s_2)-(m+1)a_2d_2-w_2}{q_2d_2}},
+ \qquad P_2=\floor{W-H-s_2-c_2}.
+\]
+The sign of \(T_1\) matters here. The cut makes \(T_2\) more negative and
+increases the height that can be recovered by tilting. Indeed
+\[
+ \kappa_1\sim 6 b_0 v^4 n^{-18},\qquad
+ q_2-q_1\sim |T_1|\kappa_1\sim 12 b_0 v^5 n^{-30}.
+\]
+Since \(m q_1=1+O(n^{-11})\) and \(r(s_2)=m d_2+O(z)\), the numerator
+in \(B_2\) is asymptotic to \(6b_0 v^3n^{-6}\). In particular
+\[
+ B_2\sim 3 b_0 v n^{18},\qquad 0<B_2<M_2,\qquad
+ 0\le\eta_2<q_2d_2,\qquad P_2\sim b/2.
+\]
+Use \eqref{cut} for both blocks. The left cut of the second block agrees
+with the final cut of the first at every height. Below \(B_2\), its extra
+width \(c_2\) covers the row displacement \(|T_2|\). No gap filler is needed.
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.78cm,font=\small]
+\fill[sea!13] (0,0)--(1,0)--(1.65,3.165)--(0,3)--cycle;
+\fill[sea!13] (11.4,0)--(13.6,0)--(13.6,4.36)--(12.92,4.292)--(11.6,1)--cycle;
+\fill[ink!5] (1,0)--(6.1,0)--(6.84,3.684)--(1.65,3.165)--cycle;
+\fill[ink!9] (6.1,0)--(11.4,0)--(11.6,1)--(12.92,4.292)--(6.84,3.684)--cycle;
+\fill[brick!9] (6.1,0)--(11.4,0)--(11.6,1)--(6.30,1)--cycle;
+\draw[ink,thick] (0,0)--(13.6,0)--(13.6,4.36)--(0,3)--cycle;
+\draw[sea,thick] (1,0)--(1.65,3.165) (11.4,0)--(11.6,1)--(12.92,4.292);
+\draw[brick,very thick] (6.1,0)--(6.84,3.684);
+\draw[brick,dashed] (6.30,1)--(11.6,1);
+\node at (3.75,1.65) {first block};
+\node at (9.35,2.33) {second block};
+\node[brick] at (8.92,.5) {ordinary rows below \(B_2\)};
+\node[rotate=90,sea] at (.61,1.45) {wall};
+\node[rotate=90,sea] at (12.9,1.51) {wall};
+\node[above,brick] at (6.84,3.73) {shared cut};
+\end{tikzpicture}
+
+{\footnotesize Angles and widths are exaggerated. The outer cut bends at \(B_2\).}
+\end{center}
+
+\noindent
+Both exterior cuts move by \(O(n^{12})=o(H)\) over the full height, and each
+leaves width \(H+O(n^{12})\). The second exit error in \eqref{loss} is
+\[
+ e_2=r(s_2+P_2+c_2-\kappa_2 B_2)-(m+1)(1+z(T_2-\kappa_2))
+     =O(n^{-11}),
+\]
+since \(zW=2+O(b^{-2})\) and \(zH=O(n^{-11})\). Consequently
+\(e_2^2/z=O(n^8)\).
+For both blocks \(M_i c_i=O(n^{12})\),
+\((M_i-B_i)q_i=1+O(n^{-6})\) and \(w_i=2v n^{-12}+O(n^{-18})\).
+Their total loss by \eqref{loss} is therefore
+\begin{equation}\label{primary}
+ \loss_1+\loss_2=6b_0 v n^{18}+O(n^{12}).
+\end{equation}
+
+\parthead{9}{The leading constant in this family}
+Fill the left wall up to \(y=\chi\). Fill the right wall up to
+\(y=\chi+z(W-2H)\), splitting at \(B_2\).
+Both lie under the roof since the right cut stays to the right of \(W-2H\).
+The unfilled portions of both walls have total area \(O(zH^2)=O(n^8)\).
+After a coordinate interchange or reflection the three pieces satisfy
+\eqref{wallrange}. Indeed their lengths are asymptotic to either \(m\) or \(B_2\),
+their widths are comparable to \(H\) and all slopes are
+\(2v n^{-12}+O(n^{-18})\). Their combined length is \(2m+O(1)\).
+By \eqref{wallcost}, their total loss is
+\begin{equation}\label{outer}
+ \frac{2(r_0+v/r_0)}{v^2} n^{18}+O(n^{17}),
+\end{equation}
+with error \(O(n^{16})\) when \(r_0=\sqrt v\).
+
+\lead{Counting from the integer grid.}
+For either band the number assigned to it in the integer grid is \(bS\).
+The central rows use \(b(S-2m)\) squares, leaving the difference
+\(mb-\#\{\text{tiles in one end}\}\) to count at each end.
+Thus \eqref{central}, \eqref{primary} and \eqref{outer} account for the
+whole deficit, including the tiny shrinkage of the box.
+The core and the two band budgets sum to \((k-b)^2+bk+b(k-b)=k^2\).
+
+For fixed \(b_0,v,r_0>0\), the deficit \(D_{\rm pack}\)
+therefore satisfies
+\begin{equation}\label{optimization}
+ \frac{D_{\rm pack}}{4 n^{18}}
+ =
+ \frac6{b_0}+6b_0v+\frac{2(r_0+v/r_0)}{v^2}+O(n^{-1}).
+\end{equation}
+The error is \(O(n^{-2})\) at \(r_0=\sqrt v\).
+The calculation holds for every fixed choice of the three positive parameters.
+
+\clearpage
+\lead{Optimizing the three parameters.}
+The first two terms have sum at least \(12\sqrt v\). The third is at least
+\(4v^{-3/2}\). Finally \(12\sqrt v+4v^{-3/2}\ge16\) by the arithmetic-geometric
+mean inequality, with equality only at \(v=1\). Equality throughout requires
+\[
+ b_0=v=r_0=1 .
+\]
+The \href{\repo/SquarePacking/Deficiency/Coefficients/Blocks.lean}{Lean proof}
+makes the three error terms explicit. With \(x=\sqrt v\), subtracting
+\(16\) from the main term in \eqref{optimization} leaves
+\[
+ \frac{6(b_0x-1)^2}{b_0}
+ +\frac{2(r_0-x)^2}{r_0x^4}
+ +\frac{4(x-1)^2(3x^2+2x+1)}{x^3}.
+\]
+Hence the minimum limiting coefficient over these fixed parameter choices
+is \(64/18^{3/8}\). This computation concerns this family only.
+It does not constrain the optimum over all packings from below.
+
+\lead{Conclusion.}
+Since \(k=18 n^{48}\), the stationary construction gives
+\[
+ \boxed{\displaystyle
+ D(k)\le D_{\rm pack}
+ =64 n^{18}+O(n^{16})
+ =64\left(\frac{\sqrt2}{6}\right)^{3/4} k^{3/8}+O(k^{1/3}).}
+\]
+No subsequence restriction is involved, as the scale \(n\) is real.
+All tile counts, column starts in height and row indices requiring integrality
+were rounded in the construction. The error estimate is one-sided for the
+minimum \(D(k)\). In particular it does not imply that its normalized
+values converge to the displayed constant.
+\end{document}

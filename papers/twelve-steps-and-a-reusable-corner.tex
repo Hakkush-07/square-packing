@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\captionsetup{hypcap=false}
+\paperdetails{Twelve steps and a reusable corner}{Interval bounds for the deletion threshold in square packing}
+\newcommand{\cs}{c^\ast}
+\newcommand{\Dn}{D_{\rm N}}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
+\begin{document}
+\maketitle
+\begin{abstract}
+How fast can the number of deletions needed to shrink a square grid
+increase? Over any interval of at least twelve steps the total increase
+is at most the length of the interval. Every seventeen consecutive
+steps include a nonincrease. The construction reserves half a tile at
+a corner and restores this space at each enlargement. Its initial cost
+of at most one tile also gives a sharp bound for the distance to a
+sequence whose increments are at most one.
+\end{abstract}
+
+\section{The interval bound}
+Let $M(k)$ be the greatest number of closed unit squares with disjoint
+interiors that fit in $(0,k)^2$. Rotations are unrestricted. A finite
+packing in this open board has positive wall clearance, so it fits at
+some side strictly below $k$. Put
+\[
+ D(k)=k^2-M(k)=\cs(k)+1,\qquad
+ F(k)=\min_{1\le i\le k}\bigl(D(i)+k-i\bigr).
+\]
+Thus $D(k)$ counts the fewest deletions from the grid that allow
+compression after rearrangement. All indices are integers.
+
+\begin{theorem}\label{main}
+For $k,r\ge1$,
+\[
+ \cs(k+r)-\cs(k)\le F(r+1)
+ =r+1-\max_{1\le t\le r+1}(t-D(t)).
+\]
+Moreover $F(k+1)=\min\{D(k+1),F(k)+1\}$ and
+$0\le D(k)-F(k)\le1$. The upper gap occurs at $k=2$.
+\end{theorem}
+
+A single packing with $n$ tiles strictly below side $t$ gives
+$D(t)\le t^2-n$. Once $r\ge t-1$ this entry remains available in the
+minimum for every larger $r$, at every starting index.
+\begin{center}
+\begin{tabular}{crrcl}
+\toprule
+$t$ & Tiles & $D(t)$ at most & Applies for & Increase at most\\
+\midrule
+1 & 0 & 1 & $r\ge1$ & $r+1$\\
+13 & 157 & 12 & $r\ge12$ & $r$\\
+18 & 308 & 16 & $r\ge17$ & $r-1$\\
+21 & 423 & 18 & $r\ge20$ & $r-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, seventeen strictly positive integer increments would
+sum to at least seventeen, contradicting the third row. These lengths
+are sufficient. We leave open whether $\cs(k+1)\le\cs(k)+1$ for
+every $k\ge2$ and whether $\cs$ is nondecreasing.
+
+\newpage
+\section{Opening a corner}
+Call a packing \emph{notched} if tile interiors miss
+$(0,\tfrac12)\times(0,1)$. Let $\Dn(k)$ be the minimum deficiency
+with this constraint. We will also need information about the tile
+that we remove.
+
+\begin{lemma}\label{cut}
+In any strict packing, after possibly interchanging the axes, there
+is a number $w$ with the following property inside the corner
+$C=(0,1)^2$. All tile interiors there satisfy
+\[
+             x>w,\quad x+y>1
+  \qquad\text{except for at most one tile, which satisfies } y>1-w.
+\]
+Consequently $D(k)\le\Dn(k)\le D(k)+1$.
+\end{lemma}
+
+\begin{proof}
+For a tile meeting $C$ in its interior let $a,b$ be its minimum
+coordinates. Both are in $(0,1)$. Write  $p,q$ for the absolute cosine
+and sine of a side in either order, $R=(p+q)/2$ and $t=\min(p,q)$.
+For a choice of sign $\epsilon=\pm1$ the projection radius on
+$(u,v)$ is
+\[
+ \rho(u,v)=\tfrac12\bigl(|pu+\epsilon qv|+|pv-\epsilon qu|\bigr).
+\]
+Thus the centre is $(a+R,b+R)$ and the minimum of $x+y$ is
+$a+b+2R-\rho(1,1)=a+b+t$.
+
+Separate two such tiles by a line. A nonnegative normal $(u,v)$
+with $u+v=1$ is impossible. Relative to $(a,b)$ the upper projection
+is at least $R+1/(4R)\ge1$, since the sum of the absolute components
+in tile axes is at least $1/(p+q)$ by the triangle inequality. Restoring
+$a,b$ takes it strictly past $1$, whereas the other tile meets $C$.
+Reversing the normal covers nonpositive normals.
+
+Take a unit normal $(u,-v)$ with $u,v>0$. The upper projection
+relative to the minima is $(u-v)R+\rho(u,-v)$. Expanding the
+absolute values gives, after exchanging $p,q$ if necessary,
+\[
+ H=up+\max(0,uq-vp)\ \ge\ \max(u^2,u-vt).
+\]
+Indeed, for $p\ge u$ we have $H\ge u^2$. On $0\le p\le u$ the
+expression $up+u\sqrt{1-p^2}-vp$ is concave with endpoint values
+$u,u^2$. For the second bound, $p\le q$ gives
+$H\ge u(p+q)-vp\ge u-vp$. If $p>q$ and $p\ge u$, then
+$v\ge q$ and $vq\ge q^2\ge u(1-p)$. In the remaining case
+$v/u<q/p$ and $p(p+q-1)-q(p-q)=1-p\ge0$.
+
+Interchanging the axes gives the lower projection of the second tile,
+relative to its minima $A,B$, at most $\min(-v^2,ut'-v)$.
+Separation in this order implies $u(A-a)+v(b-B)\ge1$.
+Both differences must be positive since each is less than one. Thus
+$(A-B)-(a-b)\ge1$. Also $a+b+t$ and $A+B+t'$ cannot both be
+less than one, since the first upper projection would exceed $u-v$
+and the second lower projection would fall below it.
+
+The ranks $a-b$ lie in $(-1,1)$ and are spaced by at least one.
+There are at most two tiles. Make the one missing $x+y<1$ the
+higher ranked tile by swapping axes if needed. Its minimum $A$ and
+the other tile's minimum $b$ satisfy $A+b>1$. Choose $1-b<w<A$.
+With at most one tile take $w=1$ and treat it as exceptional.
+If $w\ge1/2$ remove the exceptional tile. Otherwise remove the other
+tile and interchange axes. Either way we obtain a notch.
+\end{proof}
+
+\newpage
+\section{Overlapping two boards}
+\begin{lemma}\label{overlap}
+For $k,l\ge2$ we have $D(k+l-1)\le D(k)+D(l)$.
+\end{lemma}
+\begin{proof}
+Place strict packings of sides $k,l$ at opposite corners of a
+square of side $k+l-1$. The two nominal boards overlap in a unit
+square. Use Lemma~\ref{cut} on both. By exchanging the boards, give
+the first one the larger cut $w$ and the second the smaller cut $v$.
+Delete the exceptional tile of the first board if present.
+
+In global coordinates $(X,Y)$ use local coordinates
+$(k-X,k-Y)$ for the first board and $(Y-k+1,X-k+1)$ for the second.
+In the common corner, put $\xi=X-k+1$ and $\eta=Y-k+1$.
+The possible tile interiors now satisfy
+\[
+ \begin{array}{rl}
+ \text{first board:}& \xi+\eta<1,\quad \xi<1-w,\\
+ \text{second board:}& \xi+\eta>1\quad\text{or}\quad \xi>1-v.
+ \end{array}
+\]
+The two regions are disjoint since $v\le w$.
+\begin{center}
+\begin{tikzpicture}[scale=.63,font=\small]
+  \fill[softblue] (0,0) rectangle (4,4);
+  \fill[flowgreen!16] (3,3) rectangle (6,6);
+  \draw[ink!50,step=1] (0,4) grid (3,6);
+  \draw[ink!50,step=1] (4,0) grid (6,3);
+  \draw[ink] (0,0) rectangle (4,4) (3,3) rectangle (6,6);
+  \draw[ink,thick] (0,0) rectangle (6,6);
+  \draw[gaporange,very thick] (3,3) rectangle (4,4);
+  \node[ink] at (1.9,1.8) {$k$};
+  \node[flowgreen] at (4.7,4.6) {$l$};
+  \begin{scope}[shift={(9,.5)}]
+    \fill[flowgreen!20] (0,5)--(5,5)--(5,0)--(3,0)--(3,2)--cycle;
+    \fill[ink!22] (0,0)--(2,0)--(2,3)--(0,5)--cycle;
+    \draw[ink,thick] (0,0) rectangle (5,5);
+    \draw[ink] (0,5)--(5,0);
+    \draw[ink,densely dashed] (2,0)--(2,3);
+    \draw[flowgreen,densely dashed] (3,0)--(3,2);
+    \node[below left] at (2.3,0) {$1-w$};
+    \node[below right] at (2.7,0) {$1-v$};
+    \node[ink] at (.95,1.8) {first};
+    \node[flowgreen] at (3.4,3.65) {second};
+    \draw[->,ink] (5,0)--(5.65,0) node[right] {$\xi$};
+    \draw[->,ink] (0,5)--(0,5.6) node[above] {$\eta$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{At left, the nominal boards for $k=4,l=3$.
+At right, possible occupied regions in their shared corner.
+The first board has lost at most one tile.}
+\end{center}
+
+Fill the other two rectangles by upright $(k-1)\times(l-1)$ grids,
+interchanging the dimensions in one. Translate each grid slightly
+towards the centre along both axes to clear the outside walls.
+For example, the upper left grid starts at $(\delta,k-\delta)$ and
+the lower right one at $(k-\delta,\delta)$, with $\delta$ less than
+both wall clearances and $1/4$. The grids therefore miss both
+packings and each other. The number of tiles is at least
+\[
+ M(k)+M(l)-1+2(k-1)(l-1)
+        =(k+l-1)^2-D(k)-D(l).\qedhere
+\]
+\end{proof}
+
+The saving of one in the side length is essential. With $l=r+1$
+the lemma gives the last entry $D(r+1)$ of the minimum in
+Theorem~\ref{main}. Cutting an extra notch here could cost one tile
+too many.
+
+\newpage
+\section{Restoring the notch}
+\begin{lemma}\label{border}
+For $k\ge2$ we have $\Dn(k+1)\le\Dn(k)+1$. For $k,l\ge2$
+we have $D(k+l)\le\Dn(k)+D(l)$.
+\end{lemma}
+\begin{proof}
+Use a notched board of side $k$ and a strict board of side $l$,
+empty when $l=1$. Choose $0<d<1/8$ with $4d$ smaller than both
+clearances. Set
+\[
+ s=\frac{d}{16k},\quad c=\sqrt{1-s^2},\quad e=s^3,\quad
+ b=1-\frac{(1-d)s}{2}.
+\]
+Work in the square $(1-l,k+1-e)^2$. Reflect the first packing by
+$(x,y)\mapsto(x,k-y)$, then translate by $(1+2d,1-e)$.
+Translate the second by $(1-l,1-l)$. Put an upright $k\times l$
+grid at $(1-e,1-l)$ and an $(l-1)\times k$ grid at $(1-l,1-e)$.
+These four parts are disjoint by the choice of $d$. The first packing
+lies in $x>1+2d$, $y>1$. Its notch allows an upright tile at
+$(1/2+d,k-e)$, since above $y=k-e$ that packing has $x\ge3/2+2d$.
+
+The remaining $k-1$ tiles form a column. For $i=0,\ldots,k-2$
+use the vertex $(0,b+s+i/c)$ and the sides $(c,-s),(s,c)$.
+Their interiors have disjoint bands
+\[
+ i<c(y-b-s)+sx<i+1.
+\]
+They also satisfy $0<x<c+s<1+2d$, $y>b>1-4d$ and
+$s(y-b)>(x-c)c$, directly by taking the two tile coordinates
+in $(0,1)$. Thus they miss both packings and the left grid.
+The following four strict inequalities finish the placement.
+\begin{align*}
+ s(b-1)+(1-e-c)c &>0, & c(b+s-1)-s/2 &>0,\\
+ c(k-e-b-s)+(1/2+d)s &>k-1, & c(k+1-e-b-s)&>k-1.
+\end{align*}
+Indeed, divide the first left side by $s^2$ to obtain
+$d/2-sc-s^2/(2(1+c)^2)>0$. The second is
+$s(c(1+d)-1)/2>0$ since $1-c\le s^2$. The excesses on the
+second line are at least $sd/2-ks^2-e$ and $1-ks^2-e-s$,
+respectively, both positive by $d=16ks$.
+
+The first inequality forces $y>1$ when $x\ge1-e$, clearing the
+bottom grid. The second forces $y>1$ when $x\le1/2$.
+The last two give $y<k-e$ when $x\ge1/2+d$, clearing the shifted
+tile, and $y<k+1-e$ everywhere. Together the grids and column
+with its shifted tile add $kl+(l-1)k+k=2kl$ tiles.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \shift/\unit/\bottom in {0/.68/0,6/.486/-2}{
+  \begin{scope}[shift={(\shift,0)},scale=\unit]
+  \begin{scope}[shift={(0,{-\bottom})}]
+    \ifnum\bottom<0
+      \fill[flowgreen!16] (-2,-2) rectangle (1,1);
+      \draw[ink] (-2,-2) rectangle (1,1);
+      \node[flowgreen] at (-.5,-.5) {$l$};
+      \draw[ink!45] (-2,1) grid (0,5);
+    \else
+      \fill[flowgreen!22] (0,0) rectangle (.5,1);
+      \draw[flowgreen,densely dashed] (0,0) rectangle (.5,1);
+      \draw[flowgreen,<-] (.25,.5)--(-.7,.5) node[left] {new notch};
+    \fi
+    \draw[ink!45] (1,\bottom) grid (5,1);
+    \filldraw[fill=softblue,draw=ink] (1,1)--(5,1)--(5,5)--(1.5,5)--(1.5,4)--(1,4)--cycle;
+    \node[ink] at (3,3) {$k$};
+    \foreach \i in {1,2,3}{
+      \filldraw[draw=gaporange,fill=gaporange!15] (0,\i) rectangle ++(1,1);
+    }
+    \filldraw[draw=gaporange,fill=gaporange!40] (.5,4) rectangle (1.5,5);
+    \draw[ink,thick] (\bottom,\bottom) rectangle (5,5);
+  \end{scope}
+  \end{scope}
+}
+\end{tikzpicture}
+\captionof{figure}{The two joins for $k=4$ as $d$ tends to zero.
+At left $l=1$ and at right $l=3$. The shaded column and its shifted
+tile use the old notch. The grid lines show the added upright tiles.}
+\end{center}
+
+Translate everything by $(l-1+e/2,l-1+e/2)$ for strict clearance
+in side $k+l$. For $l=1$ the left grid is empty and the new notch
+survives this translation. The net increase in deficiency is then
+$(k+1)^2-k^2-2k=1$.
+\end{proof}
+
+\newpage
+\section{Taking the minimum}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $k\ge2$ and $r\ge1$, Lemmas~\ref{cut} and~\ref{border} give
+\[
+ D(k+r)\le\Dn(k+r)\le\Dn(k)+r\le D(k)+1+r.
+\]
+This is the entry $t=1$ since $D(1)=1$. For $2\le t\le r$,
+start the notched packing at $t$, extend it to $r$ and join it
+to the original board of side $k$. This gives
+\[
+ D(k+r)\le D(k)+\Dn(r)\le D(k)+D(t)+1+r-t.
+\]
+Lemma~\ref{overlap} gives the last entry $t=r+1$.
+
+At side two, an upright tile based at $(3/4,1/2)$ already leaves
+a notch. Every tile strictly inside side two contains $(1,1)$ in
+its interior. Indeed, both centre offsets are less than $1-R$
+in absolute value, so in either tile direction the offset is less
+than $2R(1-R)\le1/2$. Hence $D(2)=\Dn(2)=3$, and extending this
+tile yields $D(j)\le j+1$ for all $j\ge2$.
+
+For any $1\le i\le j$ we now have $D(j)\le D(i)+j-i+1$,
+including $i=1$ and the trivial case $i=j$. Taking the minimum
+gives $D(j)\le F(j)+1$, with equality at $j=2$. The reverse
+bound $F(j)\le D(j)$ and the recursion follow from the definition.
+Finally $D(1+r)-D(1)\le F(1+r)$, proving the remaining starting
+case. The differences for $D$ and $\cs$ coincide.
+\end{proof}
+
+\begin{corollary}
+Put $A(k)=D(k)-k$. Any two indices at which $A$ has the same
+value differ by at most sixteen.
+\end{corollary}
+\begin{proof}
+The entry $t=18$ gives $A(k+r)\le A(k)-1$ whenever $r\ge17$,
+using the second packing below.
+\end{proof}
+
+\subsection*{The three finite inputs}
+The layouts were reconstructed from the first figures in the
+linked Squares Project entries and adjusted to give strict rational
+certificates. The credits below refer to the original packings.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Tiles & Construction & Consequence\\
+\midrule
+\href{https://squaremath.org/cases/157.html}{157} & Joost de Winter & $13-D(13)\ge1$\\
+\href{https://squaremath.org/cases/308.html}{308} & Evan Daniel & $18-D(18)\ge2$\\
+\href{https://squaremath.org/cases/423.html}{423} & Sergio Fern\'andez Rubio & $21-D(21)\ge3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row $(x,y,p)$ in a certificate gives centre $(x/Q,y/Q)$
+and first unit direction $(Q^2-p^2,2Qp)/(Q^2+p^2)$ with $Q=10^6$.
+The \href{\repo/tree/main/verification/external/steps}{exact checker}
+tests strict clearance at every wall and strict separation of every
+pair along one of the four tile axes. No optimality assumption enters.
+The \href{\repo/tree/main/SquarePacking/Deficiency/Steps}{Lean development}
+combines the packings and proves the interval bounds with the local
+support inequalities and finite counts as explicit inputs.
+
+\end{document}

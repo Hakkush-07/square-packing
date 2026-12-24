@@ -65,10 +65,14 @@ private theorem cost {t r z q s : ℝ} (tr : t * r = 1) (rb : r < 1 / 3)
   linarith only [mul_nonneg (sub_nonneg.mpr sz.le) mono, mul_le_mul_of_nonneg_right qhi.le pos,
     sq_nonneg (z - 1 / 4), id, id', margin, ttz]
 
-/-- When the next grid is too large, fill the gap with stacks of variable height. -/
-theorem variable_stacks {x t r : ℝ} {m : ℕ} (cube : t ^ 3 = 2 * x)
-    (tr : t * r = 1) (rp : 0 < r) (left : (m : ℝ) ≤ x) (right : x + 3 * r < m + 1) :
-    ∃ β : ℝ, Fits {0, β} (box (x + 3 * r) (x + 3 * r)) (x ^ 2) := by
+/-- Choose the stack parameters before the integer part m. Only the
+upright core grows when the target side is translated by an integer. -/
+theorem common_stacks {y t r : ℝ} (tr : t * r = 1) (rp : 0 < r)
+    (left : 0 ≤ y) (right : y + 3 * r < 1) :
+    let q := (⌈t ^ 2 / 2⌉₊ : ℝ)
+    ∃ c s : ℝ, 0 < c ∧ 0 < s ∧ c ^ 2 + s ^ 2 = 1 ∧ q * c + s = q - 1 + (y + 3 * r) ∧
+      ∀ m : ℕ, t ^ 3 ≤ 2 * (m + y) →
+        Fits {0, arccos c} (box (m + y + 3 * r) (m + y + 3 * r)) (((m : ℝ) + y) ^ 2) := by
   have rb : r < 1 / 3 := by linarith
   have ht : 3 < t := by nlinarith
   let q := ⌈t ^ 2 / 2⌉₊
@@ -76,13 +80,7 @@ theorem variable_stacks {x t r : ℝ} {m : ℕ} (cube : t ^ 3 = 2 * x)
   have qhi : (q : ℝ) < t ^ 2 / 2 + 1 := Nat.ceil_lt_add_one (by positivity)
   have big : 4 < (q : ℝ) := by nlinarith
   have qp : 0 < (q : ℝ) := by linarith
-  have small : 2 * (q : ℝ) + 1 < x := by
-    linarith [mul_pos (sub_pos.mpr ht) (sq_pos_of_pos (show 0 < t by linarith)),
-      show 9 < t ^ 2 by nlinarith]
-  let a := m + 1 - q
-  have sub : q ≤ m + 1 := by exact_mod_cast (show (q : ℝ) ≤ m + 1 by linarith)
-  have ca : (a : ℝ) = m + 1 - q := by simp [a, Nat.cast_sub sub]
-  let H := x + 3 * r - a
+  let H := (q : ℝ) - 1 + (y + 3 * r)
   let z := 2 * r - r ^ 2
   have tz : t * z = 2 - r := by unfold z; linear_combination (2 - r) * tr
   have zp : 0 < z := by unfold z; nlinarith
@@ -92,12 +90,30 @@ theorem variable_stacks {x t r : ℝ} {m : ℕ} (cube : t ^ 3 = 2 * x)
   obtain ⟨c, s, cp, sp, sz, unit, height⟩ :=
     tilt qp zp (by linarith : z < H) high (test_sine rp rfl tz qp qlo low)
   have cp' : c ≤ 1 := by nlinarith [sq_nonneg s]
+  refine ⟨c, s, cp, sp, unit, height, ?_⟩
+  intro m cube
+  have small : 2 * (q : ℝ) + 1 < t ^ 3 / 2 := by
+    linarith [mul_pos (sub_pos.mpr ht) (sq_pos_of_pos (show 0 < t by linarith)),
+      show 9 < t ^ 2 by nlinarith]
+  let a := m + 1 - q
+  have sub : q ≤ m + 1 := by exact_mod_cast (show (q : ℝ) ≤ m + 1 by linarith)
+  have ca : (a : ℝ) = m + 1 - q := by simp [a, Nat.cast_sub sub]
   have wide : c + q * s ≤ a := by
     linarith [mul_le_of_le_one_right qp.le (sz.le.trans zl.le)]
-  refine ⟨arccos c, (square (L := x + 3 * r) (a := a) cp sp unit height wide).lower ?_⟩
+  have wall : (q : ℝ) * c + s = m + y + 3 * r - a := by rw [height]; unfold H; linarith
+  apply (square cp sp unit wall wide).lower
   have bound := cost tr rb tz zl qp qhi (by linarith) sp sz
-  linarith only [bound, congrArg (fun u : ℝ => u * (3 * r - s)) cube,
+  have slack : 0 ≤ 3 * r - s := by unfold z at sz; nlinarith
+  linarith only [bound, mul_le_mul_of_nonneg_right cube slack,
     congrArg (fun u : ℝ => 3 * t ^ 2 * u) tr, sq_nonneg (3 * r - s),
     mul_nonneg (mul_nonneg qp.le sp.le) (sub_nonneg.mpr cp')]
+
+/-- When the next grid is too large, fill the gap with stacks of variable height. -/
+theorem variable_stacks {x t r : ℝ} {m : ℕ} (cube : t ^ 3 = 2 * x)
+    (tr : t * r = 1) (rp : 0 < r) (left : (m : ℝ) ≤ x) (right : x + 3 * r < m + 1) :
+    ∃ β : ℝ, Fits {0, β} (box (x + 3 * r) (x + 3 * r)) (x ^ 2) := by
+  obtain ⟨c, _, _, _, _, _, pack⟩ :=
+    common_stacks tr rp (sub_nonneg.mpr left) (by linarith)
+  exact ⟨arccos c, by simpa using pack m (by linarith)⟩
 
 end SquarePacking.Goebel.Bands

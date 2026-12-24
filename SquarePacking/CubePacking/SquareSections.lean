@@ -72,7 +72,7 @@ theorem side_five_from_115 (cover : OneCubeBound) (planar : SquarePacking.minimu
     {n : ℕ} (lo : 115 ≤ n) (hi : n ≤ 125) : minimumSide n = 5 :=
   interval (planar.ge.trans (planar_comparisons cover).2.1) lo hi
 
-/-- The further extension uses the proposed equality at 20 squares. -/
+/-- Joost de Winter's planar result supplies the equality at 20 squares (T-397). -/
 theorem side_five_from_114 (cover : OneCubeBound) (planar : SquarePacking.minimumSide 20 = 5)
     {n : ℕ} (lo : 114 ≤ n) (hi : n ≤ 125) : minimumSide n = 5 :=
   interval (planar.ge.trans (planar_comparisons cover).1) lo hi

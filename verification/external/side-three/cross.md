@@ -7,7 +7,7 @@
 Lean [checks the coordinate change](../../../SquarePacking/CubePacking/Seventeen/Cross.lean#L50). Use the signed coordinates of the [motion argument](motion.md), reading the axes in the order $j$, $\mathrm{third}(i,j)$, $i$ and translating the edge midpoint to zero. Write $X,Y,Z$ for the rows of the frame, $d_L=1-\sum_f|L_f|/2$ for a row margin, and $(u,v,z)$ for the centre. The [corner test](../../../SquarePacking/CubePacking/Seventeen/Owners.lean#L33) in the definition of the tip bounds $|z|\le0.5$. The large transverse coordinates and outer walls give $-0.1\le u\le d_X$ and $-0.1\le v\le d_Y$. The shifted mark $(0.1,0.1,0.5)$ belongs to the cube. The cube misses
 
 ```math
-\mathrm{conv}\big([0,0.275]^2\cup\{(0.528,0)\}\big)\times\{-0.5\}.
+\mathrm{conv}\big([0,0.275]^2\cup\lbrace(0.528,0)\rbrace\big)\times\lbrace-0.5\rbrace.
 ```
 
 The square belongs to the opposite patch, and the extra point is the probe at distance $66/125$. The required point is $U=(0,0.02,0.5)$. Suppose it is missed. All decimals below are exact.
@@ -18,7 +18,7 @@ Sign and order the columns so $Z_0\ge Z_1\ge Z_2\ge0$. For $Z_1\ge0.05$ the [sha
 
 1. The point $(0,0.02,z)$ is inside by the margin and disk estimates. An upper face $f$ violated at $U$ has $Z_f>0$ and $X_f+0.8Y_f<0$ by comparison with the contained shifted mark.
 2. Split each centre interval at $0$ and $0.25$. Use the five bottom points from the motion check and the bottom points with horizontal coordinates $(d,d)$ for $d$ in $\lbrace 0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.15\rbrace$. On the interval $u\ge0.25$ also use $(0.505,0.02)$ and $(0.528-0.93d,d)$. These are in the forbidden hull because its right boundary at height $d$ is $0.528-0.92d$.
-3. For each bottom point $(a,b,-0.5)$ put $\ell=\min(a,b,0.019)$. At height $z$ the whole square of coordinate radius $\ell$ around $(a,b)$ is inside. Each offset is bounded by its row margin or by $0.30$, using $0.528+0.019-0.25<0.30$ for the extra points. Apply the [inner box](../../../SquarePacking/CubePacking/Geometry/MatrixBounds.lean#L60), [rectangle](../../../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L181) or inscribed ball. Thus a violated lower face $m$ satisfies $Z_m>\ell\sqrt{1-Z_m^2}$ and in particular $Z_m>\ell/2$.
+3. For each bottom point $(a,b,-0.5)$ put $\ell=\min(a,b,0.019)$. At height $z$ the whole square of coordinate radius $\ell$ around $(a,b)$ is inside. Each offset is bounded by its row margin or by $0.30$, using $0.528+0.019-0.25<0.30$ for the extra points. Apply the [inner box](../../../SquarePacking/CubePacking/Geometry/MatrixBounds.lean#L60), [rectangle](../../../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L219) or inscribed ball. Thus a violated lower face $m$ satisfies $Z_m>\ell\sqrt{1-Z_m^2}$ and in particular $Z_m>\ell/2$.
 4. Apply the height elimination in the motion argument to the upper coordinates $(0,0.02,0.5)$ and each possible lower face. With $G=aX_m+bY_m$ the necessary inequality for $m\ne f$ is
 
 ```math

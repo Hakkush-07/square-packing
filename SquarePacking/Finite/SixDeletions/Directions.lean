@@ -71,11 +71,29 @@ theorem ray_exists (v : Point) : Nonempty (Ray v) := by
 structure Tag where
   weight : ℕ
   sample : Fin 12 → ℤ
+  /-- Projection coordinates use a common denominator, which may differ by board. -/
+  units : ℕ := scale
+
+/-- Number the 24 signed rays counterclockwise, starting at (20,-20).
+Reflections reverse this order. This decoder uses indices, independently
+of the Python expansion by lookup of signed normal vectors. The scaled
+board edge is a multiple of 20. -/
+def Tag.image (seed : Tag) (edge : ℕ) (swap x y : Bool) : Tag :=
+  { seed with sample := fun i =>
+    let z := (#[-20, -7, -2, 0, 2, 7] : Array ℤ)[i.val % 6]!
+    let (p, q) := if i.val < 6 then (20, z) else (-z, 20)
+    let shift := ((if x then p else 0) + (if y then q else 0)) *
+      ((edge / 20 : ℕ) : ℤ)
+    let j := if x then (42 - i.val) % 24 else i.val
+    let j := if y then (30 - j) % 24 else j
+    let j := if swap then (36 - j) % 24 else j
+    let v := seed.sample ⟨j % 12, Nat.mod_lt _ (by decide)⟩
+    (if j < 12 then v else -v) + shift }
 
 def Tag.atKnot (t : Tag) (b : Bool) (i : Fin 7) : ℝ :=
   let j := i.val + if b then 6 else 0
   let raw := if hj : j < 12 then t.sample ⟨j, hj⟩ else -t.sample 0
-  (raw : ℝ) / scale
+  (raw : ℝ) / t.units
 
 def Tag.coeff (t : Tag) (b : Bool) (i : Fin 6) : Point :=
   let a := knots i.castSucc
@@ -151,6 +169,23 @@ theorem Tag.matches {t : Tag} {q : UnitSquare} (h : t.passes (read q)) :
 
 def Tag.selector (t : Tag) : Selector :=
   Selector.directional t.value (Nat.cast_nonneg t.weight)
+
+/-- The same paid subset can be used with a line estimate on any board. -/
+theorem Tag.paid_le {n : ℕ} {t : Fin n → Tag} {q : UnitSquare} {paid : Finset (Fin n)}
+    (ok : ∀ i ∈ paid, (t i).passes (read q)) :
+    ∑ i ∈ paid, ((t i).weight : ℝ) ≤ ∑ i, (t i).selector.charge q := by
+  classical
+  have pos (i) : 0 ≤ (t i).selector.charge q := by
+    unfold Selector.charge
+    split
+    · exact (t i).selector.nonneg
+    exact le_rfl
+  refine le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ paid)
+    fun i _ _ => pos i)
+  refine Finset.sum_le_sum fun i hi => ?_
+  have accept : (t i).selector.accepts q := Tag.matches (ok i hi)
+  rw [Selector.charge, ite_eq_left accept]
+  exact le_rfl
 
 end Replay
 

@@ -4,7 +4,7 @@
 
 How much waste does a sloping wall force? Can an efficient packing survive a change in the size of the container?
 
-This page collects **working arguments under review**. The tables state the proposed bounds and identify additional hypotheses. The [Lean results](#lean-coverage) cover some ingredients. The applications on this page remain unformalized.
+The [interval bounds](#twelve-steps-and-the-envelope) have Lean proofs with external geometry and packing checks. Tables marked “proposed” describe working arguments under review. See [Lean coverage](#lean-coverage) for the other verified ingredients.
 
 All tiles are unit squares with disjoint interiors. Write $E$ for the uncovered area of a given packing. The symbols $\lesssim$ and $\gtrsim$ allow constant factors, and $\asymp$ means both bounds hold. Subscripts indicate dependence on fixed parameters.
 
@@ -13,7 +13,7 @@ All tiles are unit squares with disjoint interiors. Write $E$ for the uncovered 
 Consider a right trapezoid whose width grows from $b$ at the bottom to $B=b+\sigma h$ at the top. Write $\Delta=B-b$ and let $W_T$ be the minimum waste. The case $b=0$ gives a right triangle.
 
 ```math
-T=\left\{(x,y)\ \middle|\ 0\le y\le h,\quad 0\le x\le b+\sigma y\right\},
+T=\left\lbrace(x,y)\;\middle|\;0\le y\le h,\quad 0\le x\le b+\sigma y\right\rbrace,
 \qquad h>0,\quad b\ge0,\quad \sigma>0.
 ```
 
@@ -55,20 +55,26 @@ For positive integers $k,a,b$, let $D(k)=c^\ast(k)+1$ be the fewest deletions th
 | Adding a border of integer width $t\ge1$ | $D(k+t)\le D(k)+D_x(k,t)+D_x(k+t,t)$. For $k\ge t$ the increase is at most $2D_x(k,t)\le2D(t)$. |
 | All $k,t\ge1$ | $D(k+t)-D(k)\lesssim t^{2/5}$ using the staircase bound, or $\lesssim t^{3/8}$ using [Ryu’s sharper upper bound](https://doi.org/10.5281/zenodo.23278927). |
 | Keeping a unit-width frame unchanged | For $L=k-\varepsilon$, $0<\varepsilon<1$, the capacity of $[0,L+1]^2\setminus[0,L)^2$ is exactly $2k-1$ unit squares. |
-| Long steps, with the finite estimates below | $D(k+t)\le D(k)+t$ for $k\ge1$ and $t\ge36$. |
-| The envelope $F(k)=\min_{1\le j\le k}(D(j)+k-j)$ under the same estimates | $F(k+1)\le F(k)+1$ and $0\le D(k)-F(k)\le35$. |
 
 Choose a common compression margin $\varepsilon>0$ for the original square and two border rectangles. The right strip has dimensions $t\times(k-\varepsilon)$ and the top strip has dimensions $(k+t-\varepsilon)\times t$. Their counts give the first inequality. Adding a full column shows that $D_x(a,t)$ is nonincreasing in $a$.
 
-The long-step argument uses tilted stacks to give
+### Twelve steps and the envelope
+
+The [reusable corner construction](square-packing.md#twelve-steps-and-a-reusable-corner) gives a bound for every starting index. Write $F(j)=\min_{1\le i\le j}(D(i)+j-i)$. For integers $k,r\ge1$,
 
 ```math
-D_x(n,t)\le3n-2\lfloor(n-1)/2\rfloor
-\quad\text{for integers } n\ge8,\quad
-4\le t<\frac{n^2+1}{2}+5-\frac4{n^2+1}.
+D(k+r)-D(k)\le F(r+1)
+=r+1-\max_{1\le t\le r+1}\bigl(t-D(t)\bigr).
 ```
 
-For short initial grids it uses the [Square Packing Atlas](https://evand.github.io/square-packing/k2c/) estimate $D(j)\le4\lceil\sqrt{2j-7}\rceil$ for $j\ge7$, together with $D(7),D(8)\ge2$. The latter also follow from the [one-deletion theorem](square-packing.md#minimum-side-lengths-from-the-strip-measure). These bounds on increases leave both monotonicity and the upper bound of one per single step unsettled.
+| Setting | Verified result |
+| --- | --- |
+| Long steps | The increase is at most $r$ for $r\ge12$, at most $r-1$ for $r\ge17$ and at most $r-2$ for $r\ge20$. |
+| Envelope | $F(k+1)=\min\lbrace D(k+1),F(k)+1\rbrace$ and $0\le D(k)-F(k)\le1$, with the upper gap attained at $k=2$. |
+
+The first step from side one to side two increases $D$ by two. It remains open whether $D(k+1)\le D(k)+1$ for every $k\ge2$ and whether $D$ is nondecreasing.
+
+[Paper](../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean proof](../SquarePacking/Deficiency/Steps/Envelope.lean) · [Geometric inequalities and three packings](../verification/external/steps/README.md)
 
 ## Covering measures
 
@@ -106,4 +112,4 @@ The inclination is only of order $1/k$, yet the vertical grid phase changes by o
 
 ## Lean coverage
 
-The [planar library](square-packing.md#lean-coverage) includes the small-angle bound, phase estimates for rectangles, a staircase upper bound and the one-deletion theorem. The [finite weighted point theorem](../SquarePacking/Piercing/Finite.lean) supplies a related counting argument for discrete measures. The sloping seam, lattice repair, extension inequalities and general measure arguments above require separate proofs.
+The [planar library](square-packing.md#lean-coverage) includes the small-angle bound, phase estimates for rectangles, a staircase upper bound and the one-deletion theorem. The [finite weighted point theorem](../SquarePacking/Piercing/Finite.lean) supplies a related counting argument for discrete measures. The [interval proof](../SquarePacking/Deficiency/Steps/Envelope.lean) uses [exact checks](../verification/external/steps/README.md) of the corner, column and finite layouts. The sloping seam, lattice repair, rectangular border estimates and general measure arguments above require separate proofs.

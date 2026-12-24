@@ -4,6 +4,13 @@ public import SquarePacking.CubePacking
 public import SquarePacking.CubePacking.Asymptotics
 public import SquarePacking.CubePacking.Finite
 public import SquarePacking.Deficiency
+public import SquarePacking.Deficiency.Coefficients.Blocks
+public import SquarePacking.Deficiency.Coefficients.Budget
+public import SquarePacking.Deficiency.Coefficients.Limits
+public import SquarePacking.Deficiency.Coefficients.Middle
+public import SquarePacking.Deficiency.Coefficients.Paths
+public import SquarePacking.Deficiency.Effective.Bound
+public import SquarePacking.Deficiency.Steps.Envelope
 public import SquarePacking.Finite
 public import SquarePacking.Fourier.IntegerUpperBound
 public import SquarePacking.Fourier.RealDetectorLower

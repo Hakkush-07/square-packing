@@ -927,6 +927,12 @@ example (h : Uniform) {a b : ℕ} (ha : 14 ≤ a) (hb : 14 ≤ b)
 example (h : Uniform) {k : ℕ} (hk : 14 ≤ k) : minimumSide (k ^ 2 - 6) = k :=
   Finite.minimumSide_six_deletions_of_fourteen h hk
 
+example (h : Shortened.seven.Checked) : 6.944 ≤ minimumSide 43 :=
+  Finite.minimumSide_43_lower h
+
+example (h : Shortened.eight.Checked) : 7.9804 ≤ minimumSide 58 :=
+  Finite.minimumSide_58_lower h
+
 example (h : nine.Certified ∨ nineCross.Certified) : minimumSide 75 = 9 :=
   Finite.minimumSide_75 h
 
@@ -1186,6 +1192,123 @@ example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
     c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar k : ℝ) :=
   Deficiency.cStar_three_eighths
 
+section DeficiencyCoefficients
+
+open Deficiency.Coefficients
+
+example {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) :
+    packingDeficiency (m + n) ≤ packingDeficiency m + packingDeficiency n + 1 :=
+  Deficiency.Coefficients.join hm hn
+
+example (upper : IsBoundedUnder (· ≤ ·) atTop normalized) :
+    {b | MapClusterPt b atTop normalized} =
+      Set.Icc (liminf normalized atTop) (limsup normalized atTop) := limit_points upper
+
+example {n a b : ℕ} {F : ℕ → ℤ} (h : Paths.Certificate n a b F)
+    (x : ℕ → ℕ) (m : ℕ) (start : x 0 = 0)
+    (inc : ∀ i < m, x i < x (i + 1)) (stop : x m ≤ n) :
+    (∑ i ∈ Finset.range m, Paths.gain n b (x i) (x (i + 1))) + 4 * b * x m ≤
+      (∑ i ∈ Finset.range m, Paths.price n a (x (i + 1) - x i)) + Paths.price n a (x m) :=
+  Paths.closed_path h x m start inc stop
+
+example {L B H Y C c : ℝ} (hl : 0 ≤ L) (hb : 0 ≤ B) (hh : 0 ≤ H)
+    (total : L + B + H ≤ 4) (hy : 0 < Y) (scale : Y ^ 3 * C ^ 8 = 1) (hc : 0 < c)
+    (wall : Walls L B H Y c) :
+    (128 / 15 : ℝ) ^ 3 * (64 / (5 * c)) ^ 2 ≤ C ^ 8 :=
+  coefficient hl hb hh total hy scale hc wall
+
+example {M B P : ℕ} {Z : ℝ} (hz : 0 < Z) :
+    (∑ i ∈ Finset.range P, (M - Blocks.start M B Z i)) +
+      (∑ j ∈ Finset.range M, (P - Blocks.skip P B Z j)) = P * M := Blocks.count hz
+
+example {b x r : ℝ} (hb : 0 < b) (hx : 0 < x) (hr : 0 < r) :
+    16 ≤ Blocks.leading b (x ^ 2) r ∧ Blocks.leading 1 1 1 = 16 := Blocks.minimum hb hx hr
+
+example {S F : Type*} [Fintype S] [Fintype F] (slot : S → F × Bool)
+    (unique : Function.Injective slot) (p x y : S → ℝ) (h rate : F → ℝ)
+    (lengths : ∀ i, 0 ≤ p i ∧ p i ≤ 1)
+    (jumps : ∀ i, 0 ≤ x i ∧ 0 ≤ y i ∧ |x i - y i| ≤ h (slot i).1)
+    (pos : ∀ j, 0 ≤ h j) (direct : ∀ j, rate j ≤ 2)
+    (ordinary : ∀ i, rate (slot i).1 ≤ 1) :
+    (∑ i, (p i * x i + (1 - p i) * y i)) + (∑ j, rate j * h j) ≤
+      2 * ((∑ i, (p i ^ 2 * x i + (1 - p i) ^ 2 * y i)) + ∑ j, h j) :=
+  Middle.simultaneous slot unique p x y h rate lengths jumps pos direct ordinary
+
+example {p a b L R F ε : ℝ} (hp : 0 ≤ p) (hq : p ≤ 1)
+    (area : 2 * (p * L + (1 - p) * R) ≤ 2 * F + ε)
+    (left : p * |b - a| ≤ 2 * L + ε) (right : (1 - p) * |b - a| ≤ 2 * R + ε)
+    (phase : |2 * (L - R) - (a + b)| ≤ ε) :
+    |(|a| - |b|)| ≤ 2 * F + 3 * ε := Middle.slab hp hq area left right phase
+
+example {H Y C c : ℝ} (hh : 0 ≤ H) (h4 : H ≤ 4)
+    (hy : 0 < Y) (scale : Y ^ 3 * C ^ 8 = 1) (hc : 0 < c)
+    (price : c ^ 2 = (19794 / 100000 : ℝ) ^ 2 / 8) (wall : Middle.JointWalls H Y c) :
+    (439804651110400000 : ℝ) / 2644666443 ≤ C ^ 8 :=
+  Middle.numerical hh h4 hy scale hc price wall
+
+end DeficiencyCoefficients
+
+section EffectiveDeficiency
+
+open Deficiency.Effective
+
+example (s : Finset ℝ) {r R : ℝ} (hr : 0 < r) (le : r ≤ R) :
+    r * length s R ≤ R * length s r := radius s hr le
+
+example {d k : ℕ} {k₀ : ℝ} (test : Rates d k₀) (le : k₀ ≤ k)
+    {z : PointData} (p : Path d k z) : False := no_path test le p
+
+example (red : Reduction) (test : Rates 9 4030) {k : ℕ} (hk : 4030 ≤ k) :
+    minimumSide (k ^ 2 - 9) = k := nine red test hk
+
+example (red : Reduction) (test : Tail.Triangle) {d k : ℕ}
+    (hd : 101 ≤ d) (size : 19 ^ 3 * d ^ 8 ≤ (2 * k) ^ 3) :
+    minimumSide (k ^ 2 - d) = k := large red test hd size
+
+example (eight : Eight) (red : Reduction) (tests : Checks) {k d : ℕ}
+    (hk : 2 ≤ k) (size : 23 ^ 3 * d ^ 8 ≤ (2 * k) ^ 3) :
+    minimumSide (k ^ 2 - d) = k := integer eight red tests hk size
+
+example (eight : Eight) (red : Reduction) (tests : Checks) {k : ℕ} (hk : 2 ≤ k) :
+    ⌊2 / 5 * (k : ℝ) ^ (3 / 8 : ℝ)⌋₊ ≤ cStar k :=
+  (comparison k).trans (lower eight red tests hk)
+
+end EffectiveDeficiency
+
+section DeficiencySteps
+
+open Deficiency.Steps
+
+variable (ct : CornerTest) (bt : ChainTest) {k r : ℕ}
+
+example (hk : 1 ≤ k) :
+    envelope k ≤ packingDeficiency k ∧ packingDeficiency k ≤ envelope k+1 :=
+  gap ct bt hk
+
+example : packingDeficiency 2 = envelope 2+1 ∧ cStar 2 = cStar 1+2 :=
+  sharp ct
+
+example (hk : 1 ≤ k) (hr : 1 ≤ r) : cStar (k+r) ≤ cStar k + envelope (r+1) :=
+  steps ct bt hk hr
+
+example (fit : 157 ≤ strictPackingNumber 13) (hk : 1 ≤ k) (hr : 12 ≤ r) :
+    cStar (k+r) ≤ cStar k+r := twelve ct bt fit hk hr
+
+example (fit : 308 ≤ strictPackingNumber 18) (hk : 1 ≤ k) (hr : 17 ≤ r) :
+    cStar (k+r)+1 ≤ cStar k+r := seventeen ct bt fit hk hr
+
+example (fit : 423 ≤ strictPackingNumber 21) (hk : 1 ≤ k) (hr : 20 ≤ r) :
+    cStar (k+r)+2 ≤ cStar k+r := twenty ct bt fit hk hr
+
+example (fit : 308 ≤ strictPackingNumber 18) (hk : 1 ≤ k) :
+    ∃ i, k ≤ i ∧ i < k+17 ∧ cStar (i+1) ≤ cStar i := nonincrease ct bt fit hk
+
+example (fit : 308 ≤ strictPackingNumber 18) {i j : ℕ} (hi : 1 ≤ i) (le : i ≤ j)
+    (same : packingDeficiency i + j = packingDeficiency j + i) : j ≤ i + 16 :=
+  level_span ct bt fit hi le same
+
+end DeficiencySteps
+
 example {k : ℕ} (hk : 2 ≤ k) : minimumSide (k ^ 2 - 1) = k :=
   StripMeasure.minimumSide_sq_sub_one hk
 
@@ -1332,6 +1455,12 @@ example {k : ℕ} (hk : 0 < k) (j : ℕ) :
     side 2 (k ^ 2 + j) ≤ k + j / (2 * (k : ℝ)) + 3 / (2 * (k : ℝ)) ^ (1 / 3 : ℝ) :=
   Goebel.above_grid hk j
 
+example {β : ℝ} (base : Fits {0, β} (box 42.488224 42.488224) 1765)
+    {k : ℕ} (hk : 42 ≤ k) :
+    Fits {0, β} (box (k + 0.488224) (k + 0.488224)) ((k : ℝ) ^ 2 + 1) ∧
+      side 2 (k ^ 2 + 1) ≤ k + 0.488224 ∧ (k : ℝ) + 0.488224 < k + 1 / 2 :=
+  Goebel.one_extra_from_42 base hk
+
 example {n : ℕ} (hn : 10000 ≤ n) : side 2 n < Real.sqrt n + 1 / 2 :=
   Goebel.side_half hn
 
@@ -1345,6 +1474,89 @@ example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, let n : ℕ := k ^ 2 + 1
   Goebel.sharp
 
 end SideBounds
+
+section GridGaps
+
+open Real WastedSpace WastedSpace.CompressionAngles WastedSpace.Staircase WastedSpace.GridCutoffs
+
+example :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 ≤ r → r ≤ 1 / 2 →
+      let w := min (k * r) ((k : ℝ) ^ (3 / 5 : ℝ))
+      c * w ≤ minimumWaste (k + r) ∧ minimumWaste (k + r) ≤ orientationWaste 3 (k + r) ∧
+        orientationWaste 3 (k + r) ≤ 3600 * w :=
+  above_grid_waste
+
+example {η : ℝ} (he : 0 < η) (he' : η < 2) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ (2 - η) * k →
+      let n := k ^ 2 + m
+      let y := (k : ℝ) + m / (2 * (k : ℝ))
+      √n ≤ y ∧
+      c / (k : ℝ) ^ (2 / 5 : ℝ) ≤ minimumSide n - y ∧ minimumSide n ≤ side 3 n ∧
+      side 3 n - √n ≤ 1000 / (k : ℝ) ^ (2 / 5 : ℝ) ∧
+      c / (k : ℝ) ^ (1 / 3 : ℝ) ≤ side 2 n - y ∧
+      side 2 n - √n ≤ 3 / (k : ℝ) ^ (1 / 3 : ℝ) :=
+  uniform_gap he he'
+
+example {α Δ : ℝ} (ha : 0 < α) (hd : 0 < Δ) (room : α / 2 + Δ < 1) :
+    let t₀ := 3 / Δ
+    let t := t₀ + α / (3 * (t₀ + 1) ^ 2)
+    let h := α / 2 + 3 / t
+    let q := (⌈t ^ 2 / 2⌉₊ : ℝ)
+    let H := q - 1 + h
+    let B := q ^ 2 + 1 - H ^ 2
+    let c := (q * H - √B) / (q ^ 2 + 1)
+    let s := (H + q * √B) / (q ^ 2 + 1)
+    0 < h ∧ h < α / 2 + Δ ∧ 0 < c ∧ 0 < s ∧ c ^ 2 + s ^ 2 = 1 ∧
+      ∀ k : ℕ, ⌈27 / (2 * Δ ^ 3)⌉₊ ≤ k →
+        Fits {0, arccos c} (box (k + h) (k + h)) (↑(k ^ 2 + ⌊α * k⌋₊ : ℕ) : ℝ) :=
+  Goebel.Bands.fixed_tilt ha hd room
+
+example {α : ℝ} (ha : 0 < α) (ha' : α < 2) :
+    ∃ c > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ Δ : ℝ, 0 < Δ → Δ < δ → ∀ K : ℕ,
+      (belowFrom minimumSide α Δ K → c ≤ Δ * (K : ℝ) ^ (2 / 5 : ℝ)) ∧
+      (1000 < Δ * (K : ℝ) ^ (2 / 5 : ℝ) → belowFrom (side 3) α Δ K) ∧
+      (belowFrom (side 2) α Δ K → c ≤ Δ * (K : ℝ) ^ (1 / 3 : ℝ)) ∧
+      (commonFrom α Δ K → belowFrom (side 2) α Δ K) ∧
+      (⌈27 / (2 * Δ ^ 3)⌉₊ ≤ K → commonFrom α Δ K) :=
+  cutoff_bounds ha ha'
+
+end GridGaps
+
+section TiltedRowBounds
+
+open Real TiltedRows WastedSpace WastedSpace.CompressionAngles WastedSpace.Staircase
+
+example {θ h : ℝ} {a d b T L : ℕ} (hp : 0 ≤ h) (hh : h ≤ 1)
+    (ht : 1 ≤ T) (hd : 1 ≤ d) (cost : a * T + 2 * (b + 1) * d ≤ 2 * T * d)
+    (bases : ∀ k, L ≤ k → k < L + T → Pair θ h b T k (↑(a * k / d : ℕ) : ℝ))
+    {k : ℕ} (hk : L ≤ k) :
+    Fits {0, θ} (box (k + h) (k + h)) (↑(k ^ 2 + a * k / d : ℕ) : ℝ) :=
+  TiltedRows.family hp hh ht hd cost bases hk
+
+example (bases : ∀ k, 47 ≤ k → k < 63 →
+    Pair (arccos (3 / √10)) (43 / √10 - 13) 13 16 k (↑(k / 4 : ℕ) : ℝ))
+    {k : ℕ} (hk : 47 ≤ k) :
+    side 2 (k ^ 2 + k / 4) ≤ k + (43 / √10 - 13) ∧ 43 / √10 - 13 < (0.598 : ℝ) :=
+  TiltedRows.quarter bases hk
+
+example (bases : ∀ k, 165 ≤ k → k < 207 →
+    Pair (arccos (5 / √26)) ((121 * √26 - 614) / 5) 30 42 k (↑(k / 2 : ℕ) : ℝ))
+    {k : ℕ} (hk : 165 ≤ k) :
+    let h := (121 * √26 - 614) / 5
+    side 2 (k ^ 2 + k / 2) ≤ k + h ∧ h < (0.597 : ℝ) :=
+  TiltedRows.half bases hk
+
+example (check : WidthCheck) {k : ℕ} (hk : 47 ≤ k)
+    {x : ℝ} (xp : 0 < x) (cube : x ^ 3 = 5 * k) :
+    ∃ θ h e : ℝ, 0 < h ∧ h < 3 / 5 ∧ 6 * k / 5 - 6 * x ^ 2 / 5 - 2 * x + 5 / 2 < e ∧
+      Fits {0, θ} (box (k + h) (k + h)) ((k : ℝ) ^ 2 + e) :=
+  TiltedRows.closed_bound check hk xp cube
+
+example (check : WidthCheck) (small : SmallBoards) {k : ℕ} (hk : 1 ≤ k) :
+    orientationWaste 2 (k + 3 / 5) < 4 * (k : ℝ) ^ (2 / 3 : ℝ) :=
+  TiltedRows.waste check small hk
+
+end TiltedRowBounds
 
 section GoebelCutoffs
 

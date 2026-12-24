@@ -9,7 +9,7 @@ Let $T=R[-.5,.5]^3$ be a unit cube translated to the origin. Write $X,Y,Z$ for t
 The inner box $|u_i|\le d_i$ is contained in $T$. The same conclusion holds if one coordinate is bounded by $.305$ and the other two by their respective $d_i$. For a column $a$, reflect rows to make its entries nonnegative. If the distinguished coordinate is the second, the test for this column reduces to
 
 ```math
-a_1(2-w_1)+a_2 h+a_3(2-w_3)\le1,\qquad h=2-w_2\ \text{or}\ h=.61.
+a_1(2-w_1)+a_2 h+a_3(2-w_3)\le1,\qquad h=2-w_2\;\text{or}\;h=.61.
 ```
 
 For fixed $a$ rotate the remaining columns in $a^\perp$. The part subtracted on the left is a nonnegative sum of absolute sinusoids and is concave between successive zero entries. Its minimum occurs with a zero in one of those columns. When the zero is in the third row, the absolute columns have the form $(pq,pr,t),(r,q,0),(tq,tr,p)$ with $p^2+t^2=q^2+r^2=1$ and all entries nonnegative. For the inner box, permute rows to use this form. Substitution gives $p(q+r-qr-t)\le1-t$ from $q+r-qr\le1$.
@@ -28,13 +28,13 @@ Sign the columns so that $Z_i\ge0$. Suppose $(u,v,0)\in T$. Its vertical line cu
 
 Each nonzero $Z_j$ gives an interval of allowed heights with radius $1/(2Z_j)$. The cofactor identity gives the distance between interval centres as $|Y_i u-X_i v|/(Z_jZ_k)$. The displayed tests give the required common length, including when an entry vanishes. For $L=1$ a chord containing centre height, with that height in $[-.5,.5]$, hits at least one of the marks at heights $\pm.5$.
 
-Write $M_i=(Z_j+Z_k)/2-Z_jZ_k$ and $s=\sqrt{Z_j^2+Z_k^2}$. For $s>0$, setting $h=(Z_j+Z_k)/s$ gives $M_i/s=[h-s(h^2-1)]/2\ge\min(1,\sqrt2-s)/2$ by concavity on $[1,\sqrt2]$. In particular a transverse offset of length at most $.2071$ suffices. A second sufficient condition is $|u|\le d_1-.086,\ |v|\le d_2-.086$. It follows from the sharper inequality
+Write $M_i=(Z_j+Z_k)/2-Z_jZ_k$ and $s=\sqrt{Z_j^2+Z_k^2}$. For $s>0$, setting $h=(Z_j+Z_k)/s$ gives $M_i/s=[h-s(h^2-1)]/2\ge\min(1,\sqrt2-s)/2$ by concavity on $[1,\sqrt2]$. In particular a transverse offset of length at most $.2071$ suffices. A second sufficient condition is $|u|\le d_1-.086,\quad |v|\le d_2-.086$. It follows from the sharper inequality
 
 ```math
 |Y_i|d_1+|X_i|d_2\le (Z_j+Z_k)/2-\lambda Z_jZ_k,\qquad \lambda=2(\sqrt2-1).
 ```
 
-To see this, write $Z=(c,sU,sV)$, $E=(s,-cU,-cV)$ and $F=(0,-V,U)$ in column order $i,j,k$. After reflections, $X=AE+eBF,\ Y=BE-eAF$ for nonnegative unit pairs $(c,s),(U,V),(A,B)$ and $e=\pm1$. At $s=0$ the test is immediate. Interchange $j,k$ to take $e=1$. Expanding the two row widths reduces the inequality to
+To see this, write $Z=(c,sU,sV)$, $E=(s,-cU,-cV)$ and $F=(0,-V,U)$ in column order $i,j,k$. After reflections, $X=AE+eBF,\quad Y=BE-eAF$ for nonnegative unit pairs $(c,s),(U,V),(A,B)$ and $e=\pm1$. At $s=0$ the test is immediate. Interchange $j,k$ to take $e=1$. Expanding the two row widths reduces the inequality to
 
 ```math
 D=U+V-A-B+s(AB-\lambda UV)

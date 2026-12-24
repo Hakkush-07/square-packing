@@ -1,0 +1,1676 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[Two angle thresholds]{Two angle thresholds for square deficiency}{An explicit bound on the deletion threshold at every grid size}
+\colorlet{sea}{flowgreen}
+\colorlet{brick}{gaporange}
+\newcommand{\parthead}[2]{\section*{#1\quad #2}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries #1}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cs}{c^\ast}
+\newcommand{\ka}{Karaku\c{s}}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
+\newcommand{\srca}{\repo/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf}
+\newcommand{\srcb}{\repo/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}
+\newcommand{\half}{\tfrac12}
+\allowdisplaybreaks
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How many tiles can we remove from a square grid while still forcing
+its original side length? We give an explicit bound of order $k^{3/8}$
+valid at every integer $k\ge2$. The proof uses two different cutoffs
+on tile angles, a finite calculation with rational bounds, and a
+Fourier estimate for large deletion counts. For nine deletions a
+comparison of two projection radii gives the sufficient side $4030$.
+\end{abstract}
+
+Let $s(n)$ denote the least side of a square containing $n$ closed
+unit squares with disjoint interiors. Each tile may rotate freely. Put
+\[
+ \cs(k)=\max\{d\in\Z:0\le d<k^2,\ s(k^2-d)=k\}.
+\]
+\begin{theorem}\label{main}
+For every integer $k\ge2$,
+\[
+ \cs(k)\ge\left\lfloor(2k/23)^{3/8}\right\rfloor
+ \ge \left\lfloor\tfrac25 k^{3/8}\right\rfloor .
+\]
+Equivalently, the first inequality says $s(k^2-d)=k$ whenever
+$0\le d<k^2$ is an integer and $23^3d^8\le (2k)^3$.
+\end{theorem}
+
+The bound makes the lower exponent in
+\href{\srcb}{\emph{The cost of shrinking a perfectly tiled square}}
+effective. In particular it specifies the integer part and the starting
+grid. The constants are sufficient. We do not assume $\cs$ is monotone.
+
+\lead{Outline.}
+A strict compression loses a central chord on almost every horizontal
+line. We discard lines at one angle level and estimate the energy at
+another. Keeping the two coordinate projections together gives the
+integral in Section 7. Sections 8--9b give a finite test for $9\le d\le100$.
+For $d\ge101$ we use a diagonal Fourier character to control the
+energy. Section 22 joins these ranges to the one-deletion theorem
+and to the eight-deletion theorem of
+\href{https://github.com/jlevy/squares/issues/1399}{asa.jp after Poojan Vachharajani}.
+
+\lead{Verification.}
+The \href{\repo/tree/main/verification/external/effective}{exact checker}
+verifies the scalar estimates. The
+\href{\repo/tree/main/SquarePacking/Deficiency/Effective}{Lean proofs}
+cover the projection comparison, the finite rate argument, the scale
+comparison and the final deduction. The geometric and analytic
+reductions to the inequalities tested here are proved in this paper.
+
+\clearpage
+\parthead{1}{Part I. The cost of a change of angle}
+Assume that \(k^2-d\) tiles fit in a square of side strictly less than \(k\).
+Put it in \([0,k]^2\), with parallel sides, and tile the exterior with the
+ordinary unit grid. The remaining empty area is exactly \(d\). Ignore
+boundaries of area zero. Write
+\[
+ -\pi/4\le\theta_Q<\pi/4,\qquad c_Q=\cos\theta_Q,\quad
+ s_Q=|\sin\theta_Q|,\qquad q_Q=s_Qc_Q .
+\]
+If the distance of two orientations modulo a right angle is \(\delta\le\pi/4\),
+then \(|q_Q-q_A|\le\sin\delta\cos\delta\).
+Indeed \(||\theta_Q|-|\theta_A||\le\delta\).
+For \(x\ge y\) their two absolute angles, the difference in \(q\) equals
+\(\sin(x-y)\cos(x+y)\le\sin(x-y)\cos(x-y)\).
+
+Choose one row of the table. Every decimal is an exact rational.
+\[
+\begin{array}{c|rrrrrr}
+ &u&T&D&H&R&K\\\hline
+0&.047&.452&.01875&.0443&.8853&4.97\\
+1&.030&.470&.0117&.0277&.874&4.67\\
+2&.017&.480&.0075&.0175&.867&4.375\\
+3&.012&.486&.00548&.01295&.869&4.251
+\end{array}
+\]
+For \(0<t<u\), a tile is black if \(q_Q>t\), white otherwise. Let \(U_t\) be
+the union of the closed disks of radius \(R\) centered at the black tiles.
+The disks contain their tiles. Write \(n\) for the outward normal, and put
+\[
+ P_i(t)=\tfrac12\int_{\partial U_t}|n_i|\dd s,\quad i=x,y,\qquad
+ p(t)=\tfrac12(P_x(t)+P_y(t)).
+\]
+The geometric estimate used in both parts is
+\begin{equation}\label{budget}
+             \int_0^u p(t)\dd t\le KRd/2=:B .
+\end{equation}
+
+\lead{How to read a face.}
+Fix one face of \(Q\) and use local coordinates in which
+\(Q=[-1/2,1/2]^2\) and the face is on the right. From \((1/2,r)\),
+\(-T\le r\le T\), look to the right for the first other tile within
+distance \(H\). Call this tile a contact. Write \(\ell_A\) for the measure
+of the parameters hitting tile \(A\), and \(\ell_0\) for those with no hit.
+Only positive-length contacts count. Ignore exceptional rays along edges
+or through vertices. Define
+\[
+ \rho=D/u,\quad f(x)=x^2-(x-\rho)_+^2,\qquad
+ L(t)=2\rho\ell_0+\sum_{A\ \mathrm{white}}\! f(\ell_A).
+\]
+This face owns the sector \(-\pi/4\le\varphi\le\pi/4\) on the circle of \(Q\),
+measured from its outward normal. Let \(I(t)\) be the integral of
+\(|n_x|+|n_y|\) in the \emph{original} axes against \(\dd\varphi\)
+over the part of that sector on \(\partial U_t\). Sections 3 and 4 prove,
+whenever \(Q\) is black,
+\begin{equation}\label{arcs}
+                             I(t)\le K L(t).
+\end{equation}
+The four sectors partition each circle up to endpoints. The factor \(R\)
+converts angular measure to arc length.
+\clearpage
+\parthead{2}{Charging each empty point at most once}
+Charge the strip along a ray up to distance \(D\) or the first hit,
+whichever comes first, if there is no contact or its contact has
+\(q_A<q_Q\). For a contact set of length \(\ell\) put
+\(\Delta=(\min(q_Q,u)-\min(q_A,u))_+\).
+The charged area for this set is at least \(\Delta f(\ell)/2\).
+
+Indeed, suppose \(\Delta>0\). On the set of hits to \(A\) the gap \(e(r)\)
+is the left boundary of \(A\) minus \(1/2\). Its two possible affine
+pieces have slopes of absolute values \(\tan\delta,\cot\delta\).
+The measure where \(0\le e\le z\) is at most
+\(z(\cot\delta+\tan\delta)\le z/\Delta\). Integrating
+\((\ell-z/\Delta)_+\) from zero to \(D\) gives the assertion, since
+\(D/\Delta\ge D/u=\rho\). No hit costs \(D\ell_0=u\rho\ell_0\).
+Consequently the area charged by a face is at least
+\(\frac12\int_0^{\min(q_Q,u)} L(t)\dd t\).
+
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=.93,font=\small]
+\fill[ink!8] (-2.55,-1.17) rectangle (-.69,1.17);
+\fill[sea!8] (.52,-1.17) -- (2.55,-1.17) -- (2.55,1.17) -- (.96,1.17) -- cycle;
+\draw[ink,very thick] (-.69,-1.17)--(-.69,1.17);
+\draw[sea,very thick] (.52,-1.17)--(.96,1.17);
+\draw[->,ink,thick] (-.69,0)--(.74,0);
+\draw[->,sea,thick] (.715,-.134)--(-.69,.13);
+\fill[brick] (0,0) circle (.065) node[above=3pt] {$P$};
+\node[ink] at (-1.62,.49) {$Q_1$};
+\node[sea] at (1.73,.49) {$Q_2$};
+\node[ink] at (-.38,-.32) {$d_1$};
+\node[sea] at (.39,-.39) {$d_2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\small
+\textbf{Two candidate strips.}
+The two rays through $P$ reach the opposite faces. Only one can
+point toward a smaller angle value. The gap is exaggerated.
+\end{minipage}
+\end{center}
+\lead{Why charges cannot overlap.}
+Suppose $P$ lies within $d_i\le D$ of two faces with outward
+normals $n_i$. Both feet are at least $m=1/2-T$ from the endpoints.
+The candidate strips of one tile are disjoint. For a line separating
+the two tiles let $\beta_i$ be the angle from $n_i$ to the line normal
+directed toward the other tile. Project the rectangles extending
+inward one unit and by $m$ on both sides of each foot. This gives
+\[
+ m\sum_i\sin\beta_i+\sum_i(-\cos\beta_i)_+\le\sum_i d_i\cos\beta_i .
+\]
+If a cosine is nonpositive, its left contribution is at least \(m>D\),
+which is impossible. Dividing by the sum of cosines now gives
+\(\beta_1+\beta_2\le\gamma=2\arctan(D/m)\). Hence the two normals
+differ from opposition by at most \(\gamma\).
+
+Along either ray from \(P\) the other face is reached within
+\(j=D/\cos\gamma\), since this is also less than \(m\).
+The total distance from the first foot is at most \(D+j<H\).
+\lead{The angle available to a third tile.}
+Suppose it meets the open ray segment at \(X=P+sD n_1\).
+Put \(M=m/D,\ c=\cos\gamma,\ b=\sin\gamma\), so \(0\le s\le1/c\).
+Viewed from $X$, the portions within $m$ of the feet lie at
+distance at most $m+D+j<1/2$. Around $-n_1,-n_2$ they block
+half-angles at least $\arctan(M/(1+s))$ and
+$\arctan((M-sb)/(1-sc))$, respectively.
+For the second, the tangential shift is at most \(sDb\) and the
+perpendicular distance is at most \(D(1-sc)\). Use a limit at zero
+distance. Since the axes of these intervals differ from opposition by
+at most \(\gamma\), every remaining arc has width at most
+\[
+ \gamma+\arctan\frac{1+s}M+\arctan\frac{1-sc}{M-sb}<\frac\pi2 .
+\]
+Indeed substitution of $c=(M^2-1)/(M^2+1)$ and $b=2M/(M^2+1)$
+gives the cosine the sign of
+$(M^2+1)s^2-2(M^2-1)s+M^4-6M^2+1$.
+The quadratic has negative discriminant in each row. The angle sum is
+less than \(3\pi/2\), and \(M-sb>0\) since \(M>2.54\).
+
+From any point of a unit square, a quadrant of radius \(1/2\) fits in
+the square by using the longer direction along each axis. Such a quadrant
+at \(X\) would enter a blocked open interval and hence another tile.
+Thus the two first hits are each other. Only one can be toward a smaller
+angle value. This proves disjointness up to null sets. Summing
+\eqref{arcs} with factor \(R/4\) gives \eqref{budget}.
+\clearpage
+\parthead{3}{How many neighbors can one face see?}
+Let a contact have center \((a,b)\) in the face coordinates. Put
+\[
+ A=\half+H+1/\sqrt2,\qquad
+ w(a)=\sqrt{\tfrac12-(a-\tfrac12-H)^2},
+\]
+\[
+ a_0(t)=\min\left(1,\tfrac12+H+\frac{1-v}{2\sqrt{1+v^2}}\right),
+ \;v=\tfrac H{m+t}.
+\]
+For every hit at parameter \(r\),
+\begin{equation}\label{shape}
+ a_0(T-|r|)\le a\le A,\qquad |b-r|\le w(a).
+\end{equation}
+For the lower bound, a separating normal pointing from \(Q\) to the
+contact can be taken perpendicular to a side of one of the two squares.
+Indeed the difference of the two centered squares is a polygon with
+these edge directions, and the center difference lies outside its interior.
+The normal must have positive first component, since the contact point
+projects at least as far as the whole of \(Q\). Normalize it to \((1,\eta)\).
+Then \(|\eta|(\frac12-|r|)\le H\). A normal of \(Q\) gives \(a\ge1\).
+For a normal of the contact put \(v'=|\eta|\). We have
+\[
+ a+\eta b\ge\tfrac12(1+v')+\tfrac12\sqrt{1+v'^2},
+ \qquad |b|\le |r|+\frac{1+v'}{2\sqrt{1+v'^2}} .
+\]
+Thus \(a\ge\half+(\half-|r|)v'+(1-v')/(2\sqrt{1+v'^2})\).
+The expression decreases up to \(v'=H/(1/2-|r|)\le1\).
+Indeed its derivative is \(1/2-|r|-(1+v')/(2(1+v'^2)^{3/2})\).
+For \(v'\le.5\) the subtracted term is at least \(1/2\), and otherwise
+it is at least \(1/(2\sqrt2)\) while \(1/2-|r|\le2H\).
+Substituting the upper
+bound on \(v'\) proves the first inequality. The others follow from
+the circumradius \(1/\sqrt2\). We also use \(a\ge1\) if \(b\ge0\)
+and \(r\le-H\). Otherwise the displayed inequalities force
+\(\eta>0,\ b>1/2\) and \(v'\le H/(1/2-r)\), contradicting
+\(b\le r+(1+v')/2\le1/2\).
+
+\lead{At most three contacts.}
+Put \(g=a_0(0),\ W=w(g),\ B_0=T+W,\ \sigma=\sqrt{1-(A-g)^2}\)
+and \(\sigma_1=\sqrt{1-(A-1)^2}\).
+All \(|b|\le B_0\), and distinct \(b\)'s differ by at least \(\sigma\).
+A center with another on each side has \(|b|\le B_0-\sigma<.5\)
+so \(a\ge1\) by its inscribed disk. Two such centers would require
+\(2(B_0-\sigma)\ge\sigma_1\), which fails in every row.
+With three contacts, the two outer ordinates have opposite signs since
+\(2\sigma>B_0\). Reflect the upper one to \(b>0\) if necessary.
+It has no hit at \(r\le-H\), since such a hit would give \(a\ge1\) and
+\(r\ge\sigma+\sigma_1-B_0-w(1)>-H\).
+
+\lead{A bound for the two outer lengths.}
+Let \(x\) denote one outer length. All its hits after reflection satisfy
+\(r>-H\) and their infimum is at most \(T-x\). Thus \(x\le T+H<1/2\)
+and at the infimum \eqref{shape} gives
+\(a\ge g(x):=a_0(\min(x,T-H))\) by a limit.
+If the middle center has first coordinate in \([1,B_*]\), put
+\[
+ F_{B_*}(x)=T+w(g(x))-\sqrt{1-\max(B_*-g(x),A-1)^2}.
+\]
+The outer center has \(b\le T-x+w(g(x))\) and is separated from
+the middle by at least the square root in the display. Thus the middle
+ordinate is at most \(F_{B_*}(x)-x\). Applying this at both ends,
+the two outer lengths satisfy
+\[
+ x+y\le F_{B_*}(x)+F_{B_*}(y).
+\]
+Each \(F_{B_*}\) is nonincreasing. We can always use \(B_*=A\).
+\clearpage
+\parthead{3a}{When all contacts are white}
+We prove \eqref{arcs} in this case. A full sector has integral 2
+by periodicity. With at most two contacts assign unused length to
+two slots as needed. The cost of vacancies is \(2\rho\) per unit
+length and \(f\) is convex with slope at most \(2\rho\), so
+\(L\ge2f(T)\ge 2/K\).
+
+\lead{A short or a long middle contact.}
+In the three-contact case let \(x\ge y\) denote the two outer lengths,
+\(z=2T-x-y\), and let \(l\) be the middle contact length.
+Then \(L=f(x)+f(y)+f(l)+2\rho(z-l)\). Put \(l_0=.28\).
+If \(l\le l_0\), use \(B_*=A\) and
+\[
+ L\ge f(x)+f(y)+M(z),\qquad
+ M(z)=f(\min(z,l_0))+2\rho(z-l_0)_+ .
+\]
+If \(l\ge l_0\), use \(M=f\) and improve the bound on the middle center to
+\[
+ B_*=\tfrac12+H+\tfrac12\sqrt{1+2H/l_0}.
+\]
+Indeed the argument with gap slopes in Section 2 gives
+\(l\sin\delta\cos\delta\le H\) for the middle tile's relative
+angle \(\delta\). Its horizontal half-width is
+\(\tfrac12\sqrt{1+2\sin\delta\cos\delta}\), and it was hit within
+distance \(H\). This extra restriction matters because the widths of the
+two outer contacts are limited by separation from the middle.
+
+\lead{Verification in one variable.}
+Divide \([0,1/2]\) into intervals of length \(1/n,\ n=3000\).
+For \(i/n\le x\le(i+1)/n\), discard the interval if
+\(i/n>F_{B_*}(i/n)+F_{B_*}(0)\). Otherwise start with \(Y=(i+1)/n\)
+as an upper bound for \(y\). A grid point \(Y=j/n\) is also an upper
+bound if
+\[
+ (i+j)/n>F_{B_*}(i/n)+F_{B_*}(j/n).
+\]
+Use binary search with upper enclosures on the right, retaining a
+valid upper bound at every step. Set \(z_*=2T-(i+1)/n,\ y_*=\min(Y,z_*/2)\).
+A lower bound throughout the interval is
+\[
+ f(i/n)+f(y_*)+M(z_*-y_*).
+\]
+Indeed \(M\ge f\) with \(M'\ge f'\) almost everywhere.
+We have \(y\le F_A(y)\) since \(x\ge y\). The checker verifies
+\(F_A(T-1/4)<T-1/4\), so \(y<T-1/4\le z_*/2\).
+Thus \(f(y)+M(z_*-y)\) is nonincreasing on the relevant interval.
+This proves the displayed lower bound. In each row and each case
+the checker finds that this bound times \(K\) is at least 2.
+\clearpage
+\parthead{4}{An exposed arc with a black neighbor}
+Suppose \(Q\) and a contact are black. Reflect the local coordinates if
+needed so that the contact center satisfies \(b\ge0\).
+At any exposed direction its disk cannot contain the boundary point
+in its interior. Thus
+\[
+ a\cos\varphi+b\sin\varphi\le(a^2+b^2)/(2R).
+\]
+For every such hit we claim that the exposed directions satisfy
+\[
+ \sqrt2(\varphi+\pi/4)\le Z(r),\qquad
+ Z(r)=\begin{cases}
+ \min(1.04,Kf(T+r)),&r\le-.08,\\
+ \min(1.04,Kf(T+r-.06)),&-.08<r\le .12,\\
+ \min(1.85,2Kf((T+r)/2)),&r>.12.
+ \end{cases}
+\]
+At a junction use the limit from the branch containing the sequence of hits.
+
+\lead{An enclosure for each hit.}
+Take consecutive thousandths \(r_0,r_1\) in \([-T,T]\).
+Set \(a_*=1\) if \(r_1\le-H\), otherwise
+\(a_*=a_0(T-\max(|r_0|,|r_1|))\). With \(w_*=w(a_*)\), we have
+\[
+ a_*\le a\le\half+H+\sqrt{\half-\min(0,r_1)^2},\qquad
+ 0\le b\le r_1+w_*-(a_*-\half-H)(a-a_*)/w_* .
+\]
+The first uses \(b\ge0\), the second the tangent to the concave \(w\).
+The checker rounds \(a_*\) down and \(w_*\) up and raises negative endpoint
+heights to zero. At the four resulting corners it checks, for \(z\) the
+minimum of the chosen branch of \(Z\) on this interval,
+\[
+ a+b>\frac{a^2+b^2}{\sqrt2R},\qquad
+ (a-b)\cos(z/\sqrt2)+(a+b)\sin(z/\sqrt2)>\frac{a^2+b^2}{\sqrt2R}.
+\]
+It bounds sine below by degree seven and cosine below and above by degrees
+six and eight in their Taylor series at zero, choosing the bound according
+to the sign. Concavity in \((a,b)\) gives both inequalities throughout.
+These prove strict coverage at \(\pi/4\) and at
+\(-\pi/4+z/\sqrt2\). The scalar product is positive between the two
+angles and concave there, so the intervening arc is covered.
+
+\lead{Accounting for the white contacts.}
+Suppose all black contacts have \(b\ge0\), and \(r\) is the infimum of
+their hit parameters, approached through hits to a fixed one.
+For \(r\le.12\) no center above it can hit before \(r\).
+Indeed that center would have \(b'\ge\sigma\), whereas any such hit gives
+\(b'\le\max(w(1),.12+w(a_0(T-.12)))<\sigma\), splitting at \(-H\).
+If two centers lie below our black contact, let \(x\) be the bottom outer
+length. The middle ordinate is at least \(x-F_A(x)\) by Section 3.
+Consequently
+\[
+ r_1+w_*\ge b\ge x-F_A(x)+\sqrt{1-(A-a_*)^2}.
+\]
+For \(r_1\le-.08\) the checker excludes even \(x=0\). For
+\(-.08<r_1\le.12\) it excludes \(x\ge.06\) by substituting \(.06\)
+in \(F_A\) and dropping the positive \(x\) term. Thus the length
+\(T+r\) before the black hits can be paid by one white slot and
+vacancies, after dropping at most \(.06\) in the second case. For
+\(r>.12\) two slots suffice by convexity. This gives \(I\le KL\)
+by the three branches of \(Z\) and the bound \(\sqrt2\) on the
+angular integrand. Reflection treats the other sign.
+
+\lead{Opposite signs.}
+Split the black contacts by sign, assigning zeros either way. Use infima
+\(r_+,r_-\) after reflecting the negative group. At most one contact is white.
+The angular bounds intersect and the interval between hits has length
+at least \((r_++r_-)_+\), so
+\[
+ I\le\big(Z(r_+)+Z(r_-)-\pi/\sqrt2\big)_+
+ \le K f((r_++r_-)_+)\le K L .
+\]
+For the middle inequality check cells of width \(.005\) split at \(-.08,.12\),
+using upper ends in each branch of \(Z\), lower ends in \(f\), and
+\(\pi/\sqrt2>2.22\). This finishes \eqref{arcs} and \eqref{budget}.
+\clearpage
+\parthead{5}{An exact flux for the vertical grid displacement}
+For a horizontal line of height \(y\) let \(S_x(y)\) be the largest \(q_Q\)
+among disks of radius \(R\) meeting it, with default zero. Define \(S_y(x)\)
+on vertical lines in the same way. For \(i=x,y\) write
+\[
+ \lambda_i(t)=|\{S_i>t\}|,\quad a_i(t)=\int\min(S_i,t),\quad
+ a=(a_x+a_y)/2,\quad \lambda=(\lambda_x+\lambda_y)/2 .
+\]
+Slicing \(U_t\) gives \(\lambda_i\le P_i\), since almost every nonempty
+slice has at least two boundary crossings. By integration in levels,
+\(a'=\lambda\le p\) almost everywhere, \(a(0)=0\), and \(a(u)\le B=KRd/2\).
+
+\lead{A one-sided test.}
+Choose \(p_0\ge1,\ 0<h\le p_0/(p_0+1)\). With \(\{y\}\) the fractional
+part, let
+\[
+ H_+(y)=\min(h,p_0\{y\},1-\{y\}),\qquad H_-(y)=H_+(-y).
+\]
+Each has mean \(\mu=h(1-h(1+1/p_0)/2)\). The key inequalities are
+\(-1\le H_+'\le p_0\) and \(-1\le -H_-'\le p_0\) almost everywhere.
+
+\begin{center}
+\begin{minipage}{.52\linewidth}
+\centering
+\begin{tikzpicture}[x=6.35cm,y=3.1cm,font=\footnotesize]
+\draw[ink!55,->] (-.012,0)--(1.072,0);
+\draw[ink!55,->] (0,-.012)--(0,.615);
+\draw[ink!45,densely dotted] (0,.32993333)--(1,.32993333);
+\draw[ink!45,densely dotted] (.163333333,0)--(.163333333,.49) (.836666667,0)--(.836666667,.49);
+\draw[line width=1.24pt,sea] (0,0)--(.163333333,.49)--(.51,.49)--(1,0);
+\draw[line width=1.13pt,brick,dashed] (0,0)--(.49,.49)--(.836666667,.49)--(1,0);
+\node[ink,below left] at (0,0) {$0$};
+\node[ink,below] at (1,0) {$1$};
+\node[ink,left] at (0,.49) {$h$};
+\node[ink,left] at (0,.32993333) {$\mu$};
+\node[sea,above] at (.26,.49) {$H_+$};
+\node[brick,above] at (.73,.49) {$H_-$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\small
+\textbf{One example of a test.}
+Here \(p_0=3,\ h=.49\). The tests have the same mean. Looking up
+from the bottom uses the solid curve. Looking down from the top
+uses the dashed curve. In each case the downward slope in the
+direction of travel is only one in magnitude.
+\end{minipage}
+\end{center}
+Write \(H_\pm\) as \(F\) for either choice.
+In a tile let \(v\in[-1/2,1/2]\) be the centered intrinsic vertical
+coordinate, \(n_Q=\nabla v=(-\sin\theta_Q,c_Q)\), and \(\phi=y-v-1/2\).
+With \(e_y=(0,1)\), define
+\[
+ J=F(y)e_y+(n_Q/c_Q)\,[F(\phi)-F(y)] .
+\]
+In a gap take \(J=F(y)e_y\). The correction has zero normal trace on
+every edge, by periodicity at \(v=\pm1/2\) and tangency on the other edges.
+The whole field vanishes on the exterior grid. In tile interiors
+\begin{equation}\label{flux}
+                 J_y=F(\phi),\qquad
+                 \operatorname{div}J=-(1/c_Q-1)F'(\phi).
+\end{equation}
+Here the subscript denotes a component. The formula follows directly
+from \(\nabla\phi=e_y-n_Q\). It holds almost everywhere, also for an
+untilted tile where the phase is constant.
+
+\lead{Cutting out large tilts.}
+Use the constant vector \(he_y/2\) inside \(U_t\), producing \(J^t\).
+Write \(s_u,c_u\) for the nonnegative sine and cosine at angle
+\(\tfrac12\arcsin(2u)\) and \(b_u=s_u/c_u\), and use analogous notation at \(t\).
+On the cut the jumps in vertical and horizontal components have
+magnitudes at most \(h/2,\ hb_t\) respectively.
+Let \(M_\pm(y)=\int_\R J^t_y(x,y)\dd x\) for the two choices.
+Their distributional derivatives are projections of the divergences.
+By the two slope bounds and \eqref{flux}, in the sense of measures,
+\begin{align}
+ dM_+,\ -dM_- &\le \nu_x+\gamma\,E_x(y)\dd y,\qquad
+ \nu_x(\R)\le D_x=p_0d+hP_y+2h b_t P_x,\label{section}\\
+ \gamma&=\frac1{c_u^3(1+c_u)},\qquad
+ E_x(y)=\int_{\{x:(x,y)\notin U_t\}} q(x,y)^2\dd x .\notag
+\end{align}
+Here \(q\) is the tile value, zero on gaps. A common positive measure
+\(\nu_x\) is obtained by projecting \(p_0\) times gap area and the
+absolute jump bounds times the corresponding normal components in
+absolute value. Indeed on tiles \(1/c_Q-1=q_Q^2/[c_Q^3(1+c_Q)]\).
+Both section functions are nonnegative and compactly supported.
+Since \(q_Q\le t\) outside \(U_t\), multiplying the two line suprema gives
+\(E_x(y)\le a_y(t)\min(S_x(y),t)\).
+\clearpage
+\parthead{6}{The missing chord and a change of test}
+Allow a second level \(0<r\le t\). Define
+\[
+ W_x=S_x{\bf1}_{S_x\le r},\qquad
+ G_x=\int W_x=a_x(r)-r\lambda_x(r).
+\]
+Split the line at a median \(y_0\) of \(W_x\dd y\), so each half
+has weight \(G_x/2\). Use \(H_+\) below it and \(H_-\) above.
+Choose \(\beta\in[1/2,1]\). Call a height bad if it lies within
+\(\beta+s_r\) of the median or of \(\{S_x>r\}\).
+On a good height, every tile met has \(q_Q\le r\).
+Write \(w_\beta\) for the loss coefficient below.
+
+On any interval the integral of either test differs from \(\mu\) times
+length by at most \(D_0=\mu^2(1+1/p_0)/2\), the negative deviation from
+the mean in a period. Each component of \(\{S_x>r\}\) has length
+at least \(2R\). Enlarge the components on each side by \(\beta+s_r\).
+At most one merged interval needs to be split at the median. The test
+integral on good heights in \([0,k]\) is therefore at least
+\[
+ \mu k-w_\beta\lambda_x(r)-3,\quad
+ w_\beta=\mu(1+(\beta+s_r)/R)+D_0/(2R).
+\]
+The enlarged length is at most \((1+(\beta+s_r)/R)\lambda_x(r)\)
+and there are at most \(\lambda_x(r)/(2R)\) components before merging.
+Here \(3D_0+2h(1+s_r)<3\) covers the board, split and median errors.
+
+On almost every line of height \(y\in[0,k]\), each central chord of an
+original tile has length \(\ell=1/c_Q\). These chords cross opposite sides.
+As the packing has width strictly below \(k\), at most \(k-1\) chords
+are central. Subtracting their count from \(k\) gives
+\[
+ 1\le \text{empty length}+\sum_Q(1-c_Q)\ell_Q(y)
+                  +\sum_{\mathrm{end\ chords}} c_Q\ell_Q(y).
+\]
+Multiply by the selected test and integrate on good heights. For the length correction only the good part of each tile is needed.
+
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=2.25,font=\footnotesize]
+\begin{scope}[rotate=21]
+\filldraw[fill=ink!5,draw=ink,thick] (-.5,-.5) rectangle (.5,.5);
+\clip (-.5,-.5) rectangle (.5,.5);
+\begin{scope}[rotate=-21]
+\fill[sea!15] (-1,.287607) rectangle (1,1);
+\fill[sea!15] (-1,-.287607) rectangle (1,-1);
+\draw[sea,line width=1.3pt] (-1,.44) -- (1,.44);
+\draw[brick,line width=1.3pt] (-1,.01) -- (1,.01);
+\end{scope}
+\end{scope}
+\node[right,sea] at (.58,.44) {end};
+\node[right,brick] at (.58,.01) {central};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\small
+\textbf{One rotated tile.}
+In each shaded band a horizontal line cuts adjacent edges.
+Each band has height \(s_Q\). The middle band has height
+\(c_Q-s_Q\) and every chord through it has length \(1/c_Q\).
+\end{minipage}
+\end{center}
+\lead{How much of the tile do we need?}
+In centered intrinsic coordinates \((a,v)\), reverse \(a\) if necessary so
+\(y=y_Q+sa+cv\), with \(s=s_Q,\ c=c_Q\). At the height
+\(y_Q+sa\pm c/2\) the chord weight \(c\ell\) equals \(1/2\mp a\).
+If any height of an end band is good, take the subrectangle of the tile
+extending inward from that horizontal intrinsic edge to depth \(\beta\).
+All its heights are within \(s+c\beta\le s_r+\beta\) of that good
+height. Hence it avoids both the median and \(\{S_x>r\}\).
+If both bands contribute, these subrectangles cover the tile and use
+the same test. If \(s=0\), there is no end term.
+\clearpage
+\parthead{6a}{Paying for just part of a tile}
+Call the part of a tile on \(\{S_x\le r\}\) its retained part \(Q'\).
+Use \(F=H_+\) or \(H_-\) according to the side of the median at the point.
+We claim that the end terms on good heights plus the length correction
+are at most
+\begin{align}
+ q_Q\int_{Q'} F(\phi)+e_\beta q_Q^2 |Q'|,\qquad
+ e_\beta=\frac{H_r+s_r(h+p_0/2)}{c_r^2(1+c_r)}
+           +\frac{2p_0(1-\beta)^3}{3\beta c_r^2}.
+ \label{endcost}
+\end{align}
+Here \(H_r=\min(h,\mu/c_r)\). We only need tiles meeting good
+heights, hence \(q_Q\le r\).
+
+\lead{Using the mean in the length correction.}
+The integral of \(F(y)\) over the good part of a tile is at most
+\(H_r|Q'|\). Certainly \(h|Q'|\) works. All good heights on one tile
+use the same test, since \(2(\beta+s_r)\ge c+s\).
+If the tile is fully retained, integration in \(v\) gives at most
+\(\mu/c\), by periodicity and nonnegativity on an interval of length \(c\).
+
+Otherwise take a good height and go toward an excluded height on the
+tile. For definiteness go up to the first boundary \(y_*\) of
+\(\{S_x>r\}\). The band of length \(\beta+s_r\) ending at \(y_*\) is
+retained up to endpoints and contains no good heights. It meets every
+intrinsic vertical segment in a height interval of length at least
+\(\min(c,\beta)\). Indeed, the top of each segment is at least \(y_*-s\),
+and its bottom is at most the chosen good height plus \(s\).
+This accounts for at least \(\beta\) of tile area in \(Q'\).
+So the integral is at most \(h(|Q'|-\beta)\le h|Q'|/2\le\mu|Q'|\).
+The downward case is identical. Multiplication by \(1-c\) gives the
+length correction.
+
+\lead{The two end bands.}
+At either edge \(F(y)=F(\phi)\) by periodicity. The end integrals are
+nonnegative, so when an end contributes we may extend its integral
+to the full end band with its selected test.
+
+\emph{Both ends contribute.}
+Averaging \(F(\phi)\) in \(v\) throughout the tile changes each edge
+value by at most \(p_0(1-c)/2\). The two weights \(1/2\mp a\) sum to
+one and \(|\dd y|=s\dd a\). Thus the end cost is at most
+\[
+ s\int_Q F(\phi)+sp_0(1-c)/2
+ \le q_Q\int_Q F(\phi)+s(1-c)(h+p_0/2).
+\]
+Use \(1-c=q_Q^2/[c^2(1+c)]\) to obtain \eqref{endcost}.
+
+\emph{One end contributes.}
+Let \(w=1/2\mp a\) run from 0 to 1, and denote by \(H(w)\) the average
+of \(F(\phi)\) through the depth \(\beta\) at this value of \(w\).
+It is nonnegative and \(p_0s\)-Lipschitz, and its difference from the
+edge value is at most \(p_0(1-c)\beta/2\). Pairing points around
+\(\beta\) gives
+\[
+ \int_0^1(w-\beta)H(w)\dd w
+ \le\int_0^{1-\beta} v[H(\beta+v)-H(\beta-v)]\dd v
+ \le \frac23p_0s(1-\beta)^3 .
+\]
+Indeed the unpaired part is nonpositive. As \(\int_0^1w\dd w=1/2\),
+the single end costs at most
+\[
+ s\int_{Q_\beta}F(\phi)+sp_0(1-c)\beta/4+
+       \tfrac23p_0s^2(1-\beta)^3 ,
+\]
+where \(Q_\beta\subset Q'\) is the selected subrectangle of area
+\(\beta\). Replacing \(s\) by \(q_Q\) in front of the integral adds
+at most \(hs(1-c)\beta\) to the error. Since \(|Q'|\ge\beta\), this
+proves \eqref{endcost}. If neither end contributes, only the length
+correction remains.
+\clearpage
+\parthead{7}{Integrating from the two sides}
+On the retained part \(W_x\ge q_Q\), and the cut does not affect the
+test since \(r\le t\). Moreover
+\(\sum_Q q_Q^2|Q'|\le G_x a_y(r)\) by the pointwise product bound
+\(q_Q^2\le W_x(y)\min(S_y(x),r)\) there. Put \(Y=\mu k-hd-3\).
+Sections 6 and 6a give
+\begin{equation}\label{chord}
+ Y-w_\beta\lambda_x(r)\le e_\beta G_x a_y(r)
+ +\int_{y<y_0}W_x M_++\int_{y>y_0} W_x M_- .
+\end{equation}
+Use \(V(y)=\int_{-\infty}^y W_x-G_x/2\) as primitive.
+It vanishes at the median and \(|V|\le G_x/2\). Its two signs are exactly
+those needed in \eqref{section} after integration by parts.
+With \(E(t)=\int_{\R^2\setminus U_t}q^2\) we get
+\begin{equation}\label{largechord}
+ (Y-w_\beta\lambda_x(r))_+\le G_x[e_\beta a_y(r)+D_x/2+\gamma E(t)/2].
+\end{equation}
+This is the estimate used in Part II.
+
+\lead{Allowing the cut level to move.}
+Keep \(r\) fixed and let \(r\le t\le u\). Write
+\[
+ A_i=a_i(r),\quad Z_i=r\lambda_i(r),\quad G_i=A_i-Z_i,
+ \qquad G=A-Z,
+\]
+where \(A=(A_x+A_y)/2\) and \(Z=(Z_x+Z_y)/2\).
+Outside \(U_t\), \(q(x,y)^2\le H_t(x,y):=\min(S_x(y),S_y(x),t)^2\).
+The integral of \(H_t-H_r\) is exactly
+\[
+ J(t)=\int_r^t 2v\,\lambda_x(v)\lambda_y(v)\dd v
+\]
+by slicing in levels. Only this envelope difference is being integrated.
+The actual energy outside \(U_t\) can jump as \(t\) varies.
+
+In the integration by parts use \(H_r\le\min(S_x,r)\min(S_y,r)\).
+Since \(\int|V|W_x=G_x^2/4\) and
+\(\int(\min(S_x,r)-W_x)=Z_x\), this gives
+\[
+ \int |V|H_t\le G_x A_y(G_x/4+Z_x/2)+G_x J(t)/2.
+\]
+Consequently, with \(w=w_\beta,\ r_0=\gamma/4\) and
+\(b_i=\sqrt{(Y-w\lambda_i(r))_+}\),
+\begin{equation}\label{split}
+ b_x^2\le G_x\big[e_\beta A_y+D_x/2+r_0\{A_y(A_x+Z_x)+2J(t)\}\big].
+\end{equation}
+The exchanged bound follows by reflection. The point of the second
+threshold is that the entire change in the energy estimate costs only
+the integral over \([r,t]\), while the retained lines stay fixed.
+\clearpage
+\parthead{8}{Controlling the increase in energy}
+Set \(\alpha_t=h(1/2+b_t)\), where \(b_t=s_t/c_t\) as in Section 5.
+Take square roots in \eqref{split} and its reflection, add and apply
+Cauchy--Schwarz. Since \((D_x+D_y)/4=p_0d/2+\alpha_t p(t)\),
+\begin{equation}\label{join}
+ \left(\frac{b_x+b_y}{2}\right)^2\le
+ G\left[\frac{p_0d}2+e_\beta A+\alpha_t p(t)+r_0\{Q+2J(t)\}\right],
+\end{equation}
+where \(Q=A_xA_y+(A_xZ_y+A_yZ_x)/2\). This involves no division by
+\(G_i\), so a vanishing retained weight is allowed.
+
+\lead{How the two directions differ.}
+Write \(A_x=A+v,\ A_y=A-v,\ Z_x=Z+\delta,\ Z_y=Z-\delta\),
+exchanging the axes to ensure \(\delta\ge0\). Then
+\[
+ Q=A^2+AZ+\delta^2/4-(v+\delta/2)^2,\qquad |v-\delta|\le G .
+\]
+Take \(0\le l\le j\le1\) such that \(lZ\le\delta\le jZ\). We have
+\[
+ Q\le Q_*:=A^2+AZ+(jZ)^2/4-(3lZ/2-G)_+^2.
+\]
+Write \(L=wZ/r\). For \(Y>0\) a lower bound on the left in \eqref{join} is
+\begin{equation}\label{left}
+ \mathcal L(Y,L,j)=
+ \begin{cases}
+ (Y-L+\sqrt{(Y-L)^2-j^2 L^2})/2,&(1+j)L\le Y,\\
+ (Y-L)_+/2,&(1+j)L>Y .
+ \end{cases}
+\end{equation}
+Indeed before one square root vanishes the expression decreases with
+the imbalance \(\delta\). After that point it increases, or is zero.
+This is the minimum for \(0\le\delta\le jZ\). It is nondecreasing
+in \(Y\) and nonincreasing in \(L\). We also use the cruder lower bound
+\(Y-3L/2\) in Part II. This follows from
+\((b_x-b_y)^2\le |b_x^2-b_y^2|\le 2L\).
+
+\lead{The budget that remains above \(r\).}
+Let \(\xi(t)=\int_r^t p(v)\dd v\) and
+\(D(t)=\int_r^t\lambda(v)\dd v\). We have \(\xi(u)\le B-A\) and
+\(D(t)\le D_*(\xi(t))\), where \(D_*(x)=\min(x,(u-r)Z/r)\).
+Using the arithmetic mean and monotonicity of \(\lambda\),
+\begin{align*}
+ J(t)&\le 2r\lambda(r)D(t)
+ +2\int_r^t\lambda(v)\left(\int_r^v\lambda(w)\dd w\right)\dd v\\
+ & =2ZD(t)+D(t)^2 .
+\end{align*}
+Alternatively bound both factors of \(J\) at \(r\). Thus
+\[
+ J(t)\le J_*(\xi(t)),\quad
+ J_*(x)=\min\{D_*(x)(D_*(x)+2Z),\,((u/r)^2-1)(1-l^2)Z^2\}.
+\]
+\clearpage
+\parthead{9}{A test using the remaining perimeter}
+The parameters \(p_0,h,\beta\) in the chord inequality can be chosen
+independently at every upper level \(t\). We exploit this by taking a maximum.
+For \(G>0\) put
+\[
+ \Phi(x)=\max_{p_0,h,\beta}\frac1h
+ \left[\frac{\mathcal L(Y,wZ/r,j)}G
+ -\frac{p_0d}2-e_\beta A-r_0\{Q_*+2J_*(x)\}\right].
+\]
+The maximum is over the finite list in Section 9a. Here \(r\) is fixed,
+and the subinterval \([l,j]\) for the imbalance is fixed. The quantities
+\(Y,w,e_\beta\) depend on the selected triple.
+By \eqref{join} and Section 8,
+\[
+                 (1/2+b_t)p(t)\ge\Phi(\xi(t)).
+\]
+If \(\Phi\) is positive on \([0,B-A]\), the chain rule and
+\(\xi'=p\) therefore require
+\begin{align}
+ \frac{u-r}{1/2+(r+u)/(2c_u^2)}
+ &\le\int_r^u\frac{\dd t}{1/2+b_t}
+ \le\int_0^{B-A}\frac{\dd x}{\Phi(x)} .\label{test}
+\end{align}
+The first inequality uses \(b_t=t/c_t^2\le t/c_u^2\) and convexity
+of the reciprocal. For the second, integrate
+\(p(t)/\Phi(\xi(t))\) up to \(u\) and use \(\xi(u)\le B-A\).
+This step takes account of the order in which the perimeter is spent.
+It would be wasteful to substitute \(B-A\) in \(J_*\) throughout.
+
+\lead{Finite conclusions.}
+For each row the checker proves positivity and contradicts \eqref{test}.
+The zero case \(G=0\) is addressed in Section 9a. All cutoffs are
+inclusive. In a range with a multiplier \(F\), the checker uses the
+integer \(k_d=\lfloor Fd^{8/3}\rfloor\) for each \(d\) in the range.
+\[
+\begin{array}{c|r|c|c|c|r}
+ d&k_d\ \text{or multiplier }F&\text{row}&r&n&\text{cells}\\\hline
+ 9&4030&0&.016&40&5710\\
+ 10&5300&0&.016&32&1933\\
+ 11&6800&0&.016&20&961\\
+ 12&8400&0&.016&20&991\\
+ 13&10500&0&.016&20&487\\\hline
+ 14\text{--}15&F=11.5&0&.016&16&473\\
+ 16\text{--}17&F=10&1&.010&16&1679\\
+ 18\text{--}26&F=9.5&1&.010&16&14136\\
+ 27\text{--}33&F=9.5&2&.006&16&3850\\
+ 34\text{--}70&F=9.5&2&.007&16&7969\\
+ 71\text{--}100&F=9.5&3&.005&16&6414
+\end{array}
+\]
+Increasing \(k\) only increases \(Y\). Thus the same contradiction works
+for every \(k\ge k_d\), with no assumption that deficiency is monotone in \(k\).
+\clearpage
+\parthead{9a}{Verifying the finite inequalities}
+Run \texttt{python3 -IB verification/external/effective/verify.py}
+from the project root with Python 3.10 or later.  The 23 triples are specified as
+integers \((100h,10p_0,100\beta)\).
+{\small\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{rrr|rrr|rrr|rrr}
+20&16&50&48&25&82&62&40&100&73&70&100\\
+30&18&55&52&26&87&68&43&100&75&85&100\\
+42&23&59&53&28&93&70&50&100&78&80&95\\
+52&28&65&56&30&100&68&50&90&72&60&90\\
+46&24&70&58&33&84&73&55&100&65&50&80\\
+50&26&76&60&36&92&73&60&100&&&
+\end{array}
+\]}
+
+\lead{Covering the parameter square.}
+Use \(A=Bx,\ Z=Ay\) with \(x,y\in[0,1]\).
+On a cell \([x_-,x_+]\times[y_-,y_+]\) take
+\[
+ A^+=Bx_+,\quad Z^-=Bx_-y_-,\quad Z^+=Bx_+y_+,\quad
+ G^+=Bx_+(1-y_-),\quad M=B(1-x_-).
+\]
+Bound \(Q_*\) using \(A^+,Z^+\) in the positive terms and
+\((3lZ^-/2-G^+)_+^2\) for the subtraction. For \(J_*\) use \(Z^+\).
+In \(\Phi\) replace \(G\) by \(G^+>0\), use \(Z^+\) in
+\(\mathcal L\) and \(A^+\) in the end cost. These changes give a
+nonincreasing lower bound \(\Phi_-\). Equivalently, increase the
+factor \(G\) multiplying a nonnegative bracket in \eqref{join}
+to \(G^+\) \emph{before} dividing. This covers \(G=0\) as well,
+including \(A=0\).
+
+For the \(n\) in the table check \(\Phi_-(M)>0\) and
+\[
+ \frac{1/2+(r+u)/(2c_u^2)}{u-r}\,
+ \frac{M}{n}\sum_{i=1}^n\frac{1}{\Phi_-(iM/n)}<1.
+\]
+The right sum dominates the integral in \eqref{test} after normalization.
+Test \([l,j]=[0,1]\) first. For $d\ge10$, if needed, split at \(.60,.80,.92\)
+and require all four estimates. Section 9b gives the extra cap and
+finer partition for $d=9$. If this still fails, bisect both
+\(x,y\) and repeat. The table counts all terminal cells.
+
+\lead{Arithmetic.}
+For ordinary square roots enclose \(\sqrt{v}\) by
+\([a/S,(a+1)/S]\) with \(S=10^9\) and
+\(a=\lfloor\sqrt{\lfloor S^2v\rfloor}\rfloor\).
+The two-level test uses fixed point with denominator \(10^{12}\).
+It rounds \(Y/h\) down and all cost coefficients up. Homogeneity
+gives \(\mathcal L(Y,L,j)/h=\mathcal L(Y/h,L/h,j)\).
+Use an integer square root rounded down inside that formula.
+Round each candidate down, subtract one further unit of $10^{-12}$
+to keep a strict rate inequality, then round the reciprocal and final
+factor up. Floating point plays no part in
+acceptance. The same script checks the geometric rows and Part II.
+
+\lead{Equivalent rate test in Lean.}
+Write $T(t)=\int_r^t(1/2+b_v)^{-1}\dd v$. On an interval $[a,b]$
+with $\xi(b)\le x$, use $J_*(x)$ throughout \eqref{join} and
+integrate against $\dd T$. For a trial with constant cost
+$C_x=p_0d/2+e_\beta A+r_0(Q_*+2J_*(x))$, a strict rate $m>0$
+satisfying $G(C_x+hm)<((b_x+b_y)/2)^2$ forces
+$m(T(b)-T(a))\le\xi(b)-\xi(a)$. This also covers $G=0$.
+Partition by the successive ceilings $iM/n$ of the continuous
+function $\xi$, stopping at $u$. Summing the time bounds gives the
+same contradiction as the right sum above.
+
+\clearpage
+\parthead{9b}{A second projection radius at nine deletions}
+
+For the row $d=9$ we use $r=.016$ and the first row of Section 1.
+A second application of the perimeter estimate improves the range
+of $A$ in the parameter square. Only the range of $A$ changes.
+
+At a fixed angle level $t$, let $\lambda_R(t)$ be the mean of the two
+projection lengths of the union of radius-$R$ disks about the centres
+with $q_Q>t$. The set of centres depends on $t$ alone. If the projected
+centres have consecutive gaps $g_1,\ldots,g_{m-1}$ and $m>0$,
+the union of intervals has length
+\[
+                 2R+\sum_{i=1}^{m-1}\min(g_i,2R).
+\]
+In fact, appending the next centre to the right extends the union by
+its gap when that gap is at most $2R$, and by a whole new interval
+otherwise. Empty selections have length zero. Dividing by $R$ shows
+that $\lambda_R(t)/R$ is nonincreasing.
+
+Take $R=.8853$ from row 0 and $R'=.867$ from row 2.
+Since the discarded level $r$ is below $.017$, row 2 gives
+\[
+ \begin{aligned}
+ A=\int_0^r\lambda_R(t)\dd t
+ &\le \frac{R}{R'}\int_0^{.017}\lambda_{R'}(t)\dd t\\
+ &\le \frac{R}{R'}\frac{4.375R'd}{2}=\frac{4.375Rd}{2}.
+ \end{aligned}
+\]
+Thus $A/B\le4.375/4.97$. The checker discards a closed cell only
+when its lower endpoint in this coordinate is strictly larger than
+the ratio. The remaining coefficients, including $B$, all use row 0.
+
+\lead{The imbalance partition.}
+For this row alone, if the full imbalance interval fails, the
+subdivision points in hundredths are
+\[
+ 0,\ 25,\ 50,\ 60,\ 70,\ 80,\ 86,\ 89,\ 91,\ 92,\ 93,\ 94,\ 95,\ 96,\ 97,\ 98,\ 99,\ 100.
+\]
+The 5710 terminal cells include the ones excluded by the cap.
+The calculation proves the sufficient cutoff $4030$.
+The floor in Theorem~\ref{main} first reaches nine at $4031$, since
+\[
+ (2\cdot4030)^3 < 23^3\,9^8 < (2\cdot4031)^3.
+\]
+\clearpage
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\avg}{\operatorname{avg}}
+
+\parthead{10}{Part II. Separating three levels}
+Assume \(d\ge101\), put \(N=d^{1/3}\), and write
+\(\Pc(v)=P_x(v)+P_y(v)\). Choose a row of Section 1 with \(u\le.02\)
+and let \(\mathcal C\ge KR\).
+Our positive parameters satisfy
+\[
+ r=\epsilon/N^2<\eta=c/N^2<\tau=b/N\le u,\qquad L=\ell N.
+\]
+The symbols \(b,c\) here are parameters, distinct from the tile data.
+Split the perimeter budget into three parts
+\[
+ A_0=d^{-1}\int_0^r\Pc,\qquad M_0=d^{-1}\int_r^\eta\Pc,\qquad
+ V_0=d^{-1}\int_\eta^\tau\Pc,\qquad A_0+M_0+V_0\le\mathcal C .
+\]
+For now take any \(t\in(\eta,\tau)\).
+Average \(s\) uniformly over \((r,\eta)\). Then
+\(\mathbb E_s\Pc(s)=M_0d/(\eta-r)\).
+The chord test will discard lines at \(r\), charge tile energy outside
+\(U_s\), and propagate the grid phases outside \(U_t\).
+Only \(s\) varies during this average. Section 20 will choose \(t\)
+to control two different costs simultaneously.
+
+\lead{Keeping the discarded length in the estimate.}
+Apply \eqref{largechord} with \(\beta=1\), cut level \(s\) and line level
+\(r\). Write \(a=a(r)\), \(\lambda=\lambda(r)\) temporarily.
+Add square roots as in Section 8 and use \(Y-3w\lambda/2\)
+as the lower bound there. This gives
+\[
+ \mu k\le hd+3+\frac32w_*\lambda+
+ (a-r\lambda)
+ \left[e_*a+\frac{p_0d}{2}+.262h\,\Pc(s)+.251 E(s)\right],
+\]
+where we use the convenient bounds
+\[
+ e_*=.502(1.021h+.0105p_0),\qquad
+ w_*=\mu(1+1.025/.82)+\frac{\mu^2(1+1/p_0)}{4\cdot .85}.
+\]
+Indeed \(s_u,b_u<.021\), \(\gamma<.502\), \(R>.85\) and
+\(\alpha_u/2<.262h\). Average over \(s\) first. The right side is
+affine in \(\lambda\in[0,a/r]\), so we need only take the larger of
+its two endpoint values. Since \(a\le A_0d/2\),
+\begin{align}
+ \mu k\le hd+3+\frac{A_0d}{2}
+ \max\left\{\frac{3w_*}{2r},\, \frac{e_* A_0 d}{2}
+ +\frac{p_0d}{2}+\frac{.262 h M_0d}{\eta-r}+.251\mathbb E_s E(s)\right\}.
+ \label{reduction}
+\end{align}
+The advantage is that the maximum never charges the full cost of the
+discarded lines and the full energy at the same time.
+
+Our aim is a bound on \(\mathbb E_s E(s)/N^5\), where
+\[
+ E(s)=\int_{\R^2\setminus U_s}q^2.
+\]
+We first control the errors of two phase predictors using only the holes
+and the perimeter budget. Their product will test the single character
+\(\exp(2\pi\mathrm i(x+y))\). The second mask in Section 16 is needed
+because the predictors and the energy use different cut levels.
+\clearpage
+\parthead{11}{A quantitative local angle estimate}
+Give each tile the label \(l_Q=\min(q_Q,t)\). Let \(\delta_Q\) be its
+largest absolute label difference to a tile within center distance \(1.668\).
+We claim
+\begin{equation}\label{pencil}
+                               \sum_Q\delta_Q\le300d .
+\end{equation}
+Take any two such centers at \((0,0),(l,0)\) in temporary coordinates.
+Between them sweep the horizontal segments at heights \(y\in[-.22,.22]\).
+Both endpoints are inside their respective tiles, by the inscribed disks.
+
+\begin{center}
+\begin{minipage}{.53\linewidth}\centering
+\begin{tikzpicture}[scale=2.25,font=\footnotesize]
+\clip (-.58,-.65) rectangle (2.248,.65);
+\filldraw[ink,fill=ink!6] (-.5,-.5) rectangle (.5,.5);
+\filldraw[ink,fill=ink!6] (1.168,-.5) rectangle (2.168,.5);
+\filldraw[sea,fill=sea!10] (.834,.185)--(1.5411,.8921)--(.834,1.5992)--(.1269,.8921)--cycle;
+\filldraw[sea,fill=sea!10] (.834,-.185)--(1.5411,-.8921)--(.834,-1.5992)--(.1269,-.8921)--cycle;
+\draw[brick,thin,densely dashed] (0,-.22) rectangle (1.668,.22);
+\foreach \y in {-.21,-.14,-.07,0,.07,.14,.21}{
+ \draw[brick,line width=.41pt] (0,\y)--(1.668,\y);}
+\fill[ink] (0,0) circle (.023) node[above left] {$P$};
+\fill[ink] (1.668,0) circle (.023) node[above right] {$Q$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\small
+\textbf{The swept strip.}
+The endpoint tiles are centered at \(P,Q\).
+Along each red segment we add the angle changes between consecutive
+tiles. At most one further tile per side can meet the strip.
+\end{minipage}
+\end{center}
+\lead{Only four tiles can participate.}
+For a third tile meeting one of the segments, its center \((X,Y)\)
+has \(|Y|<.928\). The inscribed disks of the endpoints leave only
+the region between \(x=\sqrt{.25-.22^2}\) and
+\(x=l-\sqrt{.25-.22^2}\) available on the segments, up to boundaries.
+The circumradius thus gives \(-.261<X<l+.261\).
+Unit separation from both centers sharpens this to
+\(.372<X<l-.372\), and \(|Y|\ge\sqrt{1-.834^2}>.551\).
+Two further centers on the same side of the horizontal axis would be at
+distance at most \(\sqrt{.924^2+.377^2}<1\). There is at most one per side.
+
+\lead{The charge for a pair.}
+Let $\ell_{ij}$ be the measure of heights where tiles $i,j$ are
+consecutive. Their order is fixed on their common height interval
+by convexity. The gap is nonnegative, convex and piecewise affine
+there. Its slopes have magnitude at least the angle distance
+$\delta_{ij}$ since arctangent is 1-Lipschitz and the edges represent
+tile angles modulo $\pi/2$. For $0<\beta\le\min(.041,\delta_{ij})$,
+\[
+ |\{0\le\text{gap}\le z\}|\le1.025z/\beta .
+\]
+In fact on a monotone piece the absolute slope is at least \(\beta\).
+If slopes change sign, the last negative and first positive slopes have
+magnitudes \(a,b\ge\beta\) with \(a+b\ge2\), since a switch of active edge
+changes the slope by \(|\tan\theta+\cot\theta|\ge2\) in the slicing frame.
+Changes at coincident vertices add by convexity. Thus
+\(1/a+1/b\le1/\beta+1/(2-\beta)<1.025/\beta\).
+
+The integral over consecutive heights is thus at least
+\(\beta\ell_{ij}^2/2.05\), by integrating the sublevel bound.
+
+For endpoint label difference \(\delta\), set
+\(v_i=\min(|l_i-l_{\rm first}|,\delta)\),
+\(b_{ij}=|v_i-v_j|\le\min(.041,\delta_{ij})\) by the Lipschitz bound for \(q\).
+Every segment crosses label differences totaling at least \(\delta\).
+Also \(\sum_{i<j} b_{ij}\le4\delta\), by integrating the number of pairs
+separated by a level of the labels. A cut of four vertices separates at
+most four pairs. Writing \(w\) for the empty area swept out, we get
+\[
+ (.44\delta)^2\le\left(\sum b_{ij}\ell_{ij}\right)^2
+ \le4\delta\sum b_{ij}\ell_{ij}^2\le8.2\delta w .
+\]
+Thus \(\delta\le8.2w/.44^2\).
+
+\lead{Overlap.}
+Every swept empty point lies within
+\(\sqrt{(1.668-\sqrt{.25-.22^2})^2+.22^2}<1.24\) of the first center.
+At most seven centers surround any empty point at such distances.
+Their radii are in \([.5,1.24]\) and two directions making at most
+\(45^\circ\) would give distance below one, by checking the four
+endpoint pairs in the cosine law. Choose a maximizing partner for
+each nonzero \(\delta_Q\). Now \(7\cdot8.2/.44^2<300\) gives \eqref{pencil}.
+\clearpage
+\parthead{12}{A variation estimate along the gaps}
+Call tiles low if \(q_Q\le t\). On low tiles define \(f_h=\tan\theta_Q\),
+and on all other tiles take zero. On almost every vertical line extend
+linearly across gaps with two low neighbors. With exactly one low neighbor
+extend its value constantly up to the high tile, and use zero between
+two high neighbors. Make \(f_v\) in the same way along horizontal lines.
+We need only the variation of \(f_h\) in \(y\), and of \(f_v\) in \(x\).
+Jumps on high tile edges are a positive distance inside \(U_t\).
+
+\lead{A short-gap estimate.}
+For \(f_h\) a gap of length above \(.05\) contributes at most \(.042\)
+to the variation on its line, hence these gaps cost at most \(.84d\).
+For a pair of low tiles bounding shorter gaps write \(\delta\) for their
+angle distance and \(l_*\) for the measure of the corresponding abscissas.
+Here \(\delta<.041\) and their tangent difference is at most \(1.002\delta\).
+Using Section 11 with \(\beta=\delta\) on pairs with positive angle
+distance gives \(\sum\delta l_*^2\le2.05d\) as the gaps are disjoint.
+
+\lead{A wider swept strip.}
+The centers in such a pair have coordinate differences at most \(1.021\)
+and \(1.071\), hence distance \(l<1.50\).
+Repeat Section 11 at heights \(|y|\le.25\) in the frame of the centers.
+Any further center satisfies \(|Y|<.958\) and
+\[
+ -.286<X<l+.286,\qquad 1/\sqrt2-\sqrt{.1875}<.286.
+\]
+Unit separation then gives \(.286<X<l-.286\) and
+\(|Y|\ge\sqrt{1-.75^2}>.661\). Two centers on the same side would
+have squared distance at most \(.928^2+.297^2<1\).
+Again there are at most four vertices. Use angular distance modulo
+\(\pi/2\) from the first orientation, capped at \(\delta\), for the
+labels. All differences are at most \(.041\) and are bounded by the
+corresponding angular distances. Section 11 gives
+\[
+                   \delta\le (2.05\cdot4/.5^2)w_{\rm strip}.
+\]
+
+\lead{Counting strips through an empty point.}
+The distance to either endpoint center from an empty point of the
+strip is at most
+\[
+ \sqrt{(1.50-\sqrt{.1875})^2+.25^2}<1.10.
+\]
+The directions of centers with radii in \([.5,1.10]\) are separated
+by more than \(2\pi/7\). Otherwise the cosine law gives distance below
+one, checking both endpoints for each radius by convexity and using
+\[
+ \cos(2\pi/7)>\cos(44/49)\ge
+ 1-\frac{(44/49)^2}{2}+\frac{(44/49)^4}{24}-\frac{(44/49)^6}{720}>.62 .
+\]
+Indeed the squared distance is at most $a^2+b^2-2(.62)ab$
+for radii $a,b$ and angle at most $2\pi/7$. There are
+at most six centers.
+
+Each endpoint ray makes angle at most \(\arcsin(.25/.5)=30^\circ\)
+with its direction along the center line. The rays thus make angle
+at least \(120^\circ\) with each other. For a fixed center all possible
+partners lie in the opposite arc of width \(120^\circ\), containing
+at most three directions. Consequently the strip multiplicity is at most
+\(6\cdot3/2=9\). Summing over pairs and using Cauchy--Schwarz gives
+\[
+ .84d+1.002\sum l_*\delta
+ \le\left(.84+1.002\cdot 2.05\sqrt{4\cdot9}/.5\right)d<26d .
+\]
+This bounds the transverse variation outside \(U_t\) in either direction.
+\clearpage
+\parthead{13}{Smooth velocities and the rate of phase change}
+Smooth both velocities with a nonnegative smooth probability kernel of
+radius \(\kappa\downarrow0\). We use the same notation for the smoothed
+fields from now on. Their supports are bounded for a fixed packing.
+By one-dimensional integration by parts on almost every line and Fubini,
+the transverse derivatives before smoothing consist of the interpolated
+slopes and possible jumps at high edges. Common edges of low tiles have
+equal orientations. Exceptional lines through vertices have measure zero.
+As \(R-1/\sqrt2>\kappa\) for small \(\kappa\), the jumps do not contribute
+outside \(U_t\) after smoothing. Thus
+\[
+ \int_{U_t^c}|(f_h)_y|,\quad\int_{U_t^c}|(f_v)_x|\le26d .
+\]
+Throughout low tile interiors the velocities converge to the tile tangent.
+For \(f_h\) the same holds at almost every point of each nonvertical low
+edge. Away from finitely many verticals through vertices or switches of
+the incident tiles, the neighboring gap has continuous endpoints and the
+extension is continuous there. For common edges use the same tangent.
+Vertical low edges require no such trace for horizontal prediction.
+The exchanged statement holds for \(f_v\).
+
+\lead{The common rate.}
+Let \(g\) be the maximum of \(\min(q_Q,t)\) over tile disks containing
+the point, or zero. Smooth \(T(g)\) with the same kernel to obtain
+\(h_0\), where \(T(v)=\sec(\tfrac12\arcsin(2v))-1\).
+For \(v\le.02\), \(T(v)\le.501v^2,\ 0\le T'(v)\le1.002v\),
+by \(T'(v)=v/(\cos^3\theta\cos(2\theta))\) with
+\(\theta=\frac12\arcsin(2v)\). Put \(J_0=d^{-1}\int_0^t v\Pc(v)\dd v\).
+With \(|\nabla H|_1=|H_x|+|H_y|\), we obtain
+\begin{align}
+ |f_h|,|f_v|&\le1.002\tau,\quad 0\le h_0\le.501\tau^2,\notag\\
+ \int\sup_y |f_h(x,y)|\dd x,\ \int\sup_x|f_v(x,y)|\dd y
+ &\le1.002\mathcal C d,\label{size}\\
+ \int h_0&\le.501(\mathcal C d/2)^2,\qquad
+ \int|\nabla h_0|_1\le2.01 J_0d .\label{deriv}
+\end{align}
+Before smoothing, each velocity on its interpolation line is dominated
+by \(1.002\) times the supremum of \(g\) there. The two line suprema of
+\(g\) have integrals summing to at most \(\mathcal C d\) by slicing.
+Their product bounds \(g^2\). Probability averaging preserves the bounds.
+For the last inequality write \(T(g)=\int_0^t T'(v){\bf1}_{U_v}\dd v\)
+and use \(2\int_0^t T'(v)\Pc(v)\dd v\).
+
+On every low tile the disk maxima in smoothing include that tile,
+and every competitor has center distance at most
+\(1/\sqrt2+\kappa+R<1.668\). Consequently
+\begin{equation}\label{agreement}
+ |h_0-(1/c_Q-1)|\le1.002\tau\delta_Q
+\end{equation}
+by the clipped labels of Section 11 and the derivative bound on \(T\).
+\clearpage
+\parthead{14}{Predicting the two grid phases}
+Write \(e(z)=\exp(2\pi\mathrm i z)\). In each tile choose intrinsic coordinates
+\(r_Q,v_Q\in[0,1]\) with gradients
+\((c_Q,\sin\theta_Q),\,(-\sin\theta_Q,c_Q)\). Set
+\[
+ z_h=e(x-r_Q),\qquad z_v=e(y-v_Q)
+\]
+on tiles, and \(e(x),e(y)\) respectively in gaps. Both phases are one on
+the exterior grid. Use real predictors \(A,C\) satisfying
+\[
+ A_x+f_h A_y=-h_0,\qquad C_y-f_v C_x=-h_0 .
+\]
+Integrate along the smooth characteristics with zero data far to the left
+or far to the right for \(A\), and far below or far above for \(C\).
+We average over the four independent choices of data side. The solutions
+exist globally by compact support and smoothness of the coefficients.
+Their transverse supports stay bounded, by \eqref{size}.
+
+\lead{Section estimate.}
+Put \(\Delta_*=30+950\tau\). For almost every vertical section,
+\begin{equation}\label{pred}
+ \avg\int_{\{y:(x,y)\notin U_t\}} |z_h-e(A)|\dd y
+            \le \Delta_*d+2\Pc(t)+o(1).
+\end{equation}
+The same holds on horizontal sections for \(z_v,e(C)\).
+For the horizontal prediction integrate the divergence of
+\((1,f_h)|z_h e(-A)-1|\) over the region between the data side and the
+section, outside \(U_t\). Reverse the vector for data on the right.
+At the data side the trace vanishes. Transverse boundary terms at infinity
+vanish as well. The absolute normal flux on the cut is bounded by
+\(2(|n_x|+1.002\tau |n_y|)\). Average both data sides to obtain
+at most \(2\Pc(t)\), even by using the absolute flux on each part
+of the cut. Other absolute errors on the two halves are disjoint
+and hence cost half their total in the average.
+
+\lead{Interior and edge errors.}
+On tiles outside \(U_t\), the derivative of \(x-r_Q-A\) along \((1,f_h)\)
+is \(1-c_Q-f_h\sin\theta_Q+h_0\). At the tile tangent the expression is
+\(h_0-(1/c_Q-1)\). Its integrated absolute value is bounded by
+\(1.002\tau\cdot300d+o(1)\) by \eqref{agreement}, \eqref{pencil} and
+dominated convergence. In gaps use \(1+h_0\).
+The character difference is \(2\pi\)-Lipschitz in the phase.
+Differentiating the velocity costs at most \(2\int_{U_t^c}|(f_h)_y|\).
+
+At \(r_Q=0,1\) the character agrees with the background \(e(x)\).
+On the other two edges the jump flux, comparing to the background,
+is at most \(2|f_h-\tan\theta_Q|\) per unit length. These edges are
+nonvertical, and their total cost is \(o(1)\) by Section 13. The grid
+outside has zero mismatch to the background on its edges. After averaging,
+the coefficient of \(d\) is bounded by
+\[
+ 26+\pi(1.002\tau\cdot300+1+.501\tau^2)<\Delta_* .
+\]
+The errors \(o(1)\) are uniform in the section and data side for a fixed
+packing as \(\kappa\downarrow0\). We may take almost every section in
+the divergence calculation or use smooth approximations to the absolute
+value. The vertical proof uses \((-f_v,1)\).
+\clearpage
+\parthead{15}{The gain from averaging the data sides}
+Put \(m_0=\int |(h_0)_y|,\ n_0=\int |(h_0)_x|\). Write \(\avg\)
+for averaging over the four choices of sides, independently for \(A,C\).
+We claim
+\begin{equation}\label{transport}
+ \sup_x\avg\int|A_y|\dd y\le m_0/2,\quad
+ \sup_y\avg\int|C_x|\dd x\le n_0/2,\quad
+ \avg\int|A_y C_x|\le\frac{m_0n_0}{4(1-1.002^2\tau^2)} .
+\end{equation}
+Here are details of the interaction estimate, following the argument
+of \href{\srca}{\ka, Section 4}. Differentiating gives
+\((A_y)_x+(f_h A_y)_y=-(h_0)_y\).
+Take a smooth compactly supported majorant \(r\ge |(h_0)_y|\)
+whose mass is arbitrarily close to \(m_0\). This is possible by smoothing
+and adding a small bump on the compact support.
+Write \(Y(x;b)\) for the flow with \(Y_x=f_h(x,Y)\) and starting height
+\(b\) at a fixed incoming section. With \(J=Y_b>0\) define
+\[
+ m(x,Y(x;b))=J(x;b)^{-1}
+       \int_{\R}r(w,Y(w;b))J(w;b)\dd w .
+\]
+The integral bounds the \emph{sum} of the absolute derivatives for the
+two data sides, after division by \(J\). Indeed the two integrals for
+\(A_y J\) run over complementary halves of the same characteristic.
+Also \(m_x+(f_hm)_y=0\) and the mass on each vertical line is
+\(m_*=\int r\). Similarly the two absolute \(C_x\)'s sum to at most \(n\)
+with \(n_y-(f_vn)_x=0\), horizontal mass \(n_*\) arbitrarily close to \(n_0\).
+
+Put \(H(x,y)=\int_{-\infty}^y m(x,w)\dd w\) and
+\(K(x,y)=\int_{-\infty}^x n(w,y)\dd w\) locally in this paragraph.
+Then \(H_x=-f_hm,\ K_y=f_vn\), and
+\[
+ (1+f_h f_v)mn=\partial_x(KH_y)-\partial_y(KH_x).
+\]
+On large squares the horizontal boundary terms vanish, the left term
+is nonpositive and the right term is at most \(n_*m_*\). Use \(1+f_h f_v\ge1-1.002^2\tau^2\) and independence. Passing to
+the limit and decreasing the excess masses proves \eqref{transport}.
+
+\lead{Longitudinal derivatives.}
+Since \(m_0+n_0\le2.01J_0d\le2.01\tau\mathcal C d\), \eqref{size} gives
+\[
+ \avg\int (|f_h A_y|+|f_v C_x|)\le 1.002\mathcal C d(m_0+n_0)/2
+ \le1.01\tau\mathcal C^2 d^2 .
+\]
+Consequently
+\begin{align}
+ \avg\int(|A_x|+|C_y|)&\le(.251+1.01\tau)\mathcal C^2d^2,\notag\\
+ 4\pi^2\,\avg\int(|A_y C_x|+|A_x C_y|)&\le14\tau^2\mathcal C^2d^2 .\label{long}
+\end{align}
+For the first use \(2\int h_0\le.251\mathcal C^2d^2\).
+For the second expand \((h_0+|f_h A_y|)(h_0+|f_v C_x|)\) and add the
+transverse product. After division by \(\tau^2\mathcal C^2 d^2\)
+the upper bound is
+\[
+ 4\pi^2\left[.501(.501/4+1.01\tau)+
+ \frac{(1+1.002^2\tau^2)2.01^2}{16(1-1.002^2\tau^2)}\right]<14.
+\]
+\clearpage
+\parthead{16}{Smoothing the product and masking the energy}
+Let \(U=e(-A),\ V=e(-C),\ Z=UV\).
+Write \(B_a\) for normalized area measure on \([-a,a]^2\).
+Use
+\[
+ \psi=Z*B_L*B_L,\qquad W_s={\bf1}_{U_s^c}*B_m,\qquad \Psi=\psi W_s.
+\]
+Here \(m>0\) is a second length. All three functions have modulus at most
+one. Each coordinate derivative of \(B_a\) has total variation \(1/a\).
+Thus \(|\psi_i|\le1/L,\ |\psi_{ii}|\le1/L^2,\ |(W_s)_i|\le1/m\).
+By \eqref{long} and the identity
+\( Z_{xy}=\partial_y(U_xV)+\partial_x(UV_y)+U_yV_x-U_xV_y \),
+\begin{equation}\label{mixed}
+ \avg\|\psi_{xy}\|_1\le
+ \mathcal C^2[(1.65+6.5\tau)/L+14\tau^2]d^2.
+\end{equation}
+For the first two terms put one derivative on a box kernel.
+
+\lead{Weighted derivatives.}
+On tiles of \(q_Q\le s\) put \(\omega=q_Q\), zero elsewhere.
+The integrals of its two line suprema sum to at most \((A_0+M_0)d\)
+by slicing up to \(\eta\). Put
+\[
+ W=(1.6+6.5\tau)\mathcal C^2\eta+6.4(A_0+M_0)J_0 .
+\]
+Uniformly in translations \(v\),
+\(\avg\int\omega(z)|\nabla Z(z-v)|_1\dd z\le Wd^2\).
+Use \(\omega\le\eta\) for the longitudinal terms in \eqref{long}.
+For the transverse ones use \eqref{transport} with the line suprema at
+cost \(2\pi(A_0+M_0)d(m_0+n_0)/2\).
+Averaging translations and moving derivatives to a kernel gives
+\begin{align}
+ \avg\int\omega|\nabla\psi|_1&\le Wd^2,\qquad
+ \avg\int\omega(|\psi_{xx}|+|\psi_{yy}|)\le Wd^2/L,\notag\\
+ \avg\int\omega^2|\psi-Z|&\le(4/3)\eta L Wd^2.\label{smooth}
+\end{align}
+For the last estimate integrate along the translating segment.
+The mean absolute shift per coordinate under \(B_L*B_L\) is \(2L/3\).
+
+\lead{The mask.}
+A coordinate translation of length \(a\) changes the indicator in
+\(L^1\) by at most \(2|a|P_i(s)\). Thus
+\[
+ \|W_s-{\bf1}_{U_s^c}\|_1\le m\Pc(s),\quad
+ \|(W_s)_i\|_1\le2P_i(s),\quad
+ \|(W_s)_{ij}\|_1\le2\min(P_i(s),P_j(s))/m .
+\]
+In particular \(\|\Psi_{xy}\|_1\le\|\psi_{xy}\|_1+(1/m+2/L)\Pc(s)\).
+These estimates with measure derivatives may equivalently be applied
+after further smooth probability convolution of the mask at scale tending
+to zero. This gives the same inequalities in the limit, with uniform
+convergence of the mask and an error tending to zero in its first bound.
+\clearpage
+\parthead{17}{The diagonal character}
+Let \(\zeta_Q=e(x_Q+y_Q)\) for the center of \(Q\), with \(\zeta\)
+the tilewise value. On a tile with \(q_Q\le s\),
+\( |z_hz_v-\zeta_Q|\le6.4q_Q\).
+The phases agree modulo one at the center, and differ by at most
+\(2\sin(|\theta_Q|/2)\) in turns within the circumradius. In particular
+\(1-\Re(\zeta_Q\overline{z_hz_v})\le21q_Q^2\).
+Only the real part will enter the energy, so this error is quadratic.
+
+Let \(D_s\) denote the sum of the integrals of both line suprema of
+\(\omega^2\). Since \(\lambda_i\) is decreasing,
+\begin{align*}
+ D_s&\le\int_0^s 2v(\lambda_x(v)+\lambda_y(v))\dd v,\\
+ \mathbb E_s D_s&\le d\left[rA_0+\frac{\eta^2}{2(\eta-r)} M_0\right].
+\end{align*}
+On \([0,r]\) the decreasing factor gives a weighted mean of \(2v\)
+at most \(r\) by pairing \(v,r-v\). Above \(r\) use
+\(2v(\eta-v)\le\eta^2/2\) after averaging over \(s\).
+By \eqref{pred}, \eqref{smooth} and \(\int\omega^2\le(\mathcal C d/2)^2\),
+\begin{align}
+ \avg\int_{U_s^c}\omega^2(1-\Re(\zeta\psi))
+ &\le[21\eta^2\mathcal C^2/4+(4/3)\eta LW]d^2\notag\\
+ &\quad+D_s(\Delta_*d+2\Pc(t))+o(1).\label{center}
+\end{align}
+Indeed \(U_s^c\subset U_t^c\). Insert the actual product between the
+center phase and the predicted product, and integrate the two prediction
+errors using the corresponding line suprema. The weight is zero in gaps.
+
+\lead{Tile coefficients.}
+Use \(S(a)=\sin(\pi a)/(\pi a)\) with its continuous value at zero, and
+\[
+ P_a(r)=\int_{-1/2}^r(e(aw)-S(a))\dd w .
+\]
+This primitive vanishes at both ends. In centered intrinsic coordinates
+\((r,v)\) on \(Q\),
+\[
+ e(x+y)=\zeta_Q e(ar+bv),\qquad
+ a=c_Q+\sin\theta_Q,\qquad b=c_Q-\sin\theta_Q.
+\]
+Put \(\nu_Q=-S(a)S(b)\). For \(q_Q\le\tau\le .02\) we have
+\begin{equation}\label{sinc}
+ .995q_Q^2\le\nu_Q\le1.003q_Q^2,\quad
+ |S(a)|,|S(b)|\le1.033q_Q,\quad
+ \|P_a\|_\infty,\|P_b\|_\infty\le.347 .
+\end{equation}
+Indeed \(s_Q<.0201,\ c_Q>.99979\).
+For \(q_Q>0\), \(a,b\) straddle one and
+\[
+ \frac{|(a-1)(b-1)|}{abq_Q^2}
+ =\frac{2}{c_Q(1+c_Q)(1-2s_Q^2)} .
+\]
+For either argument \(v\) use \(|v-1|\le s_Q+s_Q^2/(1+c_Q)\),
+\[
+ \frac{1-\pi^2(v-1)^2/6}{v}\le\frac{|S(v)|}{|v-1|}\le\frac1v,
+ \qquad\|P_v\|_\infty\le1/(\pi v)+|S(v)|.
+\]
+The case \(q_Q=0\) follows directly.
+\clearpage
+\parthead{18}{Integration on full tiles with fractional weights}
+Use a large integer grid rectangle \(\Omega\) containing the packing,
+coefficient supports and all cut disks with margin greater than
+\(2L+m+3\). Include its exterior grid tiles in the sums within \(\Omega\).
+Put \(\chi_Q=|Q\setminus U_t|\), so every tile with positive weight has
+\(q_Q\le t\). The distinction between \(\chi_Q\) and the mask \(W_s\)
+is essential. The former allows cancellation on full tiles. The latter
+picks out the energy at the smaller level \(s\).
+
+\lead{A tile with positive weight.}
+Write \(J(r,v)=\Psi(x,y)\). Expanding
+\(e(ar+bv)=(S(a)+P_a'(r))(S(b)+P_b'(v))\) and integrating
+by parts yields
+\begin{align*}
+ \int J e(ar+bv)
+ &=-\nu_Q\int J-S(b)\int P_a J_r-S(a)\int P_b J_v
+                         +\int P_aP_b J_{rv}.
+\end{align*}
+Write \(\bar P_a=\int_{-1/2}^{1/2}P_a(r)\dd r=-S'(a)/(2\pi\mathrm i)\)
+by Fubini. Since \(|S'(a)|\le(1+|S(a)|)/a\) and \(a>.979\),
+\(|\bar P_a|\le.167\). The primitive of \(P_a-\bar P_a\) starting
+at the left end vanishes at both ends and has norm at most
+\(.347/2\). At distance \(z\) from the left end it is bounded by
+\(2z(1-z)\|P_a\|_\infty\). The same holds for \(b\).
+
+Replace each single primitive by its mean and integrate the remainder
+by parts once more. The mean terms cost at most
+\(.167\cdot1.033\cdot1.021q_Q|\nabla\Psi|_1\) in the integrand.
+The remainder costs at most \(.18q_Q(|J_{rr}|+|J_{vv}|)\), since
+\(.347\cdot1.033/2<.18\). Use
+\begin{align*}
+ |J_{rr}|+|J_{vv}|&\le|\Psi_{xx}|+|\Psi_{yy}|+4q_Q|\Psi_{xy}|,\\
+ |J_{rv}|&\le|\Psi_{xy}|+q_Q(|\Psi_{xx}|+|\Psi_{yy}|).
+\end{align*}
+Multiply by \(\chi_Q\zeta_Q\) and sum, taking real parts. Put
+\(I=\sum_Q\chi_Q\int_Q\Psi e(x+y)\),
+\(T_0=\sum_Q\chi_Q\nu_Q\int_Q\Re(\zeta_Q\Psi)\)
+and \(\widetilde q=q_Q\) on contributing tiles, zero elsewhere.
+Using also \(.347^2<.121\) yields
+\begin{align}
+ T_0\le |I|&+.18\int\widetilde q|\nabla\Psi|_1+
+ .31\int\widetilde q(|\Psi_{xx}|+|\Psi_{yy}|)\notag\\
+ &+(.121+.72\tau^2)\|\Psi_{xy}\|_1.\label{tile}
+\end{align}
+\lead{Why a second smoothing length helps.}
+On every tile with \(q_Q>s\) the entire tile belongs to \(U_s\).
+Thus \(\widetilde q W_s\le\omega+\tau|W_s-{\bf1}_{U_s^c}|\).
+Expanding derivatives of the product and using Section 16 yields
+\begin{align}
+ \avg\int\widetilde q|\nabla\Psi|_1
+ &\le Wd^2+\tau(2+2m/L)\Pc(s),\notag\\
+ \avg\int\widetilde q(|\Psi_{xx}|+|\Psi_{yy}|)
+ &\le Wd^2/L+\tau(2/m+4/L+2m/L^2)\Pc(s).\label{pure}
+\end{align}
+The terms \(2m/L\) and \(2m/L^2\) come from using the supremum bounds
+for derivatives of \(\psi\) on the mask error. The terms with one or two
+derivatives on the mask use the \(L^1\) bounds of Section 16. In this way
+the larger tilted squares inside \(U_s\) do not enter the weighted
+translation estimate. Only an error proportional to their maximum tilt
+and the perimeter remains.
+\clearpage
+\parthead{19}{The cost of cutting through tiles}
+Let \(\Omega\) be the large rectangle and \(b={\bf1}_{\R^2\setminus U_t}\).
+For a tile with \(0<\chi_Q<1\), write
+\(p_Q=\int_{\partial U_t\cap Q^\circ}(|n_x|+|n_y|)\dd s'\).
+Only low-tilt tiles occur here. The estimates below compare a fractional
+tile weight with integration over the actual cut.
+
+\lead{Two local estimates.}
+In one dimension the integral of the absolute difference over all pairs
+of points of a unit interval is at most half the total variation.
+Indeed the weight of a variation element at \(w\in[0,1]\) is \(2w(1-w)\).
+Change one intrinsic coordinate at a time and integrate over the other.
+For the indicator \(b\) this gives
+\[
+ \int_Q|b-\chi_Q|=2\chi_Q(1-\chi_Q)
+ \le\tfrac12\int_{\partial U_t\cap Q^\circ}(|n_r|+|n_v|)\dd s'
+ \le .511p_Q .
+\]
+Also
+\[
+ \left|\int_Q(b-\chi_Q)e(x+y)\right|\le .182p_Q .
+\]
+For the latter subtract the character's tile mean. In the notation of
+Section 17 the centered character, up to the unit factor, equals
+\(P'_a e(b'v)+S(a)P'_{b'}\), where \(b'=c_Q-\sin\theta_Q\).
+Integrate against the indicator, moving derivatives to its internal
+boundary. The primitives vanish at tile endpoints. Averaging with the
+expansion in the opposite order bounds the cost by
+\(.347(1+1.033\tau)(c_Q+s_Q)p_Q/2\).
+These integrations also follow by slicing the cut along each intrinsic axis.
+
+\lead{Summing partial tiles.}
+Put \(D_1=1/m+1/L\). Freezing \(\Psi\) at the center costs at most
+\(1.021D_1\) pointwise, by the coordinate derivative bounds and the
+distance to the center in the sum norm. Thus replacing \(I\) by the
+integral over \(\Omega\setminus U_t\) with gaps removed costs at most
+\[
+ 2(.182+.511\cdot1.021D_1)\Pc(t).
+\]
+In \(T_0\) replace \(\chi_Q\) by the indicator \(b\), at cost at most
+\(2\cdot1.003\tau^2\cdot.511\Pc(t)\).
+Replacing \(W_s\) by \({\bf1}_{U_s^c}\) then costs at most
+\(1.003\tau^2 m\Pc(s)\). As \(U_t\subset U_s\), \eqref{sinc} gives
+\begin{align*}
+ .995 E(s)\le{}&T_0+1.003\int_{U_s^c}\omega^2(1-\Re(\zeta\psi))\\
+ &+2\cdot1.003\tau^2\cdot.511\Pc(t)+1.003\tau^2 m\Pc(s).
+\end{align*}
+
+\lead{Cancellation on the rectangle.}
+On the two data edges of \(\Omega\), \(\Psi=1\). For instance on the
+incoming \(x\)-edge, \(A=0\) and the vertical flow stays outside the
+supports, so \(C=0\) as well, with room for both convolutions.
+Thus \(\Psi-1\) is a double integral of \(\Psi_{xy}\) from those edges.
+The character integrates to zero on the integer rectangle. Fubini and
+\(|\int_a^b e(x)\dd x|\le1/\pi\) bound the whole rectangle term by
+\(\|\Psi_{xy}\|_1/\pi^2\). On \(U_t\), integrate by parts first in \(x\)
+and then in \(y\), and average with the reversed order. The bound is
+\[
+ (1/(2\pi)+D_1/(4\pi^2))\Pc(t)+\|\Psi_{xy}\|_1/(4\pi^2).
+\]
+Gaps cost at most \(d\). All \(\Pc(t)\) terms sum to at most
+\((.55+1.2D_1)\Pc(t)\). The mixed terms, including \eqref{tile}, cost
+at most \(.25\|\Psi_{xy}\|_1\), since \(.121+.72\tau^2+5/(4\pi^2)<.25\).
+\clearpage
+\parthead{20}{Choosing the upper cut level}
+Write \(a=A_0,\ y=M_0,\ v=V_0,\ C=\mathcal C\) from now on. Put
+\begin{align*}
+ C_1={}&.25(1/m+2/L)+.18\tau(2+2m/L)\\
+      &+.31\tau(2/m+4/L+2m/L^2)+1.04m(\tau^2+\eta^2),\\
+ C_2={}&.55+1.2/m+1.2/L,\qquad \Lambda=.18+.31/L+1.35\eta L.
+\end{align*}
+Average over the data sides. Equations \eqref{mixed}, \eqref{center},
+\eqref{tile}, \eqref{pure} and Section 19 give, on taking \(\kappa\) to zero,
+\begin{align}
+ .995 E(s)\le{}&
+ d+C_1\Pc(s)+C_2\Pc(t)+.25 C^2[(1.65+6.5\tau)/L+14\tau^2]d^2\notag\\
+ &+\Lambda W d^2+5.3C^2\eta^2d^2
+ +1.02D_s(\Delta_*d+2\Pc(t)).\label{totalcost}
+\end{align}
+Here \(1.003\cdot4/3<1.35\) and \(1.003\cdot21/4<5.3\).
+The first term of \(C_1\) comes from the mixed derivative in Section 16,
+the next two from \eqref{pure}, and the last dominates the error of
+replacing the mask in \(T_0\). Two terms still depend on \(t\), through
+\(J_0\) in \(W\) and the boundary cost \(\Pc(t)\).
+
+\lead{A sharp level inequality.}
+For integrable \(f\ge0\) on \([0,1]\), \(U\ge0,\ Z>0\), there is an
+\(x\in(0,1)\), avoiding any prescribed null set, for which
+\begin{equation}\label{gauss}
+ U\int_0^x u f(u)\dd u+Z f(x)
+ \le\frac{Z}{I(U/Z)}\int_0^1 f
+ \le\sqrt{Z^2+2UZ/\pi}\int_0^1 f ,
+ \quad I(q)=\int_0^1 e^{-q u^2/2}\dd u .
+\end{equation}
+The first factor is best possible. Equality holds there for a Gaussian.
+
+\lead{Proof.}
+Let \(q=U/Z\), \(B(x)=\int_0^x u f(u)\dd u\).
+If \(f+qB>\lambda\) almost everywhere then
+\(B'+qxB>\lambda x\) almost everywhere. Multiply by \(e^{qx^2/2}\)
+and integrate from zero. For every \(x>0\), \(B(x)\) strictly exceeds
+the corresponding moment for \(f_0(u)=\lambda e^{-qu^2/2}\), which
+satisfies the equality. By Tonelli,
+\[
+                    \int_0^1 f=B(1)+\int_0^1 B(x)x^{-2}\dd x .
+\]
+Taking \(\lambda=(\int f)/I(q)\) would give \(\int f>\int f_0=\int f\).
+
+For the second inequality let \(H(q)=\sqrt{1+2q/\pi}\,I(q)\).
+It starts at one and tends to one by the Gaussian integral.
+For \(q>0\), \(2q I'(q)=e^{-q/2}-I(q)\), so \(H'\) has the sign of
+\[
+            1+2q/\pi-e^{q/2}I(q).
+\]
+The last term \(e^{q/2}I(q)=\int_0^1 e^{q(1-u^2)/2}\dd u\)
+is strictly convex, with initial value one, initial slope \(1/3\) and
+exponential growth. The sign changes just once from positive to negative.
+Hence \(H(q)\ge1\). \hfill\(\square\)
+\clearpage
+\parthead{21}{Normalizing the estimates}
+Take \(t=\eta+x(\tau-\eta)\) with \(0<x<1\) and put
+\[
+ f(x)=\frac{\tau-\eta}{d}\Pc(t),\qquad
+ D=\epsilon a+\frac{c^2 y}{2(c-\epsilon)} .
+\]
+Then \(\int_0^1 f=v\), and Section 17 gives \(\mathbb E_s D_s\le dD/N^2\).
+Since \(N=d^{1/3}\), splitting \(J_0\) at \(r\) and \(\eta\) gives
+\[
+ N J_0\le\frac{\epsilon a+c(y+v)}{N}
+             +b\int_0^x u f(u)\dd u .
+\]
+Indeed the upper interval contributes
+\(N\int_0^x[\eta+u(\tau-\eta)]f(u)\dd u\).
+Thus
+\begin{align*}
+ NW&\le W_0+6.4(a+y)b\int_0^x u f(u)\dd u,\\
+ W_0&=(1.6+6.5\tau)C^2c/N+6.4(a+y)(\epsilon a+c(y+v))/N .
+\end{align*}
+
+\lead{Balancing the two costs.}
+Average \eqref{totalcost} over \(s\), and divide by \(N^5\).
+In the resulting upper bound the terms depending on \(x\) are at most
+\[
+ X\int_0^x u f(u)\dd u+Z f(x),\qquad
+ X=6.4(a+y)b\Lambda,\qquad Z=\frac{C_2/N+2.04D}{b-c/N}.
+\]
+Here \(\mathbb E_s\Pc(s)=yd/(\eta-r)\) and
+\(\Pc(t)=dNf(x)/(b-c/N)\). Choose \(x\) by \eqref{gauss} and use
+\(2/\pi<.64\). This gives \(\mathbb E_s E(s)/N^5\le\mathcal E\), where
+\begin{align*}
+ .995\mathcal E={}& N^{-2}+\frac{C_1 y}{c-\epsilon}
+  +.25C^2\left(\frac{1.65+6.5\tau}{\ell}+\frac{14b^2}N\right)
+  +5.3C^2c^2/N^3\\
+ &+\Lambda W_0+1.02\Delta_* D/N+v\sqrt{Z^2+.64XZ}.
+\end{align*}
+
+\lead{The final inequality.}
+Divide \eqref{reduction} by \(N^8\). Strict compression would require
+\(k/N^8\le\mathcal K(a,y,v)\), where
+\begin{align}
+ \mu\mathcal K&=\frac h{N^5}+\frac3{N^8}
+   +\frac a2\max\left\{\frac{3w_*}{2\epsilon N^3},\,
+   \frac{e_*a+p_0}{2N^2}+\frac{.262hy}{c-\epsilon}+.251\mathcal E\right\}.
+ \label{final}
+\end{align}
+The right side is nondecreasing in each of \(a,y,v\), and nonincreasing
+in \(N\) with the other parameters fixed. For example
+\(\eta L=c\ell/N\), \(1/L=1/(\ell N)\) and \(1/(b-c/N)\) all decrease.
+It suffices to evaluate the expression at the first \(N\) of each range.
+\clearpage
+\parthead{22}{The final scale and the integer ranges}
+
+For every $d\ge101$ we have $N=d^{1/3}\ge4.65$.
+Use row 2 of Section 1 and the following parameters in \eqref{final}.
+\[
+\begin{array}{ccccccccc}
+\toprule
+ N_0 & C & \epsilon & c & b & \ell & m & h & p_0\\
+\midrule
+ 4.65 & 3.794 & .012 & .143 & .079 & 9.5 & 33 & .65 & 9\\
+\bottomrule
+\end{array}
+\]
+In particular $.867\cdot4.375\le C$ and $.079/4.65<.017$,
+as required by Section 10.
+
+\lead{The final triangle.}
+At $N=N_0$ raise $v$ to $C-a-y$. For $na/C\in[i,i+1]$ and
+$ny/C\in[j,j+1]$, an upper bound on $\mathcal K$ is its value at
+\[
+             (a,y,v)=\frac Cn(i+1,j+1,n-i-j).
+\]
+All coefficients are rational except the square root in Section 21,
+which is rounded up. Start with $i=j=0$, $n=1$ and bisect both intervals
+whenever the upper bound is at least $9.5$. Keep children with lower
+indices summing to less than the new $n$. The closed cells cover the
+whole triangle, including its hypotenuse. The checker accepts 2019 cells.
+Thus a strict compression would imply
+\[
+                 k < \tfrac{19}{2}N^8=\tfrac{19}{2}d^{8/3}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $d=\lfloor(2k/23)^{3/8}\rfloor$. The grid supplies a packing, so
+we need only exclude a strictly smaller side.
+
+For $d=0$ use area. For $d=1$ use the
+\href{\repo/blob/main/papers/strip-measure.pdf}{one-deletion theorem}.
+Already $d=2$ requires $k\ge74$ since $(2\cdot73)^3<23^3\,2^8$.
+Thus for $2\le d\le8$ we can use
+\href{https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070}{the eight-deletion theorem}
+for $k\ge24$. This uses monotonicity in the number of tiles at fixed $k$.
+
+For $d=9$ use Section 9b. For $10\le d\le100$ each direct cutoff
+$k_d$ in Section 9 satisfies $(2k_d)^3\le23^3d^8$ by exact arithmetic.
+For $d\ge101$ use the triangle estimate above. This proves the first
+inequality. Finally $(23/2)^3<(5/2)^8$ gives the comparison with $2/5$.
+\end{proof}
+\end{document}

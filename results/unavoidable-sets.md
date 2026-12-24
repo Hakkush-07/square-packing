@@ -224,7 +224,7 @@ This requires at least 257 marks at side 16 and 712 in a $9\times79$ rectangle. 
 
 ```math
 \tau_2^\circ(n)\ge
-\max\left\{n^2,\left\lceil\frac2{\sqrt3}(n-1.1)^2\right\rceil\right\}.
+\max\left\lbrace n^2,\left\lceil\frac2{\sqrt3}(n-1.1)^2\right\rceil\right\rbrace.
 ```
 
 Reflect the marks across lines half a unit from each wall. The resulting periodic pattern hits every aligned square. Tilted squares can still slip through near a reflection line. The proposed argument bounds the area of their possible centres using a strengthened version of the [planar triangle estimate](piercing-density.md#the-sharp-lower-bound), with separate calculations for walls and corners.

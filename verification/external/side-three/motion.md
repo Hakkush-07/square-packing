@@ -30,7 +30,7 @@ This covers the horizontal positions of $U,V$. Moving up from height $z$ can onl
 Take $p_0=0.275$ for $u\ge0$ and $0.17$ for $u<0$, and likewise $q_0$ for $v$. Use the five bottom points $(p,q,-0.5)$ with
 
 ```math
-(p,q)\in\{(p_0,q_0),(0.1,0.1),(0.02,0.02),(p_0,0.02),(0.02,q_0)\}.
+(p,q)\in\lbrace(p_0,q_0),(0.1,0.1),(0.02,0.02),(p_0,0.02),(0.02,q_0)\rbrace.
 ```
 
 At height $z$ the whole horizontal square of radius $0.02$ in each coordinate about $(p,q)$ is inside. For $u\ge0$, offsets to the left are at most $u$ and those to the right at most $0.295$. For $u<0$ they are at most $0.17+0.02+0.1$. The same holds for $v$. Thus each bottom point violates some lower face $j$ whose slack at height $z$ is at least $0.02(|X_j|+|Y_j|)$. The descent is at most one, so $Z_j>0.02\sqrt{1-Z_j^2}$ and hence $Z_j>0.019$.

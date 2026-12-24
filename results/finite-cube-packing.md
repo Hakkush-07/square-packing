@@ -26,8 +26,8 @@ Any packing of more than 16 cubes contains a packing of 16, and the grid attains
 | $16\le n\le27$ | $s_3(n)=3$ | [Adjacent edge midpoints and their common face](#sixteen-cubes-and-the-common-face), proposed computer-assisted proof |
 | $n=m^3+1$, $m\ge1$ | $s_3(n)\ge2+(m-1)/\sqrt2$ | [Grid of marks](#small-counts-and-the-first-cube-beyond-a-grid) |
 | $58\le n\le64$ | $s_3(n)=4$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $n=114$ | $s_3(114)>4.98595$ | [Square-containing sections](#twenty-squares-from-114-cubes) and the verified $s(21)=5$ |
-| $115\le n\le125$ | $s_3(n)=5$ | [Square-containing sections](#twenty-squares-from-114-cubes) and the verified $s(21)=5$. Planar area suffices from 117. |
+| $n=113$ | $s_3(113)>4.97607$ | [Square-containing sections](#twenty-squares-from-114-cubes) with $s(20)=5$ |
+| $114\le n\le125$ | $s_3(n)=5$ | [Square-containing sections](#twenty-squares-from-114-cubes) with $s(20)=5$. Planar area suffices from 117. |
 | $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
@@ -78,7 +78,7 @@ These 42 marks have weight $54$. The gold points in the animation illustrate the
 - **$2+1$.** A tile containing an edge midpoint also contains a mark of weight one, either a face centre or a shifted vertex. In the last orientation case, missing two shifted vertices forces the face centre into the tile. An [external checker](../verification/external/side-three-covers/README.md) replays a subdivision into 2,481 boxes using exact arithmetic. Lean proves [coverage from a successful replay](../SquarePacking/CubePacking/SideThree/Orientation/Certificate.lean), [validity of the bounds](../SquarePacking/CubePacking/SideThree/Orientation/Sound.lean#L129) and the [geometric implication](../SquarePacking/CubePacking/SideThree/Orientation/Cover.lean#L82).
 - **$1+1+1$.** A tile missing all edge midpoints contains either three shifted vertices at one corner or a face centre on each axis. The central case uses four segments joining two face centres to two edge midpoints. The point three-eighths of the way along each segment lies in the inscribed ball under the assumed misses. This forces four distinct violated coordinate constraints in three dimensions. [Corner case](../SquarePacking/CubePacking/SideThree/Corner.lean#L75) · [Distance estimate](../SquarePacking/CubePacking/SideThree/Segment.lean#L31) · [Central case](../SquarePacking/CubePacking/SideThree/Central.lean#L97)
 
-Given this orientation cover, Lean proves both [the 42-mark covering theorem](../SquarePacking/CubePacking/SideThree/Classification.lean#L98) and [the bound of 18 tiles below side three](../SquarePacking/CubePacking/Nineteen.lean#L27). The proof uses the [disk estimates](../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L66), [rectangular section](../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L181), [unit chord](../SquarePacking/CubePacking/Geometry/UnitChord.lean#L89) and [shifted chord](../SquarePacking/CubePacking/SideThree/Shifted.lean#L68).
+Given this orientation cover, Lean proves both [the 42-mark covering theorem](../SquarePacking/CubePacking/SideThree/Classification.lean#L98) and [the bound of 18 tiles below side three](../SquarePacking/CubePacking/Nineteen.lean#L27). The proof uses the [disk estimates](../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L66), [rectangular section](../SquarePacking/CubePacking/Geometry/DiskBounds.lean#L219), [unit chord](../SquarePacking/CubePacking/Geometry/UnitChord.lean#L89) and [shifted chord](../SquarePacking/CubePacking/SideThree/Shifted.lean#L68).
 
 ## Why 22 cubes need side three
 
@@ -126,7 +126,7 @@ Give each sampled plane an area weight and fourteen of the planes an additional 
 n\le4.10624\,L^2+0.596\,m.
 ```
 
-With $m\le19$ the right side is strictly less than $113.980$. The same count gives three further thresholds.
+Substituting $L<5$ gives four thresholds for $m$.
 
 | Cubes | Squares forced on one plane if $L<5$ | Consequence from the certificate |
 | ---: | ---: | --- |
@@ -135,9 +135,13 @@ With $m\le19$ the right side is strictly less than $113.980$. The same count giv
 | 116 | 23 | $s_3(116)\ge s(23)$ |
 | 117 | 25 | $s_3(n)=5$ for $117\le n\le125$ by planar area and the cubic grid |
 
-**With the verified planar result.** Evan Daniel's $s(21)=5$ gives $s_3(n)=5$ for $115\le n\le125$ and $c_3^\ast(5)\ge10$. Below five it caps $m$ at 20. Keeping $L^2$ in the inequality gives $s_3(114)\ge\sqrt{(114-20\cdot0.596)/4.10624}>4.98595$. [21-square record](https://squaremath.org/cases/21.html)
+**Exact side five.** [Joost de Winter's planar result $s(20)=5$](https://squaremath.org/cases/20.html) gives $m\le19$ when $L<5$. Hence $n<4.10624\cdot25+0.596\cdot19=113.980$. The cubic grid gives the matching upper bound, so **$s_3(n)=5$ for $114\le n\le125$** and $c_3^\ast(5)\ge11$. Keeping $L^2$ in the estimate gives
 
-**With the candidate planar result.** Joost de Winter's proposed $s(20)=5$ would extend exact side five to 114 cubes, give $c_3^\ast(5)\ge11$ and imply $s_3(113)\ge\sqrt{(113-19\cdot0.596)/4.10624}>4.97607$. The planar register still lists the case as open on 13 December 2026. [20-square record](https://squaremath.org/cases/20.html) · [Submission and review](https://github.com/jlevy/squares/issues/1227)
+```math
+s_3(113)\ge\sqrt{\frac{113-19\cdot0.596}{4.10624}}>4.97607.
+```
+
+The planar result is an external input. [Evan Daniel's $s(21)=5$](https://squaremath.org/cases/21.html) independently suffices for the range starting at 115. [De Winter's submission and review](https://github.com/jlevy/squares/issues/1227)
 
 Lean derives the [one-cube inequality](../SquarePacking/CubePacking/SquareSections/LocalChecks.lean) from the phase and box checks, then proves the common-plane deduction and the implications above. The [external arithmetic](../verification/external/square-sections/arithmetic.py) checks the continuous estimates and rounding. Python and C++ replay the 201 phases and 210,793 boxes. The earlier area-only proof gives its own bound starting at 118. [Lean theorems](../SquarePacking/CubePacking/SquareSections.lean) · [Certificate and replay commands](../verification/external/square-sections/README.md) · [Earlier weighted planes](#weighted-parallel-planes)
 

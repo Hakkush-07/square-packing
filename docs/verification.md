@@ -8,8 +8,14 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 |---|---|---|
 | [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Matching lower and upper bounds with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L150) supplies the upper bound in Lean. |
 | [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | Both bounds of order $k^{-2/5}+m/k$ for $1\le m\le k$ and the exact grid plateau | The [upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) uses at most three orientations. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
+| [Uniform additive gap](../results/square-packing.md#the-uniform-additive-gap) and [one common tilt](../results/orientations.md#one-tilt-for-all-large-grids) | Waste just above an integer, both additive gaps, explicit coordinates, common angle and cutoff orders | No external inputs. The [calculator](../verification/external/orientations/README.md#one-common-tilt) evaluates rational examples. |
+| [Deficiency coefficients](../results/square-packing.md#deficiency-coefficients) | Two-square join, interval of limit points under boundedness, integer path argument, split contacts, four-wall optimization and signed-block identities | [Two recurrences and rational block tests](#deficiency-coefficients). The asymptotic geometric arguments remain paper proofs. The interval uses Ryu’s upper order. |
+| [Effective deficiency](../results/square-packing.md#an-explicit-deletion-bound-for-every-grid) | Change of projection radius, summation over successive perimeter levels, extension from the initial scale and conversion to a floor | [Exact scalar checks](#effective-deficiency), the cited eight-deletion theorem and the paper’s geometric and analytic reductions. |
+| [Twelve steps](../results/square-packing.md#twelve-steps-and-a-reusable-corner) | Removing one tile, restoring the notch, joining and overlapping boards, all starting indices, the sharp envelope gap and the 12, 17 and 20 step bounds | [Real arithmetic and three rational layouts](#twelve-steps) supply two local geometry tests and three lower bounds on strict packing counts. |
+| [Tilted rows](../results/orientations.md#tilted-rows-below-three-fifths) | Strip geometry, quarter turn, induction from one period, averaging, strict side and two-orientation waste from explicit inputs. | [Integer recipes, exact layouts and real arithmetic](#tilted-rows) supply the finite periods, the corner at 46, the small boards and the width estimates. |
 | [Orientations and tilt](../results/orientations.md#verification) | All three waste orders away from integers, sharp two-orientation waste on both sides of integers, [exact optimality and exceptions to two inclinations](wasted-space.md#noninteger-optima), strict compression and prescribed deletions with two orientations, the [three- and four-orientation deletion orders and four counts](wasted-space.md#strict-compression), [improvement over any fixed finite list](../results/orientations.md#a-fixed-set-of-angles), [extra tiles for every orientation budget](wasted-space.md#adding-tiles-with-one-or-two-orientations), counts with [two](wasted-space.md#counting-the-two-orientations) and [three orientations](wasted-space.md#counting-the-three-orientations), [simultaneous populations away from integers](wasted-space.md#two-inclination-intervals), [both counts above a grid](wasted-space.md#tilted-tiles-above-a-grid) down to one extra tile, [the fourth inclination](wasted-space.md#when-a-fourth-inclination-is-necessary), [matching examples for the populations and tail](wasted-space.md#constructing-the-populations), [exact budgets for simultaneous tails](wasted-space.md#sharp-counts-at-several-thresholds) and the [explicit signed margin](wasted-space.md#the-explicit-tile-margin) | The packing estimates use the smaller cutoff for the weak sign. [Exact examples](#orientations-and-tilt) test the block geometry, signed weight and compression constructions. |
 | [Sharp $25/4$ minimum](../results/square-packing.md#how-little-can-half-a-unit-cost) | Patch masses, triangle interpolation, wall chords, rectangle bounds, sharpness and the signed shift estimate | Planar Brunn–Minkowski and [the finite and periodic checks](#finite-squares-and-half-integer-rectangles). |
+| [43 and 58 squares](../results/square-packing.md#lower-bounds-for-43-and-58-squares) | Strict enlargement with a small rotation, line and selector counting, both budget contradictions | [Two geometric replays per board](#lower-bounds-for-43-and-58-squares) and a comparison with the Lean data |
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, local symmetries, signed trapezoids, finite selector directions, probe limits, the rectangle construction and the square and cube deductions | [Array checks, exact real inequalities and board replays](#six-deletions). The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Tagged measures, boundary ownership, the strict projection endpoint, compensation and the eight deductions | [Eight finite calculations and real inequalities](#seven-deletions) for interval credits and the local alternatives |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
@@ -17,6 +23,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Local obstruction with layers, rigidity, counts and continuity | [Construction, incidence and motion checks](../verification/external/planar/goebel.py) |
 | [Smaller Göbel packings](../results/goebel-packings.md) | Assembly for 1,309, strict improvement from side 100, standard-strip extensions, the common cutoffs from the finite comparisons and the half-unit saving | [Rational packings and finite comparisons](#smaller-göbel-packings) below side 100 |
 | [Changing the outer layer](../results/goebel-packings.md#changing-the-outer-layer) | Construction, local inequalities, exceptional corners and the count from a mark cover and area estimates | [Exact coordinates and scope of the geometric inputs](#changing-the-outer-layer) |
+| [One extra tile from grid size 42](../results/orientations.md#one-extra-tile-below-the-half-unit-threshold) | [Upright borders](../SquarePacking/Finite/Goebel/Upper.lean#L178) preserve the two orientations and the side increment | [Exact packing of 1,765 squares](../verification/external/goebel/README.md#one-extra-square) |
 | [Bounds for every tile count](../results/goebel-packings.md#bounds-for-every-tile-count) | Two and three orientations, the strict half-unit bound, the grid corollary and sharpness of both powers | No external inputs |
 | [Upright squares and diamonds](../results/orientations.md#upright-squares-and-diamonds) | Waste and side comparisons given the geometric estimates | The [working manuscript](../papers/upright-squares-and-diamonds.pdf) derives the fractional-part, patch and transition bounds. |
 | [Original corner score](../results/square-packing.md#minimum-side-lengths-from-the-strip-measure) | Arbitrarily small parameters, the cap integral and the strict score comparison | [Support geometry and both shrinkings](../verification/external/planar/contact.py) |
@@ -30,7 +37,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [Fractional piercing at side three](../results/unavoidable-sets.md#fractional-piercing-at-side-three) | Both lower bounds, including the moving cubes and all boundary incidences, and left continuity for $L>\sqrt d$ | Only the upper bound of 18 uses the [42-mark orientation check](#fractional-piercing-at-side-three). |
 | [Twenty ordinary marks](../results/unavoidable-sets.md#twenty-marks-at-side-three) | Both minima equal 20. Lean handles the slab and layout reduction, escape, inscribed sets, chords and regional coverage from five checked inputs. | [Real inequalities, cell incidences, centre and orientation searches](../verification/external/twenty-marks/README.md#what-lean-proves) |
 | [Planar piercing](../results/piercing-density.md#piercing-unit-squares-in-the-plane) | $\rho_2=2/\sqrt3$, the integer-side interior limit, finite bounds, [periodic uniqueness](../SquarePacking/Piercing/Planar.lean#L59) and [optimal disk densities](../SquarePacking/Piercing/Planar/Disk/Annuli.lean) | Lean constructs the [periodic faces](../SquarePacking/Piercing/Planar.lean#L24), proves the induced Euler inequality and verifies the triangle estimates. No external calculations are needed. |
-| [Twenty squares from 114 cubes](../results/finite-cube-packing.md#twenty-squares-from-114-cubes) | Physical section areas, square directions, affine supports, the one-cube deduction and the common plane | [Real inequalities and two replays](#square-containing-sections). The 21-square input gives side five from 115. The 20-square extension is conditional. |
+| [Twenty squares from 114 cubes](../results/finite-cube-packing.md#twenty-squares-from-114-cubes) | Physical section areas, square directions, affine supports, the one-cube deduction and the common plane | [Real inequalities and two replays](#square-containing-sections). The external [20-square result](https://squaremath.org/cases/20.html) gives side five from 114 cubes. The [21-square result](https://squaremath.org/cases/21.html) suffices from 115. |
 | [Weighted planes at sides 4–8](../results/finite-cube-packing.md#weighted-parallel-planes) | A rational cover for a given side implies its entire interval of exact minimum sides | The [external C++ verifier](../verification/external/weighted-planes/README.md) checks the five finite covers. These results are computer-assisted. |
 | [Two hypercubes through dimension seven](../results/hypercube-packing.md#two-cubes-through-dimension-seven) | Two finite covers imply the centre theorem and $s_d(n)=2$ for $1\le d\le7$ and $2\le n\le 2^d$ | [Two C++ programs](../verification/external/dimension-seven/README.md) check the allocation and simplex covers. The [uniform bound in all dimensions](../SquarePacking/HypercubePacking/CommonBall.lean#L156) needs neither input. |
 | [17 cubes](../verification/external/side-three/proof.md#scope-of-verification) | Motion and cross-edge deductions, vertex interpolation, counting, resolution and the interval $17\le n\le27$ under the local checks | [Subdivisions](../verification/external/side-three-covers/README.md), [oblique coefficients](../verification/external/oblique/README.md), [real inequalities, incidence and orientation tests](../verification/external/side-three/README.md#continuous-reductions) |
@@ -85,6 +92,7 @@ The programs below run separately from the kernel. For each mixed proof, check b
 Run the Lean proofs and the [finite examples](../verification/external/orientations/README.md) separately. The Python scripts require Python 3.10 or later and use only the standard library.
 
 ```sh
+lake build SquarePacking.Finite.GridCutoffs
 lake build SquarePacking.WastedSpace.OrientationThreshold SquarePacking.WastedSpace.TwoOrientations
 lake build SquarePacking.WastedSpace.FixedOrientations.Improvement SquarePacking.WastedSpace.TiltCounts
 lake build SquarePacking.WastedSpace.Chords SquarePacking.WastedSpace.TwoOrientationLower
@@ -96,6 +104,7 @@ lake build SquarePacking.WastedSpace.TailProfiles
 python3 -IBu verification/external/orientations/block.py
 python3 -IBu verification/external/orientations/signed_margin.py
 python3 -IBu verification/external/orientations/compression_angles.py
+python3 -IBu verification/external/orientations/fixed_tilt.py --test
 ```
 
 Run `lake build SquarePacking.WastedSpace.TiltScales.SimultaneousTails` to build the simultaneous counts on their own. The [simultaneous tail theorems](../SquarePacking/WastedSpace/TiltScales/SimultaneousTails.lean) are entirely in Lean. The kernel checks the construction and necessity for any fixed finite target set, the choice $D\ge2000$ for exactly one extra tile and the unique set of $m-2$ targets for $m\ge3$ orientations.
@@ -109,6 +118,64 @@ Run `lake build SquarePacking.WastedSpace.TiltScales.SimultaneousTails` to build
 [CompressionAngles](../SquarePacking/WastedSpace/CompressionAngles.lean) proves both deletion bounds for [three](../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L56) and [four](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) orientations. Lean checks the two wall slopes, placement and tile counts through the [assembled square](../SquarePacking/WastedSpace/CompressionAngles/Square.lean#L23). The [same packing](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) attains all three bounds for tiles outside short lists of inclinations. The [interval proof](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L55) compares the optimal side lengths and bounds the exceptions throughout the interval.
 
 The default runs test 33 whole staircase blocks, 960 signed margins, three normalization identities and [60 compression instances](../verification/external/orientations/README.md#strict-compression). The examples are independent of the Lean proofs.
+
+### Deficiency coefficients
+
+```sh
+lake build SquarePacking.Deficiency.Coefficients.Paths SquarePacking.Deficiency.Coefficients.Budget
+lake build SquarePacking.Deficiency.Coefficients.Middle
+lake build SquarePacking.Deficiency.Coefficients.Blocks SquarePacking.Deficiency.Coefficients.Limits
+python3 -IBu verification/external/coefficients/separated.py
+python3 -IBu verification/external/coefficients/blocks.py
+```
+
+The [verification notes](../verification/external/coefficients/README.md) distinguish the two uses of computation. The lower-bound checker exhausts the steps of a finite recurrence. The upper-bound checker samples individual signed blocks. Neither verifies the asymptotic geometry. Both main lower coefficients above eight require Appendix P, including the elementary argument that avoids the recurrence.
+
+For the [middle-angle addendum](../verification/external/coefficients/README.md#middle-angles), Lean verifies the estimate for a split, the summation over distinct endpoints, the two-strip weights and the bound from `JointWalls`. The paper supplies the geometric incidence map, phase estimates and passage to this wall inequality. The improved coefficient is conditional on that argument.
+
+The [join](../SquarePacking/Deficiency/Coefficients/Join.lean#L56) proves $D(m+n)\le D(m)+D(n)+1$ directly. The [interval of limit points](../SquarePacking/Deficiency/Coefficients/Limits.lean#L45) requires boundedness above from [Ryu](https://doi.org/10.5281/zenodo.23278927) and uses neither coefficient.
+
+### Effective deficiency
+
+```sh
+lake build SquarePacking.Deficiency.Effective.Bound
+python3 -IBu verification/external/effective/verify.py
+```
+
+The [all-grid bound](../SquarePacking/Deficiency/Effective/Bound.lean#L104) has three explicit inputs. The earlier [asymptotic lower bound](../SquarePacking/Deficiency.lean#L23) is independent of them.
+
+| Input | Status |
+| --- | --- |
+| `Eight` | [asa.jp after Poojan Vachharajani](https://github.com/jlevy/squares/issues/1399), [pinned proof](https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070). Used as a cited theorem. The external Lean computations are outside this workflow. |
+| `Checks` | The [checker](../verification/external/effective/README.md) verifies the rate bounds for $9\le d\le100$ and the triangle bound at $N=4.65$. It uses integers and rational arithmetic. |
+| `Reduction` | The [paper](../papers/two-angle-thresholds-for-square-deficiency.pdf) derives the [path inequalities](../SquarePacking/Deficiency/Effective/Levels.lean) and [normalized Fourier estimates](../SquarePacking/Deficiency/Effective/Tail.lean) for a hypothetical compression. These geometric and analytic steps remain unformalized. |
+
+The [nine-deletion theorem](../SquarePacking/Deficiency/Effective/Bound.lean#L45) uses the geometric reduction and one scalar calculation at $4030$. It is independent of `Eight`. The [one-deletion theorem](../SquarePacking/StripMeasure.lean#L71) is already in Lean.
+
+### Twelve steps
+
+```sh
+lake build SquarePacking.Deficiency.Steps.Envelope
+python3 -IBu verification/external/steps/geometry.py
+python3 -IBu verification/external/steps/verify.py
+```
+
+The [Lean theorems](../SquarePacking/Deficiency/Steps/Envelope.lean) take the corner projections and the column clearance inequalities as explicit hypotheses. [Z3 checks the inequalities](../verification/external/steps/README.md#geometric-inputs) over the reals. The bound $0\le D(k)-F(k)\le1$ uses no finite packing files. Each numerical interval bound uses just one of the [three rational packings](../verification/external/steps/README.md#finite-inputs), checked with integers in Python.
+
+### Tilted rows
+
+Run from the repository root with Python 3.10 or later and `z3-solver==4.15.4.0` for the second command.
+
+```sh
+python3 -IBu verification/external/tilted-rows/certificates.py
+python3 -IBu verification/external/tilted-rows/arithmetic.py
+python3 -IBu verification/external/tilted-rows/layouts.py --test
+python3 -IBu verification/external/tilted-rows/figures.py --check
+```
+
+The [integer checker](../verification/external/tilted-rows/certificates.py) supplies the initial strips for [induction](../SquarePacking/Finite/TiltedRows/Repeat.lean#L70), including the common slope $1/5$ from $165$. It also checks every board below $512$ for the waste bound. The [real arithmetic checker](../verification/external/tilted-rows/arithmetic.py) proves the inequalities in [WidthCheck](../SquarePacking/Finite/TiltedRows/Envelope.lean#L120). Lean proves the geometric and averaging arguments and the [final estimate](../SquarePacking/Finite/TiltedRows/Envelope.lean#L146) given these inputs.
+
+The [coordinate checker](../verification/external/tilted-rows/layouts.py) verifies the exceptional overlap at $46$ and tests representative ordinary joins. The figures are regenerated from the same coordinates and compared with the published SVGs. [Proof inputs and CSV export](../verification/external/tilted-rows/)
 
 ### Narrow rectangles
 
@@ -247,6 +314,22 @@ For the separate obstruction at sides 6–9, [finite comparisons](../verificatio
 
 At side nine Lean [proves the finite direction reduction](../SquarePacking/Finite/SixDeletions/Directions.lean) and [constructs a strict cover](../SquarePacking/Finite/SixDeletions/Nine.lean) from the line bounds and paid selector tests. The proof uses the second replay’s threshold of 997,500,000. The stronger replay is an independent check on the same data. Neither the solver nor the C++ executions are replayed by the Lean kernel.
 
+### Lower bounds for 43 and 58 squares
+
+Run from the root with Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers and the undefined-behavior sanitizer. Set `CXX=clang++` if needed.
+
+```sh
+set -o pipefail
+dir=verification/external/six-deletions/shortened
+python3 -IBu "$dir/verify.py" --sanitize
+lake build SquarePacking.Finite.SixDeletions.Shortened
+lake env lean --run "$dir/Export.lean" | python3 -IBu "$dir/verify.py" --check-layout
+```
+
+The [driver](../verification/external/six-deletions/shortened/verify.py) reverses all 57 edits, checks the original digests and computes the new costs. Both C++ implementations then cover the full placement domain. The budget margins are 37 for 43 squares and 48 for 58. The last command compares both meshes, 16,182 horizontal line entries and 38,384 selector images with the Lean decoder. The geometric replays are separate from the side-nine and uniform checks.
+
+[Board.Checked](../SquarePacking/Finite/SixDeletions/Shortened.lean#L42) states the required per-tile estimates. Lean [perturbs a hypothetical smaller packing](../SquarePacking/Finite/SevenDeletions/Tilt.lean#L79) so all closed tiles are disjoint and have positive reduced tilt. It [sums the charges](../SquarePacking/Finite/SixDeletions/Shortened.lean#L54) to deduce the two weak lower bounds. [Weight derivation and source credits](../verification/external/six-deletions/shortened/)
+
 ### Seven deletions
 
 The [finite results](../results/square-packing.md#seven-deletions-from-a-square-grid) cover $k^2-7$ tiles for $7\le k\le14$. Each count has its own field. Run the checks from the repository root with GCC, OpenMP and Python 3.
@@ -295,7 +378,7 @@ python3 -IBu verification/external/sixteen/local/run.py
 bash verification/external/sixteen/verify.sh new
 ```
 
-For **19 cubes** only the orientation subdivision is needed. For **17 cubes** use all five subdivisions, the oblique coefficients and the four groups of geometric searches. Its Lean theorem takes four geometric inputs in addition to six certificate hypotheses. For **22 cubes** the Lean proof suffices. [17-cube theorem](../SquarePacking/CubePacking/Seventeen.lean#L51) · [Certificate hypotheses](../SquarePacking/CubePacking/Seventeen.lean#L24)
+For **19 cubes** only the orientation subdivision is needed. For **17 cubes** use all five subdivisions, the oblique coefficients and the four groups of geometric searches. Its Lean theorem takes four geometric inputs in addition to six certificate hypotheses. For **22 cubes** the Lean proof suffices. [17-cube theorem](../SquarePacking/CubePacking/Seventeen.lean#L52) · [Certificate hypotheses](../SquarePacking/CubePacking/Seventeen.lean#L25)
 
 ```sh
 # 19 cubes
@@ -406,4 +489,4 @@ The [generator guide](../verification/generators/README.md) lists scripts that p
 
 Run `python3 -IB verification/markdown_math.py` to repeat the [formatting check](../verification/markdown_math.py) from CI. It skips vendored files and upstream copies.
 
-Use `$...$` for simple expressions and [GitHub’s protected syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) for punctuation that Markdown can consume, as in ``$`1\,000`$``. Use `\mathrm{dist}` for upright names and `\lvert`, `\rvert` for absolute values in tables. Put display equations in fenced `math` blocks without dollar signs.
+Use `$...$` for simple expressions and [GitHub’s protected syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) for punctuation that Markdown can consume, as in ``$`1\,000`$``. Use `\mathrm{dist}` for upright names and `\lvert`, `\rvert` for absolute values in tables. Put display equations in fenced `math` blocks without dollar signs. Use `\lbrace` and `\rbrace` for visible braces, and `\quad` for a wide space. Keep long formulas in separate blocks when they can stand alone. The checker catches fragile escapes and mismatched environments. It does not render the page.

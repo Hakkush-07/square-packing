@@ -15,7 +15,7 @@ All decimals are exact. Write $(x,y,z)$ for the tile centre. The [role definitio
 * **Face.** After possibly exchanging $x,y$, the only face centre is $F_x=(.5,0,0)$. The tile must meet at least one [segment](../../../SquarePacking/CubePacking/Seventeen/EdgeSegments.lean#L21) of the form $(.5,t,\pm.5)$ with $|t|\le.175$ or $(.6,t,\pm.5)$ with $|t|\le.186$. Reversing the edge exchanges its ends and preserves this union.
 * **Corner.** Reflect $z$ to choose $W_z^+$ in the tile. Require $|z|\le.5$ and both rectangles obtained by extending the edge segment $(.5,.5,t)$, $|t|\le.2$, outwards by $.1$ along each transverse axis separately. The six vertices include both required fifths. Either $x,y\ge.4$, or disjointness from the opposite patch must force **all four** points $(.5+r,.5,.5),(.5,.5+r,.5)$ for $r=.02,.08$. The square $[.5,.775]^2\times\lbrace -.5\rbrace$ is part of that patch.
 
-The [case split in Lean](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L141) already handles complete triples, multiple face centres and no shifted mark. The hypothesis allows arbitrarily many additional shifted marks. The smaller [one-light-mark result](../../../SquarePacking/CubePacking/Seventeen/EdgeSegments.lean#L68) alone cannot supply these rectangles.
+The [case split in Lean](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L135) already handles complete triples, multiple face centres and no shifted mark. The hypothesis allows arbitrarily many additional shifted marks. The smaller [one-light-mark result](../../../SquarePacking/CubePacking/Seventeen/EdgeSegments.lean#L68) alone cannot supply these rectangles.
 
 ## Locating the edge
 

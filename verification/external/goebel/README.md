@@ -67,6 +67,12 @@ The 22 rectangle keys starting with **n** and the four-block construction give t
 
 The other displayed catalogue numbers are comparison inputs. At 861 tiles the checker verifies that the [SquareMath bound](https://squaremath.org/cases/861.html) is smaller than the certified side, which in turn is smaller than the Göbel staircase side.
 
+## One extra square
+
+The entry `o39` in [witnesses.json](witnesses.json) gives [one more tile than a square grid](../../../results/orientations.md#one-extra-tile-below-the-half-unit-threshold). The checker verifies the 49 rectangles by exact rational arithmetic, including containment and separation of all 1,176 pairs. It requires exactly $42^2+1=1765$ tiles, the upright direction and one other orientation modulo a quarter turn, and side $1327757/31250=42.488224<42.5$. The `--tiles` option also expands every rectangle into unit squares.
+
+[Lean](../../../SquarePacking/Finite/Goebel/Upper.lean#L178) takes this packing as input and [adds upright layers](../../../SquarePacking/Finite/Goebel/Composition.lean#L111) to obtain the bound at every grid size $k\ge42$.
+
 ## Coverage
 
 At integer part $m$, a target of excess $d=N-m^2$ and fractional part $b/\sqrt2-q$ is beaten by a certificate at $k+y$ of excess $e$ when

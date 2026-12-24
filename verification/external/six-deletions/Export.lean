@@ -85,20 +85,6 @@ private def emitGrid (P J : ℕ) (A : Layout.Grid) : IO Unit := do
   for p in [:P] do
     IO.println (String.intercalate " " ((List.range J).map fun j => toString (A p j)))
 
-/-- Number the 24 signed rays counterclockwise, starting at (20,-20).
-Reflections reverse this order. This decoder uses indices, independently
-of the Python expansion by lookup of signed normal vectors. -/
-private def image (seed : Replay.Tag) (swap x y : Bool) : Replay.Tag :=
-  { seed with sample := fun i =>
-    let z := (#[-20, -7, -2, 0, 2, 7] : Array ℤ)[i.val % 6]!
-    let (p, q) := if i.val < 6 then (20, z) else (-z, 20)
-    let shift := ((if x then p else 0) + (if y then q else 0)) * 450000000
-    let j := if x then (42 - i.val) % 24 else i.val
-    let j := if y then (30 - j) % 24 else j
-    let j := if swap then (36 - j) % 24 else j
-    let v := seed.sample ⟨j % 12, Nat.mod_lt _ (by decide)⟩
-    (if j < 12 then v else -v) + shift }
-
 private def checkNine (emit : Bool := false) : IO Unit := do
   let lines ← IO.FS.lines (base / "nine" / "lines.txt")
   unless lines.size == 181 do throw (IO.userError "wrong side-nine line count")
@@ -118,11 +104,11 @@ private def checkNine (emit : Bool := false) : IO Unit := do
     let some values := knots.mapM String.toInt? | throw (IO.userError "invalid selector knots")
     unless values.length == 12 do throw (IO.userError "wrong selector width")
     if emit then
-      let seed : Replay.Tag := ⟨weight, fun i => values[i.val]!⟩
+      let seed : Replay.Tag := { weight, sample := fun i => values[i.val]! }
       for swap in [false, true] do
         for x in [false, true] do
           for y in [false, true] do
-            let tag := image seed swap x y
+            let tag := seed.image (9 * scale) swap x y
             let entries := List.ofFn fun i => toString (tag.sample i)
             IO.println (String.intercalate " " (toString tag.weight :: entries))
     seeds := seeds + weight

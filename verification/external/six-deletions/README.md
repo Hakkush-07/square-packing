@@ -25,6 +25,10 @@ The first command after setting `dir` runs the complete external calculation. Re
 
 For the uniform result alone run `python3 -IBu "$dir/rules.py"` and `python3 -B "$dir/verify.py" --jobs 4`. The `--quick` option skips tilted placements. The `--inputs` and `--check-layout` modes need only the Python standard library and check data alone.
 
+## Shortened boards
+
+The separate [43- and 58-square certificates](shortened/README.md) give $s(43)\ge6.944$ and $s(58)\ge7.9804$. They reuse the side-nine selector argument with different projection scales and board sizes. Run [both replays and the Lean comparison](../../../docs/verification.md#lower-bounds-for-43-and-58-squares) separately from `all.py` above.
+
 ## Side nine
 
 The [line masses](nine/lines.txt) and [directional selectors](nine/selectors.txt) prove **$s(75)=9$**. To check just this board, run the following commands from the repository root.
@@ -114,6 +118,8 @@ The export also expands all 6,513 selector seeds by numbering 24 signed rays. Py
 At sides 6–9, [obstruction.py](obstruction.py) freezes the corner through depths $2.8,3.0,3.9,4.0$ respectively. It checks every rotated arm and each central probe at gaps $0$ and $1/1000$. For every normal grid coordinate it checks inclusion at both endpoints or strict exclusion on the same side for positive gaps. [ProbeLimits](../../../SquarePacking/Finite/SixDeletions/ProbeLimits.lean) proves containment and separation between these endpoints and takes one-sided limits of the clipped lengths. The resulting `ProbeRow.Test` gives the [extension costs](../../../SquarePacking/Finite/SixDeletions/Obstruction.lean) of at least $30.152017938$, $43.892902048$, $58.019461764$ and $75.070849948$. These rule out the specified corner data. The packing questions at sides 6–8 remain open in this argument.
 
 ## Sources and licenses
+
+The [shortened boards](shortened/README.md#sources-and-licenses) use Joost de Winter’s December 19 checkers, line arrays and original selectors. Their source notices accompany the two replays.
 
 - [Poojan Vachharajani’s side-14 proof](https://github.com/pj-mathematician/square-packing-proofs/tree/3a9d064145b0b6581220d46845547bed0fd43ee0/s190), [Zenodo](https://doi.org/10.5281/zenodo.25241146) and [issue 1261](https://github.com/jlevy/squares/issues/1261) supply the original line data and the periodic extension idea. The unchanged `FundedData.lean` is read as data under the [Apache 2.0 license](upstream/analytical/eighteen/Apache-2.0.txt).
 - [Joost de Winter’s issue 1290](https://github.com/jlevy/squares/issues/1290) and [revision 9547af04](https://github.com/JoostdeWinter/square-packing/tree/9547af042c557afe7f5e7bd24967bef62097a892/lower_bounds_dec16) supply the finite certificates, [interpolation argument](upstream/analytical/eighteen/proof.md), refitted corner and checker. See the [MIT notice](upstream/LICENSE-de-Winter.txt) and [original source notes](https://github.com/JoostdeWinter/square-packing/blob/9547af042c557afe7f5e7bd24967bef62097a892/lower_bounds_dec16/SOURCES.md).

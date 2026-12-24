@@ -17,7 +17,8 @@ at least twenty of them in sections containing full unit squares. We
 combine weighted section areas with a second set of weights that count
 inscribed squares. A convexity argument reduces the area estimate on each
 parameter box to eight corner evaluations. Two exact-arithmetic programs
-check the resulting one-cube inequality.
+check the resulting one-cube inequality. Together with de Winter's
+planar result $s(20)=5$, this proves $s_3(n)=5$ for $114\le n\le125$.
 \end{abstract}
 
 Write $s_d(n)$ for the infimum of side lengths admitting $n$ unit
@@ -40,10 +41,10 @@ Cap on $m$ & Bound on $n$ & First excluded & Consequence \\ \midrule
 24 & 116.960 & 117 & $s_3(117)=5$ by planar area \\ \bottomrule
 \end{tabular}
 \end{center}
-Daniel's verified $s(21)=5$ gives $s_3(n)=5$ for $115\le n\le125$
-and $s_3(114)>4.98595$. De Winter's proposed $s(20)=5$ would extend the
-exact interval to 114 and give $s_3(113)>4.97607$. The cubic grid gives
-the upper bounds throughout~\cite{daniel,dewinter}.
+By de Winter's $s(20)=5$~\cite{dewinter}, the first row rules out 114
+cubes below side five. The cubic grid gives the matching upper bound
+for all $114\le n\le125$. Independently, Daniel's $s(21)=5$~\cite{daniel}
+suffices for the range starting at 115.
 
 \begin{figure}[ht]
 \centering
@@ -104,21 +105,19 @@ each positive-weight count by $m$. The plane realizing $m$ supplies all
 its squares at once.
 \end{proof}
 
-If at least 25 squares fit, their area forces $L\ge5$.
-Together with the grid and monotonicity this gives $s_3(n)=5$ for
-$117\le n\le125$ directly. At sides below five Daniel's result caps
-$m$ at 20, and de Winter's proposed result would cap it at 19. Keeping
-$L^2$ in~\eqref{eq:count} gives respectively
+For $L<5$, de Winter's result gives $m\le19$, so
 \[
- s_3(114)\ge\sqrt{\frac{114-20(0.596)}{4.10624}}>4.98595,
- \qquad
+ n<4.10624\cdot25+0.596\cdot19=113.980.
+\]
+Thus the largest number $c_3^*(5)$ of deletions from the 125-cube grid
+preserving side five is at least eleven. For 113 cubes, keeping $L^2$
+in~\eqref{eq:count} gives
+\[
  s_3(113)\ge\sqrt{\frac{113-19(0.596)}{4.10624}}>4.97607 .
 \]
-The latter inequality is conditional on $s(20)=5$. For the largest
-number $c_3^*(5)$ of deletions from the 125-cube grid preserving
-side five, the two planar inputs give $c_3^*(5)\ge10$ and,
-conditionally, $c_3^*(5)\ge11$. The earlier weighted-area certificate
-already gives side five from 118 cubes~\cite{planes}.
+Planar area alone gives $m\le24$, enough to establish side five from
+117 cubes. The earlier weighted-area certificate gives side five from
+118 cubes~\cite{planes}.
 
 \section{When does a section contain a square?}
 \noindent In intrinsic coordinates \(p\in[0,1]^3\), a point of the unit cube has height
@@ -296,11 +295,11 @@ fixing an integration interval, and the eight-corner test.
 The external real-arithmetic checks and the two integer replays supply
 the phase and box inequalities. From these inputs Lean derives
 \texttt{OneCubeBound} and Theorem~\ref{thm:common}, using one regular
-offset for all the sampled planes. The bounds using $s(21)=5$ and the
-conditional extension using $s(20)=5$ have separate hypotheses.
+offset for all the sampled planes. Lean takes the planar results
+$s(20)=5$ and $s(21)=5$ as separate hypotheses in the respective corollaries.
 A Lean export reproduces every row of the table, including the midpoint
 row. The script \texttt{arithmetic.py} checks the real inequalities
-with Z3. The planar equalities have separate verification records.
+with Z3.
 
 \paragraph{Acknowledgments.}
 The weighted planes and the two inscribed-square directions come from
@@ -315,8 +314,8 @@ OpenAI assistance during a research discussion with the author.
 \href{\oldrepo/papers/from-square-packing-to-cube-packing.tex}{Manuscript at revision f87a048}.
 \bibitem{daniel} E. Daniel, following Burns and Massaccesi, $s(21)=5$.
 \href{https://squaremath.org/cases/21.html}{The Squares Project, case 21, T-052}.
-\bibitem{dewinter} J. de Winter, proposed computer-assisted proof of $s(20)=5$.
-\href{https://github.com/jlevy/squares/issues/1227}{Submission and review} and the
-\href{https://squaremath.org/cases/20.html}{case 20 register}, accessed 13 December 2026.
+\bibitem{dewinter} J. de Winter, computer-assisted proof of $s(20)=5$.
+\href{https://squaremath.org/cases/20.html}{The Squares Project, case 20, T-397}.
+\href{https://github.com/jlevy/squares/issues/1227}{Submission and review}.
 \end{thebibliography}
 \end{document}

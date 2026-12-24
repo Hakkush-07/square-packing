@@ -88,7 +88,7 @@ Reflect rows to make column $j$ nonnegative. When two opposite-sign entries in a
 ## Two cubes through dimension seven
 
 ```math
-s_7(2)=2,\qquad s_d(n)=2\quad (1\le d\le7,\ 2\le n\le 2^d).
+s_7(2)=2,\qquad s_d(n)=2\quad (1\le d\le7,\;2\le n\le 2^d).
 ```
 
 **Computer-assisted.** Even two independently rotated unit hypercubes need the full side of a grid of 128 in dimension seven. The argument extends [H. Hosono’s method through dimension six](https://github.com/wand125/square-packing/tree/7c3e68ec3fa770afd5f46cc501802ea65af34321/problems/cubes-n-dim/spectral). It checks the whole range together, independently of the earlier computations.
@@ -99,7 +99,7 @@ Use the [same column criterion](../SquarePacking/HypercubePacking/CenterCriterio
 
 Lean proves the [induction](../SquarePacking/HypercubePacking/Seven/Induction.lean), the [two column bounds](../SquarePacking/HypercubePacking/Seven/Columns.lean) and the [interpolation from vertices](../SquarePacking/HypercubePacking/Seven/Simplex/Interpolation.lean). The [C++ programs](../verification/external/dimension-seven/README.md) check an [interval cover](../SquarePacking/HypercubePacking/Seven/AllocationCover.lean) and a [simplex cover](../SquarePacking/HypercubePacking/Seven/SimplexCover.lean). Those covers are explicit hypotheses in Lean. The dimension-free ball theorem uses neither computation. [Arithmetic and rounding](../verification/external/dimension-seven/arithmetic.md)
 
-**Unreviewed draft.** The written argument also proposes a spectral inequality for any $d\ge2$. Write $U=[x\ Y]$ with $x\ge0$, set $p_i=x_i^2$, and let $R$ be the sum of the smallest $\binom{d}{2}-(d-1)$ products $p_i p_j$ with $i<j$. The proposed bound is
+**Unreviewed draft.** The written argument also proposes a spectral inequality for any $d\ge2$. Write $U=[x\quad Y]$ with $x\ge0$, set $p_i=x_i^2$, and let $R$ be the sum of the smallest $\binom{d}{2}-(d-1)$ products $p_i p_j$ with $i<j$. The proposed bound is
 
 ```math
 \sum_{i,j}x_i|Y_{ij}|\ge
@@ -145,7 +145,7 @@ The [two-scale construction in dimension three](cubic-asymptotics.md#compression
 
 ```math
 W_d(k-\delta)\lesssim_d
-\max\{k^{d-19/11},\,k^{d-3/2}\delta^{5/16}\},\qquad
+\max\lbrace k^{d-19/11},\,k^{d-3/2}\delta^{5/16}\rbrace,\qquad
 D_d(k)=O_d(k^{d-19/11}).
 ```
 

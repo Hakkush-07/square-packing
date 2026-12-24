@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\captionsetup{hypcap=false}
+\paperdetails{Tilted rows above a square grid}{Explicit packings below a side offset of three fifths}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\hs}{h_{\star}}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
+\definecolor{reverse}{HTML}{7454AE}
+% A 14-square tilted row with upright columns at both ends.
+\newcommand{\stripdraw}[5]{%
+  \foreach \t in {1,...,13}{
+    \pgfmathtruncatemacro{\low}{floor((#3-\t)/3)}
+    \pgfmathtruncatemacro{\high}{floor((#4-\t)/3)}
+    \ifnum\low>0
+      \foreach \a in {1,...,\low}{
+        \filldraw[fill=gaporange!55,draw=gaporange] (\w-\t,\a-1) rectangle ++(1,1);}
+    \fi
+    \ifnum\high>0
+      \foreach \a in {1,...,\high}{
+        \filldraw[fill=gaporange!55,draw=gaporange] (\t-1,#1+\offset-\a) rectangle ++(1,1);}
+    \fi}
+  \foreach \r in {1,...,#2}{
+    \begin{scope}[shift={({1/sqrt(10)},{#3/3-14/sqrt(10)+(\r-1)*sqrt(10)/3})},rotate=18.434949]
+      \filldraw[fill=#5!28,draw=#5] (0,0) rectangle (14,1);
+      \foreach \a in {1,...,13}{\draw[#5] (\a,0) -- ++(0,1);}
+    \end{scope}}}
+\newcommand{\upright}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[softblue] (0,0) rectangle (#3,#4);
+    \draw[ink!48,step=1] (0,0) grid (#3,#4);
+  \end{scope}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two strips of tilted unit squares surround an upright grid. A quarter turn
+lets both strips use the same inclination. We give small starting sizes
+for linear gains in the number of squares, then average the upright
+columns at the ends to bound the wasted area with two orientations.
+\end{abstract}
+
+Let \(s_j(n)\) be the least side of a square containing \(n\) unit squares with
+disjoint interiors in at most \(j\) orientations modulo a quarter turn. For
+positive integers \(k\), put
+\[
+ G_j(k)=\max\{r\in\mathbb Z_{\ge0}:s_j(k^2+r)<k+3/5\}.
+\]
+\begin{theorem}\label{thm:families}
+With \(h_3=43/\sqrt{10}-13<0.598\) and
+\(\hs=(121\sqrt{26}-614)/5<0.597\), we have
+\begin{align*}
+ s_3(46^2+11)&\le 46+h_3,\\
+ s_2(k^2+\lfloor k/4\rfloor)&\le k+h_3 &&(k\ge47),\\
+ s_2(k^2+\lfloor k/2\rfloor)&\le k+\hs &&(k\ge165).
+\end{align*}
+The two families use a fixed slope of \(1/3\) and \(1/5\), respectively,
+together with the upright orientation.
+\end{theorem}
+
+\begin{center}
+\pgfmathsetmacro{\w}{43/sqrt(10)}
+\pgfmathsetmacro{\offset}{\w-13}
+\begin{tikzpicture}[scale=.146,line width=.18pt]
+  \begin{scope}[cm={-1,0,0,-1,(\w,34+\offset)}]
+    \stripdraw{34}{27}{16}{16}{flowgreen}
+  \end{scope}
+  \begin{scope}[cm={0,1,1,0,(13,33)}]
+    \stripdraw{33}{27}{15}{14}{reverse}
+  \end{scope}
+  \upright{0}{34+\offset}{13}{12}
+  \upright{\w}{0}{33}{33}
+  \draw[ink,line width=.45pt] (0,0) rectangle (46+\offset,46+\offset);
+  \node[below=4pt,font=\small] at (23.3,0) {\(k=46\quad\cdot\quad 2\,127\) squares};
+\end{tikzpicture}\hspace{5mm}%
+\begin{tikzpicture}[scale=.146,line width=.18pt]
+  \stripdraw{34}{27}{16}{16}{flowgreen}
+  \begin{scope}[cm={0,-1,1,0,(14,47+\offset)}]
+    \stripdraw{33}{27}{15}{14}{flowgreen}
+  \end{scope}
+  \upright{0}{34+\offset}{14}{13}
+  \upright{\w}{0}{34}{34}
+  \draw[ink,line width=.45pt] (0,0) rectangle (47+\offset,47+\offset);
+  \node[below=4pt,font=\small] at (23.8,0) {\(k=47\quad\cdot\quad 2\,220\) squares};
+\end{tikzpicture}
+\captionof{figure}{The same two strips in different joins. At left the two tilts have
+opposite signs. At right they agree modulo a quarter turn. Orange marks
+upright columns at the ends of the strips.}
+\end{center}
+
+\newpage
+\section{One strip and a quarter turn}
+A strip of nominal dimensions \(b\times q\) may use an extra \(h\) in
+each direction, where \(0<h<1\). We call the number of squares in excess
+of \(bq\) its \emph{gain}. Choose an integer \(N\ge2\), set \(b=N-1\)
+and take \(c=\cos\theta,\ \sigma=\sin\theta\), where \(0<\theta<\pi/2\).
+A row of \(N\) squares spans width \(w=Nc+\sigma\) and height
+\(H=N\sigma+c\). Assume \(Nc\ge b\) and \(w\le b+h\).
+
+\begin{lemma}\label{lem:strip}
+For lifts \(u,v\ge0\) and an integer \(R\ge1\) satisfying
+\begin{equation}\label{eq:height}
+ u+v+H+(R-1)/c\le q+h,
+\end{equation}
+the strip admits the gain
+\begin{equation}\label{eq:gain}
+ e=NR+F(u)+F(v)-bq,\qquad
+ F(u)=\sum_{t=1}^{b}\fl{u+(Nc-t)\sigma/c}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(0\le r<R\), start a row at \((\sigma,u+r/c)\) with edge vectors
+\(N(c,\sigma)\) and \((-\sigma,c)\). Divide it into unit squares.
+Each row projects to an interval of length one along \((-\sigma,c)\),
+and successive projections differ by exactly one. The rows lie in
+\([0,w]\times[0,q+h]\) by \eqref{eq:height}.
+
+The first row lies above the line \(y=u+(x-\sigma)\sigma/c\). On
+\([w-t,w-t+1]\) this line is lowest at the left endpoint. Stack upright
+squares up to the floor of that height. The count is nonnegative since
+\(Nc\ge b\). Use the same rule with lift \(v\) and a half turn about
+the center of the rectangle of width \(w\) and height \(q+h\).
+By \eqref{eq:height} the resulting columns lie above the last row's
+upper supporting line. The two lines also separate the two ends.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.33,line width=.27pt]
+  \pgfmathsetmacro{\w}{43/sqrt(10)}
+  \pgfmathsetmacro{\offset}{\w-13}
+  \begin{scope}[cm={0,-1,1,0,(0,\w)}]
+    \stripdraw{34}{27}{16}{16}{flowgreen}
+  \end{scope}
+  \draw[ink,line width=.45pt] (0,0) rectangle (34+\offset,\w);
+\end{tikzpicture}
+\captionof{figure}{The longer strip of Figure 1 after a quarter turn.
+Its \(27\) rows of \(14\) squares and two ends of \(35\) give \(448=13\cdot34+6\).}
+\end{center}
+
+\paragraph{Joining the strips.}
+Use nominal widths \(b_1,b_2\) and lengths \(k-b_2,k-b_1-1\).
+Pad to a common offset \(h\), appending \(b_i\) upright squares per
+extra unit of length. Leave the first strip at the origin and turn the
+second by \((X,Y)\mapsto(b_1+1+Y,k+h-X)\). The strips have horizontal
+gap at least \(1-h\). Fit upright grids of sizes
+\((b_1+1)\times b_2\) and \((k-b_1)\times(k-b_2)\) at
+\((0,k-b_2+h)\) and \((b_1+h,0)\). The four nominal areas sum to \(k^2\),
+so the gains add. A quarter turn preserves each square's orientation.
+
+\newpage
+\section{Two families by hand}
+For a positive integer \(m=\cot\theta\) put \(D=\sqrt{m^2+1}\). We have
+\(c=m/D,\ \sigma=1/D,\ w=(mN+1)/D\). For integers \(i,j\ge N\) take
+lifts \(u_i=i/m-N/D\) and \(u_j\). The height test and end counts become
+\begin{equation}\label{eq:integer}
+ i+j+RD\le m(q+h)+w,\qquad F_i=F(u_i)=\sum_{t=1}^b\fl{(i-t)/m}.
+\end{equation}
+Here are the strips for Theorem~\ref{thm:families}, with gain \(e\) from
+\eqref{eq:gain}.
+\begin{center}
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+\multicolumn{5}{c}{\(m=3,\ N=14,\ h=h_3\)}&
+\multicolumn{5}{c}{\(m=5,\ N=31,\ h=\hs\)}\\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+ \(q\)&\(R\)&\(i\)&\(j\)&\(e\)&\(q\)&\(R\)&\(i\)&\(j\)&\(e\)\\
+\midrule
+33&27&15&14&5 &134&125&31&35&41\\
+34&27&16&16&6 &135&126&31&35&42\\
+39&33&14&14&7 &136&127&31&35&43\\
+46&39&14&16&9 &144&135&31&34&45\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A quarter of the side.}
+Here \(w=13+h_3\) and \((F_{14},F_{15},F_{16})=(26,30,35)\).
+The four height tests reduce to
+\(10R-172\le[3(q-13)-i-j]\sqrt{10}\).
+At \(k=47\) join lengths \(34,33\) for gain eleven. For the four
+successive blocks of four integers starting at \(48,52,56,60\), pad
+\[
+ (34,34),\quad(39,34),\quad(39,39),\quad(46,46)
+\]
+to lengths \(k-13,k-14\). Their gains are \(12,13,14,18\).
+When \(k\) grows by \(16\), insert \(15\) more rows per strip before
+padding. They need \(5\sqrt{10}<16\) units and add
+\(2(15\cdot14-16\cdot13)=4\) to the gain.
+
+\paragraph{The corner at 46.}
+Use strips \(A,B\) of lengths \(34,33\) with local coordinates mapped to
+\[
+ A:(X,Y)\mapsto(w-X,34+h_3-Y),\quad
+ B:(X,Y)\mapsto(13+Y,33+X).
+\]
+Add upright grids of sizes \(13\times12,33\times33\) at \((0,34+h_3)\)
+and \((w,0)\). In the overlap we have \(X_A+Y_B=h_3\) and
+\(Y_A+X_B=1+h_3\). The lower columns require \(X_A\ge h_3\) or
+\(X_B\ge1+h_3\), respectively, since the last column of \(B\) is empty.
+The upper ends have height at most five. Only tilted interiors could
+meet. But \(Y_B\ge u_{15}>0.57\) gives \(X_A<0.03\). Projection onto
+\((3,1)\) gives \(Y_A\ge u_{16}+3(\sigma-X_A)>0.90+3(0.31-0.03)>1+h_3\).
+Thus \(448+434+156+1089=2127\) squares fit.
+
+\paragraph{Half the side.}
+Now \(w=6\sqrt{26}<30+\hs\) and \(F_j=81+6(j-31)\) for \(31\le j\le35\).
+Using the extra height gives \(31+j+(R-6)\sqrt{26}\le5(q+\hs)\),
+tight at \(q=136\). For \(k=165,166,167\text{--}173,174\) pad
+\((135,134),(136,135),(136,136),(144,136)\), respectively, for gains
+\(83,85,86,88\). Increase each length by ten. If \(j>31\), add ten rows
+and decrease \(j\) by one. Otherwise add nine rows and reset \(j\) to
+\(35\). The left side increases by \(10\sqrt{26}-1\) or \(9\sqrt{26}+4\),
+both below \(50\). Each strip gains four or three, so together they
+gain at least six where five suffice. This proves Theorem~\ref{thm:families}.
+
+\newpage
+\section{Other coefficients from one finite period}
+\begin{theorem}\label{thm:table}
+Each line below gives \(G_3(k)\ge\lfloor\alpha k\rfloor\) for every
+\(k\ge K\). For \(k\ge L\) the same gain uses only the upright orientation
+and slope \(1/m\). The last two lines give side at most \(k+89/\sqrt{17}-21
+< k+0.586\).
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rrrrrr}
+\toprule
+\(\alpha\)& Start \(K\) & Cotangents before \(L\)& Fixed from \(L\)& \(m\)& Period \(T\)\\
+\midrule
+\(1/4\)&47&3&48&3&16\\
+\(3/10\)&65&---&65&3&17\\
+\(1/3\)&76&3, 4&77&3&17\\
+\(2/5\)&98&3, 4&104&3&18\\
+\(1/2\)&165&4, 5&173&5&42\\
+\(3/5\)&255&---&255&5&45\\
+\(2/3\)&356&5, 6, 7&368&7&81\\
+\(3/4\)&565&---&565&7&87\\
+\(4/5\)&806&---&806&8&114\\
+\(9/10\)&1887&10, 11, 12&1908&10&184\\
+\(1\)&6095&15, 16, 17&6187&15&422\\
+\midrule
+\(1/4\)&68&---&68&4&26\\
+\(1/2\)&175&---&175&4&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(m=3,\ldots,17\) use the respective row sizes
+\[
+ N_m=14,22,31,42,54,68,84,101,120,140,162,186,211,238,266.
+\]
+Each strip here has offset \(h_m=w-b\) between \(\sigma\) and \(3/5\),
+strictly below \(3/5\). Pad a pair to the larger offset. In particular
+\(h_5=6\sqrt{26}-30<0.595\). The extra height in Theorem~\ref{thm:families}
+lets us use slope \(1/5\) eight steps earlier. The starts are sufficient
+and need not be minimal.
+
+\begin{proof}
+For a strip of length \(q\), let \(M=m^2+1\), \(N=N_m\), \(b=N-1\).
+Try \(N\le i\le j<N+m\), using the greatest \(R\) in \eqref{eq:integer},
+\[
+ R=\fl{\frac{\lfloor[m(q-b)-i-j]\sqrt M\rfloor+(m+1)(mN+1)}{M}}.
+\]
+Keep the best gain with \(R\ge1\), also allowing zero for a grid and
+the padded gain from \(q-1\). Start at zero for \(q=0\). For
+\(K\le k<L\) try ordered pairs of the indicated cotangents with
+nonnegative lengths. Each pair uses at most two tilts and the upright
+orientation. For \(L\le k<L+T\) take the fixed \(m\) for both strips.
+The \href{\repo/blob/main/verification/external/tilted-rows/certificates.py}{integer check}
+verifies a total gain at least \(\lfloor\alpha k\rfloor\) in each case,
+with tilted rows in both strips throughout the fixed period.
+
+In every line \((T-1)^2(m^2+1)\le m^2T^2\) and
+\(2(T-N_m)\ge\alpha T\). Thus \(T-1\) new rows fit in each strip when
+\(k\) grows by \(T\). Together they add \(2(T-N_m)\) to the gain, an
+integer at least \(\lceil\alpha T\rceil\). Induction covers every
+subsequent board.
+\end{proof}
+
+\newpage
+\section{Averaging the ends}
+There is another way to choose the lifts. If one unit of vertical
+space remains after placing the tilted rows, we can slide them as a
+block. The average of the two end counts then has no floors.
+
+\begin{theorem}\label{thm:average}
+For \(8\le N\le k/2\) integral, take \(h=3/5,\ d=1-h\). Choose
+\(0<\sigma<0.45\) with \(c=\sqrt{1-\sigma^2}\) and \(Nc+\sigma=N-d\).
+Set \(p=h-\sigma,\ H=N\sigma+c\). Then
+\begin{equation}\label{eq:mean}
+ G_2(k)\ge 2kp-C,\qquad
+ C=(2N-1+2d+2H)p+2(N-1)d(1+\sigma/c).
+\end{equation}
+\end{theorem}
+\begin{proof}
+At \(\sigma=0\) the width exceeds \(N-d\), and at \(0.45\) it falls
+below it even for \(N=8\). The positive solution is
+\[
+ \sigma=\frac{N-d+N\sqrt{2dN+1-d^2}}{N^2+1}.
+\]
+The following count also works for nearby \(h\) with the corresponding
+\(d,\sigma,c\). For \(b=N-1\), use the same slope in strips of lengths
+\(q=k-b,k-b-1\). In either case \(L=q+h>H+1\) since \(q\ge N\).
+Choose
+\[
+ R=1+\fl{c(L-H-1)},\qquad Y=L-H-(R-1)/c\ge1.
+\]
+Let \(u\) be uniform on \([0,1]\) and put \(v=Y-u\). Both lifts are
+nonnegative and \eqref{eq:height} holds with equality. For any real
+\(a\), integrating the floor over a unit interval gives
+\[
+ \mathbb E\lfloor a+u\rfloor=a,\qquad
+ \mathbb E\lfloor a+v\rfloor=a+Y-1.
+\]
+Sum \eqref{eq:gain} over the columns, using
+\(\sum_{t=1}^{b}t=bN/2\) and \(N(1-c)=d+\sigma\). This gives
+\begin{align*}
+ \mathbb E e
+ &=NR+b(Y-1+2N\sigma-N\sigma/c)-bq\\
+ &=(p/c)R-bd(1+\sigma/c)\\
+ &>(q-d-H)p-bd(1+\sigma/c).
+\end{align*}
+Each strip has a lift attaining at least this mean. One can find it by
+trying the breakpoints of the floors and one point between each
+consecutive pair. Adding the two lower estimates gives \(2kp-C\).
+
+To obtain a strict side bound, let \(h\) approach \(3/5\) from below.
+The explicit root above varies continuously, and \(0<\sigma<h\)
+and \(L>H+1\) persist. Choose the rows and lifts afresh for each \(h\).
+The gain \(G_2(k)\) dominates the estimates at all these smaller sides,
+so it dominates their limit.
+\end{proof}
+
+\paragraph{Two choices without a search.}
+With \(N=23\) we get \(0.23299<\sigma<0.233\), \(c>0.972\),
+\(H<6.36\) and \(C<43.3\). Thus \(G_2(k)>0.734k-43.3>k/2-1\)
+for \(k\ge181\). Similarly \(N=220\) gives \(2kp-C>k-1\) for
+\(k\ge6250\). Integrality gives gains at least \(\lfloor k/2\rfloor\)
+and \(k\), respectively. Theorem~\ref{thm:table} gives earlier starts.
+
+\newpage
+\section{A closed bound and the wasted area}
+Write \(W_2(t)\) for the area left uncovered by a maximum packing in
+side \(t\) using at most two orientations. The tilt may depend on \(k\).
+\begin{theorem}
+For every positive integer \(k\), with \(x=\sqrt[3]{5k}\),
+\[
+ G_2(k)>\tfrac65 k-\tfrac65 x^2-2x+\tfrac52,\qquad
+ W_2(k+3/5)<4k^{2/3}.
+\]
+\end{theorem}
+\begin{proof}
+The leading terms of the loss \(2k\sigma+C\) in \eqref{eq:mean}
+are \(4k/\sqrt{5N}+2N\), minimized at \(N=x^2/5\).
+For \(k\ge47\) choose \(N=\fl{x^2/5+2x/3+1/2}\) and \(y=\sqrt{5N}\).
+Then \(8\le N\le k/2\), \(x,y>6\) and
+\(\lvert y^2-x^2-10x/3\rvert\le5/2\).
+We give the polynomial comparisons explicitly. The
+\href{\repo/blob/main/verification/external/tilted-rows/arithmetic.py}{real arithmetic check}
+negates each implication and tests for infeasibility with exact rational
+coefficients.
+
+First \(C<2N-1.32-4.5\sigma\) under the hypotheses of
+Theorem~\ref{thm:average}, after clearing \(c>0\).
+Eliminating \(c\) gives
+\[
+ (y^2-2-5\sigma)^2+y^4\sigma^2=y^4,\qquad
+ \frac2y<\sigma\le\frac2y+\frac5{y^2}+\frac{21}{4y^3}.
+\]
+The bounds use the positive root and \(y>6\). On the stated interval
+for \(y^2\) the last polynomial comparison is
+\begin{align*}
+ (2k\sigma+C)y^3
+ &<\tfrac{2x^3}5(2y^2+5y+21/4)+(2y^2/5-1.32)y^3-9y^2\\
+ &<(\tfrac65 x^2+2x-2.51)y^3 .
+\end{align*}
+This proves the strict count. Its target is negative through \(k=34\)
+and below six for \(35\le k\le46\). Use a grid in the first case and
+the length \(34\) strip padded to \(k\) beside \(k-13\) columns of
+\(k\) upright squares in the second.
+
+Now \(W_2(k+3/5)\le6k/5+9/25-G_2(k)\). For \(k\ge512\), use
+\(u=\sqrt[3]{k}\ge8,\ x<1.71u\) and
+\(6(1.71)^2/5+2(1.71)/8<4\). Below \(512\) the integer check tests
+\((30k+9-25e)^3<10^6 k^2\) using a grid through \(36\), gain six
+through \(46\), then a join with a single common \(m\in\{3,4,5,6\}\).
+\end{proof}
+
+\paragraph{Verification and context.}
+The \href{\repo/tree/main/SquarePacking/Finite/TiltedRows}{Lean proofs}
+cover the strip, join, induction, averaging and passage to strict sides.
+The \href{\repo/tree/main/verification/external/tilted-rows}{external checks}
+supply the finite data, the corner at \(46\) and the scalar inequalities.
+For related rows and joins see
+\href{https://github.com/squarepacker/k2-minus-c-upper}{S.~Ryu, \emph{Packing \(k^2-c\) unit squares}, \S6}
+and \href{https://evand.github.io/square-packing/k2c/}{E.~Daniel, \emph{Short of a Square}},
+including earlier work of Fang and of Arslanov, Mustafin and Shangitbayev.
+For stronger asymptotic bounds with unrestricted orientations see
+\href{https://arxiv.org/abs/2508.04603}{H.~D.~Bui, \emph{Square packing with \(O(x^{0.6})\) wasted area}}.
+\end{document}

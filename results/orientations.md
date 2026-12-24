@@ -19,6 +19,8 @@ Here $k$ is a large integer. Away from integers, we assume $\mathrm{dist}(L,\mat
 | [How much waste is unavoidable?](#the-cost-of-limiting-orientations) | Away from integers, $W_1(L)\asymp L$, $W_2(L)\asymp L^{2/3}$ and $W_j(L)\asymp L^{3/5}$ for $j\ge3$. |
 | [How much side length suffices for $N$ tiles?](#upper-bounds-for-every-tile-count) | Above $\sqrt N$, the extra side is at most $3/(2\sqrt N)^{1/3}$ with two orientations and $1000/N^{1/5}$ with three, for every $N\ge1$. |
 | [What changes near an integer?](#two-orientations-near-integers) | For two orientations the transition scales are $k^{-1/3}$ above $k$ and $k^{-1/2}$ below it. |
+| [Can the same tilt work for all large grids?](#one-tilt-for-all-large-grids) | For $\lfloor\alpha k\rfloor$ extra tiles, a single pair works below $k+\alpha/2+\Delta$ for every $k\ge27/(2\Delta^3)$ when $0<\alpha/2<\alpha/2+\Delta<1$. |
+| [How many tiles fit below $k+3/5$?](#tilted-rows-below-three-fifths) | With one fixed tilt and upright squares, $\lfloor k/4\rfloor$ extra tiles fit from $k=47$, $\lfloor k/2\rfloor$ from $165$ and $k$ from $6187$. Each range uses its own tilt. |
 | [When do two orientations attain the minimum side?](#noninteger-optima) | For all sufficiently large $n$, $s_2(n)=s(n)$ exactly when $s(n)$ is an integer. Every noninteger optimum in this range uses at least three distinct inclinations. |
 | [Can a fixed finite list of angles suffice?](#a-fixed-set-of-angles) | At every sufficiently large noninteger side, an upright grid and one freely chosen tilt can improve any packing using that list. |
 | [What if the angles are fixed at zero and 45 degrees?](#upright-squares-and-diamonds) | For $N\ge10^{12}$ a noninteger optimum requires a tile strictly between these inclinations. The geometric proof is under review. |
@@ -124,7 +126,7 @@ With two orientations, shrinking a $k\times k$ grid requires $\Theta(\sqrt k)$ d
 
 ```math
 s_2(k^2-m)^2-(k^2-m)\asymp
-\min\{m,\max\{\sqrt k,(km)^{1/3}\}\}.
+\min\lbrace m,\max\lbrace\sqrt k,(km)^{1/3}\rbrace\rbrace.
 ```
 
 [Two-orientation square packing near integers](../papers/two-orientation-square-packing-near-integers.pdf) · [LaTeX](../papers/two-orientation-square-packing-near-integers.tex)
@@ -171,7 +173,7 @@ s_2(n)-s_3(n)\asymp s_2(n)-s(n)\asymp U(k,r)/k.
 An explicit cutoff is available for two **prescribed** orientations. Suppose every tile is upright or turned through $45^\circ$. Write $L=m+x$ with $m=\lfloor L\rfloor$ and $0<x<1$. The working manuscript gives
 
 ```math
-N>m^2\ \Longrightarrow\ x>1/33,\qquad N>m^2\ \text{ and }\ L\ge32\ \Longrightarrow\ E>L/20.
+N>m^2\;\Longrightarrow\;x>1/33,\qquad N>m^2\;\text{ and }\;L\ge32\;\Longrightarrow\;E>L/20.
 ```
 
 The restriction on $x$ holds at every side. The proof counts transitions from upright tiles to diamonds on horizontal and vertical lines. Short gaps force empty triangles beside a tile. Counting those triangles off periodic strips gives the restriction on $x$ and then the linear waste bound.
@@ -233,6 +235,66 @@ At side $k+r$, the exact maximum is $k^2$ throughout $0\le r<c$ with one orienta
 
 **Why the first extra tile matters.** The signed weight in *Tilt scales and one extra square* gives an obstruction that the waste estimate alone cannot detect. For sufficiently small $r>0$, any packing beating the grid must contain **two distinct signed orientations** within $O(r)$ of upright. It must also have maximum inclination $b$ satisfying $b^2kr\gtrsim1$. With only two orientations, $b=O(r)$, so $kr^3\gtrsim1$. With three or more, the [unrestricted lower bound](square-packing.md#adding-squares-to-a-grid) gives the sharp order. [Proof guide](../docs/wasted-space.md#adding-tiles-with-one-or-two-orientations)
 
+**After subtracting the area bound.** Fix $0<\eta<2$ and let $n=k^2+m$ with $1\le m\le(2-\eta)k$. The [uniform additive gap](square-packing.md#the-uniform-additive-gap) sharpens the table above.
+
+```math
+s_2(n)-\sqrt n\asymp_\eta k^{-1/3},
+\qquad s_3(n)-\sqrt n\asymp_\eta s(n)-\sqrt n\asymp_\eta k^{-2/5}.
+```
+
+The orders are unchanged if we replace $\sqrt n$ by $k+m/(2k)$.
+
+### One tilt for all large grids
+
+Fix $0<\alpha<2$ and a tolerance $0<\Delta<1-\alpha/2$. **One angle $\theta$ works for the entire range.** Using upright squares and squares tilted by $\theta$, one can pack
+
+```math
+k^2+\lfloor\alpha k\rfloor\quad\text{tiles at side}\quad
+k+h<k+\alpha/2+\Delta
+\qquad\left(k\ge\left\lceil\frac{27}{2\Delta^3}\right\rceil\right).
+```
+
+The [two bands](goebel-packings.md#bounds-for-every-tile-count) keep their height, stack limit and tilt as $k$ grows. For rational inputs, one square root suffices to compute both tilt coordinates. For example, $\alpha=1/2$ and $\Delta=1/10$ give $h=242173/691924<0.35$ for every grid from 13,500 onward.
+
+For fixed $\alpha$ as $\Delta$ tends to zero, the least starting grid has order $\Delta^{-3}$ with this common pair requirement. Allowing a different pair for each grid gives the same order. With three or more orientations the order drops to $\Delta^{-5/2}$. The constant $27/2$ is sufficient and may be improvable.
+
+[Paper](../papers/extra-squares-and-a-fixed-tilt.pdf#page=3) · [Lean construction](../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) · [Starting grids](../SquarePacking/Finite/GridCutoffs.lean#L88) · [Exact parameter calculator](../verification/external/orientations/README.md#one-common-tilt)
+
+### Tilted rows below three fifths
+
+Place a strip of tilted rows along the left edge of the grid and another across the top. At $k=46$ their bounding rectangles overlap. Reflecting one strip fits **2,127 squares** in side $46+43/\sqrt{10}-13$ using three orientations. From $k=47$ the rectangles can be separated. Turning the second strip by a quarter turn preserves the first strip's orientation, so one tilt suffices alongside the upright squares.
+
+![At 46 the two strips have opposite tilts. At 47 a quarter turn keeps the tilt and gives 2,220 squares. Enlargements show how the strips meet.](../docs/assets/tilted-rows.svg)
+
+The table gives packings of $k^2+r$ squares at side $k+h$. Each starting grid works for every larger integer $k$. The listed starts are sufficient bounds.
+
+| Extra squares $r$ | Start | Slopes besides upright | Offset $h$ |
+| --- | ---: | --- | --- |
+| $\lfloor k/4\rfloor$ | 47 | $1/3$ | $43/\sqrt{10}-13<0.598$ |
+| $\lfloor k/4\rfloor$ | 68 | $1/4$ | $89/\sqrt{17}-21<0.586$ |
+| $\lfloor k/2\rfloor$ | 165 | $1/5$ | $(121\sqrt{26}-614)/5<0.597$ |
+| $\lfloor k/2\rfloor$ | 175 | $1/4$ | $89/\sqrt{17}-21<0.586$ |
+| $k$ | 6095 | At most two of $1/15,1/16,1/17$ | $<3/5$ |
+| $k$ | 6187 | $1/15$ | $3166/\sqrt{226}-210<3/5$ |
+
+**Why 165 works with a single tilt.** Each tilted row of 31 squares spans width $6\sqrt{26}$. The offset in the table leaves a little extra room at the ends. At nominal length 136 it fits a 127th row. Four short strips then cover $165\le k\le174$. Extending both strips by ten adds at least six extra squares beyond the grid growth, while the target rises by five.
+
+If the tilt may vary with $k$, averaging the column counts at the two ends gives **$W_2(k+3/5)<4k^{2/3}$ for every integer $k\ge1$**. The [closed formula for the number of extra squares](../docs/wasted-space.md#averaging-the-ends-of-tilted-rows) also works at a strictly smaller side.
+
+[Paper](../papers/tilted-rows-above-a-square-grid.pdf) · [All 13 parameter choices](../papers/tilted-rows-above-a-square-grid.pdf#page=4) · [Strip and join](../SquarePacking/Finite/TiltedRows/Join.lean#L43) · [Exact checks and coordinates](../verification/external/tilted-rows/)
+
+### One extra tile below the half-unit threshold
+
+The same two orientations work for every integer $k\ge42$ at a side strictly below $k+1/2$.
+
+```math
+s_2(k^2+1)\le k+0.488224<k+\frac12.
+```
+
+At $k=42$, the [rational certificate `o39`](../verification/external/goebel/README.md#one-extra-square) packs 1,765 squares in 49 rectangular blocks at side $1327757/31250=42.488224$. It uses upright squares and one tilt. The layout is Hakan Karakuş's rational adaptation of a [Hajba–Ellsworth construction](https://kingbird.myphotos.cc/packing/square-1765.svg).
+
+To pass from $k$ to $k+1$, add an upright column of $k$ squares on the right and a row of $k+1$ across the top. This [adds exactly $2k+1$ tiles](../SquarePacking/Finite/Goebel/Composition.lean#L79) while increasing the side by one. Thus the first grid size beating the half-unit threshold with two orientations is at most 42. [Lean induction](../SquarePacking/Finite/Goebel/Upper.lean#L178)
+
 ## How many tiles must turn?
 
 Suppose $E\le C L^{3/5}$ and $\mathrm{dist}(L,\mathbb Z)\ge\delta>0$. Even with arbitrarily many orientations, [both populations occur in the same packing](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L183). Each scale means an interval between two fixed positive multiples of the displayed inclination. Constants may depend on $C,\delta$.
@@ -284,7 +346,7 @@ T(L^{-\beta})\asymp L^{6/5+3\beta/2}
 For all sufficiently large sides a fixed positive distance from the integers, the **minimum number of signed orientations** is
 
 ```math
-1+\left|\{2/5,1/5\}\cup\mathcal B\cup\{\beta/2:\beta\in\mathcal B\}\right|.
+1+\left|\lbrace2/5,1/5\rbrace\cup\mathcal B\cup\lbrace\beta/2:\beta\in\mathcal B\rbrace\right|.
 ```
 
 The same minimum holds with exactly $k^2+1$ tiles at $L=k+Dk^{-2/5}$ for every fixed $D\ge2000$ and sufficiently large $k$. The choice $D=2000$ works for every fixed finite target set. The starting size and the constants in the counts may depend on the set. Angles can vary with the side.
@@ -340,7 +402,10 @@ For [upright squares and diamonds](#upright-squares-and-diamonds), Lean proves t
 | --- | --- |
 | Staircase construction | [Two layers](../SquarePacking/WastedSpace/Staircase/) · [Repeating blocks](../SquarePacking/WastedSpace/Staircase/Ends.lean) · [Assembling bands](../SquarePacking/WastedSpace/Staircase/Bands.lean) |
 | Waste upper bounds | [$W_2(L)\le36L^{2/3}$](../SquarePacking/WastedSpace/Orientations.lean#L115) for $L\ge4000000^3$ and [$W_3(L)\le1800L^{3/5}$](../SquarePacking/WastedSpace/Orientations.lean#L125) for $L\ge2000^5$ |
-| Upper bounds for prescribed counts | [Two orientations](../SquarePacking/Finite/Goebel/Upper.lean#L65) · [Above a grid](../SquarePacking/Finite/Goebel/Upper.lean#L71) · [Strict half-unit bound](../SquarePacking/Finite/Goebel/Upper.lean#L91) · [Three orientations](../SquarePacking/Finite/Goebel/Upper.lean#L163) |
+| Uniform additive gaps | [Above-grid waste](../SquarePacking/WastedSpace/AboveGridWaste.lean#L89) · [Prescribed counts](../SquarePacking/Finite/UniformGap.lean#L156) |
+| One tilt for all large grids | [Common stack parameters](../SquarePacking/Finite/Goebel/Variable.lean#L70) · [Explicit tilt](../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) · [Cutoff orders](../SquarePacking/Finite/GridCutoffs.lean#L88) |
+| One extra tile for $k\ge42$ | [Rational packing at 42](../verification/external/goebel/README.md#one-extra-square) · [Repeated upright borders](../SquarePacking/Finite/Goebel/Composition.lean#L111) · [Bound for the same pair of angles](../SquarePacking/Finite/Goebel/Upper.lean#L178) |
+| Upper bounds for prescribed counts | [Two orientations](../SquarePacking/Finite/Goebel/Upper.lean#L66) · [Above a grid](../SquarePacking/Finite/Goebel/Upper.lean#L72) · [Strict half-unit bound](../SquarePacking/Finite/Goebel/Upper.lean#L92) · [Three orientations](../SquarePacking/Finite/Goebel/Upper.lean#L164) |
 | Waste away from integers | [One orientation](../SquarePacking/WastedSpace/Chords.lean#L105) · [Two orientations](../SquarePacking/WastedSpace/TwoOrientationLower.lean#L110) · [Three or more](../SquarePacking/WastedSpace/Orientations.lean#L150) |
 | Lower bounds | [Signed chords](../SquarePacking/WastedSpace/Chords/Obstruction.lean#L119) · [Two freely chosen orientations](../SquarePacking/WastedSpace/TwoOrientationLower.lean#L86) · [Gap above zero](../SquarePacking/WastedSpace/FixedOrientations.lean#L74) |
 | Fixed finite list | [Fixed fractional part](../SquarePacking/WastedSpace/FixedOrientations.lean#L146) · [Uniform bound above the grid count](../SquarePacking/WastedSpace/FixedOrientations/Improvement.lean#L26) · [Smaller packing with one free tilt](../SquarePacking/WastedSpace/FixedOrientations/Improvement.lean#L55) |
@@ -358,6 +423,7 @@ For [upright squares and diamonds](#upright-squares-and-diamonds), Lean proves t
 | Counts under compression | [Four populations](../SquarePacking/WastedSpace/CompressionAngles/Populations.lean#L19) · [Tiles outside short lists](../SquarePacking/WastedSpace/CompressionAngles/Populations.lean#L82) · [Nested lists](../SquarePacking/WastedSpace/CompressionAngles/Lists.lean#L48) · [Matching construction](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) |
 | When three orientations force side $k$ | [Exact interval](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L55) · [Exceptions](../SquarePacking/WastedSpace/CompressionAngles/Populations.lean#L146) · [Four inclinations in every optimum](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L110) |
 | Adding tiles | One orientation ([lower](../SquarePacking/WastedSpace/OrientationThreshold/Separation.lean#L128), [upper](../SquarePacking/WastedSpace/OrientationThreshold/Separation.lean#L145)) · Two ([lower](../SquarePacking/WastedSpace/OrientationThreshold.lean#L21), [upper](../SquarePacking/WastedSpace/OrientationThreshold.lean#L121)) · Three or more ([lower](../SquarePacking/WastedSpace/GridThreshold.lean#L437), [upper](../SquarePacking/WastedSpace/OrientationThreshold.lean#L162)) |
+| Tilted rows | [Fixed slopes from 47 and 165](../SquarePacking/Finite/TiltedRows/Repeat.lean#L89) · [Averaging](../SquarePacking/Finite/TiltedRows/Average.lean#L79) · [Waste](../SquarePacking/Finite/TiltedRows/Envelope.lean#L146) · [External arithmetic, initial boards and the corner at 46](../verification/external/tilted-rows/) |
 | Beating the grid | [Grid interval for one orientation](../SquarePacking/WastedSpace/OrientationThreshold.lean#L60) · [Grid interval for two](../SquarePacking/WastedSpace/OrientationThreshold.lean#L69) · [Two small orientations](../SquarePacking/WastedSpace/OrientationThreshold/Separation.lean#L80) · [Largest inclination](../SquarePacking/WastedSpace/OrientationThreshold/Cap.lean#L23) |
 | Signed weight | [Explicit margin](../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean#L60) for $0<\varepsilon\le1/200$ and $\alpha\le1/100$ under the stated centre conditions. The [summed bounds](../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean#L116) use the weak sign for the remaining placements with $\varepsilon,\alpha\le10^{-12}$. [Proof guide](../docs/wasted-space.md#the-explicit-tile-margin) |
 

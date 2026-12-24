@@ -65,18 +65,7 @@ theorem NineBox.covers {q : UnitSquare} (h : NineBox A t (read q)) :
   have le := m.lower (a := fun i => lines i + ∑ j ∈ paid, ((t j).weight : ℝ)) goal
   rw [m.add, m.const] at le
   rw [measure_real A q.isClosed_closedTile.measurableSet]
-  refine le.trans (add_le_add low.bound ?_)
-  have pos (i) : 0 ≤ (t i).selector.charge q := by
-    unfold Selector.charge
-    split
-    · exact (t i).selector.nonneg
-    exact le_rfl
-  refine le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ paid)
-    fun i _ _ => pos i)
-  refine Finset.sum_le_sum fun i hi => ?_
-  have accept : (t i).selector.accepts q := Tag.matches (ok i hi)
-  rw [Selector.charge, ite_eq_left accept]
-  exact le_rfl
+  exact le.trans (add_le_add low.bound (Tag.paid_le ok))
 
 def Nine.cover (h : Nine A t) : StrictCover nineCross.side nineCross.side nineCross.threshold where
   μ := measure A
