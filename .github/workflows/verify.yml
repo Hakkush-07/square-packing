@@ -160,6 +160,22 @@ jobs:
       - name: Check the finite fields and account for shortfalls
         run: bash verification/external/seven-deletions/verify.sh "${{ matrix.group }}"
 
+  eight-deletions:
+    name: Eight deletions (side ${{ matrix.side }}, two subdivisions)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        side: [19, 20, 21]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/eight-deletions
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the measure, both subdivisions and rational placements
+        run: python3 -IBu verification/external/eight-deletions/verify.py --side "${{ matrix.side }}" --cc gcc --all
+
   weighted-planes:
     name: Weighted planes (external C++ check)
     runs-on: ubuntu-latest
@@ -255,6 +271,8 @@ jobs:
           dir=verification/external/seven-deletions
           python3 -IBu "$dir/check.py" --inputs | diff -u "$dir/inputs.txt" -
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Evaluate the three reflected table masses in Lean
+        run: lake env lean --run verification/external/eight-deletions/Check.lean
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean
       - name: Check theorem axioms

@@ -8,7 +8,7 @@ A $k$-by-$k$ grid of unit squares leaves $k+\tfrac14$ units of area uncovered wh
 W(k+\tfrac12)=\Theta(k^{3/5}).
 ```
 
-Roth and Vaughan proved a lower bound of order $k^{1/2}$ on this sequence. Chung and Graham’s Challenge 3 asked whether the exponent could exceed $1/2$ by a fixed amount. Here the gain is $1/10$. Bui and McClenagan established the matching upper bound. Lean proves it here with a [three-orientation packing](../SquarePacking/WastedSpace/Orientations.lean#L125). [Half-integer theorem in Lean](../SquarePacking/WastedSpace.lean#L32) · [Roth and Vaughan](https://doi.org/10.1016/0097-3165(78)90005-5) · [Chung and Graham, §5](https://fanchung.ucsd.edu/wp/spacking.pdf#page=12) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
+Roth and Vaughan proved a lower bound of order $k^{1/2}$ on this sequence. Chung and Graham’s Challenge 3 asked whether the exponent could exceed $1/2$ by a fixed amount. Here the gain is $1/10$. Bui and McClenagan established the matching upper bound. Lean proves it here with a [three-orientation packing](../SquarePacking/WastedSpace/Orientations.lean#L125). [Half-integer theorem in Lean](../SquarePacking/WastedSpace.lean#L81) · [Roth and Vaughan](https://doi.org/10.1016/0097-3165(78)90005-5) · [Chung and Graham, §5](https://fanchung.ucsd.edu/wp/spacking.pdf#page=12) · [Bui](https://arxiv.org/abs/2508.04603v2) · [McClenagan](https://arxiv.org/abs/2602.01484)
 
 ## Counting tilted tiles
 
@@ -243,7 +243,7 @@ Write $\lVert t\rVert$ for the distance to the nearest integer. Since $\lvert e(
 P=\max\lbrace a\lVert b\rVert,b\lVert a\rVert\rbrace\lesssim E+E^{5/3}.
 ```
 
-Every packing therefore has $E\gtrsim\min\lbrace P,P^{3/5}\rbrace$. For a square put $p=x\lVert x\rVert$. Taking the best packing gives $W(x)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. At $x=k+\tfrac12$ the distance is exactly $1/2$. More generally, at $x=k+r$ with $0<r<1$ fixed it is $\min(r,1-r)$, giving $W(k+r)=\Theta_r(k^{3/5})$ by the [two-sided bound in Lean](../SquarePacking/WastedSpace/Orientations.lean#L150). [Rectangle and square lower bounds](../SquarePacking/WastedSpace.lean#L19) · [Fixed fractional part](../SquarePacking/WastedSpace.lean#L65)
+Every packing therefore has $E\gtrsim\min\lbrace P,P^{3/5}\rbrace$. For a square put $p=x\lVert x\rVert$. Taking the best packing gives $W(x)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. At $x=k+\tfrac12$ the distance is exactly $1/2$. More generally, at $x=k+r$ with $0<r<1$ fixed it is $\min(r,1-r)$, giving $W(k+r)=\Theta_r(k^{3/5})$ by the [two-sided bound in Lean](../SquarePacking/WastedSpace/Orientations.lean#L150). [Rectangle and square lower bounds](../SquarePacking/WastedSpace.lean#L22) · [Fixed fractional part](../SquarePacking/WastedSpace.lean#L68)
 
 The linear branch is visible just above an integer. At $x=k+1/k^2$ with $k\ge3$, the grid of $k^2$ squares fits, and area alone rules out one more tile. Thus $W(x)=2/k+1/k^4$, while $p=1/k+1/k^4$.
 

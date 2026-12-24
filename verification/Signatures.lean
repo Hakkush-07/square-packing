@@ -12,6 +12,11 @@ example : ∃ c > (0 : ℝ), ∀ k : ℕ,
   WastedSpace.halfInteger_three_fifths
 
 example :
+    (fun k : ℕ => minimumWaste ((k : ℝ) + 1 / 2)) =Θ[atTop]
+      (fun k => (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  WastedSpace.halfInteger_three_fifths_theta
+
+example :
     ∃ C > (0 : ℝ), ∀ {L : ℝ} {n : ℕ}, 0 < L → ∀ P : Packing (Fin n) L L,
       let p := L * integerDistance L
       p ^ 3 ≤ C * P.waste ^ 2 * (p + P.tiltedCount) :=
@@ -1005,6 +1010,46 @@ example {a b c d : Lines} (cost : a.cost ≤ eleven.cost) (table : Table a)
   Finite.minimumSide_seven_deletions (Finite.exactChecks_of_lines cost table h₁ h₂ h₃) lo hi
 
 end SevenDeletions
+
+section EightDeletions
+
+open Finite.EightDeletions
+
+example {w : Table 19 48} (mass : w.mass = 3493142014025008) (cover : w.Covers) :
+    minimumSide 353 = 19 :=
+  Finite.minimumSide_353 mass cover
+
+example {w : Table 19 48} (mass : w.mass = 3493142014025008) (cover : w.Covers)
+    {n : ℕ} (lo : 353 ≤ n) (hi : n ≤ 361) : minimumSide n = 19 :=
+  Finite.minimumSide_353_interval mass cover lo hi
+
+example {w : Table 20 24} (mass : w.mass = 969767858077376) (cover : w.Covers) :
+    minimumSide 392 = 20 :=
+  Finite.minimumSide_392 mass cover
+
+example {w : Table 20 24} (mass : w.mass = 969767858077376) (cover : w.Covers)
+    {n : ℕ} (lo : 392 ≤ n) (hi : n ≤ 400) : minimumSide n = 20 :=
+  Finite.minimumSide_392_interval mass cover lo hi
+
+example {w : Table 21 24} (mass : w.mass = 1071195987314708) (cover : w.Covers) :
+    minimumSide 433 = 21 :=
+  Finite.minimumSide_433 mass cover
+
+example {w : Table 21 24} (mass : w.mass = 1071195987314708) (cover : w.Covers)
+    {n : ℕ} (lo : 433 ≤ n) (hi : n ≤ 441) : minimumSide n = 21 :=
+  Finite.minimumSide_433_interval mass cover lo hi
+
+example {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
+    (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
+    (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
+    (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
+    (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
+    (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
+    {k : ℕ} (hk : 19 ≤ k) : minimumSide (k ^ 2 - 8) = k :=
+  Finite.minimumSide_eight_deletions mass19 cover19 mass20 cover20 mass21 cover21
+    side22 side23 large hk
+
+end EightDeletions
 
 section PeriodicFields
 

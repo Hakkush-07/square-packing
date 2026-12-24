@@ -6,7 +6,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
-| [Half-integer growth](../SquarePacking/WastedSpace.lean#L32) | Matching lower and upper bounds with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L150) supplies the upper bound in Lean. |
+| [Half-integer growth](../SquarePacking/WastedSpace.lean#L81) | Matching lower and upper bounds with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L150) supplies the upper bound in Lean. |
 | [Adding squares to a grid](../results/square-packing.md#adding-squares-to-a-grid) | Both bounds of order $k^{-2/5}+m/k$ for $1\le m\le k$ and the exact grid plateau | The [upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L182) uses at most three orientations. [Proof guide](wasted-space.md#adding-squares-to-a-grid) |
 | [Uniform additive gap](../results/square-packing.md#the-uniform-additive-gap) and [one common tilt](../results/orientations.md#one-tilt-for-all-large-grids) | Waste just above an integer, both additive gaps, explicit coordinates, common angle and cutoff orders | No external inputs. The [calculator](../verification/external/orientations/README.md#one-common-tilt) evaluates rational examples. |
 | [Deficiency coefficients](../results/square-packing.md#deficiency-coefficients) | Two-square join, interval of limit points under boundedness, integer path argument, split contacts, four-wall optimization and signed-block identities | [Two recurrences and rational block tests](#deficiency-coefficients). The asymptotic geometric arguments remain paper proofs. The interval uses Ryu’s upper order. |
@@ -18,6 +18,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [43 and 58 squares](../results/square-packing.md#lower-bounds-for-43-and-58-squares) | Strict enlargement with a small rotation, line and selector counting, both budget contradictions | [Two geometric replays per board](#lower-bounds-for-43-and-58-squares) and a comparison with the Lean data |
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, local symmetries, signed trapezoids, finite selector directions, probe limits, the rectangle construction and the square and cube deductions | [Array checks, exact real inequalities and board replays](#six-deletions). The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Tagged measures, boundary ownership, the strict projection endpoint, compensation and the eight deductions | [Eight finite calculations and real inequalities](#seven-deletions) for interval credits and the local alternatives |
+| [Eight deletions](../results/square-packing.md#eight-deletions-from-a-square-grid) | Reflected area and line weights, counting on disjoint closed tiles and the exact intervals at sides 19–21 | [Two subdivisions per board](#eight-deletions). The combined range cites separate results for the larger sides. |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Narrow rectangles](../results/square-packing.md#narrow-rectangles) | Both constructions, the unique minimizing slope, the exact height test, the strict width test and the open capacity formula | [Three one-tile inequalities](#narrow-rectangles) for the lower bound. The paper treats uniqueness of the full packing. |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Local obstruction with layers, rigidity, counts and continuity | [Construction, incidence and motion checks](../verification/external/planar/goebel.py) |
@@ -349,6 +350,19 @@ The comparisons check all eight sizes, thresholds, rounded costs and residual al
 The [Lean proofs](../SquarePacking/Finite/SevenDeletions.lean) handle contact by [one-sided ownership](../SquarePacking/Finite/SevenDeletions/Boundary.lean) for $42$, $57$ and $74$ squares. For $93$ squares, the [endpoint lemma](../SquarePacking/Finite/SevenDeletions/Contact.lean) proves that the mass claimed by several perturbed tiles tends to zero. The field must charge each tilted tile at least $`997\,866\,000`$ ticks, cost at most $`92\,801\,065\,491`$ ticks and give zero mass to each level of an oblique projection. The last property follows because the projection varies with nonzero slope along each parameter line.
 
 [Lines.lean](../SquarePacking/Finite/SevenDeletions/Lines.lean) integrates tagged segments, proves tilted boundary nullity and identifies the claims on ordinary tags. Each correction can use a diameter of the disk with the same mass. The test pays only for whole disks. [Requests.lean](../SquarePacking/Finite/SevenDeletions/Requests.lean) constructs the compensation data at side eleven. The external [geometry checks](../verification/external/seven-deletions/geometry.py) and the subdivision supply the interval bounds and local tests. [check.py](../verification/external/seven-deletions/check.py) checks the graph on 96 marks and all 36 residual group caps, totaling 2,607,456 ticks.
+
+### Eight deletions
+
+The [three results](../results/square-packing.md#eight-deletions-from-a-square-grid) use 212,040 weights on a $1/48$ mesh at side 19 and 60,000 and 66,024 weights on a $1/24$ mesh at sides 20 and 21. Run both subdivisions and the rational diagnostics on each board with Python 3.10 or later and a C compiler supporting signed 128-bit integers. Add `--side 19`, `--side 20` or `--side 21` to the Python command to select one board.
+
+```sh
+dir=verification/external/eight-deletions
+python3 -IBu "$dir/verify.py" --all
+lake build SquarePacking.Finite.EightDeletions
+lake env lean --run "$dir/Check.lean"
+```
+
+[Lean](../SquarePacking/Finite/EightDeletions.lean#L125) proves $s(353)=19$, $s(392)=20$ and $s(433)=21$ from each table’s exact mass and a lower bound on the charge of each tilted tile. [Check.lean](../verification/external/eight-deletions/Check.lean) computes the masses on the same inputs as the C verifier, counting each central line only once at side 20. The [two subdivisions](../verification/external/eight-deletions/README.md) cover the same continuum of placements on each board. They share the [geometric and rounding estimates](../verification/external/eight-deletions/PROOF.md), which remain outside Lean. The [joint statement for $k\ge19$](../SquarePacking/Finite/EightDeletions.lean#L170) also assumes the three cited results from side 22 onward.
 
 ### Finite transfers from the plane
 

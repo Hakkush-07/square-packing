@@ -75,6 +75,51 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_189
 
+/-- info: 'SquarePacking.Finite.EightDeletions.Table.sum_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.EightDeletions.Table.sum_le
+
+/-- info: 'SquarePacking.Finite.EightDeletions.Table.exact_side' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.EightDeletions.Table.exact_side
+
+/-- info: 'SquarePacking.Finite.minimumSide_353' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_353
+
+/-- info: 'SquarePacking.Finite.minimumSide_353_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_353_interval
+
+/-- info: 'SquarePacking.Finite.minimumSide_392' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_392
+
+/-- info: 'SquarePacking.Finite.minimumSide_392_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_392_interval
+
+/-- info: 'SquarePacking.Finite.minimumSide_433' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_433
+
+/-- info: 'SquarePacking.Finite.minimumSide_433_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_433_interval
+
+/-- info: 'SquarePacking.Finite.minimumSide_eight_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_eight_deletions
+
 /-- info: 'SquarePacking.Finite.SevenDeletions.Lines.ordinary_claim' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -374,6 +419,11 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.WastedSpace.halfInteger_three_fifths
+
+/-- info: 'SquarePacking.WastedSpace.halfInteger_three_fifths_theta' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.halfInteger_three_fifths_theta
 
 /-- info: 'SquarePacking.WastedSpace.uniformWaste_three_fifths' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/

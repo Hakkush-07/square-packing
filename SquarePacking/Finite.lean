@@ -16,6 +16,7 @@ public import SquarePacking.Finite.HalfIntegers
 public import SquarePacking.Finite.SixDeletions
 public import SquarePacking.Finite.SixDeletions.Shortened
 public import SquarePacking.Finite.SevenDeletions
+public import SquarePacking.Finite.EightDeletions
 
 /-! # Finite square packing
 
@@ -24,6 +25,8 @@ The six-deletion result also permits mass on tile boundaries after strict
 enlargement. Two shortened boards give lower bounds for 43 and 58 tiles.
 The eight seven-deletion boards use one-sided boundary
 charges, projection selectors and compensation at side eleven.
+Eight deletions at sides 19 through 21 use reflected area and line measures.
+The combined range keeps the three results for larger sides as inputs.
 The local obstruction for Göbel packings is a separate geometric proof.
 Two tilted bands and an upright grid give side bounds for every tile count.
 The additive gaps are uniform up to a fixed fraction short of the next grid.

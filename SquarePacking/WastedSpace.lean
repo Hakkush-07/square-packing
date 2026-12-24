@@ -1,9 +1,11 @@
 module
 
 public import SquarePacking.WastedSpace.HalfInteger
+public import SquarePacking.WastedSpace.Orientations
 public import SquarePacking.WastedSpace.RealSides
 public import SquarePacking.WastedSpace.Slicing
 public import SquarePacking.Transport.PhaseEdgeFlux
+public import Mathlib.Analysis.Asymptotics.Defs
 
 /-! # Minimum wasted area in square packings
 
@@ -71,5 +73,29 @@ theorem minimumWaste_fixed_fraction_three_fifths {r : ℝ} (hr : 0 < r) (hr' : r
   refine ⟨c, hc, ?_⟩
   filter_upwards [Filter.eventually_ge_atTop k₀] with k hk
   exact lower k (hk₀.trans (by exact_mod_cast hk))
+
+open Asymptotics Filter
+
+/-- The phase lower bound and the three-orientation construction give the
+sharp order of the minimum wasted area at half-integer sides. -/
+theorem halfInteger_three_fifths_theta :
+    (fun k : ℕ => minimumWaste ((k : ℝ) + 1 / 2)) =Θ[atTop]
+      (fun k => (k : ℝ) ^ (3 / 5 : ℝ)) := by
+  obtain ⟨c, hc, lower⟩ := halfInteger_three_fifths
+  have norm_waste (k : ℕ) :
+      ‖minimumWaste ((k : ℝ) + 1 / 2)‖ = minimumWaste ((k : ℝ) + 1 / 2) :=
+    Real.norm_of_nonneg ((mul_nonneg hc.le (by positivity)).trans (lower k))
+  constructor
+  · apply IsBigO.of_bound (1800 * (2 : ℝ) ^ (3 / 5 : ℝ))
+    filter_upwards [eventually_ge_atTop (2000 ^ 5)] with k hk
+    have hk' : (2000 : ℝ) ^ 5 ≤ k := by exact_mod_cast hk
+    rw [norm_waste, Real.norm_of_nonneg (by positivity), mul_assoc, ← Real.mul_rpow
+      (by norm_num : (0 : ℝ) ≤ 2) (Nat.cast_nonneg k)]
+    apply (minimumWaste_three_fifths_upper (L := (k : ℝ) + 1 / 2) (by linarith)).trans
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow (by positivity) (by linarith) (by norm_num)) (by norm_num)
+  · refine isBigO_iff''.mpr ⟨c, hc, Eventually.of_forall fun k => ?_⟩
+    rw [norm_waste, Real.norm_of_nonneg (by positivity)]
+    exact lower k
 
 end SquarePacking.WastedSpace
