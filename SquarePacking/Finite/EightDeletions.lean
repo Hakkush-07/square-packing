@@ -1,10 +1,10 @@
 module
 
-public import SquarePacking.Finite.SevenDeletions.Tilt
+public import SquarePacking.Finite.EightDeletions.Selectors
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
-/-! # Eight deletions from sides 19 through 21
+/-! # Eight deletions from square grids
 
 Each table entry weights the fraction of a cell or segment inside a closed tile.
 Strict enlargement separates even the tile boundaries and permits small rotations.
@@ -165,19 +165,26 @@ theorem minimumSide_433_interval {w : Table 21 24} (mass : w.mass = 107119598731
   refine le_antisymm ?_ ((minimumSide_433 mass cover).symm.trans_le (minimumSide_mono lo))
   simpa using (minimumSide_mono (show n ≤ 21 ^ 2 by omega)).trans_eq (minimumSide_sq 21)
 
-/-- The other three inputs are the separate results of de Winter, Tessera
-and asa.jp after Vachharajani. The three local proofs are independent of these inputs. -/
+/-- The local cases cover sides 17–21. The remaining inputs are Vachharajani
+at 16, de Winter at 22, Tessera at 23 and asa.jp from 24 onward. -/
 theorem minimumSide_eight_deletions
+    {w17 : Witness 17} {w18 : Witness 18}
     {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
+    (mass17 : w17.mass = 280378745800) (cover17 : w17.Covers)
+    (mass18 : w18.mass = 315326047760) (cover18 : w18.Covers)
     (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
     (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
     (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
+    (side16 : minimumSide 248 = 16)
     (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
     (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
-    {k : ℕ} (hk : 19 ≤ k) : minimumSide (k ^ 2 - 8) = k := by
+    {k : ℕ} (hk : 16 ≤ k) : minimumSide (k ^ 2 - 8) = k := by
   by_cases h : 24 ≤ k
   · exact large k h
   interval_cases k
+  · simpa using side16
+  · simpa using minimumSide_281 mass17 cover17
+  · simpa using minimumSide_316 mass18 cover18
   · simpa using minimumSide_353 mass19 cover19
   · simpa using minimumSide_392 mass20 cover20
   · simpa using minimumSide_433 mass21 cover21

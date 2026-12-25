@@ -1,0 +1,24 @@
+Directional-selector certificate for 281 and 316 unit squares
+Prepared 25 December 2026. AI-assisted research draft.
+
+The two tables expand and reoptimize Poojan
+Vachharajani's s(248) data in square-packing-proofs v1.5.1 (Apache-2.0).
+The relevant inputs are s248/lean/SqPack/H248c0/{Data.lean,Table.dat}.
+https://github.com/pj-mathematician/square-packing-proofs/tree/f086496c8a744ba3d31d08ccfaab34cf351f7640/s248
+https://github.com/jlevy/squares/issues/1444
+
+The geometric checker adapts the integrated-selector approach and integer
+bounds in Hakan Karakuş, Seven deletions from a square grid, and its
+external checker (Apache-2.0). The changes include half-integer heights,
+separate shifts in the two upper quadrants, new shear subdivisions and
+new truncation, summation and exceptional-cell tests.
+https://github.com/Hakkush-07/square-packing/tree/182e923753df4b49286f67a5726b23400e8812ce/verification/external/seven-deletions
+https://github.com/jlevy/squares/issues/1333
+
+The earlier checker acknowledges Joost de Winter's refit.cpp under MIT.
+His work on directional selectors and finite square-packing bounds is
+also a methodological source. See notices/Joost-de-Winter-MIT.txt.
+https://github.com/JoostdeWinter/square-packing/tree/3448143e457743a5b486c3044a58e2d1711e08dc/lower_bounds_dec18
+
+No external Lean modules or libraries are included. No author of a
+previous result is being represented as having checked this extension.

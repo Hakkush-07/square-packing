@@ -161,11 +161,11 @@ jobs:
         run: bash verification/external/seven-deletions/verify.sh "${{ matrix.group }}"
 
   eight-deletions:
-    name: Eight deletions (side ${{ matrix.side }}, two subdivisions)
+    name: Eight deletions (side ${{ matrix.side }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        side: [19, 20, 21]
+        side: [17, 18, 19, 20, 21]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -173,7 +173,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check the directional selectors, point credits and all five slope bands
+        if: matrix.side < 19
+        run: bash verification/external/eight-deletions/selectors/verify.sh "${{ matrix.side }}"
       - name: Check the measure, both subdivisions and rational placements
+        if: matrix.side >= 19
         run: python3 -IBu verification/external/eight-deletions/verify.py --side "${{ matrix.side }}" --cc gcc --all
 
   weighted-planes:
@@ -271,7 +275,7 @@ jobs:
           dir=verification/external/seven-deletions
           python3 -IBu "$dir/check.py" --inputs | diff -u "$dir/inputs.txt" -
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
-      - name: Evaluate the three reflected table masses in Lean
+      - name: Evaluate all five eight-deletion certificate masses in Lean
         run: lake env lean --run verification/external/eight-deletions/Check.lean
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean

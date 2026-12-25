@@ -1015,6 +1015,22 @@ section EightDeletions
 
 open Finite.EightDeletions
 
+example {w : Witness 17} (mass : w.mass = 280378745800) (cover : w.Covers) :
+    minimumSide 281 = 17 :=
+  Finite.minimumSide_281 mass cover
+
+example {w : Witness 17} (mass : w.mass = 280378745800) (cover : w.Covers)
+    {n : ℕ} (lo : 281 ≤ n) (hi : n ≤ 289) : minimumSide n = 17 :=
+  Finite.minimumSide_281_interval mass cover lo hi
+
+example {w : Witness 18} (mass : w.mass = 315326047760) (cover : w.Covers) :
+    minimumSide 316 = 18 :=
+  Finite.minimumSide_316 mass cover
+
+example {w : Witness 18} (mass : w.mass = 315326047760) (cover : w.Covers)
+    {n : ℕ} (lo : 316 ≤ n) (hi : n ≤ 324) : minimumSide n = 18 :=
+  Finite.minimumSide_316_interval mass cover lo hi
+
 example {w : Table 19 48} (mass : w.mass = 3493142014025008) (cover : w.Covers) :
     minimumSide 353 = 19 :=
   Finite.minimumSide_353 mass cover
@@ -1039,15 +1055,19 @@ example {w : Table 21 24} (mass : w.mass = 1071195987314708) (cover : w.Covers)
     {n : ℕ} (lo : 433 ≤ n) (hi : n ≤ 441) : minimumSide n = 21 :=
   Finite.minimumSide_433_interval mass cover lo hi
 
-example {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
+example {w17 : Witness 17} {w18 : Witness 18}
+    {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
+    (mass17 : w17.mass = 280378745800) (cover17 : w17.Covers)
+    (mass18 : w18.mass = 315326047760) (cover18 : w18.Covers)
     (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
     (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
     (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
+    (side16 : minimumSide 248 = 16)
     (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
     (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
-    {k : ℕ} (hk : 19 ≤ k) : minimumSide (k ^ 2 - 8) = k :=
-  Finite.minimumSide_eight_deletions mass19 cover19 mass20 cover20 mass21 cover21
-    side22 side23 large hk
+    {k : ℕ} (hk : 16 ≤ k) : minimumSide (k ^ 2 - 8) = k :=
+  Finite.minimumSide_eight_deletions mass17 cover17 mass18 cover18 mass19 cover19
+    mass20 cover20 mass21 cover21 side16 side22 side23 large hk
 
 end EightDeletions
 

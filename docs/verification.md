@@ -18,7 +18,7 @@ The [results pages](../README.md#results) state the mathematical conclusions. Fo
 | [43 and 58 squares](../results/square-packing.md#lower-bounds-for-43-and-58-squares) | Strict enlargement with a small rotation, line and selector counting, both budget contradictions | [Two geometric replays per board](#lower-bounds-for-43-and-58-squares) and a comparison with the Lean data |
 | [Six deletions](../results/square-packing.md#six-deletions-from-a-square-grid) | Strict enlargement, local symmetries, signed trapezoids, finite selector directions, probe limits, the rectangle construction and the square and cube deductions | [Array checks, exact real inequalities and board replays](#six-deletions). The cube transfer adds the half-strip check. Sides 5–8 use [weighted planes](#weighted-planes). |
 | [Seven deletions](../results/square-packing.md#seven-deletions-from-a-square-grid) | Tagged measures, boundary ownership, the strict projection endpoint, compensation and the eight deductions | [Eight finite calculations and real inequalities](#seven-deletions) for interval credits and the local alternatives |
-| [Eight deletions](../results/square-packing.md#eight-deletions-from-a-square-grid) | Reflected area and line weights, counting on disjoint closed tiles and the exact intervals at sides 19–21 | [Two subdivisions per board](#eight-deletions). The combined range cites separate results for the larger sides. |
+| [Eight deletions](../results/square-packing.md#eight-deletions-from-a-square-grid) | Directional selectors, point credits, area and line charges, disjoint counting and the exact intervals at sides 17–21 | [Mass and single-tile checks](#eight-deletions). The combined range cites results at 16 and from 22 onward. |
 | [Grid comparison](../results/square-packing.md#when-can-a-packing-beat-the-grid) | Strict waste above five and the exact threshold from the finite inequalities | Twelve local measures and [32 cited bounds](../verification/external/square-packing/data/survey.csv) |
 | [Narrow rectangles](../results/square-packing.md#narrow-rectangles) | Both constructions, the unique minimizing slope, the exact height test, the strict width test and the open capacity formula | [Three one-tile inequalities](#narrow-rectangles) for the lower bound. The paper treats uniqueness of the full packing. |
 | [Göbel packings](../results/square-packing.md#local-optimality-of-staircase-packings) | Local obstruction with layers, rigidity, counts and continuity | [Construction, incidence and motion checks](../verification/external/planar/goebel.py) |
@@ -353,16 +353,22 @@ The [Lean proofs](../SquarePacking/Finite/SevenDeletions.lean) handle contact by
 
 ### Eight deletions
 
-The [three results](../results/square-packing.md#eight-deletions-from-a-square-grid) use 212,040 weights on a $1/48$ mesh at side 19 and 60,000 and 66,024 weights on a $1/24$ mesh at sides 20 and 21. Run both subdivisions and the rational diagnostics on each board with Python 3.10 or later and a C compiler supporting signed 128-bit integers. Add `--side 19`, `--side 20` or `--side 21` to the Python command to select one board.
+The [five local results](../results/square-packing.md#eight-deletions-from-a-square-grid) use two kinds of certificate. Each Lean theorem assumes an exact mass and a lower bound on the charge of a single tilted tile. [Check.lean](../verification/external/eight-deletions/Check.lean) reads the same files as the external verifiers and evaluates the five mass functions.
+
+- **Sides 17 and 18.** Lean proves [the point test](../SquarePacking/Finite/EightDeletions/Selectors.lean#L107), [disjoint selector counting](../SquarePacking/Finite/EightDeletions/Selectors.lean#L161) and the [deductions for 281 and 316 tiles](../SquarePacking/Finite/EightDeletions/Selectors.lean#L200). The [C++ checker](../verification/external/eight-deletions/selectors/README.md) subdivides the center and slope domain into five slope bands, starting with 128,000 and 144,500 boxes respectively. The [interval estimates and rounding analysis](../verification/external/eight-deletions/selectors/PROOF.md) remain outside Lean.
+- **Sides 19 through 21.** [Lean](../SquarePacking/Finite/EightDeletions.lean#L125) counts the reflected cell and line charges and gives the deductions for 353, 392 and 433 tiles. The tables use 212,040 weights on a $1/48$ mesh at side 19 and 60,000 and 66,024 on a $1/24$ mesh at sides 20 and 21. The [C checker](../verification/external/eight-deletions/README.md) uses two subdivisions of each board. Both rely on the same [geometric and rounding estimates](../verification/external/eight-deletions/PROOF.md) outside Lean.
+
+Run from the repository root with Python 3.10 or later and C and C++17 compilers supporting signed 128-bit integers. The selector checker also needs POSIX threads.
 
 ```sh
 dir=verification/external/eight-deletions
+bash "$dir/selectors/verify.sh"
 python3 -IBu "$dir/verify.py" --all
 lake build SquarePacking.Finite.EightDeletions
 lake env lean --run "$dir/Check.lean"
 ```
 
-[Lean](../SquarePacking/Finite/EightDeletions.lean#L125) proves $s(353)=19$, $s(392)=20$ and $s(433)=21$ from each table’s exact mass and a lower bound on the charge of each tilted tile. [Check.lean](../verification/external/eight-deletions/Check.lean) computes the masses on the same inputs as the C verifier, counting each central line only once at side 20. The [two subdivisions](../verification/external/eight-deletions/README.md) cover the same continuum of placements on each board. They share the [geometric and rounding estimates](../verification/external/eight-deletions/PROOF.md), which remain outside Lean. The [joint statement for $k\ge19$](../SquarePacking/Finite/EightDeletions.lean#L170) also assumes the three cited results from side 22 onward.
+To check one board, append `17` or `18` to the shell command, or `--side 19`, `--side 20` or `--side 21` to the Python command. The [joint statement for $k\ge16$](../SquarePacking/Finite/EightDeletions.lean#L170) takes the cited cases at 16, 22, 23 and from 24 onward as separate hypotheses.
 
 ### Finite transfers from the plane
 

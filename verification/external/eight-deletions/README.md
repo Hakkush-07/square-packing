@@ -2,7 +2,9 @@
 
 [Results](../../../results/square-packing.md#eight-deletions-from-a-square-grid) · [Proof and rounding analysis](PROOF.md) · [Lean](../../../SquarePacking/Finite/EightDeletions.lean)
 
-Each certificate assigns mass to cells and to segments on integer grid lines. Every tilted unit square receives at least one unit. The whole board has less mass than the number of tiles, which rules out a packing in a smaller square. The ordinary grid gives equality.
+For sides 17 and 18 see the [directional selectors and point credits](selectors/README.md). The Lean mass check below reads all five boards.
+
+Each certificate here assigns mass to cells and to segments on integer grid lines. Every tilted unit square receives at least one unit. The whole board has less mass than the number of tiles, which rules out a packing in a smaller square. The ordinary grid gives equality.
 
 | Result | Input | Area entries | Line entries | Mass |
 | --- | --- | ---: | ---: | ---: |
@@ -46,7 +48,7 @@ The driver checks the exit status, all 9, 10 or 11 columns, the root count, the 
 - The [general deduction](../../../SquarePacking/Finite/EightDeletions.lean#L125) gives the results for [353](../../../SquarePacking/Finite/EightDeletions.lean#L141), [392](../../../SquarePacking/Finite/EightDeletions.lean#L150) and [433](../../../SquarePacking/Finite/EightDeletions.lean#L159) from the table mass and [single-tile coverage](../../../SquarePacking/Finite/EightDeletions.lean#L69). [Check.lean](Check.lean) reads the same entries as the C verifier and evaluates the reflected mass. [audit.py](audit.py) independently expands the whole board. The [integer comparisons](PROOF.md#reflections-and-total-mass) give all three margins.
 - [verify.c](verify.c) checks coverage for the continuum of placements. [Sections 2–5](PROOF.md#2-domain-checked) explain the geometric inequalities and rounding. These checks supply evidence for explicit inputs to the Lean theorems.
 
-The [combined theorem](../../../SquarePacking/Finite/EightDeletions.lean#L170) separately assumes the results at [22](https://github.com/jlevy/squares/issues/1416), [23](https://github.com/jlevy/squares/issues/1405) and [24 onward](https://github.com/jlevy/squares/issues/1399). The three local proofs are independent of these results.
+The [combined theorem](../../../SquarePacking/Finite/EightDeletions.lean#L170) combines all five local cases with the results at [16](https://github.com/jlevy/squares/issues/1444), [22](https://github.com/jlevy/squares/issues/1416), [23](https://github.com/jlevy/squares/issues/1405) and [24 onward](https://github.com/jlevy/squares/issues/1399). The five local proofs are independent of these equalities.
 
 ## Sources
 
