@@ -8,7 +8,6 @@
 
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\area}{\operatorname{area}}
-\newcommand{\cdel}[1]{c^{*}_{#1}}
 \newcommand{\Score}{\mathcal S}
 \newcommand{\R}{\mathbb R}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
@@ -20,7 +19,7 @@ Let $s_d(n)$ be the least side length of a $d$-dimensional cube containing $n$ u
 \[
  s_d(k^d-1)=k\qquad(d,k\ge2).
 \]
-The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $c_d^*(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $c_d^*(k)+1\ge C_d(c_2^*(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $c_3^*(k)\ge1+\lfloor 2c_2^*(k)/3\rfloor$ using an exact computational check of the orientations. No asymptotic estimate for planar deficiency is needed.
+The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $\cstar_d(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $\cstar_d(k)+1\ge C_d(\cstar_2(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $\cstar_3(k)\ge1+\lfloor 2\cstar_2(k)/3\rfloor$ using an exact computational check of the orientations. No asymptotic estimate for planar deficiency is needed.
 \end{abstract}
 \noindent\textit{Keywords:} hypercube packing, square packing, deletion thresholds, sections of cubes, strip measure.\\
 \textit{MSC 2020:} 52C17, 52C15, 52A20.
@@ -30,21 +29,21 @@ A regular $k\times\cdots\times k$ grid packs $k^d$ unit $d$-cubes into a cube of
 
 For integers $d\ge2$ and $n\ge0$, let $s_d(n)$ be the infimum of side lengths of containers in which $n$ closed unit $d$-cubes can be packed with disjoint interiors; translations and orthogonal orientations of different tiles are independent. Put $s_d(0)=0$. For $n>0$, the infimum is attained by compactness of the space of bounded translations and orthogonal orientations. Let
 \[
- M_d(x)=\max\{n\ge0:s_d(n)\le x\},\qquad W_d(x)=x^d-M_d(x)\quad(x\ge0).
+ P_d(x)=\max\{n\ge0:s_d(n)\le x\},\qquad W_d(x)=x^d-P_d(x)\quad(x\ge0).
 \]
-Here and below a maximum over counts is a maximum over nonnegative integers. Define the deficiency at an integer $k\ge2$ by
+Tile counts are nonnegative integers. For each integer $k\ge2$, define the largest number of deletions that still force side $k$ by
 \[
- c_d^*(k)=\max\{j\in\{0,\dots,k^d\}:s_d(k^d-j)=k\}.
+ \cstar_d(k)=\max\{j\in\{0,\dots,k^d\}:s_d(k^d-j)=k\}.
 \]
 Since $s_d(n)$ is nondecreasing in $n$ and $s_d(k^d)=k$, the set of such $j$ is an initial interval. Write
 \begin{equation}\label{eq:defD}
- D_d(k)=c_d^*(k)+1=k^d-\max\{n:s_d(n)<k\}.
+ D_d(k)=\cstar_d(k)+1=k^d-P_d(k^-),\qquad P_d(k^-)=\max\{n:s_d(n)<k\}.
 \end{equation}
-Thus $D_d(k)$ is the smallest number of deletions permitting strict compression. The right-hand maximum is finite and realized by a packing at a side below $k$. Monotonicity and integer-valuedness of $M_d$ also give
+Thus the deficiency $D_d(k)$ is the minimum number of deletions needed for strict compression. The maximum $P_d(k^-)$ is finite and attained at some side below $k$. Monotonicity and integer-valuedness of $P_d$ also give
 \begin{equation}\label{eq:leftlimit}
  \lim_{x\uparrow k}W_d(x)=D_d(k).
 \end{equation}
-Indeed, $M_d(x)$ is constant and equal to the strict packing count for all $x<k$ sufficiently close to $k$.
+Indeed, $P_d(x)$ is constant and equal to the strict packing count for all $x<k$ sufficiently close to $k$.
 
 The planar problem has a substantial literature; see the survey and catalogue in \cite{Atlas}, and \cite{KearneyShiu,Strip} for lower bounds on $s_2(n)$. Friedman's cube-packing catalogue \cite{Friedman} records constructions in dimension three. The Square Packing Atlas \cite[Section 8]{Atlas} explicitly asks whether, for every fixed $j$, the equality $s_3(k^3-j)=k$ holds for all large $k$, and notes the absence of a printed proof of the single-deletion case in its survey. Our first result proves the single-deletion case for all dimensions and all integral side lengths.
 
@@ -74,7 +73,7 @@ The deletion estimate with its integer offset is given in
 Corollary~\ref{cor:offset}. In dimension three the companion paper
 proves the explicit bound
 \begin{equation}\label{eq:main}
- c_3^*(k)\ge1+\left\lfloor 2c_2^*(k)/3\right\rfloor\qquad(k\ge2).
+ \cstar_3(k)\ge1+\left\lfloor 2\cstar_2(k)/3\right\rfloor\qquad(k\ge2).
 \end{equation}
 Its proof and the finite orientation certificate appear in \cite{Cube}.
 The arbitrary-dimensional results below hold independently of any growth
@@ -305,7 +304,7 @@ The ordinary grid supplies the upper bound $s_d(k^d-1)\le k$.
 \begin{proposition}[A stronger side-two bound]\label{prop:two}
 For every integer $d\ge2$,
 \begin{equation}\label{eq:smallcount}
- c_d^*(2)\ge 2^d-\left\lceil(1+\sqrt2)2^{d-2}\right\rceil.
+ \cstar_d(2)\ge 2^d-\left\lceil(1+\sqrt2)2^{d-2}\right\rceil.
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -462,9 +461,9 @@ Thus $|n_j-e_j|^2\le2\cdot4^d U(Q)$. Summing over $j$ proves the lemma with $A_d
 \end{figure}
 
 \subsection{Proof of the transfer theorem}
-We now combine the preceding local lemmas. Fix $x\ge1$, and choose a packing of $M_d(x)$ tiles at this side length. Let $W=W_d(x)=\vol_d(\mathcal U)$. Fubini's theorem gives a plane $P_{\mathbf r}$ with $\mathbf r\in I$ for which the uncovered area of the square $[0,x]^d\cap P_{\mathbf r}$ is at most $2^{d-2}W$, the average upper bound over $I$. We may choose the plane so that intersections of different tiles have zero planar area; this holds for almost every $\mathbf r$ by Fubini, since each pair has zero common $d$-volume.
+We now combine the preceding local lemmas. Fix $x\ge1$, and choose a packing of $P_d(x)$ tiles at this side length. Let $W=W_d(x)=\vol_d(\mathcal U)$. Fubini's theorem gives a plane $P_{\mathbf r}$ with $\mathbf r\in I$ for which the uncovered area of the square $[0,x]^d\cap P_{\mathbf r}$ is at most $2^{d-2}W$, the average upper bound over $I$. We may choose the plane so that intersections of different tiles have zero planar area; this holds for almost every $\mathbf r$ by Fubini, since each pair has zero common $d$-volume.
 
-Write $G$ for the number of good tiles meeting this plane. By Lemma~\ref{lem:good}, each good tile supplies an exact unit square; these squares have disjoint interiors. Thus $G\le M_2(x)$. By Lemmas~\ref{lem:good} and \ref{lem:gap}, each good tile contributes section area at most $1+2A_dU(Q)$. A section of any tile has area at most $d$, since the tile is contained in the ball of radius $\sqrt d/2$ about its center and hence its planar section lies in a square of side $\sqrt d$. By Lemma~\ref{lem:bad}, the section area of a bad tile is therefore at most $dU(Q)/\eta_d$.
+Write $G$ for the number of good tiles meeting this plane. By Lemma~\ref{lem:good}, each good tile supplies an exact unit square; these squares have disjoint interiors. Thus $G\le P_2(x)$. By Lemmas~\ref{lem:good} and \ref{lem:gap}, each good tile contributes section area at most $1+2A_dU(Q)$. A section of any tile has area at most $d$, since the tile is contained in the ball of radius $\sqrt d/2$ about its center and hence its planar section lies in a square of side $\sqrt d$. By Lemma~\ref{lem:bad}, the section area of a bad tile is therefore at most $dU(Q)/\eta_d$.
 
 The neighborhoods $B(p_Q,R_d)$ have bounded overlap independently of the packing and $x$. Indeed, for any point in such a neighborhood, the center of $Q$ is at distance at most $R_d+\sqrt d/2$. The disjoint inscribed radius-$1/2$ balls centered at those centers all lie within a ball of radius $R_d+\sqrt d/2+1/2$, so at most
 \[
@@ -473,9 +472,9 @@ The neighborhoods $B(p_Q,R_d)$ have bounded overlap independently of the packing
 of these neighborhoods can cover any given point. In particular, $\sum_Q U(Q)\le J_dW$. Summing the section areas and the uncovered area gives
 \begin{align*}
  x^2 &\le G+\max(2A_d,d/\eta_d)\sum_Q U(Q)+2^{d-2}W\\
- &\le M_2(x)+\left(2^{d-2}+J_d\max(2A_d,d/\eta_d)\right)W.
+ &\le P_2(x)+\left(2^{d-2}+J_d\max(2A_d,d/\eta_d)\right)W.
 \end{align*}
-Subtracting $M_2(x)$ proves \eqref{eq:waste} with
+Subtracting $P_2(x)$ proves \eqref{eq:waste} with
 \[
  C_d=\left(2^{d-2}+J_d\max(2A_d,d/\eta_d)\right)^{-1}.
 \]
@@ -484,28 +483,28 @@ This constant depends only on $d$ and is strictly positive. We take $C_2=1$. Tak
 \begin{corollary}[A transfer with a deletion offset]\label{cor:offset}
 For each $d\ge2$, there exists $a_d>0$ such that for every integer $k\ge2$,
 \begin{equation}\label{eq:offset}
- c_d^*(k)\ge1+\lfloor a_dc_2^*(k)\rfloor.
+ \cstar_d(k)\ge1+\lfloor a_d\cstar_2(k)\rfloor.
 \end{equation}
 \end{corollary}
 \begin{proof}
-Set $a_d=C_d/2$. By Theorems~\ref{thm:one} and \ref{thm:waste}, $D=D_d(k)\ge2$ and $D\ge C_d(c_2^*(k)+1)$. Thus $a_dc_2^*(k)<D/2\le D-1$. Integrality gives $\lfloor a_dc_2^*(k)\rfloor\le D-2$, which is exactly \eqref{eq:offset}.
+Set $a_d=C_d/2$. By Theorems~\ref{thm:one} and \ref{thm:waste}, $D=D_d(k)\ge2$ and $D\ge C_d(\cstar_2(k)+1)$. Thus $a_d\cstar_2(k)<D/2\le D-1$. Integrality gives $\lfloor a_d\cstar_2(k)\rfloor\le D-2$, which is exactly \eqref{eq:offset}.
 \end{proof}
 
 \paragraph{A direct comparison in dimension three.}
 The cubic dichotomy in \cite{Cube} also gives $W_3(x)\ge W_2(x)/3$ for every real $x\ge1$.
 To see this, fix a packing of $N$ cubes at side $x$. Choose $y>x$ close enough that
-$M_2(y)=M_2(x)$. Such a choice is possible since the least side for
-$M_2(x)+1$ squares is attained and exceeds $x$. Separate the closed cubes
+$P_2(y)=P_2(x)$. Such a choice is possible since the least side for
+$P_2(x)+1$ squares is attained and exceeds $x$. Separate the closed cubes
 within the enlarged container as in Section~\ref{sec:measure}.
 Use the volume above height one and half the area in the plane at height one.
 The container has total score $y^2(y-1/2)$, and cap compensation gives score at
 least one for each tile whose center is at height at least one.
 Let $L$ count the remaining tiles. Each has section area at least one at height $7/8$,
-so $L\le y^2$. If $G$ of these sections contain a unit square, then $G\le M_2(x)$.
+so $L\le y^2$. If $G$ of these sections contain a unit square, then $G\le P_2(x)$.
 These $G$ tiles score at least $1/2$, and the cubic dichotomy gives at least $5/6$
 for the other $L-G$ tiles. Consequently
 \[
- N\le y^2(y-1/2)+L/6+G/3\le y^3-\bigl(y^2-M_2(x)\bigr)/3.
+ N\le y^2(y-1/2)+L/6+G/3\le y^3-\bigl(y^2-P_2(x)\bigr)/3.
 \]
 Letting $y\downarrow x$ proves the comparison.
 
@@ -514,18 +513,18 @@ Letting $y\downarrow x$ proves the comparison.
 For integers $d,k\ge2$ and $0\le j\le k^d$, the following implications hold:
 \begin{align*}
  &j=1\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
- &1+\lfloor a_dc_2^*(k)\rfloor\ge j\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
- &1+\lfloor 2c_2^*(k)/3\rfloor\ge j\quad\Longrightarrow\quad s_3(k^3-j)=k\qquad(d=3).
+ &1+\lfloor a_d\cstar_2(k)\rfloor\ge j\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
+ &1+\lfloor 2\cstar_2(k)/3\rfloor\ge j\quad\Longrightarrow\quad s_3(k^3-j)=k\qquad(d=3).
 \end{align*}
 \end{corollary}
 The first assertion is unconditional; the second and third follow from the transfer inequalities. In particular, the planar result $s_2(6)=3$ \cite{KearneyShiu} implies $s_3(24)=3$. More generally, all known planar lower bounds on deficiency immediately give corresponding bounds in dimension three through the explicit coefficient. No specific planar bound is used to prove the transfer itself.
 
 \begin{corollary}[Transfer of growth]\label{cor:growth}
-If $c_2^*(k)\to\infty$, then for every fixed $d\ge2$ and every fixed integer $j\ge0$,
+If $\cstar_2(k)\to\infty$, then for every fixed $d\ge2$ and every fixed integer $j\ge0$,
 \[
  s_d(k^d-j)=k\quad\text{for all sufficiently large }k.
 \]
-More generally, if $c_2^*(k)=\Omega(g(k))$ for a nonnegative function $g$, then $c_d^*(k)=\Omega_d(g(k))$ for each fixed $d$. Any planar lower bound on $W_2(x)$ likewise transfers to $W_d(x)$ up to a positive constant depending only on $d$.
+More generally, if $\cstar_2(k)=\Omega(g(k))$ for a nonnegative function $g$, then $\cstar_d(k)=\Omega_d(g(k))$ for each fixed $d$. Any planar lower bound on $W_2(x)$ likewise transfers to $W_d(x)$ up to a positive constant depending only on $d$.
 \end{corollary}
 \begin{proof}
 The first two assertions follow from Corollary~\ref{cor:offset} and the last one is Theorem~\ref{thm:waste}.

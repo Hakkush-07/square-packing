@@ -1,6 +1,6 @@
 # Related problems in square packing
 
-[All results](../README.md#results) · [Packing unit squares](square-packing.md) · [Proof guide](../docs/wasted-space.md) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Packing unit squares](square-packing.md) · [Wasted space](wasted-space.md) · [Verification](verification.md)
 
 How much waste does a sloping wall force? Can an efficient packing survive a change in the size of the container?
 
@@ -60,7 +60,7 @@ Choose a common compression margin $\varepsilon>0$ for the original square and t
 
 ### Twelve steps and the envelope
 
-The [reusable corner construction](square-packing.md#twelve-steps-and-a-reusable-corner) gives a bound for every starting index. Write $F(j)=\min_{1\le i\le j}(D(i)+j-i)$. For integers $k,r\ge1$,
+The [reusable corner construction](grid-deficiency.md#twelve-steps-and-a-reusable-corner) gives a bound for every starting index. Write $F(j)=\min_{1\le i\le j}(D(i)+j-i)$. For integers $k,r\ge1$,
 
 ```math
 D(k+r)-D(k)\le F(r+1)

@@ -1,6 +1,6 @@
 # Effective deficiency
 
-[Result](../../../results/square-packing.md#an-explicit-deletion-bound-for-every-grid) · [Paper](../../../papers/two-angle-thresholds-for-square-deficiency.pdf) · [Lean](../../../SquarePacking/Deficiency/Effective/Bound.lean) · [Checker](verify.py)
+[Result](../../../docs/grid-deficiency.md#an-explicit-deletion-bound-for-every-grid) · [Paper](../../../papers/two-angle-thresholds-for-square-deficiency.pdf) · [Lean](../../../SquarePacking/Deficiency/Effective/Bound.lean) · [Checker](verify.py)
 
 Run from the repository root with Python 3.10 or later. The checker uses only the standard library and runs in the [continuous checks](../../../.github/workflows/verify.yml).
 

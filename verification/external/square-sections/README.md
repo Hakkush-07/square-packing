@@ -6,7 +6,7 @@ For one arbitrarily oriented unit cube in a slab of height five, let $A_Q(z)$ be
 \sum_z \bigl(x_z A_Q(z)+y_z J_Q(z)\bigr)\ge1 .
 ```
 
-Summing this inequality over a packing at side $L<5$ forces twenty square-containing sections at a common height when there are 114 cubes. Lean and the external checks establish the one-cube estimate together. The catalog identifies the planar assumptions for each further bound. [Paper](../../../papers/twenty-squares-from-114-cubes.pdf) · [Finite cube catalog](../../../results/finite-cube-packing.md#twenty-squares-from-114-cubes)
+Summing this inequality over a packing at side $L<5$ forces twenty square-containing sections at a common height when there are 114 cubes. Lean and the external checks establish the one-cube estimate together. The catalog identifies the planar assumptions for each further bound. [Paper](../../../papers/twenty-squares-from-114-cubes.pdf) · [Finite cube catalog](../../../docs/finite-cube-packing.md#twenty-squares-from-114-cubes)
 
 ## Replay
 

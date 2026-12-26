@@ -1,15 +1,13 @@
 # Deficiency coefficients
 
-[Results](../../../results/square-packing.md#deficiency-coefficients) · [Lower-bound manuscript](../../../papers/separating-the-two-directions-in-square-packing.pdf) · [Upper-bound manuscript](../../../papers/square-packing-just-below-an-integer.pdf) · [Lean](../../../SquarePacking/Deficiency/Coefficients/)
+[Results](../../../docs/grid-deficiency.md#deficiency-coefficients) · [Lower-bound manuscript](../../../papers/separating-the-two-directions-in-square-packing.pdf) · [Upper-bound manuscript](../../../papers/square-packing-just-below-an-integer.pdf) · [Lean](../../../SquarePacking/Deficiency/Coefficients/)
 
 Run from the repository root. Both Python checks use only the standard library. They run in the [continuous checks](../../../.github/workflows/verify.yml).
 
 ```sh
 python3 -IBu verification/external/coefficients/separated.py
 python3 -IBu verification/external/coefficients/blocks.py
-lake build SquarePacking.Deficiency.Coefficients.Paths SquarePacking.Deficiency.Coefficients.Budget
-lake build SquarePacking.Deficiency.Coefficients.Middle
-lake build SquarePacking.Deficiency.Coefficients.Blocks SquarePacking.Deficiency.Coefficients.Limits
+lake build SquarePacking.Deficiency.Coefficients SquarePacking.Deficiency.Asymptotics
 ```
 
 ## Lower bound
@@ -65,4 +63,6 @@ The full construction remains a paper proof. In particular the examples do not c
 
 ## Limit points
 
-The [join](../../../SquarePacking/Deficiency/Coefficients/Join.lean#L56) is a direct Lean construction for every pair of positive integers. It uses no external geometry tests. The [interval theorem](../../../SquarePacking/Deficiency/Coefficients/Limits.lean#L45) assumes only eventual boundedness above of the normalized deficiency, supplied by [Ryu’s upper order](https://doi.org/10.5281/zenodo.23278927). It is independent of both proposed coefficients. Section 2 gives a sufficient condition for convergence. The required dilation estimates remain open.
+Lean proves the [closed interval of limit points](../../../SquarePacking/Deficiency/Asymptotics.lean#L58) independently of the two coefficient estimates and the checks in this directory. The [join](../../../SquarePacking/Deficiency/Coefficients/Join.lean#L52) controls upward steps. The [four-orientation construction](../../../SquarePacking/Deficiency/Asymptotics.lean#L23) gives $D(k)/k^{3/8}\le18000$ for $k\ge10^{32}$, supplying the hypothesis of the [interval argument](../../../SquarePacking/Deficiency/Coefficients/Limits.lean#L45).
+
+Section 2 of [Square packing just below an integer](../../../papers/square-packing-just-below-an-integer.pdf) gives a sufficient condition for convergence. The required dilation estimates remain open.

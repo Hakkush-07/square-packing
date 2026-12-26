@@ -46,12 +46,19 @@ def main : IO Unit := do
   let orientation := `CubePacking.SideThree.Orientation.Certificate
   let checks := orientation :: extraSideThree
   let constraints := [
+      -- The side bounds take the waste inequality as input. The obstruction
+      -- takes the two test estimates as inputs and can be checked without their proofs.
+      (`WastedSpace.GridThreshold.SideBounds, [`WastedSpace.GridThreshold.Cells,
+        `WastedSpace.GridThreshold.PhaseCount, `WastedSpace.GridThreshold.StrictSign]),
+      (`WastedSpace.GridThreshold.Obstruction, [`WastedSpace.GridThreshold.StrictSign,
+        `WastedSpace.GridThreshold.CutoffFourier, `WastedSpace.GridThreshold.SmoothedDerivatives]),
       (`Finite.Goebel, [`Finite.Measure, `WastedSpace]),
       (`Finite.Grid, [`Finite.HalfIntegers, `Finite.Goebel, `WastedSpace]),
       (`Finite.HalfIntegers, [`Finite.Endpoints, `Finite.Goebel, `WastedSpace]),
       (`Finite.SixDeletions, [`Finite.Grid, `Finite.HalfIntegers, `CubePacking.SixFace, `WastedSpace]),
       (`Finite.SevenDeletions, [`Finite.Grid, `Finite.HalfIntegers, `Finite.SixDeletions,
         `CubePacking.SixFace, `WastedSpace]),
+      (`Finite.EightDeletions, [`CubePacking.SixFace]),
       (`CubePacking.SixFace.Certificate, geometry),
       (`CubePacking.Dichotomy.Grid, geometry),
       (`CubePacking.SquareSections, [`CubePacking.GridCover, `CubePacking.SixFace, `CubePacking.Sixteen]),
@@ -62,7 +69,16 @@ def main : IO Unit := do
       (`Piercing.SideThree.Twenty, [`Piercing.SideThree.FractionalLower, `CubePacking.TwentyTwo,
         `CubePacking.SideThree.Classification, `CubePacking.Sixteen]),
       (`CubePacking.Transfer, [`Deficiency, `CubePacking.SixFace]),
-      (`CubePacking.SixFace, [`Deficiency, `CubePacking.Transfer, `Finite.SixDeletions]),
+      (`CubePacking.SixFace, [`Deficiency, `CubePacking.Transfer, `Finite.SixDeletions,
+        `Finite.SevenDeletions, `Finite.EightDeletions]),
+      (`CubePacking.NineDeletions, [`CubePacking.SevenDeletions, `Finite.EightDeletions,
+        `CubePacking.GridCover]),
+      (`CubePacking.TenDeletions, [`CubePacking.SevenDeletions, `CubePacking.GridCover]),
+      (`CubePacking.ElevenDeletions, [`Finite.SevenDeletions, `Finite.EightDeletions,
+        `CubePacking.SevenDeletions, `CubePacking.GridCover]),
+      -- Each cubic upper bound should build with its own planar construction.
+      (`CubePacking.Asymptotics.DeletionUpper, [`CubePacking.Asymptotics.Staircase]),
+      (`CubePacking.Asymptotics.Staircase, [`Deficiency.Asymptotics]),
       (`HypercubePacking, [`CubePacking.SixFace, `CubePacking.Finite, `CubePacking.TwentyTwo])]
   for (entry, forbidden) in constraints ++ checks.map (·, geometry) do
     let deps ← reachable graph (`SquarePacking ++ entry)

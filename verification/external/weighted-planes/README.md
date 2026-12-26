@@ -1,6 +1,6 @@
 # Weighted planes at sides four through eight
 
-[Minimum side results](../../../results/finite-cube-packing.md#weighted-parallel-planes) · [Lean reduction](../../../SquarePacking/CubePacking/GridCover.lean) · [Verifier](slabs.cpp) · [Expected output](expected.txt)
+[Minimum side results](../../../docs/finite-cube-packing.md#weighted-parallel-planes) · [Lean reduction](../../../SquarePacking/CubePacking/GridCover.lean) · [Verifier](slabs.cpp) · [Expected output](expected.txt)
 
 The Lean theorem `GridPlanes.minimumSide_eq_of_cover` takes a single computational hypothesis at each side $k$,
 

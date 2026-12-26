@@ -46,10 +46,6 @@ private theorem shrink {m : ℕ} {d e : ℝ} {n : ℝ} (hd : 0 < d) (he : e ≤ 
     rintro p ⟨x, x', y, y'⟩
     exact ⟨by linarith, by linarith, by linarith, by linarith⟩) le_rfl
 
-private theorem cost (k : ℕ) :
-    (packingDeficiency k : ℝ) = (k : ℝ) ^ 2 - strictPackingNumber k := by
-  rw [packingDeficiency, Nat.cast_sub (strictPackingNumber_le_sq k), Nat.cast_pow]
-
 set_option maxHeartbeats 800000 in
 -- Check all pairwise separations and the four wall bounds for each region.
 /-- The one lost tile makes D + 1 subadditive on positive integers. -/
@@ -113,7 +109,7 @@ theorem join {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) :
       change room (M + N) _ _
       exact ⟨by linarith, by linarith, by linarith, by linarith⟩))
   apply Nat.cast_le (α := ℝ) |>.mp
-  rw [cost, Nat.cast_add, Nat.cast_add, Nat.cast_one, Nat.cast_add, cost, cost]
+  simp only [Nat.cast_add, Nat.cast_one, packingDeficiency_real]
   dsimp [M, N] at le
   linarith
 

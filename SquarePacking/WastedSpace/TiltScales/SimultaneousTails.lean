@@ -54,11 +54,6 @@ theorem formula (B : Finset ℝ) :
     tauto
   rw [budget, e, Nat.add_comm]
 
-private theorem larger {L : ℝ} {n : ℕ} {P : Packing (Fin n) L L} (h : P.UsesAtMost (budget B))
-    (le : budget B ≤ m) : P.UsesAtMost m := by
-  obtain ⟨S,b,s⟩ := h
-  exact ⟨S,b.trans le,s⟩
-
 theorem away_iff (valid : Valid B) (hd : 0 < δ) (hu : δ ≤ 1 / 2) :
     Away B δ m ↔ budget B ≤ m := by
   constructor
@@ -78,7 +73,7 @@ theorem away_iff (valid : Valid B) (hd : 0 < δ) (hu : δ ≤ 1 / 2) :
     filter_upwards [h] with L ok
     intro _
     obtain ⟨n,P,waste,angles,counts⟩ := ok
-    exact ⟨n,P,waste,larger angles le,counts⟩
+    exact ⟨n, P, waste, angles.mono le, counts⟩
 
 theorem extra_iff (valid : Valid B) (hd : 2000 ≤ D) :
     Extra B D m ↔ budget B ≤ m := by
@@ -93,7 +88,7 @@ theorem extra_iff (valid : Valid B) (hd : 2000 ≤ D) :
     refine ⟨c,cp,?_⟩
     filter_upwards [extra_area hd,(large_side hd).eventually h] with k area can
     obtain ⟨P,angles,counts⟩ := can (k ^ 2 + 1) area.2.1 area.2.2
-    exact ⟨P,larger angles le,counts⟩
+    exact ⟨P, angles.mono le, counts⟩
 
 /-- With m ≥ 3 orientations the maximum is m − 2 targets. Equality
 uniquely specifies the finite list of successive halvings. -/

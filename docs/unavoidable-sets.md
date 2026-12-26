@@ -1,6 +1,6 @@
 # Unavoidable sets in finite boxes
 
-[All results](../README.md#results) · [Piercing density](piercing-density.md) · [Finite cube packings](finite-cube-packing.md) · [Lean library](../SquarePacking/Piercing.lean) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Piercing density](piercing-density.md) · [Finite cube packings](finite-cube-packing.md) · [Lean library](../SquarePacking/Piercing.lean) · [Verification](verification.md)
 
 How few points can we mark in a box so that every unit cube placed inside it contains a mark? Such a set is **unavoidable**. The cubes may rotate freely. In a cube of side two the centre alone meets every closed unit cube, yet eight marks are needed to hit every tile interior.
 
@@ -53,13 +53,13 @@ n\le\tau_d^\ast(L)\le\tau_d(L)\le\tau_d^\circ(L).
 
 The strict inequality matters. Starting from a packing below side $L$, move the centres apart by a common dilation while keeping the tiles at unit size. The resulting closed tiles fit inside the box and are disjoint, so their masses add. A set of ordinary marks is a measure with one unit of mass at each point. For interior hits, disjoint interiors already suffice at side $L$ itself. [Separation](../SquarePacking/HypercubePacking/Separation.lean) · [Fractional bound](../SquarePacking/Piercing/Fractional.lean#L105) · [Unit point masses](../SquarePacking/Piercing/Fractional.lean#L65) · [Interior count](../SquarePacking/Piercing/Numbers.lean#L110)
 
-The implication also works across dimensions. If $s_j(n)<L$, then
+The implication also works across dimensions. If $s_d(n)<L$ in dimension $d\ge1$, then for every integer $e\ge0$,
 
 ```math
-\tau_{j+k}(L)\ge n\,\tau_k(L).
+\tau_{d+e}(L)\ge n\,\tau_e(L).
 ```
 
-Take the product of each of the $n$ separated tiles with $[0,L]^k$. Marks in each product must project to an unavoidable set in dimension $k$, and the products are disjoint. [Projection proof](../SquarePacking/Piercing/Product.lean) · [Transfer theorem](../SquarePacking/Piercing/Transfer.lean#L52)
+Take the product of each of the $n$ separated tiles with $[0,L]^e$. Marks in each product must project to an unavoidable set in dimension $e$, and the products are disjoint. [Projection proof](../SquarePacking/Piercing/Product.lean) · [Transfer theorem](../SquarePacking/Piercing/Transfer.lean#L52)
 
 ## Why nine and ten are skipped
 
@@ -85,7 +85,7 @@ At side $2.708$, take the container centre as the origin and put $h=0.354$. Mark
 (h,h,0),\qquad (0,-h,h),\qquad (-h,0,-h).
 ```
 
-![The eight vertices of the inner cube, then the same vertices with three edge midpoints in orange](../docs/assets/eight-to-eleven.svg)
+![The eight vertices of the inner cube, then the same vertices with three edge midpoints in orange](assets/eight-to-eleven.svg)
 
 Each of the six faces of the inner cube contains exactly one of the new marks. On opposite faces the selected edges run in different directions. This geometry matters because the face diagonals now have length $0.708\sqrt2>1$. Two opposite vertices can lie beyond opposite faces of a tilted tile. If that happens, a tile axis is almost parallel to the diagonal. In coordinates along the two diagonals, the proof shows that a tile missing the vertices must then contain one of the midpoints. [Coordinates](../SquarePacking/Piercing/Eleven/Marks.lean#L43) · [Diagonal estimates](../SquarePacking/Piercing/Eleven/Eliminate.lean) · [All placements](../SquarePacking/Piercing/Eleven/Placement.lean#L34)
 
@@ -142,7 +142,7 @@ For the lower bound, give weights to a family of moving test cubes. Every admiss
 
 The simpler bound already explains a limitation of packing arguments. If 17 cubes fit below side three, one can separate their closed tiles at side three. Counting one unit of mass per tile would give a contradiction only from a measure of mass strictly below 17. In fact $\tau_d^\ast$ is [left-continuous for $L>\sqrt d$](../SquarePacking/Piercing/Fractional/Continuity.lean). Thus $\tau_3^\ast(L)>17$ for all $L$ sufficiently close to three from below, even if one chooses a different measure for each side. The 42-mark construction does exclude 19 cubes. It puts mass $1/3$ on each of 30 marks and $2/3$ on each of 12 edge midpoints. [42-mark proof](finite-cube-packing.md#why-19-cubes-need-side-three) · [Orientation check](../verification/external/side-three-covers/README.md)
 
-Lean constructs the [moving cubes](../SquarePacking/Piercing/SideThree/Orbits.lean) and proves all eight rows of the [incidence table](../SquarePacking/Piercing/SideThree/Orbits/Table.lean). At the centre, two opposite motions about one diagonal suffice. Both [lower bounds](../SquarePacking/Piercing/SideThree/FractionalLower.lean) are unconditional. Only the upper endpoint uses the independent orientation certificate. [Verification guide](../docs/verification.md#fractional-piercing-at-side-three)
+Lean constructs the [moving cubes](../SquarePacking/Piercing/SideThree/Orbits.lean) and proves all eight rows of the [incidence table](../SquarePacking/Piercing/SideThree/Orbits/Table.lean). At the centre, two opposite motions about one diagonal suffice. Both [lower bounds](../SquarePacking/Piercing/SideThree/FractionalLower.lean) are unconditional. Only the upper endpoint uses the independent orientation certificate. [Verification guide](verification.md#fractional-piercing-at-side-three)
 
 ### Twenty marks at side three
 

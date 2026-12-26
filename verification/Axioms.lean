@@ -235,6 +235,11 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_seven_deletions
 
+/-- info: 'SquarePacking.Finite.minimumSide_seven_deletions_of_eleven' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_seven_deletions_of_eleven
+
 /-- info: 'SquarePacking.Finite.Selector.intersects_of_projections' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -425,6 +430,96 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.eight_le_packingDeficiency_of_five
 
+/-- info: 'SquarePacking.CubePacking.le_cStar_of_planar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.le_cStar_of_planar
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_interval_of_le_cStar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_interval_of_le_cStar
+
+/-- info: 'SquarePacking.CubePacking.nine_le_cStar_of_planar_seven' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.nine_le_cStar_of_planar_seven
+
+/-- info: 'SquarePacking.CubePacking.nine_le_cStar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.nine_le_cStar
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_nine_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_nine_deletions
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_nine_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_nine_deletions_interval
+
+/-- info: 'SquarePacking.CubePacking.ten_le_packingDeficiency' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.ten_le_packingDeficiency
+
+/-- info: 'SquarePacking.CubePacking.ten_le_cStar_of_planar_eight' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.ten_le_cStar_of_planar_eight
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_cube_sub_ten_of_planar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_cube_sub_ten_of_planar
+
+/-- info: 'SquarePacking.CubePacking.ten_le_cStar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.ten_le_cStar
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_ten_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_ten_deletions
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_ten_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_ten_deletions_interval
+
+/-- info: 'SquarePacking.CubePacking.eleven_le_packingDeficiency' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eleven_le_packingDeficiency
+
+/-- info: 'SquarePacking.CubePacking.eleven_le_cStar_of_planar_nine' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eleven_le_cStar_of_planar_nine
+
+/-- info: 'SquarePacking.CubePacking.eleven_le_cStar' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eleven_le_cStar
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_eleven_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_eleven_deletions
+
+/-- info: 'SquarePacking.CubePacking.minimumSide_eleven_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.minimumSide_eleven_deletions_interval
+
+/-- info: 'SquarePacking.CubePacking.twelve_le_packingDeficiency' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.twelve_le_packingDeficiency
+
 /-- info: 'SquarePacking.exists_phase_edge_flux_bound' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -475,6 +570,16 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.cStar_three_eighths
 
+/-- info: 'SquarePacking.Deficiency.packingDeficiency_three_eighths_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.packingDeficiency_three_eighths_upper
+
+/-- info: 'SquarePacking.Deficiency.cStar_three_eighths_theta' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.cStar_three_eighths_theta
+
 /-- info: 'SquarePacking.Deficiency.Coefficients.join' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -484,6 +589,16 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Coefficients.limit_points
+
+/-- info: 'SquarePacking.Deficiency.Coefficients.normalized_eventually_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Coefficients.normalized_eventually_le
+
+/-- info: 'SquarePacking.Deficiency.Coefficients.normalized_deficiency_limit_points' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Coefficients.normalized_deficiency_limit_points
 
 /-- info: 'SquarePacking.Deficiency.Coefficients.budget' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -1929,6 +2044,11 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.HypercubePacking.cStar_three_isBigO_of_planar
+
+/-- info: 'SquarePacking.HypercubePacking.cStar_three_eleven_eighths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HypercubePacking.cStar_three_eleven_eighths
 
 /-- info: 'SquarePacking.HypercubePacking.cStar_three_seven_fifths' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -5308,3 +5428,33 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Piercing.Planar.Disk.interior_annuli
+
+/-- info: 'SquarePacking.Packing.firstTiles' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Packing.firstTiles
+
+/-- info: 'SquarePacking.Packing.UsesAtMost.firstTiles' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Packing.UsesAtMost.firstTiles
+
+/-- info: 'SquarePacking.Packing.UsesAtMost.mono' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Packing.UsesAtMost.mono
+
+/-- info: 'SquarePacking.WastedSpace.Staircase.Fits.toPackingExact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.WastedSpace.Staircase.Fits.toPackingExact
+
+/-- info: 'SquarePacking.packingDeficiency_real' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.packingDeficiency_real
+
+/-- info: 'SquarePacking.sq_sub_strictPackingNumber' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.sq_sub_strictPackingNumber

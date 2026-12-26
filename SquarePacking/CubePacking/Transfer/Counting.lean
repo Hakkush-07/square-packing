@@ -152,10 +152,7 @@ theorem Packing.strict_count_bound_of_penalty {ι : Type*} [Fintype ι] {x η : 
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
     nsmul_eq_mul] at hsum
   have hmass := P.sum_centralScore_lt (by omega : 2 ≤ k) hx hxk hd
-  have hD : (SquarePacking.packingDeficiency k : ℝ) + SquarePacking.strictPackingNumber k =
-      (k : ℝ) ^ 2 := by
-    exact_mod_cast Nat.sub_add_cancel (SquarePacking.strictPackingNumber_le_sq k)
-  rw [SquarePacking.packingDeficiency_eq_cStar_add_one (by omega), Nat.cast_add, Nat.cast_one] at hD
+  have hD := SquarePacking.sq_sub_strictPackingNumber (show 0 < k by omega)
   have hnear := mul_le_mul_of_nonneg_left (add_le_add hL hU) (sub_nonneg.mpr hη')
   have hgood := mul_le_mul_of_nonneg_left (add_le_add hG hJ) hη
   nlinarith only [hsum, hmass, hnear, hgood, congrArg (η * ·) hD]

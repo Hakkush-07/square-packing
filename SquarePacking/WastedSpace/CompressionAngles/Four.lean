@@ -90,9 +90,7 @@ theorem four_bounds :
   intro d m Q hd hdk
   have bound := Q.card_le_strictPackingNumber hd hdk
   rw [Fintype.card_fin] at bound
-  have eq : (packingDeficiency k : ℝ) = (k : ℝ) ^ 2 - strictPackingNumber k := by
-    rw [packingDeficiency, Nat.cast_sub (strictPackingNumber_le_sq k), Nat.cast_pow]
-  rw [packingDeficiency_eq_cStar_add_one (by omega), Nat.cast_add, Nat.cast_one] at eq
-  linarith only [eq, low, (Nat.cast_le.mpr bound : (m : ℝ) ≤ strictPackingNumber k)]
+  have cost := sq_sub_strictPackingNumber (show 0 < k by omega)
+  linarith only [cost, low, (Nat.cast_le.mpr bound : (m : ℝ) ≤ strictPackingNumber k)]
 
 end SquarePacking.WastedSpace.CompressionAngles

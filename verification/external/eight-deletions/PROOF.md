@@ -2,7 +2,7 @@
 
 **Hakan Karakuş · 24 December 2026 · Computer-assisted proof**
 
-[Certificates and replay instructions](README.md) · [Lean proof](../../../SquarePacking/Finite/EightDeletions.lean) · [Result](../../../results/square-packing.md#eight-deletions-from-a-square-grid)
+[Certificates and replay instructions](README.md) · [Lean proof](../../../SquarePacking/Finite/EightDeletions.lean) · [Result](../../../docs/finite-square-packing.md#eight-deletions-from-a-square-grid)
 
 We use the finite covering argument of asa.jp [1], extending the side-22 implementation of Joost de Winter [2] to finer cells and shorter line segments. The proof below describes the reduction, the bounds used by the program and the changes to their justification. It uses the analytic estimates of [asa.jp, §5](https://github.com/asa20261224/squares-k2-minus-8/blob/c393827610a703c1f017c534c4a9905e49971070/PROOF.md) and [de Winter’s crossing lemma](https://github.com/JoostdeWinter/square-packing/blob/97b89e9a519832ac046898290b77a35e8565c92a/s476_proof/PROOF.md). The included code checks all three witnesses entirely with integer arithmetic. A successful run depends on the stated geometric inequalities and their implementation. Lean proves the packing deduction and the reflected mass formula. The box estimates and rounding analysis in Sections 3–5 justify the external geometric check.
 

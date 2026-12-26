@@ -120,16 +120,13 @@ theorem extend {A : Set ℝ} (ha : 0 ∈ A) {k m : ℕ} (km : k ≤ m)
 theorem upper (blocks : Blocks) {m : ℕ} (hm : 36 ≤ m) :
     minimumSide (m ^ 2 + 13) ≤ m + offset := by
   have hf : 0 ≤ offset := by norm_num [offset]
-  have h : Fits univ (box (m + offset) (m + offset)) ((m : ℝ) ^ 2 + 13) := by
+  have h : Fits univ (box (m + offset) (m + offset)) ((m ^ 2 + 13 : ℕ) : ℝ) := by
+    push_cast
     apply extend (mem_univ 0) hm hf
     norm_num
     exact join blocks
-  obtain ⟨n, P, hn, _⟩ := h.toPacking
-  have hp : 0 ≤ (m : ℝ) + offset := by positivity
-  apply minimumSide_le_iff.mpr
-  refine ⟨hp, (nonempty_packing_iff hp hp).mpr (le_trans (b := n) ?_ ?_)⟩
-  · exact_mod_cast hn
-  · simpa using P.card_le_packingNumber hp hp
+  obtain ⟨P, _⟩ := h.toPackingExact
+  exact minimumSide_le_iff.mpr ⟨by positivity, ⟨P⟩⟩
 
 theorem improve1309 (blocks : Blocks) :
     minimumSide 1309 ≤ 36 + offset ∧ 36 + offset < 19 + 25 / Real.sqrt 2 := by

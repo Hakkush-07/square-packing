@@ -1,6 +1,6 @@
 # Local bounds for narrow rectangles
 
-[Result](../../../results/square-packing.md#narrow-rectangles) · [Paper](../../../papers/unit-squares-in-strips-of-width-below-two.pdf) · [Lean statements](../../../SquarePacking/Finite/Narrow.lean) · [Exact checks](verify.py)
+[Result](../../../docs/square-packing.md#narrow-rectangles) · [Paper](../../../papers/unit-squares-in-strips-of-width-below-two.pdf) · [Lean statements](../../../SquarePacking/Finite/Narrow.lean) · [Exact checks](verify.py)
 
 Run from the repository root with Python 3.10 or later.
 

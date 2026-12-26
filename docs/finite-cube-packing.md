@@ -1,20 +1,20 @@
 # Finite cube packings
 
-[All results](../README.md#results) · [Unavoidable sets](unavoidable-sets.md) · [Cube transfers](cubic-asymptotics.md#packing-cubes-in-three-dimensions) · [Hypercubes](hypercube-packing.md) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Finite square packings](finite-square-packing.md) · [Unavoidable sets](unavoidable-sets.md) · [Cube transfers](cubic-asymptotics.md#packing-cubes-in-three-dimensions) · [Hypercubes](hypercube-packing.md) · [Verification](verification.md)
 
 Let $s_3(n)$ be the least side of a cube containing $n$ unit cubes. Each tile can rotate independently. The interiors must be disjoint.
 
 ## What forces side three?
 
-The proposed computer-assisted proof for 16 cubes gives the following interval. Even after **eleven** cubes are removed from a $3\times3\times3$ grid, the remaining cubes still require side three.
+The proposed [computer-assisted proof for 16 cubes](#sixteen-cubes-and-the-common-face) shows that even after **eleven** cubes are removed from a $3\times3\times3$ grid, the remaining cubes still require side three.
 
 ```math
 \boxed{s_3(n)=3\qquad(16\le n\le27).}
 ```
 
-Any packing of more than 16 cubes contains a packing of 16, and the grid attains side three through 27. Equivalently, $c_3^{\ast}(3)\ge11$, where $c_3^{\ast}(k)+1$ is the first number of deletions permitting strict compression. Whether 15 unit cubes fit below side three remains open in this argument. The argument combines a Lean proof with [external geometric checks](../verification/external/sixteen/README.md#reproducing-the-checks).
+Any packing of more than 16 cubes contains a packing of 16, and the grid attains side three through 27. Equivalently, $c_3^{\ast}(3)\ge11$. The proof combines Lean with [external geometric checks](../verification/external/sixteen/README.md#reproducing-the-checks) to determine which marks can belong to the same tile. It leaves open whether 15 cubes fit below side three.
 
-[16 cubes and the common face](#sixteen-cubes-and-the-common-face) · [19 cubes by weighted counting](#why-19-cubes-need-side-three) · [22 cubes by a 21-point cover](#why-22-cubes-need-side-three)
+Two shorter proofs use different ways of counting. The [19-cube proof](#why-19-cubes-need-side-three) assigns weights to 42 points. The [22-cube proof](#why-22-cubes-need-side-three) gives a symmetric set of 21 points that meets every possible tile. Lean verifies the entire 21-point argument.
 
 ## Results by count
 
@@ -31,9 +31,12 @@ Any packing of more than 16 cubes contains a packing of 16, and the grid attains
 | $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
 | $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $k^3-7\le n\le k^3$, integers $k\ge9$ | $s_3(n)=k$ | [Seven deletions from a cubic grid](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid), [interval in Lean](../SquarePacking/CubePacking/SevenDeletions.lean) |
+| $k^3-7\le n\le k^3$, integers $9\le k\le10$ | $s_3(n)=k$ | [Seven deletions](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/SevenDeletions.lean) |
+| $k^3-9\le n\le k^3$, integers $11\le k\le15$ | $s_3(n)=k$ | [Nine deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/NineDeletions.lean#L26) |
+| $k^3-10\le n\le k^3$, integers $16\le k\le31$ | $s_3(n)=k$ | [Ten deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/TenDeletions.lean#L39) |
+| $k^3-11\le n\le k^3$, integers $k\ge32$ | $s_3(n)=k$ | [Eleven deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) |
 
-The last row begins at $722\le n\le729$ for side nine. Together with the [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8, it gives $s_3(k^3-7)=k$ for every integer $k\ge5$.
+Each guarantee continues at every larger grid size. The table gives the strongest of these intervals at each side. The [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8 and the transfer from side nine give $s_3(k^3-7)=k$ for every $k\ge5$. The [half-strip bound](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) then gives $s_3(1322)=11$, $s_3(4086)=16$ and $s_3(32757)=32$ at the next three starting sides.
 
 The thresholds above are the endpoints proved by these arguments. They need not be the first counts that force each side. The [planar transfer](cubic-asymptotics.md#what-the-transfer-gives-at-side-three) gives a different way to obtain exact sides from square packings. The [side-four point construction](unavoidable-sets.md#between-52-and-59-marks-at-side-four) is a separate working argument.
 
@@ -43,7 +46,7 @@ Suppose 16 cubes fit below side three. Moving their centres slightly farther apa
 
 Choose coordinates so the two edges lie on the positive $x$ face. Counting the contributions on its two neighboring faces forces $D$ to contain a face centre. Local width tests exclude the five alternatives to the centre of the common face. Convexity now puts an entire triangle in $D$. Its points are unavailable to every other tile. [Common-face argument](../verification/external/sixteen/common-face.md#which-face-centre-belongs-to-the-repeated-owner) · [Lean proof of triangle containment](../SquarePacking/CubePacking/Sixteen/Face.lean)
 
-![The positive x face. The tile D contains the triangle with vertices at the face centre and the midpoints of the top and right edges. The other two edges point to vertex 1.](../docs/assets/sixteen-cubes-common-face.svg)
+![The positive x face. The tile D contains the triangle with vertices at the face centre and the midpoints of the top and right edges. The other two edges point to vertex 1.](assets/sixteen-cubes-common-face.svg)
 
 With these three marks fixed, the corner, edge and face assignments leave **194** incidence patterns up to exchanging the two remaining axes. In 172 patterns at least one of the ten single-midpoint owners also owns two face centres. The first local tests eliminate 140 of these patterns, leaving 32. In the other 22, each single-midpoint owner holds at most one face centre. For example, in four of the 32 surviving patterns, the geometry forces both $D$ and a different tile to contain the point $(0.52,0,-0.25)$ relative to the container centre. Their disjointness rules out all four. [Case index and geometric exclusions](../verification/external/sixteen/common-face.md#the-two-branches) · [Two checks for the shared point](../verification/external/sixteen/two/)
 
@@ -51,11 +54,11 @@ With these three marks fixed, the corner, edge and face assignments leave **194*
 
 ## From unavoidable sets to packing bounds
 
-At side three, the packing arguments below use 21 ordinary marks or fractional weights of total mass 18. A separate computer-assisted argument gives 20 as the proposed minimum for ordinary marks. The fractional lower bound of $52/3$ explains why summing the guaranteed mass per tile cannot exclude 17 cubes. Requiring interior hits costs exactly 27 marks. [The three piercing conventions](unavoidable-sets.md#how-marks-bound-packings) · [Twenty ordinary marks](unavoidable-sets.md#twenty-marks-at-side-three) · [Fractional piercing](unavoidable-sets.md#fractional-piercing-at-side-three)
+A finite set of points is [unavoidable](unavoidable-sets.md#how-marks-bound-packings) if every unit cube in the container contains at least one of its points. Boundary hits count. If a packing fits in a strictly smaller box, we can expand the distances between its centres so that even the closed tiles are disjoint. Each mark can then belong to at most one tile.
 
-A finite set of points is *unavoidable* if every unit cube in the container contains at least one of its points. Boundary hits count. If a packing fits in a strictly smaller box, we can expand the distances between its centres so that even the closed tiles are disjoint. Each mark can then belong to at most one tile.
+More generally, give the marks nonnegative integer weights. If every unit tile at side $L$ receives weight at least $m>0$ and the total weight is $B$, then a packing of $n$ tiles below side $L$ satisfies $nm\le B$. This works in every dimension. [Finite piercing theorem](../SquarePacking/Piercing/Finite.lean#L66) · [Weighted theorem](../SquarePacking/Piercing/Finite.lean#L27)
 
-More generally, give the marks nonnegative integer weights. If every unit tile at side $L$ receives weight at least $m$ and the total weight is $B$, then a packing of $n$ tiles below side $L$ satisfies $nm\le B$. This argument works in every dimension. The 22-cube proof uses unit weights. The 19-cube proof uses two weights. [Finite piercing theorem](../SquarePacking/Piercing/Finite.lean#L66) · [Weighted theorem](../SquarePacking/Piercing/Finite.lean#L27)
+**Why go beyond counting?** Dividing every weight by $m$ gives a fractional cover of mass $B/m$. At side three the [fractional piercing bound](unavoidable-sets.md#fractional-piercing-at-side-three) gives $B/m\ge52/3>17$. So the inequality $n\le B/m$ alone cannot rule out even 17 cubes. The [16-cube argument](#sixteen-cubes-and-the-common-face) also uses the positions of the marks to force a whole triangle into one tile.
 
 ## Why 19 cubes need side three
 
@@ -63,7 +66,7 @@ The 19-cube theorem follows from **42 marks** with total weight $54$. Every clos
 
 The animation includes the centre of the container as a 43rd mark with weight two. Even with this extra mark, the available $56$ units fall short of the $57$ needed by 19 tiles. [Disjoint tiles](../SquarePacking/CubePacking/Geometry/Normalization.lean#L18) · [Weight per tile](../SquarePacking/CubePacking/Nineteen.lean#L22) · [Counting argument](../SquarePacking/CubePacking/Nineteen/Marks.lean#L56)
 
-![Eight cubes disappear from a 3-by-3-by-3 grid. A transparent unit cube moves through the 43 marks, highlighting the ones it contains. The final count compares the 57 units of weight needed by 19 cubes with the 56 available.](../docs/assets/nineteen-cubes.gif)
+![Eight cubes disappear from a 3-by-3-by-3 grid. A transparent unit cube moves through the 43 marks, highlighting the ones it contains. The final count compares the 57 units of weight needed by 19 cubes with the 56 available.](assets/nineteen-cubes.gif)
 
 For the 42-mark proof, measure coordinates from the container centre and take all sign choices and coordinate permutations of the following points.
 
@@ -82,15 +85,18 @@ Given this orientation cover, Lean proves both [the 42-mark covering theorem](..
 
 ## Why 22 cubes need side three
 
-Remove five cubes from a $3\times3\times3$ grid. The remaining 22 still need a container of side three, even when they can move and rotate independently.
+Start with the 27 points of $\lbrace 1,3/2,2\rbrace^3$ and remove the six face centres of the central unit cube $[1,2]^3$. Its eight vertices, twelve edge midpoints and centre remain. **Every closed unit cube inside $[0,3]^3$ contains at least one of these 21 points**, whatever its orientation.
 
-![Five cubes disappear from a 3-by-3-by-3 grid, leaving 22. The central unit cube’s 21 marks appear. As a transparent unit cube moves and rotates, the marks inside it turn gold.](../docs/assets/twenty-two-cubes.gif)
+![Five cubes disappear from a 3-by-3-by-3 grid, leaving 22. The central unit cube’s 21 marks appear. As a transparent unit cube moves and rotates, the marks inside it turn gold.](assets/twenty-two-cubes.gif)
 
-Mark the eight vertices, twelve edge midpoints, and centre of the central unit cube $[1,2]^3$. Every closed unit cube inside $[0,3]^3$ contains at least one of these 21 points. For a packing in a strictly smaller container, move the tile centres apart by a common dilation. The closed tiles become disjoint and still lie inside the side-three box. Each tile then needs a different mark. This limits a strictly smaller container to 21 cubes, and the grid attains side three. [Paper](../papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf) · [LaTeX source](../papers/twenty-two-unit-cubes-require-a-cube-of-side-three.tex) · [Lean counting argument](../SquarePacking/CubePacking/TwentyTwo.lean#L15)
+This [21-point lemma](../SquarePacking/CubePacking/TwentyTwo/Cover.lean#L38) has two consequences.
+
+- **Packing.** Below side three, the separated tiles need distinct marks. At most 21 cubes fit, and the grid holds 22 at side three. Thus [$s_3(22)=3$](../SquarePacking/CubePacking/TwentyTwo.lean#L21).
+- **Piercing.** The same points meet every possible tile, giving [$\tau_3(3)\le21$](../SquarePacking/Piercing/SideThree.lean#L21). The [20-point construction](unavoidable-sets.md#twenty-marks-at-side-three) improves this bound with additional external checks. Requiring every hit to lie in the tile interior [raises the minimum to 27](unavoidable-sets.md#cubes-of-sides-three-and-four).
 
 The geometric proof splits according to how many coordinates of a tile centre lie outside $[1,2]$. Near an edge, a half-unit chord reaches a marked height. Near a face, a disk and a four-point section lemma capture a vertex or an edge midpoint. Lean verifies these estimates for arbitrary orthogonal orientations. [Half-unit chord](../SquarePacking/CubePacking/Geometry/Sections.lean#L283) · [Four-point section](../SquarePacking/CubePacking/Geometry/FourPoints.lean#L142)
 
-[The 21-point lemma](../SquarePacking/CubePacking/TwentyTwo/Cover.lean#L38) · [The 22-cube theorem](../SquarePacking/CubePacking/TwentyTwo.lean#L21)
+[Paper](../papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf) · [LaTeX source](../papers/twenty-two-unit-cubes-require-a-cube-of-side-three.tex) · [Lean counting argument](../SquarePacking/CubePacking/TwentyTwo.lean#L15)
 
 ## Small counts and the first cube beyond a grid
 
@@ -143,7 +149,9 @@ s_3(113)\ge\sqrt{\frac{113-19\cdot0.596}{4.10624}}>4.97607.
 
 The planar result is an external input. [Evan Daniel's $s(21)=5$](https://squaremath.org/cases/21.html) independently suffices for the range starting at 115. [De Winter's submission and review](https://github.com/jlevy/squares/issues/1227)
 
-Lean derives the [one-cube inequality](../SquarePacking/CubePacking/SquareSections/LocalChecks.lean) from the phase and box checks, then proves the common-plane deduction and the implications above. The [external arithmetic](../verification/external/square-sections/arithmetic.py) checks the continuous estimates and rounding. Python and C++ replay the 201 phases and 210,793 boxes. The earlier area-only proof gives its own bound starting at 118. [Lean theorems](../SquarePacking/CubePacking/SquareSections.lean) · [Certificate and replay commands](../verification/external/square-sections/README.md) · [Earlier weighted planes](#weighted-parallel-planes)
+Lean derives the [one-cube inequality](../SquarePacking/CubePacking/SquareSections/LocalChecks.lean) from the phase and box checks, then proves the common-plane deduction and the implications above. The [external arithmetic](../verification/external/square-sections/arithmetic.py) checks the continuous estimates and rounding. Python and C++ replay the 201 phases and 210,793 boxes. [Lean theorems](../SquarePacking/CubePacking/SquareSections.lean) · [Certificate and replay commands](../verification/external/square-sections/README.md)
+
+For 118 through 125 cubes, the [weighted-plane proof](#weighted-parallel-planes) needs only section areas. It avoids both the test for a unit square inside a section and the cited planar packing bounds.
 
 ## Weighted parallel planes
 

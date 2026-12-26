@@ -1,6 +1,6 @@
 # Piercing density
 
-[All results](../README.md#results) · [Unavoidable sets in finite boxes](unavoidable-sets.md) · [Lean library](../SquarePacking/Piercing.lean) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Unavoidable sets in finite boxes](unavoidable-sets.md) · [Lean library](../SquarePacking/Piercing.lean) · [Verification](verification.md)
 
 How many marks per unit volume are needed to hit every unit cube, in every orientation, as the container grows? The answer $\rho_d$ is the same whether boundary hits count or each cube must contain a mark strictly inside. For fractional mass the limiting density is always one. In the plane the optimal density is **$2/\sqrt3$**.
 
@@ -70,7 +70,7 @@ For every real $L\ge1$ the [finite bounds](../SquarePacking/Piercing/Planar.lean
 
 Draw horizontal rows of marks one unit apart within each row. Shift each successive row half a unit to the right and put it $\sqrt3/2$ units above the last. Each mark accounts for area $\sqrt3/2$.
 
-![Three rotated unit squares on the triangular lattice. Their hits are orange.](../docs/assets/triangular-piercing.svg)
+![Three rotated unit squares on the triangular lattice. Their hits are orange.](assets/triangular-piercing.svg)
 
 Take a lattice triangle containing the centre of the square. In coordinates centred on the square and parallel to its sides, suppose all three vertices are outside. The triangle has diameter one, so two vertices cannot lie beyond opposite sides. After reflections, each vertex must satisfy $x>1/2$ or $y>1/2$. If all violate the same side, their convex hull misses the origin. If both violations occur, every vertex has $x,y>-1/2$, so all three satisfy $x+y>0$. Again the centre cannot be in their convex hull.
 

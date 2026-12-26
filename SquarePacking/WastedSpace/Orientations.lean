@@ -23,6 +23,18 @@ namespace SquarePacking
 def Packing.UsesAtMost {ι : Type*} {a b : ℝ} (P : Packing ι a b) (j : ℕ) : Prop :=
   ∃ S : Finset Real.Angle, S.card ≤ j ∧ ∀ i, orientation (P.tile i).angle ∈ S
 
+/-- The same orientation set works with a larger budget. -/
+theorem Packing.UsesAtMost.mono {ι : Type*} {a b : ℝ} {P : Packing ι a b} {i j : ℕ}
+    (angles : P.UsesAtMost i) (h : i ≤ j) : P.UsesAtMost j := by
+  obtain ⟨S, size, cover⟩ := angles
+  exact ⟨S, size.trans h, cover⟩
+
+/-- Keeping only the first `m` tiles preserves the orientation bound. -/
+theorem Packing.UsesAtMost.firstTiles {m n j : ℕ} {a b : ℝ} {P : Packing (Fin n) a b}
+    (angles : P.UsesAtMost j) (h : m ≤ n) : (P.firstTiles h).UsesAtMost j := by
+  obtain ⟨S, size, cover⟩ := angles
+  exact ⟨S, size, fun i => cover (Fin.castLE h i)⟩
+
 namespace WastedSpace
 
 /-- Maximum number of unit squares with at most j freely chosen orientations. -/
@@ -54,9 +66,8 @@ theorem orientationWaste_le {n j : ℕ} {L : ℝ} (hL : 0 ≤ L)
 theorem packing_of_le_orientationPackingNumber {j n : ℕ} {L : ℝ}
     (h : n ≤ orientationPackingNumber j L) :
     ∃ P : Packing (Fin n) L L, P.UsesAtMost j := by
-  obtain ⟨P,S,hS,ha⟩ := orientationPackingNumber_attained j L
-  exact ⟨⟨fun i => P.tile (Fin.castLE h i), fun i => P.contained _,
-    fun _ _ hij => P.disjoint ((Fin.castLE_injective h).ne hij)⟩, S,hS,fun _ => ha _⟩
+  obtain ⟨P, angles⟩ := orientationPackingNumber_attained j L
+  exact ⟨P.firstTiles h, angles.firstTiles h⟩
 
 theorem grid_le_orientationPackingNumber {j k : ℕ} {L : ℝ} (hj : 1 ≤ j) (h : (k : ℝ) ≤ L) :
     k ^ 2 ≤ orientationPackingNumber j L := by
@@ -80,9 +91,8 @@ theorem minimumWaste_le_orientationWaste (j : ℕ) {L : ℝ} (hL : 0 ≤ L) :
 theorem orientationWaste_antitone {L : ℝ} (hL : 0 ≤ L) :
     Antitone fun j => orientationWaste j L := by
   intro i j hij
-  obtain ⟨P,S,hS,hP⟩ := orientationPackingNumber_attained i L
-  simpa [Packing.waste, orientationWaste] using
-    orientationWaste_le hL P (j := j) ⟨S, hS.trans hij, hP⟩
+  obtain ⟨P, angles⟩ := orientationPackingNumber_attained i L
+  simpa [Packing.waste, orientationWaste] using orientationWaste_le hL P (angles.mono hij)
 
 open Staircase
 

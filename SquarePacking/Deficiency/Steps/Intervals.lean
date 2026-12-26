@@ -16,26 +16,21 @@ namespace SquarePacking.Deficiency.Steps
 
 open WastedSpace.Staircase
 
-
 /-- A notched packing of deficiency at most a. -/
 private def viable (k a : ℕ) := Notched k ((k : ℝ) ^ 2 - a)
-
-private theorem cost (k : ℕ) :
-    (packingDeficiency k : ℝ) = (k : ℝ) ^ 2 - strictPackingNumber k := by
-  rw [packingDeficiency, Nat.cast_sub (strictPackingNumber_le_sq k), Nat.cast_pow]
 
 private theorem viable.bound {k a : ℕ} (hk : 1 ≤ k) (f : viable k a) :
     packingDeficiency k ≤ a := by
   have h := Notched.count_le hk f
   apply Nat.cast_le (α := ℝ) |>.mp
-  rw [cost]
+  rw [packingDeficiency_real]
   linarith
 
 private theorem start (test : CornerTest) {k : ℕ} (hk : 2 ≤ k) :
     viable k (packingDeficiency k + 1) := by
   obtain ⟨d, hd, f⟩ := strict (k := k) (by omega)
   unfold viable
-  rw [Nat.cast_add, cost, Nat.cast_one,
+  rw [Nat.cast_add, packingDeficiency_real, Nat.cast_one,
     show (k : ℝ) ^ 2 - ((k ^ 2 - strictPackingNumber k : ℝ) + 1) =
       strictPackingNumber k - 1 by ring]
   exact (cut test hd f).2
@@ -66,7 +61,7 @@ private theorem add_cost (test : ChainTest) {k l a : ℕ} (hk : 2 ≤ k) (hl : 2
     (f : viable k a) : packingDeficiency (k + l) ≤ a + packingDeficiency l := by
   have le := splice test hk hl f
   apply Nat.cast_le (α := ℝ) |>.mp
-  rw [cost, Nat.cast_add, Nat.cast_add, cost]
+  rw [packingDeficiency_real, Nat.cast_add, Nat.cast_add, packingDeficiency_real]
   linarith
 
 theorem one : packingDeficiency 1 = 1 := by

@@ -16,7 +16,6 @@
 \newcommand{\e}{\mathrm e}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\dd}{\,\mathrm d}
-\newcommand{\cs}{c^\ast}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\bG}{\mathbf G}
@@ -41,15 +40,15 @@ A finite calculation sharpens this coefficient.
 Let \(s(N)\) be the smallest side of a square that contains \(N\) unit squares
 with pairwise disjoint interiors, allowing rotations. For integer \(k\ge2\) put
 \[
- \cs(k)=\max\{j\in\{0,\ldots,k^2-1\}:s(k^2-j)=k\}.
+ \cstar(k)=\max\{j\in\{0,\ldots,k^2-1\}:s(k^2-j)=k\}.
 \]
 The least number of deletions that permits a rearrangement in side
-strictly below \(k\) is \(\cs(k)+1\).
+strictly below \(k\) is \(\cstar(k)+1\).
 
 \begin{theorem}
 For \(k\to\infty\) through positive integers,
 \[
- \boxed{\displaystyle\liminf_{k\to\infty}\frac{\cs(k)}{k^{3/8}}\ge
+ \boxed{\displaystyle\liminf_{k\to\infty}\frac{\cstar(k)}{k^{3/8}}\ge
  \left(\frac{54975581388800000}{2644666443}\right)^{1/8}
  =8.21721907\ldots>8.}
 \]
@@ -1292,7 +1291,7 @@ Thus \(H>0\), and \(A=(64/(5\cc H))^{2/3}\) gives
  =\frac{27487790694400000\,m_*}{2644666443}.
 \]
 Taking any \(C\) above a putative smaller liminf gives a contradiction
-with \(D=\cs(k)+1\). This proves the theorem subject to the scalar checks.
+with \(D=\cstar(k)+1\). This proves the theorem subject to the scalar checks.
 
 \parthead{18}{From a list to an increasing path}
 We reduce \eqref{path} to a normalized inequality for every finite real list. First take absolute
@@ -1365,7 +1364,7 @@ First maximize in \(U\). Then use \(1+S\ge2\sqrt S\) and
 by weighted AM--GM. Hence \eqref{path} holds with this value.
 Substitute into \S17 with \(m_*=2\) to obtain
 \[
- \boxed{\displaystyle\liminf_{k\to\infty}\frac{\cs(k)}{k^{3/8}}
+ \boxed{\displaystyle\liminf_{k\to\infty}\frac{\cstar(k)}{k^{3/8}}
  \ge\left(\frac{2^{37}\sqrt{15}}{30375}\right)^{1/8}
  =8.04368209\ldots>8 .}
 \]
@@ -1373,9 +1372,9 @@ With \(m_*=1\) the corresponding bound is \(7.37608900\ldots\).
 
 \lead{What is needed for the integer statement.}
 Since the coefficient exceeds eight strictly, for all sufficiently
-large integers \(k\) one has \(\cs(k)\ge\lfloor8k^{3/8}\rfloor\).
+large integers \(k\) one has \(\cstar(k)\ge\lfloor8k^{3/8}\rfloor\).
 Deleting squares from a grid gives the upper bound \(k\).
-The defining equality at \(\cs(k)\) and monotonicity of \(s\)
+The defining equality at \(\cstar(k)\) and monotonicity of \(s\)
 give the matching lower bound. This consequence uses the geometric
 comparison of Appendix P but none of the following computations.
 

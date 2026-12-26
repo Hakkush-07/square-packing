@@ -1,6 +1,6 @@
 # Lower bounds for 43 and 58 squares
 
-[Results](../../../../results/square-packing.md#lower-bounds-for-43-and-58-squares) · [Lean deduction](../../../../SquarePacking/Finite/SixDeletions/Shortened.lean) · [Exact parameters](claims.csv) · [Weight edits](changes.csv) · [Geometric proof](upstream/PROOF.md)
+[Results](../../../../docs/finite-square-packing.md#lower-bounds-for-43-and-58-squares) · [Lean deduction](../../../../SquarePacking/Finite/SixDeletions/Shortened.lean) · [Exact parameters](claims.csv) · [Weight edits](changes.csv) · [Geometric proof](upstream/PROOF.md)
 
 These are the two six-deletion boards immediately below [side nine](../README.md#side-nine). The certificates give $s(43)\ge868/125=6.944$ and $s(58)\ge19951/2500=7.9804$. The exclusions apply to strictly smaller sides, with arbitrary rotations and boundary contact allowed in the original packing.
 

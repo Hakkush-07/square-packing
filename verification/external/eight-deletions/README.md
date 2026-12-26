@@ -1,6 +1,6 @@
 # Eight deletions at sides 19 through 21
 
-[Results](../../../results/square-packing.md#eight-deletions-from-a-square-grid) · [Proof and rounding analysis](PROOF.md) · [Lean](../../../SquarePacking/Finite/EightDeletions.lean)
+[Results](../../../docs/finite-square-packing.md#eight-deletions-from-a-square-grid) · [Proof and rounding analysis](PROOF.md) · [Lean](../../../SquarePacking/Finite/EightDeletions.lean)
 
 For sides 17 and 18 see the [directional selectors and point credits](selectors/README.md). The Lean mass check below reads all five boards.
 

@@ -227,6 +227,13 @@ theorem toPacking {w h : ℝ} (p : Fits A (box w h) b) :
   obtain ⟨n, P, hn, ha, -⟩ := Supplies.toPacking p
   exact ⟨n, P, hn, ha⟩
 
+/-- For an integer target, discard any surplus tiles while retaining the allowed angles. -/
+theorem toPackingExact {w h : ℝ} {n : ℕ} (p : Fits A (box w h) n) :
+    ∃ P : Packing (Fin n) w h, ∀ i, (P.tile i).angle ∈ A := by
+  obtain ⟨m, P, count, angles⟩ := p.toPacking
+  have le : n ≤ m := by exact_mod_cast count
+  exact ⟨P.firstTiles le, fun i => angles (Fin.castLE le i)⟩
+
 end Fits
 
 end SquarePacking.WastedSpace.Staircase

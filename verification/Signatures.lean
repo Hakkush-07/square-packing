@@ -44,9 +44,21 @@ example (t p : ℝ) (ht : 0 < t) (ht' : t ≤ 1 / 4)
     1 ≤ z + k * pitch * p ∨ 1 ≤ k * pitch * c - η * z :=
   WastedSpace.Staircase.row_separation t p ht ht' hp hp' k hk j
 
+example {a b : ℝ} {m n : ℕ} (P : Packing (Fin n) a b) (h : m ≤ n) (i : Fin m) :
+    (P.firstTiles h).tile i = P.tile (Fin.castLE h i) := rfl
+
+open WastedSpace.Staircase in
+example {w h : ℝ} {n : ℕ} {A : Set ℝ} (p : Fits A (box w h) n) :
+    ∃ P : Packing (Fin n) w h, ∀ i, (P.tile i).angle ∈ A :=
+  p.toPackingExact
+
 section Orientations
 
 open WastedSpace
+
+example {a b : ℝ} {m n i j : ℕ} {P : Packing (Fin n) a b} (angles : P.UsesAtMost i)
+    (h : m ≤ n) (le : i ≤ j) : (P.firstTiles h).UsesAtMost j :=
+  (angles.firstTiles h).mono le
 
 example {L : ℝ} (hL : 4000000 ^ 3 ≤ L) :
     orientationWaste 2 L ≤ 36 * L ^ (2 / 3 : ℝ) :=
@@ -995,6 +1007,17 @@ example (h : ExactChecks) {k : ℕ} (lo : 11 ≤ k) (hi : k ≤ 14) :
     minimumSide (k ^ 2 - 7) = k :=
   Finite.minimumSide_seven_deletions h lo hi
 
+example (half : CubePacking.SixFace.Replay .halfStrip) (checks : ExactChecks)
+    (middle : ∀ k : ℕ, 15 ≤ k → k ≤ 18 → minimumSide (k ^ 2 - 7) = k)
+    (large : ∀ k : ℕ, 19 ≤ k → minimumSide (k ^ 2 - 7) = k)
+    {k n : ℕ} (hk : 11 ≤ k) (lo : k ^ 3 - 9 ≤ n) (hi : n ≤ k ^ 3) :
+    minimumSide (k ^ 2 - 7) = k ∧ CubePacking.minimumSide (k ^ 3 - 9) = k ∧
+      CubePacking.minimumSide n = k ∧ 10 ≤ CubePacking.packingDeficiency k :=
+  ⟨Finite.minimumSide_seven_deletions_of_eleven checks middle large hk,
+    CubePacking.minimumSide_nine_deletions half checks middle large hk,
+    CubePacking.minimumSide_nine_deletions_interval half checks middle large hk lo hi,
+    CubePacking.ten_le_packingDeficiency half checks middle large hk⟩
+
 example (A : Lines) (h : A.Ordinary seven) : 6.875 < minimumSide 42 :=
   Finite.minimumSide_42 (A.oneSided h)
 example (A : Lines) (h : A.Ordinary eight) : 7.914 < minimumSide 57 :=
@@ -1069,7 +1092,37 @@ example {w17 : Witness 17} {w18 : Witness 18}
   Finite.minimumSide_eight_deletions mass17 cover17 mass18 cover18 mass19 cover19
     mass20 cover20 mass21 cover21 side16 side22 side23 large hk
 
+example (half : CubePacking.SixFace.Replay .halfStrip)
+    {w17 : Witness 17} {w18 : Witness 18}
+    {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
+    (mass17 : w17.mass = 280378745800) (cover17 : w17.Covers)
+    (mass18 : w18.mass = 315326047760) (cover18 : w18.Covers)
+    (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
+    (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
+    (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
+    (side16 : minimumSide 248 = 16)
+    (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
+    (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
+    {k n : ℕ} (hk : 16 ≤ k) (lo : k ^ 3 - 10 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide (k ^ 3 - 10) = k ∧ CubePacking.minimumSide n = k ∧
+      11 ≤ CubePacking.packingDeficiency k :=
+  ⟨CubePacking.minimumSide_ten_deletions half mass17 cover17 mass18 cover18
+      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk,
+    CubePacking.minimumSide_ten_deletions_interval half mass17 cover17 mass18 cover18
+      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk lo hi,
+    CubePacking.eleven_le_packingDeficiency half mass17 cover17 mass18 cover18
+      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk⟩
+
 end EightDeletions
+
+example (half : CubePacking.SixFace.Replay .halfStrip)
+    (planar : ∀ k : ℕ, 32 ≤ k → minimumSide (k ^ 2 - 9) = k)
+    {k n : ℕ} (hk : 32 ≤ k) (lo : k ^ 3 - 11 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide (k ^ 3 - 11) = k ∧ CubePacking.minimumSide n = k ∧
+      12 ≤ CubePacking.packingDeficiency k :=
+  ⟨CubePacking.minimumSide_eleven_deletions half planar hk,
+    CubePacking.minimumSide_eleven_deletions_interval half planar hk lo hi,
+    CubePacking.twelve_le_packingDeficiency half planar hk⟩
 
 section PeriodicFields
 
@@ -1253,9 +1306,24 @@ example : ∃ a > (0 : ℝ), ∀ (k : ℕ) (t : ℝ), 1 ≤ k → 0 ≤ t → t 
 
 end GridThreshold
 
+example (k : ℕ) : (packingDeficiency k : ℝ) = (k : ℝ) ^ 2 - strictPackingNumber k :=
+  packingDeficiency_real k
+
+example {k : ℕ} (hk : 0 < k) :
+    (k : ℝ) ^ 2 - strictPackingNumber k = (cStar k : ℝ) + 1 :=
+  sq_sub_strictPackingNumber hk
+
 example : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
     c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar k : ℝ) :=
   Deficiency.cStar_three_eighths
+
+example {k : ℕ} (hk : 10 ^ 32 ≤ k) :
+    (packingDeficiency k : ℝ) ≤ 18000 * (k : ℝ) ^ (3 / 8 : ℝ) :=
+  Deficiency.packingDeficiency_three_eighths_upper hk
+
+example :
+    (fun k : ℕ => (cStar k : ℝ)) =Θ[atTop] (fun k => (k : ℝ) ^ (3 / 8 : ℝ)) :=
+  Deficiency.cStar_three_eighths_theta
 
 section DeficiencyCoefficients
 
@@ -1268,6 +1336,14 @@ example {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) :
 example (upper : IsBoundedUnder (· ≤ ·) atTop normalized) :
     {b | MapClusterPt b atTop normalized} =
       Set.Icc (liminf normalized atTop) (limsup normalized atTop) := limit_points upper
+
+example : ∀ᶠ k in atTop, normalized k ≤ 18000 :=
+  normalized_eventually_le
+
+example :
+    {b | MapClusterPt b atTop normalized} =
+      Set.Icc (liminf normalized atTop) (limsup normalized atTop) :=
+  normalized_deficiency_limit_points
 
 example {n a b : ℕ} {F : ℕ → ℤ} (h : Paths.Certificate n a b F)
     (x : ℕ → ℕ) (m : ℕ) (start : x 0 = 0)
@@ -1950,6 +2026,16 @@ example (cover : SixFace.Replay .halfStrip) {k j : ℕ} (hk : 2 ≤ k) (hj : 2 �
     (hp : SquarePacking.minimumSide (k ^ 2 - j) = k) : minimumSide (k ^ 3 - (j + 1)) = k :=
   minimumSide_cube_sub_succ_of_planar cover hk hj hjk hp
 
+example (half : SixFace.Replay .halfStrip) {k j d n : ℕ} (hk : 2 ≤ k) (hj : j ≤ k ^ 2)
+    (hp : SquarePacking.minimumSide (k ^ 2 - j) = k) (bound : 62 * d ≤ 75 * j + 44)
+    (lo : k ^ 3 - d ≤ n) (hi : n ≤ k ^ 3) : minimumSide n = k :=
+  minimumSide_interval_of_le_cStar (by omega) (le_cStar_of_planar half hk hj hp bound) lo hi
+
+example (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 3 ≤ k)
+    (hp : SquarePacking.minimumSide (k ^ 2 - 8) = k) :
+    10 ≤ cStar k ∧ minimumSide (k ^ 3 - 10) = k :=
+  ⟨ten_le_cStar_of_planar_eight half hk hp, minimumSide_cube_sub_ten_of_planar half hk hp⟩
+
 example {n : ℕ} (lo : 2 ≤ n) (hi : n ≤ 8) : minimumSide n = 2 :=
   minimumSide_eq_two_of_le_eight lo hi
 
@@ -2157,6 +2243,14 @@ example : Seven.AllocationCover → Seven.SimplexCover → minimumSide 7 2 = 2 :
 
 example {L : ℝ} (hL : 1 ≤ L) : minimumWaste 3 L ≤ 65536000000 * L ^ (3 / 2 : ℝ) :=
   minimumWaste_three_upper hL
+
+example :
+    (fun k : ℕ => (cStar 3 k : ℝ)) =O[atTop] (fun k => (k : ℝ) ^ (11 / 8 : ℝ)) :=
+  cStar_three_eleven_eighths
+
+example :
+    (fun k : ℕ => (cStar 3 k : ℝ)) =O[atTop] (fun k => (k : ℝ) ^ (7 / 5 : ℝ)) :=
+  cStar_three_seven_fifths
 
 end HypercubePacking
 

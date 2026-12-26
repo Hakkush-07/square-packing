@@ -34,9 +34,8 @@ structure StripChecks : Prop where
 /-- Discarding squares and increasing the orientation budget cannot increase the side. -/
 theorem side_le_of_subcount {n N i j : ℕ} (hi : 1 ≤ i) (ij : i ≤ j) (le : n ≤ N) :
     side j n ≤ side i N := by
-  obtain ⟨hl, P, S, size, cover⟩ := side_attained hi N
-  exact side_le ⟨hl, ⟨fun k => P.tile (Fin.castLE le k), fun k => P.contained _,
-    fun _ _ ne => P.disjoint ((Fin.castLE_injective le).ne ne)⟩, S, size.trans ij, fun _ => cover _⟩
+  obtain ⟨hl, P, angles⟩ := side_attained hi N
+  exact side_le ⟨hl, P.firstTiles le, (angles.firstTiles le).mono ij⟩
 
 /-- The quantitative comparisons also hold for every smaller tile count. -/
 theorem StripChecks.bounds (checks : StripChecks) {m n : ℕ} (le : n ≤ stripCount m) :

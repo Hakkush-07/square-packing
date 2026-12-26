@@ -1,39 +1,38 @@
 module
 
+-- Square packing
+public import SquarePacking.WastedSpace
+public import SquarePacking.WastedSpace.BelowInteger
+public import SquarePacking.Deficiency
+public import SquarePacking.Deficiency.Asymptotics
+public import SquarePacking.Deficiency.Coefficients
+public import SquarePacking.Deficiency.Effective.Bound
+public import SquarePacking.Deficiency.Steps.Envelope
+public import SquarePacking.AddingSquares
+public import SquarePacking.Orientations
+public import SquarePacking.Finite
+public import SquarePacking.StripMeasure
+
+-- Cubes and hypercubes
 public import SquarePacking.CubePacking
 public import SquarePacking.CubePacking.Asymptotics
 public import SquarePacking.CubePacking.Finite
-public import SquarePacking.Deficiency
-public import SquarePacking.Deficiency.Coefficients.Blocks
-public import SquarePacking.Deficiency.Coefficients.Budget
-public import SquarePacking.Deficiency.Coefficients.Limits
-public import SquarePacking.Deficiency.Coefficients.Middle
-public import SquarePacking.Deficiency.Coefficients.Paths
-public import SquarePacking.Deficiency.Effective.Bound
-public import SquarePacking.Deficiency.Steps.Envelope
-public import SquarePacking.Finite
-public import SquarePacking.Fourier.IntegerUpperBound
-public import SquarePacking.Fourier.RealDetectorLower
 public import SquarePacking.HypercubePacking
 public import SquarePacking.HypercubePacking.CommonBall
 public import SquarePacking.HypercubePacking.DimensionLimit
 public import SquarePacking.HypercubePacking.Seven
+
+-- Unavoidable sets and piercing
 public import SquarePacking.Piercing
-public import SquarePacking.StripMeasure
-public import SquarePacking.WastedSpace
-public import SquarePacking.WastedSpace.BelowInteger
-public import SquarePacking.WastedSpace.Chords
-public import SquarePacking.WastedSpace.CompressionAngles
-public import SquarePacking.WastedSpace.FixedOrientations.Improvement
-public import SquarePacking.WastedSpace.GridThreshold
-public import SquarePacking.WastedSpace.NonintegerOptima
-public import SquarePacking.WastedSpace.Orientations
-public import SquarePacking.WastedSpace.OrientationThreshold
-public import SquarePacking.WastedSpace.Staircase
-public import SquarePacking.WastedSpace.TailProfiles
-public import SquarePacking.WastedSpace.TiltCounts
-public import SquarePacking.WastedSpace.TiltScales
-public import SquarePacking.WastedSpace.TwoOrientationAbove
-public import SquarePacking.WastedSpace.TwoOrientationBelow
-public import SquarePacking.WastedSpace.TwoOrientationLower
-public import SquarePacking.WastedSpace.TwoOrientations
+
+-- Fourier detector estimates
+public import SquarePacking.Fourier.IntegerUpperBound
+public import SquarePacking.Fourier.RealDetectorLower
+
+/-! # Square packing
+
+Import `SquarePacking` for the full library or choose a topic above.
+For example, `SquarePacking.AddingSquares` brings together the lower and
+upper bounds on the side needed for extra tiles. Individual proofs can
+import the narrower modules listed in each topic file.
+-/

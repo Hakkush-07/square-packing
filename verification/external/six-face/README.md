@@ -18,7 +18,7 @@ verification/external/six-face/one-plane.txt passed (10408 leaves)
 
 | Input | Maximum depth | Lean hypothesis | Transfer |
 | --- | ---: | --- | --- |
-| [Half-strip tree](half-strip.txt) | 9 | `SixFace.Replay .halfStrip` | `cStar_transfer_halfStrip` and the extra deletion |
+| [Half-strip tree](half-strip.txt) | 9 | `SixFace.Replay .halfStrip` | `cStar_transfer_halfStrip`, the extra deletion and the [full integer bound](../../../SquarePacking/CubePacking/SixFace.lean#L98) for [nine, ten and eleven cubic deletions](../../../docs/cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) |
 | [One-plane tree](one-plane.txt) | 12 | `SixFace.Replay .onePlane` | `cStar_transfer_onePlane` |
 
 ## What the executable checks

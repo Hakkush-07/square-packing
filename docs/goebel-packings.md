@@ -1,10 +1,10 @@
 # Smaller squares for Göbel packings
 
-[Square packing](square-packing.md) · [Local obstruction](square-packing.md#local-optimality-of-staircase-packings) · [Orientations and tilt](orientations.md) · [Paper](../papers/smaller-squares-for-goebel-packings.pdf) · [Verification](#verification)
+[Square packing](square-packing.md) · [Notation](notation.md) · [Local obstruction](square-packing.md#local-optimality-of-staircase-packings) · [Orientations and tilt](orientations.md) · [Paper](../papers/smaller-squares-for-goebel-packings.pdf) · [Verification](#verification)
 
 Göbel packings use unit squares in two orientations. The pale blue squares are parallel to the walls. Each gold **diamond** is a unit square turned through $45^\circ$. All four examples below use the same scale.
 
-![Six diamonds in a standard strip of 38 tiles, seven in a longer strip of 39, a four-by-four diamond block in a staircase packing of 40, and the same packing extended to 53 tiles.](../docs/assets/goebel-families.svg)
+![Six diamonds in a standard strip of 38 tiles, seven in a longer strip of 39, a four-by-four diamond block in a staircase packing of 40, and the same packing extended to 53 tiles.](assets/goebel-families.svg)
 
 * **Standard strip (38).** Two staircases face each other across a diagonal row of six diamonds. Each staircase has rows of 5, 4, 3, 2 and 1 upright squares. Two more upright squares fill the other corners.
 * **Longer strip (39).** Keep the same two staircases and corner squares, then enlarge the container just enough to fit a seventh diamond in the row.
@@ -37,7 +37,7 @@ Each board fills its own frame. The numbers above it give its side. Gold marks d
 
 ### 1,309 squares in four rectangles
 
-![Göbel's 25 by 25 diamond block and a smaller packing in which two blocks of 237 and 307 tiles meet two upright grids.](../docs/assets/goebel-1309.svg)
+![Göbel's 25 by 25 diamond block and a smaller packing in which two blocks of 237 and 307 tiles meet two upright grids.](assets/goebel-1309.svg)
 
 The four-staircase packing with $a=18$ and $b=25$ uses a central block of 625 diamonds. The replacement gives
 
@@ -66,7 +66,7 @@ s(m^2+13)\le m+0.651401\qquad(m\ge36).
 
 ### 1,544 squares with one tilt
 
-![A central 28 by 28 block of diamonds replaced by a 29 by 29 upright grid and two bands with the same tilt.](../docs/assets/goebel-1544.svg)
+![A central 28 by 28 block of diamonds replaced by a 29 by 29 upright grid and two bands with the same tilt.](assets/goebel-1544.svg)
 
 In the remaining figures pale blue marks upright tiles and the other colours distinguish tilts modulo a quarter turn. The side falls from $20+14\sqrt2$ to **39.76389521**. Each band has 25 stacks, with heights 8, 9 and then 11 for the remaining 23. Copying one band by a quarter turn preserves its tile orientation. Thirteen upright columns fill the join. Counting the grid, the two bands and the join gives
 
@@ -78,13 +78,13 @@ The [worked construction](../papers/smaller-squares-for-goebel-packings.pdf#page
 
 ### 1,102 squares in place of a strip
 
-![A diagonal strip of 44 diamonds and a smaller packing with an upright core and two bands of different heights.](../docs/assets/goebel-1102.svg)
+![A diagonal strip of 44 diamonds and a smaller packing with an upright core and two bands of different heights.](assets/goebel-1102.svg)
 
 The first standard strip covered by the three-orientation bound has side $33+1/\sqrt2$. The replacement uses a $22\times27$ upright core and has side **33.69959631**.
 
 ## Bounds for standard strips
 
-Let $s_j(N)$ denote the minimum side for $N$ squares when at most $j$ orientations are allowed. For the standard strip at side $m+1/\sqrt2$ the count is
+Let $s^{(j)}(N)$ denote the minimum side for $N$ squares when at most $j$ orientations are allowed. For the standard strip at side $m+1/\sqrt2$ the count is
 
 ```math
 N_m=m^2-m+3+\lfloor(m-2)\sqrt2\rfloor.
@@ -92,10 +92,10 @@ N_m=m^2-m+3+\lfloor(m-2)\sqrt2\rfloor.
 
 | Integer part | Upper bound | Orientations allowed |
 | ---: | --- | ---: |
-| $m\ge33$ | $s_3(N_m)\le m+0.702259$ | 3 |
-| $m\ge37$ | $s_2(N_m)\le m+0.702259$ | 2 |
-| $m\ge52$ | $s_2(N_m)\le m+2/3$ | 2 |
-| $m\ge61$ | $s_2(N_m)\le m+13/20$ | 2 |
+| $m\ge33$ | $s^{(3)}(N_m)\le m+0.702259$ | 3 |
+| $m\ge37$ | $s^{(2)}(N_m)\le m+0.702259$ | 2 |
+| $m\ge52$ | $s^{(2)}(N_m)\le m+2/3$ | 2 |
+| $m\ge61$ | $s^{(2)}(N_m)\le m+13/20$ | 2 |
 
 At side $m+x$ the **excess** is $N-m^2$. An upright extension adds $2m+1$ tiles and preserves the excess. For standard strips, increasing $m$ by one raises $\lfloor(m-2)\sqrt2\rfloor$ by at least one. The excess $N_m-m^2$ therefore never decreases. At the same side $m+1/\sqrt2$, a strip extended from $k$ has
 
@@ -107,14 +107,14 @@ So a replacement for the strip at $m$ also works for every earlier strip extende
 
 For $m\ge100$ the proof averages over a translation of tilted stacks in the two bands around an upright grid. The stacks shorten near the ends. For the last row it suffices to make the mean count strictly greater than $N_m-1$, since every actual count is an integer.
 
-[Extension inequality](../SquarePacking/Finite/Goebel/Families.lean#L200) · [Bound from 100 onward](../SquarePacking/Finite/Goebel/Comparison.lean#L52) · [All four bounds](../SquarePacking/Finite/Goebel/Strips.lean#L42) · [Count cutoffs](../SquarePacking/Finite/Goebel/Strips.lean#L93)
+[Extension inequality](../SquarePacking/Finite/Goebel/Families.lean#L200) · [Bound from 100 onward](../SquarePacking/Finite/Goebel/Comparison.lean#L52) · [All four bounds](../SquarePacking/Finite/Goebel/Strips.lean#L41) · [Count cutoffs](../SquarePacking/Finite/Goebel/Strips.lean#L92)
 
 ## Bounds for every tile count
 
 How close can we get to the area bound $\sqrt N$ if we start with just the number of tiles? For every integer $N\ge1$ the two-band construction gives
 
 ```math
-s(N)\le s_2(N)\le \sqrt N+\frac{3}{(2\sqrt N)^{1/3}}.
+s(N)\le s^{(2)}(N)\le \sqrt N+\frac{3}{(2\sqrt N)^{1/3}}.
 ```
 
 **One freely chosen tilt and the upright direction suffice.** Set $X=\sqrt N$, $t=(2X)^{1/3}$ and $L=X+3/t$. Use the next integer grid if it fits. Otherwise take stacks of at most $q=\lceil t^2/2\rceil$ squares around an upright grid of side $a=\lfloor X\rfloor+1-q$. Choose the tilt so that its cosine $c$ and sine $s$ satisfy $qc+s=L-a$. Averaging the two band counts and adding the grid gives
@@ -125,13 +125,13 @@ M=(L-s)^2-q(2+sc-2s^2)>N.
 
 Some pair of shifts therefore fits all $N$ tiles. Taller stacks allow a smaller tilt but lose more squares at the ends of each band. The choice of $q$ balances these costs.
 
-* **A strict half-unit bound.** For $N\ge10000$, $s_2(N)<\sqrt N+1/2$. Taking 15 levels gives this earlier threshold. The variable-height error first falls below $1/2$ at $N=11665$.
-* **Adding tiles to a grid.** For $k\ge1$ and $j\ge0$, the inequality $\sqrt{k^2+j}\le k+j/(2k)$ gives $s_2(k^2+j)\le k+j/(2k)+3/(2k)^{1/3}$. For instance, 1,000,001 tiles fit at side less than $1000.239$.
-* **Three orientations.** For every $N\ge1$, $s_3(N)\le\sqrt N+1000/N^{1/5}$. The [three-orientation waste bound](../SquarePacking/WastedSpace/Orientations.lean#L125) gives this for $\sqrt N\ge2000^5$. The two-band bound covers smaller counts. The error decays faster, with a much larger constant.
+* **A strict half-unit bound.** For $N\ge10000$, $s^{(2)}(N)<\sqrt N+1/2$. Taking 15 levels gives this earlier threshold. The variable-height error first falls below $1/2$ at $N=11665$.
+* **Adding tiles to a grid.** For $k\ge1$ and $j\ge0$, the inequality $\sqrt{k^2+j}\le k+j/(2k)$ gives $s^{(2)}(k^2+j)\le k+j/(2k)+3/(2k)^{1/3}$. For instance, 1,000,001 tiles fit at side less than $1000.239$.
+* **Three orientations.** For every $N\ge1$, $s^{(3)}(N)\le\sqrt N+1000/N^{1/5}$. The [three-orientation waste bound](../SquarePacking/WastedSpace/Orientations.lean#L135) gives this for $\sqrt N\ge2000^5$. The two-band bound covers smaller counts. The error decays faster, with a much larger constant.
 
 **Both powers are sharp.** At $N=k^2+1$ the gaps above $\sqrt N$ have order $N^{-1/6}$ with two orientations and $N^{-1/5}$ even with unrestricted rotations. This follows from the [cost of the first extra tile](orientations.md#upper-bounds-for-every-tile-count). At $N=k^2$ both gaps are zero.
 
-[Theorem 4 and Corollary 5](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean construction](../SquarePacking/Finite/Goebel/Variable.lean#L112) · [A common tilt for all large grids](orientations.md#one-tilt-for-all-large-grids) · [Lean side bounds](../SquarePacking/Finite/Goebel/Upper.lean) · [Sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
+[Theorem 4 and Corollary 5](../papers/smaller-squares-for-goebel-packings.pdf#page=6) · [Lean construction](../SquarePacking/Finite/Goebel/Variable.lean#L112) · [A common tilt for all large grids](adding-squares.md#one-tilt-for-all-large-grids) · [Lean side bounds](../SquarePacking/Finite/Goebel/Upper.lean) · [Sharpness](../SquarePacking/Finite/Goebel/Sharp.lean#L52)
 
 ## The half-unit saving
 
@@ -163,7 +163,7 @@ squares whenever $L^2-N\ge L-2$. This estimate measures the saving at large side
 
 **Can we beat the 688-square staircase just by rearranging its outer layer?** The original side is $14+9\sqrt2$. Remove the last step of each staircase and the outer layer of the tilted array. That frees 120 tiles. Even if we also let the tiles behind the teal cells move, **at most 672 tiles** fit on any strictly smaller board with those cells retained. A construction fits **668**.
 
-![The 688-square staircase and a smaller board with 668 tiles, at the same scale. Teal shows the 108 prescribed cells and gold shows the two ring packings.](../docs/assets/goebel-ring.svg)
+![The 688-square staircase and a smaller board with 668 tiles, at the same scale. Teal shows the 108 prescribed cells and gold shows the two ring packings.](assets/goebel-ring.svg)
 
 Measure the 48 staircase cells from the **new walls**. In each corner count rows and columns starting at 1 and keep the cells with $i+j=13$. Also keep the 60 boundary cells of a centred $16\times16$ array tilted by $45^\circ$. The rest of the packing may use arbitrary orientations.
 
@@ -201,7 +201,7 @@ r+p+t\ge\frac{(4-2\sqrt2)b-24}{2\sqrt2+3\pi/2-2}.
 
 At **688** the weighted inequality requires an area of 16, so **at least three of the 108 positions must be vacated**. If all four rim corners remain, three vacancies must all be on the staircases. Changes confined to noncorner rim cells require at least four vacancies. These statements give no minimum displacement for a tile. Whether $s(688)<14+9\sqrt2$ remains open here.
 
-[Paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) · [LaTeX](../papers/changing-the-outer-layer-of-a-goebel-square.tex) · [668 coordinates](../verification/external/goebel/data/centers668.csv) · [Verification status](../docs/verification.md#changing-the-outer-layer)
+[Paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) · [LaTeX](../papers/changing-the-outer-layer-of-a-goebel-square.tex) · [668 coordinates](../verification/external/goebel/data/centers668.csv) · [Verification status](verification.md#changing-the-outer-layer)
 
 ## Which counts remain?
 
@@ -252,7 +252,7 @@ At 861 tiles the three-orientation packing improves on the Göbel staircase. [Sq
 
 The remaining comparison values come from David Ellsworth’s [Göbel squares](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_squares.html), [Göbel strips](https://kingbird.myphotos.cc/packing/squares_in_squares__G%C3%B6bel_strips.html) and [main catalogue](https://kingbird.myphotos.cc/packing/squares_in_squares.html), as consulted on 23 December 2026. The family comparisons use the exact formulas. The main catalogue gives the separate comparison for 1,453 and credits David Ellsworth and Grigoriy Dyachkov for the other value at 2,043. The strip catalogue credits Ellsworth for 2,135.
 
-An entry marked “&lt;” gives a published upper bound. A smaller certificate improves that stated bound while the exact side of the earlier layout may be smaller still. These comparisons make no claim of priority or optimality. In particular, the 1,765-tile certificate used in the cutoff proof adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). Its side 42.488224 exceeds their listed 42.48797851186022. The rational certificate also gives a [two-orientation bound for one extra tile](orientations.md#one-extra-tile-below-the-half-unit-threshold) at every grid size $k\ge42$.
+An entry marked “&lt;” gives a published upper bound. A smaller certificate improves that stated bound while the exact side of the earlier layout may be smaller still. These comparisons make no claim of priority or optimality. In particular, the 1,765-tile certificate used in the cutoff proof adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). Its side 42.488224 exceeds their listed 42.48797851186022. The rational certificate also gives a [two-orientation bound for one extra tile](adding-squares.md#one-extra-tile-below-the-half-unit-threshold) at every grid size $k\ge42$.
 
 ## Verification
 
@@ -266,6 +266,6 @@ For **$L\ge100$**, Lean constructs a [strictly smaller packing](../SquarePacking
 * The [bounds for every tile count](../SquarePacking/Finite/Goebel/Upper.lean) are proved entirely in Lean, including the [choice of stack height](../SquarePacking/Finite/Goebel/Variable.lean) and the conversion from a waste estimate to a packing of the requested count.
 * Lean proves the [excess and waste bounds](../SquarePacking/Finite/Goebel/Families.lean) and the [half-unit saving](../SquarePacking/Finite/Goebel/Savings.lean) directly from the family formulas. These proofs use no finite packing certificates.
 
-[Proof in Sections 3 and 4](../papers/smaller-squares-for-goebel-packings.pdf#page=4) · [LaTeX](../papers/smaller-squares-for-goebel-packings.tex) · [Run the checks](../docs/verification.md#smaller-göbel-packings)
+[Proof in Sections 3 and 4](../papers/smaller-squares-for-goebel-packings.pdf#page=4) · [LaTeX](../papers/smaller-squares-for-goebel-packings.tex) · [Run the checks](verification.md#smaller-göbel-packings)
 
 The [upright-and-diamond obstruction](orientations.md#upright-squares-and-diamonds) considers arbitrary arrangements using those two prescribed angles. It has a separate proof and a much larger explicit cutoff.

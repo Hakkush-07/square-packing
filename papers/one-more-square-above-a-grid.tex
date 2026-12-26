@@ -25,14 +25,14 @@ estimate follows from the waste constructions of Bui and McClenagan.
 \end{abstract}
 
 \section*{Introduction}
-How much must a square of integer side $k$ grow before it can hold one more unit square? Rotations are unrestricted. Write $N(x)$ for the maximum count at side $x$, $s(n)$ for the least side holding $n$ tiles, and $W(x)=x^2-N(x)$.
+How much must a square of integer side $k$ grow before it can hold one more unit square? Rotations are unrestricted. Write $P(x)$ for the maximum count at side $x$, $s(n)$ for the least side holding $n$ tiles, and $W(x)=x^2-P(x)$.
 
 \begin{theorem}\label{th:main}
 There are absolute constants $c,C>0$ such that for every integer $k\ge1$,
 \[
  \boxed{\qquad c k^{-2/5}\ \le\ s(k^2+1)-k\ \le\ C k^{-2/5}.\qquad}
 \]
-In particular $N(k+t)=k^2$ and $W(k+t)=2kt+t^2$ for $0\le t<c k^{-2/5}$.
+In particular $P(k+t)=k^2$ and $W(k+t)=2kt+t^2$ for $0\le t<c k^{-2/5}$.
 \end{theorem}
 
 \begin{corollary}\label{th:many}
@@ -501,7 +501,7 @@ Indeed, a failure for every choice of constants would give packings with $m\ge1$
 \paragraph{Proof of Theorem~\ref{th:main} and Corollary~\ref{th:many}.}
 For $m\ge1$, $E\le 2k\eps$ when $\eps<1$. Hence $k\eps^{5/2}\ge c_0/2$ for $\eps<\eps_0$. Larger $\eps$ are covered by decreasing the constant. Also $\sqrt{k^2+m}-k=m/(\sqrt{k^2+m}+k)\gtrsim m/k$ for $m\le k$.
 
-For the other direction let $W(x)\le B x^{3/5}$ for large $x$ \cite{bui,mcclenagan}. Set $x=k+C(k^{-2/5}+m/k)$ with $C$ fixed and $2C>B2^{3/5}+1$. For large $k$ one has $x\le2k$, and $x^2-k^2\ge2C(k^{3/5}+m)$. Thus $N(x)\ge k^2+m$. Increasing $C$ covers the remaining finite cases. The exact formula for $W$ on the initial interval follows by placing the grid and excluding one more tile. \hfill$\square$
+For the other direction let $W(x)\le B x^{3/5}$ for large $x$ \cite{bui,mcclenagan}. Set $x=k+C(k^{-2/5}+m/k)$ with $C$ fixed and $2C>B2^{3/5}+1$. For large $k$ one has $x\le2k$, and $x^2-k^2\ge2C(k^{3/5}+m)$. Thus $P(x)\ge k^2+m$. Increasing $C$ covers the remaining finite cases. The exact formula for $W$ on the initial interval follows by placing the grid and excluding one more tile. \hfill$\square$
 
 
 \appendix

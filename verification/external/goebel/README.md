@@ -1,6 +1,6 @@
 # Exact certificates for Göbel packings
 
-[Results and figures](../../../results/goebel-packings.md) · [Paper](../../../papers/smaller-squares-for-goebel-packings.pdf) · [Lean assembly](../../../SquarePacking/Finite/Goebel/Composition.lean) · [Lean estimates](../../../SquarePacking/Finite/Goebel/Bands.lean) · [Averaging](../../../SquarePacking/Finite/Goebel/Average.lean)
+[Results and figures](../../../docs/goebel-packings.md) · [Paper](../../../papers/smaller-squares-for-goebel-packings.pdf) · [Lean assembly](../../../SquarePacking/Finite/Goebel/Composition.lean) · [Lean estimates](../../../SquarePacking/Finite/Goebel/Bands.lean) · [Averaging](../../../SquarePacking/Finite/Goebel/Average.lean)
 
 Run from the repository root with Python 3.10 or later. All three programs use only the standard library.
 
@@ -10,7 +10,7 @@ python3 -IB verification/external/goebel/ring.py
 python3 -B verification/external/goebel/figures.py --check
 ```
 
-The first command checks 179 packings with 546,441 squares in total. Omitting the tile flag skips only the individual expansion of the rectangle certificates. The second checks the [two outer-layer layouts](#the-outer-layer-at-688) separately. The last checks the [small examples](../../../results/goebel-packings.md), the three comparison figures, the outer-layer diagram and the [table of 23 bounds](../../../results/goebel-packings.md#individual-upper-bounds). The examples use the family formulas and share a common scale. Omit the check flag to regenerate the figures and table. The drawings use rounded coordinates.
+The first command checks 179 packings with 546,441 squares in total. Omitting the tile flag skips only the individual expansion of the rectangle certificates. The second checks the [two outer-layer layouts](#the-outer-layer-at-688) separately. The last checks the [small examples](../../../docs/goebel-packings.md), the three comparison figures, the outer-layer diagram and the [table of 23 bounds](../../../docs/goebel-packings.md#individual-upper-bounds). The examples use the family formulas and share a common scale. Omit the check flag to regenerate the figures and table. The drawings use rounded coordinates.
 
 ## Four blocks for 1,309 squares
 
@@ -43,7 +43,7 @@ Given the two block inputs, Lean proves that the pieces fit, that the side is st
 
 ## The outer layer at 688
 
-The [outer-layer comparison](../../../results/goebel-packings.md#changing-the-outer-layer) uses exact quadratic coordinates. Each row of [centers668.csv](data/centers668.csv) gives a centre measured from the lower left corner, an angle in degrees and a region. For example the first two columns give $x=(x_a+x_b\sqrt2)/2$. The side is $15+8\sqrt2<14+9\sqrt2$.
+The [outer-layer comparison](../../../docs/goebel-packings.md#changing-the-outer-layer) uses exact quadratic coordinates. Each row of [centers668.csv](data/centers668.csv) gives a centre measured from the lower left corner, an angle in degrees and a region. For example the first two columns give $x=(x_a+x_b\sqrt2)/2$. The side is $15+8\sqrt2<14+9\sqrt2$.
 
 The [checker](ring.py) reconstructs the layout and requires agreement with the CSV. It builds the 48 staircase positions and the 60 rim positions independently from their defining equations. It checks all four walls and all 222,778 pairs of the 668 squares, and does the same for the 688-square reference layout. The two layouts contain 100 and 120 ring tiles respectively.
 
@@ -69,9 +69,9 @@ The other displayed catalogue numbers are comparison inputs. At 861 tiles the ch
 
 ## One extra square
 
-The entry `o39` in [witnesses.json](witnesses.json) gives [one more tile than a square grid](../../../results/orientations.md#one-extra-tile-below-the-half-unit-threshold). The checker verifies the 49 rectangles by exact rational arithmetic, including containment and separation of all 1,176 pairs. It requires exactly $42^2+1=1765$ tiles, the upright direction and one other orientation modulo a quarter turn, and side $1327757/31250=42.488224<42.5$. The `--tiles` option also expands every rectangle into unit squares.
+The entry `o39` in [witnesses.json](witnesses.json) gives [one more tile than a square grid](../../../docs/adding-squares.md#one-extra-tile-below-the-half-unit-threshold). The checker verifies the 49 rectangles by exact rational arithmetic, including containment and separation of all 1,176 pairs. It requires exactly $42^2+1=1765$ tiles, the upright direction and one other orientation modulo a quarter turn, and side $1327757/31250=42.488224<42.5$. The `--tiles` option also expands every rectangle into unit squares.
 
-[Lean](../../../SquarePacking/Finite/Goebel/Upper.lean#L178) takes this packing as input and [adds upright layers](../../../SquarePacking/Finite/Goebel/Composition.lean#L111) to obtain the bound at every grid size $k\ge42$.
+[Lean](../../../SquarePacking/Finite/Goebel/Upper.lean#L176) takes this packing as input and [adds upright layers](../../../SquarePacking/Finite/Goebel/Composition.lean#L111) to obtain the bound at every grid size $k\ge42$.
 
 ## Coverage
 
@@ -83,7 +83,7 @@ k\le m,\qquad e\ge d,\qquad 2(q+y)^2<b^2.
 
 One layer adds $2m+1$ tiles and preserves the excess. For the restricted-angle bounds we use only the rectangle certificates, which already include the upright angle. For the unrestricted bounds all three sources of certificates are available.
 
-The finite test enumerates all bases and their extensions below integer part 100, including longer strips whose true side crosses the next integer. Of 16,254 parameter choices, the grid beats 6,159 and other certificates beat 10,045. The other 50 choices leave [39 distinct counts](../../../results/goebel-packings.md#which-counts-remain). Testing smaller positive excesses in those cases adds no counts. The largest is 688.
+The finite test enumerates all bases and their extensions below integer part 100, including longer strips whose true side crosses the next integer. Of 16,254 parameter choices, the grid beats 6,159 and other certificates beat 10,045. The other 50 choices leave [39 distinct counts](../../../docs/goebel-packings.md#which-counts-remain). Testing smaller positive excesses in those cases adds no counts. The largest is 688.
 
 ### Inputs to Lean
 
@@ -99,7 +99,7 @@ Lean proves that [extending a strip from $k$ to $m$](../../../SquarePacking/Fini
 
 [CutoffChecks](../../../SquarePacking/Finite/Goebel/Cutoffs.lean#L34) also uses the staircase and longer-strip cases from `cutoffs`. For each base, `SmallCases` asks only about positive excess and integer parts below 100. The checker supplies a smaller packing above 688 tiles and a two-orientation replacement above 1,309 for these two families. Lean handles the grid case and [all sides from 100 onward](../../../SquarePacking/Finite/Goebel/Comparison.lean#L24) directly, then [combines the ranges](../../../SquarePacking/Finite/Goebel/Cutoffs.lean#L116).
 
-Sections 3 and 4 of the paper give the family reductions and the construction for larger sides. Section 5 proves the [half-unit saving](../../../results/goebel-packings.md#the-half-unit-saving) and the [fixed-angle theorem](../../../results/orientations.md#a-fixed-set-of-angles). Section 6 gives [bounds for every tile count](../../../results/goebel-packings.md#bounds-for-every-tile-count). Sections 5 and 6 and the separate result on arbitrary upright squares and diamonds use no finite certificates.
+Sections 3 and 4 of the paper give the family reductions and the construction for larger sides. Section 5 proves the [half-unit saving](../../../docs/goebel-packings.md#the-half-unit-saving) and the [fixed-angle theorem](../../../docs/orientations.md#a-fixed-set-of-angles). Section 6 gives [bounds for every tile count](../../../docs/goebel-packings.md#bounds-for-every-tile-count). Sections 5 and 6 and the separate result on arbitrary upright squares and diamonds use no finite certificates.
 
 ## Sources and licenses
 
@@ -112,4 +112,4 @@ The source and adapted packing data in [data](data/) are provided under [CC BY 4
 425c08afa745ddd848bd17732beb84bcfa60fbdbade1228a234ef14f92b65d09
 ```
 
-The earlier rectangle constructions are Hakan Karakuş’s. The 1,765-square certificate adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). The [results page](../../../results/goebel-packings.md#individual-upper-bounds) links the Göbel family formulas and other catalogue comparisons.
+The earlier rectangle constructions are Hakan Karakuş’s. The 1,765-square certificate adapts a [Hajba–Ellsworth layout](https://kingbird.myphotos.cc/packing/square-1765.svg). The [results page](../../../docs/goebel-packings.md#individual-upper-bounds) links the Göbel family formulas and other catalogue comparisons.

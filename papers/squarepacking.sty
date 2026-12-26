@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{squarepacking}[2026/12/12 Square Packing manuscripts]
+\ProvidesPackage{squarepacking}[2026/12/26 Square Packing manuscripts]
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
@@ -8,6 +8,12 @@
 \RequirePackage{microtype,booktabs,xcolor}
 \RequirePackage[font=small,labelfont=bf,skip=5pt]{caption}
 \RequirePackage{fancyhdr,hyperref}
+
+% A subscript indexes dimension. Only a parenthesized superscript
+% limits orientations, as in \withangles{s}{j}(n) and \withangles{W}{2}(L).
+\newcommand{\withangles}[2]{#1^{(#2)}}
+% Last deletion count forcing the grid side, as in \cstar(k) or \cstar_d(k).
+\newcommand{\cstar}{c^\ast}
 
 \definecolor{ink}{HTML}{20334B}
 \definecolor{flowgreen}{HTML}{26766B}

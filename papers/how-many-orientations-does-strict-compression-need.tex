@@ -29,16 +29,16 @@ two bands. The same tile angles also fill end walls of two different slopes.
 \end{abstract}
 
 \section{Strict compression}
-Start with $k^2$ unit squares. Let $D_j(k)$ be the fewest deletions that allow the remaining tiles to fit, with disjoint interiors, in a square of side \emph{strictly less} than $k$, using at most $j$ orientations. The angles may depend on $k$. We count orientations modulo $\pi/2$ and call the absolute value of a representative in $[-\pi/4,\pi/4)$ its \emph{inclination}. A grid has one orientation.
+Start with $k^2$ unit squares. Let $\withangles{D}{j}(k)$ be the fewest deletions that allow the remaining tiles to fit, with disjoint interiors, in a square of side \emph{strictly less} than $k$, using at most $j$ orientations. The angles may depend on $k$. We count orientations modulo $\pi/2$ and call the absolute value of a representative in $[-\pi/4,\pi/4)$ its \emph{inclination}. A grid has one orientation.
 
 \begin{theorem}\label{main}As $k\to\infty$ through the integers,
 \[
-       \boxed{D_3(k)\asymp k^{2/5},\qquad D_4(k)\asymp k^{3/8}.}
+       \boxed{\withangles{D}{3}(k)\asymp k^{2/5},\qquad \withangles{D}{4}(k)\asymp k^{3/8}.}
 \]
 The lower bound for three holds even if both signs of each of three inclinations are permitted. The upper bounds use three and four signed orientations, respectively.
 \end{theorem}
 
-For comparison, the unrestricted minimum $D_\infty(k)$ has order $k^{3/8}$ by Karaku\c{s} \cite{K1} and Ryu \cite{R}. Consequently four is the least number of orientations that attains this order. In particular $D_3(k)/D_\infty(k)\asymp k^{1/40}$.
+For comparison, the unrestricted minimum $D(k)$ has order $k^{3/8}$ by Karaku\c{s} \cite{K1} and Ryu \cite{R}. Consequently four is the least number of orientations that attains this order. In particular $\withangles{D}{3}(k)/D(k)\asymp k^{1/40}$.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.18}
@@ -54,23 +54,23 @@ $j>4$ & $k^{3/8}$ & Monotonicity and the unrestricted lower bound\\
 \end{tabular}
 \end{center}
 \subsection{A consequence for exact optima}
-Write $s(n)$ for the unrestricted minimum side and $s_j(n)$ for the same minimum with at most $j$ orientations. There are constants $C,c>0$ such that for every large $k$ and every integer $m$ with
+Write $s(n)$ for the unrestricted minimum side and $\withangles{s}{j}(n)$ for the same minimum with at most $j$ orientations. There are constants $C,c>0$ such that for every large $k$ and every integer $m$ with
 \[
                        C k^{3/8}\le m\le c k^{2/5},
 \]
 one has, at $n=k^2-m$,
 \[
-           k-1<\sqrt n\le s(n)\le s_4(n)<s_3(n)=k .
+           k-1<\sqrt n\le s(n)\le \withangles{s}{4}(n)<\withangles{s}{3}(n)=k .
 \]
-Indeed $D_4(k)\le m<D_3(k)$, and one can discard further tiles. Taking $c$ small enough for the stronger inclination bound, every optimum at each of these $\Theta(k^{2/5})$ counts uses at least four distinct inclinations. The argument also counts exceptions. If all but $t$ tiles use three chosen inclinations,
+Indeed $\withangles{D}{4}(k)\le m<\withangles{D}{3}(k)$, and one can discard further tiles. Taking $c$ small enough for the stronger inclination bound, every optimum at each of these $\Theta(k^{2/5})$ counts uses at least four distinct inclinations. The argument also counts exceptions. If all but $t$ tiles use three chosen inclinations,
 discarding the exceptions gives $m+t\ge c_0 k^{2/5}$ by the stronger lower bound.
 Taking $c\le c_0/2$ forces $t\ge c_0 k^{2/5}/2$. It remains open here whether
-$s_4(n)=s(n)$ throughout this interval.
+$\withangles{s}{4}(n)=s(n)$ throughout this interval.
 
 \subsection{An explicit three-orientation example}
 Evan Daniel's \evan{RyuStairBound}{\texttt{packs\_stair\_k25}} already gives the required counts using Ryu's staircase. The formal statement records the unrestricted count. Tracking the angles of the witnesses gives
 \[
-             D_3(k)\le \left\lceil 18.9 k^{2/5}+35.7 k^{1/5}+122\right\rceil
+             \withangles{D}{3}(k)\le \left\lceil 18.9 k^{2/5}+35.7 k^{1/5}+122\right\rceil
                    \qquad(k\ge300\,000).
 \]
 Indeed both bands use the same angle $\theta$. The \evan{RyuStairEnd}{end construction} takes $\tan(\alpha/2)=(\sqrt2+1/v)/v$ with the same $v$ at every lift, so all ends use $0,\alpha$. Opposite ends use a \evan{RyuEnds}{half-turn}. In the \evan{RyuBand}{assembly}, replace the transpose of the second rectangular band by a quarter-turn and translation. The occupied rectangle and count are unchanged, and the angles now remain $0,\theta,\alpha$ modulo $\pi/2$. The proof below treats both budgets together and is independent of this explicit bound.
@@ -140,7 +140,7 @@ Substituting in \eqref{eq:3} gives
 \[
                k\lesssim E^{5/2}+\N(E^{-1},2E^{-1/2}).                      \tag{8}\label{eq:8}
 \]
-Under \eqref{eq:1} there must be $\gtrsim k$ tiles in this third interval. It is separated from \eqref{eq:5} since $CE/k=o(E^{-1})$. If all inclinations were at most $2E^{-1/2}$, \eqref{eq:7} would give $\A(\pi/4)\lesssim E^{3/2}$ and \eqref{eq:3} would give $k\lesssim E^{5/2}$. Hence some inclination is larger still. This contradicts any restriction to three inclinations and proves $D_3(k)\gtrsim k^{2/5}$. \hfill\(\square\)
+Under \eqref{eq:1} there must be $\gtrsim k$ tiles in this third interval. It is separated from \eqref{eq:5} since $CE/k=o(E^{-1})$. If all inclinations were at most $2E^{-1/2}$, \eqref{eq:7} would give $\A(\pi/4)\lesssim E^{3/2}$ and \eqref{eq:3} would give $k\lesssim E^{5/2}$. Hence some inclination is larger still. This contradicts any restriction to three inclinations and proves $\withangles{D}{3}(k)\gtrsim k^{2/5}$. \hfill\(\square\)
 
 \subsection{At the optimal order of compression}\label{pop}
 Put $x=k^{1/8}$ and assume $E\le C_0 x^3$. Then $E\asymp_{C_0}x^3$. We obtain the following simultaneous counts. In the inclination column each $\asymp$ denotes a fixed interval of positive multiples, with constants depending only on $C_0$.
@@ -259,7 +259,7 @@ Reserve the parts of $[0,h]\times[0,W]$ with $\xi_i\le Z\le\xi_{i+1}$ and $y\ge 
 \]
 Indeed the left sums at $D+i/c$ omit length $O(R)$, the integrand is bounded and the slope costs $O(\mu h)=O(1)$. The error from lowering each sample is $O(h(\delta+s))=O(qR)$.
 
-For $0\le j<W$ let $r_j=\#\{i:J_i\le j\}$. In the unit row $j\le y<j+1$ the unreserved part consists of the intervals to the left of $\xi_0-py$ and to the right of $\xi_{r_j}-py$. Each can be filled with upright cells using its common horizontal interval over the row, losing at most $1+p$ per interval. Thus the loss is $O(qR+W)$ per end. For $R=q$ this is $O(q^2)$. Undoing the coordinate exchange, the angles are $0,-\theta,-\alpha$. This proves $D_3(k)\lesssim k^{2/5}$. \hfill\(\square\)
+For $0\le j<W$ let $r_j=\#\{i:J_i\le j\}$. In the unit row $j\le y<j+1$ the unreserved part consists of the intervals to the left of $\xi_0-py$ and to the right of $\xi_{r_j}-py$. Each can be filled with upright cells using its common horizontal interval over the row, losing at most $1+p$ per interval. Thus the loss is $O(qR+W)$ per end. For $R=q$ this is $O(q^2)$. Undoing the coordinate exchange, the angles are $0,-\theta,-\alpha$. This proves $\withangles{D}{3}(k)\lesssim k^{2/5}$. \hfill\(\square\)
 
 \section{Recovering the cost of the row ends}\label{cuts}
 We now take $R=q^2$. Thus $B=q^5$, $W=4q^4$, $p\sim2/q^2$ and the target per end is $O(q^3)$. Paying for a fractional unit in each of $W$ rows would be too expensive. We adapt the aligned cut of Ryu \cite[\S8]{R} to the common tilt of Section~\ref{bands}.
@@ -398,7 +398,7 @@ The wall uses only angles $0,-\alpha,+\beta$ for either slope. \hfill\(\square\)
 \subsection{Applying the wall lemma}
 In Section~\ref{cuts}, $p\sim2/R$, $\chi\ge4R-1\ge3/p$ for large $q$, $H=O(R^2)$, and $0\le p-\nu=O(p^{3/2})$. All three walls therefore cost $O(R^{3/2})=O(q^3)$ together. The losses from the middle rows, the columns, the long stacks and the change of container area are each $O(q^3)$ too.
 
-The reflection back from a wall changes the signed pair $-\alpha,+\beta$ into $+\alpha,-\beta$ in the $(x,y)$ end coordinates. The exchange $(X,Y)=(y,x)$ reverses the signs once more. The other ends and the other band use only half- and quarter-turns. In the original square the angles thus belong to $\{0,-\theta,-\alpha,+\beta\}$. This proves $D_4(k)\lesssim k^{3/8}$ and finishes the theorem. \hfill\(\square\)
+The reflection back from a wall changes the signed pair $-\alpha,+\beta$ into $+\alpha,-\beta$ in the $(x,y)$ end coordinates. The exchange $(X,Y)=(y,x)$ reverses the signs once more. The other ends and the other band use only half- and quarter-turns. In the original square the angles thus belong to $\{0,-\theta,-\alpha,+\beta\}$. This proves $\withangles{D}{4}(k)\lesssim k^{3/8}$ and finishes the theorem. \hfill\(\square\)
 
 
 \subsection{Sharpness of the counts}
@@ -420,7 +420,7 @@ restricting the packing to a chosen list of inclinations. The proofs use the int
 container and charge all the missing area to $E$.
 
 The \lean{CompressionAngles/Three}{three-orientation construction in Lean} gives
-$D_3(k)\le150k^{2/5}$ for $k\ge 10^{15}$. It uses the same angles as
+$\withangles{D}{3}(k)\le150k^{2/5}$ for $k\ge 10^{15}$. It uses the same angles as
 Sections~\ref{bands}--\ref{stairs}, with a simpler choice of lifts.
 In each band take the largest integer stack count for which $w\ge W+1$.
 Then $W+1\le w\le W+2$ since the stack spacing is at most two.
@@ -431,7 +431,7 @@ the loss per end by $32q^2$. The four ends, stacks and change of side together
 cost at most $146q^2$, with $q=\lceil k^{1/5}\rceil\le 1.01k^{1/5}$.
 
 The \lean{CompressionAngles/Four}{four-orientation construction in Lean} gives
-$D_4(k)\le 18000k^{3/8}$ for $k\ge 10^{32}$. It uses two variations.
+$\withangles{D}{4}(k)\le 18000k^{3/8}$ for $k\ge 10^{32}$. It uses two variations.
 The \lean{CompressionAngles/AlignedEnd}{column heights} use $\Gamma_i=g(i/c)$,
 lowering each sample by $\mu D$ and changing $A$ accordingly.
 The \lean{CompressionAngles/Wall}{wall blocks} use $w_c=CM+6S$ and retain

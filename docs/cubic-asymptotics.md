@@ -1,21 +1,23 @@
 # Cubic waste and strict compression
 
-[All results](../README.md#results) · [Finite cube packings](finite-cube-packing.md) · [Hypercubes](hypercube-packing.md) · [Lean coverage](#lean-verification-of-the-cubic-asymptotics) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Finite cube packings](finite-cube-packing.md) · [Hypercubes](hypercube-packing.md) · [Lean coverage](#lean-verification-of-the-cubic-asymptotics) · [Verification](verification.md)
 
 How much volume must go unused at a given side length? How many cubes must come out of a full grid before the rest fit in a smaller box? The answers measure two different costs. Tiles may rotate independently, with disjoint interiors.
 
-- At side $L$ let $M_d(L)$ be the maximum number of unit $d$-cubes that fit. The waste is $W_d(L)=L^d-M_d(L)$. At an integer it vanishes.
+- At side $L$ let $P_d(L)$ be the maximum number of unit $d$-cubes that fit. The waste is $W_d(L)=L^d-P_d(L)$. At an integer it vanishes.
 - The first number of deletions that permits compression is $D_d(k)=c_d^{\ast}(k)+1=\lim_{L\uparrow k}W_d(L)$. For $n$ tiles packed at $L<k$, the deletion count $k^d-n$ includes both the uncovered volume $L^d-n$ and the volume removed by shrinking the box.
 
-Write $c_i=c_i^{\ast}(k)$ and $D_i=D_i(k)$. The symbols $\lesssim$ and $\gtrsim$ allow constant factors.
+At a given grid side $k$, abbreviate $c_i^{\ast}(k)$ to $c_i$ for dimensions $i=2,3$. The symbols $\lesssim$ and $\gtrsim$ allow constant factors.
 
 | Question | Mathematical result | Status and proof |
 | --- | --- | --- |
 | [How much volume must go unused?](#wasted-volume-at-real-side-lengths) | $W_3(L)\lesssim L^{3/2}$ for every $L\ge1$, with a construction for rectangular boxes as well. | Unconditional construction in Section 10, verified in Lean. |
 | [Is this order sharp?](#phase-transport-at-nonintegral-sides) | Assuming the boundary phase estimate, $W_3(k+r)=\Theta_r(k^{3/2})$ for each fixed $0<r<1$, including $r=1/2$. | Theorem 1.3 gives the lower bound. The derivation of its phase estimate in Section 5 is under review. |
-| [How much does strict compression cost?](#local-conservation-and-the-deletion-count) | The selected-line counting estimate gives $c_3\gtrsim k^{13/12}$. Ryu’s planar bound gives $c_3\lesssim k^{11/8}$ by [shells](#the-shell-construction-and-strict-compression). | Lean verifies the deduction in Theorem 1.2. The derivation of its counting estimate in Section 7 is under review. |
+| [How many deletions suffice to shrink the grid?](#the-shell-construction-and-strict-compression) | $c_3\lesssim k^{11/8}$ by adding shells with planar packings on their faces. | [Complete Lean proof](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) using the four-orientation construction. |
+| [How many deletions are necessary?](#local-conservation-and-the-deletion-count) | The selected-line counting estimate would give $c_3\gtrsim k^{13/12}$. | Lean verifies the deduction in Theorem 1.2. The derivation of its counting estimate in Section 7 is under review. |
 | [What do the newer estimates give?](#further-draft-bounds) | $k^{8/7}\lesssim c_3\lesssim k^{14/11}$ | Separate draft arguments. The lower bound uses local conservation. The upper construction is independent of it. |
-| [What transfers from the plane?](#packing-cubes-in-three-dimensions) | $W_3(L)\ge W_2(L)/3$ for $L\ge1$. A planar obstruction with $j\ge2$ deletions gives a cubic obstruction with $j+1$ deletions. | Lean reductions with [external orientation checks](../docs/verification.md#finite-transfers-from-the-plane). |
+| [What transfers from the plane?](#packing-cubes-in-three-dimensions) | $W_3(L)\ge W_2(L)/3$ for $L\ge1$. A planar obstruction with $j\ge2$ deletions gives a cubic obstruction with $j+1$ deletions. | Lean reductions with [external orientation checks](verification.md#finite-transfers-from-the-plane). |
+| [How many cubes can we remove and still force side $k$?](#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [Seven](#seven-deletions-from-a-cubic-grid) from $k=5$, nine from $11$, ten from $16$ and eleven from $32$. | Lean deductions from the planar results and half-strip check, with weighted planes for sides 5–8. |
 
 The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) treats finite deletion bounds. The [working manuscript on cubic asymptotics](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) contains the direct construction and the analytic arguments under review. [Transfer source](../papers/from-square-packing-to-cube-packing.tex) · [Asymptotics source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
 
@@ -50,7 +52,7 @@ Adding a shell to a cube of side $L$ gives a recurrence. Pack three new face sla
 
 ```math
 \begin{aligned}
-M_3(L+1)&\ge M_3(L)+3M_2(L)+3\lfloor L\rfloor+1 &&(L\ge0),\\
+P_3(L+1)&\ge P_3(L)+3P_2(L)+3\lfloor L\rfloor+1 &&(L\ge0),\\
 W_3(L+1)&\le W_3(L)+3W_2(L)+3(L-\lfloor L\rfloor) &&(L\ge0),\\
 D_3(k+1)&\le D_3(k)+3D_2(k)+3 &&(k\ge1).
 \end{aligned}
@@ -58,9 +60,17 @@ D_3(k+1)&\le D_3(k)+3D_2(k)+3 &&(k\ge1).
 
 Summing yields a cubic upper exponent $1+a$ from the corresponding planar exponent $a\ge0$. [Construction](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L169) · [Waste recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L184) · [Deletion recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194) · [Summation for waste](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L44) · [Summation for deletions](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L94)
 
-- The [planar staircase](https://evand.github.io/square-packing/k2c/) formalized by Evan Daniel supplies $a=2/5$. Lean therefore proves [$c_3=O(k^{7/5})$](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) unconditionally.
-- [Ryu’s planar bound](https://doi.org/10.5281/zenodo.23278927) supplies $a=3/8$ and gives [$c_3=O(k^{11/8})$](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L145). Lean verifies the implication with the planar estimate as a hypothesis. Both deletion bounds improve the exponent in [Karimi’s $O(k^{3/2})$ construction](https://www.preprints.org/manuscript/202611.0598).
-- The planar waste exponent $3/5$ of [Bui](https://arxiv.org/abs/2508.04603v2) and [McClenagan](https://arxiv.org/abs/2602.01484) gives $W_3(L)=O(L^{8/5})$ by shells. The direct construction above improves this to $O(L^{3/2})$.
+**Why the exponent is $11/8$.** The [four-orientation construction](grid-deficiency.md#the-cost-of-shrinking-a-perfectly-tiled-square) achieves [Ryu’s planar bound](https://doi.org/10.5281/zenodo.23278927) $D_2(j)=O(j^{3/8})$. For $1\le j<k$, the cost of each shell is at most a constant times $k^{3/8}$. Summing over the $k-1$ shells gives
+
+```math
+D_3(k)\le D_3(1)+3\sum_{j=1}^{k-1}\bigl(D_2(j)+1\bigr)=O(k^{11/8}).
+```
+
+Since $c_3=D_3(k)-1$, this gives $c_3=O(k^{11/8})$. The [Lean proof](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) applies the [shell theorem](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean#L145) to the upper half of the [two-sided planar theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33). It needs no external inputs.
+
+**Earlier staircase bound.** Evan Daniel’s formalization of [Ryu’s planar staircase](https://evand.github.io/square-packing/k2c/) supplies $a=2/5$. A [separate Lean proof](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) gives $c_3=O(k^{7/5})$. Both deletion bounds improve the exponent in [Karimi’s $O(k^{3/2})$ construction](https://www.preprints.org/manuscript/202611.0598).
+
+**Wasted volume.** The planar waste exponent $3/5$ of [Bui](https://arxiv.org/abs/2508.04603v2) and [McClenagan](https://arxiv.org/abs/2602.01484) gives $W_3(L)=O(L^{8/5})$ by shells. The direct construction above improves this to $O(L^{3/2})$.
 
 ## Lower bounds in the working manuscript
 
@@ -143,11 +153,33 @@ For every integer $k\ge5$, seven deletions still leave enough unit cubes to requ
 s_3(k^3-7)=k,\qquad c_3^\ast(k)\ge7,\qquad D_3(k)\ge8.
 ```
 
-For **$k\ge9$** apply the transfer with $j=6$ to the [six-deletion square bound](square-packing.md#six-deletions-from-a-square-grid). In particular $s(75)=9$ gives $s_3(722)=9$. This endpoint needs only the side-nine certificate and the half-strip cover.
+For **$k\ge9$** apply the transfer with $j=6$ to the [six-deletion square bound](finite-square-packing.md#six-deletions-from-a-square-grid). In particular $s(75)=9$ gives $s_3(722)=9$. This endpoint needs only the side-nine certificate and the half-strip cover.
 
 For **$5\le k\le8$** the [weighted-plane proof](finite-cube-packing.md#weighted-parallel-planes) gives the same conclusion. Its first counts are $118,209,335,504$, respectively. Each is at most $k^3-7$. At side four this method starts at 58, one cube above the required 57.
 
-Monotonicity and the full grid now give $s_3(n)=k$ for $k^3-7\le n\le k^3$ throughout the combined range. [Lean proof](../SquarePacking/CubePacking/SevenDeletions.lean) · [Planar paper](../papers/six-deletions-from-a-square-grid.pdf) · [Square and half-strip checks](../docs/verification.md#six-deletions) · [Weighted-plane checks](../docs/verification.md#weighted-planes)
+Monotonicity and the full grid now give $s_3(n)=k$ for $k^3-7\le n\le k^3$ throughout the combined range. [Lean proof](../SquarePacking/CubePacking/SevenDeletions.lean) · [Planar paper](../papers/six-deletions-from-a-square-grid.pdf) · [Square and half-strip checks](verification.md#six-deletions) · [Weighted-plane checks](verification.md#weighted-planes)
+
+<a id="ten-deletions-from-a-cubic-grid"></a>
+
+### Nine, ten and eleven deletions from a cubic grid
+
+At side 11, the planar result $s(114)=11$ gives $c_2\ge7$. The half-strip bound then gives $c_3\ge\lfloor569/62\rfloor=9$. This proves $s_3(1322)=11$, and the same side is optimal through $11^3=1331$ cubes.
+
+The same calculation gains **two deletions** in each of the following ranges. For $2\le j\le k^2$ with $s(k^2-j)=k$, use the [full integer bound](../SquarePacking/CubePacking/SixFace.lean#L98) to obtain
+
+```math
+c_3\ge d=\left\lfloor\frac{75j+44}{62}\right\rfloor,
+\qquad D_3(k)\ge d+1,
+\qquad s_3(n)=k\quad(k^3-d\le n\le k^3).
+```
+
+| Grid sides | Planar deletions $j$ | Cubic deletions $d$ | First cube interval | Lean proof for the full range |
+| --- | ---: | ---: | --- | --- |
+| $k\ge11$ | [7](finite-square-packing.md#seven-deletions-from-a-square-grid) | $\lfloor569/62\rfloor=9$ | $1322\le n\le1331$ | [Interval](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [Deletion cost](../SquarePacking/CubePacking/NineDeletions.lean#L33) |
+| $k\ge16$ | [8](finite-square-packing.md#combined-range) | $\lfloor644/62\rfloor=10$ | $4086\le n\le4096$ | [Interval](../SquarePacking/CubePacking/TenDeletions.lean#L39) · [Deletion cost](../SquarePacking/CubePacking/TenDeletions.lean#L48) |
+| $k\ge32$ | [9](grid-deficiency.md#guarantees-for-larger-grids) | $\lfloor719/62\rfloor=11$ | $32757\le n\le32768$ | [Interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) · [Deletion cost](../SquarePacking/CubePacking/ElevenDeletions.lean#L30) |
+
+**Verification.** At a single side the proof needs the corresponding planar equality and the [half-strip check](verification.md#finite-transfers-from-the-plane). The [seven-deletion proof](../SquarePacking/Finite/SevenDeletions.lean#L77) combines the local cases at 11–14 with de Winter’s results at 15–18 and Vachharajani’s from 19. The [eight-deletion proof](../SquarePacking/Finite/EightDeletions.lean#L170) uses local cases at 17–21 and [cited results](finite-square-packing.md#combined-range) at 16 and from 22. For nine planar deletions, Lean takes [asa.jp’s theorem from side 32](https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64) as an explicit input.
 
 ### How the six faces enter the proof
 
@@ -157,7 +189,7 @@ Sum over the six walls. An uncovered point lies in at most two layers unless it 
 
 The [two-face argument](../SquarePacking/CubePacking/Transfer.lean#L24) gives $c_3\ge1+\lfloor 2c_2/3\rfloor$. Its geometry also yields the real-side comparison [$W_3(L)\ge W_2(L)/3$](../SquarePacking/CubePacking/WastedVolume.lean#L103) for every $L\ge1$. In particular the [planar half-integer bound](square-packing.md) gives $W_3(k+1/2)\gtrsim k^{3/5}$. The [general dimension theorem](../SquarePacking/HypercubePacking.lean#L170) gives $c_3\gtrsim k^{3/8}$ and [eventually $s_3(k^3-j)=k$](../SquarePacking/HypercubePacking.lean#L180) for each fixed $j\ge0$.
 
-The [two-face checker](../verification/external/two-face/README.md) evaluates the square-or-score alternative on 9,472 terminal boxes. For the [cap estimate](../SquarePacking/CubePacking/Sections/WallSections.lean#L241), start at the central section. Its area is at least one and the cap there has volume one half. The ordered section profile propagates this bound on the ratio of volume to area toward the wall. [Reflection](../SquarePacking/CubePacking/Transfer/CapCompensation.lean) gives the opposite cap. The [two transfer proofs](../docs/lean.md#following-the-two-cube-transfers) can be checked separately.
+The [two-face checker](../verification/external/two-face/README.md) evaluates the square-or-score alternative on 9,472 terminal boxes. For the [cap estimate](../SquarePacking/CubePacking/Sections/WallSections.lean#L241), start at the central section. Its area is at least one and the cap there has volume one half. The ordered section profile propagates this bound on the ratio of volume to area toward the wall. [Reflection](../SquarePacking/CubePacking/Transfer/CapCompensation.lean) gives the opposite cap. The [two transfer proofs](lean.md#following-the-two-cube-transfers) can be checked separately.
 
 ```sh
 lake build SquarePacking.CubePacking.Transfer SquarePacking.CubePacking.WastedVolume
@@ -170,19 +202,19 @@ lake exe checkSixFace
 
 ### What the transfer gives at side three
 
-![Six squares in a 3-by-3 grid become cubes. Two full layers of nine slide underneath, giving 24 cubes in a box of side three.](../docs/assets/square-to-cube.gif)
+![Six squares in a 3-by-3 grid become cubes. Two full layers of nine slide underneath, giving 24 cubes in a box of side three.](assets/square-to-cube.gif)
 
 The animation constructs an upper bound for 24 cubes. For the lower bound, [Kearney and Shiu](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1r14) proved $s_2(6)=3$. This gives $c_2^{\ast}(3)\ge3$, so the half-strip bound gives $c_3^{\ast}(3)\ge4$. Even **23** cubes require side three.
 
 Likewise, Bentz’s $s_2(13)=4$ gives $s_3(60)=4$. For $s_3(k^3-4)=k$ the planar inputs come from Kearney and Shiu for $k=3$, Bentz for $k=4,5$, and the Square Packing Atlas proof for $k\ge6$ with Hiroaki Hosono’s Lean verification of the covering certificate. These inputs are external to this repository. [Planar cases and references](https://evand.github.io/square-packing/k2m3/) · [External Lean certificate](https://github.com/evand/square-packing/blob/main/lean/VALID7.md)
 
-At $k=2$, the [middle-section bound](../SquarePacking/HypercubePacking/MiddleSection.lean#L193) already gives $s_3(5)=2$, as does [Hosono’s two-cube theorem](https://github.com/wand125/square-packing/blob/main/problems/cubes-n-dim/spectral/README.md). At side three the proposed computer-assisted proof for 16–27 cubes uses marked points and local geometry. Its Lean theorem takes explicit geometric inputs, as do the earlier arguments for 17 and 18. The weighted marks for 19 use a separate orientation check. The 21-point cover for 22 is fully verified in Lean. [16-cube argument](finite-cube-packing.md#sixteen-cubes-and-the-common-face) · [Independent side-three results](../docs/verification.md#checking-a-side-three-result-on-its-own)
+At $k=2$, the [middle-section bound](../SquarePacking/HypercubePacking/MiddleSection.lean#L193) already gives $s_3(5)=2$, as does [Hosono’s two-cube theorem](https://github.com/wand125/square-packing/blob/main/problems/cubes-n-dim/spectral/README.md). At side three the proposed computer-assisted proof for 16–27 cubes uses marked points and local geometry. Its Lean theorem takes explicit geometric inputs, as do the earlier arguments for 17 and 18. The weighted marks for 19 use a separate orientation check. The 21-point cover for 22 is fully verified in Lean. [16-cube argument](finite-cube-packing.md#sixteen-cubes-and-the-common-face) · [Independent side-three results](verification.md#checking-a-side-three-result-on-its-own)
 
 <a name="asymptotic-bounds-in-three-dimensions"></a>
 
 ## Lean verification of the cubic asymptotics
 
-The following results identify what has been proved towards the analytic lower bounds. The final counting estimates are explicit hypotheses.
+Lean proves the [wasted volume upper bound](../SquarePacking/CubePacking/CubicWaste.lean#L87) and the [deletion upper bound](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) unconditionally. The table covers the analytic lower bounds, where the final counting estimates remain explicit hypotheses.
 
 | Step | What Lean verifies |
 | --- | --- |

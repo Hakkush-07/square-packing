@@ -3,7 +3,6 @@
 \usepackage{squarepacking}
 \captionsetup{hypcap=false}
 \paperdetails{Twelve steps and a reusable corner}{Interval bounds for the deletion threshold in square packing}
-\newcommand{\cs}{c^\ast}
 \newcommand{\Dn}{D_{\rm N}}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
 \begin{document}
@@ -19,21 +18,22 @@ sequence whose increments are at most one.
 \end{abstract}
 
 \section{The interval bound}
-Let $M(k)$ be the greatest number of closed unit squares with disjoint
+Let $P(k^-)$ be the greatest number of closed unit squares with disjoint
 interiors that fit in $(0,k)^2$. Rotations are unrestricted. A finite
 packing in this open board has positive wall clearance, so it fits at
 some side strictly below $k$. Put
 \[
- D(k)=k^2-M(k)=\cs(k)+1,\qquad
+ D(k)=k^2-P(k^-)=\cstar(k)+1,\qquad
  F(k)=\min_{1\le i\le k}\bigl(D(i)+k-i\bigr).
 \]
-Thus $D(k)$ counts the fewest deletions from the grid that allow
-compression after rearrangement. All indices are integers.
+Thus $D(k)$ counts the fewest deletions that allow compression after
+rearrangement, and $\cstar(k)$ the most that still force side $k$.
+All indices are integers.
 
 \begin{theorem}\label{main}
 For $k,r\ge1$,
 \[
- \cs(k+r)-\cs(k)\le F(r+1)
+ \cstar(k+r)-\cstar(k)\le F(r+1)
  =r+1-\max_{1\le t\le r+1}(t-D(t)).
 \]
 Moreover $F(k+1)=\min\{D(k+1),F(k)+1\}$ and
@@ -57,8 +57,8 @@ $t$ & Tiles & $D(t)$ at most & Applies for & Increase at most\\
 \end{center}
 In particular, seventeen strictly positive integer increments would
 sum to at least seventeen, contradicting the third row. These lengths
-are sufficient. We leave open whether $\cs(k+1)\le\cs(k)+1$ for
-every $k\ge2$ and whether $\cs$ is nondecreasing.
+are sufficient. We leave open whether $\cstar(k+1)\le\cstar(k)+1$ for
+every $k\ge2$ and whether $\cstar$ is nondecreasing.
 
 \newpage
 \section{Opening a corner}
@@ -189,7 +189,7 @@ the lower right one at $(k-\delta,\delta)$, with $\delta$ less than
 both wall clearances and $1/4$. The grids therefore miss both
 packings and each other. The number of tiles is at least
 \[
- M(k)+M(l)-1+2(k-1)(l-1)
+ P(k^-)+P(l^-)-1+2(k-1)(l-1)
         =(k+l-1)^2-D(k)-D(l).\qedhere
 \]
 \end{proof}
@@ -312,7 +312,7 @@ including $i=1$ and the trivial case $i=j$. Taking the minimum
 gives $D(j)\le F(j)+1$, with equality at $j=2$. The reverse
 bound $F(j)\le D(j)$ and the recursion follow from the definition.
 Finally $D(1+r)-D(1)\le F(1+r)$, proving the remaining starting
-case. The differences for $D$ and $\cs$ coincide.
+case. The differences for $D$ and $\cstar$ coincide.
 \end{proof}
 
 \begin{corollary}

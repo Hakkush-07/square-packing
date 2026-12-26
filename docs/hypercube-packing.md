@@ -1,6 +1,6 @@
 # Hypercube packing
 
-[All results](../README.md#results) · [Cubic asymptotics](cubic-asymptotics.md) · [Unavoidable sets](unavoidable-sets.md) · [Verification](../docs/verification.md)
+[All results](../README.md#results) · [Notation](notation.md) · [Cubic asymptotics](cubic-asymptotics.md) · [Unavoidable sets](unavoidable-sets.md) · [Verification](verification.md)
 
 **Removing one tile never lets an integer grid shrink in dimension two or higher.** If $s_d(n)$ is the least side needed for $n$ unit $d$-cubes, then
 
@@ -8,7 +8,7 @@
 s_d(k^d-1)=k \qquad (d,k\ge2).
 ```
 
-Tiles may rotate independently and touch at their boundaries. Write $M_d(L)$ for the largest number that fit at side $L$ and $W_d(L)=L^d-M_d(L)$ for the minimum waste. The first number of deletions that permits a **strictly smaller** container is $D_d(k)=c_d^{\ast}(k)+1$. [Packing model](../SquarePacking/HypercubePacking/Basic.lean) · [Deletion threshold](../SquarePacking/HypercubePacking/Deficiency.lean#L36)
+Tiles may rotate independently and touch at their boundaries. Write $P_d(L)$ for the largest number of tiles that fit at side $L$ and $W_d(L)=L^d-P_d(L)$ for the minimum waste. The first number of deletions that permits a **strictly smaller** container is $D_d(k)=c_d^{\ast}(k)+1$. [Packing model](../SquarePacking/HypercubePacking/Basic.lean) · [Deletion threshold](../SquarePacking/HypercubePacking/Deficiency.lean#L36)
 
 | Question | Result | Proof |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Tiles may rotate independently and touch at their boundaries. Write $M_d(L)$ for
 | [Do two tiles require side two?](#two-cubes-through-dimension-seven) | $s_d(2)=2$ through dimension seven. | Computer-assisted, with two explicit inputs to Lean |
 | [What happens as dimension grows?](#growth-as-the-dimension-increases) | The $d$-th roots of the optimal counts converge, both at fixed side and strictly below an integer. | Lean for existence and the side-two criterion. Sharper estimates are drafts. |
 
-The [paper on hypercube packing](../papers/from-square-packing-to-hypercube-packing.pdf) covers one deletion and the transfer from the plane. [LaTeX source](../papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](../SquarePacking/HypercubePacking.lean) · [Building the proofs](../docs/verification.md#lean-proofs)
+The [paper on hypercube packing](../papers/from-square-packing-to-hypercube-packing.pdf) covers one deletion and the transfer from the plane. [LaTeX source](../papers/from-square-packing-to-hypercube-packing.tex) · [Lean theorems](../SquarePacking/HypercubePacking.lean) · [Building the proofs](verification.md#lean-proofs)
 
 ## Packing hypercubes in arbitrary dimension
 
@@ -72,7 +72,7 @@ The last constant is uniform in $\delta$. For every fixed integer $j\ge0$, event
 **Lean.** For every $d\ge1$ and $1\le L\le38/25$, every unit hypercube in the container contains the closed Euclidean ball of radius $1-L/2$ about the container centre. In particular
 
 ```math
-M_d(L)=1 \quad(1\le L\le38/25),\qquad \inf_{d\ge1}s_d(2)\ge38/25.
+P_d(L)=1 \quad(1\le L\le38/25),\qquad \inf_{d\ge1}s_d(2)\ge38/25.
 ```
 
 At $L=1.52$ the ball has radius $0.24$, so two tiles would overlap in their interiors. The radius is sharp at each stated side. An aligned unit cube placed in a corner has a face exactly $1-L/2$ from the container centre. Whether the same guarantee extends past $38/25$ is a separate question. [Common ball](../SquarePacking/HypercubePacking/CommonBall.lean#L72) · [Sharp radius](../SquarePacking/HypercubePacking/CommonBall.lean#L98) · [Exact count](../SquarePacking/HypercubePacking/CommonBall.lean#L136) · [Two tiles](../SquarePacking/HypercubePacking/CommonBall.lean#L150) · [Uniform bound](../SquarePacking/HypercubePacking/CommonBall.lean#L156)
@@ -110,14 +110,14 @@ The [Lean pairing argument](../SquarePacking/HypercubePacking/Seven/Spectral/Pai
 
 ## Growth as the dimension increases
 
-**Lean.** Hold the side fixed and let $d$ grow. For an integer $k\ge2$, write $A_d(k)=k^d-D_d(k)$ for the largest count that fits at some side strictly below $k$. Then
+**Lean.** Hold the side fixed and let $d$ grow. For an integer $k\ge2$, write $P_d(k^-)=k^d-D_d(k)$ for the largest count that fits at some side strictly below $k$. Then
 
 ```math
-\lambda_k=\lim_{d\to\infty}A_d(k)^{1/d}
-=\sup_{d\ge1}A_d(k)^{1/d}\in[1,k].
+\lambda_k=\lim_{d\to\infty}P_d(k^-)^{1/d}
+=\sup_{d\ge1}P_d(k^-)^{1/d}\in[1,k].
 ```
 
-Products multiply counts. For two strict packings use the larger of their two sides, which is still below $k$. Supermultiplicativity and Fekete’s lemma give the limit. For fixed real $L\ge1$, the roots $M_d(L)^{1/d}$ likewise converge to their supremum in $[1,L]$. The distinction matters at integer sides, where $M_d(k)=k^d$ exactly. [Product packings](../SquarePacking/HypercubePacking/Product.lean) · [Strict counts](../SquarePacking/HypercubePacking/DimensionLimit.lean#L90) · [Real sides](../SquarePacking/HypercubePacking/DimensionLimit.lean#L128)
+Products multiply counts. For two strict packings use the larger of their two sides, which is still below $k$. Supermultiplicativity and Fekete’s lemma give the limit. For fixed real $L\ge1$, the roots $P_d(L)^{1/d}$ likewise converge to their supremum in $[1,L]$. The distinction matters at integer sides, where $P_d(k)=k^d$ exactly. [Product packings](../SquarePacking/HypercubePacking/Product.lean) · [Strict counts](../SquarePacking/HypercubePacking/DimensionLimit.lean#L90) · [Real sides](../SquarePacking/HypercubePacking/DimensionLimit.lean#L128)
 
 At side two, [$\lambda_2=1$ if and only if $s_d(2)=2$ for every positive dimension](../SquarePacking/HypercubePacking/DimensionLimit.lean#L104). A single dimension admitting two tiles below side two would give $\lambda_2>1$ by taking products.
 
@@ -126,14 +126,14 @@ At side two, [$\lambda_2=1$ if and only if $s_d(2)=2$ for every positive dimensi
 **Unreviewed draft.** A simultaneous-section argument proposes, for all $d\ge1$ and each fixed integer $k\ge2$,
 
 ```math
-A_d(2)\le 2^d e^{-d/500},\qquad
-A_d(k)\le k^d e^{-\eta_k\sqrt d}\quad(\eta_k>0),\qquad
-\liminf_{d\to\infty}\frac{\log(k^d/A_d(k))}{\sqrt d}\ge\frac1{800k^4}.
+P_d(2^-)\le 2^d e^{-d/500},\qquad
+P_d(k^-)\le k^d e^{-\eta_k\sqrt d}\quad(\eta_k>0),\qquad
+\liminf_{d\to\infty}\frac{\log(k^d/P_d(k^-))}{\sqrt d}\ge\frac1{800k^4}.
 ```
 
 These would imply $c_d^{\ast}(k)/k^d\to1$ for each fixed $k$, and $\lambda_2\le2e^{-1/500}<2$. The $\sqrt d$ decay alone allows $\lambda_k=k$. The argument selects many coordinate directions and averages over simultaneous sections. The selection and concentration estimates still require review.
 
-For every fixed **nonintegral** $L>1$, the draft also proposes $\lim_{d\to\infty}M_d(L)^{1/d}<L$. Here the side $L$ itself is allowed. The argument studies the one-coordinate distributions that equality would force and the interval of length $L-\lfloor L\rfloor$ left after removing whole units. These strict improvements go beyond the limit-existence theorems in Lean.
+For every fixed **nonintegral** $L>1$, the draft also proposes $\lim_{d\to\infty}P_d(L)^{1/d}<L$. Here the side $L$ itself is allowed. The argument studies the one-coordinate distributions that equality would force and the interval of length $L-\lfloor L\rfloor$ left after removing whole units. These strict improvements go beyond the limit-existence theorems in Lean.
 
 ## Further constructions and a section obstruction
 

@@ -1,6 +1,6 @@
 # Finite covers for 19 and 17 cubes
 
-[Finite cube packings](../../../results/finite-cube-packing.md) · [Verification guide](../../../docs/verification.md) · [Witness generators](../../generators/README.md)
+[Finite cube packings](../../../docs/finite-cube-packing.md) · [Verification guide](../../../docs/verification.md) · [Witness generators](../../generators/README.md)
 
 From the repository root, run the orientation check for the 19-cube argument with
 

@@ -27,12 +27,6 @@ def Packing.enlarge {ι : Type*} {a b A B : ℝ} (P : Packing ι a b) (ha : a �
   contained i := (P.contained i).trans (prod_mono (Icc_subset_Icc le_rfl ha)
     (Icc_subset_Icc le_rfl hb))
 
-private def Packing.firstTiles {m n : ℕ} {a b : ℝ} (P : Packing (Fin n) a b) (h : m ≤ n) :
-    Packing (Fin m) a b where
-  tile i := P.tile (Fin.castLE h i)
-  contained i := P.contained (Fin.castLE h i)
-  disjoint _ _ hij := P.disjoint ((Fin.castLE_injective h).ne hij)
-
 theorem nonempty_packing_iff {n : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Nonempty (Packing (Fin n) a b) ↔ n ≤ packingNumber a b := by
   constructor
@@ -171,6 +165,11 @@ def cStar (k : ℕ) : ℕ := by
 
 theorem strictPackingNumber_le_sq (k : ℕ) : strictPackingNumber k ≤ k ^ 2 := Nat.findGreatest_le _
 
+/-- The deficiency as a difference of real areas. -/
+theorem packingDeficiency_real (k : ℕ) :
+    (packingDeficiency k : ℝ) = (k : ℝ) ^ 2 - strictPackingNumber k := by
+  rw [packingDeficiency, Nat.cast_sub (strictPackingNumber_le_sq k), Nat.cast_pow]
+
 theorem minimumSide_strictPackingNumber {k : ℕ} (hk : 0 < k) :
     minimumSide (strictPackingNumber k) < k :=
   Nat.findGreatest_spec (P := fun n => minimumSide n < k) (Nat.zero_le _) (by simpa using hk)
@@ -199,6 +198,11 @@ theorem packingDeficiency_eq_cStar_add_one {k : ℕ} (hk : 0 < k) :
   unfold packingDeficiency
   omega
 
+/-- The first deletion count that permits compression is one above the threshold. -/
+theorem sq_sub_strictPackingNumber {k : ℕ} (hk : 0 < k) :
+    (k : ℝ) ^ 2 - strictPackingNumber k = (cStar k : ℝ) + 1 := by
+  rw [← packingDeficiency_real, packingDeficiency_eq_cStar_add_one hk, Nat.cast_add, Nat.cast_one]
+
 private theorem packingNumber_le_strict {k : ℕ} {x : ℝ} (hx : 0 ≤ x) (hxk : x < k) :
     packingNumber x x ≤ strictPackingNumber k := by
   have hsize := packingNumber_mono (Nat.cast_nonneg k) (Nat.cast_nonneg k) hxk.le hxk.le
@@ -221,7 +225,7 @@ theorem packingNumber_left_plateau {k : ℕ} {x : ℝ}
 /-- The left limit of the optimal waste at an integer equals its strict-compression deficiency. -/
 theorem tendsto_minimumWaste_left {k : ℕ} (hk : 0 < k) :
     Tendsto minimumWaste (𝓝[<] (k : ℝ)) (𝓝 (packingDeficiency k : ℝ)) := by
-  rw [packingDeficiency, Nat.cast_sub (strictPackingNumber_le_sq k), Nat.cast_pow, pow_two]
+  rw [packingDeficiency_real, pow_two]
   have hc : Continuous (fun x : ℝ => x * x - (strictPackingNumber k : ℝ)) := by fun_prop
   have h := hc.continuousWithinAt (s := Iio (k : ℝ)) (x := (k : ℝ))
   apply h.tendsto.congr'

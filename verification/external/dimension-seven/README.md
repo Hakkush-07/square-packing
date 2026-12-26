@@ -1,6 +1,6 @@
 # Two unit hypercubes in dimension seven
 
-[Result](../../../results/hypercube-packing.md#two-cubes-through-dimension-seven) · [Lean theorems](../../../SquarePacking/HypercubePacking/Seven.lean) · [Leaf inequalities and rounding](arithmetic.md) · [Verification guide](../../../docs/verification.md#dimension-seven)
+[Result](../../../docs/hypercube-packing.md#two-cubes-through-dimension-seven) · [Lean theorems](../../../SquarePacking/HypercubePacking/Seven.lean) · [Leaf inequalities and rounding](arithmetic.md) · [Verification guide](../../../docs/verification.md#dimension-seven)
 
 The computer-assisted result is $s_7(2)=2$. In fact, every closed unit cube in $[0,2]^d$ contains the centre for $1\le d\le7$. The proof allows independent orientations. It extends [H. Hosono’s argument through dimension six](https://github.com/wand125/square-packing/tree/7c3e68ec3fa770afd5f46cc501802ea65af34321/problems/cubes-n-dim/spectral) and runs independently of the earlier certificates. See the [MIT notice](Hosono-MIT-LICENSE).
 

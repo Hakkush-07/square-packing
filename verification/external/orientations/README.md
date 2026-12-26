@@ -1,6 +1,6 @@
 # Exact examples for orientations and tilt
 
-[Results and proof status](../../../results/orientations.md#verification) · [All checks](../../../docs/verification.md#orientations-and-tilt)
+[Results and proof status](../../../docs/orientations.md#verification) · [All checks](../../../docs/verification.md#orientations-and-tilt)
 
 Run from the repository root with Python 3.10 or later. All four scripts use the standard library and stop on the first failure.
 
@@ -14,6 +14,8 @@ python3 -IBu verification/external/orientations/fixed_tilt.py --test
 The scripts test selected examples from the papers. Lean proves the [general staircase construction](../../../SquarePacking/WastedSpace/Orientations.lean) and [explicit signed bounds](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean) independently of the examples. The compression script covers finite instances of the new constructions.
 
 ## One common tilt
+
+The [common-tilt theorem](../../../docs/adding-squares.md#one-tilt-for-all-large-grids) uses one angle for every grid from a specified size onward.
 
 [fixed_tilt.py](fixed_tilt.py) evaluates [Theorem 2](../../../papers/extra-squares-and-a-fixed-tilt.pdf#page=3) for rational $\alpha,\Delta$. Each tilt coordinate is represented as $x+y\sqrt B$ with rational coefficients. The script checks the unit vector, band dimensions, side offset and count with exact arithmetic. The [Lean proof](../../../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) covers all real parameters in the stated range and every eligible grid size.
 

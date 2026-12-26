@@ -2,7 +2,7 @@
 
 Seventeen unit cubes fit in the $3\times3\times3$ grid. For the lower bound, suppose they fit with disjoint interiors in a box of side $x<3$, with each tile free to rotate. Dilate their centres by $3/x$ about a corner of the box while keeping the tiles at unit size. The resulting closed tiles are disjoint, since each is strictly inside its dilated copy. We can now count points that lie even on a tile boundary. [Separation](../../../SquarePacking/CubePacking/Geometry/Normalization.lean)
 
-Mark the six face centres and twelve edge midpoints of the central unit cube. Add three points near each vertex by shifting two coordinates outwards by $1/10$. Each midpoint has weight two. Each of the other 30 marks has weight one and is called a *light mark*. Every tile contains marks of weight at least three, as shown in the [weighted argument for 19 cubes](../../../results/finite-cube-packing.md#why-19-cubes-need-side-three).
+Mark the six face centres and twelve edge midpoints of the central unit cube. Add three points near each vertex by shifting two coordinates outwards by $1/10$. Each midpoint has weight two. Each of the other 30 marks has weight one and is called a *light mark*. Every tile contains marks of weight at least three, as shown in the [weighted argument for 19 cubes](../../../docs/finite-cube-packing.md#why-19-cubes-need-side-three).
 
 Only three units of the total weight $54$ are left over after $17\cdot3=51$. We use this narrow margin to track which tile owns each midpoint.
 
@@ -96,7 +96,7 @@ The [continuous reductions](README.md#continuous-reductions), exact integer sear
 | --- | --- | --- |
 | [Motion](../../../SquarePacking/CubePacking/SideThree/LocalFrame.lean#L139) | Contain at least one of the two moving points at every time. | [Motion](motion.md) |
 | [Cross](../../../SquarePacking/CubePacking/Seventeen/Cross.lean#L44) | Contain a point beyond the near corner if the extended opposite patch is missed. | [Cross-edge](cross.md) |
-| [RoleGeometry.assign](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L17) | Admit a corner or face assignment when a shifted mark is present and the exceptional cases have been excluded. | [Assignment](assignment.md) |
+| [RoleGeometry.assign](../../../SquarePacking/CubePacking/Seventeen/Roles.lean#L18) | Admit a corner or face assignment when a shifted mark is present and the exceptional cases have been excluded. | [Assignment](assignment.md) |
 | [Propagation](../../../SquarePacking/CubePacking/Seventeen/Relay.lean#L60) | Transfer ownership of the fifth points in `four`, `near` and `far`, and exclude two configurations with a second face centre in `eff`. | [Propagation](propagation.md) |
 
 The [external checks](README.md) reproduce the finite searches. Lean proves the changes of coordinates for motion and cross-edge. The reductions to the searches, the analytic cases and the programs’ arithmetic are checked outside Lean.

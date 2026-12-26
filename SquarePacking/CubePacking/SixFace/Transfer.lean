@@ -167,14 +167,10 @@ theorem deficiency_transfer_of_wall {s r b : ℝ} (wall : WallEstimate s r b)
   have lower := occupied_band_lower (hb.trans hbs.le) hwidth Q.tile inc hd
   simp only [Fintype.card_fin, Fin.sum_univ_three] at lower
   have upper := occupied_band_lt Q hy hyk hwidth hb hbs hd wall
-  have d₂ : (k : ℝ) ^ 2 - SquarePacking.strictPackingNumber k =
-      (SquarePacking.cStar k : ℝ) + 1 := by
-    rw [← Nat.cast_pow, ← Nat.cast_sub (SquarePacking.strictPackingNumber_le_sq k)]
-    exact_mod_cast SquarePacking.packingDeficiency_eq_cStar_add_one hk
   have d₃ : (k : ℝ) ^ 3 - strictPackingNumber k = (cStar k : ℝ) + 1 := by
     rw [← Nat.cast_pow, ← Nat.cast_sub (strictPackingNumber_le_cube k)]
     exact_mod_cast packingDeficiency_eq_cStar_add_one hk
-  rw [← d₂, ← d₃]
+  rw [← SquarePacking.sq_sub_strictPackingNumber hk, ← d₃]
   linarith only [lower, upper 0, upper 1, upper 2]
 
 /-- Exact finite bound corresponding to the half-strip wall inequality. -/

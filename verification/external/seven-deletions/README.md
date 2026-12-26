@@ -1,6 +1,6 @@
 # Seven deletions from a square grid
 
-[Results](../../../results/square-packing.md#seven-deletions-from-a-square-grid) · [Paper](../../../papers/seven-deletions-from-a-square-grid.pdf) · [Lean deductions](../../../SquarePacking/Finite/SevenDeletions.lean)
+[Results](../../../docs/finite-square-packing.md#seven-deletions-from-a-square-grid) · [Paper](../../../papers/seven-deletions-from-a-square-grid.pdf) · [Lean deductions](../../../SquarePacking/Finite/SevenDeletions.lean)
 
 Each calculation treats $n=k^2-7$ unit squares with independent rotations and disjoint interiors. The first four rows exclude a packing at the stated side. The other four exclude every smaller side, with equality attained by deleting seven tiles from the ordinary grid.
 

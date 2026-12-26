@@ -73,10 +73,7 @@ theorem fixed_orientations_improvement (S : Finset Real.Angle) :
   suffices ∃ T : ℝ, 0 ≤ T ∧ T < L ∧ (k ^ 2 < n → T = L - c) ∧
       ∃ β : ℝ, Fits {0, β} (box T T) n by
     obtain ⟨T, pos, lt, save, β, fit⟩ := this
-    obtain ⟨m, Q, count, ang⟩ := fit.toPacking
-    have sub : n ≤ m := by exact_mod_cast count
-    exact ⟨T, pos, lt, save, β, ⟨fun i => Q.tile (Fin.castLE sub i), fun _ => Q.contained _,
-      fun _ _ hij => Q.disjoint ((Fin.castLE_injective sub).ne hij)⟩, fun _ => ang _⟩
+    exact ⟨T, pos, lt, save, β, fit.toPackingExact⟩
   rcases le_or_gt n (k ^ 2) with few | many
   · exact ⟨k, Nat.cast_nonneg _, left, fun h => (h.not_ge few).elim, 0,
       (Fits.grid (by simp) k k).lower (by rw [sq] at few; exact_mod_cast few)⟩

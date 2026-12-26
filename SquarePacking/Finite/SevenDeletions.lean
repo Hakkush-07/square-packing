@@ -72,4 +72,16 @@ theorem exactChecks_of_lines {a b c d : Lines}
     ExactChecks :=
   ⟨table.checks ha, b.covered hb, c.covered hc, d.covered hd⟩
 
+/-- The local certificates cover 11–14. The other inputs are de Winter's
+four cases at 15–18 and Vachharajani's theorem from 19 onward. -/
+theorem minimumSide_seven_deletions_of_eleven (checks : ExactChecks)
+    (middle : ∀ k : ℕ, 15 ≤ k → k ≤ 18 → minimumSide (k ^ 2 - 7) = k)
+    (large : ∀ k : ℕ, 19 ≤ k → minimumSide (k ^ 2 - 7) = k)
+    {k : ℕ} (hk : 11 ≤ k) : minimumSide (k ^ 2 - 7) = k := by
+  by_cases small : k ≤ 14
+  · exact minimumSide_seven_deletions checks hk small
+  by_cases mid : k ≤ 18
+  · exact middle k (by omega) mid
+  exact large k (by omega)
+
 end SquarePacking.Finite

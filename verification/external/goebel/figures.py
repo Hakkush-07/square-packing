@@ -163,7 +163,7 @@ def panel(x0, parts, side, label, value, original, by_block=False):
 
 def comparison_table(data):
     """Maintain the displayed bounds in the results page from the same inputs."""
-    path = DOCS.parent / "results" / "goebel-packings.md"
+    path = DOCS / "goebel-packings.md"
     heading = "| ---: | --- | ---: | ---: | ---: | ---: |\n"
     before, rest = path.read_text().split(heading)
     _, after = rest.split("\n\n", 1)

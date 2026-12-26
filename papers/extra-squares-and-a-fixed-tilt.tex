@@ -21,20 +21,20 @@ $k\ge 27/(2\Delta^3)$. We give the pair explicitly.
 \end{abstract}
 
 \section{The additive gap}
-Let $s_j(n)$ be the least side of a square containing $n$ closed unit
+Let $\withangles{s}{j}(n)$ be the least side of a square containing $n$ closed unit
 squares with disjoint interiors and at most $j$ orientations modulo
-$\pi/2$. Write $s=s_\infty$ for the unrestricted minimum. At a given
-side $L$, let $W_j(L)$ denote the minimum uncovered area under the same
-restriction. Thus $W_j(L)=L^2-N_j(L)$, where $N_j(L)$ is the largest
-admissible count. Write $W=W_\infty$.
+$\pi/2$. At side $L$ the maximum count $\withangles{P}{j}(L)$ gives the
+minimum waste $\withangles{W}{j}(L)=L^2-\withangles{P}{j}(L)$.
+For $j=\infty$ all angles are allowed and we omit the superscript,
+writing $s(n)$, $P(L)$ and $W(L)$.
 
 \begin{theorem}\label{gap}
 Fix $0<\eta<2$. For integers $1\le m\le(2-\eta)k$, put $n=k^2+m$
 and $y=k+m/(2k)$. As $k\to\infty$, uniformly in $m$,
 \[
 \begin{aligned}
-s(n)-y&\asymp_\eta s_3(n)-y\asymp_\eta k^{-2/5},\\
-s_2(n)-y&\asymp_\eta k^{-1/3}.
+s(n)-y&\asymp_\eta \withangles{s}{3}(n)-y\asymp_\eta k^{-2/5},\\
+\withangles{s}{2}(n)-y&\asymp_\eta k^{-1/3}.
 \end{aligned}
 \]
 The same estimates hold with $\sqrt n$ in place of $y$.
@@ -44,13 +44,13 @@ For $m$ much larger than $k^{3/5}$, a bound of order $m/k+k^{-2/5}$
 for $s(n)-k$ leaves the coefficient of $m/k$ undetermined. The theorem
 fixes that coefficient at $1/2$. For $1\le m\le k$ one may take $\eta=1$.
 The exclusion near the next grid matters. At $m=2k$, that grid gives
-$s_j(n)\le k+1=y$ and $y-\sqrt n=1/(y+\sqrt n)$.
+$\withangles{s}{j}(n)\le k+1=y$ and $y-\sqrt n=1/(y+\sqrt n)$.
 
 \paragraph{Upper bounds.}
 The \band{Upper}{two-band and staircase bounds} for every $n\ge1$ give
 \[
-s_2(n)\le\sqrt n+\frac{3}{(2\sqrt n)^{1/3}},\qquad
-s(n)\le s_3(n)\le\sqrt n+\frac{1000}{n^{1/5}} .
+\withangles{s}{2}(n)\le\sqrt n+\frac{3}{(2\sqrt n)^{1/3}},\qquad
+s(n)\le \withangles{s}{3}(n)\le\sqrt n+\frac{1000}{n^{1/5}} .
 \]
 Since $k\le\sqrt n\le y$, these give the upper estimates for both
 choices of baseline. The main question is how much waste survives
@@ -68,7 +68,7 @@ guaranteeing the required accuracy.
 For large $k$ and $0<r\le1/2$ we use
 \begin{equation}\label{near}
  W(k+r)\asymp\min\{kr,k^{3/5}\},\qquad
- W_2(k+r)\asymp\min\{kr,k^{2/3}\}.
+ \withangles{W}{2}(k+r)\asymp\min\{kr,k^{2/3}\}.
 \end{equation}
 The first estimate is Gerko's Theorem~3(a)~\cite{gerko}. We give a
 \ws{AboveGridWaste}{derivation from the grid and diagonal estimates}.
@@ -104,25 +104,25 @@ zero. The grid and the \ws{Orientations}{three-orientation construction}
 supply the matching upper bounds.
 
 \begin{proof}[Lower bounds in Theorem~\ref{gap}]
-Take $(j,p)=(\infty,2/5)$ or $(2,1/3)$ and set $L=s_j(n)=k+r$.
+Take $(j,p)=(\infty,2/5)$ or $(2,1/3)$ and set $L=\withangles{s}{j}(n)=k+r$.
 The \ws{GridThreshold}{unrestricted} and
 \ws{OrientationThreshold/Cap}{two-orientation} first-extra-tile
 bounds give $r\gtrsim k^{-p}$. The upper bounds on page~1 give
 $r\le1-\eta/2+O(k^{-p})\le1-\eta/4$ for large $k$.
 
 If $r\le1/2$, then $kr\gtrsim k^{1-p}$, so \eqref{near} gives
-$W_j(L)\gtrsim k^{1-p}$. Otherwise $\dist(L,\mathbb Z)\ge\eta/4$,
+$\withangles{W}{j}(L)\gtrsim k^{1-p}$. Otherwise $\dist(L,\mathbb Z)\ge\eta/4$,
 and the waste bounds away from integers for
 \ws{RealSides}{arbitrary rotations} and \ws{TwoOrientationLower}{two angles}
-give $W_j(L)\gtrsim_\eta k^{1-p}$.
+give $\withangles{W}{j}(L)\gtrsim_\eta k^{1-p}$.
 
 An optimal side may accommodate more than $n$ tiles. Hence the
-inequality we need is $L^2-n\ge W_j(L)$. Since $y^2-n=m^2/(4k^2)\le1$,
+inequality we need is $L^2-n\ge \withangles{W}{j}(L)$. Since $y^2-n=m^2/(4k^2)\le1$,
 \[
  L-y=\frac{L^2-n-(y^2-n)}{L+y}
- \ge \frac{W_j(L)-1}{L+y}\gtrsim_\eta k^{-p}.
+ \ge \frac{\withangles{W}{j}(L)-1}{L+y}\gtrsim_\eta k^{-p}.
 \]
-This also bounds $L-\sqrt n$ from below. Finally $s_3(n)\ge s(n)$.
+This also bounds $L-\sqrt n$ from below. Finally $\withangles{s}{3}(n)\ge s(n)$.
 \end{proof}
 
 \newpage

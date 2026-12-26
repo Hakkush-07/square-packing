@@ -1,6 +1,6 @@
 # Finite square and half-integer rectangle certificates
 
-[Results](../../../results/square-packing.md) · [Paper](../../../papers/how-little-can-half-a-unit-cost.pdf) · [Lean reduction](../../../SquarePacking/Finite/) · [Sources and licences](PROVENANCE.md)
+[By tile count](../../../docs/finite-square-packing.md#results-by-count) · [Half-integer boards](../../../docs/wasted-space.md#how-little-can-half-a-unit-cost) · [Paper](../../../papers/how-little-can-half-a-unit-cost.pdf) · [Lean reduction](../../../SquarePacking/Finite/) · [Sources and licences](PROVENANCE.md)
 
 These checks allow independent rotations of all the unit squares. They test a **single tile** against a nonnegative density. If every legal tile has mass at least one, an interior-disjoint packing has at most the total mass in tiles. The density is absolutely continuous, so contact along edges costs no mass. [Measure.lean](../../../SquarePacking/Finite/Measure.lean) proves this counting argument and converts exclusion at a fixed side into a strict lower bound on the minimum side.
 

@@ -173,11 +173,11 @@ Discard the surplus. This contradicts optimality, and $s(N)\ge\sqrt N$
 gives the stated cutoff. \hfill$\square$
 
 \paragraph{Near a perfect square}
-For $m\ge10^6$ and $1\le j\le m/100$, the variable stack height
-of \cite[Corollary~5]{bands} gives a packing with at most two orientations.
-Since $(2m)^{1/3}>125$, its side can be bounded by
+Write $\withangles{s}{2}(n)$ for the least side using at most two freely
+chosen orientations. For $m\ge10^6$ and $1\le j\le m/100$, the variable
+stack height of \cite[Corollary~5]{bands} and $(2m)^{1/3}>125$ give
 \[
- m<s(m^2+j)\le s_2(m^2+j)\le m+\frac{j}{2m}+\frac{3}{(2m)^{1/3}}
+ m<s(m^2+j)\le \withangles{s}{2}(m^2+j)\le m+\frac{j}{2m}+\frac{3}{(2m)^{1/3}}
  < m+\frac{1}{200}+\frac{3}{125}<m+\frac{1}{33}.
 \]
 The first inequality follows from area. Section~\ref{grid} rules out

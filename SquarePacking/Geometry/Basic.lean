@@ -224,6 +224,12 @@ def reindex {κ : Type*} (P : Packing ι a b) (e : κ ≃ ι) : Packing κ a b w
     (P : Packing ι a b) (e : κ ≃ ι) : (P.reindex e).waste = P.waste := by
   simp [waste, Fintype.card_congr e]
 
+/-- Keep the first `m` tiles in the same rectangle, with their positions and angles unchanged. -/
+def firstTiles {m n : ℕ} (P : Packing (Fin n) a b) (h : m ≤ n) : Packing (Fin m) a b where
+  tile i := P.tile (Fin.castLE h i)
+  contained i := P.contained (Fin.castLE h i)
+  disjoint _ _ hij := P.disjoint ((Fin.castLE_injective h).ne hij)
+
 end Packing
 
 /-- Largest feasible number of squares. The area gives the finite search bound. -/

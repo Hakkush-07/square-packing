@@ -24,10 +24,8 @@ def side (j n : ℕ) : ℝ := sInf (sides j n)
 private theorem bounded (j n : ℕ) : BddBelow (sides j n) := ⟨0, fun _ h => h.1⟩
 
 private theorem discard {n m j : ℕ} {L : ℝ} (P : Packing (Fin n) L L) (hl : 0 ≤ L)
-    (ang : P.UsesAtMost j) (h : m ≤ n) : L ∈ sides j m := by
-  obtain ⟨S, size, cover⟩ := ang
-  exact ⟨hl, ⟨fun i => P.tile (Fin.castLE h i), fun i => P.contained _,
-    fun _ _ ne => P.disjoint ((Fin.castLE_injective h).ne ne)⟩, S, size, fun i => cover _⟩
+    (ang : P.UsesAtMost j) (h : m ≤ n) : L ∈ sides j m :=
+  ⟨hl, P.firstTiles h, ang.firstTiles h⟩
 
 private theorem area {n : ℕ} : Real.sqrt n ≤ minimumSide n := by
   obtain ⟨hl, ⟨P⟩⟩ := minimumSide_attained n

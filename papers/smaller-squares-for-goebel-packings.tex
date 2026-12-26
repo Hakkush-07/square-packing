@@ -47,7 +47,7 @@ $\sqrt N+3/(2\sqrt N)^{1/3}$.
 
 \section{Which packings can be improved?}
 Write $s(N)$ for the least side of a square containing $N$ unit squares
-with disjoint interiors. Write $s_j(N)$ for the minimum with at most $j$
+with disjoint interiors. Write $\withangles{s}{j}(N)$ for the minimum with at most $j$
 orientations modulo a quarter turn. An \emph{extension} adds an upright row and column, increasing
 the side by one. We use the families of Göbel and the conventions of
 Ellsworth's catalogue \cite{gobel,ellsworth}.
@@ -73,9 +73,9 @@ For the standard strip at side $m+1/\sqrt2$, put
 \[
  N_m=m^2-m+3+\lfloor(m-2)\sqrt2\rfloor .
 \]
-Then $s_3(N_m)\le m+0.702259$ for $m\ge33$, and
+Then $\withangles{s}{3}(N_m)\le m+0.702259$ for $m\ge33$, and
 \[
- s_2(N_m)\le m+
+ \withangles{s}{2}(N_m)\le m+
  \begin{cases}
   0.702259 & 37\le m<52,\\
   2/3 & 52\le m<61,\\
@@ -415,18 +415,18 @@ gap below $0.024$ for $N\ge10^{12}$, while the second decays faster.
 \begin{theorem}\label{allcounts}
 For every positive integer $N$,
 \[
- s_2(N)\le\sqrt N+\frac{3}{(2\sqrt N)^{1/3}},
+ \withangles{s}{2}(N)\le\sqrt N+\frac{3}{(2\sqrt N)^{1/3}},
  \qquad
- s_3(N)\le\sqrt N+\frac{1000}{N^{1/5}}.
+ \withangles{s}{3}(N)\le\sqrt N+\frac{1000}{N^{1/5}}.
 \]
-For $N\ge10\,000$ we also have $s_2(N)<\sqrt N+1/2$.
+For $N\ge10\,000$ we also have $\withangles{s}{2}(N)<\sqrt N+1/2$.
 Both two-orientation bounds use upright squares and at most one tilt.
 \end{theorem}
 
 \begin{corollary}\label{abovegrid}
 For integers $k\ge1$ and $j\ge0$,
 \[
- s_2(k^2+j)\le k+\frac{j}{2k}+\frac{3}{(2k)^{1/3}}.
+ \withangles{s}{2}(k^2+j)\le k+\frac{j}{2k}+\frac{3}{(2k)^{1/3}}.
 \]
 \end{corollary}
 \begin{proof}
@@ -482,7 +482,7 @@ $3/(2X)^{1/3}\le39X^{-2/5}$ and the two-orientation bound suffices.
 
 \noindent\textbf{Sharpness.}
 At $N=k^2+1$ the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Sharp.lean}{first-tile lower bounds}
-give $s_2(N)-k\gtrsim k^{-1/3}$ and $s(N)-k\gtrsim k^{-2/5}$.
+give $\withangles{s}{2}(N)-k\gtrsim k^{-1/3}$ and $s(N)-k\gtrsim k^{-2/5}$.
 Since $\sqrt N-k\le1/(2k)$, both exponents in
 \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Upper.lean}{Theorem~\ref{allcounts}} are sharp.
 

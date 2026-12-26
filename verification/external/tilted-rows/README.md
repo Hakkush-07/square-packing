@@ -1,6 +1,6 @@
 # Tilted rows above a square grid
 
-[Results and diagrams](../../../results/orientations.md#tilted-rows-below-three-fifths) · [Paper](../../../papers/tilted-rows-above-a-square-grid.pdf) · [Lean proofs](../../../SquarePacking/Finite/TiltedRows/)
+[Results and diagrams](../../../docs/adding-squares.md#tilted-rows-below-three-fifths) · [Paper](../../../papers/tilted-rows-above-a-square-grid.pdf) · [Lean proofs](../../../SquarePacking/Finite/TiltedRows/)
 
 Run these commands from the repository root. Only `arithmetic.py` needs an external package. CI uses `z3-solver==4.15.4.0`.
 
@@ -39,7 +39,7 @@ Lean [averages the end columns](../../../SquarePacking/Finite/TiltedRows/Average
 
 - [arithmetic.py](arithmetic.py) checks [WidthCheck](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L120) by splitting the cost estimate into polynomial inequalities. For $x^3=5k$ it allows every real $N$ within $1/2$ of $x^2/5+2x/3$, including the rounded integer. Each negation must give `unsat`. It also checks the closed formula through $46$ against gain zero or six, and the separate averaging examples with $N=23,220$.
 - [certificates.py](certificates.py) checks the gain-six strip for $35\le k\le46$. For [SmallBoards](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L139) it uses the upright grid through $36$, one strip through $46$, and a common cotangent in $\lbrace3,4,5,6\rbrace$ for each $47\le k\le511$. It verifies $(30k+9-25e)^3<10^6k^2$ for the selected gain $e$.
-- [closed_bound](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L129) covers $k\ge47$ given the width check. [waste](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L146) uses both inputs to prove $W_2(k+3/5)<4k^{2/3}$ for every positive integer $k$.
+- [closed_bound](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L129) covers $k\ge47$ given the width check. [waste](../../../SquarePacking/Finite/TiltedRows/Envelope.lean#L146) uses both inputs to prove $W^{(2)}(k+3/5)<4k^{2/3}$ for every positive integer $k$.
 
 These are hybrid proofs. The external inputs remain explicit hypotheses in Lean.
 

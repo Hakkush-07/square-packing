@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" role="img" aria-labelledby="title desc">
+<title id="title">Grid deficiency for sides 1 through 25</title>
+<desc id="desc">Dots show exact values and capped vertical lines show intervals. Marked sides use the reported equalities listed in the table.</desc>
+<style>
+  .paper { fill: #f7fafc }
+  text { font: 17px "Helvetica Neue", Arial, sans-serif; fill: #20334b }
+  .label { font-weight: 600; font-size: 19px }
+  .guide { stroke: #d5e0e8 }
+  .range { stroke: #285da2; stroke-width: 3; stroke-linecap: round }
+  .exact { fill: #007969 }
+  .note { fill: #9e4b08; font-weight: 600 }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #151d27 }
+    text { fill: #e5edf4 }
+    .guide { stroke: #344154 }
+    .range { stroke: #86bafa }
+    .exact { fill: #62d5b9 }
+    .note { fill: #ffc487 }
+  }
+</style>
+<rect class="paper" width="960" height="446"/>
+<text class="label" x="32" y="33">Grid deficiency  c*(k)</text>
+<circle class="exact" cx="495" cy="27" r="6"/>
+<text x="510" y="33">Exact</text>
+<path class="range" d="M596 19v16m-5 0h10m-10-16h10"/>
+<text x="612" y="33">Bounds</text>
+<text class="note" x="727" y="33">†</text>
+<text x="745" y="33">Reported input</text>
+<text x="40" y="371" text-anchor="end">0</text>
+<path class="guide" d="M53 365H939"/>
+<text x="40" y="341" text-anchor="end">2</text>
+<path class="guide" d="M53 335H939"/>
+<text x="40" y="311" text-anchor="end">4</text>
+<path class="guide" d="M53 305H939"/>
+<text x="40" y="281" text-anchor="end">6</text>
+<path class="guide" d="M53 275H939"/>
+<text x="40" y="251" text-anchor="end">8</text>
+<path class="guide" d="M53 245H939"/>
+<text x="40" y="221" text-anchor="end">10</text>
+<path class="guide" d="M53 215H939"/>
+<text x="40" y="191" text-anchor="end">12</text>
+<path class="guide" d="M53 185H939"/>
+<text x="40" y="161" text-anchor="end">14</text>
+<path class="guide" d="M53 155H939"/>
+<text x="40" y="131" text-anchor="end">16</text>
+<path class="guide" d="M53 125H939"/>
+<text x="40" y="101" text-anchor="end">18</text>
+<path class="guide" d="M53 95H939"/>
+<text x="40" y="71" text-anchor="end">20</text>
+<path class="guide" d="M53 65H939"/>
+<circle class="exact" cx="70.0" cy="365" r="6"/>
+<text x="70.0" y="395" text-anchor="middle">1</text>
+<circle class="exact" cx="105.5" cy="335" r="6"/>
+<text x="105.5" y="395" text-anchor="middle">2</text>
+<circle class="exact" cx="141.0" cy="320" r="6"/>
+<text x="141.0" y="395" text-anchor="middle">3</text>
+<circle class="exact" cx="176.5" cy="305" r="6"/>
+<text x="176.5" y="395" text-anchor="middle">4</text>
+<text class="note" x="181.5" y="387">†</text>
+<circle class="exact" cx="212.0" cy="290" r="6"/>
+<text x="212.0" y="395" text-anchor="middle">5</text>
+<circle class="exact" cx="247.5" cy="275" r="6"/>
+<text x="247.5" y="395" text-anchor="middle">6</text>
+<text class="note" x="252.5" y="387">†</text>
+<path class="range" d="M283.0 275V260M278.0 275h10M278.0 260h10"/>
+<text x="283.0" y="395" text-anchor="middle">7</text>
+<text class="note" x="288.0" y="387">†</text>
+<path class="range" d="M318.5 290V245M313.5 290h10M313.5 245h10"/>
+<text x="318.5" y="395" text-anchor="middle">8</text>
+<path class="range" d="M354.0 275V230M349.0 275h10M349.0 230h10"/>
+<text x="354.0" y="395" text-anchor="middle">9</text>
+<path class="range" d="M389.5 275V230M384.5 275h10M384.5 230h10"/>
+<text x="389.5" y="395" text-anchor="middle">10</text>
+<path class="range" d="M425.0 260V215M420.0 260h10M420.0 215h10"/>
+<text x="425.0" y="395" text-anchor="middle">11</text>
+<path class="range" d="M460.5 260V200M455.5 260h10M455.5 200h10"/>
+<text x="460.5" y="395" text-anchor="middle">12</text>
+<path class="range" d="M496.0 260V200M491.0 260h10M491.0 200h10"/>
+<text x="496.0" y="395" text-anchor="middle">13</text>
+<path class="range" d="M531.5 260V185M526.5 260h10M526.5 185h10"/>
+<text x="531.5" y="395" text-anchor="middle">14</text>
+<path class="range" d="M567.0 260V170M562.0 260h10M562.0 170h10"/>
+<text x="567.0" y="395" text-anchor="middle">15</text>
+<path class="range" d="M602.5 245V155M597.5 245h10M597.5 155h10"/>
+<text x="602.5" y="395" text-anchor="middle">16</text>
+<text class="note" x="612.5" y="387">†</text>
+<path class="range" d="M638.0 245V140M633.0 245h10M633.0 140h10"/>
+<text x="638.0" y="395" text-anchor="middle">17</text>
+<path class="range" d="M673.5 245V140M668.5 245h10M668.5 140h10"/>
+<text x="673.5" y="395" text-anchor="middle">18</text>
+<path class="range" d="M709.0 245V125M704.0 245h10M704.0 125h10"/>
+<text x="709.0" y="395" text-anchor="middle">19</text>
+<path class="range" d="M744.5 245V110M739.5 245h10M739.5 110h10"/>
+<text x="744.5" y="395" text-anchor="middle">20</text>
+<path class="range" d="M780.0 245V110M775.0 245h10M775.0 110h10"/>
+<text x="780.0" y="395" text-anchor="middle">21</text>
+<path class="range" d="M815.5 245V95M810.5 245h10M810.5 95h10"/>
+<text x="815.5" y="395" text-anchor="middle">22</text>
+<path class="range" d="M851.0 245V95M846.0 245h10M846.0 95h10"/>
+<text x="851.0" y="395" text-anchor="middle">23</text>
+<path class="range" d="M886.5 245V80M881.5 245h10M881.5 80h10"/>
+<text x="886.5" y="395" text-anchor="middle">24</text>
+<path class="range" d="M922.0 245V65M917.0 245h10M917.0 65h10"/>
+<text x="922.0" y="395" text-anchor="middle">25</text>
+<text class="label" x="496" y="430" text-anchor="middle">Grid side k</text>
+</svg>

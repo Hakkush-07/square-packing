@@ -1,6 +1,6 @@
 # Checking the 16-cube argument
 
-The argument combines Lean with exhaustive geometric checks. Lean derives the side-three interval through 27 and the eleven-deletion bound from explicit hypotheses on actual tiles. The external programs check real inequalities, enumerate signed configurations and search for admissible rotations and translations. [Result and diagram](../../../results/finite-cube-packing.md#sixteen-cubes-and-the-common-face) · [Ownership of the eighteen marks](ownership.md) · [Common face and case index](common-face.md)
+The argument combines Lean with exhaustive geometric checks. Lean derives the side-three interval through 27 and the eleven-deletion bound from explicit hypotheses on actual tiles. The external programs check real inequalities, enumerate signed configurations and search for admissible rotations and translations. [Result and diagram](../../../docs/finite-cube-packing.md#sixteen-cubes-and-the-common-face) · [Ownership of the eighteen marks](ownership.md) · [Common face and case index](common-face.md)
 
 ## Reproducing the checks
 

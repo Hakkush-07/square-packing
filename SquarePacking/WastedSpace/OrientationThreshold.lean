@@ -138,11 +138,8 @@ theorem two_orientation_extra_upright :
     obtain ⟨β,fit⟩ := two_orientation_fits big
     rw [show (1 : ℝ) - 1 / 3 = 2 / 3 by norm_num] at enough
     exact ⟨β,fit.lower enough⟩
-  obtain ⟨β,h⟩ := fit
-  obtain ⟨n,P,num,ang⟩ := h.toPacking
-  have sub : k ^ 2 + m ≤ n := by exact_mod_cast num
-  exact ⟨β,⟨fun i => P.tile (Fin.castLE sub i),fun _ => P.contained _,
-    fun _ _ hij => P.disjoint ((Fin.castLE_injective sub).ne hij)⟩,fun _ => ang _⟩
+  obtain ⟨β, h⟩ := fit
+  exact ⟨β, h.toPackingExact⟩
 
 /-- Uniform upper side increment with the grid and a second orientation. -/
 theorem two_orientation_extra_upper :

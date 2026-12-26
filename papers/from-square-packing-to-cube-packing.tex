@@ -8,7 +8,6 @@
 
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\area}{\operatorname{area}}
-\newcommand{\cdel}[1]{c^{*}_{#1}}
 \newcommand{\Score}{\mathcal S}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
 
@@ -17,10 +16,10 @@
 
 \begin{abstract}
 How many tiles can we remove from an integer grid while the remaining
-tiles still require the original side length? Let \(\cdel{d}(k)\) be this
+tiles still require the original side length? Let \(\cstar_d(k)\) be this
 number for unit \(d\)-cubes in a box of side \(k\), allowing arbitrary
 rotations. We compare the thresholds in dimensions two and three.
-For integers \(k\ge2\), write \(c_i=\cdel{i}(k)\). We prove
+For integers \(k\ge2\), write \(c_i=\cstar_i(k)\). We prove
 \[
   c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor,
   \qquad
@@ -51,15 +50,15 @@ cubes containing \(n\) unit \(d\)-cubes with disjoint interiors. Each
 tile may translate and rotate independently, and boundaries may touch.
 Set \(s_d(0)=0\). For a positive integer \(k\), define
 \[
-  \cdel{d}(k)=
+  \cstar_d(k)=
   \max\{j\in\{0,\ldots,k^d\}\mid s_d(k^d-j)=k\}.
 \]
 The integer grid and the volume bound give \(s_d(k^d)=k\).
-By monotonicity, \(\cdel{d}(k)+1\) is the first number of deletions
+By monotonicity, \(\cstar_d(k)+1\) is the first number of deletions
 that permits a strictly smaller container.
 
 \begin{theorem}[Six-face transfer]\label{thm:six}
-For every integer \(k\ge2\), write \(c_i=\cdel{i}(k)\) for \(i=2,3\).
+For every integer \(k\ge2\), write \(c_i=\cstar_i(k)\) for \(i=2,3\).
 Then
 \[
   \boxed{\displaystyle c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor}
@@ -73,8 +72,8 @@ Consequently, for \(2\le j\le k^2\),
 \end{theorem}
 
 The first estimate can give a stronger conclusion for small counts.
-For example, \(s_2(6)=3\) gives \(\cdel{2}(3)\ge3\) and hence
-\(\cdel{3}(3)\ge\lfloor269/62\rfloor=4\), so \(s_3(23)=3\).
+For example, \(s_2(6)=3\) gives \(\cstar_2(3)\ge3\) and hence
+\(\cstar_3(3)\ge\lfloor269/62\rfloor=4\), so \(s_3(23)=3\).
 This illustrates the transfer. A separate
 \href{\repo/blob/f87a04859c27c63857464c8253254f3d59316ed0/results/finite-cube-packing.md\#seventeen-cubes-and-the-42-marks}{computer-assisted argument}
 uses weighted points and local geometry to reach \(s_3(17)=3\).
@@ -88,24 +87,24 @@ one may use a single wall.
 \begin{theorem}[Two-face transfer]\label{thm:transfer}
 For every integer \(k\ge2\),
 \[
-  \cdel{3}(k)\ge\left\lfloor\frac{2\cdel{2}(k)+3}{3}\right\rfloor .
+  \cstar_3(k)\ge\left\lfloor\frac{2\cstar_2(k)+3}{3}\right\rfloor .
 \]
 \end{theorem}
 
 This bound alone gives \(s_3(24)=3\) from the same planar equality.
 Hosono gives a covering-measure proof of \(s_3(25)=s_3(26)=3\)
 \cite{Hosono}. For large \(k\), even the two-face transfer suffices
-to carry over the planar bound \(\cdel{2}(k)=\Omega(k^{3/8})\)
+to carry over the planar bound \(\cstar_2(k)=\Omega(k^{3/8})\)
 established in \cite{Shrinking}.
 
 \begin{corollary}\label{cor:growth}
-We have \(\cdel{3}(k)=\Omega(k^{3/8})\). In particular, for every fixed
+We have \(\cstar_3(k)=\Omega(k^{3/8})\). In particular, for every fixed
 integer \(j\ge0\), \(s_3(k^3-j)=k\) for all sufficiently large \(k\).
 \end{corollary}
 \begin{proof}
 For an integer \(u\ge0\), \(\lfloor(2u+3)/3\rfloor\ge 2u/3\).
-If \(\cdel{2}(k)\ge Ck^{3/8}\) eventually, Theorem~\ref{thm:transfer}
-gives \(\cdel{3}(k)\ge(2C/3)k^{3/8}\) on the same range.
+If \(\cstar_2(k)\ge Ck^{3/8}\) eventually, Theorem~\ref{thm:transfer}
+gives \(\cstar_3(k)\ge(2C/3)k^{3/8}\) on the same range.
 Eventually this exceeds any fixed \(j\), and the definition gives the equality.
 \end{proof}
 
@@ -131,14 +130,15 @@ Appendix~\ref{app:dichotomy} specifies the finite check for the two-face argumen
 
 \section{Counting near two opposite walls}\label{sec:count}
 
-For \(d=2,3\) put
+For \(d=2,3\), write \(P_d(x)\) for the maximum count at side \(x\).
+Just below an integer \(k\) we use
 \[
- M_d(k)=\max\{n\ge0\mid s_d(n)<k\},\qquad D_d(k)=k^d-M_d(k).
+ P_d(k^-)=\max\{n\ge0\mid s_d(n)<k\},\qquad D_d(k)=k^d-P_d(k^-).
 \]
 Here the maximum ranges over integers. It exists by volume, and
-\(M_d(k)\) tiles fit at some side strictly below \(k\) by the definition
-of infimum. For \(M_d(k)<n\le k^d\) the grid fits \(n\) tiles at side
-\(k\), so \(D_d(k)=\cdel{d}(k)+1\).
+\(P_d(k^-)\) tiles fit at some side strictly below \(k\) by the definition
+of infimum. For \(P_d(k^-)<n\le k^d\) the grid fits \(n\) tiles at side
+\(k\), so \(D_d(k)=\cstar_d(k)+1\).
 The inequality we will prove is
 \begin{equation}\label{eq:strict}
                          3D_3(k)>2D_2(k)+1 .
@@ -188,7 +188,7 @@ least \(1\), and lie in a square of area \(x^2<k^2\). There are at most
 \(k^2-1\) such sections. Choosing one square from each section that
 contains one gives an actual planar packing at side \(x<k\). Thus
 \begin{equation}\label{eq:counts}
-                    F\le2(k^2-1),\qquad G\le2M_2(k).
+                    F\le2(k^2-1),\qquad G\le2P_2(k^-).
 \end{equation}
 Adding the masses in Proposition~\ref{prop:local} gives
 \[
@@ -201,7 +201,7 @@ Using the first inequality of \eqref{eq:counts}, then using
                    D>1+\tfrac13 B,\qquad D>D_2(k)-\tfrac16 B .
 \end{equation}
 Add the first inequality to twice the second. The unknown number \(B\)
-cancels, leaving \(3D>1+2D_2(k)\). Taking \(N=M_3(k)\) proves
+cancels, leaving \(3D>1+2D_2(k)\). Taking \(N=P_3(k^-)\) proves
 \eqref{eq:strict}. Since \(D_3(k)\) is an integer,
 \(D_3(k)-1\ge\lfloor(2D_2(k)+1)/3\rfloor\), as required.
 \end{proof}
@@ -351,9 +351,9 @@ At height \(1\), the depth \(x=z_0+H-1\) therefore lies in \([h-1,1]\).
 By \eqref{eq:two} each such section has area at least \(2/3\). Six
 separated cubes in a container of side less than two would occupy
 area at least four in its middle reference plane \(z=1\), whose
-available area is strictly below four. Thus \(M_3(2)\le5\) and
-\(\cdel{3}(2)\ge2\). A single unit square fits below side two, so
-\(M_2(2)\ge1\) and \(\cdel{2}(2)\le2\). These bounds give the theorem.
+available area is strictly below four. Thus \(P_3(2^-)\le5\) and
+\(\cstar_3(2)\ge2\). A single unit square fits below side two, so
+\(P_2(2^-)\ge1\) and \(\cstar_2(2)\le2\). These bounds give the theorem.
 \end{proof}
 
 \subsection{The central mass and the half-unit boundary score}
@@ -705,7 +705,7 @@ reduces the loss at the corners.
 \subsection{The corner count}
 
 \begin{proof}[Proof of Theorem~\ref{thm:six} from Lemma~\ref{lem:sixwall}]
-Fix \(k\ge2\). As in Section~\ref{sec:count}, take \(M_3(k)\) pairwise
+Fix \(k\ge2\). As in Section~\ref{sec:count}, take \(P_3(k^-)\) pairwise
 disjoint closed tiles in \([0,x]^3\) with \(x<k\). Write \(U\) for
 the unused part of \([0,k]^3\), including the space beyond the smaller
 container. Then \(\vol(U)=D_3(k)\).
@@ -722,9 +722,9 @@ is at least \(6sk^2-2D_3(k)-(2s)^3\).
 
 At each face the sections at distance \(r\) have total area at most
 \(x^2<k^2\). Extracting a unit square from each successful section gives
-a planar packing at side \(x\), so \(\sum_Q I_r(Q)\le M_2(k)\).
+a planar packing at side \(x\), so \(\sum_Q I_r(Q)\le P_2(k^-)\).
 By \eqref{eq:sixwall}, the occupied volume in this layer is strictly
-less than \(\alpha k^2+\lambda M_2(k)=sk^2-\lambda D_2(k)\), since
+less than \(\alpha k^2+\lambda P_2(k^-)=sk^2-\lambda D_2(k)\), since
 \(\alpha>0\). Summing over the six faces and comparing gives
 \begin{equation}\label{eq:sixtransfer}
                   D_3(k)>3\lambda D_2(k)-4s^3 .
@@ -733,8 +733,8 @@ The same cube may supply squares to several faces. Each count concerns
 a separate planar packing.
 
 For the half-strip, \eqref{eq:sixtransfer} reads
-\(62D_3(k)>75D_2(k)-31=75\cdel{2}(k)+44\).
-Since \(D_3(k)=\cdel{3}(k)+1\) is an integer, this gives the first
+\(62D_3(k)>75D_2(k)-31=75\cstar_2(k)+44\).
+Since \(D_3(k)=\cstar_3(k)+1\) is an integer, this gives the first
 floor bound. For the second row we obtain
 \[
  D_3(k)>\frac{39}{28}D_2(k)-\frac{4913}{2000}

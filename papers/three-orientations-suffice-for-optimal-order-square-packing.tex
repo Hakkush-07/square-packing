@@ -24,21 +24,21 @@ How many distinct orientations are needed to pack unit squares efficiently in a 
 \end{abstract}
 
 \section*{Introduction}
-Let $W_j(L)$ be the least uncovered area of $[0,L]^2$ among packings of closed unit squares
-with disjoint interiors, using at most $j$ orientations modulo $\pi/2$. Write $W_\infty$ for the
-unrestricted minimum. The signs $+\alpha$ and $-\alpha$ count separately for $0<\alpha<\pi/4$.
+Let $\withangles{W}{j}(L)$ be the least uncovered area of $[0,L]^2$ among packings of closed unit squares
+with disjoint interiors, using at most $j$ orientations modulo $\pi/2$. For $j=\infty$ we allow
+all orientations and write $W(L)$ for the unrestricted minimum. The signs $+\alpha$ and $-\alpha$ count separately for $0<\alpha<\pi/4$.
 \begin{theorem}\label{main}
 Fix $0<\delta\le 1/2$. As $L\to\infty$ through $\dist(L,\Z)\ge\delta$,
 \[
-W_1(L)\asymp_\delta L,\qquad
-W_2(L)\asymp_\delta L^{2/3},\qquad
-W_j(L)\asymp_\delta L^{3/5}\quad(3\le j\le\infty).
+\withangles{W}{1}(L)\asymp_\delta L,\qquad
+\withangles{W}{2}(L)\asymp_\delta L^{2/3},\qquad
+\withangles{W}{j}(L)\asymp_\delta L^{3/5}\quad(3\le j\le\infty).
 \]
 The upper bounds hold for all sufficiently large real $L$. For three orientations one can use
 $0,-\theta,\gamma$ with $\theta\asymp L^{-2/5}$ and $\gamma\asymp L^{-1/5}$.
 \end{theorem}
 \noindent The lower bounds permit all the angles to move, including the one nearest to zero.
-For each fixed $0<r<1$ this gives $W_2(k+r)/W_\infty(k+r)\asymp_r k^{1/15}$.
+For each fixed $0<r<1$ this gives $\withangles{W}{2}(k+r)/W(k+r)\asymp_r k^{1/15}$.
 Whether a bounded number of angles suffices to attain the \emph{exact} optimum is a separate question.
 
 \paragraph{Where the two exponents come from.}
@@ -507,7 +507,7 @@ The increment of the origin in height is $\asymp m$, and the initial and final h
 The filled upright columns, the end polygons and the central grid all have angle zero. The middle stacks and the first layer's columns have angle $-\theta$. Every oblique row in both layers uses $\gamma$. All other copies use only translations and rotations through multiples of $\pi/2$. In particular the reflected angle $-\gamma$ is never required.
 Together with the middle stacks this gives
 \[
- W_3(L)\lesssim L/\sqrt h+h^{3/4}\lesssim L^{3/5}.
+ \withangles{W}{3}(L)\lesssim L/\sqrt h+h^{3/4}\lesssim L^{3/5}.
 \]
 The unrestricted lower bound $L\dist(L,\mathbb Z)\lesssim E+E^{5/3}$ of \cite{HK} implies $E\gtrsim_\delta L^{3/5}$. Monotonicity in the number of allowed angles completes Theorem~\ref{main}.\qed
 
@@ -810,22 +810,22 @@ The two end regions outside the stack strips each have perimeter $O(H+1)$, since
 
 \section{Scope and verification}
 \paragraph{What the count measures.}
-For $L=k+r$ with $0<r<1$ fixed, three is the least fixed number of orientations for which the ratio $W_j(L)/W_\infty(L)$ stays bounded. For one and two orientations those ratios grow like $L^{2/5}$ and $L^{1/15}$, respectively. The construction chooses the angles anew as $L$ changes. A single finite set prescribed for all $L$ would have a fixed positive gap above zero and thus force linear waste by Proposition~\ref{small}.
+For $L=k+r$ with $0<r<1$ fixed, three is the least fixed number of orientations for which the ratio $\withangles{W}{j}(L)/W(L)$ stays bounded. For one and two orientations those ratios grow like $L^{2/5}$ and $L^{1/15}$, respectively. The construction chooses the angles anew as $L$ changes. A single finite set prescribed for all $L$ would have a fixed positive gap above zero and thus force linear waste by Proposition~\ref{small}.
 
 The question of attaining the exact maximum number of tiles, or even matching the leading constant of the optimal waste, remains open here. This distinction matters for the two different questions about boundedly many angles recorded by Daniel~\cite{ED}. Integer $L$ always permits zero waste in one orientation. No uniform positive-power lower bound for all real $L$ is asserted.
 
 \paragraph{Consequence for a prescribed number of squares.}
-Let $s_j(N)$ be the least side that fits $N$ tiles in at most $j$ orientations. For fixed $0<\alpha<2$ put $N=k^2+\lfloor\alpha k\rfloor$. Then
+Let $\withangles{s}{j}(N)$ be the least side that fits $N$ tiles in at most $j$ orientations. For fixed $0<\alpha<2$ put $N=k^2+\lfloor\alpha k\rfloor$. Then
 \[
- s_2(N)=\sqrt N+\Theta_\alpha(k^{-1/3}),\qquad
- s_j(N)=\sqrt N+\Theta_\alpha(k^{-2/5})\quad(j\ge3).
+ \withangles{s}{2}(N)=\sqrt N+\Theta_\alpha(k^{-1/3}),\qquad
+ \withangles{s}{j}(N)=\sqrt N+\Theta_\alpha(k^{-2/5})\quad(j\ge3).
 \]
-Indeed for a waste exponent $\rho$, take $L=\sqrt N+C k^{\rho-1}$. A large enough $C$ makes $L^2-N\ge W_j(L)$ by the upper bound. Hence $s_j(N)=\sqrt N+o(1)$ has fractional part tending to $\alpha/2$. The lower bound now applies at $s_j(N)$, giving
-$s_j(N)^2-N\ge W_j(s_j(N))\gtrsim_\alpha k^\rho$. Dividing by $s_j(N)+\sqrt N$ proves the claim.
+Indeed for a waste exponent $\rho$, take $L=\sqrt N+C k^{\rho-1}$. A large enough $C$ makes $L^2-N\ge \withangles{W}{j}(L)$ by the upper bound. Hence $\withangles{s}{j}(N)=\sqrt N+o(1)$ has fractional part tending to $\alpha/2$. The lower bound now applies at $\withangles{s}{j}(N)$, giving
+$\withangles{s}{j}(N)^2-N\ge \withangles{W}{j}(\withangles{s}{j}(N))\gtrsim_\alpha k^\rho$. Dividing by $\withangles{s}{j}(N)+\sqrt N$ proves the claim.
 
 \newpage
 \paragraph{Formal verification.}
-The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Orientations.lean}{Lean construction} gives $W_3(L)\le 1800L^{3/5}$ for $L\ge 2000^5$ and $W_2(L)\le 36L^{2/3}$ for $L\ge 4000000^3$. It checks containment and disjointness, repeats the blocks, fills the ends and assembles the bands. The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Chords.lean}{chord bound} gives the one-orientation lower bound. Combining it with a \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationLower.lean}{bounded-tilt energy estimate} gives the two-orientation lower bound. Together with the unrestricted lower bound, these proofs establish all three orders in Theorem~\ref{main} in Lean. Lean proves Proposition~\ref{pop} for \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales.lean}{two} and \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales/ThreeOrientations.lean}{three orientations}. In the latter case the two populated intervals and a nearly upright tile identify the three orientations. The energy bound then gives the upper counts.
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Orientations.lean}{Lean construction} gives $\withangles{W}{3}(L)\le 1800L^{3/5}$ for $L\ge 2000^5$ and $\withangles{W}{2}(L)\le 36L^{2/3}$ for $L\ge 4000000^3$. It checks containment and disjointness, repeats the blocks, fills the ends and assembles the bands. The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Chords.lean}{chord bound} gives the one-orientation lower bound. Combining it with a \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationLower.lean}{bounded-tilt energy estimate} gives the two-orientation lower bound. Together with the unrestricted lower bound, these proofs establish all three orders in Theorem~\ref{main} in Lean. Lean proves Proposition~\ref{pop} for \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales.lean}{two} and \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales/ThreeOrientations.lean}{three orientations}. In the latter case the two populated intervals and a nearly upright tile identify the three orientations. The energy bound then gives the upper counts.
 
 The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales/Matching.lean}{matching construction} works for every sufficiently large real $L$. Given $L^{6/5}\le Z\le L^{7/5}$, it gives $N_2\asymp L^{9/5}$ and $Z/12\le N_3\le80Z$ with $E\le1841L^{3/5}$. Lean rounds the replacement width up and uses the replacement even at the lower endpoint.
 

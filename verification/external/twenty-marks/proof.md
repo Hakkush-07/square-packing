@@ -1,6 +1,6 @@
 # The ordinary twenty-mark argument
 
-Work in $B=[-3/2,3/2]^3$ and put $K=[-1/2,1/2]^3$. Marks and tiles include their boundaries. The lower bound constructs a missed tile for any proposed set of 19 marks. The upper bound verifies one explicit set of 20. [Coordinates](../../../results/unavoidable-sets.md#twenty-marks-at-side-three) · [Replay and outputs](README.md)
+Work in $B=[-3/2,3/2]^3$ and put $K=[-1/2,1/2]^3$. Marks and tiles include their boundaries. The lower bound constructs a missed tile for any proposed set of 19 marks. The upper bound verifies one explicit set of 20. [Coordinates](../../../docs/unavoidable-sets.md#twenty-marks-at-side-three) · [Replay and outputs](README.md)
 
 ## Checked reduction for both families
 

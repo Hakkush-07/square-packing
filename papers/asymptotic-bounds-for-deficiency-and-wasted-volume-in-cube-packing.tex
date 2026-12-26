@@ -14,26 +14,25 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\Lip}{\operatorname{Lip}}
 \newcommand{\one}{\mathbf 1}
-\newcommand{\cstar}{c_3^*}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct packings of rectangular boxes with side lengths in $[N,2N]$ by unit cubes, leaving volume $O(N^{3/2})$ uncovered. Tilted columns of adjustable height fit between parallel walls, and integer cuts reduce the two ends to smaller copies of the same problem. A separate shell construction transfers planar deletion bounds to cubes, giving $c_3^*(k)=O(k^{11/8})$ with Ryu's planar estimate.
+We construct packings of rectangular boxes with side lengths in $[N,2N]$ by unit cubes, leaving volume $O(N^{3/2})$ uncovered. Tilted columns of adjustable height fit between parallel walls, and integer cuts reduce the two ends to smaller copies of the same problem. A separate shell construction transfers planar deletion bounds to cubes, giving $\cstar_3(k)=O(k^{11/8})$ with Ryu's planar estimate.
 
-For independently rotated cubes we propose the lower bounds $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume and $c_3^*(k)\gtrsim k^{13/12}$ for the deletion threshold. Both arguments use a local conservation estimate for fluxes determined by face normals. The second also uses Serre's compensated-integrability inequality. The construction at exponent $3/2$ is verified in Lean. The analytic lower bounds remain under review.
+For independently rotated cubes we propose the lower bounds $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume and $\cstar_3(k)\gtrsim k^{13/12}$ for the deletion threshold. Both arguments use a local conservation estimate for fluxes determined by face normals. The second also uses Serre's compensated-integrability inequality. The construction at exponent $3/2$ is verified in Lean. The analytic lower bounds remain under review.
 \end{abstract}
 
 \section{Introduction}
 Let $s_d(N)$ be the minimum side length of a $d$-dimensional cube containing $N$ unit $d$-cubes with pairwise disjoint interiors. The tiles can be translated and rotated independently. Write
 \[
- M_d(L)=\max\{N:s_d(N)\le L\},\qquad W_d(L)=L^d-M_d(L),
+ P_d(L)=\max\{N:s_d(N)\le L\},\qquad W_d(L)=L^d-P_d(L),
 \]
 and, for an integer $k\ge2$, define
 \[
- c_d^*(k)=\max\{c\in\{0,\ldots,k^d-1\}:s_d(k^d-c)=k\}.
+ \cstar_d(k)=\max\{c\in\{0,\ldots,k^d-1\}:s_d(k^d-c)=k\}.
 \]
-Write $D_d(k)=c_d^*(k)+1$ for the smallest number of deletions that allows strict compression. Equivalently, $D_d(k)$ is $k^d$ minus the largest number of unit $d$-cubes that fit at some side strictly less than $k$. Volume bounds the number of tiles, and for a fixed number the admissible poses in a bounded container form a compact set.
+Write $D_d(k)=\cstar_d(k)+1$ for the fewest deletions that allow strict compression. Equivalently, $D_d(k)=k^d-P_d(k^-)$, where $P_d(k^-)$ is the largest number of tiles that fit at some side strictly below $k$. Volume bounds the number of tiles, and for a fixed number the admissible poses in a bounded container form a compact set.
 
 First consider real side lengths. An integer side admits a perfect tiling. At every other side the following construction bounds the space left over, even when the three lengths differ.
 
@@ -48,7 +47,7 @@ The finite transfer inequalities in \cite{repo} compare the deletion thresholds 
 \begin{theorem}[Deficiency]\label{thm:def}
 Assume the selected-line counting estimate \eqref{eq:master} holds uniformly for all sufficiently large integers $k$ and all packings of $N$ unit cubes at side $0\le s<k$, with $D=k^3-N$ and $\delta=k^{-7/12}$. Then there are constants $C>0$ and $k_0$ such that
 \[
- c_3^*(k)\ge Ck^{13/12}\qquad(k\ge k_0).
+ \cstar_3(k)\ge Ck^{13/12}\qquad(k\ge k_0).
 \]
 \end{theorem}
 \begin{theorem}[Wasted volume]\label{thm:waste}
@@ -63,13 +62,13 @@ Then there is a constant $C=C(A,\tau_0)>0$ such that, for every $L\ge1$,
 \]
 In particular, $W_3(k+1/2)\gtrsim k^{3/2}$ for every positive integer $k$.
 \end{theorem}
-The one-deletion theorem $s_2(k^2-1)=k$ \cite{repo} gives $c_2^*(k)\ge1$ for $k\ge2$. Ryu's planar constructions give $c_2^*(k)=O(k^{2/5})$, an estimate formalized in Lean by Daniel \cite{daniel}. Ryu's sharper construction gives $c_2^*(k)=O(k^{3/8})$ \cite{ryu}.
+The one-deletion theorem $s_2(k^2-1)=k$ \cite{repo} gives $\cstar_2(k)\ge1$ for $k\ge2$. Ryu's planar constructions give $\cstar_2(k)=O(k^{2/5})$, an estimate formalized in Lean by Daniel \cite{daniel}. Ryu's sharper construction gives $\cstar_2(k)=O(k^{3/8})$ \cite{ryu}.
 \begin{corollary}[Cubic and planar deficiency]\label{cor:ratio}
-Under the counting hypothesis of Theorem~\ref{thm:def}, the ratio $c_3^*(k)/c_2^*(k)$ tends to infinity. More precisely, the lower bound is $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
+Under the counting hypothesis of Theorem~\ref{thm:def}, the ratio $\cstar_3(k)/\cstar_2(k)$ tends to infinity. More precisely, the lower bound is $\Omega(k^{41/60})$ with the planar upper exponent $2/5$, and $\Omega(k^{17/24})$ with the planar upper exponent $3/8$.
 \end{corollary}
 A shorter proof of divergence uses the linear lower bound $D_3(k)\gtrsim k$ from Proposition~\ref{prop:linear} and the planar upper bound. Each cube carries a flux whose normal trace depends only on the normal of the face. Neighboring cubes can rotate about that normal while preserving the trace. Sections~\ref{sec:junction}--\ref{sec:conservation} quantify this conservation in nearly tiled regions. A complete-chord count then gives the linear bound. Section~\ref{sec:phase} uses periodic phase transport for the boundary estimate in Theorem~\ref{thm:waste}. Sections~\ref{sec:tensor}--\ref{sec:def} use positive semidefinite tensors and compensated integrability to estimate the chord costs in \eqref{eq:master}. If each tile has an edge parallel to a container axis, the corresponding counting estimate gives $\Omega(k^{7/6})$ deletions even when the choice of axis varies from tile to tile (Proposition~\ref{prop:axial}).
 
-Karimi's construction \cite{karimi} gives the upper bound $c_3^*(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. With Ryu's planar estimate this gives $c_3^*(k)=O(k^{11/8})$. For wasted volume the shell gives $O(L^{8/5})$, which Theorem~\ref{thm:direct} improves. Together with the proposed lower bound in Theorem~\ref{thm:waste}, the direct construction would give
+Karimi's construction \cite{karimi} gives the upper bound $\cstar_3(k)=O(k^{3/2})$. Section~\ref{sec:shell} builds cubic packings by placing planar packings in the three face slabs of a unit-thick shell and rows of cubes along its edges. With Ryu's planar estimate this gives $\cstar_3(k)=O(k^{11/8})$. For wasted volume the shell gives $O(L^{8/5})$, which Theorem~\ref{thm:direct} improves. Together with the proposed lower bound in Theorem~\ref{thm:waste}, the direct construction would give
 \[
  W_3(k+r)\asymp_r k^{3/2}\qquad(0<r<1\text{ fixed}).
 \]
@@ -260,9 +259,9 @@ Place the smaller container in $[0,k]^3$ with parallel walls. Almost every line 
 The middle inequality uses $1-J\le1-a+b+c\lesssim\alpha_e$. The last is the first-moment estimate \eqref{eq:angular} at side $k$. Minimizing $D$ over strict compressions gives the claim for $D_3(k)$.
 \end{proof}
 
-Since $c_3^*(k)=D_3(k)-1$, Proposition~\ref{prop:linear} and the planar bound $c_2^*(k)=O(k^{2/5})$ \cite{daniel} give
+Since $\cstar_3(k)=D_3(k)-1$, Proposition~\ref{prop:linear} and the planar bound $\cstar_2(k)=O(k^{2/5})$ \cite{daniel} give
 \[
- \frac{c_3^*(k)}{c_2^*(k)}\gtrsim k^{3/5}.
+ \frac{\cstar_3(k)}{\cstar_2(k)}\gtrsim k^{3/5}.
 \]
 This proves the divergence in Corollary~\ref{cor:ratio} using only the local conservation estimate and the chord count. To obtain the stronger exponent in Theorem~\ref{thm:def}, we use separately the complete-chord excess volume $J(1/a-1)\lesssim\alpha_e^2$ and the partial-chord volume $1-J/a\lesssim\alpha_e$.
 
@@ -530,7 +529,7 @@ This is the desired three-dimensional counting inequality. To see the exponent, 
 \[
  \frac{13}{12},\qquad\frac{23}{12},\qquad\frac{35}{18},\qquad2,\qquad2.
 \]
-The coefficients of the last two terms are respectively $A^{5/2}$ and $A^{7/4}$. Choosing $A$ smaller than a sufficiently small absolute constant makes these two terms together smaller than the left side after including the implicit constant. The first three terms are of strictly smaller order for such bounded $A$. Thus for sufficiently large $k$, $D\le A k^{13/12}$ is impossible. We have proved $D\gtrsim k^{13/12}$ for every strict compression. Applying this to the smallest possible deletion count $D=c_3^*(k)+1$ and reducing the constant proves Theorem~\ref{thm:def}. \qed
+The coefficients of the last two terms are respectively $A^{5/2}$ and $A^{7/4}$. Choosing $A$ smaller than a sufficiently small absolute constant makes these two terms together smaller than the left side after including the implicit constant. The first three terms are of strictly smaller order for such bounded $A$. Thus for sufficiently large $k$, $D\le A k^{13/12}$ is impossible. We have proved $D\gtrsim k^{13/12}$ for every strict compression. Applying this to the smallest possible deletion count $D=\cstar_3(k)+1$ and reducing the constant proves Theorem~\ref{thm:def}. \qed
 
 \section{Locally axial packings}\label{sec:axial}
 If every cube has an edge parallel to one fixed container axis, almost every line in that direction meets the tiles in disjoint unit intervals. At most $\lfloor L\rfloor$ such intervals fit on a line of length $L$. Integrating over the perpendicular square gives $N\le \lfloor L\rfloor L^2$. At a half-integer side the waste is at least $L^2/2$, and fitting below an integer $k$ requires at least $k^2$ deletions.
@@ -562,17 +561,17 @@ For every integer $k\ge2$, the minimum strict deletion counts satisfy
 \end{equation}
 \end{proposition}
 \begin{proof}
-Cut each coordinate interval $[0,L+1]$ at $L$. The eight boxes have disjoint interiors. Keep the $M_3(L)$ cubes in $[0,L]^3$. In each of the three $L\times L\times1$ face slabs, extrude a packing of $M_2(L)$ unit squares through the unit thickness. Each resulting tile is a unit cube, and its interior projects into the interior of its base square. Place $\lfloor L\rfloor$ unit cubes in each of the three $L\times1\times1$ edge boxes and one unit cube in the corner. This gives
+Cut each coordinate interval $[0,L+1]$ at $L$. The eight boxes have disjoint interiors. Keep the $P_3(L)$ cubes in $[0,L]^3$. In each of the three $L\times L\times1$ face slabs, extrude a packing of $P_2(L)$ unit squares through the unit thickness. Each resulting tile is a unit cube, and its interior projects into the interior of its base square. Place $\lfloor L\rfloor$ unit cubes in each of the three $L\times1\times1$ edge boxes and one unit cube in the corner. This gives
 \[
- M_3(L+1)\ge M_3(L)+3M_2(L)+3\lfloor L\rfloor+1.
+ P_3(L+1)\ge P_3(L)+3P_2(L)+3\lfloor L\rfloor+1.
 \]
 Subtract the count from $(L+1)^3=L^3+3L^2+3L+1$ to obtain \eqref{eq:shell-waste}.
 
-For $d=2,3$, let $m$ be the largest number of unit $d$-cubes that fit at some side strictly below $k$. A packing of $m$ cubes fits at a side $s<k$, so $M_d(L)=m$ for $s\le L<k$. It follows that $\lim_{L\uparrow k} W_d(L)=k^d-m=D_d(k)$. Taking left limits in \eqref{eq:shell-waste} gives \eqref{eq:shell-def}, since $\{L\}\to1$ as $L\uparrow k$.
+For $d=2,3$, let $m$ be the largest number of unit $d$-cubes that fit at some side strictly below $k$. A packing of $m$ cubes fits at a side $s<k$, so $P_d(L)=m$ for $s\le L<k$. It follows that $\lim_{L\uparrow k} W_d(L)=k^d-m=D_d(k)$. Taking left limits in \eqref{eq:shell-waste} gives \eqref{eq:shell-def}, since $\{L\}\to1$ as $L\uparrow k$.
 \end{proof}
 
 \begin{corollary}[Bounds from the shell]\label{cor:shell-upper}
-The shell alone gives $W_3(L)=O(L^{8/5})$, a weaker estimate than Theorem~\ref{thm:direct}. If $c_2^*(k)=O(k^\alpha)$ for some $\alpha\ge0$, then $c_3^*(k)=O(k^{1+\alpha})$. In particular, the planar upper exponents $2/5$ and $3/8$ give cubic upper exponents $7/5$ and $11/8$, respectively.
+The shell alone gives $W_3(L)=O(L^{8/5})$, a weaker estimate than Theorem~\ref{thm:direct}. If $\cstar_2(k)=O(k^\alpha)$ for some $\alpha\ge0$, then $\cstar_3(k)=O(k^{1+\alpha})$. In particular, the planar upper exponents $2/5$ and $3/8$ give cubic upper exponents $7/5$ and $11/8$, respectively.
 \end{corollary}
 \begin{proof}
 Bui \cite{bui} and McClenagan \cite{mcclenagan} independently constructed planar packings with $W_2(t)=O(t^{3/5})$. For $L\ge1$, write $L=r+n$ with $1\le r<2$ and $n$ a nonnegative integer. Iterating \eqref{eq:shell-waste} gives
@@ -585,7 +584,7 @@ Likewise, iteration of \eqref{eq:shell-def} gives
 \[
  D_3(k)\le D_3(2)+3\sum_{j=2}^{k-1}\bigl(D_2(j)+1\bigr).
 \]
-Since $D_2(j)=c_2^*(j)+1$, the sum is $O(k^{1+\alpha})$. Apply first the planar estimate with $\alpha=2/5$ formalized by Daniel \cite{daniel}, and then Ryu's estimate with $\alpha=3/8$ \cite{ryu}.
+Since $D_2(j)=\cstar_2(j)+1$, the sum is $O(k^{1+\alpha})$. Apply first the planar estimate with $\alpha=2/5$ formalized by Daniel \cite{daniel}, and then Ryu's estimate with $\alpha=3/8$ \cite{ryu}.
 \end{proof}
 
 \section{The direct construction for boxes}\label{sec:direct}

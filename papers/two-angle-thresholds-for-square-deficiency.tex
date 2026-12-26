@@ -9,7 +9,6 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\dd}{\,\mathrm d}
-\newcommand{\cs}{c^\ast}
 \newcommand{\ka}{Karaku\c{s}}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing}
 \newcommand{\srca}{\repo/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf}
@@ -31,12 +30,12 @@ comparison of two projection radii gives the sufficient side $4030$.
 Let $s(n)$ denote the least side of a square containing $n$ closed
 unit squares with disjoint interiors. Each tile may rotate freely. Put
 \[
- \cs(k)=\max\{d\in\Z:0\le d<k^2,\ s(k^2-d)=k\}.
+ \cstar(k)=\max\{d\in\Z:0\le d<k^2,\ s(k^2-d)=k\}.
 \]
 \begin{theorem}\label{main}
 For every integer $k\ge2$,
 \[
- \cs(k)\ge\left\lfloor(2k/23)^{3/8}\right\rfloor
+ \cstar(k)\ge\left\lfloor(2k/23)^{3/8}\right\rfloor
  \ge \left\lfloor\tfrac25 k^{3/8}\right\rfloor .
 \]
 Equivalently, the first inequality says $s(k^2-d)=k$ whenever
@@ -46,7 +45,7 @@ $0\le d<k^2$ is an integer and $23^3d^8\le (2k)^3$.
 The bound makes the lower exponent in
 \href{\srcb}{\emph{The cost of shrinking a perfectly tiled square}}
 effective. In particular it specifies the integer part and the starting
-grid. The constants are sufficient. We do not assume $\cs$ is monotone.
+grid. The constants are sufficient. We do not assume $\cstar$ is monotone.
 
 \lead{Outline.}
 A strict compression loses a central chord on almost every horizontal

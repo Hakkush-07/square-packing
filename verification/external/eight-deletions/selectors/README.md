@@ -1,6 +1,6 @@
 # Eight deletions at sides 17 and 18
 
-[Results](../../../../results/square-packing.md#eight-deletions-from-a-square-grid) · [Geometric proof and rounding analysis](PROOF.md) · [Lean](../../../../SquarePacking/Finite/EightDeletions/Selectors.lean) · [Sides 19–21](../README.md)
+[Results](../../../../docs/finite-square-packing.md#eight-deletions-from-a-square-grid) · [Geometric proof and rounding analysis](PROOF.md) · [Lean](../../../../SquarePacking/Finite/EightDeletions/Selectors.lean) · [Sides 19–21](../README.md)
 
 A directional selector prescribes a value in each projection of the board. A tile claims it if every prescribed value lies in the tile’s corresponding projection. A separating line prevents disjoint tiles from claiming the same selector. We integrate selectors along segments and add a few point masses to cover cells where the integral alone falls short.
 

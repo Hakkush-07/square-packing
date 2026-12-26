@@ -17,6 +17,27 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
   - type: unpublished
+    title: One more square above a grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/one-more-square-above-a-grid.pdf"
+  - type: unpublished
+    title: Extra squares and a fixed tilt
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/extra-squares-and-a-fixed-tilt.pdf"
+  - type: unpublished
+    title: Tilted rows above a square grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tilted-rows-above-a-square-grid.pdf"
+  - type: unpublished
     title: Three orientations suffice for optimal-order square packing
     authors:
       - given-names: Hakan
@@ -66,6 +87,13 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/which-tilt-thresholds-can-be-sharp-together.pdf"
   - type: unpublished
+    title: Six deletions from a square grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/six-deletions-from-a-square-grid.pdf"
+  - type: unpublished
     title: Seven deletions from a square grid
     authors:
       - given-names: Hakan
@@ -107,6 +135,41 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/changing-the-outer-layer-of-a-goebel-square.pdf"
+  - type: unpublished
+    title: Separating the two directions in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/separating-the-two-directions-in-square-packing.pdf"
+  - type: unpublished
+    title: Middle angles in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/middle-angles-in-square-packing.pdf"
+  - type: unpublished
+    title: Square packing just below an integer
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/square-packing-just-below-an-integer.pdf"
+  - type: unpublished
+    title: Two angle thresholds for square deficiency
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-angle-thresholds-for-square-deficiency.pdf"
+  - type: unpublished
+    title: Twelve steps and a reusable corner
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twelve-steps-and-a-reusable-corner.pdf"
   - type: unpublished
     title: The cost of shrinking a perfectly tiled square
     authors:

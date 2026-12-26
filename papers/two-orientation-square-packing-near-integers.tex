@@ -20,14 +20,14 @@ Pack unit squares in a square of side $L$ using at most two orientations, both c
 \end{abstract}
 
 \section*{Introduction}
-Let $M_j(L)$ be the maximum number of closed unit squares with disjoint interiors in $D=[0,L]^2$ using at most $j$ orientations modulo $\pi/2$. Put $W_j(L)=L^2-M_j(L)$. The orientations can depend on $L$. Write $s_j(N)$ for the least feasible side for $N$ squares. This minimum exists by compactness of the centers and the angles, since the containment and separation conditions are closed and there are only finitely many assignments of $N$ tiles to $j$ angles.
+Let $\withangles{P}{j}(L)$ be the maximum number of closed unit squares with disjoint interiors in $D=[0,L]^2$ using at most $j$ orientations modulo $\pi/2$. Put $\withangles{W}{j}(L)=L^2-\withangles{P}{j}(L)$. The orientations can depend on $L$. Write $\withangles{s}{j}(N)$ for the least feasible side for $N$ squares. This minimum exists by compactness of the centers and the angles, since the containment and separation conditions are closed and there are only finitely many assignments of $N$ tiles to $j$ angles.
 
 \begin{theorem}\label{main}
 Uniformly for $0<r\le 1/2$ and integers $k\to\infty$,
 \[
 \begin{aligned}
-W_2(k+r)&\asymp\min\{kr,k^{2/3}\},\\
-W_2(k-r)&\asymp\max\{\sqrt k,(k^2r)^{1/3}\}.
+\withangles{W}{2}(k+r)&\asymp\min\{kr,k^{2/3}\},\\
+\withangles{W}{2}(k-r)&\asymp\max\{\sqrt k,(k^2r)^{1/3}\}.
 \end{aligned}
 \]
 Both upper bounds hold with one of the two orientations upright.
@@ -103,7 +103,7 @@ The use of $G^2$ in place of a constant is needed when $L(1-r)$ can tend to zero
 
 \paragraph{Both sides.} For $P_0=L\operatorname{dist}(L,\mathbb Z)$ we have
 \begin{equation}\label{both}
-W_2(L)\gtrsim\min\{P_0,P_0^{2/3}\}.
+\withangles{W}{2}(L)\gtrsim\min\{P_0,P_0^{2/3}\}.
 \end{equation}
 With at most one orientation, or $a_2>t_0$, this follows from \eqref{chord}. Otherwise put $t=a_2$ and apply \eqref{gap} with $b=1$. Since $|e(L)-1|\asymp\operatorname{dist}(L,\mathbb Z)$,
 \[
@@ -113,7 +113,7 @@ This implies \eqref{both}. At integer sides the grid is exact. For $L$ just belo
 
 \paragraph{Above an integer.} Uniformly for large $k$ and $0<r\le1/2$,
 \begin{equation}\label{above}
-\boxed{W_1(k+r)\asymp kr,\qquad W_2(k+r)\asymp\min\{kr,k^{2/3}\}.}
+\boxed{\withangles{W}{1}(k+r)\asymp kr,\qquad \withangles{W}{2}(k+r)\asymp\min\{kr,k^{2/3}\}.}
 \end{equation}
 The upper bounds follow from the grid and the two-angle bands of \cite[Section~5]{T}. The one-angle lower bound follows from \eqref{chord}. For two angles suppose $E<c_0 r L$ for a sufficiently small absolute $c_0$, as otherwise the claimed lower bound already holds. By \eqref{chord} we must have two distinct angles and $t=a_2\lesssim E/L$, since $1-r\ge1/2$. Reduce $c_0$ so that $t\le t_0$.
 
@@ -130,7 +130,7 @@ The sign is decisive. Just below an integer a small negative phase already match
 \section{Approach from below}\label{below}
 Write $L=k-\varepsilon$ with $0<\varepsilon\le1/2$. Our target is
 \begin{equation}\label{low}
-\boxed{W_2(k-\varepsilon)\asymp
+\boxed{\withangles{W}{2}(k-\varepsilon)\asymp
 \max\{\sqrt k,(k^2\varepsilon)^{1/3}\}.}
 \end{equation}
 The crossover is at $\varepsilon=k^{-1/2}$. The proof uses the middle-height chord argument from \cite{D}, with a stronger estimate for the smaller inclination when the larger one has short projections.
@@ -214,21 +214,22 @@ Hence $B\gtrsim(L^2\varepsilon)^{1/3}$ as well. Since $B\gtrsim\sqrt L$, we can 
 \section{Two consequences for finite counts}\label{finite}
 
 \paragraph{The first strict compression.}
-The minimum number of deletions from $k^2$ permitting any strict compression satisfies
+Let $\withangles{D}{2}(k)$ be the minimum number of deletions needed to compress a $k\times k$ grid using at most two orientations. Then
 \[
-k^2-\sup_{L<k} M_2(L)\asymp \sqrt k.
+\withangles{D}{2}(k)=k^2-\withangles{P}{2}(k^-)
+=k^2-\sup_{0\le L<k}\withangles{P}{2}(L)\asymp \sqrt k.
 \]
-Indeed $k^2-M_2(L)=k^2-L^2+W_2(L)$. For $L\le k-1/2$ the area term suffices for the lower bound. Otherwise use \eqref{low}. For the upper bound take $L=k-k^{-1/2}$. The same order holds if the allowed pair is upright and one freely chosen tilt. In fact the upper bound here needs no filling of the ends. In the construction above take $n=\lceil\sqrt k\rceil$ and $\theta=3/n$, so $h=n\cos\theta+\sin\theta=n-3/(2n)+O(n^{-3})$. Use side $k-n+h<k$. Each band fits at least $\ell-O(1)$ stacks since $k/n^2=O(1)$, losing only $O(n)$ squares in all. This is the empty-end construction described in Daniel's account of Ryu's work \cite{RD}.
+Indeed $k^2-\withangles{P}{2}(L)=k^2-L^2+\withangles{W}{2}(L)$. For $L\le k-1/2$ the area term suffices for the lower bound. Otherwise use \eqref{low}. For the upper bound take $L=k-k^{-1/2}$. The same order holds if the allowed pair is upright and one freely chosen tilt. In fact the upper bound here needs no filling of the ends. In the construction above take $n=\lceil\sqrt k\rceil$ and $\theta=3/n$, so $h=n\cos\theta+\sin\theta=n-3/(2n)+O(n^{-3})$. Use side $k-n+h<k$. Each band fits at least $\ell-O(1)$ stacks since $k/n^2=O(1)$, losing only $O(n)$ squares in all. This is the empty-end construction described in Daniel's account of Ryu's work \cite{RD}.
 
 \newpage
 \paragraph{A prescribed number of deletions.}
 For every integer $1\le m\le k$, write $F_m=\max\{\sqrt k,(km)^{1/3}\}$. Then
 \[
-s_2(k^2-m)^2-(k^2-m)\asymp\min\{m,F_m\}.
+\withangles{s}{2}(k^2-m)^2-(k^2-m)\asymp\min\{m,F_m\}.
 \]
-For the lower bound call the left side $D_m$. If $D_m\ge m/2$ we are done. Otherwise the shortfall $\varepsilon=k-s_2(k^2-m)$ is at least $m/(4k)$. For $\varepsilon\le1/2$ use $D_m\ge W_2(k-\varepsilon)$ and \eqref{low}. If $\varepsilon>1/2$, then $s_2\ge\sqrt{k^2-k}$ gives $\varepsilon<0.6$ for large $k$, and \eqref{above} at the preceding integer gives $D_m\gtrsim k^{2/3}\ge F_m$.
+For the lower bound call the left side $D_m$. If $D_m\ge m/2$ we are done. Otherwise the shortfall $\varepsilon=k-\withangles{s}{2}(k^2-m)$ is at least $m/(4k)$. For $\varepsilon\le1/2$ use $D_m\ge \withangles{W}{2}(k-\varepsilon)$ and \eqref{low}. If $\varepsilon>1/2$, then $\withangles{s}{2}\ge\sqrt{k^2-k}$ gives $\varepsilon<0.6$ for large $k$, and \eqref{above} at the preceding integer gives $D_m\gtrsim k^{2/3}\ge F_m$.
 
-For the upper bound the grid gives $D_m\le m$. When $m>C F_m$ take $L=\sqrt{k^2-m+C F_m}$. Its shortfall is positive and at most $1/2$ since $m\le k$ and $C F_m\ge1$. Also $k-L\le m/k$. Formula \eqref{low} gives $W_2(L)\le C' F_m$ with an absolute $C'$. Choosing $C>C'$ makes $k^2-m$ tiles feasible. When $m\le C F_m$ the grid suffices up to this same factor.
+For the upper bound the grid gives $D_m\le m$. When $m>C F_m$ take $L=\sqrt{k^2-m+C F_m}$. Its shortfall is positive and at most $1/2$ since $m\le k$ and $C F_m\ge1$. Also $k-L\le m/k$. Formula \eqref{low} gives $\withangles{W}{2}(L)\le C' F_m$ with an absolute $C'$. Choosing $C>C'$ makes $k^2-m$ tiles feasible. When $m\le C F_m$ the grid suffices up to this same factor.
 
 \paragraph{Formal verification.}
 Lean proves Theorem~\ref{main}, including the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientations.lean}{upright constructions}, and both consequences in this section. For prescribed counts the formal statement gives a lower bound for every feasible packing and constructs a packing with the required count for the upper bound. This avoids appealing to compactness.

@@ -1,6 +1,6 @@
 # Six deletions from a square grid
 
-[Results](../../../results/square-packing.md#six-deletions-from-a-square-grid) · [Paper](../../../papers/six-deletions-from-a-square-grid.pdf) · [Lean theorems](../../../SquarePacking/Finite/SixDeletions.lean) · [Cube transfer](../../../SquarePacking/CubePacking/SevenDeletions.lean)
+[Results](../../../docs/finite-square-packing.md#six-deletions-from-a-square-grid) · [Paper](../../../papers/six-deletions-from-a-square-grid.pdf) · [Lean theorems](../../../SquarePacking/Finite/SixDeletions.lean) · [Cube transfer](../../../SquarePacking/CubePacking/SevenDeletions.lean)
 
 For integers $a,b\ge14$, a rectangle of width strictly below $a$ and height strictly below $b$ holds at most $ab-7$ independently rotated unit squares. The measure on the full board has mass $ab-6.258339660$. Together with the [side-nine certificate](#side-nine) and the earlier cases $10\le k\le13$ this gives $s(k^2-6)=k$ for every integer $k\ge9$.
 
@@ -21,7 +21,7 @@ lake env lean --run "$dir/Export.lean" --layout | python3 -IBu "$dir/all.py" --c
 lake exe checkSixFace
 ```
 
-The first command after setting `dir` runs the complete external calculation. Require exit status zero and the final `PASS uniform rectangles, four corner obstructions and all finite replays.` The two diffs should have no output. The layout comparison must end with `PASS corrected board, local measures, frozen corners and side-nine data.` The last command checks the separate half-strip input for $s_3(k^3-7)=k$ at $k\ge9$ and also checks the one-plane certificate. The [extension to $k\ge5$](../../../results/cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) additionally uses the [weighted-plane check](../weighted-planes/README.md) at sides 5–8.
+The first command after setting `dir` runs the complete external calculation. Require exit status zero and the final `PASS uniform rectangles, four corner obstructions and all finite replays.` The two diffs should have no output. The layout comparison must end with `PASS corrected board, local measures, frozen corners and side-nine data.` The last command checks the separate half-strip input for $s_3(k^3-7)=k$ at $k\ge9$ and also checks the one-plane certificate. The [extension to $k\ge5$](../../../docs/cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) additionally uses the [weighted-plane check](../weighted-planes/README.md) at sides 5–8.
 
 For the uniform result alone run `python3 -IBu "$dir/rules.py"` and `python3 -B "$dir/verify.py" --jobs 4`. The `--quick` option skips tilted placements. The `--inputs` and `--check-layout` modes need only the Python standard library and check data alone.
 

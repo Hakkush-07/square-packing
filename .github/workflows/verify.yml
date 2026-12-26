@@ -95,7 +95,7 @@ jobs:
             /verification/external/tilted-rows/
             /docs/assets/tilted-*.svg
             /verification/external/goebel/
-            /results/goebel-packings.md
+            /docs/goebel-packings.md
             /docs/assets/goebel-*.svg
           sparse-checkout-cone-mode: false
       - name: Check Göbel certificates, figures and comparison table
@@ -243,8 +243,14 @@ jobs:
       - uses: actions/checkout@v6
       - name: Check narrow rectangle examples and diagrams
         run: python3 -IBu verification/external/narrow/examples.py --check
+      - name: Check grid deficiency tables, rational packings and plot
+        run: python3 -IB verification/external/grid-deficiency/figure.py --check
       - name: Check Markdown math formatting
         run: python3 -IB verification/markdown_math.py
+      - name: Check local Markdown links and Lean source references
+        run: |
+          python3 -IB -m unittest discover -s verification -p test_markdown_links.py
+          python3 -IB verification/markdown_links.py
       - uses: leanprover/lean-action@v1
         with:
           build: "true"

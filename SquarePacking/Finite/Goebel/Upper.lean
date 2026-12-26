@@ -25,13 +25,11 @@ theorem fit_side {n : ℕ} {β L : ℝ} (hl : 0 ≤ L)
     (fit : Fits {0, β} (box L L) n) : side 2 n ≤ L := by
   classical
   apply side_le
-  obtain ⟨m, P, count, ang⟩ := fit.toPacking
-  have h : n ≤ m := by exact_mod_cast count
-  refine ⟨hl, ⟨fun i => P.tile (Fin.castLE h i), fun i => P.contained _,
-    fun _ _ ne => P.disjoint ((Fin.castLE_injective h).ne ne)⟩, {orientation 0, orientation β},
+  obtain ⟨P, ang⟩ := fit.toPackingExact
+  refine ⟨hl, P, {orientation 0, orientation β},
     (Finset.card_insert_le ..).trans (by simp), fun i => ?_⟩
   rw [Finset.mem_insert, Finset.mem_singleton]
-  rcases ang (Fin.castLE h i) with e | e
+  rcases ang i with e | e
   · exact Or.inl (congrArg orientation e)
   · exact Or.inr (congrArg orientation e)
 
@@ -169,8 +167,8 @@ theorem side_three {n : ℕ} (hn : 0 < n) :
   rw [id]
   rcases le_total (2000 ^ 5) (√n) with large | small
   · exact three_large (sq_sqrt np.le) large
-  obtain ⟨hl, P, S, size, ang⟩ := side_attained (by decide : 1 ≤ 2) n
-  have le : side 3 n ≤ side 2 n := side_le ⟨hl, P, S, size.trans (by decide), ang⟩
+  obtain ⟨hl, P, angles⟩ := side_attained (by decide : 1 ≤ 2) n
+  have le : side 3 n ≤ side 2 n := side_le ⟨hl, P, angles.mono (by decide)⟩
   exact le.trans ((side_two hn).trans (add_le_add_right (three_small (by positivity) small) _))
 
 /-- Extending the external o39 certificate by upright borders keeps the same

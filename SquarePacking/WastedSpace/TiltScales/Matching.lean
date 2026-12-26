@@ -62,8 +62,7 @@ theorem trim {L : ℝ} {A : Set ℝ} {b : ℝ} {p : ℝ → ℝ} {n : ℕ}
   obtain ⟨m,P,hm,ha,hc⟩ := s.toPacking
   have le : n ≤ m := by exact_mod_cast hn.trans hm
   have area : (m : ℝ) ≤ L ^ 2 := by simpa [sq] using P.card_le_area hl hl
-  refine ⟨⟨P.tile ∘ Fin.castLE le, fun i => P.contained _,
-    fun _ _ hij => P.disjoint ((Fin.castLE_injective le).ne hij)⟩, fun _ => ha _, fun θ => ?_⟩
+  refine ⟨P.firstTiles le, fun i => ha (Fin.castLE le i), fun θ => ?_⟩
   apply le_trans _ (copies_trim P.tile le θ)
   exact sub_le_sub (hc θ) (by linarith only [area])
 

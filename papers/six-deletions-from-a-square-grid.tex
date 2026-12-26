@@ -381,7 +381,7 @@ Run \file{python3 -IBu all.py} in \replay{the verification directory} with Pytho
 The \href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/Finite/SixDeletions}{Lean development} proves strict enlargement, the wall budget, the comparison on arbitrary rectangles and the cap estimate. It integrates signed trapezoids, combines the vertex bounds, reduces selector tests to finitely many directions and proves the one-sided probe limits. The external checks supply the algebraic bounds on each placement region. They use exact real arithmetic for the interpolation inequalities and integer subdivisions for the individual boards. Lean uses the second side-nine threshold for the square and cubic deductions.
 
 \paragraph{Cubic consequence with four additional inputs.}
-At $k=5,6,7,8$ the \href{https://github.com/Hakkush-07/square-packing/blob/main/results/finite-cube-packing.md#weighted-parallel-planes}{weighted-plane bounds} give side $k$ at counts $118,209,335,504$ respectively. Each count is at most $k^3-7$. Combining these bounds with Corollary~\ref{cor:grid}, monotonicity and the full grid gives
+At $k=5,6,7,8$ the \href{https://github.com/Hakkush-07/square-packing/blob/main/docs/finite-cube-packing.md#weighted-parallel-planes}{weighted-plane bounds} give side $k$ at counts $118,209,335,504$ respectively. Each count is at most $k^3-7$. Combining these bounds with Corollary~\ref{cor:grid}, monotonicity and the full grid gives
 \[
  \boxed{s_3(n)=k \qquad(k\ge5,\quad k^3-7\le n\le k^3).}
 \]

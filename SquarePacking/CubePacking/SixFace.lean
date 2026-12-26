@@ -94,4 +94,43 @@ theorem cStar_transfer_max (half : SixFace.Replay .halfStrip) (plane : SixFace.R
   have h := cStar_transfer_onePlane plane hk
   omega
 
+/-- Transfer a planar endpoint using the full integer half-strip bound. -/
+theorem le_cStar_of_planar (half : SixFace.Replay .halfStrip) {k j d : ℕ}
+    (hk : 2 ≤ k) (hj : j ≤ k ^ 2) (planar : SquarePacking.minimumSide (k ^ 2 - j) = k)
+    (bound : 62 * d ≤ 75 * j + 44) : d ≤ cStar k := by
+  have hp : j ≤ SquarePacking.cStar k := Nat.le_findGreatest hj planar
+  have hc := cStar_transfer_halfStrip half hk
+  omega
+
+/-- A lower bound on the cubic threshold gives the whole interval up to the grid. -/
+theorem minimumSide_interval_of_le_cStar {k d n : ℕ} (hk : 0 < k) (hd : d ≤ cStar k)
+    (lo : k ^ 3 - d ≤ n) (hi : n ≤ k ^ 3) : minimumSide n = k := by
+  have h : k ^ 3 - n ≤ cStar k := by omega
+  simpa only [Nat.sub_sub_self hi] using
+    (le_cStar_iff (k := k) (c := k ^ 3 - n) hk (Nat.sub_le ..)).mp h
+
+/-- Seven planar deletions give nine cubic deletions. -/
+theorem nine_le_cStar_of_planar_seven (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 3 ≤ k)
+    (planar : SquarePacking.minimumSide (k ^ 2 - 7) = k) : 9 ≤ cStar k :=
+  le_cStar_of_planar half (by omega)
+    ((by decide : 7 ≤ 3 ^ 2).trans (Nat.pow_le_pow_left hk 2)) planar (by decide)
+
+/-- Eight planar deletions give ten cubic deletions. -/
+theorem ten_le_cStar_of_planar_eight (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 3 ≤ k)
+    (planar : SquarePacking.minimumSide (k ^ 2 - 8) = k) : 10 ≤ cStar k :=
+  le_cStar_of_planar half (by omega)
+    ((by decide : 8 ≤ 3 ^ 2).trans (Nat.pow_le_pow_left hk 2)) planar (by decide)
+
+/-- Nine planar deletions give eleven cubic deletions. -/
+theorem eleven_le_cStar_of_planar_nine (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 3 ≤ k)
+    (planar : SquarePacking.minimumSide (k ^ 2 - 9) = k) : 11 ≤ cStar k :=
+  le_cStar_of_planar half (by omega)
+    ((by decide : 9 ≤ 3 ^ 2).trans (Nat.pow_le_pow_left hk 2)) planar (by decide)
+
+/-- At a single side only the corresponding planar equality is needed. -/
+theorem minimumSide_cube_sub_ten_of_planar (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 3 ≤ k)
+    (planar : SquarePacking.minimumSide (k ^ 2 - 8) = k) : minimumSide (k ^ 3 - 10) = k := by
+  have h10 : 10 ≤ k ^ 3 := (by decide : 10 ≤ 3 ^ 3).trans (Nat.pow_le_pow_left hk 3)
+  exact (le_cStar_iff (by omega) h10).mp (ten_le_cStar_of_planar_eight half hk planar)
+
 end SquarePacking.CubePacking

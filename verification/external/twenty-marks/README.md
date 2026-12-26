@@ -1,6 +1,6 @@
 # Twenty marks at side three
 
-The combined Lean and computational proof gives $\tau_3(3)=20$ for closed unit cubes. The same minimum holds for cubes with at least one edge parallel to a coordinate axis. A boundary contact counts in both statements, and the parallel axis may vary between cubes. The two upper-bound checks use the same twenty points. [Result and coordinates](../../../results/unavoidable-sets.md#twenty-marks-at-side-three) · [Geometric deductions](proof.md)
+The combined Lean and computational proof gives $\tau_3(3)=20$ for closed unit cubes. The same minimum holds for cubes with at least one edge parallel to a coordinate axis. A boundary contact counts in both statements, and the parallel axis may vary between cubes. The two upper-bound checks use the same twenty points. [Result and coordinates](../../../docs/unavoidable-sets.md#twenty-marks-at-side-three) · [Geometric deductions](proof.md)
 
 ## Replay
 

@@ -39,19 +39,19 @@ for linear gains in the number of squares, then average the upright
 columns at the ends to bound the wasted area with two orientations.
 \end{abstract}
 
-Let \(s_j(n)\) be the least side of a square containing \(n\) unit squares with
+Let \(\withangles{s}{j}(n)\) be the least side of a square containing \(n\) unit squares with
 disjoint interiors in at most \(j\) orientations modulo a quarter turn. For
 positive integers \(k\), put
 \[
- G_j(k)=\max\{r\in\mathbb Z_{\ge0}:s_j(k^2+r)<k+3/5\}.
+ \withangles{G}{j}(k)=\max\{r\in\mathbb Z_{\ge0}:\withangles{s}{j}(k^2+r)<k+3/5\}.
 \]
 \begin{theorem}\label{thm:families}
 With \(h_3=43/\sqrt{10}-13<0.598\) and
 \(\hs=(121\sqrt{26}-614)/5<0.597\), we have
 \begin{align*}
- s_3(46^2+11)&\le 46+h_3,\\
- s_2(k^2+\lfloor k/4\rfloor)&\le k+h_3 &&(k\ge47),\\
- s_2(k^2+\lfloor k/2\rfloor)&\le k+\hs &&(k\ge165).
+ \withangles{s}{3}(46^2+11)&\le 46+h_3,\\
+ \withangles{s}{2}(k^2+\lfloor k/4\rfloor)&\le k+h_3 &&(k\ge47),\\
+ \withangles{s}{2}(k^2+\lfloor k/2\rfloor)&\le k+\hs &&(k\ge165).
 \end{align*}
 The two families use a fixed slope of \(1/3\) and \(1/5\), respectively,
 together with the upright orientation.
@@ -215,7 +215,7 @@ gain at least six where five suffice. This proves Theorem~\ref{thm:families}.
 \newpage
 \section{Other coefficients from one finite period}
 \begin{theorem}\label{thm:table}
-Each line below gives \(G_3(k)\ge\lfloor\alpha k\rfloor\) for every
+Each line below gives \(\withangles{G}{3}(k)\ge\lfloor\alpha k\rfloor\) for every
 \(k\ge K\). For \(k\ge L\) the same gain uses only the upright orientation
 and slope \(1/m\). The last two lines give side at most \(k+89/\sqrt{17}-21
 < k+0.586\).
@@ -286,7 +286,7 @@ For \(8\le N\le k/2\) integral, take \(h=3/5,\ d=1-h\). Choose
 \(0<\sigma<0.45\) with \(c=\sqrt{1-\sigma^2}\) and \(Nc+\sigma=N-d\).
 Set \(p=h-\sigma,\ H=N\sigma+c\). Then
 \begin{equation}\label{eq:mean}
- G_2(k)\ge 2kp-C,\qquad
+ \withangles{G}{2}(k)\ge 2kp-C,\qquad
  C=(2N-1+2d+2H)p+2(N-1)d(1+\sigma/c).
 \end{equation}
 \end{theorem}
@@ -325,26 +325,26 @@ consecutive pair. Adding the two lower estimates gives \(2kp-C\).
 To obtain a strict side bound, let \(h\) approach \(3/5\) from below.
 The explicit root above varies continuously, and \(0<\sigma<h\)
 and \(L>H+1\) persist. Choose the rows and lifts afresh for each \(h\).
-The gain \(G_2(k)\) dominates the estimates at all these smaller sides,
+The gain \(\withangles{G}{2}(k)\) dominates the estimates at all these smaller sides,
 so it dominates their limit.
 \end{proof}
 
 \paragraph{Two choices without a search.}
 With \(N=23\) we get \(0.23299<\sigma<0.233\), \(c>0.972\),
-\(H<6.36\) and \(C<43.3\). Thus \(G_2(k)>0.734k-43.3>k/2-1\)
+\(H<6.36\) and \(C<43.3\). Thus \(\withangles{G}{2}(k)>0.734k-43.3>k/2-1\)
 for \(k\ge181\). Similarly \(N=220\) gives \(2kp-C>k-1\) for
 \(k\ge6250\). Integrality gives gains at least \(\lfloor k/2\rfloor\)
 and \(k\), respectively. Theorem~\ref{thm:table} gives earlier starts.
 
 \newpage
 \section{A closed bound and the wasted area}
-Write \(W_2(t)\) for the area left uncovered by a maximum packing in
+Write \(\withangles{W}{2}(t)\) for the area left uncovered by a maximum packing in
 side \(t\) using at most two orientations. The tilt may depend on \(k\).
 \begin{theorem}
 For every positive integer \(k\), with \(x=\sqrt[3]{5k}\),
 \[
- G_2(k)>\tfrac65 k-\tfrac65 x^2-2x+\tfrac52,\qquad
- W_2(k+3/5)<4k^{2/3}.
+ \withangles{G}{2}(k)>\tfrac65 k-\tfrac65 x^2-2x+\tfrac52,\qquad
+ \withangles{W}{2}(k+3/5)<4k^{2/3}.
 \]
 \end{theorem}
 \begin{proof}
@@ -377,7 +377,7 @@ and below six for \(35\le k\le46\). Use a grid in the first case and
 the length \(34\) strip padded to \(k\) beside \(k-13\) columns of
 \(k\) upright squares in the second.
 
-Now \(W_2(k+3/5)\le6k/5+9/25-G_2(k)\). For \(k\ge512\), use
+Now \(\withangles{W}{2}(k+3/5)\le6k/5+9/25-\withangles{G}{2}(k)\). For \(k\ge512\), use
 \(u=\sqrt[3]{k}\ge8,\ x<1.71u\) and
 \(6(1.71)^2/5+2(1.71)/8<4\). Below \(512\) the integer check tests
 \((30k+9-25e)^3<10^6 k^2\) using a grid through \(36\), gain six

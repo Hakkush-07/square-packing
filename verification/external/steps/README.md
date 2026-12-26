@@ -1,6 +1,6 @@
 # Twelve steps and a reusable corner
 
-[Results](../../../results/square-packing.md#twelve-steps-and-a-reusable-corner) · [Paper](../../../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean theorems](../../../SquarePacking/Deficiency/Steps/Envelope.lean)
+[Results](../../../docs/grid-deficiency.md#twelve-steps-and-a-reusable-corner) · [Paper](../../../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean theorems](../../../SquarePacking/Deficiency/Steps/Envelope.lean)
 
 From the repository root, run the following with Python 3 and `z3-solver==4.15.4.0`. The packing check uses only the standard library.
 
