@@ -10,8 +10,8 @@ from math import isqrt, lcm
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STAIRS = {861: (14, 21), 1309: (18, 25), 1544: (19, 28), 1624: (20, 28),
-          4009: (31, 45), 9465: (48, 69)}
+STAIRS = {688: (13, 18), 861: (14, 21), 1309: (18, 25), 1544: (19, 28),
+          1624: (20, 28), 4009: (31, 45), 9465: (48, 69)}
 
 
 def rectangles(side, pieces, unit_check):
@@ -95,7 +95,7 @@ def example_1544(side):
 def comparisons(cert):
     with (HERE / "comparison.csv").open(newline="") as f:
         table = list(csv.DictReader(f))
-    assert len(table) == len({r["N"] for r in table}) == 23
+    assert len(table) == len({r["N"] for r in table}) == 24
     assert {"n" + r["N"] for r in table} == {k for k in cert if k.startswith("n")}
     for row in table:
         n = int(row["N"])
@@ -128,7 +128,7 @@ def comparisons(cert):
             assert Q(other) < side
         elif other:
             assert side < Q(other.removeprefix("<"))
-    print("Checked 23 bounds. Other catalogue values are inputs.")
+    print(f"Checked {len(table)} bounds. Other catalogue values are inputs.")
     # Further examples obtained by direct comparison or an upright extension.
     for key, a, b, target in [("o12", 15, 21, "30.845140"), ("o39", 21, 29, "42.488224"),
                                ("o44", 22, 32, "45.613060"), ("o47", 23, 32, "46.618919")]:
@@ -183,11 +183,11 @@ def bases():
             assert n+1 <= (2+isqrt(b*b//2))**2
 
 
-def cutoffs(cert):
+def cutoffs(cert, rectangle_keys):
     # At k+y a packing of excess e extends to m²+e at m+y. The rectangle
     # certificates include upright tiles, so the angle budget is preserved.
     # The unit-square data are used only for unrestricted comparisons.
-    options = [(int(S), S % 1, n-int(S)**2, t if key[0] != "u" and key != "n1309" else None)
+    options = [(int(S), S % 1, n-int(S)**2, t if key in rectangle_keys else None)
                for key, (S, n, t) in cert.items()]
 
     def covered(m, excess, b, limit=None):
@@ -222,9 +222,9 @@ def cutoffs(cert):
             elif covered(m, d, b):
                 totals["witness"] += 1
             else:
-                assert n <= 688 and family != "longer", (family, n, k, m, b)
-                if family == "standard":
-                    assert n <= 586
+                assert n <= 586 and family != "longer", (family, n, k, m, b)
+                if family == "staircase":
+                    assert n <= (265 if k == m else 362), (n, k, m, b)
                 totals["remaining"] += 1
                 (direct[family] if m == k else layered).add(n)
                 # Cases already beaten remain beaten after any deletion.
@@ -232,14 +232,14 @@ def cutoffs(cert):
                     if not covered(m, e, b):
                         deleted.add(m*m+e)
 
-    assert totals == {"grid": 6159, "witness": 10045, "remaining": 50}
-    assert direct["staircase"] == {5, 40, 65, 89, 124, 148, 233, 265, 688}
+    assert totals == {"grid": 6159, "witness": 10046, "remaining": 49}
+    assert direct["staircase"] == {5, 40, 65, 89, 124, 148, 233, 265}
     assert direct["standard"] == {
         5, 10, 27, 38, 52, 67, 104, 125, 149, 174, 201, 231, 296, 331, 369, 408, 493, 586}
     plain = set.union(*direct.values())
     assert layered - plain == {82, 101, 122, 145, 170, 173, 197, 200, 226, 257, 290, 325, 362}
     assert deleted <= plain | layered
-    assert len(plain | layered) == 39 and max(plain | layered) == 688
+    assert len(plain | layered) == 38 and max(plain | layered) == 586
     # Four upright extensions of the 973-square comparison beat (a,b)=(17,25).
     side, n, _ = cert["u973"]
     assert n + 35**2 - 31**2 == 1237 and side+4 == Q("35.666638353929")
@@ -248,7 +248,8 @@ def cutoffs(cert):
     for family, counts in direct.items():
         print(f"Remaining {family} counts:", sorted(counts))
     print("Additional counts from layers:", sorted(layered-plain))
-    print("39 distinct counts remain through 688. Deletions add none.")
+    print(f"{len(plain | layered)} distinct counts remain through {max(plain | layered)}. "
+          "Deletions add none.")
 
 
 def main():
@@ -276,13 +277,16 @@ def main():
         cert[key] = side, n, t
     # Isolated Python (-I) omits the script directory from the import path.
     sys.path.insert(0, str(HERE))
+    import check688
     from unit_squares import verify_units
+    rectangle_keys = set(cert)
     units = verify_units()
+    units["n688"] = check688.check()
     assert cert.keys().isdisjoint(units)
     cert.update(units)
     print(f"Checked {len(cert)} packings with {sum(n for _, n, _ in cert.values()):,} tiles.")
     comparisons(cert)
-    cutoffs(cert)
+    cutoffs(cert, rectangle_keys)
 
 
 if __name__ == "__main__":

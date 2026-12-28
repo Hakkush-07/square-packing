@@ -17,13 +17,18 @@ Write $\lVert x\rVert$ for distance to the nearest integer and $p=\max(a\lVert b
 | Question | Result |
 | --- | --- |
 | <a id="the-cost-of-half-a-unit-in-square-packing"></a>[Half-integer sides](wasted-space.md#the-cost-of-half-a-unit-in-square-packing) | $W(k+1/2)=\Theta(k^{3/5})$. More generally $W(k+r)=\Theta_r(k^{3/5})$ for each fixed $0<r<1$. |
+| [Three or four orientations?](orientations.md#three-orientation-gap) | At $L=k+r$ with fixed $0<r<1$, four orientations are necessary and sufficient for the sharp waste coefficient. A fourth orientation gains $\Theta_r(L^{3/5})$ tiles. |
+| [The whole row](wasted-space.md#one-formula-across-the-row) | Uniformly for $0\le r\le1$, $W(k+r)=\min\lbrace 2kr,2A(1-r)^{2/5}k^{3/5}\rbrace+o(k^{3/5})$ with $A=\frac{10}{3}3^{2/5}$. |
 | [Real rectangles](wasted-space.md#why-the-distance-to-an-integer-appears) | $W(a,b)\gtrsim\min(p,p^{3/5})$ for all $a,b>0$. In a square $p=x\lVert x\rVert$. |
 | [Grid deficiency](grid-deficiency.md) | $c^\ast(k)=\Theta(k^{3/8})$. For every integer $k\ge1$, $\lim_{x\uparrow k}W(x)=D(k)$ and $W(k)=0$. |
+| [Covering measures](covering-measures.md) | The minimum cover cost equals the supremum of fractional packing weights. For sufficiently large fixed $C$, the shortest common list keeping savings at most $C$ through side $N$ has $\Theta_C(\log\log N)$ nonzero orientations, for integer or real sides. [Restricting the angles](covering-measures.md#restricted-angles) gives sharp savings at fixed offsets below integers. |
+| [Fixed deletions](grid-deficiency.md#growth-and-limits-of-the-starting-side) | The least side from which $d$ deletions never help satisfies $K(d)=\Theta(d^{8/3})$. The sequence $K(d)/d^{8/3}$ converges if and only if $D(k)/k^{3/8}$ does. |
 | [Narrowing one side](grid-deficiency.md#the-cost-of-shrinking-a-perfectly-tiled-square) | If $N$ unit squares fit in width strictly below $a$ at height $b$, then $ab-N\gtrsim b^{3/8}$ for positive integers $a,b$. |
 | <a id="approaching-an-integer-from-below"></a>[A shortfall of at most half a unit](wasted-space.md#approaching-an-integer-from-below) | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for large integers $k$ and $0<\delta\le1/2$. |
+| [Minimum side for every count](adding-squares.md#one-formula-for-every-count) | With $\rho=\lceil\sqrt n\rceil-\sqrt n$, $s(n)=\sqrt n+A\rho^{2/5}n^{-1/5}+o(n^{-1/5})$. Four orientations attain the same leading correction. |
 | [Adding tiles to the grid](adding-squares.md) | Uniformly for $1\le m\le k$, $s(k^2+m)=k+m/(2k)+\Theta(k^{-2/5})$. Three orientations attain this order. |
 | [Tilted rows](adding-squares.md#tilted-rows-below-three-fifths) | Strictly below side $k+3/5$, the grid gains $\lfloor k/4\rfloor$ squares from $k=46$, $\lfloor k/2\rfloor$ from $165$ and $k$ from $6095$. |
-| [Upper bounds for every tile count](goebel-packings.md#bounds-for-every-tile-count) | For $n\ge1$, $s(n)-\sqrt n\le\min(3/(2\sqrt n)^{1/3},1000/n^{1/5})$. The gap is strictly below $1/2$ for $n\ge10000$. |
+| [Upper bounds for every tile count](goebel-packings.md#bounds-for-every-tile-count) | For $n\ge1$, $s(n)-\sqrt n\le\min(3/(2\sqrt n)^{1/3},1000/n^{1/5})$. The gap is [strictly below $1/2$](goebel-packings.md#less-than-half-a-unit-above-the-area-bound) for $n\ge1948$, even with two orientations. |
 
 [Wasted space](wasted-space.md) explains why the half-integer exponent is $3/5$, how the three-orientation construction attains it and [what is known just below an integer](wasted-space.md#approaching-an-integer-from-below).
 
@@ -36,11 +41,15 @@ Look up [exact values and bounds by tile count](finite-square-packing.md#results
 | <a id="how-little-can-half-a-unit-cost"></a>[Sharp half-integer minimum](wasted-space.md#how-little-can-half-a-unit-cost) | $`\min_{k\in\mathbb Z,\,k\ge6} W(k+1/2)=25/4`$, attained at $k=6$ with $P(6.5)=36$. |
 | <a id="half-integer-rectangles"></a>[Half-integer rectangles](wasted-space.md#half-integer-rectangles) | For $k,\ell\ge12$, $W(k+1/2,\ell+1/2)$ is at least $25/4$ for equal parity and $23/4$ for opposite parity. For $k,\ell\ge16$ the latter improves to $27/4$. |
 | [Increasing the side](wasted-space.md#half-integer-rectangles) | $s(k^2+k-5)>L+1/(84L)$ for $L=k+1/2$, $k\ge16$. |
-| <a id="when-can-a-packing-beat-the-grid"></a>[Beating the grid](wasted-space.md#when-can-a-packing-beat-the-grid) | For $6\le x<10$, $W(x)\le5$ exactly when $x\le\sqrt{\lfloor x\rfloor^2+5}$. In that range the grid is optimal. |
+| <a id="when-can-a-packing-beat-the-grid"></a>[Beating the grid](wasted-space.md#when-can-a-packing-beat-the-grid) | For $k=\lfloor x\rfloor$ with $6\le k\le20$ or $k\ge610$, $W(x)\le5$ exactly when $x^2\le k^2+5$. The grid stays optimal through $x^2=k^2+6$. |
+| [Three-term lower bound](finite-square-packing.md#a-three-term-lower-bound) | For every $n\ge36$ and $k=\lfloor\sqrt n\rfloor$, $s(n)\ge\min\lbrace k+1,\sqrt{n+5},4+\sqrt{n-8k+16}\rbrace$. It improves [T-180](https://squaremath.org/result/t-180.html) wherever that formula falls short of the grid cap. |
+| [Tapered interpolation](finite-square-packing.md#tapered-interpolation) | One periodic cover gives an affine bound on $s(n)$ over an interval of counts. Each iteration increases the certified side. [Calculator](../verification/external/interpolation/README.md) |
+| [Five-unit bound](finite-square-packing.md#five-units-above-the-area-bound) | For $n=k^2+m$ with $1\le m\le2k$, either $s(n)=k+1$ or $s(n)^2\ge n+5$ whenever $k\ge610$. For $k\ge21$ it suffices that $m\ge124$ or $266m>123k$. |
+| [Growing correction](finite-square-packing.md#a-growing-area-correction) | For the same counts with $k\ge1024$, a packing below side $k+1$ wastes strictly more than $(k/14)^{3/8}$ units of area. [Combined calculator](../verification/external/interpolation/README.md#calculate-a-lower-bound) |
 | <a id="fifteen-strict-side-bounds"></a>[Strict side bounds](finite-square-packing.md#fifteen-strict-side-bounds) | $s(k^2+k-6)>k+7/16$ for $7\le k\le10$, and $W(9.9)\ge6.01$. |
 | [Narrow rectangles](#narrow-rectangles) | Exact minimum height for every tile count at width $1\le W<2$. For odd counts an upright stack or a row of diamonds with upright ends is optimal. Even counts require one strictly convex minimization. |
 | [Göbel packings](#local-optimality-of-staircase-packings) | Thirteen specified tiles in the 65-square arrangement already prevent local compression below $5+5/\sqrt2$. The obstruction extends to a family and to added layers. |
-| [Smaller packings](#global-improvements-of-göbel-packings) | Every Göbel staircase, standard strip and longer strip admits a strict improvement above 688 tiles, including extensions. Two orientations suffice above 1,311. |
+| [Smaller packings](#global-improvements-of-göbel-packings) | Every Göbel staircase, standard strip and longer strip admits a strict improvement above 586 tiles, including extensions. Two orientations suffice above 1,311. |
 | [Changing the outer layer](goebel-packings.md#changing-the-outer-layer) | With 108 specified cells of the 688-square staircase retained, the maximum on a smaller board lies between 668 and 672. For the family the loss is $(4-2\sqrt2)b+O(1)$, where $b$ is the original tilted array side. |
 | <a id="six-deletions-from-a-square-grid"></a>[Six deletions](finite-square-packing.md#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for every integer $k\ge9$. Shrinking both sides of an integer $a\times b$ grid with $a,b\ge14$ requires at least seven deletions. |
 | <a id="lower-bounds-for-43-and-58-squares"></a>[43 and 58 squares](finite-square-packing.md#lower-bounds-for-43-and-58-squares) | $6.944\le s(43)\le7$ and $7.9804\le s(58)\le8$. |
@@ -55,8 +64,9 @@ Look up [exact values and bounds by tile count](finite-square-packing.md#results
 [Grid deficiency](grid-deficiency.md) measures how many deletions let the remaining tiles fit in a smaller square. It connects the [jump in waste](grid-deficiency.md#the-jump-in-wasted-space) at every integer to the [number of orientations](orientations.md#strict-compression) needed to shrink a grid efficiently.
 
 - <a id="deficiency-coefficients"></a>[Coefficients and limit points](grid-deficiency.md#deficiency-coefficients) describe the possible behavior of $D(k)/k^{3/8}$.
+- [Starting sides](grid-deficiency.md#fixed-deletion-thresholds) connect results for different deletion counts. [Large relative jumps](grid-deficiency.md#gaps-between-starting-sides) occur at most logarithmically often.
 - <a id="an-explicit-deletion-bound-for-every-grid"></a>[An explicit bound](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid) gives a deletion count for every $k\ge2$.
-- <a id="twelve-steps-and-a-reusable-corner"></a>[A reusable corner](grid-deficiency.md#twelve-steps-and-a-reusable-corner) turns three small packings into bounds on the increase over consecutive grid sizes.
+- <a id="twelve-steps-and-a-reusable-corner"></a>[A reusable corner](grid-deficiency.md#twelve-steps-and-a-reusable-corner) turns four small packings into bounds on the increase over consecutive grid sizes. In 22 steps the threshold can increase by at most 19.
 
 ## Minimum side lengths from the strip measure
 
@@ -132,21 +142,21 @@ The 65-square arrangement still allows a row to slide. This result concerns a ne
 
 ## Global improvements of Göbel packings
 
-**Every Göbel staircase, standard strip and longer strip with more than 688 tiles admits a strictly smaller packing**, including after any number of upright extensions. For 1,309 tiles the four staircases resist small perturbations, yet a different arrangement reduces the side from $19+25/\sqrt2$ to **36.651401**.
+**Every Göbel staircase, standard strip and longer strip with more than 586 tiles admits a strictly smaller packing**, including after any number of upright extensions. For 1,309 tiles the four staircases resist small perturbations, yet a different arrangement reduces the side from $19+25/\sqrt2$ to **36.651401**.
 
 ![The four-staircase Göbel packing of 1,309 squares and a smaller packing built from two blocks and two upright grids.](assets/goebel-1309.svg)
 
 The two coloured blocks on the right gain six and seven tiles over their integer grids. The resulting bound extends to $s(m^2+13)\le m+0.651401$ for every integer $m\ge36$. For unextended four-staircase packings the [saving in side length](goebel-packings.md#the-half-unit-saving) tends to $1/2$ as the side grows.
 
-The [Göbel results page](goebel-packings.md) includes [23 comparisons](goebel-packings.md#individual-upper-bounds), the [one-tilt packing of 1,544 squares](goebel-packings.md#1544-squares-with-one-tilt) and the [39 counts left by the test](goebel-packings.md#which-counts-remain).
+The [Göbel results page](goebel-packings.md) includes [24 comparisons](goebel-packings.md#individual-upper-bounds), the [one-tilt packing of 1,544 squares](goebel-packings.md#1544-squares-with-one-tilt) and the [38 counts left by the test](goebel-packings.md#which-counts-remain).
 
 [Paper](../papers/smaller-squares-for-goebel-packings.pdf) · [LaTeX](../papers/smaller-squares-for-goebel-packings.tex) · [Verification status](goebel-packings.md#verification)
 
-**At 688**, a strictly smaller packing of the same number of tiles must vacate at least three of the 108 specified cells on the staircase fronts and central rim. This [restriction on the outer layer](goebel-packings.md#changing-the-outer-layer) leaves the unrestricted optimum open. [Paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) · [Verification status](verification.md#changing-the-outer-layer)
+**At 688**, a [certified packing](../verification/external/goebel/README.md#the-unrestricted-packing-at-688) reduces the side from $14+9\sqrt2$ to $26.72688784323165700301$. Every strict improvement must [vacate at least three of the 108 specified cells](goebel-packings.md#changing-the-outer-layer) on the staircase fronts and central rim. [Paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) · [Verification status](verification.md#changing-the-outer-layer)
 
 ## Adding squares to a grid
 
-[The first extra square](adding-squares.md#the-first-extra-square) requires an increase of order $k^{-2/5}$ above side $k$. Up to about $k^{3/5}$ extra squares fit at the same order of increase.
+[The first extra square](adding-squares.md#the-first-extra-square) requires a side increase asymptotic to $\frac{10}{3}3^{2/5}k^{-2/5}$ above $k$. For positive $m=o(k)$ the [gap above $\sqrt{k^2+m}$](adding-squares.md#the-sharp-coefficient-for-sublinear-counts) has the same asymptotic. The [formula for every count](adding-squares.md#one-formula-for-every-count) shows that this first step is eventually the unique largest jump in its row. The [starting-grid limit](adding-squares.md#the-starting-grid-for-linear-additions) gives the sharp constant for linear additions.
 
 - <a id="the-uniform-additive-gap"></a>[The uniform additive gap](adding-squares.md#the-uniform-additive-gap) measures the extra side beyond $\sqrt{k^2+m}$, even when the area of the $m$ new tiles accounts for most of the increase.
 - <a id="explicit-gains-below-three-fifths"></a>[Explicit constructions](adding-squares.md#explicit-constructions) give starting grids for one extra square, a quarter row, a half row and a full row. The [common-tilt theorem](adding-squares.md#one-tilt-for-all-large-grids) allows a single angle for every sufficiently large grid.
@@ -185,13 +195,14 @@ For the [global improvements](goebel-packings.md#verification), the [finite chec
 | --- | --- |
 | [Wasted space](wasted-space.md#verification) | [Half-integer order](../SquarePacking/WastedSpace.lean#L81) · [Real rectangles](../SquarePacking/WastedSpace.lean#L22) · [Sharp minimum](../SquarePacking/Finite/HalfIntegers.lean#L68) · [Below integers](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Finite inputs](verification.md#finite-squares-and-half-integer-rectangles) |
 | [Finite square packings](finite-square-packing.md#verification) | [Six deletions](../SquarePacking/Finite/SixDeletions.lean) · [43 and 58](../SquarePacking/Finite/SixDeletions/Shortened.lean) · [Seven deletions](../SquarePacking/Finite/SevenDeletions.lean) · [Eight deletions](../SquarePacking/Finite/EightDeletions.lean) |
-| Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Extra tiles](../SquarePacking/Finite/Grid.lean#L51) · [Exact threshold](../SquarePacking/Finite/Grid.lean#L88) |
+| Strict thresholds and grid comparison | [Local endpoints](../SquarePacking/Finite/Endpoints.lean#L94) · [Small rows](../SquarePacking/Finite/GridIntervals.lean#L63) · [Large rows](../SquarePacking/Finite/GridIntervals.lean#L87) |
 | Exact heights in narrow rectangles | [Odd counts](../SquarePacking/Finite/Narrow.lean#L52) · [Even counts](../SquarePacking/Finite/Narrow.lean#L67) · [Open capacity](../SquarePacking/Finite/Narrow.lean#L145) · [External tile bounds](../verification/external/narrow/README.md) |
 | Göbel packings | [General theorem](../SquarePacking/Finite/Goebel.lean#L163) · [Layers](../SquarePacking/Finite/Goebel.lean#L176) · [Thirteen tiles](../SquarePacking/Finite/Goebel.lean#L186) · [Outer layer](../SquarePacking/Finite/Goebel/Ring.lean) |
 | Grid deficiency | [Sharp order](../SquarePacking/Deficiency/Asymptotics.lean#L33) · [Lower bound](../SquarePacking/Deficiency.lean#L23) · [Matching construction](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) · [Left limit](../SquarePacking/Deficiency.lean#L32) · [Limit points](../SquarePacking/Deficiency/Asymptotics.lean#L58) · [Coefficients, explicit bounds and increments](grid-deficiency.md#verification) |
+| Fixed deletions | [Order of $K$](../SquarePacking/Deficiency/Thresholds/Growth.lean#L127) · [Equivalent limits](../SquarePacking/Deficiency/Thresholds/Limits.lean#L124) · [Gaps and jumps](grid-deficiency.md#gaps-between-starting-sides) |
 | Deletion upper bound $O(k^{2/5})$ using Evan Daniel’s formalization of Ryu’s staircase | [cStar_isBigO_two_fifths](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L53) · [Source and attribution](../vendor/evand/README.md) |
 | Strip measure and rectangle bounds | [Total mass](../SquarePacking/StripMeasure/Measure.lean#L52) · [Mass of one enlarged tile](../SquarePacking/StripMeasure/Measure.lean#L77) · [One direction](../SquarePacking/StripMeasure/Rectangle.lean#L69) · [Both directions](../SquarePacking/StripMeasure/Rectangle.lean#L90) |
 | Minimum sides | [minimumSide_lower](../SquarePacking/StripMeasure.lean#L18) · [minimumSide_sq_sub_one](../SquarePacking/StripMeasure.lean#L71) · [Three squares](../SquarePacking/StripMeasure/SmallBox.lean#L89) |
-| [Adding squares to a grid](adding-squares.md#verification) | [First extra tile](../SquarePacking/WastedSpace/GridThreshold.lean#L53) · [Uniform gap](../SquarePacking/Finite/UniformGap.lean#L156) · [One fixed tilt](../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) · [Tilted rows and starting grids](verification.md#tilted-rows) |
+| [Adding squares to a grid](adding-squares.md#verification) | [First extra tile](../SquarePacking/WastedSpace/Transition.lean#L102) · [Every count](../SquarePacking/WastedSpace/Row.lean#L39) · [Largest jump](../SquarePacking/WastedSpace/Row.lean#L54) · [Uniform gap](../SquarePacking/Finite/UniformGap.lean#L156) · [One fixed tilt](../SquarePacking/Finite/Goebel/FixedTilt.lean#L37) · [Tilted rows and starting grids](verification.md#tilted-rows) |
 
 [Ryu’s construction](https://doi.org/10.5281/zenodo.23278927) gives the matching $3/8$ upper exponent for deletions. The [four-orientation construction](grid-deficiency.md#the-cost-of-shrinking-a-perfectly-tiled-square) attains that order in Lean. The [full waste profiles below integers](wasted-space.md#estimates-under-review) and the lattice discrepancy estimates still have manuscript-only steps.

@@ -19,22 +19,22 @@ def parameters(alpha, delta, k=None):
     alpha, delta = Q(alpha), Q(delta)
     require(0 < alpha < 2 and 0 < delta < 1 - alpha / 2,
             "Require 0 < alpha < 2 and 0 < delta < 1 - alpha/2")
-    K = ceil(27 / (2 * delta**3))
+    y = alpha / 2
+    distance = 1 - y
+    K = ceil(27 * distance / (2 * delta**3) - y)
     if k is None:
         k = K
     require(type(k) is int and k >= K, f"Choose an integer k >= {K}")
 
-    t0 = 3 / delta
-    t = t0 + alpha / (3 * (t0 + 1)**2)
-    r = 1 / t
-    q = ceil(t**2 / 2)
-    h = alpha / 2 + 3 * r
+    r = delta / 3
+    q = ceil(distance / (2 * r**2))
+    h = y + delta - r**3 / distance
     H = q - 1 + h
-    z = 2 * r - r**2
+    z = (2 - r / distance) * r
     D = q**2 + 1
     B = D - H**2
-    require(3 < t0 < t and t**3 < 2 * K + alpha, "choice of t")
-    require(B > 0 and 1 < H < q and 0 < h < alpha / 2 + delta < 1, "height")
+    require(2 * (K - 1 + y) < distance / r**3 <= 2 * (K + y), "starting grid")
+    require(B > 0 and 1 < H < q and y < h < y + delta < 1, "height")
 
     # A pair (x, y) represents x + y sqrt(B), including when B is a square.
     def rational(x):
@@ -66,11 +66,11 @@ def parameters(alpha, delta, k=None):
     require(add(multiply(c, c), multiply(u, u)) == rational(1), "unit vector")
     require(add(scale(c, q), u) == rational(H), "band height")
     require(positive(add(rational(K + 1 - q), scale(c, -1), scale(u, -q))), "width at K")
-    require(positive(add(rational(3 * r), scale(u, -1))), "growth margin")
+    require(positive(add(rational(h - y), scale(u, -1))), "growth margin")
 
     loss = scale(add(rational(2), multiply(u, c), scale(multiply(u, u), -2)), q)
     for n in {K, k}:
-        X = n + alpha / 2
+        X = n + y
         side = add(rational(n + h), scale(u, -1))
         excess = add(multiply(side, side), scale(loss, -1), rational(-X**2))
         require(positive(excess) and X**2 > n**2 + floor(alpha * n), "mean count")
@@ -80,6 +80,14 @@ def parameters(alpha, delta, k=None):
 
 
 def test():
+    # Pin the worked examples, including one where subtracting y changes K.
+    for alpha, expected in (
+            (Q(1, 2), (10125, 338, Q(14173, 40500))),
+            (Q(1), (6750, 225, Q(8099, 13500))),
+            (Q(3, 2), (3375, 113, Q(11473, 13500))),
+            (Q(7, 4), (1687, 57, Q(26317, 27000)))):
+        first = parameters(alpha, Q(1, 10))
+        require((first["K"], first["q"], first["offset"]) == expected, "worked example")
     seen = 0
     for i in range(1, 40):
         alpha = Q(i, 20)

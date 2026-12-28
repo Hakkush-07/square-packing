@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{squarepacking}
+\captionsetup{hypcap=false}
+\paperdetails{Fixed deletion thresholds in square packing}
+  {An inverse relation for grid deficiency, its limiting coefficients and the gaps between thresholds}
+\newcommand{\cm}{c_{\min}}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\source}[2]{\href{\repo/papers/#1.pdf}{\emph{#2}}}
+\newcommand{\lean}[2]{\href{\repo/SquarePacking/Deficiency/Thresholds/#1.lean}{#2}}
+\newcommand{\hosono}{\href{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}{Hosono}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large must a square grid be before deleting a fixed number of tiles
+never allows a smaller container? The least starting side $K(d)$ for $d$
+deletions has order $d^{8/3}$. We show that its normalized values converge
+if and only if the normalized grid deficiencies converge. Inversion alone
+recovers only the minimum on each tail. A geometric join bounds the part
+lost in passing to that minimum. We also determine the interval of limit
+points, bound the gaps between thresholds and derive finite inequalities
+from individual packings.
+\end{abstract}
+
+\section{The last grid that can shrink}
+Let $s(n)$ be the minimum side of a square containing $n$ unit squares
+with disjoint interiors. The tiles may rotate independently and touch
+one another. Put $s(0)=0$. For an integer $k\ge1$ write
+\[
+ P(k^-)=\max\{n:s(n)<k\},\qquad D(k)=k^2-P(k^-),\qquad \cstar(k)=D(k)-1.
+\]
+Thus $D(k)$ is the first deletion count that allows strict compression.
+All remaining tiles may be rearranged. For integers $d\ge0$ define
+\[
+ K(d)=\min\{m\ge1:m^2>d,\ s(k^2-d)=k\text{ for all integers }k\ge m\}.
+\]
+The order theorem $\cstar(k)=\Theta(k^p)$, with $p=3/8$, ensures
+existence. Write $q=1/p=8/3$ and $\cm(k)=\min_{n\ge k}\cstar(n)$.
+
+\begin{proposition}\label{inverse}
+We have $K(0)=1$. For $d\ge1$ and $k\ge1$,
+\[
+ K(d)=1+\max\{j\ge1:D(j)\le d\},\qquad
+ K(d)\le k\ \Longleftrightarrow\ d\le\cm(k).
+\]
+In particular $K$ is nondecreasing and $K(d)=\Theta(d^q)$.
+\end{proposition}
+\begin{proof}
+When $j^2>d$, the grid and monotonicity of $s$ give
+$s(j^2-d)=j$ exactly when $d<D(j)$. The excluded indices $j^2\le d$
+already have $D(j)\le d$. The set of failures is finite and contains
+the index $1$. This proves both formulas. Any eventual lower bound $a k^p$ with
+$a>0$ passes to $\cm(k)$, and $\cm(k)\le\cstar(k)$. Inverting these
+two bounds gives the asserted order.
+\end{proof}
+
+\noindent Our main result, proved in Section~\ref{limits}, is that for each $A>0$,
+\[
+ \boxed{\displaystyle
+ \lim_{k\to\infty}\frac{\cstar(k)}{k^p}=A
+ \quad\Longleftrightarrow\quad
+ \lim_{d\to\infty}\frac{K(d)}{d^q}=A^{-q}.}
+\]
+The equivalence leaves existence open. We assume no monotonicity of $\cstar$.
+
+\newpage
+\section{Combining last failures}
+If $D(k+r)\le D(k)+h$ for every $k\ge1$, set $k=K(d)-1$. Then
+$D(k+r)\le d+h$, so for $d\ge1$ we have
+\begin{equation}\label{move}
+ K(d+h)\ge K(d)+r.
+\end{equation}
+We use two geometric inequalities from
+\source{twelve-steps-and-a-reusable-corner}{Twelve steps and a reusable corner}.
+Adding a border while preserving a corner opening gives the first.
+Overlapping two boards in a unit corner gives the second.
+\begin{align}
+ D(k+r)&\le D(k)+r+1 &&(k,r\ge1),\label{extend}\\
+ D(i+j-1)&\le D(i)+D(j) &&(i,j\ge2).\label{overlap}
+\end{align}
+By \eqref{move} and \eqref{extend},
+$K(d+h)\ge K(d)+h-1$ for $h\ge2$, and monotonicity covers $h=1$.
+In particular $K(d)\ge d$ since $K(1)\ge2$.
+
+\begin{theorem}\label{super}
+For all positive integers $d,e$,
+\[
+ K(d+e)\ge K(d)+K(e)-2.
+\]
+The constant two is best possible.
+\end{theorem}
+\begin{proof}
+Put $i=K(d)-1$ and $j=K(e)-1$. When $i,j\ge2$, \eqref{overlap}
+gives $D(i+j-1)\le d+e$, so $K(d+e)\ge i+j$. When either index
+is one, monotonicity suffices.
+
+For sharpness, apply the inequality twice to obtain
+$3K(2)-4\le K(6)\le9$, using
+\source{six-deletions-from-a-square-grid}{Six deletions from a square grid}.
+Hence $K(2)\le4$. At sides two and three use $s(2)=2$ and
+\href{https://doi.org/10.37236/1631}{Kearney and Shiu's $s(6)=3$},
+which implies $s(7)=3$. Thus $K(1)=K(2)=2$, giving equality at $d=e=1$.
+\end{proof}
+
+\noindent A packing of $n$ tiles strictly below side $t$ gives
+$D(t)\le e=t^2-n$. Then $K(e)\ge t+1$, so Theorem~\ref{super}
+increases every $K(d)$ by at least $t-1$ on adding $e$ deletions.
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Construction & $n$ & $t$ & $e$ & Consequence for $d\ge1$\\
+\midrule
+J. de Winter & 157 & 13 & 12 & $K(d+12)\ge K(d)+12$\\
+E. Daniel & 308 & 18 & 16 & $K(d+16)\ge K(d)+17$\\
+S. Fern\'andez Rubio & 423 & 21 & 18 & $K(d+18)\ge K(d)+20$\\
+S. Fern\'andez Rubio & 510 & 23 & 19 & $K(d+19)\ge K(d)+22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $K(19j)\ge22j+2$ and $K(18j)\ge20j+2$ for $j\ge1$.
+Use \eqref{move} with \eqref{extend} for a positive remainder, and
+$K(12)\ge14$ before the first full block. This gives
+\[
+ K(d)\ge d+1+\max\{2\lfloor d/18\rfloor,3\lfloor d/19\rfloor\}
+ \qquad(d\ge12).
+\]
+The \href{\repo/verification/external/steps/README.md}{four rational certificates}
+only need to establish strict feasibility. For example, $510$ tiles
+below side $23$ suffice for $K(38)\ge46$ even if a larger packing exists.
+
+\newpage
+\section{What inversion loses}\label{exc}
+The function $K$ records every tail minimum of $\cstar$. A rise above
+that minimum is invisible to $K$ if a later grid returns to the same
+level. The following elementary join bounds the height of such a rise.
+
+\begin{lemma}\label{join}
+For all $m,n\ge1$, $D(m+n)\le D(m)+D(n)+1$.
+\end{lemma}
+\begin{proof}
+Choose $0<\eta<1$ small enough that the optimal strict counts at
+$m,n$ fit at sides $m-\eta,n-\eta$. In a square of side
+$S=m+n-\eta$ put these packings in $[0,m-\eta]^2$ and $[m,S]^2$.
+Fill $[0,m]\times[m-\eta,S]$ and its transpose with upright grids.
+Their intersection is $[m-\eta,m]^2$, contained in one corner tile
+of each grid. Delete one of those tiles. The resulting strict packing
+has $P(m^-)+P(n^-)+2mn-1$ tiles, as required.
+\end{proof}
+
+\noindent Taking $n=1$ gives $D(m+1)\le D(m)+2$, so
+$K(d+2)>K(d)$ by \eqref{move}. No positive threshold occurs three
+times in succession.
+
+\begin{proposition}\label{excursion}
+Put $\Delta_d=K(d+1)-K(d)$. For $d=\cm(k)\ge1$ and $i=K(d)-1$,
+\[
+ 1\le k-i\le\Delta_d,\qquad
+ 0\le\cstar(k)-d\le D(k-i)\le B\Delta_d^p
+\]
+for an absolute constant $B$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{inverse} gives $K(d)\le k<K(d+1)$ and $D(i)\le d$.
+Apply Lemma~\ref{join} with $m=i$, $n=k-i$, then subtract one. The
+order bound $D(n)\le Bn^p$ holds for every positive $n$ after increasing
+$B$ to cover the initial finite range.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.66cm,font=\small,>=Stealth]
+  \fill[softblue] (2.5,.45) rectangle (9.5,5.25);
+  \draw[ink!65,->] (-.55,.45) -- (11.8,.45) node[right] {side};
+  \draw[flowgreen,thick] (-.25,1) -- (2.5,1) -- (2.5,2) -- (9.5,2)
+    -- (9.5,4) -- (11.5,4);
+  \foreach \x/\y in {0/1,1/2,2/1,3/2,4/3,5/4,6/5,7/4,8/3,9/2,10/4,11/5}
+    \fill[ink] (\x,\y) circle (2.5pt);
+  \foreach \x/\txt in {2/i,3/K(d),6/k,10/K(d+1)}
+    \node[below] at (\x,.4) {$\txt$};
+  \draw[gaporange,<->,thick] (6,2.06) -- (6,4.84)
+    node[midway,right] {$\cstar(k)-d$};
+  \draw[ink,<->] (3,5.65) -- (10,5.65) node[above,midway] {$\Delta_d$};
+  \node[flowgreen,left] at (2.45,2.45) {$d$};
+  \node[flowgreen,right] at (3.15,1.45) {$\cm$};
+\end{tikzpicture}
+\captionof{figure}{Schematic grid values (dots) and their tail minimum (green).
+The last return to $d$ fixes $K(d+1)$ regardless of the intervening rise.}
+\end{center}
+
+If $K(d+1)/K(d)\to1$, then $\Delta_d=o(K(d))$. Since $\cm(k)\to\infty$
+and $K(\cm(k))\le k$, Proposition~\ref{excursion} yields
+\begin{equation}\label{loss}
+ \cstar(k)-\cm(k)=o(k^p).
+\end{equation}
+
+\noindent For a sharper finite version, apply the interval theorem in
+\source{twelve-steps-and-a-reusable-corner}{Twelve steps and a reusable corner}
+with $t=k-i+1$. It gives
+\[
+ \cstar(k)-d\le \min_{1\le j\le t}\{D(j)+t-j\}-1\le D(t)-1 .
+\]
+Indeed $\cstar(i)\le d-1$ and the minimum bounds the increase from
+$i$ to $k$. Lemma~\ref{join} suffices for all limiting arguments.
+
+\newpage
+\section{Equivalent limit problems}\label{limits}
+Write
+\[
+ U_k=\frac{\cstar(k)}{k^p},\qquad V_k=\frac{\cm(k)}{k^p},
+ \qquad X_d=\frac{K(d)}{d^q}.
+\]
+All three sequences are eventually bounded above and away from zero.
+The differences $D(k)/k^p-U_k=k^{-p}$ vanish, so either normalization of
+the grid deficiency gives the same subsequential limits.
+
+\begin{theorem}\label{endpoints}
+The subsequential limits of $X_d$ form a closed interval with endpoints
+\[
+ \liminf_d X_d=(\limsup_k V_k)^{-q},\qquad
+ \limsup_d X_d=(\liminf_k V_k)^{-q}=(\liminf_k U_k)^{-q}.
+\]
+\end{theorem}
+\begin{proof}
+For $d=\cm(k)$ positive, $K(d)\le k<K(d+1)$ gives
+\[
+ X_d\le V_k^{-q}=\frac{k}{d^q}
+ <\left(1+\frac1d\right)^q X_{d+1}.
+\]
+Consequently the lower and upper limits of $V_k^{-q}$ lie between
+those of $X_d$. For the opposite inclusion take $m=K(d)$. Then
+$\cm(m-1)<d\le\cm(m)$, so for large $d$,
+\[
+ V_m^{-q}\le X_d\le\frac{m}{m-1}V_{m-1}^{-q}.
+\]
+Both index changes tend to infinity and both extra factors tend to one.
+The lower limits therefore agree, as do the upper limits. Taking
+negative powers reverses the two endpoints. Finally $V_k\le U_k$,
+and every eventual lower bound $U_k\ge a>0$ implies $V_k\ge a$.
+This proves $\liminf V_k=\liminf U_k$.
+
+Each endpoint is attained along a subsequence. For an interior value
+$b$, choose arbitrarily late terms above $b$ and take the first term
+below $b$ after each one. At such a crossing $X_j\ge b>X_{j+1}$.
+Since $K$ is nondecreasing,
+\[
+ \left(\frac{j}{j+1}\right)^q b\le
+ \left(\frac{j}{j+1}\right)^q X_j\le X_{j+1}<b.
+\]
+Thus the crossing values tend to $b$.
+\end{proof}
+
+\begin{theorem}\label{equiv}
+For $A>0$, $U_k\to A$ if and only if $X_d\to A^{-q}$.
+\end{theorem}
+\begin{proof}
+If $U_k\to A$, set $m=K(d)$. Divide
+$\cstar(m-1)<d\le\cstar(m)$ by $m^p$ to get $d/m^p\to A$.
+Conversely, if $X_d\to A^{-q}$, Theorem~\ref{endpoints} gives $V_k\to A$.
+Moreover
+\[
+ \frac{K(d+1)}{K(d)}=\frac{X_{d+1}}{X_d}
+ \left(1+\frac1d\right)^q\longrightarrow1.
+\]
+Equation~\eqref{loss} now gives $U_k\to A$.
+\end{proof}
+
+\newpage
+\section{Large gaps and sparse jumps}
+The additive gap $\Delta_d$ and the relative change $K(d+1)/K(d)$
+measure different phenomena. The first must repeatedly be large on
+the scale $d^{5/3}$. A fixed percentage increase can occur only rarely.
+
+\begin{proposition}
+With the left side allowed to be infinite,
+\[
+ \limsup_{d\to\infty}\frac{\Delta_d}{d^{5/3}}
+ \ge \frac83\limsup_{d\to\infty}X_d.
+\]
+For every $\varepsilon>0$ the number of $m\le d<n$ with
+$K(d+1)\ge(1+\varepsilon)K(d)$ is at most
+\[
+ \frac{\log(K(n)/K(m))}{\log(1+\varepsilon)}.
+\]
+This is $O_\varepsilon(1)$ on $[N,2N)$ and $O_\varepsilon(\log N)$
+on $[1,N)$.
+\end{proposition}
+\begin{proof}
+Convexity gives $(d+1)^q-d^q\ge qd^{q-1}$. If
+$\Delta_d\le a d^{q-1}$ for every $d\ge d_0$, summing yields
+$qK(n)\le qK(d_0)+a(n^q-d_0^q)$. Hence $q\limsup X_d\le a$.
+For the second claim all the ratios are at least one, and their
+product telescopes to $K(n)/K(m)$. Use $K(d)=\Theta(d^q)$ for the
+two stated ranges.
+\end{proof}
+
+\subsection*{Can the exceptional indices disappear?}
+For actual packings this remains open. Even a nondecreasing, subadditive
+integer cost of order $k^p$ can have very large relative jumps in its
+inverse. Here is an abstract example. Set $F(0)=0$ and define
+\[
+ F(d)=d\,32^{\lfloor\log_8 d\rfloor}\quad(d\ge1),\qquad
+ D_0(k)=\min\{d\ge0:k\le F(d)\}.
+\]
+The factor $F(d)/d$ is nondecreasing, so $F(a+b)\ge F(a)+F(b)$.
+Taking $a=D_0(m)$ and $b=D_0(n)$ proves subadditivity of $D_0$.
+It is nondecreasing with $D_0(1)=1$, so its successive increments
+are zero or one.
+
+Since $32=8^{5/3}$, we have $d^q/32<F(d)\le d^q$ for $d\ge1$.
+Hence $k^p\le D_0(k)\le 1+(32k)^p$. Its threshold is
+$K_0(d)=F(d)+1$ because $D_0(k)\le d$ exactly when $k\le F(d)$.
+At $N=8^{j+1}$, $j\ge0$, we get
+\[
+ K_0(N)-32K_0(N-1)=32^{j+1}-31>0.
+\]
+The first jump takes $K_0(7)=8$ to $K_0(8)=257$. At every subsequent
+power of eight the ratio is again greater than $32$. Thus the order,
+monotonicity and subadditivity of the cost alone cannot imply convergence
+of the successive threshold ratios to one.
+
+\newpage
+\section{Bounds for individual deletion counts}\label{finite}
+For every $d\ge1$ the first guaranteed side $m=K(d)$ satisfies
+$m\ge2$ and $d+1\le D(m)$. The two-orientation construction of
+\source{two-orientation-square-packing-near-integers}{Two-orientation square packing near integers}
+gives $D(m)\le4\sqrt{2m}+2$. Hence
+\begin{equation}\label{quad}
+ K(d)\ge\left\lceil\frac{(d-1)^2}{32}\right\rceil .
+\end{equation}
+The following comparisons use additional inputs. Each direction uses
+only its own packing estimate.
+
+\begin{proposition}\label{explicit}
+With \hosono's Theorem~1 for the lower bound and the estimates in
+\source{two-angle-thresholds-for-square-deficiency}{Two angle thresholds for square deficiency}
+for the upper bounds,
+\[
+ \left\lfloor\left(\frac{d+1}{25}\right)^q\right\rfloor+1
+ \ \le\ K(d)\ \le\
+ \begin{cases}
+  \left\lceil(23/2)d^q\right\rceil & 1\le d\le100,\\
+  \left\lceil(19/2)d^q\right\rceil & d\ge101.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The cited construction gives $D(m)<25m^p$. Thus
+$((d+1)/25)^q<m$, with a strict inequality even at an integer.
+For the other direction, the two-angle estimate gives
+$s(k^2-d)=k$ when $23^3d^8\le(2k)^3$ and $k\ge2$.
+For $d\ge101$ the Fourier estimate in Section~22 of that paper
+already forces $k<(19/2)d^q$ for a successful compression. Each
+test applies to every subsequent side. The ceilings are therefore
+sufficient starting sides.
+\end{proof}
+
+\noindent To check endpoints exactly, the lower test at side $m$ is
+$(d+1)^8<25^8m^3$. For $d=199$ this rules out $m=256$ by equality.
+In the upper test equality is sufficient. At $d=8$ the general formula
+gives $2944$ exactly. These examples test rounding. They do not give
+the strongest available bounds.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & Lower from \eqref{quad} & Lower from Proposition~\ref{explicit}
+     & Upper from Proposition~\ref{explicit}\\
+\midrule
+101 & 313 & 43 & 2\,101\,748\\
+199 & 1\,226 & 257 & 12\,823\,261\\
+1\,000 & 31\,188 & 18\,764 & 950\,000\,000\\
+10\,000 & 3\,124\,376 & 8\,688\,453 & 440\,950\,939\,194\\
+\bottomrule
+\end{tabular}
+\end{center}
+The quadratic estimate is stronger at $1\,000$ deletions. The larger
+exponent in Proposition~\ref{explicit} wins at $10\,000$.
+
+\subsection*{The first unresolved sides}
+For nine deletions the uniform test starts at $4031$, and a direct
+calculation in the two-angle paper starts at $4030$.
+The \href{https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64}{specialized proof of asa.jp}
+starts at $32$. Since \href{https://squaremath.org/cases/55.html}{55 squares fit below side eight},
+we have $9\le K(9)\le32$. Equality $K(9)=9$ would give $K(7)\le8$
+and $K(6)\le7$ by \eqref{move} and \eqref{extend}.
+
+There is also a test involving individual boards. If $s(58)<8$, then
+$D(8)\le6$. By \eqref{extend}, $D(9)\le8$, $D(10)\le9$ and $D(11)\le10$.
+Consequently any one of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would
+prove $s(58)=8$.
+
+\newpage
+\section{Numerical consequences for the endpoints}
+Theorem~\ref{endpoints} converts coefficient estimates without requiring
+either sequence to converge. Write $L=\liminf_d X_d$ and $H=\limsup_d X_d$.
+For $B,R>0$ we have
+\[
+ \limsup_k U_k\le B\ \Longrightarrow\ L\ge B^{-q},
+ \qquad
+ \liminf_k U_k\ge R^{1/8}\ \Longrightarrow\ H^3\le 1/R.
+\]
+The first implication uses $V_k\le U_k$. The second follows from
+$3q=8$, so the decimal bounds below can be checked by cubing rationals.
+
+\subsection*{A lower bound from a construction}
+Building on \href{https://github.com/squarepacker/k2-minus-c-upper/blob/v1.1/paper/paper.tex}{Sungjoon Ryu's construction},
+\hosono's Theorem~2 gives
+$\cstar(k)\le(64/18^p)k^p+O(k^{7/20})$. Since $7/20<p$,
+\[
+ L\ge\frac{18}{64^{8/3}}=\frac{9}{32768}=0.000274658203125.
+\]
+In particular, for every $a<3/4096$ there are arbitrarily large $d$
+with $\Delta_d>a d^{5/3}$. This follows from the additive gap bound
+and $H\ge L$.
+
+\subsection*{Upper bounds conditional on geometric estimates}
+The two manuscripts below give different hypotheses on $\liminf U_k$.
+The first uses separate horizontal and vertical trajectories. The
+second proposes a stronger joint estimate for intermediate tilts.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Input & $R$ in $\liminf U_k\ge R^{1/8}$ & Consequence\\
+\midrule
+\source{separating-the-two-directions-in-square-packing}{Separating the two directions}
+ & $54975581388800000/2644666443$ & $H<0.003636920$\\
+\source{middle-angles-in-square-packing}{Middle angles}
+ & $439804651110400000/2644666443$ & $H<0.001818460$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second numerator is eight times the first, halving the exact
+upper bound on $H$. Both rows are conditional. The proposed geometric
+assignment in the second row is still under review.
+
+For any $0<A<\liminf U_k$ there is a starting side $k_0(A)$ such that
+$\cstar(k)\ge Ak^p$ for $k\ge k_0(A)$. This implies only
+\[
+ K(d)\le\max\{k_0(A),\lceil(d/A)^q\rceil\}.
+\]
+Without control of $k_0(A)$ even a large coefficient may say little
+about a small value such as $K(9)$.
+
+\subsection*{Proofs and inputs}
+The \href{\repo/SquarePacking/Deficiency/Asymptotics.lean}{order theorem}
+combines \source{the-cost-of-shrinking-a-perfectly-tiled-square}{The cost of shrinking a perfectly tiled square}
+with a four-orientation construction. The \lean{Limits}{limit theorems},
+\lean{Gaps}{gap bound}, \lean{Jumps}{jump count}, \lean{Example}{comparison example}
+and \lean{Explicit}{quadratic bound} have Lean proofs without external hypotheses.
+The \href{\repo/docs/verification.md\#fixed-deletion-thresholds}{verification guide}
+lists the geometric checks, strict packings, paper reductions and cited
+inputs for the other statements. Lean checks the \lean{Numerical}{coefficient conversions}
+from the indicated hypotheses.
+\end{document}

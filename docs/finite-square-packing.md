@@ -1,6 +1,6 @@
 # Finite square packings
 
-[All results](../README.md#results) · [Notation](notation.md) · [By tile count](#results-by-count) · [Constructions](#selected-constructions) · [Proofs](#how-the-lower-bounds-work) · [Verification](#verification) · [By grid size](grid-deficiency.md#values-and-bounds-by-grid-size)
+[All results](../README.md#results) · [Notation](notation.md) · [By tile count](#results-by-count) · [Three-term bound](#a-three-term-lower-bound) · [Constructions](#selected-constructions) · [Interpolation](#tapered-interpolation) · [Five units](#five-units-above-the-area-bound) · [Growing correction](#a-growing-area-correction) · [Proofs](#how-the-lower-bounds-work) · [Verification](#verification) · [By grid size](grid-deficiency.md#values-and-bounds-by-grid-size)
 
 **What is the smallest square that holds $n$ unit squares?** Write $s(n)$ for its side length. The tiles may turn independently and touch along their boundaries. Their interiors must be disjoint.
 
@@ -60,6 +60,42 @@ The table combines the individual lower bounds proved here with selected results
 
 **Larger counts.** For every $k\ge24$, the interval $k^2-8\le n\le k^2$ has $s(n)=k$. From $k=32$ it extends at least one tile further, to $k^2-9$. The latter bound also gives [eleven cubic deletions](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) for every $k\ge32$. See the [uniform bounds and their sources](grid-deficiency.md#guarantees-for-larger-grids) for these ranges and the [explicit bound](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid) for growing numbers of deletions.
 
+## A three-term lower bound
+
+**What can we say about a count missing from the table?** For every $n\ge36$, put $k=\lfloor\sqrt n\rfloor$ and $m=n-k^2$. Then
+
+```math
+\boxed{s(n)\ge B(n)=\min\left\lbrace k+1,\sqrt{n+5},4+\sqrt{(k-4)^2+m}\right\rbrace .}
+```
+
+The shifted square root controls the first part of each row. The five-unit correction takes over when the two radicals meet at side $k+5/8$. The last five counts before the next square reach the grid cap $k+1$.
+
+**Comparison with [Hosono’s T-180](https://squaremath.org/result/t-180.html).** For every nonsquare $n\ge49$, the formula strictly improves T-180 except at the last **three** counts before each square, where both bounds are exact. This compares two general formulas. Individual bounds and [interpolation](#tapered-interpolation) can be stronger.
+
+| $n$ | T-180 | $B(n)$ | Combined calculator |
+| ---: | ---: | ---: | ---: |
+| 59 | 7.8660378314 | 8 | 8 |
+| 442 | 21.0282788725 | 21.0293863659 | 21.1261783166 |
+| 1,040 | 32.2767484395 | 32.2842712474 | 32.3482375386 |
+| 28,901 | 170.0030022330 | 170.0030120208 | 170.0030120208 |
+
+Decimals are rounded down. Use `--simple` for the formula alone and `--details` to see which estimate wins.
+
+```sh
+python3 -IB verification/external/interpolation/lower.py --simple 59 442 1040 28901
+python3 -IB verification/external/interpolation/lower.py --details 59 442 1040 28901
+```
+
+**Why the shift by four?** The same result in terms of [wasted space](wasted-space.md) is
+
+```math
+W(k+r)\ge\min\lbrace5,8r\rbrace\qquad(k\ge6,\quad 0\le r<1).
+```
+
+With at most $k^2$ tiles the waste is at least $2kr+r^2\ge8r$. With $m>0$ extra tiles, subtracting $8r$ from the waste gives $(k+r-4)^2-(k-4)^2-m$. Solving for the side gives the shifted square root. Outside the [five-unit ranges](#five-units-above-the-area-bound), a short perimeter estimate leaves 423 pairs to check. One periodic cover of side $21.1936$ and its extensions handle them all.
+
+[A simple lower bound for square packing](../papers/a-simple-lower-bound-for-square-packing.pdf) · [LaTeX](../papers/a-simple-lower-bound-for-square-packing.tex) · [Exact checks](../verification/external/interpolation/README.md#three-term-bound) · [Proof coverage](verification.md#three-term-bound)
+
 ## Selected constructions
 
 Each layout gives an upper bound on $s(n)$. Whether a smaller square works is a separate question.
@@ -71,7 +107,7 @@ Each layout gives an upper bound on $s(n)$. Whether a smaller square works is a 
 | 1,544 | $s(1544)\le39.76389521$ | [Two bands with the same tilt](goebel-packings.md#1544-squares-with-one-tilt) |
 | 2,127 | $s(2127)\le33+43/\sqrt{10}$ | [Two strips meeting at a corner](adding-squares.md#tilted-rows-below-three-fifths) |
 
-The first three improve specific Göbel packings. The [full comparison table](goebel-packings.md#individual-upper-bounds) gives 23 bounds and their orientation counts. The last example fits eleven extra tiles above a $46\times46$ grid.
+The first three improve specific Göbel packings. The [full comparison table](goebel-packings.md#individual-upper-bounds) gives 24 bounds and their orientation counts. The last example fits eleven extra tiles above a $46\times46$ grid.
 
 ## How the lower bounds work
 
@@ -80,6 +116,93 @@ Assign weights to regions, lines or points on a board of side $L$. If every tile
 **To prove $s(n)\ge L$**, start with a hypothetical packing in a strictly smaller square. Enlarge it slightly inside the board, then shrink each enlarged tile back to unit size about its own center. Now even the closed tiles are disjoint. There is room to turn the upright tiles slightly if the certificate requires a positive tilt.
 
 **To prove $s(n)>L$**, we must also exclude a packing at side $L$ itself. Area densities give shared edges zero weight. For line weights we need an additional argument at contact.
+
+### Tapered interpolation
+
+**How can one covering measure give bounds for many counts?** A periodic wall can be extended by whole units. To obtain intermediate bounds, shorten the middle of the board gradually. Near each wall the distance to that wall stays fixed. A small turn lets us fit a unit square inside the inverse image of each enlarged tile.
+
+Let $L$ be the original side and $U$ the total mass. Write $\mathcal C(t)$ for the cost of a contraction, including the allowance for turning the tiles, and $\mathcal S(t)$ for its side after rescaling. Choose an admissible trial $0<t_0\le0.04$ and set $V=\mathcal C(t_0)$, $Y=\mathcal S(t_0)$. With the [affine rule's ramp](../SquarePacking/Finite/Interpolation/Steps.lean#L49), the same pair of costs works for **every integer** $V<n<U$.
+
+```math
+\boxed{s(n)>L-\frac{U-n}{U-V}(L-Y)}
+```
+
+A sharper rule uses the fact that $(\mathcal C(t)-U)/t$ increases strictly. Each update below keeps the cost strictly below $n$ while increasing the side. Any finite number of steps gives a valid bound.
+
+```math
+t_{i+1}=t_i\frac{U-n}{U-\mathcal C(t_i)},
+\qquad \mathcal S(t_i)<\mathcal S(t_{i+1})<s(n).
+```
+
+For example, adding fifteen periods to the board of side $17.3568$ gives a cover of cost $1040.325784\ldots$. The affine rule gives $s(1040)\ge32.3482198529$. Four updates with the calculator's fixed ramp choices give **$s(1040)\ge32.3482375386$**.
+
+```sh
+python3 -IB verification/external/interpolation/bound.py --details 1040
+```
+
+The [interpolation calculator](../verification/external/interpolation/README.md#interpolation-alone) takes the best bound from 62 profiles and the area bound. [Paper](../papers/tapered-interpolation.pdf) · [LaTeX](../papers/tapered-interpolation.tex) · [Proof coverage](verification.md#tapered-interpolation)
+
+### Five units above the area bound
+
+**If the packing beats the next grid, how much area must it leave empty?** Write $n=k^2+m$ with $1\le m\le2k$. For **$6\le k\le20$ or $k\ge610$**, a packing at side $L<k+1$ leaves **strictly more than five** units of area empty. In particular, $s(k^2+1)>\sqrt{k^2+6}$. The [grid comparison](wasted-space.md#when-can-a-packing-beat-the-grid) explains why the grid stays optimal for one unit of area beyond the point where it wastes five.
+
+For many counts in the intervening rows we also obtain the following bound. The cap matters, for example, at $n=483$, where the optimal side is $22$ and only one unit of area is empty.
+
+```math
+s(n)^2\ge\min\lbrace (k+1)^2,n+5\rbrace .
+```
+
+For **$k\ge21$**, it suffices that **$m\ge124$ or $266m>123k$**. For $21\le k\le146$, even $m\ge k/3$ suffices. Each column below gives another sufficient condition.
+
+| $k$ at least | 300 | 350 | 400 | 420 | 450 | 500 | 610 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $m$ at least | 52 | 10 | 5 | 4 | 3 | 2 | 1 |
+
+**Why the bound holds.** Surround the centers of all tiles above a chosen tilt by disks. As the tilt threshold rises, the integral of the perimeter of their union is bounded by the area of the gaps. A periodic field tests the packing outside the disks. Keeping track of gaps inside the disks lets the same estimate work across a range of offsets. Near the lower grid a signed test detects even one extra tile. The proof for $k\ge610$ needs only three fixed signed tests and no enumeration of counts.
+
+**One interpolation trial gives a whole interval.** With the notation above, suppose $V<U$, $V+5\le Y^2$ and $U-V\le2Y(L-Y)$. At $V$ the square of the affine bound starts at least five above the count and has slope at least one. Its tangent stays above $n+5$ for $V<n<U$. The original board handles $n\ge U$, including equality by a limit. Together this gives $s(n)^2\ge n+5$ for every integer $V<n\le L^2-5$.
+
+For $21\le k\le624$ the [finite check](../verification/external/interpolation/README.md#five-unit-bound) covers **372,471 of 389,580 counts**. Interpolation, [eight deletions](#eight-deletions-from-a-square-grid) and [de Winter’s deletion bound](https://squaremath.org/result/t-458.html) account for 271,326. The perimeter tests add 101,145. The first count outside these tests is $442$. For $k=21$ they cover $443$ through $483$.
+
+[Five units above the area bound](../papers/five-units-above-the-area-bound.pdf) · [LaTeX](../papers/five-units-above-the-area-bound.tex) · [Interpolation example](../papers/tapered-interpolation.pdf#page=7) · [Verification](verification.md#five-units-above-the-area-bound)
+
+### A growing area correction
+
+**How much waste does even one extra tile force?** Write $n=k^2+m$ with $1\le m\le 2k$. For every $k\ge610$,
+
+```math
+s(n)^2\ge\min\left\lbrace (k+1)^2,n+\max\left\lbrace 5,(k/14)^{3/8}\right\rbrace\right\rbrace .
+```
+
+The second entry is a strict lower bound whenever $s(n)<k+1$. The power first exceeds five at **$k=1024$**. At $k=3584$ it equals eight, so even $3584^2+1$ tiles need side strictly greater than $\sqrt{3584^2+9}$. From $k=3097313$ the denominator improves from 14 to 11.
+
+At larger scales, [four more choices of the Fourier parameters](../papers/a-growing-area-correction-for-square-packing.pdf#page=11) improve the denominator further. The last column also gives a [deletion bound](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid).
+
+| $k$ at least | $11\cdot10^8$ | $13\cdot20^8/2$ | $9\cdot100^8/2$ | $3\cdot10^{24}$ |
+| --- | ---: | ---: | ---: | ---: |
+| Denominator | $13/2$ | $9/2$ | $3$ | $2$ |
+
+**Why the exponent appears.** Suppose a packing at side $k+r<k+1$ leaves area $E$ empty. Near the upper grid, discard lines meeting highly tilted tiles and gradually increase the weight of nearby lines. Counting chords in both directions bounds the perimeter that the remaining tiles require. For $E\ge101$ a Fourier estimate controls the tilt energy on a noninteger board. Together the estimates give $k<14E^{8/3}$, improving to $k<11E^{8/3}$ in the large-waste range.
+
+**Which bound wins?** The table gives lower bounds on $s(n)^2-n$ rounded down. Interpolation depends on the offset within a row. The growing correction uses the same formula for every offset, up to the grid cap.
+
+| $n$ | $k$ | Interpolation with area | Growing correction |
+| ---: | ---: | ---: | ---: |
+| 390937 | 625 | 4.2521 | **5** |
+| 391250 | 625 | **5.4181** | 5 |
+| 1049600 | 1024 | 4.4790 | **5.0010** |
+| 12848640 | 3584 | 0 | **8** |
+
+For each extended profile, $L^2-U$ bounds the area correction from every trial, every iterate and the affine rule. This ceiling eventually decreases linearly. For the [62 profiles](../verification/external/interpolation/profiles.csv) extended to row $k$, all ceilings are **below five from $1024$** and **below zero from $3355$**. Other profiles could behave differently.
+
+The [combined calculator](../verification/external/interpolation/README.md#calculate-a-lower-bound) compares area, the [three-term formula](#a-three-term-lower-bound), both interpolation rules, the area corrections, [finite side bounds](#results-by-count) and [deletion bounds](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid). Use `--details` to see which estimate wins. The output always flags [reported equalities](grid-deficiency.md#reported-equalities). Use `--no-reports` to exclude them.
+
+```sh
+python3 -IB verification/external/interpolation/lower.py --details 390937 391250 1049600 12848640
+python3 -IB verification/external/interpolation/lower.py --no-reports --details 37 42 43 58 93
+```
+
+[A growing area correction for square packing](../papers/a-growing-area-correction-for-square-packing.pdf) · [LaTeX](../papers/a-growing-area-correction-for-square-packing.tex) · [Proof coverage](verification.md#a-growing-area-correction)
 
 ### Fifteen strict side bounds
 
@@ -198,6 +321,10 @@ The [proof coverage guide](verification.md#proof-coverage) explains the labels. 
 
 | Claim | Proof and inputs |
 | --- | --- |
+| Three-term bound | **Partial Lean + computation** · [Bound for every count from 36](../SquarePacking/Finite/Simple.lean#L100) · [Comparison with T-180](../SquarePacking/Finite/Simple/Comparison.lean#L29) · [Inputs and checks](verification.md#three-term-bound) |
+| Tapered interpolation | **Partial Lean** · [Affine and iterative bounds](../SquarePacking/Finite/Interpolation.lean#L47) from [geometric inputs](../SquarePacking/Finite/Interpolation/Comparison.lean#L104) · [Coverage, algebra and remaining argument](verification.md#tapered-interpolation) |
+| Five-unit bound | **Partial Lean + computation** · [Finite and uniform deductions](../SquarePacking/Finite/FiveUnits.lean#L90) · [Geometric inputs, interval checks and cited bounds](verification.md#five-units-above-the-area-bound) |
+| Growing correction | **Partial Lean + computation** · [Strict and capped bounds](../SquarePacking/Finite/Growth.lean#L78) · [Profile ceiling](../SquarePacking/Finite/Interpolation/Ceiling.lean#L18) · [Geometric arguments, Fourier estimate and exact checks](verification.md#a-growing-area-correction) |
 | Fifteen strict bounds | **Lean + computation** · [Endpoint deductions](../SquarePacking/Finite/Endpoints.lean#L94) · [Checks of the finite measures](../verification/external/square-packing/README.md#local-and-cited-inputs) |
 | Six deletions at sides 9–13 | **Lean + computation** · [Strict enlargement](../SquarePacking/Finite/StrictCover.lean) · [Side-nine cover](../SquarePacking/Finite/SixDeletions/Nine.lean) · [Replays of de Winter’s certificates](../verification/external/six-deletions/README.md#earlier-finite-inputs) |
 | Rectangle bound from side 14 | **Lean + computation** · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap and line density](../SquarePacking/Finite/SixDeletions/CapLine.lean) · [Local interpolation](../SquarePacking/Finite/SixDeletions/Interpolation.lean) · [Extension to rectangles](../SquarePacking/Finite/SixDeletions/Extension.lean) · [Checks](verification.md#six-deletions) |

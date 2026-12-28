@@ -21,7 +21,7 @@ open Real WastedSpace.CompressionAngles WastedSpace.NonintegerOptima
 
 /-- The two comparisons needed from a finite staircase or longer-strip case. -/
 def Rivals (L : ℝ) (n : ℕ) : Prop :=
-  (688 < n → ∃ T < L, T ∈ feasibleSides n) ∧
+  (586 < n → ∃ T < L, T ∈ feasibleSides n) ∧
   (1309 < n → ∃ T < L, T ∈ sides 2 n)
 
 /-- The base has side L and count n. The checker preserves the fractional
@@ -39,7 +39,7 @@ structure CutoffChecks : Prop extends StripChecks where
     SmallCases (2 + (stripFloor k + 2) / √2) (stripCount k + 1)
 
 private def Cutoffs (L : ℝ) (n : ℕ) : Prop :=
-  (688 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
+  (586 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
   (1311 < n → side 2 n < L)
 
 private theorem from_two {L : ℝ} {n : ℕ} (h : side 2 n < L) : Cutoffs L n :=
@@ -98,7 +98,7 @@ private theorem Family.small {L : ℝ} {n : ℕ} (h : Family L n) (checks : Cuto
     rw [standard_floor] at km ⊢
     rw [add_sub_cancel_left]
     obtain ⟨free, three, two⟩ := checks.toStripChecks.extensions hk km
-    exact ⟨fun hn => free (by omega), fun hn => three (by omega), two⟩
+    exact ⟨free, fun hn => three (by omega), two⟩
   | @layer L n base ih =>
     intro m km small many
     rw [Nat.floor_add_one base.excess.1] at km many ⊢
@@ -114,7 +114,7 @@ private theorem Family.small {L : ℝ} {n : ℕ} (h : Family L n) (checks : Cuto
 /-- Combined cutoffs for the three families and every number of extensions.
 Only the finite packing data are external. -/
 theorem Family.cutoffs {L : ℝ} {n : ℕ} (h : Family L n) (checks : CutoffChecks) :
-    (688 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
+    (586 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
     (1311 < n → side 2 n < L) := by
   rcases le_or_gt 100 L with large | small
   · exact from_two (h.improve large)

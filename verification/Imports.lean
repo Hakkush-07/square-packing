@@ -37,6 +37,18 @@ def main : IO Unit := do
   for mod in graph.keys do
     unless all.contains mod do
       throw <| IO.userError s!"{mod} is unreachable from SquarePacking.lean"
+  -- The earlier order bounds and the four-orientation construction can be
+  -- checked before the sharp lower bound and its consequences. Include
+  -- submodules, since importing a single lemma also creates a dependency.
+  let sharp := [`SquarePacking.WastedSpace.SharpWaste, `SquarePacking.WastedSpace.Transition,
+    `SquarePacking.WastedSpace.Row, `SquarePacking.WastedSpace.BelowInteger]
+  for entry in [`HalfInteger, `RealSides, `GridThreshold, `Orientations,
+      `OrientationThreshold, `AboveGridWaste, `FourAngles] do
+    let deps ← reachable graph (`SquarePacking.WastedSpace ++ entry)
+    for dep in deps do
+      -- BelowInteger.lean itself is the earlier half-unit estimate.
+      if dep != `SquarePacking.WastedSpace.BelowInteger && sharp.any (·.isPrefixOf dep) then
+        throw <| IO.userError s!"WastedSpace.{entry} unexpectedly depends on {dep}"
   -- A certificate uses arithmetic alone. The two finite transfer proofs are
   -- independent of each other and of the planar asymptotic lower bound.
   let geometry := [`CubePacking.Basic, `HypercubePacking.Basic]

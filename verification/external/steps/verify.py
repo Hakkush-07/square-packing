@@ -1,12 +1,12 @@
-"""Exact witnesses for D(13) <= 12, D(18) <= 16, D(21) <= 18.
+"""Exact witnesses for D(13) <= 12, D(18) <= 16, D(21) <= 18 and D(23) <= 19.
 
-The layouts were reconstructed and numerically relaxed from the first
-figures at https://squaremath.org/cases/{n}.html, then perturbed and
-rounded to rational coordinates. Attribution follows those pages.
+The first three layouts come from the figures at https://squaremath.org/cases/{n}.html.
+The fourth uses the grid deficiency certificate reconstructed from the Squares
+Project atlas. See the two certificate guides for sources and adaptations.
 
 157 squares — Joost de Winter
 308 squares — Evan Daniel
-423 squares — Sergio Fernández Rubio (GeiserX)
+423 and 510 squares — Sergio Fernández Rubio (GeiserX)
 
 Run with Python 3.8+ and no packages. Coordinates (x, y, t) are integers.
 The center is (x/Q, y/Q), angle 2 atan(t/Q). Each certificate is checked
@@ -44,6 +44,7 @@ def verify(k, n, data):
 
 
 if __name__ == "__main__":
-    base = Path(__file__).resolve().parent / "data"
-    for side, count in ((13, 157), (18, 308), (21, 423)):
-        verify(side, count, (base / f"{count}.txt").read_text(encoding="ascii"))
+    here = Path(__file__).resolve().parent
+    for side, count, folder in ((13, 157, here), (18, 308, here), (21, 423, here),
+                                (23, 510, here.parent / "grid-deficiency")):
+        verify(side, count, (folder / "data" / f"{count}.txt").read_text(encoding="ascii"))

@@ -2,29 +2,33 @@
 
 [Results and proof status](../../../docs/orientations.md#verification) · [All checks](../../../docs/verification.md#orientations-and-tilt)
 
-Run from the repository root with Python 3.10 or later. All four scripts use the standard library and stop on the first failure.
+Run from the repository root with Python 3.10 or later. The scripts use the standard library and stop on the first failure.
 
 ```sh
 python3 -IBu verification/external/orientations/block.py
 python3 -IBu verification/external/orientations/signed_margin.py
 python3 -IBu verification/external/orientations/compression_angles.py
+python3 -IBu verification/external/orientations/three_tilt.py
 python3 -IBu verification/external/orientations/fixed_tilt.py --test
+python3 -IBu verification/external/orientations/four-angle/verify.py
 ```
 
 The scripts test selected examples from the papers. Lean proves the [general staircase construction](../../../SquarePacking/WastedSpace/Orientations.lean) and [explicit signed bounds](../../../SquarePacking/WastedSpace/GridThreshold/StrictSign.lean) independently of the examples. The compression script covers finite instances of the new constructions.
+
+The [four-orientation certificate](four-angle/README.md) verifies a complete packing of 2,473,902,629,914 squares at side 1,572,864.5. It checks both end walls tile by tile and counts the grid and parallel stacks algebraically.
 
 ## One common tilt
 
 The [common-tilt theorem](../../../docs/adding-squares.md#one-tilt-for-all-large-grids) uses one angle for every grid from a specified size onward.
 
-[fixed_tilt.py](fixed_tilt.py) evaluates [Theorem 2](../../../papers/extra-squares-and-a-fixed-tilt.pdf#page=3) for rational $\alpha,\Delta$. Each tilt coordinate is represented as $x+y\sqrt B$ with rational coefficients. The script checks the unit vector, band dimensions, side offset and count with exact arithmetic. The [Lean proof](../../../SquarePacking/Finite/Goebel/FixedTilt.lean#L55) covers all real parameters in the stated range and every eligible grid size.
+[fixed_tilt.py](fixed_tilt.py) evaluates [Theorem 2](../../../papers/extra-squares-and-a-fixed-tilt.pdf#page=3) for rational $\alpha,\Delta$. Each tilt coordinate is represented as $x+y\sqrt B$ with rational coefficients. The script checks the unit vector, band dimensions, side offset and count with exact arithmetic. The [Lean proof](../../../SquarePacking/Finite/Goebel/FixedTilt.lean#L37) covers all real parameters in the stated range and every eligible grid size.
 
 ```sh
 python3 -IBu verification/external/orientations/fixed_tilt.py 1/2 1/10
 python3 -IBu verification/external/orientations/fixed_tilt.py 1/2 1/10 --k 14000
 ```
 
-The first command uses $K=13500$. Both give $q=451$ and $h=242173/691924$. The core side changes from $13050$ to $13550$, while the tilt stays fixed. The `--test` option compares the parameters at $K$ and $K+1009$ for 741 pairs of inputs.
+The first command uses $K=10125$. Both give $q=338$ and $h=14173/40500$. The core side changes from $9788$ to $13663$, while the tilt stays fixed. The `--test` option compares the parameters at $K$ and $K+1009$ for 741 pairs of inputs.
 
 ## Staircase blocks
 
@@ -55,10 +59,20 @@ The default run checks **960 strict margins and three upright normalizations**. 
 
 ## Strict compression
 
-[compression_angles.py](compression_angles.py) checks the two constructions in [How many orientations does strict compression need?](../../../papers/how-many-orientations-does-strict-compression-need.pdf). For ten values of $q$ from 16 through 203 and both budgets, it tests the first, last and one seeded interior value of $k$ rounding to that $q$. Each instance uses both band lengths.
+[three_tilt.py](three_tilt.py) checks [the all-grid construction](../../../papers/how-many-orientations-does-strict-compression-need.pdf#page=10) at $k=t^5$ for $t=12,13,16,20,21$. It checks both strip lengths and the extreme positions of every row and column of the common end. The only irrational quantity needed for the counts is the second tangent. Its square is rational, so integer square roots suffice for both side counts, including ties. [Lean proves the general result](../../../SquarePacking/WastedSpace/CompressionAngles/Explicit.lean#L83) independently.
+
+| Grid side $k$ | Deletions in the construction | Uniform upper bound rounded down |
+| ---: | ---: | ---: |
+| 248,832 | 2,720 | 2,842 |
+| 371,293 | 3,152 | 3,277 |
+| 1,048,576 | 4,588 | 4,765 |
+| 3,200,000 | 6,900 | 7,176 |
+| 4,084,101 | 7,588 | 7,854 |
+
+[compression_angles.py](compression_angles.py) checks the two asymptotic constructions in [How many orientations does strict compression need?](../../../papers/how-many-orientations-does-strict-compression-need.pdf). For ten values of $q$ from 16 through 203 and both budgets, it tests the first, last and one seeded interior value of $k$ rounding to that $q$. Each instance uses both band lengths.
 
 - The band dimensions, sampled column vertices and middle-row lengths are rational. The row check uses the same cut for every row and checks the active column count against the adjacent integer base levels.
 - In each wall, $p=\tan\alpha$ and $D=\sec\alpha$ are rational. The only new radical is $\sin\beta=\sqrt{1-(1-p)^2}$. The script uses integer square roots after clearing denominators. Contact is allowed.
 - As the incoming width varies over its interval, the row count can only be the floor or ceiling of the initial ceiling argument. For both counts the script checks the loss and height at both extreme widths, the reset at a representative width and the separating lines of all four tile families. For each fixed vertex the inequalities are affine in the indices, so it suffices to check the corner indices. The [Lean reset proof](../../../SquarePacking/WastedSpace/CompressionAngles/Alignment.lean#L65) covers all incoming widths satisfying its hypotheses.
 
-The default run covers **60 instances, 21,584 column vertices, 7,500 row tests, 180 walls, 360 block cases and 14,400 wall vertices**. Lean proves the [three-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L56) and [four-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) bounds independently. The script follows the paper's formulas. The Lean construction for four angles uses a slightly lower column ceiling and a different nominal block width, as described in the paper's final section.
+The default run covers **60 instances, 21,584 column vertices, 7,500 row tests, 180 walls, 360 block cases and 14,400 wall vertices**. Lean proves the [three-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Three.lean#L56) and [four-orientation](../../../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) bounds independently. The script follows the paper's formulas. The Lean construction for four angles uses a slightly lower column ceiling and a different nominal block width, as described in [Section 9](../../../papers/how-many-orientations-does-strict-compression-need.pdf#page=10).

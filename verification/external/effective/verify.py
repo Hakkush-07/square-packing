@@ -421,6 +421,13 @@ BANDS = [
 ]
 
 
+def finite_cutoffs():
+    """Inclusive starting sides tested below, also used by the side calculator."""
+    return {d: cutoff if start == end else icbrt(int(F(cutoff)**3 * d**8))
+            for start, end, cutoff, *_ in BANDS
+            for d in range(start, end+1)}
+
+
 def verify():
     auxiliary()
     for i in range(len(rows)):
@@ -432,16 +439,17 @@ def verify():
     for d, k in ((1, 12), (2, 74), (7, 2063), (8, 2944), (9, 4031), (10, 5338)):
         check((2 * (k - 1)) ** 3 < 23**3 * d**8 <= (2 * k) ** 3)
     check(F(23, 2) ** 3 < F(5, 2) ** 8)
+    cutoffs = finite_cutoffs()
     seen = []
     for start, end, cutoff, row, level, steps, expected in BANDS:
         leaves = 0
         for d in range(start, end + 1):
             seen.append(d)
+            k = cutoffs[d]
             if start == end:
-                k = cutoff
+                check(k == cutoff)
             else:
                 cube = F(cutoff) ** 3 * d**8
-                k = icbrt(int(cube))
                 check(k**3 <= cube < (k + 1) ** 3)
             check((2 * k) ** 3 <= 23**3 * d**8)
             if d >= 18:

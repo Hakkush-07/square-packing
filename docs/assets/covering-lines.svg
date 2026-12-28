@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="518" viewBox="0 0 1080 518" role="img" aria-labelledby="title desc">
+  <title id="title">Two unit tiles on a grid of vertical lines</title>
+  <desc id="desc">A side-three board has fourteen interior lines spaced one fifth apart. The upright tile meets five unit chords. The tilted tile with cosine four fifths meets seven chords whose lengths also sum to five. The plots show the lengths against horizontal position.</desc>
+  <defs>
+    <path id="lines" d="M70 60v420 M98 60v420 M126 60v420 M154 60v420 M182 60v420 M210 60v420 M238 60v420 M266 60v420 M294 60v420 M322 60v420 M350 60v420 M378 60v420 M406 60v420 M434 60v420"/>
+    <rect id="upright" x="84" y="102" width="140" height="140"/>
+    <path id="tilted" d="M224 326l112 -84 84 112 -112 84Z"/>
+    <clipPath id="straight"><use xlink:href="#upright"/></clipPath>
+    <clipPath id="sloped"><use xlink:href="#tilted"/></clipPath>
+    <g id="sample">
+      <path d="M0 0v80" stroke="currentColor" stroke-width="5"/>
+      <circle r="5" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="1080" height="518" fill="#fcfcfa"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#20334b">
+    <g font-size="23" font-weight="bold">
+      <text x="42" y="38">Interior lines at spacing 1/5</text>
+      <text x="540" y="38" fill="#006d62">Upright tile</text>
+      <text x="540" y="283" fill="#a54b12">Tilted tile, cos θ = 4/5</text>
+    </g>
+    <g font-size="19.5" text-anchor="end">
+      <text x="1038" y="38">5 chords</text>
+      <text x="1038" y="283">7 chords</text>
+    </g>
+    <!-- One unit is 140 pixels on the board. Only the interior lines carry mass. -->
+    <rect x="42" y="60" width="420" height="420" fill="#f0f4f7" stroke="#20334b" stroke-width="2"/>
+    <use xlink:href="#lines" stroke="#9bb2c2" stroke-width="2"/>
+    <use xlink:href="#upright" fill="#c4e9df" stroke="#006d62" stroke-width="2.5"/>
+    <use xlink:href="#lines" clip-path="url(#straight)" stroke="#006d62" stroke-width="5"/>
+    <use xlink:href="#tilted" fill="#fde0b6" stroke="#a54b12" stroke-width="2.5"/>
+    <use xlink:href="#lines" clip-path="url(#sloped)" stroke="#a54b12" stroke-width="5"/>
+    <path d="M501 32v448 M540 246h498" stroke="#d6dfe3" stroke-width="1.5"/>
+    <!-- Plot scales are 250 pixels per horizontal unit and 80 per unit chord length. -->
+    <g stroke="#b5c5d0" stroke-width="1.5" fill="none">
+      <path d="M590 71v109h448 M590 313v112h448"/>
+      <path d="M590 100h449 M590 325h449" stroke-dasharray="5 6"/>
+    </g>
+    <g font-size="19" text-anchor="end" fill="#486175">
+      <text x="577" y="106">1</text>
+      <text x="577" y="186">0</text>
+      <text x="577" y="331">5/4</text>
+      <text x="577" y="431">0</text>
+    </g>
+    <path d="M689 180v-80h250v80" fill="#c4e9df" stroke="#549a8c" stroke-width="2"/>
+    <g color="#006d62">
+      <use xlink:href="#sample" x="714" y="100"/>
+      <use xlink:href="#sample" x="764" y="100"/>
+      <use xlink:href="#sample" x="814" y="100"/>
+      <use xlink:href="#sample" x="864" y="100"/>
+      <use xlink:href="#sample" x="914" y="100"/>
+    </g>
+    <path d="M639 425l150 -100h50l150 100" fill="#fde0b6" stroke="#cb864f" stroke-width="2"/>
+    <path d="M664 425v-16.66667 M714 425v-50 M764 425v-83.33333 M814 425v-100 M864 425v-83.33333 M914 425v-50 M964 425v-16.66667" stroke="#a54b12" stroke-width="5"/>
+    <g fill="#a54b12">
+      <circle cx="664" cy="408.33333" r="5"/>
+      <circle cx="714" cy="375" r="5"/>
+      <circle cx="764" cy="341.66667" r="5"/>
+      <circle cx="814" cy="325" r="5"/>
+      <circle cx="864" cy="341.66667" r="5"/>
+      <circle cx="914" cy="375" r="5"/>
+      <circle cx="964" cy="408.33333" r="5"/>
+    </g>
+    <g font-size="20" text-anchor="middle">
+      <text x="814" y="222">Total length = 5 × 1 = 5</text>
+      <text x="814" y="471">Total length = (5 + 15 + 25 + 30 + 25 + 15 + 5) / 24 = 5</text>
+    </g>
+  </g>
+</svg>

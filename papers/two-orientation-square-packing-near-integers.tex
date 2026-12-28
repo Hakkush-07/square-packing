@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Pack unit squares in a square of side $L$ using at most two orientations, both chosen freely. We determine the order of the minimum uncovered area on both sides of an integer, uniformly down to arbitrarily small offsets. Above $k$ it has order $\min\{kr,k^{2/3}\}$ at side $k+r$. Below $k$ the corresponding order at side $k-r$ is $\max\{\sqrt{k},(k^2r)^{1/3}\}$, for $0<r\le1/2$. In particular the fewest deletions from $k^2$ permitting any strict compression have order $\sqrt k$, even when neither orientation is prescribed.
+Pack unit squares in a square of side $L$ using at most two orientations, both chosen freely. We determine the order of the minimum uncovered area on both sides of an integer, uniformly down to arbitrarily small offsets. Above $k$ it has order $\min\{kr,k^{2/3}\}$ at side $k+r$. Below $k$ the corresponding order at side $k-r$ is $\max\{\sqrt{k},(k^2r)^{1/3}\}$, for $0<r\le1/2$. In particular the fewest deletions from $k^2$ permitting any strict compression have order $\sqrt k$, even when neither orientation is prescribed. For every positive integer $k$, one tilt alongside upright tiles suffices after at most $\lfloor4\sqrt{2k}+2\rfloor$ deletions.
 \end{abstract}
 
 \section*{Introduction}
@@ -30,7 +30,7 @@ Uniformly for $0<r\le 1/2$ and integers $k\to\infty$,
 \withangles{W}{2}(k-r)&\asymp\max\{\sqrt k,(k^2r)^{1/3}\}.
 \end{aligned}
 \]
-Both upper bounds hold with one of the two orientations upright.
+With the upright direction and one additional tilt, the upper bounds hold for every $k\ge1$ with coefficients $5$ and $9$, respectively.
 \end{theorem}
 At $L=k$ the grid is exact. From above, the grid gives the correct order up to $r=k^{-1/3}$. The stronger assertion that it is exactly optimal for $0<r<c k^{-1/3}$ follows separately from the first-extra-tile bound in \cite{S}. From below the transition occurs at $r=k^{-1/2}$. Even an arbitrarily small decrease in side forces a loss of order at least $\sqrt k$. We give the corresponding estimates for prescribed tile counts in Section~\ref{finite}.
 
@@ -115,7 +115,7 @@ This implies \eqref{both}. At integer sides the grid is exact. For $L$ just belo
 \begin{equation}\label{above}
 \boxed{\withangles{W}{1}(k+r)\asymp kr,\qquad \withangles{W}{2}(k+r)\asymp\min\{kr,k^{2/3}\}.}
 \end{equation}
-The upper bounds follow from the grid and the two-angle bands of \cite[Section~5]{T}. The one-angle lower bound follows from \eqref{chord}. For two angles suppose $E<c_0 r L$ for a sufficiently small absolute $c_0$, as otherwise the claimed lower bound already holds. By \eqref{chord} we must have two distinct angles and $t=a_2\lesssim E/L$, since $1-r\ge1/2$. Reduce $c_0$ so that $t\le t_0$.
+The grid gives the first upper bound. Section~\ref{explicit} gives the second. The one-angle lower bound follows from \eqref{chord}. For two angles suppose $E<c_0 r L$ for a sufficiently small absolute $c_0$, as otherwise the claimed lower bound already holds. By \eqref{chord} we must have two distinct angles and $t=a_2\lesssim E/L$, since $1-r\ge1/2$. Reduce $c_0$ so that $t\le t_0$.
 
 The transport with $b=1$ has $P\le0$. If $-P(L,y)\le1/4$, then $r-P(L,y)$ lies in $[r,3/4]$ and its distance to the integers is at least $\min(r,1/4)\ge r/2$. Thus $|e(P(L,y))-e(r)|\ge2r$. By \eqref{out} at most $O(E/r)<L/2$ outgoing labels can have this property. On the remaining labels $-P(L,y)>1/4$. By \eqref{long} and then \eqref{gap},
 \[
@@ -135,17 +135,7 @@ Write $L=k-\varepsilon$ with $0<\varepsilon\le1/2$. Our target is
 \end{equation}
 The crossover is at $\varepsilon=k^{-1/2}$. The proof uses the middle-height chord argument from \cite{D}, with a stronger estimate for the smaller inclination when the larger one has short projections.
 
-\paragraph{Upper bound.}
-
-Set $L=k-\varepsilon$, $H_*=\max\{\sqrt L,(L^2\varepsilon)^{1/3}\}$, $n=\lceil H_*\rceil$ and $h=n-\varepsilon$. The core side $L-h=k-n$ is an integer. In the two bands of width $h$, use stacks of exactly $n$ squares. The small positive solution of
-\[
-n\cos\theta+\sin\theta=n-\varepsilon
-\]
-has $\tan(\theta/2)=(1+\sqrt{1+(2n-\varepsilon)\varepsilon})/(2n-\varepsilon)$. In particular $\theta\lesssim 1/h+\sqrt{\varepsilon/h}$. The two-angle band construction costs
-\[
-O(h+L\tan\theta)=O(h+L/h+L\sqrt{\varepsilon/h})=O(H_*).
-\]
-The stack count is positive for large $L$ as $h=o(L)$. Only the grid and one common tilt are used. Explicitly, in either band $[0,h]\times[0,\ell]$, up to a quarter turn, use stacks with origins $(\sin\theta,j/\cos\theta)$ and side vectors $n(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$. Consecutive stacks have disjoint interiors by projection on the latter vector. Take $j\ge0$ integral with $j/\cos\theta+n\sin\theta+\cos\theta\le\ell$. The two ends outside the stack strips have total perimeter $O(h)$ and can be filled with upright grid cells as in \cite[Section~5]{T}.
+For the upper bound we choose the stack height to match the shortfall in Section~\ref{explicit}. We first prove the lower bound.
 
 \paragraph{A separated second angle.}
 
@@ -211,6 +201,83 @@ L\varepsilon\lesssim E+bE^2\lesssim B+B^3/L\lesssim B^3/L.
 \]
 Hence $B\gtrsim(L^2\varepsilon)^{1/3}$ as well. Since $B\gtrsim\sqrt L$, we can replace $B$ by $E$ for large $L$. This completes the proof of \eqref{low}. \qed
 
+\section{Explicit constructions at every grid size}\label{explicit}
+
+We use a square grid and two bands sharing a tilt. The grid alone suffices
+when the proposed error exceeds its waste. This gives numerical estimates
+without a lower threshold on $k$.
+
+\begin{proposition}\label{all}
+For every integer $k\ge1$,
+\[
+\begin{aligned}
+\withangles{W}{2}(k+r)&\le5\min\{kr,k^{2/3}\} &&(0\le r<1),\\
+\withangles{W}{2}(k-r)&\le9\max\{\sqrt k,(k^2r)^{1/3}\} &&(0<r\le1/2).
+\end{aligned}
+\]
+In particular $\withangles{W}{2}(L)\le5L^{2/3}$ for every $L\ge0$.
+\end{proposition}
+
+\paragraph{Above the grid.}
+The grid wastes $2kr+r^2\le3kr$. To prove the other estimate, let
+$t=(2k)^{1/3}$ and $g=3/t$. We have $(25/8)t^2\le5k^{2/3}$.
+If $1\le t\le3$ then the grid wastes at most $2k+1=t^3+1\le(25/8)t^2$,
+since $25t^2-8t^3-8=(3-t)(8t^2-t-3)+1$.
+
+Suppose $t>3$. If $r\le g$, use the grid again. For $r>g$, put $y=r-g$
+and apply the fixed-tilt construction of \cite[Section~3]{F} with
+$\alpha=2y$ and $\Delta=g$. Its hypotheses hold since $y+g=r<1$ and
+$27(1-y)/(2g^3)-y=k(1-y)-y\le k$. In either case at least $(k+r-g)^2$
+tiles fit. Thus
+\[
+ \withangles{W}{2}(k+r)\le (2k+2-g)g
+ =3t^2+6/t-9/t^2\le (25/8)t^2 .
+\]
+The last step is $t^4\ge48t-72$, which follows from $t^4\ge9t^2$
+and $(3t-8)^2\ge0$. For $L\ge1$ take $k=\lfloor L\rfloor$.
+For $0\le L<1$ even the empty packing has waste $L^2\le L^{2/3}$.
+
+\paragraph{The band count.}
+For compression let $a=k-q$ be the integer side of the upright core
+and write $c=\cos\theta$, $s=\sin\theta$ for a common tilt in $(0,\pi/2)$.
+At side $L=k-r$ the two bands have height $q-r$ and widths $a,L$
+after a quarter turn. If $qc+s=q-r$ and $c+qs\le a$, averaging the
+stack positions in the two bands gives at least
+\begin{equation}\label{mean}
+ M=(L-s)^2-q(2+sc-2s^2)
+\end{equation}
+tiles including the core. Indeed, in a band of width $B$, stacks reaching
+level $i$ have a permissible interval of starts of length
+$cB+s(q-r)-1-2ics$, for $1\le i\le q$. A uniformly shifted unit lattice
+has this many starts on average. Summing over the levels and both bands
+gives \eqref{mean}. See \cite[Section~3]{F} for the wall inequalities.
+
+\paragraph{Below the grid.}
+Set $u=\max\{\sqrt k,(k^2r)^{1/3}\}$. When $2k\le9u$ the grid of
+side $k-1$ suffices. Otherwise $k\ge16$ and $3u\le k$.
+Under these last two conditions choose $q=\lceil3u/2\rceil$ and $z=2u/k$.
+Since $u^2\ge k$ and $u^3\ge k^2r$, we have $qz^2\ge6u^3/k^2\ge2(r+z)$.
+Consequently
+\[
+ (q-r-z)^2-q^2(1-z^2)=q\bigl(qz^2-2(r+z)\bigr)+(r+z)^2>0.
+\]
+The expression is negative at zero in place of $z$. As $0<z\le2/3<q-r$,
+there is a solution $0<s<z$ to $q\sqrt{1-s^2}+s=q-r$.
+The width condition follows from $c+qs\le1+2q/3\le k-q$.
+By \eqref{mean},
+\begin{equation}\label{loss}
+ \withangles{W}{2}(k-r)\le 2ks+2q+qs
+ \le7u+2+(3u+2)u/k\le9u.
+\end{equation}
+For the last step use $3u\le k$ and $u\ge4$. This proves Proposition~\ref{all}.
+
+\paragraph{A prescribed shortfall.}
+For $r=1/\sqrt k$ and $k\ge16$, the construction above applies with
+$u=\sqrt k$. The middle expression in \eqref{loss} is at most
+$7\sqrt k+5+2/\sqrt k$. Adding the area reduction $2\sqrt k-1/k$ shows
+that at most $\lfloor9\sqrt k+6\rfloor$ deletions suffice at this side.
+For $k<16$ the grid of side $k-1$ gives the same guarantee.
+
 \section{Two consequences for finite counts}\label{finite}
 
 \paragraph{The first strict compression.}
@@ -219,9 +286,43 @@ Let $\withangles{D}{2}(k)$ be the minimum number of deletions needed to compress
 \withangles{D}{2}(k)=k^2-\withangles{P}{2}(k^-)
 =k^2-\sup_{0\le L<k}\withangles{P}{2}(L)\asymp \sqrt k.
 \]
-Indeed $k^2-\withangles{P}{2}(L)=k^2-L^2+\withangles{W}{2}(L)$. For $L\le k-1/2$ the area term suffices for the lower bound. Otherwise use \eqref{low}. For the upper bound take $L=k-k^{-1/2}$. The same order holds if the allowed pair is upright and one freely chosen tilt. In fact the upper bound here needs no filling of the ends. In the construction above take $n=\lceil\sqrt k\rceil$ and $\theta=3/n$, so $h=n\cos\theta+\sin\theta=n-3/(2n)+O(n^{-3})$. Use side $k-n+h<k$. Each band fits at least $\ell-O(1)$ stacks since $k/n^2=O(1)$, losing only $O(n)$ squares in all. This is the empty-end construction described in Daniel's account of Ryu's work \cite{RD}.
+Indeed $k^2-\withangles{P}{2}(L)=k^2-L^2+\withangles{W}{2}(L)$. For $L\le k-1/2$ the area term suffices for the lower bound. Otherwise use \eqref{low}. The prescribed shortfall above gives the matching upper order. If we ask only for a strict decrease in side, we can reduce the coefficient.
 
-\newpage
+\begin{proposition}\label{strict}
+For every integer $k\ge1$,
+\[
+ \withangles{D}{2}(k)\le\lfloor4\sqrt{2k}+2\rfloor .
+\]
+For $k\ge6$ the side can be taken to be $k-1/q^3$, where $q=\lfloor\sqrt{2k}\rfloor$.
+\end{proposition}
+\begin{proof}
+For $k<6$ use the grid of side $k-1$. Otherwise let $x=\sqrt{2k}$,
+$q=\lfloor x\rfloor$, $u=1/q$ and $L=k-u^3$. We have $q\ge3$ and
+$k-q\ge3$. Test the stack equation at $z=2u-u^3$. Since $qz=2-u^2$,
+\[
+ (q-u^3-z)^2-q^2(1-z^2)=u^4>0.
+\]
+As before this gives $0<s<z$ with $qc+s=q-u^3$. We have $qs<2$,
+so $c+qs<3\le k-q$. Also $qs^2=(1+c)(s+u^3)>s$, whence $s>u$ and
+$qs^2>u$. Substitution in \eqref{mean} gives
+\[
+\begin{aligned}
+ k^2-M&<4ku+2q+2-2u\\
+ &=4x+2+2u\bigl((x-q)^2-1\bigr)<4x+2.
+\end{aligned}
+\]
+Here $s+u^3<2u$ controls the loss at the walls. The negative term
+$-2qs^2$ in the loss pays for rounding the stack height down.
+\end{proof}
+
+At $k=1000$ these bounds give 180 deletions for strict compression
+and 290 for the prescribed shortfall $1/\sqrt{1000}$.
+For the order alone one can also leave the ends empty as in Daniel's
+account of Ryu's construction \cite{RD}. Take $n=\lceil\sqrt k\rceil$,
+$\theta=3/n$ and $h=n\cos\theta+\sin\theta=n-3/(2n)+O(n^{-3})$.
+At side $k-n+h<k$ each band of length $\ell$ fits $\ell-O(1)$
+full stacks since $k/n^2=O(1)$, losing only $O(n)$ squares in all.
+
 \paragraph{A prescribed number of deletions.}
 For every integer $1\le m\le k$, write $F_m=\max\{\sqrt k,(km)^{1/3}\}$. Then
 \[
@@ -229,10 +330,18 @@ For every integer $1\le m\le k$, write $F_m=\max\{\sqrt k,(km)^{1/3}\}$. Then
 \]
 For the lower bound call the left side $D_m$. If $D_m\ge m/2$ we are done. Otherwise the shortfall $\varepsilon=k-\withangles{s}{2}(k^2-m)$ is at least $m/(4k)$. For $\varepsilon\le1/2$ use $D_m\ge \withangles{W}{2}(k-\varepsilon)$ and \eqref{low}. If $\varepsilon>1/2$, then $\withangles{s}{2}\ge\sqrt{k^2-k}$ gives $\varepsilon<0.6$ for large $k$, and \eqref{above} at the preceding integer gives $D_m\gtrsim k^{2/3}\ge F_m$.
 
-For the upper bound the grid gives $D_m\le m$. When $m>C F_m$ take $L=\sqrt{k^2-m+C F_m}$. Its shortfall is positive and at most $1/2$ since $m\le k$ and $C F_m\ge1$. Also $k-L\le m/k$. Formula \eqref{low} gives $\withangles{W}{2}(L)\le C' F_m$ with an absolute $C'$. Choosing $C>C'$ makes $k^2-m$ tiles feasible. When $m\le C F_m$ the grid suffices up to this same factor.
+For every $k\ge1$ and $0\le m\le k$ the explicit upper bound is
+\[
+ \withangles{s}{2}(k^2-m)^2-(k^2-m)\le\min\{m,9F_m\}.
+\]
+The grid gives the first term. If $m>9F_m$, choose $L=\sqrt{k^2-m+9F_m}$.
+Then $0<k-L\le1/2$ since $m\le k$ and $9F_m\ge1$. Also
+$k(k-L)\le k^2-L^2\le m$, so Proposition~\ref{all} gives
+$\withangles{W}{2}(L)\le9F_m$. The available count is therefore at least
+$L^2-9F_m=k^2-m$. Discard any surplus.
 
 \paragraph{Formal verification.}
-Lean proves Theorem~\ref{main}, including the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientations.lean}{upright constructions}, and both consequences in this section. For prescribed counts the formal statement gives a lower bound for every feasible packing and constructs a packing with the required count for the upper bound. This avoids appealing to compactness.
+Lean proves Theorem~\ref{main}, including the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientations.lean}{upright constructions}, Proposition~\ref{all}, and both consequences in this section. The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/NearIntegers.lean}{prescribed shortfall} and \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Compression.lean}{strict compression} estimates use the same band count. For prescribed counts the formal statement gives a lower bound for every feasible packing and constructs a packing with the required count for the upper bound. This avoids appealing to compactness.
 
 The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationAbove.lean}{proof above $k$} uses the signed estimate of \cite{S} for small $r$. When $E$ is sufficiently small compared with $kr$, at least $kr$ extra tiles fit, forcing angular energy of order at least $k$. In the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationBelow.lean}{proof below $k$}, a preliminary chord estimate in case \eqref{sep} makes $a^2L$ small. The phases at frequencies $\sec a$ and $1$ are then close throughout the square, so the smoothed estimate can be applied at frequency $1$ to obtain \eqref{energy}.
 
@@ -240,6 +349,7 @@ The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/W
 \bibitem{T} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf}{\emph{Three orientations suffice for optimal-order square packing}}, 2026.
 \bibitem{S} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/tilt-scales-and-one-extra-square.pdf}{\emph{Tilt scales and one extra square}}, 2026.
 \bibitem{D} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}{\emph{The cost of shrinking a perfectly tiled square}}, 2026.
+\bibitem{F} H. Karaku\c{s}, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/extra-squares-and-a-fixed-tilt.pdf}{\emph{Extra squares and a fixed tilt}}, 2026.
 \bibitem{RD} E. Daniel, \href{https://evand.github.io/square-packing/k2c/}{\emph{Short of a Square}}, Square Packing Atlas, 2026. Account of S. Ryu's constructions.
 \end{thebibliography}
 \end{document}

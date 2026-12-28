@@ -1,4 +1,4 @@
-"""Check the grid table and its larger packings, and draw the intervals."""
+"""Check the grid and threshold tables and the larger packings, and draw the intervals."""
 
 import argparse
 import re
@@ -86,6 +86,38 @@ def check_thresholds(text, rows):
         raise ValueError("Expected deletion counts 1 to 13")
 
 
+def three_lower_at_most(d, k):
+    """Test both terms of the explicit three-orientation lower bound against k."""
+    if k < 0 or 20**5 * k**2 < (d+1)**5:
+        return False
+    # Expand (sqrt(r) - 675)^5 = a + b*sqrt(r), with b positive.
+    r = 675**2 + 9525*(d+1)
+    a, b = 1, 0
+    for _ in range(5):
+        a, b = r*b - 675*a, a - 675*b
+    gap = 381**5*k - a
+    return gap >= 0 and gap**2 >= b*b*r
+
+
+def check_inverse_bounds(text):
+    """Check the four rounded bounds on K(d) using the adjacent integers."""
+    counts = []
+    for row in table(text, "Deletions $d$ | Quadratic lower bound"):
+        d, quadratic, three, lower, upper = (int(cell.replace(",", "")) for cell in row)
+        counts.append(d)
+        if not 32*(quadratic-1) < (d-1)**2 <= 32*quadratic:
+            raise ValueError(f"Check the quadratic lower bound for {d} deletions")
+        if three_lower_at_most(d, three-1) or not three_lower_at_most(d, three):
+            raise ValueError(f"Check the three-orientation lower bound for {d} deletions")
+        if not 25**8 * (lower-1)**3 <= (d+1)**8 < 25**8 * lower**3:
+            raise ValueError(f"Check the strict lower bound for {d} deletions")
+        a = 19 if d >= 101 else 23
+        if not (2*upper-2)**3 < a**3 * d**8 <= (2*upper)**3:
+            raise ValueError(f"Check the two-angle upper bound for {d} deletions")
+    if counts != [101, 199, 1000, 10000]:
+        raise ValueError("Expected four examples including the change at 101 and equality at 199")
+
+
 def render(rows):
     out = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" role="img" aria-labelledby="title desc">
 <title id="title">Grid deficiency for sides 1 through 25</title>
@@ -143,6 +175,7 @@ if __name__ == "__main__":
     page = (DOCS / "grid-deficiency.md").read_text(encoding="utf-8")
     data = grids(page)
     check_thresholds(page, data)
+    check_inverse_bounds(page)
     svg = render(data)
     if args.check:
         check_packings(data)
@@ -150,4 +183,4 @@ if __name__ == "__main__":
             raise SystemExit("Grid figure is stale. Run figure.py without --check.")
     else:
         FIGURE.write_text(svg, encoding="utf-8")
-    print("Checked 25 grid intervals, 13 deletion thresholds and the deficiency plot.")
+    print("Checked 25 grid intervals, 13 deletion thresholds, 4 examples of bounds and the deficiency plot.")

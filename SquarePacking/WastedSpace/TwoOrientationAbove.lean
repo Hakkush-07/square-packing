@@ -79,7 +79,7 @@ uniformly down to r = 0. -/
 theorem two_orientation_above_bounds :
     ∃ c > (0 : ℝ), ∀ {k : ℕ} {r : ℝ}, 4000000 ^ 3 ≤ (k : ℝ) → 0 ≤ r → r ≤ 1 / 2 →
       let w := min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))
-      c * w ≤ orientationWaste 2 (k + r) ∧ orientationWaste 2 (k + r) ≤ 72 * w := by
+      c * w ≤ orientationWaste 2 (k + r) ∧ orientationWaste 2 (k + r) ≤ 5 * w := by
   obtain ⟨a,ha,chord⟩ := Chords.two_angle_chord
   obtain ⟨B,hB,δ,hd,defect⟩ := above_defect
   obtain ⟨D,hD,bound⟩ := BoundedTilt.defect_interpolation (half_pos ha) hB hd
@@ -87,8 +87,8 @@ theorem two_orientation_above_bounds :
   have hc : 0 < c := by dsimp [c]; positivity
   refine ⟨c,hc,?_⟩
   intro k r hk hr half w
-  refine ⟨?_,two_orientation_above_upper hk hr half⟩
   have kp : 1 ≤ (k : ℝ) := by linarith
+  refine ⟨?_, two_orientation_above_upper (by exact_mod_cast kp) hr (by linarith)⟩
   have k0 := zero_le_one.trans kp
   have hl : 1 ≤ (k : ℝ) + r := by linarith
   have lp := zero_le_one.trans hl

@@ -10,7 +10,11 @@ If $n$ unit squares fit strictly below side $k$, then $D(k)\le k^2-n$ and $c^\as
 python3 -IB verification/external/grid-deficiency/figure.py --check
 ```
 
-The [table checker](figure.py) reads the count required by each row and passes its certificate to the [integer checker](../steps/verify.py). Each line encodes a center and an orientation in the [rational format](../steps/README.md#finite-inputs). The checker verifies the tile count, strict clearance at every wall and strict separation of every pair. With finitely many tiles the side can therefore decrease. The side-21 certificate also supplies the bound for [twenty consecutive steps](../../../docs/grid-deficiency.md#twelve-steps-and-a-reusable-corner).
+The [table checker](figure.py) reads the count required by each row and passes its certificate to the [integer checker](../steps/verify.py). Each line encodes a center and an orientation in the [rational format](../steps/README.md#finite-inputs). The checker verifies the tile count, strict clearance at every wall and strict separation of every pair. With finitely many tiles the side can therefore decrease.
+
+For the four [examples of bounds on the starting side](../../../docs/grid-deficiency.md#explicit-bounds-on-the-starting-side), the checker tests both adjacent integers for each floor or ceiling. For the [three-orientation bound](../../../SquarePacking/Deficiency/Thresholds/Three.lean#L17) it expands $(\sqrt r-675)^5$ as $a+b\sqrt r$ and checks the sign before squaring. All four comparisons use integers, including equality at $d=199$. The [proofs and inputs](../../../docs/verification.md#fixed-deletion-thresholds) justify the formulas.
+
+The packings at sides 21 and 23 also give the [20- and 22-step bounds](../../../docs/grid-deficiency.md#twelve-steps-and-a-reusable-corner). Together with the packing at side 22 they give [the linear upper bound](../../../SquarePacking/Deficiency/Steps/Envelope.lean#L119) for every $k\ge21$.
 
 | Side $k$ | Certificate | Upper bound on $c^\ast(k)$ | Original construction |
 | ---: | ---: | ---: | --- |

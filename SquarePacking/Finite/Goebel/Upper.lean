@@ -183,4 +183,42 @@ theorem one_extra_from_42 {β : ℝ}
   refine ⟨fit, fit_side (β := β) (by positivity) ?_, by linarith⟩
   simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_pow] using fit
 
+/-- A distance-sensitive bound for every tile count. At a square the grid
+itself is exact. The gain over the unscaled cube root is strict off squares. -/
+theorem side_two_calibrated {n : ℕ} (hn : 0 < n) :
+    let X := √n
+    let D := (⌊X⌋₊ : ℝ) + 1 - X
+    side 2 n ≤ X + min D (3 / (2 * X / D) ^ (1 / 3 : ℝ)) := by
+  intro X D
+  let m := ⌊X⌋₊
+  have xp : 0 < X := by unfold X; positivity
+  have left : (m : ℝ) ≤ X := Nat.floor_le xp.le
+  have right : X < m + 1 := Nat.lt_floor_add_one X
+  have dp : 0 < D := sub_pos.mpr right
+  have sqx : X ^ 2 = n := sq_sqrt (Nat.cast_nonneg _)
+  let t := (2 * X / D) ^ (1 / 3 : ℝ)
+  have tp : 0 < t := by unfold t; positivity
+  have cube : t ^ 3 = 2 * X / D := by
+    simpa [t, one_div] using rpow_inv_natCast_pow (by positivity : 0 ≤ 2 * X / D)
+      (by decide : (3 : ℕ) ≠ 0)
+  change side 2 n ≤ X + min D (3 / t)
+  rcases le_or_gt D (3 / t) with gridcase | small
+  · rw [min_eq_left gridcase]
+    have few : n ≤ (m + 1) ^ 2 := by
+      exact_mod_cast (show (n : ℝ) ≤ ((m : ℝ) + 1) ^ 2 by nlinarith)
+    exact (side_le (grid (by decide : 1 ≤ 2) few)).trans
+      (by change _ ≤ X + ((m : ℝ) + 1 - X); push_cast; linarith)
+  rw [min_eq_right small.le]
+  let y := X - m
+  have de : 1 - y = D := by change 1 - (X - m) = (m : ℝ) + 1 - X; ring
+  have yx : (m : ℝ) + y = X := by unfold y; ring
+  have div : 3 * (1 / t) = 3 / t := by ring
+  have st : y + 3 * (1 / t) < 1 := by linarith only [small, de, div]
+  obtain ⟨hlo, hhi, c, s, _, _, _, _, _, fit⟩ :=
+    Bands.calibrated_stacks (mul_one_div_cancel tp.ne') (by positivity) (sub_nonneg.mpr left) st
+  have pack := fit m (by rw [de, cube, yx, mul_div_cancel₀ _ dp.ne'])
+  rw [yx, sqx] at pack
+  exact (fit_side (by linarith only [yx, hlo, xp]) pack).trans
+    (by linarith only [hhi, div])
+
 end SquarePacking.Goebel

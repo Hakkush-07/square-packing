@@ -3,14 +3,14 @@ module
 public import SquarePacking.WastedSpace.HalfInteger
 public import SquarePacking.WastedSpace.Orientations
 public import SquarePacking.WastedSpace.RealSides
+public import SquarePacking.WastedSpace.SharpWaste
 public import SquarePacking.WastedSpace.Slicing
 public import SquarePacking.Transport.PhaseEdgeFlux
 public import Mathlib.Analysis.Asymptotics.Defs
 
 /-! # Minimum wasted area in square packings
 
-`minimumWaste x` is the minimum area left uncovered by unit squares of arbitrary
-orientations inside a square of side `x`. In the paper, `integerDistance x` is written `‖x‖`.
+`minimumWaste x` allows arbitrary rotations. The paper writes `integerDistance x` as `‖x‖`.
 -/
 
 @[expose] public section
@@ -97,5 +97,49 @@ theorem halfInteger_three_fifths_theta :
   · refine isBigO_iff''.mpr ⟨c, hc, Eventually.of_forall fun k => ?_⟩
     rw [norm_waste, Real.norm_of_nonneg (by positivity)]
     exact lower k
+
+open FourAngles SharpWaste.Spans
+
+/-- At every fixed interior fractional part, four orientations attain
+the unrestricted leading coefficient. -/
+theorem minimumWaste_fixed_fraction_asymptotic {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    (fun k : ℕ => minimumWaste (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => orientationWaste 4 (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  (matched_tests hr hu).asymptotic hr hu
+
+private theorem coefficient_limit {r : ℝ} {f : ℕ → ℝ} (hu : r < 1)
+    (eq : f ~[atTop] (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ))) :
+    Tendsto (fun k => f k / (k : ℝ) ^ (3 / 5 : ℝ)) atTop (nhds (coefficientAt r)) := by
+  have p : 0 < coefficientAt r := mul_pos (by norm_num) (optimizer_pos hu)
+  have nz : ∀ᶠ k : ℕ in atTop, coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ) ≠ 0 := by
+    filter_upwards [eventually_gt_atTop 0] with k hk
+    positivity
+  have h := ((isEquivalent_iff_tendsto_one nz).mp eq).mul_const (coefficientAt r)
+  rw [one_mul] at h
+  apply h.congr'
+  filter_upwards [eventually_gt_atTop 0] with k hk
+  simp only [Pi.div_apply]
+  field_simp
+
+/-- The two ratios have the same limit, normalized by the integer part. -/
+theorem fixed_fraction_waste_limits {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    Tendsto (fun k : ℕ => minimumWaste (k + r) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (coefficientAt r)) ∧
+    Tendsto (fun k : ℕ => orientationWaste 4 (k + r) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (coefficientAt r)) :=
+  let h := minimumWaste_fixed_fraction_asymptotic hr hu
+  ⟨coefficient_limit hu h.1,coefficient_limit hu h.2⟩
+
+/-- The limiting cost of enlarging an integer grid by half a unit. -/
+theorem halfInteger_waste_limit :
+    Tendsto (fun k : ℕ => minimumWaste ((k : ℝ) + 1 / 2) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (10 / 3 * (6 * Real.sqrt 2) ^ (2 / 5 : ℝ))) := by
+  have eq : coefficientAt (1 / 2) = 10 / 3 * (6 * Real.sqrt 2) ^ (2 / 5 : ℝ) := by
+    unfold coefficientAt scaleFactor
+    rw [show 12 * Real.sqrt 2 * (1 - 1 / 2) = 6 * Real.sqrt 2 by ring]
+  rw [← eq]
+  exact (fixed_fraction_waste_limits (by norm_num) (by norm_num)).1
 
 end SquarePacking.WastedSpace

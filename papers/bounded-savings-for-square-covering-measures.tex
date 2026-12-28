@@ -1,0 +1,931 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\captionsetup{hypcap=false}
+\paperdetails[Covering measures]{Bounded savings for square covering measures}
+  {Common orientation lists, restricted angles and directional selectors}
+\allowdisplaybreaks[2]
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\U}{\mathsf U}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\lean}[2]{\href{\repo/SquarePacking/Covering/#1.lean}{#2}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite positive measure must give mass at least one to every closed unit square strictly inside a board. How far below the board area can its mass fall? On rectangles of aspect ratio at most two the saving is bounded. One list of order $\log\log N$ tilts suffices for all sides through $N$, and even integer squares require this order for any sufficiently large fixed saving bound. On square boards we determine how the saving grows when tests are restricted to $|\sin\theta|\le1/q$. At each offset $0\le\alpha\le1/2$ the supremum over sides $k-\alpha$ has order $q+\alpha q^2$, uniformly for $q\ge16$. Thin periodic strips explain the second term. We also locate the integer-line mass needed for positive savings and give an obstruction for directional selectors.
+\end{abstract}
+
+\section{The bound and its interpretation}
+
+Write $B=(0,X)\times(0,Y)$ and use orientations modulo $\pi/2$, with representatives in $[-\pi/4,\pi/4)$. A cover is a finite nonnegative Borel measure $\mu$ on $B$ satisfying $\mu(Q)\ge1$ for every closed unit square $Q\subset B$ at an allowed orientation. A cover may charge individual lines and points. Its \emph{saving} is $XY-\mu(B)$. Area measure has saving zero.
+
+\begin{theorem}\label{thm:main}
+Suppose $X,Y>0$, $1/2\le X/Y\le2$, and the allowed orientations contain $[-\pi/6,\pi/6]$. There is an absolute constant $C$ such that every cover satisfies
+\[
+                              \mu(B)\ge XY-C.
+\]
+\end{theorem}
+
+A finite fractional packing consists of legal tiles $Q_i$ with weights $a_i\ge0$ satisfying $\sum_{i:p\in Q_i}a_i\le1$ at every point $p$, including tile boundaries. Consequently, for every $\eps>0$ such a packing exists with total weight greater than $XY-C-\eps$.
+
+Indeed, the supremum of the weights equals the minimum mass of a cover. Integration gives one inequality. For the converse, fix a finite family of tests. The membership vectors of points form a finite set, so finite linear programming duality gives a cover of that family with mass at most the supremum. On $\overline B$ the measures with this mass bound form a weakly compact set. Each requirement $\mu(Q)\ge1$ is closed by upper semicontinuity. The finite intersection property gives a cover of all the tests, and any mass on $\partial B$ can be removed. This proves the assertion without requiring a finite maximizer.
+
+For a square of side $L$ denote the minimum mass by $\tau_\Theta(L)$ and put $S_\Theta(L)=L^2-\tau_\Theta(L)$. If ordinary unit tiles fit at a smaller side $x$, dilating their centers by $L/x$ makes the closed tiles disjoint inside the open board. At an integer $k$ this gives $S_{\rm all}(k)\le D(k)$, where $D(k)$ is the first deletion count permitting strict compression. The theorem puts a constant ceiling on the lower bounds obtained by savings alone. Since \href{\repo/docs/grid-deficiency.md}{grid deficiency} tends to infinity, the \lean{Comparison}{ratio} $S_{\rm all}(k)/D(k)$ tends to zero. The theorem gives no numerical ceiling for particular deletion counts.
+
+\newpage
+\section{Recovering mass from the complement}
+
+It suffices to test the interval in Theorem~\ref{thm:main}. Throughout the proof assume $\mu(B)\le XY$. Fix a horizon $N>0$ and let $M$ be the supremum of the savings on all open rectangles with sides at most $N$ and aspect ratio at most two. We include all translations. At this stage we know only $0\le M\le N^2$. We shall obtain $M\le C_1+(1+M)/2$ with $C_1$ independent of $N$.
+
+Put $T=\max(X,Y)\le N$. In any open subrectangle with sides $w,h$ one can pack $\max(0,\lceil w\rceil-1)\max(0,\lceil h\rceil-1)$ disjoint closed upright squares by leaving small positive gaps. Thus the mass there is at least $wh-w-h$. Applying this to at most four open rectangles in the complement of an axis-parallel rectangle $I$ gives
+\begin{equation}\label{eq:crude}
+                         \mu(I)\le |I|+8T.
+\end{equation}
+For bounded $T$ the same grid gives $XY-\mu(B)\le 2T$, so we may assume both sides large. Here and below rectangles are intersected with the board where necessary. Any choice of endpoints is allowed, including a zero width or height.
+
+\begin{lemma}\label{lem:excess}
+If $I$ is at distance at least $r>0$ from each wall, then
+\begin{equation}\label{eq:excess}
+                        \mu(I)-|I|\le 4(T/r)M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the closure of $I$ as $[a,b]\times[c,d]$. Consider the four open rectangles
+\[
+ (0,a)\times(0,d),\quad (a,X)\times(0,c),\quad
+ (b,X)\times(c,Y),\quad (0,b)\times(d,Y).
+\]
+They are disjoint, avoid $I$, and have total area $XY-|I|$. Every side is at least $r$, however thin $I$ is. For a rectangle of sides $\ell\ge h$ remove squares of side $h$ until the remaining length lies in $[h,2h]$. This uses at most $\ell/h$ pieces including the remainder. Restricting $\mu$ to each open piece gives a cover there. The mass of the rectangle is therefore at least $\ell h-(\ell/h)M$. Adding over the four rectangles proves the claim.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=0.82cm,font=\small]
+  \fill[flowgreen!17] (0,0) rectangle (3,3);
+  \fill[softblue] (3,0) rectangle (9,1.3);
+  \fill[flowgreen!17] (6.3,1.3) rectangle (9,4.3);
+  \fill[softblue] (0,3) rectangle (6.3,4.3);
+  \fill[gaporange!25] (3,1.3) rectangle (6.3,3);
+  \draw[ink,thick] (0,0) rectangle (9,4.3);
+  \draw[ink] (3,0)--(3,3) (0,3)--(6.3,3) (6.3,4.3)--(6.3,1.3) (9,1.3)--(3,1.3);
+  \draw[ink!50,dashed] (1.3,3)--(1.3,4.3) (2.6,3)--(2.6,4.3)
+    (3.9,3)--(3.9,4.3) (4.3,0)--(4.3,1.3) (5.6,0)--(5.6,1.3) (6.9,0)--(6.9,1.3);
+  \node[ink] at (4.65,2.15) {$I$};
+  \draw[<->,ink] (0,1.9)--node[above]{$a$}(3,1.9);
+  \draw[<->,ink] (6.3,2.5)--node[above]{$X-b$}(9,2.5);
+  \draw[<->,ink] (5.1,3)--node[right]{$Y-d$}(5.1,4.3);
+  \draw[<->,ink] (3.65,0)--node[right]{$c$}(3.65,1.3);
+\end{tikzpicture}
+\captionof{figure}{Each part of the complement extends past one corner of $I$. Omitting the dividing lines can only decrease the mass we count.}
+\end{center}
+
+Once Theorem~\ref{thm:main} is proved, the same subdivision bounds the saving on \emph{any} rectangle of sides $\ell\ge h>0$ by $C\ell/h$. The constant bound also holds for comparable rectangles when tiles touching the walls are tested, by restricting any such cover to the open board.
+
+The factor $T/r$ is useful because we shall divide all band masses by a side comparable to $T$. The unknown saving then contributes only $O(M/r)$ at depth $r$.
+
+\newpage
+\section{Two cuts and a discrepancy}
+
+We describe one axis, writing $L$ for its length and $B'$ for the other length. Fix a nonnegative $C^4$ piecewise polynomial $\phi$ of integral one supported in $(1/4,3/4)$. For example normalize $((t-3/8)_+(5/8-t)_+)^5$, where $u_+=\max(u,0)$. Let
+\[
+ n=\lceil L\rceil,\quad \alpha=n-L,\qquad
+ \lambda_i=\frac{\phi(i/L)}{\sum_{h\in\Z}\phi(h/L)} .
+\]
+For sufficiently large $L$ the denominator is $L+O(1)$ by the mean value theorem. Choose $i$ with probabilities $\lambda_i$ and use the intervals $(0,i]$ and $[i-\alpha,L)$. Their lengths $i,n-i$ are integers. Their intersection is the closed strip coordinate $[i-\alpha,i]$.
+
+Choose the cuts independently for the two axes, with lengths $X,Y$ and overlaps $\alpha_X,\alpha_Y$. Denote the overlap strips by $V,H$.
+
+\begin{lemma}\label{lem:cut}
+For every pair of these cuts,
+\[
+ \lceil X\rceil\lceil Y\rceil
+       \le\mu(B)+\mu(V)+\mu(H)+\mu(V\cap H).
+\]
+\end{lemma}
+\begin{proof}
+Each product of two corner intervals is partitioned into half-open unit cells. A cell has mass at least one. For example the indicators of $[a+\delta,a+1+\delta]$ converge pointwise to that of $(a,a+1]$ as $\delta\downarrow0$. Use the opposite shift at the opposite wall. The cell translations in both coordinates give legal closed tests for all sufficiently small $\delta$. Apply bounded convergence separately to each cell. Summing the four grids counts points in the intersection four times, including atoms when the strips have zero width.
+\end{proof}
+
+The expected mass of $V\cap H$ is $O(1)$ because at most one index on each axis can cover a given point, and $\max_i\lambda_i=O(1/L)$. On the first axis set
+\[
+ \nu_\phi(J)=\frac1L\int_B \phi(x/L)\ind_{\{x\bmod 1\in J\}}\dd\mu(x,y),
+ \qquad J\subset\T=\R/\Z .
+\]
+The expected strip mass is $\nu_\phi([-\alpha,0])+O(1)$. Indeed the contributing index satisfies $|i-x|\le1$, so replacing its probability by $\phi(x/L)/L$ costs $O(L^{-2})$ per unit of mass. Integrating \eqref{eq:crude} over the superlevel sets of $\phi$ gives $\nu_\phi(\T)\le B'+O(1)$.
+
+For a finite measure $\nu$ on $\T$ put
+\[
+ F_\nu(t)=-\int_{\T}\{t-x\}\dd\nu(x),\qquad
+ \Delta(\nu)=\sup_{v,u}\big(F_\nu(v)-F_\nu(u)\big),
+\]
+where braces mean fractional part. For $u<v$ the difference is $\nu((u,v])-(v-u)\nu(\T)$ using the periodic lift. Taking a left limit at $u$ bounds the excess on a closed arc, even a singleton. We obtain
+\begin{equation}\label{eq:cut}
+ XY-\mu(B)\le O(1)+\Delta(\nu_{\phi,x})+\Delta(\nu_{\phi,y}).
+\end{equation}
+Here $\nu_{\phi,x},\nu_{\phi,y}$ denote the two choices of axis. The linear terms $\alpha_X Y+\alpha_Y X$ cancel. For integer sides both strips are lines, so \eqref{eq:cut} still needs control of the atoms of the two phase measures.
+
+\newpage
+\section{A circle estimate with one averaging width per step}
+
+For a periodic locally integrable function $F$ put
+\[
+                     F_b(t)=\frac1b\int_t^{t+b} F(v)\dd v .
+\]
+For a positive measure of mass $m$ its primitive satisfies
+\begin{equation}\label{eq:drop}
+               F(v)\ge F(t)-m(v-t)\qquad (v\ge t).
+\end{equation}
+This allows an upward jump of any size. Our tile tests will imply the following condition with a small error $E\ge0$. For every $0<s\le1/2$ there exists $0<b\le s^2$ such that
+\begin{equation}\label{eq:step}
+                F_b(t+s)-F_b(t)\le E/s \qquad(t\in\R).
+\end{equation}
+
+\begin{lemma}\label{lem:circle}
+For a one-periodic $F$ satisfying \eqref{eq:drop} and \eqref{eq:step},
+\[
+ \sup_{X_0,Y_0}\big(F(Y_0)-F(X_0)\big)\le 16mu^2+11E/u
+                   \qquad (0<u\le1/4).
+\]
+\end{lemma}
+\begin{proof}
+Write $h=4u^2$. For $u\le s\le2u$ we have $b\le h$. Apply \eqref{eq:drop} on both averaging intervals to obtain
+\[
+ F(X_0-h+s)\le F_b(X_0-h+s)+mh
+       \le F_b(X_0-h)+mh+E/u\le F(X_0)+2mh+E/u.
+\]
+Since this holds for every $X_0$, reversing the roles of start and endpoint yields
+$F(Y_0+h-s)\ge F(Y_0)-2mh-E/u$. We now have an upper bound on an interval of length $u$ and a lower bound on another of the same length.
+
+Let $a\in[1,2)$ be congruent modulo one to the difference of their left endpoints, second minus first. Set $q=\lceil2/\sqrt u\rceil$ and $t=a/q$. Then $t\le\sqrt u\le1/2$. For this single step length the averaging width is at most $u$. Starting at the first left endpoint, apply \eqref{eq:step} successively $q$ times with that same width. The final averaging interval fits inside the second interval modulo one. The increase is at most $qE/t=q^2E/a\le9E/u$. The two original endpoint errors give the claimed bound.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[ink!55,->] (0,0)--(13,0);
+ \draw[flowgreen,line width=3pt] (.45,0)--(2.7,0);
+ \draw[gaporange,line width=3pt] (10.2,0)--(12.45,0);
+ \foreach \k in {0,...,5}{
+   \pgfmathsetmacro{\xx}{.45+1.95*\k}
+   \filldraw[fill=softblue,draw=ink] (\xx,.08) rectangle ++(.95,.22);
+ }
+ \foreach \k in {0,...,4}{
+   \pgfmathsetmacro{\xx}{.45+1.95*\k}
+   \draw[ink,->] (\xx,.45) to[bend left=21] ++(1.95,0);
+ }
+ \node[flowgreen] at (1.575,-.43) {upper bound};
+ \node[gaporange] at (11.325,-.43) {lower bound};
+ \node[ink] at (6.35,1) {repeat the step of length $t$};
+\end{tikzpicture}
+\captionof{figure}{The short steps first supply two intervals. The longer step translates one fixed averaging window, so the width does not grow with the number of repetitions.}
+\end{center}
+
+Both the short steps and the connecting step can be chosen after the two points are given. Restricting the steps to a finite list requires a separate argument.
+
+\newpage
+\section{A band of tilted tests}
+
+Keep the coordinate lengths $L,B'$ from Section~3. Work in a band at scale $r\ge512$ with a fixed weight $w(y/r)$ supported at least $r$ from the two transverse walls. More precisely take a nonnegative $C^2$ piecewise polynomial $w$ supported on $[1,K]$, where $Kr\le B'-r$ and $K\le1024$. Reflection about the middle of the board is also allowed. Set $W(y)=w(y/r)$. Use a fixed nonnegative $C^2$ piecewise polynomial $\varphi$ supported in $(1/4,3/4)$ in place of $\phi$. All piecewise polynomials here have a fixed finite number of pieces. Constants may depend on these functions.
+
+Put $D=1+M$ and define
+\[
+ \nu(J)=\frac1L\int_B\varphi(x/L)W(y)\ind_{\{x\bmod 1\in J\}}\dd\mu,
+ \qquad m=\nu(\T),\qquad P=\left(\int\varphi\right)\int W .
+\]
+Use $\nu'$ for the signed measure given by $\varphi'$ instead of $\varphi$. The enlarged strip $r-1\le y\le Kr+1$ has mass $O(Lr)$ by \eqref{eq:crude}. In particular $m=O(r)$ and $\|\nu'\|_{\rm TV}=O(r)$. Also
+\begin{equation}\label{eq:band}
+                            m-P\lesssim D/r.
+\end{equation}
+Indeed, layer the two weights separately by their superlevel sets. Each pair of levels gives a bounded number of rectangles a distance at least $\min(L/4,r)\ge r/4$ from the walls. Apply Lemma~\ref{lem:excess} and divide by $L$. The same deduction holds if the right side of \eqref{eq:excess} is given with any parameter $D-1\ge0$ in place of $M$.
+
+For general $C^2$ weights, \eqref{eq:band} follows by the same layering argument. For a nonnegative compactly supported $C^1$ function $f$, the integral over positive levels of the number of superlevel components is $\frac12\int |f'|$. Indeed almost every level is regular, and each component then has two endpoints. Count these endpoints by change of variables on the disjoint open intervals where $f'$ has constant strict sign. Thus the integrated number of rectangles stays bounded.
+
+\subsection*{Periodizing a chord}
+
+For $0<s\le1/2$ write $c=\sqrt{1-s^2}$ and $b=1-c=s^2/(1+c)$. Let $\U_z$ be uniform probability on $[-z/2,z/2]$ and let $I_z$ denote the centered arc of length $z$ on $\T$. For a tile centered at the origin and with absolute sine $s$, the vertical chord at offset $u$ has length
+\[
+ h_s(u)=\frac{\max(0,\min(s,(c+s)/2-|u|))}{cs}.
+\]
+This is the density of $\U_c*\U_s$, by projecting the two independent coordinates of a uniformly sampled point of the tile. The interval intersection formula gives the stated length also at breakpoints. Define
+\[
+ H_s(u)=\sum_{j\in\Z}h_s(u-j),\qquad G_s(u)=\sum_{j\in\Z}(u-j)h_s(u-j).
+\]
+The periodized density of $\U_c$ has a gap of length $b$ centered at $1/2$. Interchanging two interval factors in its convolution gives
+\begin{equation}\label{eq:period}
+ H_s(u)=\frac1c-\frac{b}{cs}(\ind_{I_s}*\U_b)(u-1/2).
+\end{equation}
+The convolution has positive width, so endpoint conventions give the same continuous identity. The odd periodic function $G_s$ has mean zero and bounded variation uniformly in $s$. In fact $h_s$ is unimodal with maximum $1/c$, supported in $[-1,1]$. The variation of $u h_s(u)$ there is at most $2/c+1$ and periodization cannot increase that bound over a period.
+
+\newpage
+\section{The signed first moment}
+
+\begin{lemma}\label{lem:phase}
+For the weighted measure of Section~5 the primitive $F_\nu$ satisfies \eqref{eq:step} with $b=1-\sqrt{1-s^2}$ and
+\[
+                 E=C_{\varphi,w}\left(D/r+\Delta(\nu')/L\right).
+\]
+\end{lemma}
+\begin{proof}
+Choose $a\in\R$. For every $t\in a+\Z$, integrate the two tests with sines $\pm s$ and centers $(t,z)$ against $\varphi(t/L)W(z)\dd z/L$, averaging the two signs. The supports ensure legality. Their total weight is $P+O(r/L^2)$, since midpoint integration on the unit cells centered at $t$ costs $O(L^{-2})$ per cell before the factor $1/L$. Every test receives mass at least one.
+
+Write $J_s$ for the mean of the two centered indicators. At a point $(x,y)$ put $u=x-t$. The load there, multiplied by $L$, is
+\[
+       \sum_{t\in a+\Z}\varphi((x-u)/L)\int W(y-v)J_s(u,v)\dd v.
+\]
+Reflection makes the first vertical moment zero. Since $\int J_s(u,v)\dd v=h_s(u)$ and $|v|\le1$ on its support, the inner integral equals $W(y)h_s(u)+O(r^{-2}h_s(u))$. Expanding the other weight and using $H_s\le1/c$, the expression becomes
+\[
+ W(y)\left[\varphi(x/L)H_s(x-a)-L^{-1}\varphi'(x/L)G_s(x-a)\right]
+       +O(r^{-2}+L^{-2}).
+\]
+The error is confined to the enlarged band. Integrating against $\mu$ and dividing by $L$ costs $O(1/r+r/L^2)=O(1/r)$. For each $s>0$ the function $G_s$ is Lipschitz. Periodic integration by parts and its zero mean give
+\[
+ \left|\int_{\T}G_s(x-a)\dd\nu'(x)\right|
+ \le \mathrm{Var}(G_s)\Delta(\nu').
+\]
+Indeed the distributional derivative of $F_{\nu'}$ equals $\nu'-\nu'(\T)\dd x$, and we can subtract any constant from the primitive. By Tonelli's theorem the integrated load bounds the total weight from below. Thus
+\[
+            \int_{\T}H_s(x-a)\dd\nu(x)
+            \ge P-O(1/r+\Delta(\nu')/L).
+\]
+Now set $t=a+1/2-(s+b)/2$. In \eqref{eq:period} the integral of the smoothed indicator is the mean mass of the arcs $(t+z,t+z+s]$ for $0\le z\le b$. For $F=F_\nu$ this equals $sm+F_b(t+s)-F_b(t)$. Consequently the last left side is
+\[
+                      m-\frac b{cs}\big(F_b(t+s)-F_b(t)\big).
+\]
+By \eqref{eq:band} the integrated load is at least $m-E/2$ for a sufficiently large choice of $C_{\varphi,w}$. Use $cs/b=c(1+c)/s\le2/s$. As $a$ varies this proves the lemma for every $t$.
+\end{proof}
+
+Bounding the first moment by total variation alone would leave an error of order $r/L$ on a large band. Its sign allows a second application of the same estimates.
+
+\newpage
+\section{From the bands back to the board}
+
+Set $p=r^{1/9}\ge2$. Split the derivative of the original cutoff as
+$\phi'=(\phi'+A_0\psi)-A_0\psi$, where $\psi$ is a nonnegative $C^2$ piecewise polynomial supported in $(1/4,3/4)$ and positive on the support of $\phi'$. Take $A_0$ large enough to make both terms nonnegative. Let $\nu_1,\nu_2$ be the measures using these two weights. Then $\nu'=\nu_1-\nu_2$ for the original cutoff.
+
+\begin{proposition}\label{prop:decay}
+With a constant $A\ge1$ independent of $N,M,r$, each original band satisfies
+\[
+                  \Delta(\nu)\le621 A^2D/p .
+\]
+\end{proposition}
+\begin{proof}
+Choose $A$ to bound the masses of all three measures by $Ap^9$. For each derivative weight the first moment in Lemma~\ref{lem:phase} is bounded using total variation $O(r)$ of its own derivative measure. Since $r\le2L$ and $D\ge1$, we can enlarge $A$ so that $E\le AD$. Lemma~\ref{lem:circle} with $u=p^{-3}$ gives $\Delta(\nu_i)\le27ADp^3$.
+
+For the original cutoff, subadditivity gives $\Delta(\nu')\le\Delta(\nu_1)+\Delta(\nu_2)$. Enlarging the common constant at the outset, we can take
+\[
+        E=\frac{A(D+\Delta(\nu_1)+\Delta(\nu_2))}{p^9}
+                    \le55 A^2D p^{-6}.
+\]
+Use $u=p^{-5}$ in Lemma~\ref{lem:circle}. The terms are at most $16A/p$ and $605A^2D/p$.
+\end{proof}
+
+\subsection*{An exact partition and absorption}
+
+Fix $R\ge2$. On each axis use $r_j=(B'/8)512^{-j}$ down to the last $r_J\ge R^9$. If $B'<8R^9$, the crude estimate for total phase mass gives $O(R^9)$ on that axis. Let $\eta$ be a nondecreasing $C^2$ piecewise polynomial which is zero on $(-\infty,1]$ and one on $[2,\infty)$, for instance the normalized integral of $(t-1)_+^2(2-t)_+^2$. Use
+\[
+ w_*(t)=\eta(t)+\eta(8-t)-1,\qquad w_1(t)=\eta(t)-\eta(t/512).
+\]
+The first weight is supported on $[1,7]$ and the second on $[1,1024]$. At $j=0$ use $w_*(y/r_0)$, and at $j\ge1$ use $w_1(y/r_j)$ and $w_1((B'-y)/r_j)$. They are nonnegative and sum to $\eta(y/r_J)+\eta((B'-y)/r_J)-1$ by telescoping. The residual is between zero and one and lies within $2r_J$ of the ends. Its normalized mass is $O(R^9)$ by \eqref{eq:crude}, since $r_J<512R^9$.
+
+Read from the smallest scale upwards. The ninth roots are at least $R,2R,4R,\ldots$, with at most four bands at each index across both axes. By \eqref{eq:cut} and subadditivity, increasing $A$ to include the residual and small boards,
+\[
+          XY-\mu(B)\le A R^9+4968 A^2D/R .
+\]
+The constants were chosen before $R$. Put $R=9936 A^2$ and take the supremum to get $M\le A R^9+(1+M)/2$. Thus $M\le2A R^9+1$ independently of $N$, proving Theorem~\ref{thm:main}. The argument does not evaluate $A$.
+
+\newpage
+\section{Local excess and a wall construction}
+
+With $M$ now bounded, Lemma~\ref{lem:excess} gives a useful local form.
+
+\begin{corollary}\label{cor:weighted}
+Assume $\mu(B)\le XY$ as in Section~2. With the support conditions of Section~5 and any fixed nonnegative $C^2$ weights, let $Q_0(t,z)$ be the closed upright test at center $(t,z)$. Then
+\[
+ 0\le\frac1L\iint \varphi(t/L)W(z)\big(\mu(Q_0(t,z))-1\big)\dd t\dd z
+ \lesssim 1/r .
+\]
+\end{corollary}
+\begin{proof}
+By Tonelli's theorem the weighted test mass equals the integral against $\mu/L$ of the weight averaged over a unit square. Symmetry cancels both first derivatives. The pointwise error $O(r^{-2}+L^{-2})$ is confined to the enlarged band of mass $O(Lr)$. Thus the expression equals $m-P+O(1/r)$. Use \eqref{eq:band} for the upper bound and legality for the lower one.
+\end{proof}
+
+The following independent construction explains how tilted rows recover nearly all the mass of a half-plane. It gives an explicit estimate without the rectangle supremum. Use Lebesgue measure along the wall for the tangential center coordinate. A profile is a measure on the remaining center height and orientation. Its load at a point is the integral of the indicators of tiles containing that point, including the tangential integration.
+
+\begin{theorem}\label{thm:wall}
+For $H\ge22$ there is a profile of tiles strictly above the wall with load at most one everywhere. Above center height $H$ it is Lebesgue measure on upright centers. The mass at heights $(0,H]$ per unit wall length is at least $H-44/H$. Besides the upright orientation only dyadic absolute sines at most $1/2$ are needed.
+\end{theorem}
+
+\begin{proof}
+Let $U_{a,w}$ denote the distribution function of the uniform law on $[a,a+w]$. For $s>0$ a row of weight $c=\sqrt{1-s^2}$ at height $a+(c+s)/2$ has load
+\[
+                       U_{a,s}(y)-U_{a+c,s}(y)
+\]
+at height $y$, by the chord formula. Either sign has the same load. If $w/s$ is integral, split $[a,a+w]$ into intervals of length $s$ and use one such row for each left endpoint with equal proportions. This advances the entire distribution by $c$. An upright row with bottom uniform on $[a,a+w]$ advances it by one. The continuous average makes boundary contacts harmless. In either case the row mass is the advance.
+
+Start at $a=\eps/10$ with width $\eps=2^{-m}$, where $m$ is the largest integer with $22\cdot2^m\le H$. We double the width at each stage until it reaches one. At width $w=2^{-i}$ split the incoming law equally between two paths of $N_i$ steps each. One advances upright, the other uses sines $w,w/2,\ldots,\eps$. To shorten the second by nearly $w$, begin with remainder $w$ and at each sine $s$ take the integer part of the remainder divided by
+\[
+           b(s)=1-\sqrt{1-s^2},\qquad s^2/2\le b(s)\le s^2 .
+\]
+Subtract these shortenings and continue. The final shortening $T_i$ satisfies $0\le w-T_i\le\eps^2$.
+
+\newpage
+The outputs start at $a+N_i$ and $a+N_i-T_i$. Delay the first by $w-T_i$. The two adjoining intervals give a uniform law of width $2w$ starting at $a+N_i-T_i$. A delay decreases the distribution function, so the load of the stage plus the outgoing distribution function is at most the incoming distribution function, pointwise.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\small]
+  \node[anchor=east,ink] at (3.6,3) {shortened path};
+  \node[anchor=east,ink] at (3.6,1.8) {upright path};
+  \node[anchor=east,ink] at (3.6,.4) {next stage};
+  \fill[flowgreen!25] (4,2.75) rectangle (7.5,3.25);
+  \draw[flowgreen,thick] (4,2.75) rectangle (7.5,3.25);
+  \draw[ink!50,dashed] (6.75,1.55) rectangle (10.25,2.05);
+  \fill[gaporange!18] (7.5,1.55) rectangle (11,2.05);
+  \draw[gaporange,thick] (7.5,1.55) rectangle (11,2.05);
+  \draw[->,ink] (6.75,2.23)--(7.5,2.23);
+  \node[anchor=east,ink] at (6.64,2.26) {$w-T_i$};
+  \fill[flowgreen!25] (4,.15) rectangle (7.5,.65);
+  \fill[gaporange!18] (7.5,.15) rectangle (11,.65);
+  \draw[ink,thick] (4,.15) rectangle (11,.65);
+  \draw[ink!60,dotted] (4,.65)--(4,2.75) (7.5,.65)--(7.5,2.75) (11,.65)--(11,1.55);
+  \node[ink] at (5.75,3) {$w$};
+  \node[ink] at (9.25,1.8) {$w$};
+  \draw[ink,<->] (4,-.12)--node[below]{$2w$}(11,-.12);
+\end{tikzpicture}
+\captionof{figure}{A delay joins the two output distributions. The delay is exaggerated to show the overlap before the shift.}
+\end{center}
+
+Once the width is one, continue with upright steps forever. These put Lebesgue measure on center heights starting at
+\[
+ z=\eps/10+\sum_{i=1}^m(N_i-T_i)+1/2 .
+\]
+The tail load equals the final distribution function, so telescoping proves the load bound. All heights stay strictly positive. Within a stage each center lies at most $w$ above its path's final starting height, and the upright centers lie at most $w-1/2$ above theirs. Since $T_i\le w\le1/2$, all finite centers precede $z$ up to null endpoints.
+
+The first quotient at stage $i$ is at most $2/w$. Each subsequent one is at most eight because the previous remainder is bounded by $(2s)^2$. Thus
+\[
+ \sum_i N_i\le4\cdot2^m+8m^2\le20\cdot2^m,
+\]
+using $m^2\le2\cdot2^m$. In particular $z\le H$. Each stage contributes mass $N_i-T_i/2$, leaving loss
+\[
+ z-\sum_i(N_i-T_i/2)
+   =\eps/10+\eps/2+\tfrac12\sum_i(2^{-i}-T_i)
+   \le\eps<44/H ,
+\]
+since $2m\le2^m$. This includes $m=0$ with no finite rows.
+\end{proof}
+
+\section*{Scope and verification}
+
+Theorem~\ref{thm:main} concerns the ordinary measure method illustrated by the
+\href{https://github.com/jlevy/squares/issues/1424}{line and area certificates}
+and \href{https://github.com/asa20261224/squares-k2-minus-9/blob/main/PROOF.md}{asa.jp's nine-deletion proof}.
+Sections~\ref{sec:list}--\ref{sec:finish} treat the finite orientation problem.
+Lean proves the \lean{Rectangles}{rectangle bound}, \lean{Cuts}{cut inequality},
+\lean{Circle}{circle lemma}, \lean{Period}{phase identity}, \lean{Bands}{two estimates for the bands} and
+\lean{Bounded}{absorption given the weighted estimates}. The construction of the weighted measures, the integrated tilted tests and the averaging of the cuts are analytic arguments in this paper. The \lean{Wall}{wall calculation} separately verifies the row identity, schedule, load and loss in the one-dimensional model.
+
+For the common list, Lean verifies the \lean{Obstruction}{obstruction}, \lean{Sparse/Angles}{nested lists}, \lean{Sparse/Discrepancy}{discrete circle lemma} and \lean{Sparse}{two-sided order} given the finite-set version of the same weighted estimates. The \href{\repo/docs/covering-measures.md}{companion page} links to the checks and details of this hypothesis.
+
+\newpage
+\section{How many angles must a common list contain?}\label{sec:list}
+
+Fix an integer $N\ge2$ and a real target $C\ge0$. Include the upright orientation for free. Let $m_C(N)$ be the fewest distinct nonzero orientations in a \emph{single} list $\Theta$ for which
+\[
+                    S_\Theta(k)\le C\qquad(1\le k\le N,\ k\in\mathbb N).
+\]
+Use $+\infty$ if this is impossible. Write $m_C^{\rm real}(N)$ for the corresponding minimum when every real side $0<L\le N$ is required.
+
+\begin{theorem}\label{thm:list}
+There is an absolute $C_0\ge1$ such that, for each fixed $C\ge C_0$,
+\[
+               m_C(N)=\Theta_C(\log\log N),
+          \qquad m_C^{\rm real}(N)=\Theta_C(\log\log N).
+\]
+More precisely, with $d=\lceil C\rceil$,
+\begin{align*}
+ \frac{\log\log N-\log\log(33d^2)}{\log 2}
+     &< m_C(N)\le m_C^{\rm real}(N)\\
+     &\le 38\big(1+\log_{17/16}(\log_2 N)\big).
+\end{align*}
+The upper bound uses nested lists of tilts within thirty degrees of upright. The same lists bound the saving by $C_0$ on every rectangle of aspect ratio at most two with both sides at most $N$.
+\end{theorem}
+
+The list may depend on $N$. Choosing a separate list for each side is a different problem. By fractional duality these lists also give finite fractional packings of weight greater than $XY-C_0-\eps$ for every $\eps>0$ on the stated rectangles.
+
+\subsection*{The common list}
+
+Set $n_0=1$, $n_{j+1}=\lfloor17n_j/16\rfloor+1$. Keep just the levels with $16\le 2^{n_j}\le N$. At each retained level set $V=2^{n_j}$, $u=1/V$ and $B=\lceil V^{1/16}\rceil$. Here $B$ is the radix for a digit expansion. Use both signs for the tilts with sine magnitudes
+\begin{equation}\label{eq:list}
+ u,\qquad u+\frac{u}{B^\ell}\quad(1\le\ell\le16),
+ \qquad t=\frac{\sqrt u}{4},\qquad t+\frac u4 .
+\end{equation}
+Every magnitude is in $(0,1/2]$. There are at most nineteen per level. Since $n_j\ge(17/16)^j$, a retained level has $j\le\log_{17/16}(\log_2 N)$. This proves the stated count before coincidences are removed. Increasing $N$ preserves every previous entry.
+
+At $N=16$ we have $u=1/16$ and $B=2$. Here $t=u$ and $t+u/4=u+u/B^2$, so the list uses 34 nonzero orientations. The construction need not minimize the count at a particular horizon.
+
+\subsection*{When upright tests suffice}
+
+For $n<L\le n+1$ with $n$ a nonnegative integer, $\tau_{\{0\}}(L)=n^2$. Put a unit atom at each of the $n^2$ interior lattice points. Every closed upright test contains at least one of them. Conversely, $n^2$ pairwise disjoint closed upright tiles fit with small gaps since $n<L$. Thus on this interval the best saving is $L^2-n^2$. Its maximum through integer side $N$ is $2N-1$, attained at $N$. Consequently
+\[
+     m_C(N)=0\quad\Longleftrightarrow\quad
+     m_C^{\rm real}(N)=0\quad\Longleftrightarrow\quad C\ge2N-1 .
+\]
+
+\newpage
+\section{Why fewer angles fail}\label{sec:obstruction}
+
+Fix any $n$ nonzero orientations. For integers $m,k\ge1$, give density $1/m$ to each vertical line $x=j/m$ strictly inside the open square of side $k$. The mass is $k^2-k/m$. Each closed upright test contains at least $m$ full unit chords on these lines, including any coincident edges.
+
+For a tilted test use $s=|\sin\theta|$ and $c=\cos\theta$, so $0<s\le c$. Write $\|v\|$ for distance to the nearest integer. Its mass $M_Q$ satisfies
+\begin{equation}\label{eq:line}
+       |M_Q-1|\le\frac{\|mc\|}{m^2cs}\le\frac{s}{m}.
+\end{equation}
+Indeed put $a=mc$, $b=ms$ and $z=m(x+(c+s)/2)$ for the horizontal center $x$. By the chord formula the mass equals the sum over $1\le j<km$ of
+\[
+ \frac{(z-j)_+-(z-a-j)_+-(z-b-j)_++(z-a-b-j)_+}{ab}.
+\]
+For $0\le v\le km$ the sum of $(v-j)_+$ is $v(v-1)/2+R(v)$ with $R(v)=\{v\}(1-\{v\})/2$. All four arguments lie in this range. The quadratic terms give $ab$ in the numerator. Pairing the remainders at distance $a$ gives at most $\|a\|$ in absolute value by periodicity and the $1/2$-Lipschitz bound. Now use $\|mc\|\le m(1-c)$ and $c(1+c)\ge1$.
+
+\subsection*{Choosing the spacing}
+
+Fix a positive integer $d$. Take $k=2dm$. If for each tilt
+\[
+                  \|mc\|\le s/(8d)\qquad\text{or}\qquad s\le1/(4dm),
+\]
+then \eqref{eq:line} and $c\ge1/2$ give $M_Q\ge1-\eta$ with $\eta=1/(4dm^2)$. Dividing all densities by $1-\eta$ yields saving
+\[
+                        k^2-\frac{k^2-k/m}{1-\eta}=\frac{d}{1-\eta}>d.
+\]
+
+Order the sines decreasingly. Put $Q_0=1$ and $Q_j=\prod_{i=1}^j\lceil8d/s_i\rceil$. Stop when $j=n$ or $s_{j+1}\le1/(4dQ_j)$. Partition coordinate $i$ of $[0,1)^j$ into $\lceil8d/s_i\rceil$ equal intervals. Two fractional-part vectors of $h(c_1,\ldots,c_j)$ for $0\le h\le Q_j$ share a box. Their index difference $1\le m\le Q_j$ handles the first $j$ tilts. The others satisfy the second test. For $j=0$ simply use $m=1$.
+
+Before stopping, $s_{j+1}>1/(4dQ_j)$ gives
+\[
+ Q_{j+1}=Q_j\lceil8d/s_{j+1}\rceil\le Q_j(32d^2Q_j+1)\le33d^2Q_j^2.
+\]
+Induction gives $Q_j\le(33d^2)^{2^j-1}$. Hence $k\le2d(33d^2)^{2^n-1}\le(33d^2)^{2^n}$. For a list working through $N$ and $d=\lceil C\rceil\ge1$ we must have $N<k$. Taking two logarithms proves the lower bound in Theorem~\ref{thm:list}.
+\newpage
+\section{Filling an interval in sixteen digits}\label{sec:mesh}
+
+The proof of Lemma~\ref{lem:circle} chose step lengths after the two points were given. We now replace that freedom by the finite choices in \eqref{eq:list}.
+
+\begin{lemma}\label{lem:sparse}
+Let $\nu$ be a finite positive circle measure of mass $m$ and $F=F_\nu$. Suppose $0<u\le1/16$, $B\ge1$ is an integer, $B^{16}\ge1/u$, and \eqref{eq:step} holds with the same $E\ge0$ at every magnitude in \eqref{eq:list}. Then
+\[
+                  \Delta(\nu)\le 514mu^2+64BE/u.
+\]
+\end{lemma}
+
+\subsection*{Equal steps share one averaging window}
+
+We first use only the short lengths $u\le s\le2u$. For any nonnegative integer $q$ we have
+\begin{equation}\label{eq:repeat}
+          F(X+qs-4u^2)\le F(X)+8mu^2+qE/u.
+\end{equation}
+Indeed set $x=X-4u^2$ and use the same averaging width $b\le s^2\le4u^2$ throughout. The mean over $[x,x+b]$ is at most $F(X)+4mu^2$ by \eqref{eq:drop}. Repeating \eqref{eq:step} gives $F_b(x+qs)\le F_b(x)+qE/u$. The value at the left endpoint of the last window is at most its mean plus $4mu^2$. This proves \eqref{eq:repeat} even for $q=0$.
+
+\subsection*{One digit at a time}
+
+Given $0\le d\le u$, set $d_0=d$. At digit $\ell=1,\ldots,16$ put
+\[
+ v_\ell=u/B^\ell,\qquad q_\ell=\lfloor d_{\ell-1}/v_\ell\rfloor,
+ \qquad d_\ell=d_{\ell-1}-q_\ell v_\ell .
+\]
+We have $0\le q_\ell\le B$ and $0\le d_\ell<v_\ell$. Allowing the value $B$ includes the endpoint $d=u$. Use two blocks, $q_\ell$ steps of length $u$ and $B-q_\ell$ steps of length $u+v_\ell$. Together they translate by
+\[
+                 B(u+v_\ell)-8u^2-q_\ell v_\ell
+\]
+at cost at most $16mu^2+BE/u$ by \eqref{eq:repeat}. Write $T=\sum_{\ell=1}^{16}(B(u+v_\ell)-8u^2)$. After all digits the translation is $T-d+d_{16}$. Since $d_{16}\le u^2$, the one-sided inequality \eqref{eq:drop} permits moving back to $T-d$ at cost at most $mu^2$. Thus
+\begin{equation}\label{eq:move}
+     F(X+T-d)\le F(X)+K,\qquad K=257mu^2+16BE/u .
+\end{equation}
+The same $T$ works throughout the interval. The bound on the error from smoothing counts the blocks, independently of the radix.
+
+For example take $B=2$ and $d=5u/8$. The first three digits are $1,0,1$. Replacing one long step with a short step in the first and third pairs subtracts $u/2+u/8$ from the reference translation $T$. All later digits are zero.
+
+\newpage
+\section{Connecting the two intervals}\label{sec:bridge}
+
+Fix any $X,Y$. As $d$ varies, \eqref{eq:move} gives $F\le F(X)+K$ on $[X+T-u,X+T]$. Applying the same inequality with starting point $Y-T+d$ gives $F\ge F(Y)-K$ on $[Y-T,Y-T+u]$. Write the two intervals as $[x,x+u]$ and $[y,y+u]$ and the bounds as $A_1$ and $A_2$.
+
+Let $a=1+\{y-x\}$, so $1\le a<2$. Put $t=\sqrt u/4$, $e=u/4$ and
+\[
+                 q=\lfloor a/t\rfloor,\qquad k=\lfloor(a-qt)/e\rfloor .
+\]
+Since $e=4t^2$, we have $kt<1/4$ while $qt>a-t\ge1-t$. Thus $k\le q$. Take $q-k$ steps of length $t$, followed by $k$ steps of length $t+e$. Their total displacement $qt+ke$ is between $a-e$ and $a$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[ink!50,->] (0,0)--(13,0);
+  \draw[flowgreen,line width=3pt] (.25,0)--(2.85,0);
+  \draw[gaporange,line width=3pt] (10.05,0)--(12.65,0);
+  \foreach \x in {.9,5.05,10.38}{
+    \filldraw[fill=softblue,draw=ink] (\x,.08) rectangle ++(.9,.23);
+  }
+  \draw[ink,->] (.9,.42) to[bend left=20] node[above] {$(q-k)t$} (5.05,.42);
+  \draw[ink,->] (5.05,.42) to[bend left=20] node[above] {$k(t+e)$} (10.38,.42);
+  \node[flowgreen] at (1.55,-.4) {$F\le A_1$};
+  \node[ink] at (5.5,-.4) {$Z$};
+  \node[gaporange] at (11.35,-.4) {$F\ge A_2$};
+\end{tikzpicture}
+\captionof{figure}{The two blocks use different averaging widths. At $Z$ the two orders of integration give the same mean. The diagram shows the landing after an integer translation.}
+\end{center}
+
+Let $b,c$ be the two averaging widths. Then $b+c\le t^2+(t+e)^2\le u/2$. A window of length $b+c$ starting at $x+e$ fits in the first interval. Its translate lands inside the second interval modulo one. At the intermediate point $Z=x+e+(q-k)t$, repetition of \eqref{eq:step} on the two blocks gives
+\begin{align*}
+     F_b(Z+z)&\le A_1+(q-k)E/t &&(0\le z\le c),\\
+     F_c(Z+w)&\ge A_2-kE/(t+e) &&(0\le w\le b).
+\end{align*}
+Average the first inequality in $z$ and the second in $w$. The left sides both give the mean of $F(Z+w+z)$ on $[0,b]\times[0,c]$ by Fubini. Consequently
+\[
+                   A_2-A_1\le qE/t\le 2E/t^2=32E/u .
+\]
+Putting back the endpoint costs gives $F(Y)-F(X)\le2K+32E/u$. This proves Lemma~\ref{lem:sparse} since $B\ge1$. \hfill$\square$
+\newpage
+\section{Two scales per band}\label{sec:finish}
+
+Fix $N$ and use only the orientations in \eqref{eq:list} with both signs, together with the upright orientation. Let $M$ be the supremum from Section~2 for this one list on all comparable rectangles through $N$ and set $D=1+M$. In particular Lemma~\ref{lem:excess} uses the same list on every piece of the complement. The two cuts use only upright tests. For each listed sine, Sections~5 and~6 use only its two signs. Interchanging axes preserves these tests.
+
+\subsection*{Choosing the levels}
+
+Take a band of depth $r=p^{94}$ with $p\ge2$ and $r\le N$. For $a=2,3$ use the first level with $V=2^{n_j}\ge p^{16a}$. Its predecessor satisfies $2^{n_{j-1}}<p^{16a}$, whence
+\[
+             p^{16a}\le V\le 2p^{17a}\le p^{94}\le N .
+\]
+Both choices are on the list. Since $2p^{17a}\le p^{16(a+1)}$, the radix satisfies $B\le2p^{a+1}$. In Lemma~\ref{lem:sparse} use $u=1/V$. For the two choices respectively,
+\[
+\begin{array}{c|cc}
+ a & u^2 & B/u\\ \hline
+ 2 & \le p^{-64} & \le 4p^{37}\\
+ 3 & \le p^{-96} & \le 4p^{55}
+\end{array}
+\]
+
+\subsection*{The derivative and the original weight}
+
+Use the same split of $\phi'$ as in Section~7, with nonnegative measures $\nu_1,\nu_2$. Choose a common constant $A\ge1$ to bound the three masses by $Ap^{94}$, the derivative weights' errors by $AD$, and the original error by $A(D+\Delta(\nu_1)+\Delta(\nu_2))/p^{94}$. These are precisely the estimates of Lemma~\ref{lem:phase} before applying a circle bound. They are uniform in the number and sizes of the listed tilts.
+
+Apply the first level to each derivative weight. Lemma~\ref{lem:sparse} gives
+\[
+ \Delta(\nu_i)\le 514Ap^{30}+256ADp^{37}\le770ADp^{37}.
+\]
+The original error is therefore at most $1541A^2D/p^{57}$. The second level gives
+\[
+       \Delta(\nu)\le \frac{514A}{p^2}+\frac{394496 A^2 D}{p^2}
+                         \le\frac{395010 A^2 D}{p^2}.
+\]
+
+Use the partition of Section~7 with cutoff $R^{94}$ for $R\ge2$. As before, the residual strips cost $O(R^{94})$ including the case when there is no band. Every retained depth is at most the longer board side and hence at most $N$.
+
+Reading from the smallest depth upwards, group eleven successive depths, since $512^{11}=2^{99}\ge2^{94}$. Group $i$ starting at zero contains at most 44 terms with $p\ge R2^i$. Increase $A$ once to cover the strips and small boards. Using $p^{-2}\le p^{-1}$ and summing \eqref{eq:cut} with $\sum_{i\ge0}2^{-i}=2$ gives
+\[
+                     M\le AR^{94}+34760880 A^2(1+M)/R .
+\]
+Take $R=69521760 A^2$. Thus $M\le C_0=2AR^{94}+1$, independent of $N$. This completes the proof of Theorem~\ref{thm:list}. \hfill$\square$
+
+\smallskip
+\noindent\textit{Analytic input to Lean.} The \lean{Sparse/Bounded}{weighted estimates} use just the partition, the cut bound and the integrated chord bounds before choosing levels. These hold for any finite set of sine magnitudes in $(0,1/2]$ tested with both signs and upright, and for any $D\ge1$ satisfying \eqref{eq:excess} with $D-1$ in place of $M$. Unused slots in a nonempty group may repeat a scale with zero measures.
+
+\newpage
+\section{Where a cover must put its mass}\label{sec:lines}
+
+Fix an integer $k$ and test the common list through $N\ge k$. The following result also applies to covers testing all orientations. For $R>0$ let $A_R\subset B_k=(0,k)^2$ consist of the following parts of the integer grid.
+\begin{itemize}
+\item On vertical lines $x=i$ with $k/4\le i\le3k/4$, take the points within $2R$ of the bottom or top.
+\item On horizontal lines $y=j$ with $k/4\le j\le3k/4$, take the points within $2R$ of the left or right wall.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=.31cm,y=.31cm,font=\small]
+  \draw[ink!16,step=1] (0,0) grid (12,12);
+  \draw[ink] (0,0) rectangle (12,12);
+  \foreach \i in {3,...,9} {
+    \draw[flowgreen,line width=1.3pt] (\i,0)--(\i,2) (\i,10)--(\i,12);
+    \draw[gaporange,line width=1.3pt] (0,\i)--(2,\i) (10,\i)--(12,\i);
+  }
+  \draw[ink,<->] (13,0)--node[right]{$2R$}(13,2);
+  \draw[flowgreen,line width=1.3pt] (17,8)--(19,8);
+  \node[anchor=west] at (20,8) {Vertical line ends};
+  \draw[gaporange,line width=1.3pt] (17,5)--(19,5);
+  \node[anchor=west] at (20,5) {Horizontal line ends};
+\end{tikzpicture}
+\captionof{figure}{The set $A_R$ on a schematic grid. Only the colored line segments contribute. The corners and the central intersections are excluded.}
+\end{center}
+
+\begin{theorem}\label{thm:local}
+For all sufficiently large $R$, if $k\ge8R$ and $\mu(B_k)\le k^2$, then
+\[
+                k^2-\mu(B_k)\lesssim R^{-1/47}+\mu(A_R)/k .
+\]
+Consequently for every fixed $d>0$ there are $R_d,c_d>0$ such that a saving of at least $d$ forces $\mu(A_{R_d})\ge c_d k$ whenever $k\ge8R_d$.
+\end{theorem}
+
+\begin{proof}
+Put $R=512P^{94}$ with $P\ge2$ and stop the partition of Section~7 at the last depth $r_J\ge P^{94}$. Then $r_J<R$. On an integer board the overlap strips in Lemma~\ref{lem:cut} are lines. For the vertical one the exact expectation is
+\[
+          \mathbb E\mu(V)=\frac{k}{\sum_i\phi(i/k)}\,\nu_{\phi,x}(\{0\}).
+\]
+The prefactor is at most two for large $k$. In the normalized measure the residual atom costs at most $\|\phi\|_\infty\mu(A_R)/k$ by the support of the weights. Every other atom at phase zero is bounded by the discrepancy of its band. Section~\ref{sec:finish} bounds these by $O(p^{-2})$ with $p=r^{1/94}$, since $M\le C_0$ is now known. The geometric sum is $O(P^{-2})=O(R^{-1/47})$. The horizontal estimate is identical.
+
+Use $\mu(V\cap H)\le\mu(V)$ in Lemma~\ref{lem:cut}. This avoids any constant error in the estimate of a fixed saving. For the last assertion choose $R_d$ so the first term, including its constant, is at most $d/2$.
+\end{proof}
+
+For example, grid-line mass confined to four corner patches of bounded diameter cannot sustain a fixed positive saving as $k$ grows. The same applies if all mass on the central lines recedes arbitrarily far from the transverse walls.
+
+\smallskip
+\noindent\textit{Analytic input to Lean.} The \lean{Sparse/Localization}{line estimates} use the two averages to choose one line of each kind at or below its mean. Their residual terms are absorbed by enlarging $A$ in the estimates of Section~\ref{sec:finish}.
+
+\newpage
+\section{Restricting the angle}\label{sec:restricted}
+
+Let $q=1/\eps\ge2$. Write $S_\eps(L)$ for the best saving when every inclination with $|\sin\theta|\le\eps$ is tested, including zero. Set $\alpha=\lceil L\rceil-L$ and $\beta=L-\lfloor L\rfloor$. Both are zero at an integer.
+
+\begin{theorem}\label{thm:offset}
+Uniformly for $L>0$ and $q\ge2$,
+\begin{equation}\label{eq:offset}
+                S_{1/q}(L)\lesssim q+\min\{\alpha q^2,\beta L\}.
+\end{equation}
+On comparable rectangles the saving is $O(q^2)$. For $q\ge16$ and each $0\le\alpha\le1/2$,
+\begin{equation}\label{eq:sharp}
+              \sup_{k\in\mathbb N,\ k\ge1} S_{1/q}(k-\alpha)
+                     \asymp q+\alpha q^2 .
+\end{equation}
+\end{theorem}
+
+In particular the worst integer saving has order $q$ and the worst real saving has order $q^2$. The transition occurs at offsets of order $1/q$. When $L\ge q^2$, \eqref{eq:offset} implies $S_{1/q}(L)\lesssim q+L\,\mathrm{dist}(L,\Z)$. Short boards require care, as the following construction shows.
+
+\subsection*{A periodic strip cover}
+
+Suppose $L=k-\alpha$ with $q^{-2}<\alpha<1$. Put density $1/(\alpha-q^{-2})$ on the parts of the vertical strips $j-\alpha\le x\le j$, $j\in\Z$, lying in the open board. Only $k-1$ strips contribute.
+
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=1.08cm,font=\small]
+  \foreach \j in {1,...,6} \fill[flowgreen!22] (\j-.32,0) rectangle (\j,2.25);
+  \draw[ink] (0,0) rectangle (6.68,2.25);
+  \begin{scope}[shift={(3.46,1.13)},rotate=15,x=1.32cm,y=1.32cm]
+   \draw[gaporange,thick] (-.5,-.5) rectangle (.5,.5);
+   \foreach \v in {-.3,0,.3} \draw[ink] (-.5,\v)--(.5,\v);
+  \end{scope}
+  \draw[<->,ink] (1.68,-.15)--node[below]{$\alpha$}(2,-.15);
+  \draw[<->,ink] (5,-.15)--node[below]{$1$}(6,-.15);
+  \node[anchor=west] at (6.68,1.125) {$x=k-\alpha$};
+\end{tikzpicture}
+\captionof{figure}{A portion of the board. Each fiber parallel to the tilted tile's first axis projects onto almost a full period. The last strip starts at the right wall.}
+\end{center}
+
+In intrinsic coordinates $(u,v)\in[-1/2,1/2]^2$ hold $v$ fixed. As $u$ varies, the abscissa traverses an interval of length $c=\cos\theta$. Extending the interval to length one adds at most $1-c$ of strip width. The covered length in $u$ is therefore at least $(\alpha+c-1)/c\ge\alpha-q^{-2}$, since $1-c\le\sin^2\theta$. Integration in $v$ proves the cover condition. Its saving is
+\begin{equation}\label{eq:strip}
+ L^2-\frac{(k-1)\alpha L}{\alpha-q^{-2}}
+      =\frac{L(\alpha(1-\alpha)-L/q^2)}{\alpha-q^{-2}} .
+\end{equation}
+
+\newpage
+\section{Sharpness and the small-board obstruction}\label{sec:sharpness}
+
+We first prove the lower bound in \eqref{eq:sharp}, with constant $1/64$. Fix $q\ge16$. The choice between lines and strips depends on $\alpha q$.
+
+\subsection*{Offsets at most $1/q$}
+
+Let $k=\lfloor q/2\rfloor$. Take the vertical integer lines in the open board of side $k$. By \eqref{eq:line} with $m=1$, assigning length density $1/(1-1/q)$ covers every allowed test. This gives
+\[
+              S_{1/q}(k)\ge\frac{k(1-k/q)}{1-1/q}\ge q/8 .
+\]
+Restricting any cover to a smaller board preserves all its required tests. The saving falls by at most the area removed. Thus
+\[
+ S_{1/q}(k-\alpha)\ge q/8-2k\alpha+\alpha^2
+         \ge q/8-1\ge q/16 \qquad(0\le\alpha\le1/q).
+\]
+In this range $q+\alpha q^2\le2q$.
+
+\subsection*{Offsets from $1/q$ to $1/2$}
+
+Choose $k=\lfloor\alpha q^2/4\rfloor$. Since $\alpha q^2\ge16$, we have
+\[
+               \frac{\alpha q^2}{8}\le L=k-\alpha\le\frac{\alpha q^2}{4}.
+\]
+In \eqref{eq:strip} the factor $\alpha(1-\alpha)-L/q^2$ is at least $\alpha/4$. Hence
+\[
+         S_{1/q}(L)\ge L/4\ge \alpha q^2/32\ge(q+\alpha q^2)/64 .
+\]
+This proves the lower bound. In particular the half-integer case already forces the quadratic order.
+
+\subsection*{Why the factor $q^2$ matters}
+
+Take $q=t^2$ and $\alpha=1/t$ with $t\ge4$. The preceding strip construction has $L=\lfloor t^3/4\rfloor-1/t$. At these sides,
+\[
+         S_{1/q}(L)\ge t^3/32,\qquad
+         q+L\,\mathrm{dist}(L,\Z)\le 5t^2/4 .
+\]
+Thus no absolute constant multiplying the second expression works on all boards. The discrepancy arises even with an absolutely continuous cover.
+
+\smallskip
+\noindent The \lean{Restricted/Strips}{formal proof} bounds the area in each intrinsic fiber using two adjacent strips. It verifies the lower bound and the counterexample independently of any estimates on weighted tests.
+
+\newpage
+\section{A uniform rectangle bound for small angles}\label{sec:uniform}
+
+We now prove the upper bounds in Theorem~\ref{thm:offset}. We first obtain $O(q^2)$ on rectangles as in Section~2. Let $M$ be the worst saving through a fixed horizon for the restricted tests. Write $D=1+M$ and $J=q^2+D$.
+
+\subsection*{Shortening the connecting step}
+
+Suppose \eqref{eq:step} is known only for $0<s\le1/q$. For $U\ge2q$ and $V\ge\max(U,q^2)$ we have
+\begin{equation}\label{eq:shortened}
+                   \Delta(\nu)\le16m/U^2+11EV.
+\end{equation}
+Indeed set $u=1/U$ in Lemma~\ref{lem:circle}. The short steps still exist. To join the intervals, divide the displacement $a\in[1,2)$ into $\lceil2\sqrt V\rceil$ equal steps. Each is at most $1/\sqrt V\le1/q$ and its averaging width is at most $1/V\le u$. The cost is at most $9EV$ plus the two endpoint errors $E/u$ and the same mass term as before.
+
+\subsection*{Two applications on a band}
+
+Use depths $r=q^2p^9$, $p\ge2$. For a constant $A\ge1$ all three measures in Section~7 have mass at most $Aq^2p^9$. By Lemma~\ref{lem:phase} the two derivative weights allow $E=AJ/q^2$, using total variation for their own first moments. With $U=qp^3$, $V=q^2p^3$, \eqref{eq:shortened} gives
+\[
+                   \Delta(\nu_i)\le 27AJp^3 \qquad(i=1,2).
+\]
+For the original weight take
+\[
+ E=\frac{A(J+\Delta(\nu_1)+\Delta(\nu_2))}{q^2p^9}
+                         \le\frac{55A^2J}{q^2p^6}.
+\]
+Use $U=qp^5$, $V=qp^5+q^2$. Since $J\ge q^2$, we obtain
+\begin{equation}\label{eq:refined}
+ \Delta(\nu)\le\frac{621A^2J}{qp}+\frac{605A^2J}{p^6}
+                      \le\frac{1226A^2J}{p}.
+\end{equation}
+
+Stop the partition at depth $q^2 R^9$. The residual and the small boards cost at most $Aq^2R^9$ after enlarging $A$ once. The geometric sum over four bands per scale gives
+\[
+                 M\le Aq^2 R^9+9808A^2(q^2+1+M)/R .
+\]
+Taking $R=19616A^2$ proves $M\le(2AR^9+2)q^2$ independently of the horizon. From now on $J=O(q^2)$. In particular \eqref{eq:refined} costs only $O(q/p)$ whenever $p^5\ge q$.
+
+\newpage
+\section{A sharper estimate near a wall}\label{sec:wallcut}
+
+On the square of side $L$ assume $\mu(B_L)\le L^2$. For a band of Section~5 with $512q^2\le r\le L/8$ we claim that the integrated tests for the original weight allow
+\begin{equation}\label{eq:wallE}
+                              E=O(1/r+q^2/L).
+\end{equation}
+The rectangle estimate alone gave $O(q^2/r)$ for the excess. To improve this we use two opposite wall profiles, keeping the tangential coordinate away from the other walls.
+
+\subsection*{Adapting the profile to the allowed angles}
+
+At depth $H\ge100q^2$ choose $m$ maximal with $32\cdot2^m\le H$. Write $d=2^m$ and $\ell=\lceil\log_2 q\rceil$. Then $d>H/64\ge q$, so $m\ge\ell$. In Theorem~\ref{thm:wall} start the greedy schedule at stage $i$ with sine $2^{-\max(i,\ell)}$ and continue down to $1/d$. All subdivisions remain integral. The sum of the first quotients is at most
+\[
+      \sum_{i=1}^m 2\cdot2^{-i}4^{\max(i,\ell)}\le 4d+8q^2 .
+\]
+Later quotients are at most eight each. Thus the number of steps is at most $20d+8q^2$, and the upright tail starts below $H$. The delays and the loss estimate are unchanged, giving loss at most $1/d<64/H$. Split each tilted row equally between its two signs.
+
+\subsection*{Using the two profiles}
+
+Take $H=r/4$. Use the profile at the bottom up to center height $L/2$ and its reflection above. Near the join both profiles are ordinary upright area measure. Since every tile has radius less than one, their combined load is at most one everywhere, and the mass per unit horizontal length is at least $L-128/H$.
+
+Multiply the center measure by $\psi(t/L)$ in the tangential coordinate $t$, where $0\le\psi\le1$ is a smooth unimodal cutoff supported in $(1/8,7/8)$ and equal to one on $[1/4,3/4]$. All tests are legal. At a point $(x,y)$ the first moment of $t-x$ vanishes before weighting, by reflection of the two signs. Taylor's formula therefore bounds the new load by $\psi(x/L)+O(L^{-2})$.
+
+Each nonempty positive superlevel set of $\psi(x/L)$ spans a full-height strip. The two complementary open rectangles have widths at least $L/8$. Subdivision into comparable rectangles and Section~\ref{sec:uniform} bound their combined saving by $O(q^2)$. Layering and using $\mu(B_L)\le L^2$ now give
+\[
+                 \int_{B_L}\psi(x/L)\dd\mu\le L^2\int\psi+O(q^2).
+\]
+
+The total placement weight is at least $L(L-128/H)\int\psi$. Integrating the load against $\mu$ and subtracting this weight bounds the integral of $\mu(Q)-1$ over the placements by $O(L/H+q^2)$. The integrand is nonnegative. On the support of the band these are upright placements with center density one. Multiplying there by the bounded weight $\phi(t/L)W(z)$ and dividing by $L$ gives the same estimate as in Corollary~\ref{cor:weighted}, now with error $O(1/r+q^2/L)$. The Taylor comparison in its proof thus yields
+\[
+                             m-P\lesssim 1/r+q^2/L.
+\]
+\newpage
+To finish \eqref{eq:wallE}, apply \eqref{eq:refined} to each nonnegative weight in the splitting of $\phi'$. These weights can be taken $C^3$ because $\phi$ was chosen $C^4$, so each permits its own splitting with $C^2$ coefficients as in Section~7. This gives $\Delta(\nu')=O(q^2)$. Repeat the proof of Lemma~\ref{lem:phase} with the new estimate for $m-P$.
+
+\section{The excess on a closed arc}\label{sec:arc}
+
+For an arc $I=[u,v]$ of length $\alpha=v-u<1$, we need to keep its linear mass term with coefficient exactly one. Suppose $m\le Ar$, $0<h\le s\le1/2$, and \eqref{eq:step} holds for all lengths $0<t\le s$ with $E=Arh^2$. Then
+\begin{equation}\label{eq:arc}
+ \nu(I)-\alpha m \le 32A\left(rh+rs^2+\frac{\alpha rh^2}{s^2}\right).
+\end{equation}
+
+\subsection*{Arcs shorter than the smoothing step}
+
+If $\alpha\le h/4$, take one step of length $h$ with width $b\le h^2\le h/2$. For $w<u$ sufficiently close to $u$, the initial window $[w-b,w]$ lies to the left of $w$ and the final window $[w-b+h,w+h]$ lies to the right of $v$. The one-sided slope bound gives
+\[
+             F(v)-F(w)\le m(h+b)+E/h \le 2mh+E/h .
+\]
+Let $w\uparrow u$ to include an atom at $u$. This already gives \eqref{eq:arc} and covers $\alpha=0$.
+
+\subsection*{Longer arcs}
+
+For $\alpha>h/4$, put $d=\alpha+2s^2$, $n=\lceil d/s\rceil$ and $t=d/n$. Use the same averaging width $b\le t^2\le s^2$ in all $n$ steps. The first window starts at $u-2s^2$ and ends strictly before $u$. The last starts exactly at $v$. Hence
+\[
+      F(v)-F(u-)\le 3ms^2+n^2E/d.
+\]
+Since $n\le2+\alpha/s$ and $d\ge\alpha$, the last term is at most $8E/\alpha+2\alpha E/s^2$. Substitution gives \eqref{eq:arc}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[ink!45] (0,0)--(12.7,0);
+  \draw[ink,line width=1pt] (2.6,0)--(10.2,0);
+  \foreach \i in {0,...,4}{
+    \pgfmathsetmacro{\xx}{.6+2.4*\i}
+    \filldraw[fill=softblue,draw=ink] (\xx,.1) rectangle ++(.82,.24);
+  }
+  \foreach \i in {0,...,3}{
+    \pgfmathsetmacro{\xx}{.6+2.4*\i}
+    \draw[ink,->] (\xx,.46) to[bend left=27] node[above]{$t$} ++(2.4,0);
+  }
+  \fill[flowgreen] (2.6,0) circle (2pt) node[below]{$u$};
+  \fill[flowgreen] (10.2,0) circle (2pt) node[below]{$v$};
+  \draw[gaporange,<->] (.6,-.35)--node[below]{$2s^2$}(2.55,-.35);
+\end{tikzpicture}
+\captionof{figure}{A single window travels $d=\alpha+2s^2$ in equal steps. Placing the first window strictly before $u$ includes any mass at the left endpoint.}
+\end{center}
+
+\newpage
+\section{Adding the arc estimates}\label{sec:arcsum}
+
+For each coordinate let $\nu_\phi$ be the full phase measure of Section~3. We prove
+\begin{equation}\label{eq:fullarc}
+                  \nu_\phi(I)-\alpha\nu_\phi(\T)\lesssim q+\alpha q^2
+\end{equation}
+for every closed arc of length $0\le\alpha<1$. For $L<8$ the mass bound $\mu(B_L)\le L^2$ suffices. Otherwise take the partition of Section~7 with cutoff $512q^2$. Use only the residual when no band is retained.
+
+\subsection*{The bands}
+
+Write $r=q^2p^9$ as before. The terms with $p^5\ge q$ sum to $O(q)$ by \eqref{eq:refined} and the geometric growth of $p$. For the remaining bands use
+\[
+                 h^2=\frac{1/r+q^2/L}{r},\qquad s=\frac{1}{qp^2}.
+\]
+Here $h\le s\le 1/q$ since $r\le L/8$ and $p\ge2$. Equation~\eqref{eq:wallE} permits \eqref{eq:arc} after taking $A$ sufficiently large. The three costs satisfy
+\[
+ rh=\sqrt{1+rq^2/L},\qquad rs^2=p^5,\qquad
+ \frac{\alpha rh^2}{s^2}=\alpha q^2p^4(1/r+q^2/L)\le 2\alpha q^2/p^5.
+\]
+The first sum costs $O(1+\log q+q)$ by the number of these bands and the geometric sum of $\sqrt{r/L}$. The second costs $O(q)$ since $p^5<q$. The third costs $O(\alpha q^2)$.
+
+\subsection*{The residual}
+
+The residual weight $W$ lies within $O(q^2)$ of the ends, has at most two superlevel intervals and has derivative $O(q^{-2})$. These statements include $W=1$ on a board with no retained band. By \eqref{eq:crude} its normalized phase mass satisfies $m\le\int_0^L W+O(1)=O(q^2)$.
+
+For each $0<t\le1/q$ use the placements from Section~6 with transverse weight $W(z)\ind_{[1,L-1]}(z)$. Their total weight is $\int_0^L W+O(1)$. For an upper bound on the load at $(x,y)$ discard the truncation and use $W(z)\le W(y)+O(q^{-2})$. Replacing the tangential weight at a center by $\phi(x/L)$ costs $O(1/L)$. The enlarged support has mass $O(L\min(L,q^2))$ by \eqref{eq:crude}, and the periodized chord is bounded. The integrated error after normalization is $O(1)$. Thus \eqref{eq:step} holds with $E=O(1)$ throughout this range. In \eqref{eq:arc} take $r=q^2$, $h=s=1/q$. The cost is $O(q+\alpha q^2)$, proving \eqref{eq:fullarc}.
+
+For $\alpha=\lceil L\rceil-L$ the expected overlap masses in Section~3 are now at most $\alpha L+O(q+\alpha q^2)$ each. The terms $2\alpha L$ cancel against $\lceil L\rceil^2-L^2$ in Lemma~\ref{lem:cut}. This proves the first estimate in \eqref{eq:offset}. At the preceding integer the saving is $O(q)$, so restriction to that board bounds the saving by $O(q)+2\beta L$. If $\lfloor L\rfloor=0$, use the area bound. This proves \eqref{eq:offset} and completes Theorem~\ref{thm:offset}.
+
+\newpage
+\section{Directional selectors}\label{sec:selectors}
+
+A \href{https://github.com/jlevy/squares/issues/1447}{directional selector} assigns a scalar $f(u)$ to every unit direction $u$. A tile claims the selector if each scalar lies in the corresponding closed projection of the tile. One may extend $f$ to other vectors by positive homogeneity. Suppose a finite measure on selectors, of mass $T$, gives every legal tile in $B_k$ claimed weight at least one, where $k$ is a positive integer. Assume the claims and an exceptional set of weight $W$ are measurable. An ordinary point is the selector $f(u)=p\cdot u$, so this formulation includes systems that combine selectors with ordinary covering measures.
+
+Outside this set suppose that for each selector there is a single point $p$ satisfying
+\[
+           |f(u)-p\cdot u|\le\delta
+\]
+for the two normals $(\cos\theta,\sin\theta)$ and $(-\sin\theta,\cos\theta)$ of every tested inclination with $|\sin\theta|\le1/q$. Put $\lambda=1+2\delta$ and $x=k/\lambda$.
+
+\begin{proposition}\label{prop:selectors}
+For $\delta\ge0$ and $q\ge2$ we have
+\[
+ \tau_{1/q}(x)\le T+\big(4(1+1/q)^2-1\big)W .
+\]
+Consequently
+\begin{equation}\label{eq:selectors}
+ k^2-T\le\big(4(1+1/q)^2-1\big)W+O(q+\delta k^2+\delta kq^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Start with any finite fractional packing in $B_x$ using the restricted tilts. For each tile $Q$ dilate its center by $\lambda$, keeping the side one. The resulting tile lies inside $\lambda Q\subset B_k$. For each selector sum the fractional weights of the tiles whose moved copies claim it.
+
+For a compatible selector the two normals put $p$ within $1/2+\delta$ of each center coordinate in the moved frame. Thus $p/\lambda$ lies in every such $Q$ and the sum is at most one. For an exceptional selector the two axis values divided by $\lambda$ belong to the respective projections of each $Q$. Each projection has length at most $1+1/q$. Hence all such tiles lie inside the same axis-parallel square of side $2(1+1/q)$ centered at the pair of scaled axis values. Integrating fractional capacity over this square bounds the sum by its area.
+
+Integrate in the selector variable. Every moved tile is claimed with weight at least one, so the initial packing weight is at most the stated bound. Take the supremum and use duality. Finally $k-x\le2\delta k$, $k^2-x^2\le4\delta k^2$ and $\lceil x\rceil-x\le k-x$. Apply \eqref{eq:offset}.
+\end{proof}
+
+\newpage
+\subsection*{A necessary departure from point projections}
+
+The proof chooses $p$ separately for each selector. No measurability assumption on this choice is needed.
+
+Suppose the same point for each nonexceptional selector works for both normals with
+\[
+            |f(u)-p\cdot u|\le M|\sin\theta|^b
+            \qquad (|\sin\theta|\le\eps_0)
+\]
+for fixed $b\ge3$, $M\ge0$ and $\eps_0>0$, uniformly in the board side. For large $k$ choose
+\[
+                 q=k^{2/(b+1)},\qquad \delta=Mq^{-b}.
+\]
+Then $1/q\le\eps_0$, $q^2\le k$ and $\delta k^2=Mq$. In particular $\delta kq^2\le\delta k^2$. Since the exceptional coefficient is at most eight, we obtain
+\[
+                   k^2-T\le8W+O_M\big(k^{2/(b+1)}\big).
+\]
+
+For fifth-order agreement this gives $8W+O_M(k^{1/3})$. More generally, if $b>13/3$, the exponent $2/(b+1)$ is strictly below $3/8$. To save at least $c k^{3/8}$ for a fixed $c>0$ on sufficiently large boards one must therefore have
+\[
+                             W\ge(c/16)k^{3/8}.
+\]
+This is a necessary condition on the class with the stated uniform agreement. General directional selectors remain open. The examples motivating the selector model need not satisfy that hypothesis.
+
+\subsection*{Verification of the small-angle results}
+
+Lean verifies the \lean{Restricted/Bands}{two scales}, the \lean{Restricted/Arcs}{closed-arc comparison} and the \lean{Restricted/Bounded}{deduction of the two upper bounds}. The first input, \texttt{Estimates}, is the weighted cut and chord estimate of Section~\ref{sec:uniform}. The second, \texttt{ArcEstimates}, uses the uniform rectangle bound to control the transverse weights in Sections~\ref{sec:wallcut}--\ref{sec:arcsum}. It records the scales and their summed costs, and the cut inequality with the linear arc terms removed. Both inputs are proved here on paper. In the latter input take the common constant $A$ large enough to use $Aq^2$ in place of $J$ in \eqref{eq:refined}.
+
+The \lean{Restricted/Selectors}{selector reduction} through fractional duality is unconditional in Lean. Its numerical consequences use the restricted-angle bound. Lean checks the deduction for $q^2\le k$ and $\delta k^2\le Mq$. The choice of exponent and comparison with $3/8$ above are on paper.
+
+\end{document}

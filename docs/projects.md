@@ -14,6 +14,8 @@ The [grid deficiency table](grid-deficiency.md#values-and-bounds-by-grid-size) u
 
 **[goodpjw2008’s packing dataset](https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings)** supplied a layout of 972 squares in version 265. Two blocks adapted from it fit together with two upright grids in the [1,309-square construction](goebel-packings.md#1309-squares-in-four-rectangles). The [credit table](../verification/external/goebel/data/credits.csv) includes the original contributors to that layout and 38 others. [Source version, adaptations and license](../verification/external/goebel/README.md#sources-and-licenses)
 
+Version 275 includes the [688-square packing](goebel-packings.md#changing-the-outer-layer) credited to sigmaborov and emanuelemiranda. Joost de Winter posted the [exact certificate](https://github.com/jlevy/squares/issues/1432). This packing supplies the last comparison needed for the [common Göbel cutoff of 586](https://github.com/jlevy/squares/issues/1446).
+
 ## Lean proofs and geometric methods
 
 **[Evan Daniel’s Square Packing Atlas](https://evand.github.io/square-packing/)** includes constructions and formal proofs. This repository builds two groups of Daniel’s Lean modules.
@@ -30,6 +32,10 @@ The [grid deficiency table](grid-deficiency.md#values-and-bounds-by-grid-size) u
 ## Finite certificates
 
 **[Poojan Vachharajani](https://github.com/pj-mathematician/square-packing-proofs)** proved [$s(190)=14$](https://github.com/jlevy/squares/issues/1261) and proposed extending the walls periodically. **[Joost de Winter](https://github.com/JoostdeWinter/square-packing)** proved the [six-deletion cases at sides 10 through 31](https://github.com/jlevy/squares/issues/1290). The [uniform proof here](finite-square-packing.md#six-deletions-from-a-square-grid) adds side nine and adjusts the wall weights so that the saving stays constant as the walls grow. [Line data and checkers for six deletions](../verification/external/six-deletions/README.md#sources-and-licenses) · [Adaptations for seven](../verification/external/seven-deletions/README.md#sources-and-licenses)
+
+The [tapered interpolation theorem](finite-square-packing.md#tapered-interpolation) adapts de Winter’s [contraction and chord estimates](https://github.com/jlevy/squares/issues/1352). The calculator uses the 62 repeating patterns from his [December 26 distribution](https://github.com/JoostdeWinter/square-packing/tree/d195a28736859a7d4ecf3ee71029f51f2d2808e1/lower_bounds_dec26_walls). [Local witnesses and license](../verification/external/interpolation/README.md#source-and-license)
+
+For the [five-unit bound](finite-square-packing.md#five-units-above-the-area-bound), the proof uses [Daniel’s signed tile estimate](../vendor/evand/above-int/AboveInt/SignedTileBound.lean#L1836) near the lower grid and [cyanseek’s contraction estimate](https://github.com/jlevy/squares/issues/1379) near the upper grid. The finite calculation also uses [de Winter’s deletion bound](https://squaremath.org/result/t-458.html).
 
 ### Where the eight-deletion result comes from
 

@@ -43,7 +43,7 @@ private theorem half_le_cos {x : ℝ} (hx : |x| ≤ slopeCutoffAngle) : 1 / 2 �
   unfold slopeCutoffAngle at hx
   linarith [Real.pi_pos]
 
-private theorem secant_difference {x y r : ℝ} (hx : |x| ≤ r) (hy : |y| ≤ r)
+theorem secant_difference {x y r : ℝ} (hx : |x| ≤ r) (hy : |y| ≤ r)
     (hr : r ≤ slopeCutoffAngle) :
     |(Real.cos x)⁻¹ - (Real.cos y)⁻¹| ≤ 4 * r * |x - y| := by
   have hx' := half_le_cos (hx.trans hr)

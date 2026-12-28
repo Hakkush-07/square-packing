@@ -16,6 +16,7 @@ This repository collects my research on [square packing](docs/square-packing.md)
 | [Grid deficiency](docs/grid-deficiency.md) | How many tiles must we remove from a full grid for the rest to fit in a smaller square? |
 | [Adding squares to a grid](docs/adding-squares.md) | How much must the side length increase to fit one or more extra tiles? |
 | [Orientations and tilt](docs/orientations.md) | How many angles does a tight packing need? How many tiles must tilt, and by how much? |
+| [Covering measures](docs/covering-measures.md) | How many orientations must one list allow to keep fractional packing waste bounded across a range of boards? |
 | [Finite square packings](docs/finite-square-packing.md) | What exact side lengths and bounds are known for specific tile counts? |
 | [Göbel packings](docs/goebel-packings.md) | When can we improve on Göbel’s staircases and strips of tilted squares? |
 | [Rectangle packing](docs/square-packing.md#narrow-rectangles) | How does the width of a narrow rectangle affect the height needed for a given number of tiles? |
@@ -51,7 +52,7 @@ Hakan Karakuş licenses the manuscripts in `papers/` and their included sources,
 - MIT notices accompany [Evan Daniel’s Lean proofs](vendor/evand/README.md) and [H. Hosono’s work on two hypercubes](verification/external/dimension-seven/Hosono-MIT-LICENSE).
 - The [square certificate sources and notices](verification/external/square-packing/PROVENANCE.md) cover Hosono’s measures, Joost de Winter’s checker and constructions, and the Squares Project data.
 - The [grid deficiency certificates](verification/external/grid-deficiency/README.md#sources-and-reconstruction) credit the original packings and the Squares Project atlas data under CC BY 4.0.
-- The [Göbel packing credits](verification/external/goebel/README.md#sources-and-licenses) document the adapted 972-square layout and the 38 comparison layouts under CC BY 4.0.
+- The [Göbel packing credits](verification/external/goebel/README.md#sources-and-licenses) document the 688-square certificate, the adapted 972-square layout and 38 other comparison layouts under CC BY 4.0.
 - The [six-deletion verifier](verification/external/six-deletions/README.md#sources-and-licenses) includes Poojan Vachharajani’s line data and de Winter’s finite certificates.
 - The [seven-deletion checks](verification/external/seven-deletions/README.md#sources-and-licenses) adapt de Winter’s MIT-licensed verifier.
 - The eight-deletion checks include [MIT notices for asa.jp and Joost de Winter](verification/external/eight-deletions/README.md#sources) and [credits for the selector fields derived from Vachharajani’s table](verification/external/eight-deletions/selectors/NOTICE).

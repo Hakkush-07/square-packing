@@ -7,6 +7,135 @@ open Filter
 
 namespace SquarePacking
 
+section Interpolation
+
+open Finite.Interpolation
+
+variable {b : Board} {n : ℕ} {t : ℝ}
+
+example (b : Board) (t : ℝ) : b.contract t b.L = b.L - t * b.W :=
+  b.shortened t
+
+example (b : Board) (x σ d : ℝ) (hs : |σ| = 1) (hd : 0 ≤ d) :
+    |2 * (∫ v in (0 : ℝ)..d / 2, b.height (x + σ * v)) - d * b.height x| ≤
+      d ^ 2 / (4 * b.r) :=
+  b.displacement x σ d hs hd
+
+example (h : b.Geometry) (ht : 0 < t) (hτ : t ≤ 0.04) (hn : b.price t < n) :
+    b.side t < minimumSide n :=
+  Board.tapered h ht hτ hn
+
+example (h : b.Geometry) (hw : b.Wide) (ht : 0 < t) (hτ : t ≤ 0.04)
+    (hn : b.price t < n) (hu : (n : ℝ) < b.u) :
+    b.L - (b.u - n) / (b.u - b.price t) * (b.L - b.side t) < minimumSide n :=
+  Board.linear h hw ht hτ hn hu
+
+example (h : b.Geometry) (ht : 0 < t) (hτ : t ≤ 0.04)
+    (hn : b.price t < n) (hu : (n : ℝ) < b.u) (i : ℕ) :
+    b.side (b.iterate n t i) < minimumSide n :=
+  Board.iterative h ht hτ hn hu i
+
+example (h : b.Geometry) (ht : 0 < t) (hτ : t ≤ 0.04)
+    (hn : b.price t < n) (hu : b.u = n) : b.L ≤ minimumSide n :=
+  Board.endpoint h ht hτ hn hu
+
+example (h : b.Geometry) (wide : b.Wide) (ht : 0 < t) (hτ : t ≤ 0.04)
+    {d : ℝ} (area : b.price t + d ≤ b.side t ^ 2)
+    (slope : b.u - b.price t ≤ 2 * b.side t * (b.L - b.side t))
+    (lo : b.price t < n) (hi : (n : ℝ) + d ≤ b.L ^ 2) :
+    (n : ℝ) + d ≤ minimumSide n ^ 2 :=
+  Board.area_interval h wide ht hτ area slope lo hi
+
+example (depth : 2 * b.q ≤ b.L - b.w) (ht : 0 ≤ t) (hu : t < 1) :
+    b.side t ^ 2 - b.price t ≤ b.L ^ 2 - b.u :=
+  Board.correction_ceiling depth ht hu
+
+end Interpolation
+
+section FiveUnits
+
+open Finite.FiveUnits
+
+variable {k m : ℕ}
+
+example (hk : 610 ≤ k) (hm : 1 ≤ m) (geom : Reduction k m) (tests : UniformChecks) :
+    min (((k : ℝ) + 1) ^ 2) ((k : ℝ) ^ 2 + m + 5) ≤ minimumSide (k ^ 2 + m) ^ 2 :=
+  Finite.FiveUnits.uniform hk hm geom tests
+
+example (hk : 21 ≤ k) (hm : 1 ≤ m) (hi : m ≤ 2 * k)
+    (range : Range k m) (geom : Reduction k m) (checks : UniformChecks)
+    (finite : ∀ i j : ℕ, 21 ≤ i → i < 610 → 1 ≤ j → j ≤ 2 * i → Range i j →
+      Certificate i j) :
+    min (((k : ℝ) + 1) ^ 2) ((k : ℝ) ^ 2 + m + 5) ≤ minimumSide (k ^ 2 + m) ^ 2 :=
+  correction hk hm hi range geom checks finite
+
+example {x : ℝ} (hk : 610 ≤ k) (lo : k ≤ x) (hi : x < k + 1)
+    (geom : ∀ m : ℕ, 1 ≤ m → Reduction k m) (checks : UniformChecks) :
+    (minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((k : ℝ) ^ 2 + 5)) ∧
+    (minimumWaste x ≤ 5 → packingNumber x x = k ^ 2) :=
+  Finite.FiveUnits.grid_threshold hk lo hi geom checks
+
+end FiveUnits
+
+section GridIntervals
+
+open SquarePacking.Finite
+
+variable {k : ℕ} {x : ℝ}
+
+-- Keep the precise range and the direction of the cited bound visible.
+example (grid : GridCertificates) (cited : CitedBounds)
+    (earlier : ∀ i m : ℕ, 10 ≤ i → i ≤ 20 → 1 ≤ m → i ^ 2 + m + 7 ≤ (i + 1) ^ 2 →
+      (i : ℝ) ^ 2 + m + 49 / 8 ≤ minimumSide (i ^ 2 + m) ^ 2)
+    (walls : SixDeletions.Uniform) (boards : SixDeletions.FiniteChecks)
+    (hk : 6 ≤ k) (hk' : k ≤ 20) (lo : k ≤ x) (hi : x < k + 1) :
+    (minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((k : ℝ) ^ 2 + 5)) ∧
+    (x ≤ Real.sqrt ((k : ℝ) ^ 2 + 6) → packingNumber x x = k ^ 2) :=
+  GridIntervals.small grid cited earlier walls boards hk hk' lo hi
+
+example (hk : 610 ≤ k) (lo : k ≤ x) (hi : x < k + 1)
+    (geom : ∀ m : ℕ, 1 ≤ m → FiveUnits.Reduction k m) (checks : FiveUnits.UniformChecks) :
+    (minimumWaste x ≤ 5 ↔ x ≤ Real.sqrt ((k : ℝ) ^ 2 + 5)) ∧
+    (x ≤ Real.sqrt ((k : ℝ) ^ 2 + 6) → packingNumber x x = k ^ 2) :=
+  GridIntervals.large hk lo hi geom checks
+
+end GridIntervals
+
+section Growth
+
+open Finite.Growth
+
+example {k m : ℕ} (hk : 610 ≤ k) (hm : 1 ≤ m) (geom : Reduction k m) (checks : Checks) :
+    min (((k : ℝ) + 1) ^ 2) ((k : ℝ) ^ 2 + m +
+      max 5 (((k : ℝ) / 14) ^ (3 / 8 : ℝ))) ≤ minimumSide (k ^ 2 + m) ^ 2 :=
+  (min_le_min le_rfl (add_le_add le_rfl (basic_le k))).trans (area hk hm geom checks)
+
+example (k : ℕ) : 5 < ((k : ℝ) / 14) ^ (3 / 8 : ℝ) ↔ 1024 ≤ k := crossover k
+
+example {k : ℕ} (hk : 3 * 10 ^ 24 ≤ k)
+    (geom : ∀ m : ℕ, 1 ≤ m → Reduction k m) (checks : Checks)
+    (extra : ∀ m : ℕ, 1 ≤ m → Additional k m) :
+    ⌊((k : ℝ) / 2) ^ (3 / 8 : ℝ)⌋₊ ≤ cStar (k + 1) :=
+  Finite.Growth.deletions hk geom checks extra
+
+end Growth
+
+section Simple
+
+open Finite.Simple
+
+example (h : Inputs) {n : ℕ} (hn : 36 ≤ n) :
+    bound n.sqrt (n - n.sqrt ^ 2) ≤ minimumSide n :=
+  lower h hn
+
+example {H : ℝ → ℝ} (h : Envelope H) {k m : ℕ} (hk : 6 ≤ k) (hm : 1 ≤ m) :
+    (k ^ 2 + m + 3 < (k + 1) ^ 2 → hosono H k m < bound k m) ∧
+    ((k + 1) ^ 2 ≤ k ^ 2 + m + 3 →
+      hosono H k m = (k : ℝ) + 1 ∧ bound k m = (k : ℝ) + 1) :=
+  comparison h hk hm
+
+end Simple
+
 example : ∃ c > (0 : ℝ), ∀ k : ℕ,
     c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
   WastedSpace.halfInteger_three_fifths
@@ -15,6 +144,274 @@ example :
     (fun k : ℕ => minimumWaste ((k : ℝ) + 1 / 2)) =Θ[atTop]
       (fun k => (k : ℝ) ^ (3 / 5 : ℝ)) :=
   WastedSpace.halfInteger_three_fifths_theta
+
+open WastedSpace WastedSpace.FourAngles Asymptotics in
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    (fun k : ℕ => minimumWaste (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => orientationWaste 4 (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  WastedSpace.minimumWaste_fixed_fraction_asymptotic hr hu
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    Tendsto (fun k : ℕ => minimumWaste (k + r) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (coefficientAt r)) ∧
+    Tendsto (fun k : ℕ => orientationWaste 4 (k + r) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (coefficientAt r)) :=
+  WastedSpace.fixed_fraction_waste_limits hr hu
+
+example :
+    Tendsto (fun k : ℕ => minimumWaste ((k : ℝ) + 1 / 2) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (10 / 3 * (6 * Real.sqrt 2) ^ (2 / 5 : ℝ))) :=
+  WastedSpace.halfInteger_waste_limit
+
+open WastedSpace WastedSpace.FourAngles in
+example {k : ℕ} {r : ℝ} (hk : 32 * 512 ^ 20 ≤ k) (hr : 0 ≤ r) (hu : r ≤ 1) :
+    orientationWaste 4 (k + r) / (k : ℝ) ^ (3 / 5 : ℝ) ≤
+      2 * min (r * (k : ℝ) ^ (2 / 5 : ℝ)) (sideCoefficient * (1 - r) ^ (2 / 5 : ℝ)) +
+        29130 * (k : ℝ) ^ (-(1 / 20) : ℝ) :=
+  Transition.upper hk hr hu
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c)) :
+    limsup (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop ≤
+      limsup (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop ∧
+    limsup (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop ≤
+      2 * min c sideCoefficient :=
+  WastedSpace.critical_waste_limsup hr scale
+
+open WastedSpace WastedSpace.FourAngles in
+example :
+    ∃ a ∈ Set.Ioc (0 : ℝ) sideCoefficient, ∀ {r : ℕ → ℝ} {c : ℝ},
+      (∀ᶠ k in atTop, 0 ≤ r k) →
+      Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c) → c < a →
+      (∀ᶠ k in atTop, packingNumber (k + r k) (k + r k) = k ^ 2) ∧
+      Tendsto (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop (nhds (2 * c)) ∧
+      Tendsto (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ))
+        atTop (nhds (2 * c)) :=
+  WastedSpace.critical_grid_interval
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c))
+    (choose : Transition.Selection r) :
+    Tendsto (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * min c sideCoefficient)) ∧
+    Tendsto (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * min c sideCoefficient)) :=
+  WastedSpace.critical_waste_of_selection hr scale choose
+
+open WastedSpace in
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c)) :
+    Transition.Selection r :=
+  Transition.geometric_selection hr scale
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c)) :
+    Tendsto (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * min c sideCoefficient)) ∧
+    Tendsto (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * min c sideCoefficient)) :=
+  WastedSpace.critical_waste_limit hr scale
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} {c : ℝ} {n : ℕ → ℕ}
+    (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c))
+    (hc : c < sideCoefficient) (P : ∀ k, Packing (Fin (n k)) (k + r k) (k + r k))
+    (near : Tendsto (fun k => (P k).waste / (k : ℝ) ^ (3 / 5 : ℝ)) atTop (nhds (2 * c))) :
+    Tendsto (fun k => AboveInt.nonSlitWaste (P k) (r k) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (nhds 0) :=
+  Transition.off_slit_limit hr scale hc P near
+
+open WastedSpace WastedSpace.FourAngles in
+example {b : ℝ} (hb : b < sideCoefficient) :
+    ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 ≤ r → r ≤ b * (k : ℝ) ^ (-(2 / 5) : ℝ) →
+      packingNumber (k + r) (k + r) = k ^ 2 ∧ minimumWaste (k + r) = 2 * k * r + r ^ 2 :=
+  WastedSpace.critical_grid_uniform hb
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (scale : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop (nhds c))
+    (hc : c < sideCoefficient) :
+    ∀ᶠ k in atTop, packingNumber (k + r k) (k + r k) = k ^ 2 ∧
+      minimumWaste (k + r k) = 2 * k * r k + r k ^ 2 :=
+  WastedSpace.critical_grid_exact hr scale hc
+
+open WastedSpace in
+example :
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) * (minimumSide (k ^ 2 + 1) - k))
+      atTop (nhds ((10 / 3 : ℝ) * (3 : ℝ) ^ (2 / 5 : ℝ))) :=
+  WastedSpace.first_extra_limit
+
+open WastedSpace WastedSpace.FourAngles Asymptotics in
+example :
+    (fun k : ℕ => minimumSide (k ^ 2 + 1) - k) ~[atTop]
+      (fun k => sideCoefficient * (k : ℝ) ^ (-(2 / 5) : ℝ)) :=
+  WastedSpace.first_extra_asymptotic
+
+open WastedSpace WastedSpace.FourAngles in
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, 0 ≤ r k)
+    (small : Tendsto r atTop (nhds 0))
+    (large : Tendsto (fun k => r k * (k : ℝ) ^ (2 / 5 : ℝ)) atTop atTop) :
+    Tendsto (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * sideCoefficient)) ∧
+    Tendsto (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop
+      (nhds (2 * sideCoefficient)) :=
+  WastedSpace.above_critical_waste_limit hr small large
+
+open WastedSpace WastedSpace.FourAngles in
+example {m : ℕ → ℕ} (pos : ∀ᶠ k in atTop, 1 ≤ m k)
+    (sub : Tendsto (fun k => (m k : ℝ) / k) atTop (nhds 0)) :
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) *
+      (minimumSide (k ^ 2 + m k) - Real.sqrt ↑(k ^ 2 + m k))) atTop (nhds sideCoefficient) ∧
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) *
+      (CompressionAngles.side 4 (k ^ 2 + m k) - Real.sqrt ↑(k ^ 2 + m k)))
+        atTop (nhds sideCoefficient) :=
+  WastedSpace.sublinear_extra_limit pos sub
+
+open WastedSpace WastedSpace.FourAngles in
+example {m : ℕ → ℕ} {b : ℝ} (pos : ∀ᶠ k in atTop, 1 ≤ m k)
+    (scale : Tendsto (fun k => (m k : ℝ) / (k : ℝ) ^ (3 / 5 : ℝ)) atTop (nhds b)) :
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) * (minimumSide (k ^ 2 + m k) - k))
+      atTop (nhds (sideCoefficient + b / 2)) ∧
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) * (CompressionAngles.side 4 (k ^ 2 + m k) - k))
+      atTop (nhds (sideCoefficient + b / 2)) :=
+  WastedSpace.critical_count_limit pos scale
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ r ∈ Icc (0 : ℝ) 1,
+      let w := 2 * min (r * (k : ℝ) ^ (2 / 5 : ℝ)) (sideCoefficient * (1 - r) ^ (2 / 5 : ℝ))
+      |minimumWaste (k + r) / (k : ℝ) ^ (3 / 5 : ℝ) - w| ≤ ε ∧
+      |orientationWaste 4 (k + r) / (k : ℝ) ^ (3 / 5 : ℝ) - w| ≤ ε :=
+  WastedSpace.uniform_row_waste he
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {r : ℕ → ℝ} {c : ℝ} (pc : 0 < c)
+    (hr : ∀ᶠ k in atTop, r k ∈ Icc (0 : ℝ) 1) (lim : Tendsto r atTop (nhds c)) :
+    Tendsto (fun k => minimumWaste (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (nhds (coefficientAt c)) ∧
+    Tendsto (fun k => orientationWaste 4 (k + r k) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (nhds (coefficientAt c)) :=
+  WastedSpace.moving_fraction_waste_limits pc hr lim
+
+open WastedSpace WastedSpace.FourAngles Set in
+example :
+    Tendsto (fun n : ℕ => (n : ℝ) ^ (1 / 5 : ℝ) * (minimumSide n - Real.sqrt n) -
+      sideCoefficient * gridGap n ^ (2 / 5 : ℝ)) atTop (nhds 0) ∧
+    Tendsto (fun n : ℕ => (n : ℝ) ^ (1 / 5 : ℝ) *
+      (CompressionAngles.side 4 n - Real.sqrt n) - sideCoefficient * gridGap n ^ (2 / 5 : ℝ))
+        atTop (nhds 0) :=
+  WastedSpace.uniform_side_limits
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ n ∈ Ioo (k ^ 2) ((k + 1) ^ 2),
+      (k : ℝ) ^ (2 / 5 : ℝ) * (minimumSide (n + 1) - minimumSide n) < ε :=
+  WastedSpace.later_jumps_small he
+
+open WastedSpace WastedSpace.FourAngles Set in
+example :
+    ∀ᶠ k : ℕ in atTop, ∀ n ∈ Ioo (k ^ 2) ((k + 1) ^ 2),
+      minimumSide (n + 1) - minimumSide n < minimumSide (k ^ 2 + 1) - minimumSide (k ^ 2) :=
+  WastedSpace.first_jump_largest
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {α : ℝ} (pa : 0 < α) (ha : α < 2) :
+    Tendsto (fun k : ℕ => (k : ℝ) ^ (2 / 5 : ℝ) *
+      (minimumSide (k ^ 2 + ⌊α * k⌋₊) - (k + α / 2))) atTop
+      (nhds (sideCoefficient * (1 - α / 2) ^ (2 / 5 : ℝ))) :=
+  WastedSpace.linear_addition_limit pa ha
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {α Δ : ℝ} (pa : 0 < α) (ha : α < 2) (pd : 0 < Δ) :
+    IsLeast {K | GridCutoffs.belowFrom minimumSide α Δ K} (Row.startingGrid α Δ) :=
+  WastedSpace.starting_grid_least pa ha pd
+
+open WastedSpace WastedSpace.FourAngles Set in
+example {α : ℝ} (pa : 0 < α) (ha : α < 2) :
+    Tendsto (fun Δ : ℝ => (Row.startingGrid α Δ : ℝ) * Δ ^ (5 / 2 : ℝ))
+      (nhdsWithin 0 (Ioi 0)) (nhds (sideCoefficient ^ (5 / 2 : ℝ) * (1 - α / 2))) :=
+  WastedSpace.starting_grid_limit pa ha
+
+open WastedSpace WastedSpace.FourAngles Set in
+example :
+    {b : ℝ | ∃ x : ℕ → ℝ, Tendsto x atTop atTop ∧
+      Tendsto (fun k => minimumWaste (x k) / x k ^ (3 / 5 : ℝ)) atTop (nhds b)} =
+        Icc (0 : ℝ) (2 * sideCoefficient) ∧
+    limsup (fun L : ℝ => minimumWaste L / L ^ (3 / 5 : ℝ)) atTop = 2 * sideCoefficient :=
+  WastedSpace.waste_envelope
+
+open WastedSpace WastedSpace.FourAngles Set in
+example :
+    {b : ℝ | ∃ x : ℕ → ℝ, Tendsto x atTop atTop ∧
+      Tendsto (fun k => orientationWaste 4 (x k) / x k ^ (3 / 5 : ℝ)) atTop (nhds b)} =
+        Icc (0 : ℝ) (2 * sideCoefficient) ∧
+    limsup (fun L : ℝ => orientationWaste 4 L / L ^ (3 / 5 : ℝ)) atTop = 2 * sideCoefficient :=
+  WastedSpace.four_orientation_waste_envelope
+
+open WastedSpace WastedSpace.Transition Set MeasureTheory in
+example :
+    ∃ D C : ℝ, 0 < D ∧ 0 < C ∧
+    ∀ {k n : ℕ} {r d t μ R : ℝ} {a b : ℝ → ℝ}, 0 ≤ r → r ≤ 1 / 2 →
+      0 ≤ d → 0 < t → 2 * t ≤ μ → 0 ≤ R → Mask d a → Mask d b →
+      ∀ P : Packing (Fin n) (k + r) (k + r),
+      r * ((∫ u in Icc 0 (k + r), a u) + ∫ u in Icc 0 (k + r), b u) ≤
+        volume.real (reserve P t μ R a b) + Transition.error P D C d t μ R a b :=
+  Transition.reserve_bound
+
+open WastedSpace WastedSpace.Transition Set MeasureTheory in
+example {M ε : ℝ} (hm : 1 ≤ M) (pe : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} {r : ℝ}, 0 ≤ r → r ≤ 1 / 4 →
+    k * r ≤ M * (k : ℝ) ^ (3 / 5 : ℝ) →
+    ∀ P : Packing (Fin n) (k + r) (k + r), P.waste ≤ 3 * M * (k : ℝ) ^ (3 / 5 : ℝ) →
+    let μ := 1 / (k : ℝ) ^ (29 / 120 : ℝ)
+    let R := 100 * (k : ℝ) ^ (3 / 40 : ℝ)
+    let S := slitReserve P
+    MeasurableSet S ∧
+      (∀ z ∈ S, z ∈ P.uncovered ∩ AboveInt.slitSet r ∧ clear P μ R z) ∧
+      AboveInt.nonSlitWaste P r ≤ P.waste - volume.real S ∧
+      r * k * (2 - (fraction P .horizontal + fraction P .vertical)) ≤
+        volume.real S + ε * (k : ℝ) ^ (3 / 5 : ℝ) :=
+  Transition.cleared_slits hm pe
+
+open WastedSpace WastedSpace.Transition Set MeasureTheory in
+example {M ε : ℝ} (hm : 1 ≤ M) (pe : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} {r : ℝ}, 0 ≤ r → r ≤ 1 / 4 →
+    k * r ≤ M * (k : ℝ) ^ (3 / 5 : ℝ) →
+    ∀ P : Packing (Fin n) (k + r) (k + r),
+    (n : ℝ) - (k : ℝ) ^ 2 ≤
+      r * k * (fraction P .horizontal + fraction P .vertical) + r ^ 2 +
+        ε * (k : ℝ) ^ (3 / 5 : ℝ) :=
+  Transition.excess_bound hm pe
+
+open WastedSpace WastedSpace.SharpWaste WastedSpace.Transition Set MeasureTheory in
+example {M q σ : ℝ} (pm : 0 < M) (pq : 0 < q) (ps : 0 < σ) :
+    ∀ᶠ x : ℝ in atTop, ∀ {n k : ℕ} {r δ : ℝ}, 0 ≤ r → r ≤ 1 / 4 →
+      x ^ 30 = (k : ℝ) + r →
+      ∀ P : Packing (Fin n) (x ^ 30) (x ^ 30), P.waste ≤ M * x ^ 18 →
+      1 / x ^ 2 ≤ δ → δ ≤ Real.pi / 8 → ∀ d : TransportDirection,
+      ∃ X : Set ℝ, volume X ≤ ENNReal.ofReal (q * x ^ 30) ∧
+      ∀ y ∈ Icc 0 (x ^ 30), 1 ≤ lineEnergy d (actualTilt P) y → y ∉ X →
+        ENNReal.ofReal (2 * (1 - r) - σ) ≤
+          lineEnergy d (signedField P.pinwheelCompletion δ) y :=
+  Transition.wrapped_sections pm pq ps
+
+open WastedSpace WastedSpace.SharpWaste WastedSpace.Transition Set MeasureTheory in
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {k n : ℕ} {r t : ℝ},
+    0 ≤ r → r ≤ 1 / 4 → 0 < t → t ≤ η →
+    ∀ (P : Packing (Fin n) (k + r) (k + r)) (d : TransportDirection),
+    ∃ X : Set ℝ, MeasurableSet X ∧
+      volume X ≤ ENNReal.ofReal (C * (P.waste / t + t * P.waste ^ 2)) ∧
+      ∀ x ∈ Icc 0 (k + r), 1 ≤ lineEnergy d (actualTilt P) x → x ∉ X →
+        ∀ w > (0 : ℝ), ∀ y, |y - x| ≤ w → mask (profile P d t 0) w y = 0 :=
+  Transition.full_lines
 
 example :
     ∃ C > (0 : ℝ), ∀ {L : ℝ} {n : ℕ}, 0 < L → ∀ P : Packing (Fin n) L L,
@@ -43,6 +440,2840 @@ example (t p : ℝ) (ht : 0 < t) (ht' : t ≤ 1 / 4)
     let z := k * stepInv + (j : ℝ)
     1 ≤ z + k * pitch * p ∨ 1 ≤ k * pitch * c - η * z :=
   WastedSpace.Staircase.row_separation t p ht ht' hp hp' k hk j
+
+section ThreeAngles
+
+open WastedSpace WastedSpace.ThreeAngles WastedSpace.Staircase Set
+
+example {F : Layout} {W H : ℝ} (w : W ∈ Icc (target F 0) (target F 0 + 1)) (height : 0 ≤ H) :
+    Fits (angles F : Set ℝ) (F.neg.trapezoid W H)
+      (F.neg.area W H - ((8 / 3 + 3800 * FourAngles.eta F.pos) * F.pos.p * H + 50 * F.pos.m)) :=
+  wall w height
+
+example (k : ℕ) {r L : ℝ} (hr : 0 ≤ r) (hu : r < 1) (side : L = k + r)
+    (large : 32 * (max 512 (8 / (1 - r))) ^ 20 ≤ L) :
+    orientationWaste 3 L ≤
+      10 / 3 * (16 * Real.sqrt (4 / 3) * (1 - r)) ^ (2 / 5 : ℝ) * L ^ (3 / 5 : ℝ) +
+      125000 * (L / (16 * Real.sqrt (4 / 3) * (1 - r))) ^ (11 / 20 : ℝ) :=
+  explicit_upper k hr hu side large
+
+example {d : ℝ} (hd : 0 < d) :
+    ∃ C > (0 : ℝ), ∃ K : ℕ, ∀ k ≥ K, ∀ r : ℝ, 0 ≤ r → r ≤ 1 - d →
+      let L := (k : ℝ) + r
+      orientationWaste 3 L ≤ coefficientAt r * L ^ (3 / 5 : ℝ) + C * L ^ (11 / 20 : ℝ) :=
+  uniform_upper hd
+
+example {r : ℝ} (hr : 0 ≤ r) (hu : r < 1) :
+    ∃ C > (0 : ℝ), ∃ K : ℕ, ∀ k ≥ K,
+      let L := (k : ℝ) + r
+      minimumWaste L ≤ orientationWaste 3 L ∧
+      orientationWaste 3 L ≤
+        10 / 3 * (16 * Real.sqrt (4 / 3) * (1 - r)) ^ (2 / 5 : ℝ) * L ^ (3 / 5 : ℝ) +
+        C * L ^ (11 / 20 : ℝ) :=
+  three_orientation_profile_upper hr hu
+
+example {r : ℝ} (hu : r < 1) :
+    coefficientAt r = (32 / 27 : ℝ) ^ (1 / 5 : ℝ) * FourAngles.coefficientAt r :=
+  coefficient_eq hu
+
+example :
+    8.11152455857607 < coefficientAt (1 / 2) ∧ coefficientAt (1 / 2) < 8.11152455857608 :=
+  half_coefficient
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    limsup (fun k : ℕ => orientationWaste 3 (k + r) / ((k : ℝ) + r) ^ (3 / 5 : ℝ)) atTop ≤
+      (32 / 27 : ℝ) ^ (1 / 5 : ℝ) * FourAngles.coefficientAt r :=
+  ThreeAngles.limsup_le hr hu
+
+example {r c : ℝ} (hr : 0 < r) (hu : r < 1) (hc : (32 / 27 : ℝ) ^ (1 / 5 : ℝ) < c) :
+    ∀ᶠ k : ℕ in atTop, orientationWaste 3 (k + r) < c * minimumWaste (k + r) :=
+  three_orientation_comparison hr hu hc
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    ∀ᶠ k : ℕ in atTop, orientationWaste 3 (k + r) < 1.0346 * minimumWaste (k + r) :=
+  three_orientation_excess_bound hr hu
+
+end ThreeAngles
+
+section FourAngles
+
+open WastedSpace WastedSpace.Staircase WastedSpace.FourAngles Set
+
+example (m : ℕ) (large : 100000000 ≤ m) :
+    ∃ f : Frame, f.m = m ∧ f.t = 1 / m ∧ f.t * f.m = 1 ∧
+      f.t ^ (3 / 4 : ℝ) + 2 * f.t ∈ Icc (100 * f.t) (1 / 100) :=
+  reciprocal_frame m large
+
+example {f : Frame} (left : Bool) {W δ u : ℝ} (tm : f.t * f.m = 1)
+    (margin : δ ∈ Icc (100 * f.t) (1 / 100)) (lo : 0 ≤ u) (hi : u ≤ 1 / 4)
+    (w : W ∈ window f δ (u + side left)) :
+    ∃ l : Layer f, l.left = left ∧ l.u = u ∧ l.Scheduled W δ ∧
+      Fits (angles f : Set ℝ) (l.region W l.outgoing (l.level δ)) (f.m * (l.b : ℝ)) := by
+  obtain ⟨l,hk,hu,h⟩ := schedule left tm margin lo hi w
+  exact ⟨l,hk,hu,h,h.fits⟩
+
+example {f : Frame} {W δ z : ℝ} (tm : f.t * f.m = 1)
+    (margin : δ ∈ Icc (100 * f.t) (1 / 100)) (lo : 0 ≤ z) (hi : z ≤ 1 / 5)
+    (w : W ∈ window f δ z) :
+    let next := (1 - f.p ^ 2) * z + 4 * f.p + 2 * f.p ^ 2
+    let cost := fun u : ℝ => f.m * f.p * (2 + u / 2) + 16 * f.m * δ
+    ∃ d ∈ Icc (3 / 2 * (f.m : ℝ)) (4 * f.m),
+      W - 2 + f.t * d ∈ window f δ next ∧
+      ∀ H loss : ℝ, 5 * f.m ≤ H →
+        Fills f (W - 2 + f.t * d) (H - d) next loss →
+        Fills f W H z (cost z + cost (z + (2 - z) * f.p) + loss) :=
+  ordinary_pair tm margin lo hi w
+
+example (f : Frame) :
+    let J := firstReset f
+    let η := f.p ^ (1 / 4 : ℝ)
+    (∀ i < J, drift f i < η) ∧
+    |(J : ℝ) - η / (4 * f.p)| < 1 ∧
+    drift f J ∈ Ico η (η + 4 * f.p + 2 * f.p ^ 2) :=
+  ⟨fun _ => before_reset f, firstReset_error f, overshoot f⟩
+
+example {f : Frame} {W : ℝ} {n : ℕ} (tm : f.t * f.m = 1) (small : f.t ≤ 1 / 100000000)
+    (w : W ∈ window f (slack f.t) 0) (hn : n ≤ firstReset f) :
+    ∃ d, Run f W (5 * (n : ℝ) * f.m) (slack f.t) n d ∧
+      |d - 2 * n * f.m - f.m * f.p * drift f n| ≤ 4 ∧
+      runCharge f (slack f.t) n ≤ (2 + 6 * eta f) * f.p * d := by
+  obtain ⟨d,r⟩ := ordinary_prefix tm small w hn
+  exact ⟨d,r,r.height_error tm w,r.loss_rate tm small w hn⟩
+
+example {f : Frame} {W : ℝ} (tm : f.t * f.m = 1) (small : f.t ≤ 1 / 100000000)
+    (w : W ∈ window f (slack f.t) 0) :
+    let J := firstReset f
+    let v := drift f J
+    ∃ d ∈ Icc (2 * (J : ℝ) * f.m - 4) (2 * (J : ℝ) * f.m + 10 * J + 4),
+      W - 2 * J + f.t * d ∈ window f (slack f.t) v ∧
+      ∀ h loss : ℝ, 5 * J * f.m ≤ h →
+        Fills f (W - 2 * J + f.t * d) (h - d) v loss →
+        Fills f W h 0 ((2 + 6 * eta f) * f.p * d + loss) :=
+  ordinary_run tm small w
+
+example {f : Frame} {W H : ℝ} (tm : f.t * f.m = 1) (small : f.t ≤ 1 / 100000000)
+    (w : W ∈ window f (slack f.t) 0) (hp : 0 ≤ H) :
+    ∃ n ≤ firstReset f, ∃ d, Run f W H (slack f.t) n d ∧
+      (n = firstReset f ∨ H - d < 5 * f.m) ∧
+      runCharge f (slack f.t) n ≤ (2 + 6 * eta f) * f.p * d :=
+  ordinary_until_reset tm small w hp
+
+example {f : Frame} {W H : ℝ} (tm : f.t * f.m = 1) (large : 2 ^ 49 ≤ f.m)
+    (w : W ∈ window f (slack f.t) 0) (hp : 0 ≤ H)
+    (short : H ≤ 20 * (firstReset f : ℝ) * f.m) :
+    ∃ n ≤ 10 * firstReset f, ∃ d, Run f W H (slack f.t) n d ∧
+      H - d ∈ Ico 0 (5 * (f.m : ℝ)) ∧ drift f n ≤ 12 * eta f ∧
+      runCharge f (slack f.t) n ≤ 16 * eta f * f.m :=
+  last_run tm (eta_of_large_size tm large) w hp short
+
+example (f : Frame) {B n : ℕ} {L h w₀ cost : ℝ}
+    (split : L = B + h) (hw : 0 ≤ w₀) (wide : f.t * h + 2 * w₀ ≤ B)
+    (lo : n + f.t ≤ h * f.D) (hi : h * f.D ≤ n + f.t + (f.D - 1))
+    (walls : ∀ u ∈ Icc 0 h, ∀ w ∈ Icc w₀ (w₀ + 1),
+      Fits (angles f : Set ℝ) (f.trapezoid w u) (f.area w u - cost)) :
+    orientationWaste 4 L ≤ 2 * L * f.t + 4 * cost + 2 * L * f.t ^ 2 :=
+  rounded_square f split hw wide lo hi walls
+
+example {f : Frame} {H W : ℝ} (h : Scale f)
+    (w : W ∈ window f (slack f.t) (drift f (firstReset f)))
+    (height : 10 * (firstReset f : ℝ) * f.m ≤ H) :
+    ∃ d ∈ Icc 0 H, ∃ B ∈ band f (startWidth f), ∀ cost,
+      Fills f B (H - d) 0 cost →
+      Fills f W H (drift f (firstReset f)) (180 * f.m * eta f ^ 2 + cost) :=
+  reset_run h w height
+
+example {f : Frame} {H W : ℝ} (h : Scale f) (w : W ∈ Icc (startWidth f) (startWidth f + 1))
+    (height : 0 ≤ H) :
+    Fits (angles f : Set ℝ) (f.trapezoid W H)
+      (f.area W H - ((2 + 906 * eta f) * f.p * H + 50 * f.m)) :=
+  wall h w height
+
+example (k : ℕ) {r L : ℝ} (hr : 0 ≤ r) (hu : r < 1) (side : L = k + r)
+    (large : 24 * (max 512 (4 / (1 - r))) ^ 20 ≤ L) :
+    orientationWaste 4 L ≤
+      10 / 3 * (12 * Real.sqrt 2 * (1 - r)) ^ (2 / 5 : ℝ) * L ^ (3 / 5 : ℝ) +
+      30000 * (L / (12 * Real.sqrt 2 * (1 - r))) ^ (11 / 20 : ℝ) :=
+  explicit_upper k hr hu side large
+
+example {d : ℝ} (hd : 0 < d) :
+    ∃ C > (0 : ℝ), ∃ K : ℕ, ∀ k ≥ K, ∀ r : ℝ, 0 ≤ r → r ≤ 1 - d →
+      let L := (k : ℝ) + r
+      orientationWaste 4 L ≤ coefficientAt r * L ^ (3 / 5 : ℝ) + C * L ^ (11 / 20 : ℝ) :=
+  uniform_upper hd
+
+example {r : ℝ} (hr : 0 ≤ r) (hu : r < 1) :
+    ∃ C > (0 : ℝ), ∃ K : ℕ, ∀ k ≥ K,
+      let L := (k : ℝ) + r
+      minimumWaste L ≤ orientationWaste 4 L ∧
+      orientationWaste 4 L ≤
+        10 / 3 * (12 * Real.sqrt 2 * (1 - r)) ^ (2 / 5 : ℝ) * L ^ (3 / 5 : ℝ) +
+        C * L ^ (11 / 20 : ℝ) :=
+  four_orientation_upper hr hu
+
+example (k : ℕ) {r L : ℝ} (hr : 0 ≤ r) (hu : r ≤ 1)
+    (split : L = (k : ℝ) + r) (big : 32 * 512 ^ 20 ≤ L) :
+    orientationWaste 4 L ≤
+      10 / 3 * (12 * Real.sqrt 2 * (1 - r)) ^ (2 / 5 : ℝ) * L ^ (3 / 5 : ℝ) +
+      29000 * (1 - r) ^ (9 / 20 : ℝ) * L ^ (11 / 20 : ℝ) + 130 * Real.sqrt L :=
+  envelope k hr hu split big
+
+open Real in
+example {n : ℕ} (large : 2 ^ 370 ≤ n) :
+    let ρ := (⌈√n⌉₊ : ℝ) - √n
+    CompressionAngles.side 4 n ≤ √n +
+      10 / 3 * (3 : ℝ) ^ (2 / 5 : ℝ) * ρ ^ (2 / 5 : ℝ) / (n : ℝ) ^ (1 / 5 : ℝ) +
+      14500 * ρ ^ (9 / 20 : ℝ) / (n : ℝ) ^ (9 / 40 : ℝ) +
+      65 / (n : ℝ) ^ (1 / 4 : ℝ) :=
+  FourAngles.inverse large
+
+open Real in
+example {n : ℕ} (hn : 0 < n) :
+    let ρ := (⌈√n⌉₊ : ℝ) - √n
+    minimumSide n ≤ CompressionAngles.side 4 n ∧
+      CompressionAngles.side 4 n ≤ √n +
+        10 / 3 * (3 : ℝ) ^ (2 / 5 : ℝ) * ρ ^ (2 / 5 : ℝ) / (n : ℝ) ^ (1 / 5 : ℝ) +
+        610000 / (n : ℝ) ^ (9 / 40 : ℝ) :=
+  four_orientation_side hn
+
+example : limsup (fun k : ℕ =>
+    (k : ℝ) ^ (2 / 5 : ℝ) * (minimumSide (k ^ 2 + 1) - k)) atTop ≤
+    10 / 3 * (3 : ℝ) ^ (2 / 5 : ℝ) :=
+  first_extra_limsup
+
+end FourAngles
+
+section BelowInteger
+
+open WastedSpace WastedSpace.SharpWaste WastedSpace.Staircase MeasureTheory Set
+open scoped ENNReal
+
+example {ι : Type*} [Fintype ι] {a g Y : ℝ} (large : 2 ^ 34 ≤ a) (height : 0 ≤ Y)
+    (b t : ι → ℝ)
+    (lo : 1 ≤ a ^ 2 * (g - ∑ i, |b i|)) (hi : a ^ 2 * (g + ∑ i, |b i|) ≤ 2)
+    (w : ℝ → ℝ) (wide : 2 * a ^ 2 ≤ w 0)
+    (eq : ∀ y, w y = w 0 + g * y + ∑ i, b i * max (y - t i) 0) :
+    Fits univ {z : Point | 0 < z.1 ∧ z.1 < w z.2 ∧ 0 < z.2 ∧ z.2 < Y}
+      ((∫ y in (0 : ℝ)..Y, w y) -
+        (114 * a ^ 2 + 228 * Y / a + a ^ 6 * ∑ i, |b i| + w Y)) :=
+  WastedSpace.BelowInteger.bent_wall large height b t lo hi w wide eq
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {k n : ℕ} {r τ δ ε : ℝ},
+      0 < τ → τ ≤ η → 0 < δ → δ ≤ Real.pi / 8 → τ ≤ δ ^ 2 →
+      0 < ε → ε ≤ r → ε ≤ 1 - r →
+      ∀ (P : Packing (Fin n) (k + r) (k + r)) (d : TransportDirection),
+      volume {x ∈ Icc 0 (k + r) | lineEnergy d (signedField P.pinwheelCompletion δ) x ≤
+          ENNReal.ofReal ((2 - τ ^ 2) * (1 - r - ε))} ≤
+        ENNReal.ofReal (C * (P.waste + ε * (P.waste / τ) + τ * P.waste ^ 2) / ε) :=
+  WastedSpace.BelowInteger.signed_line_bound
+
+example {M σ : ℝ} (pm : 0 < M) (ps : 0 < σ) :
+    ∃ C > (0 : ℝ), ∀ᶠ x : ℝ in atTop, ∀ {n k : ℕ} {r δ : ℝ},
+      1 / 2 ≤ r → r < 1 →
+      let q := 2 * (1 - r)
+      1 ≤ q * x ^ 9 → ∀ P : Packing (Fin n) (k + r) (k + r),
+      P.waste ≤ M * q * x ^ 18 → 1 / x ^ 2 ≤ δ → δ ≤ Real.pi / 8 →
+      ∀ d : TransportDirection,
+      volume {y ∈ Icc 0 (k + r) | lineEnergy d (signedField P.pinwheelCompletion δ) y ≤
+        ENNReal.ofReal ((1 - σ) * q)} ≤ ENNReal.ofReal (C * q * x ^ 27) :=
+  WastedSpace.BelowInteger.energy_sections pm ps
+
+example {M : ℝ} (hm : 1 ≤ M) :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {x q : ℝ}, 1 ≤ x → 0 < q → 1 ≤ q * x ^ 9 →
+      ∀ P : Packing (Fin n) (q * x ^ 30) (q * x ^ 30), P.waste ≤ M * q * x ^ 18 →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+      let g := fun z => ‖capField P.pinwheelCompletion δ z‖
+      let f := capVelocity P.pinwheelCompletion δ
+      (∫ z, g z + |f z|) ≤ C * (q ^ 2 * x ^ 44) ∧
+      ∀ {l : ℝ}, 0 < l → l ≤ 1 →
+        (∫ z, min (g z) (l ^ 2 / x ^ 12) ^ 2) ≤ C * (l * q ^ 2 * x ^ 30 + q ^ 2 * x ^ 24) :=
+  WastedSpace.BelowInteger.tilt_moments hm
+
+open WastedSpace.BelowInteger WastedSpace.BelowInteger.Block in
+example {s g z χ : ℝ} {B M : ℕ} {X : ℝ → ℝ} {A : Set ℝ}
+    (hz : 0 < z) (hg : 0 < g) (hd : 0 < d z g)
+    (cut : Rising X s g B) (roof : required z g M B ≤ χ + z * s)
+    (P : ℕ) (zero : 0 ∈ A) (tilt : -Real.arctan g ∈ A) :
+    Fits A (region χ z X (clipped X z g B P)) (P * (M : ℝ)) :=
+  pack_clipped hz hg hd cut roof P zero tilt
+
+open WastedSpace.BelowInteger WastedSpace.BelowInteger.Block in
+example {L Δ z S H u R g₀ U A K C D E : ℝ}
+    (k : ℕ) (pΔ : 0 < Δ) (hz : 0 < z) (small : z ≤ 1)
+    (ph : 0 ≤ H) (side : L = k - Δ) (room : targetWidth Δ z ≤ L)
+    (eq : S = bandWidth L Δ z) (space : 2 * H + S * z ≤ L - S)
+    (hg : 0 < g₀) (large : 2 ^ 34 ≤ u) (wide : 2 * u ^ 2 ≤ R) (base : 3 * R ≤ S)
+    (pa : 0 < A) (pk : 0 ≤ K) (pc : 0 ≤ C)
+    (test : ∀ χ ∈ Icc H (H + 1),
+      let m := initial χ z R g₀
+      let j := increment m g₀
+      2 ≤ m * q g₀ ∧ m + (S / A + 1) * j ≤ U ∧
+        (S / A + 1) * C + leftCost u χ z R g₀ + D ≤ E ∧
+        ∀ g ∈ Icc g₀ (g₀ + S / A * K),
+          Rates z g j U A K C ∧ marginTest u χ z S R g₀ g U D) :
+    minimumWaste L ≤ 2 * L * (z + z ^ 2 / 2) + 4 * E :=
+  upper_of_tests k pΔ hz small ph side room eq space hg large wide base pa pk pc test
+
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, r k ∈ Ico (0 : ℝ) 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop)
+    {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ k in atTop, minimumWaste (k + r k) ≤ min (2 * k * r k + r k ^ 2)
+      ((1 + ε) * FourAngles.coefficientAt (r k) * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  WastedSpace.BelowInteger.relative_upper hr apart pe
+
+open WastedSpace.SharpWaste.Spans in
+example {M A η ρ : ℝ} (hm : 1 ≤ M) (pa : 0 < A)
+    (ph : 0 < η) (sh : η ≤ 1) (pr : 0 < ρ) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ᶠ x : ℝ in atTop, ∀ {q : ℝ}, 0 < q → q ≤ 1 → B ≤ q * x ^ 9 →
+    ∀ {n : ℕ} (P : Packing (Fin n) (q * x ^ 30) (q * x ^ 30)), P.waste ≤ M * q * x ^ 18 →
+      ∀ {δ h : ℝ}, 1 / x ^ 2 ≤ δ → δ ≤ slopeCutoffAngle → |h| ≤ x ^ 12 →
+      ∀ d : TransportDirection,
+      ∃ U : Set ℝ, volume U ≤ ENNReal.ofReal (ρ * (q * x ^ 30)) ∧
+      ∀ y ∈ Icc 0 (q * x ^ 30), y ∉ U →
+        ∃ V : Set ℝ, MeasurableSet V ∧ volume V ≤ ENNReal.ofReal (q * x ^ 23 / 2) ∧
+        ∀ t ∈ Icc 0 (q * x ^ 30), t ∉ V → magnitude P.pinwheelCompletion δ d (y,t) ∈
+          Icc (η / x ^ 12) (A / x ^ 12) → ∀ s ∈ ({h, -h} : Set ℝ),
+          crossError P.pinwheelCompletion δ d y t s ≤ 1 / x ^ 2 :=
+  WastedSpace.BelowInteger.phase_sections hm pa ph sh pr
+
+open WastedSpace.SharpWaste.Spans WastedSpace.SharpWaste.Charging
+  WastedSpace.SharpWaste.Spans.Joint in
+example {M ε σ C V : ℝ}
+    (hm : 1 ≤ M) (pe : 0 < ε) (ps : 0 < σ) (pc : 0 < C) (pv : 0 < V) :
+    ∃ T η B b₀ : ℝ, 0 < b₀ ∧ 2 ≤ B ∧ 0 < T ∧ 0 < η ∧ η ≤ 1 ∧
+    ∀ {m α m' α' : ℝ}, 0 < m → 0 < α → 0 < m' → 0 < α' →
+    ∀ {ξ γ Z K D : ℝ}, 0 ≤ ξ → 2 * ξ * (diskArea 200).toReal * M ≤ ε / 8 →
+      γ ≤ 1 / 10 → 0 ≤ Z → 0 < K → 0 < D → ∀ᶠ x : ℝ in atTop,
+    ∀ {q a : ℝ} {l : ℕ}, 0 < q → q ≤ 1 → B ≤ q * x ^ 9 →
+      q = 2 * (1 - a) → q * x ^ 30 = l + a →
+    ∀ {n : ℕ} {δ : ℝ} {P : Packing (Fin n) (q * x ^ 30) (q * x ^ 30)},
+      1 / x ^ 2 ≤ δ → δ ≤ slopeCutoffAngle → P.waste ≤ M * q * x ^ 18 →
+    ∀ {s r N k J A ρ h G H : ℝ}
+      {f : Matched P x s r δ m α N k K J A ρ ξ D h γ (Z * q)}
+      {R : Index f → Work} {ν : Index f → Measure ℝ}, s ≤ -10 → q * x ^ 30 + 10 ≤ r →
+      (∀ i, Adjusted (windows f i) (R i)) → Approximations f R C G V H →
+      (∃ l m, ∀ i, ∃ B H, (windows f i).Ready (R i) ρ l m B H) →
+      six (windows f) R (long f) (x ^ 2) (1 / x ^ 7) ν / ENNReal.ofReal (q * x ^ 18) ≤
+        ENNReal.ofReal (2 * M + ε) →
+      ∀ {p : ℝ}, 0 < p → p ≤ x ^ 12 → ∀ j,
+      let d := across (axis j)
+      let b := normalized (q * x ^ 18) (baseCost (windows f) R (long f) (x ^ 2) (1 / x ^ 7) d)
+      b ≤ 2 * M + ε ∧ ∃ y w cost S G,
+        ComparisonLine (f j) (traceLine P.pinwheelCompletion δ d y)
+          (fun t => magnitude P.pinwheelCompletion δ d (y,t)) w cost S G
+          x y a b T η ε (2 * (σ * q)) p (b₀ / x ^ 6) ∧
+        (∫⁻ t, ENNReal.ofReal (windowDensity P.pinwheelCompletion (d.physical (y,t)))) ≤ 1 ∧
+        (∀ i, ((f j).large i).clipped (R ⟨j,.inl i⟩) y ≤ 1 / x ^ 7) ∧
+        FlatPaths (f j) G y p m α ∧ FlatPaths (f j) G y p m' α' :=
+  WastedSpace.BelowInteger.comparison_pairs hm pe ps pc pv
+
+open WastedSpace.FourAngles in
+example {ε : ℝ} (pe : 0 < ε) :
+    ∃ Y : ℝ, 2 ≤ Y ∧ ∀ᶠ x : ℝ in atTop,
+    ∀ {q a : ℝ} {l : ℕ}, 0 < q → q ≤ 1 → Y ≤ q * x ^ 9 →
+      q = 2 * (1 - a) → q * x ^ 30 = l + a →
+    ∀ {n : ℕ} (P : Packing (Fin n) (q * x ^ 30) (q * x ^ 30)),
+      coefficientAt (1 / 2) ≤ P.waste / (q * x ^ 18) + 7 / 2 * ε :=
+  WastedSpace.BelowInteger.coefficient_le pe
+
+open WastedSpace.FourAngles in
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, r k ∈ Ico (0 : ℝ) 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop)
+    {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ {n : ℕ}, k ^ 2 < n → ∀ P : Packing (Fin n) (k + r k) (k + r k),
+      (1 - ε) * coefficientAt (r k) * (k : ℝ) ^ (3 / 5 : ℝ) ≤ P.waste :=
+  WastedSpace.BelowInteger.relative_extra hr apart pe
+
+open WastedSpace.FourAngles in
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, r k ∈ Ico (0 : ℝ) 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop)
+    {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ k in atTop, min (2 * k * r k + r k ^ 2)
+      ((1 - ε) * coefficientAt (r k) * (k : ℝ) ^ (3 / 5 : ℝ)) ≤ minimumWaste (k + r k) :=
+  WastedSpace.BelowInteger.relative_lower hr apart pe
+
+open WastedSpace.FourAngles Asymptotics in
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, r k ∈ Ico (0 : ℝ) 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop) :
+    (fun k => minimumWaste (k + r k)) ~[atTop]
+      (fun k => min (2 * k * r k + r k ^ 2)
+        (coefficientAt (r k) * (k : ℝ) ^ (3 / 5 : ℝ))) :=
+  WastedSpace.BelowInteger.relative_waste hr apart
+
+open WastedSpace.FourAngles Real Asymptotics in
+example {K n : ℕ → ℕ} {a : ℕ → ℝ} (grow : Tendsto K atTop atTop)
+    (ha : ∀ᶠ i in atTop, a i ∈ Ioo (0 : ℝ) 1)
+    (area : ∀ᶠ i in atTop, √(n i : ℝ) = K i + a i)
+    (gap : Tendsto (fun i => (1 - a i) * (K i : ℝ) ^ (3 / 7 : ℝ)) atTop atTop) :
+    (fun i => minimumSide (n i) - √(n i : ℝ)) ~[atTop]
+      (fun i => coefficientAt (a i) / 2 * (K i : ℝ) ^ (-(2 / 5) : ℝ)) :=
+  WastedSpace.BelowInteger.relative_side grow ha area gap
+
+open Real Asymptotics in
+example {m : ℕ → ℕ} (row : ∀ᶠ j in atTop, m j + 1 < 2 * j)
+    (far : Tendsto (fun j => (m j : ℝ) / (j : ℝ) ^ (4 / 7 : ℝ)) atTop atTop) :
+    (fun j => minimumSide (j ^ 2 - m j) - √((j ^ 2 - m j : ℕ) : ℝ)) ~[atTop]
+      (fun j => 10 / 3 * (3 / 2 : ℝ) ^ (2 / 5 : ℝ) * (m j : ℝ) ^ (2 / 5 : ℝ) *
+        (j : ℝ) ^ (-(4 / 5) : ℝ)) :=
+  WastedSpace.BelowInteger.relative_deletions row far
+
+end BelowInteger
+
+section SharpWaste
+
+open WastedSpace WastedSpace.SharpWaste MeasureTheory Set
+open scoped ENNReal
+
+example (k : ℕ) (r : ℝ) {v : ℝ} (hv : v ≤ 0) :
+    min (ENNReal.ofReal r) (ENNReal.ofReal (1 - r) - ENNReal.ofReal (-v)) ≤
+      ‖gridPhase (k + r) - gridPhase v‖ₑ :=
+  shortfall_le_chord k r hv
+
+example :
+    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ ∀ {k n : ℕ} {r τ ε : ℝ}, 0 < τ → τ ≤ δ →
+      0 < ε → ε ≤ r → ε ≤ 1 - r →
+      ∀ (P : Packing (Fin n) (k + r) (k + r)) (d : TransportDirection),
+      volume {x ∈ Icc 0 (k + r) | (∫⁻ t, ENNReal.ofReal
+          ((P.weightDensity (fun i => min (P.tile i).inclination τ) (d.physical (x, t))) ^ 2)) ≤
+          ENNReal.ofReal ((2 - τ ^ 2) * (1 - r - ε))} ≤
+        ENNReal.ofReal (C * (P.waste / τ + τ * P.waste ^ 2) / ε) :=
+  exists_capped_lineEnergy_bound
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {k n : ℕ} {r τ δ ε : ℝ},
+      0 < τ → τ ≤ η → 0 < δ → δ ≤ Real.pi / 8 → τ ≤ δ ^ 2 →
+      0 < ε → ε ≤ r → ε ≤ 1 - r →
+      ∀ (P : Packing (Fin n) (k + r) (k + r)) (d : TransportDirection),
+      volume {x ∈ Icc 0 (k + r) | lineEnergy d (signedField P.pinwheelCompletion δ) x ≤
+          ENNReal.ofReal ((2 - τ ^ 2) * (1 - r - ε))} ≤
+        ENNReal.ofReal (C * (P.waste / τ + τ * P.waste ^ 2) / ε) :=
+  exists_signed_lineEnergy_bound
+
+example :
+    ∃ C > (0 : ℝ), ∀ {r : ℝ}, 0 < r → r < 1 → ∃ K : ℕ, ∀ k ≥ K,
+      let L := (k : ℝ) + r
+      let u := L ^ (-(1 / 20) : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L) {M : ℝ}, P.waste ≤ M * L ^ (3 / 5 : ℝ) →
+      ∀ d : TransportDirection,
+      volume {x ∈ Icc 0 L | min (lineEnergy d (cappedTilt P (u ^ 6)) x)
+          (∫⁻ t, ENNReal.ofReal ((signedField P.pinwheelCompletion u (d.physical (x, t))) ^ 2)) ≤
+          ENNReal.ofReal (2 * (1 - r) - 3 * u)} ≤
+        ENNReal.ofReal (C * (M + M ^ 2) * L ^ (19 / 20 : ℝ)) :=
+  straight_line_energy
+
+example (z : Point) {r : ℝ} (hr : 0 < r) {f : Point → ℝ} (hf : ContDiff ℝ 1 f) :
+    (∫ p in box z r, |f p - boxMean z r f|) ≤ 2 * r * boxVariation z r f ∧
+    (∫ p in box z r, (f p - boxMean z r f) ^ 2) ≤ boxVariation z r f ^ 2 :=
+  box_poincare z hr hf
+
+example :
+    ∃ C > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {R : ℝ}, 0 < R → ∀ i j, (tile i).closedTile ⊆ box z R →
+      (tile j).closedTile ⊆ box z R →
+      orientationDist (tile i).angle (tile j).angle ≤
+        C * ∫ p in box z R, (localWaste (⋃ k, (tile k).closedTile)ᶜ 10 p).toReal :=
+  exists_orientationDist_box_bound
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 →
+      boxWaste tile z (100 * M / e) ≤ η →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let r := 20 * M / e
+      let β := boxMean z r (referenceField tile)
+      let a := tileField tile (fun j => |(tile j).signedAngle - β|)
+      (∀ j, (box z (r + 100) ∩ (tile j).closedTile).Nonempty →
+        (tile j).inclination ≤ Real.pi / 8) ∧
+      e * (∫ p in box z r, a p) + (∫ p in box z r, a p ^ 2) ≤
+        C * M * boxWaste tile z (100 * M / e) :=
+  local_angle_estimate
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L),
+      0 ≤ L → ∀ {M e τ t : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 → 0 < τ → τ ≤ η → 0 < t →
+      let tile := P.pinwheelCompletion
+      let r := 20 * M / e
+      ∃ S : Set Point, MeasurableSet S ∧
+      volume S ≤ ENNReal.ofReal (C * (M ^ 2 / τ + M / t) * P.waste / e ^ 2) ∧
+      ∀ z ∉ S, boxWaste tile z (100 * M / e) ≤ τ ∧
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let β := referenceAngle tile z r
+      let a := angleError tile β
+      |(tile i).signedAngle - β| ≤ t * e ∧
+      (∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → (tile i).inclination ≤ δ / 2 →
+        |signedField tile δ z - β| ≤ t * e) ∧
+      (∀ j, (box z (r + 100) ∩ (tile j).closedTile).Nonempty →
+        (tile j).inclination ≤ Real.pi / 8) ∧
+      e * (∫ p in box z r, a p) + (∫ p in box z r, a p ^ 2) ≤
+        C * M * boxWaste tile z (100 * M / e) :=
+  packing_reference_estimate
+
+example {ι : Type} {tile : ι → UnitSquare}
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (d : TransportDirection) {R r : ℝ} (hR : 0 ≤ R) (buf : 2 * R + 2 ≤ r) :
+    ∃ B, VariationBound (rotatedPhase tile frame d) R B ∧
+      (∫ x in spanI R, B x) ≤ 2 * Real.pi * boxWaste tile frame.center r +
+        (2 * Real.pi + 8) * ∫ p in box frame.center r, angleError tile frame.angle p :=
+  exists_rotated_variation hd frame d hR buf
+
+example {F : Point → ℂ} {R : ℝ} {B : ℝ → ℝ} (h : VariationBound F R B)
+    (hr : 0 < R) (hf : Measurable F) (hu : ∀ p, ‖F p‖ = 1)
+    {x t : ℝ} (hx : x ∈ Icc (-R) R) (ht : t ∈ Icc (-R) R) :
+    ‖F (x, t) - (2 * R)⁻¹ • ∫ y in Icc (-R) R, F (x, y)‖ ≤ B x :=
+  h.profile hr hf hu hx ht
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 →
+      boxWaste tile z (100 * M / e) ≤ η →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let R := 3 * M / e
+      let K := boxWaste tile z (100 * M / e)
+      let F := rotatedPhase tile ⟨z, referenceAngle tile z (20 * M / e)⟩
+      let V := fun d => ∫⁻ x in Icc (-R) R, eVariationOn (fun t => F d (x, t)) (Icc (-R) R)
+      let H := fun d (p : Point) => F d (p.1 / e, p.2 / e)
+      let E := fun d => ∫ p in box 0 (3 * M), ‖H d p - lineProfile (H d) (3 * M) p.1‖
+      V .horizontal + V .vertical ≤ ENNReal.ofReal (C * M * K / e) ∧
+      E .horizontal + E .vertical ≤ 6 * C * M ^ 2 * K :=
+  rotated_phase_estimates
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 →
+      boxWaste tile z (100 * M / e) ≤ η →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      ∀ c : ℂ, let frame := profileFrame tile z M e
+      let G := scaledPhase (rotatedPhase tile frame .vertical) e
+      let D := C * M * boxWaste tile z (100 * M / e) +
+        ∫ x in spanI (2 * M), ‖lineProfile G (3 * M) x - c‖
+      let err := fun p => ‖verticalCharacter tile p - affinePhase frame c p‖
+      (∀ y ∈ Icc (z.2 - M / e) (z.2 + M / e),
+        ∀ I ⊆ Icc (z.1 - M / e) (z.1 + M / e), e * (∫ x in I, err (x, y)) ≤ 2 * D) ∧
+      e ^ 2 * (∫ p in box z (M / e), err p) ≤ 4 * M * D :=
+  affine_error_from_profile
+
+example (q : UnitSquare) {ψ : Point → ℂ} {D : ℝ}
+    (hψ : Continuous ψ) (hd : 0 ≤ D)
+    (osc : ∀ p ∈ box q.center 1, ‖ψ p - ψ q.center‖ ≤ D) :
+    ‖(∫ p in q.openTile, ψ p * Fourier.planeMode 1 1 p) -
+      ∫ p in parallelBox q, ψ p * Fourier.planeMode 1 1 p‖ ≤
+      6 * D * |q.angle| + 64 * ‖ψ q.center‖ * q.angle ^ 2 :=
+  diagonal_tile_comparison q hψ hd osc
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 →
+      boxWaste tile z (100 * M / e) ≤ η →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let F := fun d => fun p : Point =>
+        rotatedPhase tile (profileFrame tile z M e) d (p.1 / e, p.2 / e)
+      ∀ a b, DiagonalTest (3 * M) 1 a → DiagonalTest (3 * M) 1 b →
+        ‖∫ x in spanI (3 * M), a x * lineProfile (F .vertical) (3 * M) x‖ *
+          ‖∫ x in spanI (3 * M), b x * lineProfile (F .horizontal) (3 * M) x‖ ≤
+          C * M ^ 3 * boxWaste tile z (100 * M / e) :=
+  diagonal_profile_bound
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e α : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 → 0 < α → α ≤ 1 / 4 →
+      boxWaste tile z (100 * M / e) ≤ η * α →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let frame := profileFrame tile z M e
+      α * e ≤ |Real.sin frame.angle| →
+      ∀ b : ℂ, e ^ 2 * (∫ p in box z (10 * M / e), ‖horizontalCharacter tile p - b‖) ≤ α * M ^ 2 →
+      ∃ c : ℂ, ‖c‖ = 1 ∧
+        (∫ x in spanI (2 * M), ‖lineProfile
+          (scaledPhase (rotatedPhase tile frame .vertical) e) (3 * M) x - c‖) ≤
+          C * M ^ 2 * boxWaste tile z (100 * M / e) / α :=
+  exists_constant_profile
+
+example :
+    ∃ C > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → ∀ i p, p ∈ (tile i).closedTile →
+      ‖capField tile δ p - capVector δ (tile i)‖ ≤ C * wasteAt tile p :=
+  exists_capField_error
+
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {M e α : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 → 0 < α → α ≤ 1 / 4 →
+      let tile := P.pinwheelCompletion
+      ∃ S : Set Point, MeasurableSet S ∧
+        volume S ≤ ENNReal.ofReal (A * M ^ 2 * P.waste / (α * e ^ 2)) ∧
+        ∀ z ∉ S, ∀ {a T δ : ℝ}, 3 * α ≤ a → 0 < δ → δ ≤ Real.pi / 8 →
+        (T + a / 3) * e ≤ δ / 2 →
+        (‖capField tile δ z‖ ∈ Icc (a * e) (T * e) ∨
+          ∃ i, z ∈ (tile i).closedTile ∧ (tile i).inclination ∈ Icc (a * e) (T * e)) →
+        let frame : UnitSquare := ⟨z, referenceAngle tile z (20 * M / e)⟩
+        let β := frame.angle
+        |Real.sin β| ∈ Icc (a / 3 * e) (2 * T * e) ∧
+        |signedField tile δ z - β| ≤ α / 2 * e ∧
+        |‖capField tile δ z‖ - abs β| ≤ α * e ∧
+        ∀ b : ℂ, e ^ 2 * (∫ p in box z (10 * M / e), ‖horizontalCharacter tile p - b‖) ≤ α * M ^ 2 →
+        ∃ c : ℂ, ‖c‖ = 1 ∧
+          let D := C * M ^ 2 * boxWaste tile z (100 * M / e) / α
+          let err := fun p => ‖verticalCharacter tile p - affinePhase frame c p‖
+          (∀ y ∈ Icc (z.2 - M / e) (z.2 + M / e),
+            ∀ I ⊆ Icc (z.1 - M / e) (z.1 + M / e), e * (∫ x in I, err (x, y)) ≤ 2 * D) ∧
+          e ^ 2 * (∫ p in box z (M / e), err p) ≤ 4 * M * D :=
+  packing_affine_estimate
+
+example :
+    ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {M e α : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 → 0 < α → α ≤ 1 / 4 →
+      let tile := P.pinwheelCompletion
+      ∃ S : Set Point, MeasurableSet S ∧
+        volume S ≤ ENNReal.ofReal (A * M ^ 2 * P.waste / (α * e ^ 2)) ∧
+        ∀ z ∉ S, ∀ {a T δ : ℝ}, 3 * α ≤ a → 0 < δ → δ ≤ Real.pi / 8 →
+        (T + a / 3) * e ≤ δ / 2 →
+        (‖capField tile δ z‖ ∈ Icc (a * e) (T * e) ∨
+          ∃ i, z ∈ (tile i).closedTile ∧ (tile i).inclination ∈ Icc (a * e) (T * e)) →
+        ∀ b c : ℂ,
+        e ^ 2 * (∫ p in box z (10 * M / e), ‖horizontalCharacter tile p - b‖) ≤ α * M ^ 2 →
+        e ^ 2 * (∫ p in box z (M / e), ‖verticalCharacter tile p - c‖) ≤ α * M ^ 2 →
+        α ^ 2 ≤ C * M * boxWaste tile z (100 * M / e) :=
+  packing_phase_separation
+
+example :
+    ∃ C > (0 : ℝ), ∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {R s : ℝ}, P.waste ≤ R → 0 < s → 1 ≤ R * s →
+        P.tiltTail (s ^ 2) * s ^ 3 ≤ C * R ^ 2 :=
+  fine_tiltTail_bound
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {R s : ℝ}, P.waste ≤ R → 0 < s → 1 ≤ R * s →
+        (∑ i, (P.tile i).inclination) ≤ n * s ^ 2 + C * R ^ 2 / s :=
+  inclination_sum_bound
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {R s : ℝ}, P.waste ≤ R → 0 < R → 0 < s →
+        cappedEnergy P s ≤ 16 * n / R ^ 4 + C * R ^ 2 * s :=
+  capped_energy_bound
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {s R : ℝ}, 0 < s → s ≤ 1 → P.waste ≤ R → 1 ≤ R * s →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+        volume {z | 2 * s ^ 2 ≤ ‖capField P.pinwheelCompletion δ z‖} ≤
+          ENNReal.ofReal (C * R ^ 2 / s ^ 3) :=
+  smoothed_tail_bound
+
+example (M : ℝ) (hm : 1 ≤ M) :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {x : ℝ}, 1 ≤ x → ∀ P : Packing (Fin n) (x ^ 15) (x ^ 15),
+      P.waste ≤ M * x ^ 9 → ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+      let g := fun z => ‖capField P.pinwheelCompletion δ z‖
+      let f := capVelocity P.pinwheelCompletion δ
+      (∫ z, g z + |f z|) ≤ C * x ^ 22 ∧
+      ∀ {l : ℝ}, 0 < l → l ≤ 1 →
+        (∫ z, min (g z) (l ^ 2 / x ^ 6) ^ 2) ≤ C * (l * x ^ 15 + x ^ 3) :=
+  straight_section_moments M hm
+
+example :
+    ∃ C > (0 : ℝ), ∀ {L M : ℝ} {n : ℕ} (P : Packing (Fin n) L L),
+      1 ≤ L → 1 ≤ M → P.waste ≤ M * L ^ (3 / 5 : ℝ) →
+      ∀ {x : ℝ}, 0 < x → (P.tiltTail x : ℝ) * Real.sqrt x ^ 3 ≤ C * M ^ 2 * L ^ (6 / 5 : ℝ) :=
+  all_tiltTail_bound
+
+example :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ (z : Point) {M e α : ℝ}, 10 ≤ M → 0 < e → e ≤ 1 → 0 < α → α ≤ 1 / 4 →
+      boxWaste tile z (100 * M / e) ≤ η * α →
+      ∀ i, z ∈ (tile i).closedTile → (tile i).inclination ≤ Real.pi / 16 →
+      let frame := profileFrame tile z M e
+      α * e ≤ |Real.sin frame.angle| →
+      ∀ b : ℂ, e ^ 2 * (∫ p in box z (10 * M / e), ‖verticalCharacter tile p - b‖) ≤ α * M ^ 2 →
+      ∃ c : ℂ, ‖c‖ = 1 ∧
+        e ^ 2 * (∫ p in box z (M / e), ‖horizontalCharacter tile p - columnPhase frame c p‖) ≤
+          6 * M * (C * M ^ 2 * boxWaste tile z (100 * M / e) / α) :=
+  local_column_model
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {e α δ τ h H : ℝ}, 0 < e → e ≤ 1 → 0 < α → α ≤ 1 / 4 →
+      0 < δ → δ ≤ Real.pi / 8 → 0 < τ → τ ≤ 1 → |h| ≤ 1 / e → 0 < H →
+      let tile := P.pinwheelCompletion
+      ∃ U : Set ℝ, MeasurableSet U ∧
+        volume U * ENNReal.ofReal H ≤ ENNReal.ofReal (C * P.waste / (τ * α * e ^ 2)) ∧
+        ∀ x ∉ U, ∃ V : Set ℝ, MeasurableSet V ∧ volume V ≤ ENNReal.ofReal H ∧
+          ∀ y ∉ V, (x, y) ∈ box 0 L → verticalFlat tile e α (x, y) →
+          ∀ {T : ℝ}, (T + α) * e ≤ δ / 2 →
+          ‖capField tile δ (x, y)‖ ∈ Icc (3 * α * e) (T * e) →
+          ∀ s ∈ ({h, -h} : Set ℝ),
+          shiftResidual (horizontalCharacter tile) s (signedField tile δ) (x, y) ≤
+            τ + 2 * Real.pi * T ^ 2 * e :=
+  column_ratio
+
+example {x r d ω : ℝ} (hd : 0 < d) (hd' : d ≤ r / 4)
+    (band : 2 * d * |ω| ≤ 1 / 4)
+    {G : Set ℝ} (mg : MeasurableSet G) (sub : G ⊆ Icc x (x + 2 * r))
+    (size : r ≤ volume.real G) (c : ℂ) :
+    r * d * |ω| ≤ 3 * ∫ y in G, ‖gridPhase (y * ω) - c‖ :=
+  slope_on_half hd hd' band mg sub size c
+
+example {x r s t : ℝ} (hr : 0 < r) (small : r * |s - t| ≤ 1 / 2)
+    {c : ℂ} (hc : ‖c‖ = 1) (b : ℂ) (H : ℝ → ℂ) (mh : Measurable H)
+    (nh : ∀ y, ‖H y‖ = 1) :
+    r ^ 2 * |s - t| ≤ 12 * ((∫ y in Icc x (x + 2 * r), ‖H y - sectionPhase c s y‖) +
+        ∫ y in Icc x (x + 2 * r), ‖H y - sectionPhase b t y‖) :=
+  window_slope hr small hc b H mh nh
+
+example {v : Point → ℝ} {t₀ : ℝ} (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
+    (x z : ℝ) {l r : ℝ} (anchor : t₀ ∈ Icc l r) :
+    ∃ J : ℝ → ℝ, IntegrableOn J (Icc x z) ∧ (∀ y, 0 ≤ J y) ∧
+      (∫ y in Icc x z, J y) = windowCost F x z l r v ∧
+      ∀ t ∈ Icc l r, ∀ y, |F.jacobian t y - 1| ≤ J y :=
+  window_distortion F hv x z anchor
+
+example {v : Point → ℝ} {t₀ : ℝ} (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
+    {f : Point → ℝ} (hf : ContDiff ℝ 1 f)
+    {x z l r t : ℝ} (hx : x ≤ z) (anchor : t₀ ∈ Icc l r) (ht : t ∈ Icc l r)
+    {H K : ℝ → ℂ} (mh : Measurable H) (nh : ∀ y, ‖H y‖ = 1)
+    (mk : Measurable K) (nk : ∀ y, ‖K y‖ = 1) {c : ℂ} (hc : ‖c‖ = 1) (s : ℝ) :
+    let q := sourceIntegral F t f
+    let c' := drifted c s (F.position t x - x) (q x)
+    let W := windowCost F x z l r
+    (∫ u in Icc (F.position t x) (F.position t z), sectionError K c' s u) ≤
+      (∫ y in Icc x z, sectionError H c s y) +
+      (∫ y in Icc x z, pathResidual H K (F.position t) q y) +
+      2 * W v + (z - x) * (2 * Real.pi * (W f + |s| * W v)) :=
+  window_transport F hv hf hx anchor ht mh nh mk nk hc s
+
+example {C B T l v q R Z : ℝ} (hc : 0 ≤ C) (hb : 0 ≤ B)
+    (ht : 0 < T) (hl : T / 2 ≤ l)
+    (vel : v ≤ C * B) (src : q ≤ C * B * B) (res : R ≤ C * B)
+    (step : Z ≤ R + 2 * v + l * (2 * Real.pi * q)) :
+    Z / l ≤ C * B * (6 / T + 2 * Real.pi * B) :=
+  long_window_budget hc hb ht hl vel src res step
+
+example :
+    ∃ C > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → ∀ p,
+        ‖fderiv ℝ (signedField tile δ) p‖ ≤ C * wasteAt tile p ∧
+        ‖fderiv ℝ (smoothComponent tile (crossCap δ)) p‖ ≤ C * wasteAt tile p ∧
+        ‖fderiv ℝ (capVelocity tile δ) p‖ ≤ C * wasteAt tile p :=
+  field_gradients
+
+example :
+    ∃ C > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → ∀ d : TransportDirection,
+      let v := d.sectionVelocity (capVelocity tile δ)
+      ContDiff ℝ 1 v ∧ (∀ p, |transverseDerivative v p| ≤ C * wasteAt tile (d.physical p)) ∧
+      ∀ s, Nonempty (TransverseFlow v s) :=
+  packing_flow
+
+open Restart in
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {δ U e N s r a b : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → 0 < U → 0 < e → 0 < N →
+      C * N * e ≤ 1 / 4 → s ≤ r → ∀ m : ℕ, b - a = m * U →
+      let E := (diskArea 200).toReal * P.waste
+      3 * U + C * E ≤ b - a → ∀ d : TransportDirection,
+      let v := d.sectionVelocity (capVelocity P.pinwheelCompletion δ)
+      let w := windowDensity P.pinwheelCompletion ∘ d.physical
+      ∃ (F : TransverseFlow v s) (D : System) (ps : List Piece) (es : List Event),
+        D.wall = F.sectionEquiv ∧ D.cost = swept F w ∧ D.U = U ∧ D.B = N * (e * U) ∧
+        D.finish = r ∧ fresh D s a b ps ∧ ps.length = m ∧ Schedule D s ps es ∧
+        es.length * (N * (e * U)) ≤ E ∧
+        ∀ {K : ℝ}, 0 ≤ K → ∀ charge : Event → Piece → ℝ,
+        (∀ ev ∈ es, ∀ p ∈ ev.ends, ∃ t, live D t p ∧
+          charge ev p ≤ 2 * K * e * (F.position t p.right - F.position t p.left)) →
+        loss es charge ≤ 25 * K * E / N :=
+  packing_restart
+
+example {M α T K : ℝ} (hm : 10 ≤ M) (ha : 0 < α) (ha' : α ≤ 1 / 4)
+    (hk : 4 ≤ K) (kt : 32 * T ≤ K) :
+    ∃ A C : ℝ, 0 < A ∧ 0 < C ∧ ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {e δ : ℝ}, 0 < e → e ≤ 1 → 0 < δ → δ ≤ Real.pi / 8 → (T + α) * e ≤ δ / 2 →
+      let tile := P.pinwheelCompletion
+      let g := fun z => ‖capField tile δ z‖
+      let valid := fun z => g z ∈ Icc (3 * α * e) (T * e) ∧ horizontalFlat tile M e α z
+      ∀ {μ : Measure (Point × Point)} {B : ℝ≥0∞}, μ.map Prod.fst ≤ B • volume →
+        μ.map Prod.snd ≤ B • volume →
+      ∀ {U : Set Point}, MeasurableSet U → ∀ {R : Point → ℝ}, Integrable R → (∀ z, 0 ≤ R z) →
+      (∀ᵐ z ∂μ, valid z.1 ∧ valid z.2 ∧
+        (z.1 ∉ U → z.2 ∉ U → RowTransport tile z.1 z.2 M e T (R z.1))) →
+      (∫⁻ z, ENNReal.ofReal |g z.1 - g z.2| ∂μ) ≤
+        2 * B * (ENNReal.ofReal ((1 + 12 * K) * (C * P.waste / e + ∫ z, R z)) +
+          ENNReal.ofReal (T * e) * (ENNReal.ofReal (A * P.waste / e ^ 2) + volume U)) :=
+  packing_pairs hm ha ha' hk kt
+
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ slopeCutoffAngle → ∀ d : TransportDirection,
+      let v := d.sectionVelocity (capVelocity tile δ)
+      ∀ {t₀ a b l r : ℝ} (F : TransverseFlow v t₀), a ≤ b → l + 2 ≤ r →
+      t₀ ∈ Icc l r → (∀ t ∈ Icc l r, F.position t a + 3 ≤ F.position t b) →
+      let B := Restart.swept F (windowDensity tile ∘ d.physical) a b l r
+      let D := 2 * anchorTilt tile δ d a b t₀ + A * B
+      D ≤ δ / 2 → ∀ t ∈ Icc l r, ∀ {c : ℂ}, ‖c‖ = 1 → ∀ s : ℝ,
+      ∃ c' : ℂ, ‖c'‖ = 1 ∧
+        (∫ x in Icc (F.position t a) (F.position t b),
+          sectionError (phaseSection tile d t) c' s x) ≤
+        (∫ x in Icc a b, sectionError (phaseSection tile d t₀) c s x) +
+          C * B * (3 + 2 * Real.pi * (b - a) * (D + |s|)) :=
+  packing_window
+
+example (M α : ℝ) (hm : 1 ≤ M) (ha : 0 < α) (ha' : α ≤ 1 / 4) :
+    ∃ K X : ℝ, 0 < K ∧ 1 ≤ X ∧ ∀ {x : ℝ}, X ≤ x → ∀ {n : ℕ}
+      (P : Packing (Fin n) (x ^ 30) (x ^ 30)), P.waste ≤ M * x ^ 18 →
+      ∀ {δ h : ℝ}, 1 / x ^ 7 ≤ δ / 2 → δ ≤ slopeCutoffAngle → |h| ≤ x ^ 12 →
+      let d := 1 / x ^ 12
+      let tile := P.pinwheelCompletion
+      ∃ U : Set ℝ, MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (K * x ^ 29) ∧
+      ∀ a ∈ Icc 0 (x ^ 30), a ∉ U →
+        ∃ V : Set ℝ, MeasurableSet V ∧ volume V ≤ ENNReal.ofReal (x ^ 21) ∧
+        ∀ y ∈ Icc 0 (x ^ 30), y ∉ V → ∀ {T : ℝ}, (T + α) * d ≤ δ / 2 →
+          ‖capField tile δ (a, y)‖ ∈ Icc (3 * α * d) (T * d) →
+          ∀ s ∈ ({h, -h} : Set ℝ),
+          shiftResidual (horizontalCharacter tile) s (signedField tile δ) (a, y) ≤
+            1 / x ^ 3 + 2 * Real.pi * T ^ 2 * d :=
+  straight_ratio M α hm ha ha'
+
+example {α T B ε : ℝ} (ha : 0 < α) (ha' : α ≤ 1 / 4)
+    (nt : 0 ≤ T) (hb : 1 ≤ B) (pos : 0 < ε) :
+    ∃ H M e₀ : ℝ, 0 < H ∧ 10 ≤ M ∧ 0 < e₀ ∧
+      ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {δ e : ℝ}, 0 < δ → δ ≤ slopeCutoffAngle → 0 < e → e ≤ e₀ → H * e ≤ δ / 2 →
+      let tile := P.pinwheelCompletion
+      let g := fun z => ‖capField tile δ z‖
+      let valid := fun z => g z ∈ Icc (3 * α * e) (T * e) ∧ horizontalFlat tile M e α z
+      ∀ {μ : Measure (Point × Point)} {D : ℝ≥0∞}, μ.map Prod.fst ≤ D • volume →
+        μ.map Prod.snd ≤ D • volume →
+      (∀ᵐ z ∂μ, valid z.1 ∧ valid z.2 ∧ z.2.1 = z.1.1 ∧ |z.2.2 - z.1.2| ≤ B / e ^ 2) →
+      (∫⁻ z, ENNReal.ofReal |g z.1 - g z.2| ∂μ) ≤
+        2 * D * ENNReal.ofReal (ε * P.waste / e ^ 2) :=
+  separated_pairs ha ha' nt hb pos
+
+example (K M α : ℝ) (pk : 0 < K) (pm : 0 < M) (pa : 0 < α) :
+    ∃ J X : ℝ, 0 < J ∧ 1 ≤ X ∧ ∀ {x : ℝ}, X ≤ x → ∀ {n : ℕ}
+      (P : Packing (Fin n) (x ^ 30) (x ^ 30)), P.waste ≤ K * x ^ 18 →
+      ∀ {δ T : ℝ}, 1 / x ^ 4 ≤ δ / 2 → δ ≤ slopeCutoffAngle → 0 < T → T ≤ x ^ 2 →
+      ∀ d : TransportDirection, let tile := P.pinwheelCompletion
+      let v := d.sectionVelocity (capVelocity tile δ)
+      ∀ {s r : ℝ} (F : TransverseFlow v s), s ≤ -1 → gridPhase s = 1 → 0 ≤ r →
+      ∀ t ∈ Icc s r, ∃ Y : Set ℝ, volume Y ≤ ENNReal.ofReal (J * x ^ 23) ∧
+        ∀ y ∈ Icc 0 (x ^ 30), y ∉ Y → ∃ z, F.position t z = y ∧
+          ∀ a b, z ∈ Icc a b → b - a ≤ T →
+            Retained tile d F r M (1 / x ^ 6) α (1 / x ^ 3) a b :=
+  retained_windows K M α pk pm pa
+
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ slopeCutoffAngle → ∀ d : TransportDirection,
+      let tile := P.pinwheelCompletion
+      let v := d.sectionVelocity (capVelocity tile δ)
+      ∀ {s r M e α β a b : ℝ} (F : TransverseFlow v s), s ≤ -1 → s + 2 ≤ r →
+      Retained tile d F r M e α β a b → 3 + β ≤ b - a → A * β ≤ δ / 2 →
+      let B := Restart.swept F (windowDensity tile ∘ d.physical) a b s r
+      (∀ z ∈ sweptRegion F a b s r, ‖capField tile δ (d.physical z)‖ ≤ A * B) ∧
+      ∀ t ∈ Icc s r, ∃ c : ℂ, ‖c‖ = 1 ∧
+        (∫ x in Icc (F.position t a) (F.position t b), ‖phaseSection tile d t x - c‖) ≤
+          C * B * (3 + 2 * Real.pi * (b - a) * (A * B)) :=
+  long_window
+
+example {M α : ℝ} (hm : 10 ≤ M) (ha : 0 < α) (ha' : α ≤ 1 / 4) :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {e δ R : ℝ}, 0 < e → e ≤ 1 → 0 < δ → δ ≤ Real.pi / 8 → 0 < R → R ≤ 1 / e →
+      let tile := P.pinwheelCompletion
+      ∃ S : Set Point, MeasurableSet S ∧
+        volume S ≤ ENNReal.ofReal (C * P.waste / (R * e ^ 3)) ∧
+        ∀ z ∈ box 0 L, z ∉ S → horizontalFlat tile M e α z →
+        ∀ {T : ℝ}, (T + α) * e ≤ δ / 2 → (T + α) ^ 2 * e ≤ α →
+          ‖capField tile δ z‖ ∈ Icc (3 * α * e) (T * e) →
+          ShortFit tile δ R α e z ∧
+          ∀ {v : Point → ℝ} {s r β a b j k : ℝ} (F : TransverseFlow v s),
+            Retained tile .vertical F r M e α β a b →
+            Icc (z.2 - 10 * M / e) (z.2 + 10 * M / e) ⊆ Icc s r →
+            z.1 ∈ Icc (F.position z.2 j) (F.position z.2 k) →
+            F.position z.2 k - F.position z.2 j ≤ R → R + (b - a) + β ≤ M / e →
+            ∀ t, Disjoint (Icc (F.position t j) (F.position t k))
+              (Icc (F.position t a) (F.position t b)) :=
+  eligible_rows hm ha ha'
+
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ slopeCutoffAngle →
+      let v := TransportDirection.vertical.sectionVelocity (capVelocity tile δ)
+      ∀ {s a b l r : ℝ} (F : TransverseFlow v s), l + 2 ≤ r →
+      let W := fun u => F.position u b - F.position u a
+      ∀ {R α e T : ℝ}, (∀ u ∈ Icc l r, 3 ≤ W u ∧ W u ≤ R) →
+      ∀ z p : Point, z.2 ∈ Icc l r → p.2 ∈ Icc l r →
+      z.1 ∈ Icc (F.position z.2 a) (F.position z.2 b) →
+      p.1 ∈ Icc (F.position p.2 a) (F.position p.2 b) →
+      ShortFit tile δ R α e z → ShortFit tile δ R α e p →
+      ‖capField tile δ z‖ ≤ T * e → ‖capField tile δ p‖ ≤ T * e →
+      W p.2 * (T * e) ≤ 1 / 2 →
+      let B := Restart.swept F (windowDensity tile) a b l r
+      let D := 2 * (W z.2 * ((T + α) * e)) + A * B
+      D ≤ δ / 2 →
+      (W p.2 / 2) ^ 2 * |signedField tile δ z - signedField tile δ p| ≤
+        12 * (2 * ((1 + 12 * Real.pi) * α * e * R ^ 2) +
+          C * B * (3 + 2 * Real.pi * W z.2 * (D + T * e))) :=
+  selected_slope
+
+example {C A N T α : ℝ} {e U : ℕ → ℝ}
+    (small : Filter.Tendsto e Filter.atTop (nhds 0))
+    (long : Filter.Tendsto U Filter.atTop Filter.atTop)
+    (thin : Filter.Tendsto (fun n => e n * U n) Filter.atTop (nhds 0)) :
+    Filter.Tendsto (fun n => slopeTolerance C A N T α (e n) (U n)) Filter.atTop
+      (nhds (192 * (50 * (1 + 12 * Real.pi) * α))) :=
+  slope_limit small long thin
+
+open Restart in
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+      let tile := P.pinwheelCompletion
+      let v := TransportDirection.vertical.sectionVelocity (capVelocity tile δ)
+      ∀ {s a b : ℝ} (F : TransverseFlow v s), s ≤ -1 →
+      ∀ {D : System} {ps : List Piece} {es : List Event},
+      D.wall = F.sectionEquiv → D.cost = swept F (windowDensity tile) →
+      fresh D s a b ps → s ≤ D.finish → Schedule D s ps es →
+      ∀ {α e T η N : ℝ}, 0 < e → 0 < η → 0 < N → D.B = N * (e * D.U) →
+      ∀ mark : Piece → Bool,
+      (∀ p ∈ ps, mark p = true → ∃ z : Point, z.2 ∈ Icc s D.finish ∧ live D z.2 p ∧
+        z.1 ∈ Icc (F.position z.2 p.left) (F.position z.2 p.right) ∧
+        ShortFit tile δ (5 * D.U) α e z ∧
+        ‖capField tile δ z‖ ∈ Icc ((η + 3 * α) * e) (T * e)) →
+      ((launches ps es).filter mark).length * (e * D.U) ≤
+        (C / η + 3 / N) * ((diskArea 200).toReal * P.waste) :=
+  selected_count
+
+example :
+    ∃ A > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → ∀ {w d M}, SectionWeight w d M →
+      ∀ K σ τ : ℝ, let f := signedField tile δ
+      let v := TransportDirection.vertical.sectionVelocity (capVelocity tile δ)
+      (∀ {a b : ℝ}, a ≤ b → a + d ≤ b → ∀ t : ℝ,
+        let L := weightedMean w d M (fun x => f (a + x, t))
+        let V := comparison K σ τ |L - σ|
+        (∫ y in Icc a b, max (V - ‖capField tile δ (y, t)‖) 0) ≤
+          2 * (b - a) * (A * ∫ y in Icc a b, windowDensity tile (y, t))) ∧
+      ∀ {s a b l r : ℝ} (F : TransverseFlow v s), a ≤ b →
+      (∀ t ∈ Icc l r, F.position t a + d ≤ F.position t b) →
+      l < r → r - l ≤ 1 → ∀ {J : ℝ}, 0 ≤ J →
+      (∀ t ∈ Icc l r, F.position t b - F.position t a ≤ J * M) →
+      let P := fun t => |wallMean F a w d M f t - σ|
+      let V := comparison K σ τ
+      (∫ t in Icc l r, (F.position t b - F.position t a) *
+        |V (interpolate P l r t) - V (P t)|) ≤
+          J * (A * Restart.swept F (windowDensity tile) a b l r) :=
+  comparison_cost
+
+open Restart in
+example {D : System} {ps : List Piece} {es : List Event}
+    {s a b : ℝ} (start : fresh D s a b ps) (st : s ≤ D.finish) (run : Schedule D s ps es)
+    {K e N : ℝ} (hk : 0 ≤ K) (he : 0 < e) (hn : 0 < N) (budget : D.B = N * (e * D.U))
+    (time slope floorVal profile : Event → Piece → ℝ)
+    (active : ∀ ev ∈ es, ∀ p ∈ ev.ends, live D (time ev p) p) :
+    loss es (fun ev p => comparison (2 * K * e) (slope ev p) (floorVal ev p) (profile ev p) *
+      width D (time ev p) p.left p.right) ≤ 25 * K * D.cost a b s D.finish / N :=
+  comparison_resets start st run hk he hn budget time slope floorVal profile active
+
+open WastedSpace.SharpWaste.Charging
+
+example :
+    ∃ K > (0 : ℝ), ∀ {ι : Type} (tile : ι → UnitSquare),
+      (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → ∀ d : TransportDirection,
+      let v := d.sectionVelocity (capVelocity tile δ)
+      ∀ {t₀ a b l r : ℝ} (F : TransverseFlow v t₀), a ≤ b → t₀ ∈ Icc l r →
+      (∀ t ∈ Icc l r, F.position t a + 12 ≤ F.position t b) →
+      let A := 2 * anchorTilt tile δ d a b t₀ +
+        K * Restart.swept F (windowDensity tile ∘ d.physical) a b l r
+      ∀ {ρ : ℝ}, 0 < ρ → ρ ≤ 1 / 10 → A < ρ ^ 3 / 1024 → A / (ρ / 2) < δ →
+      let X := transverse tile d 1
+      let Y := level tile d
+      ∃ S, Slabs (heights F X Y a b l r ρ) (rowError A ρ) S ∧
+        ∀ t ∈ S, ∃ i j σ,
+          let u := F.position t a + 2
+          let z := F.position t b - 2
+          Seed X Y i j u z t ρ σ ∧
+            Persistence X Y (fun k => (tile k).inclination) i j u z t ρ σ (rowError A ρ) :=
+  packing_slabs
+
+example {ι α : Type*} {tile : ι → UnitSquare}
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    {d : TransportDirection} {S : Finset α} {I : α → ι} {a b t s : ℝ}
+    (once : Set.InjOn I S) (row : SampleRow (d.sectionTile ∘ tile ∘ I) S a b t)
+    (small : (b - a) * |s| ≤ 1 / 8) {c : ℂ} (hc : ‖c‖ = 1) :
+    let q := d.sectionTile ∘ tile ∘ I
+    ∃ z : ℝ, (∑ i ∈ S, |Interface.residual z s (q i)|) ≤
+      (∫ x in Icc a b, sectionError (phaseSection tile d t) c s x) +
+      ∑ i ∈ S, (Real.pi * (|(q i).angle| + |s| / 4) + 2 * |(q i).angle|) :=
+  upper_lift hd once row small hc
+
+example {ι : Type*} {η p q ρ : ℝ} (D : Interface ι η p q) (ne : 0 ≤ η)
+    (pr : 0 < ρ) (small : 8 * η ≤ ρ) (hp : ρ ≤ p) (hq : ρ ≤ q) (one : p + q = 1)
+    {m c l r s δ κ : ℝ} {P : ℝ → ℝ} (lr : l < r) (pm : 0 < m) (hc : 0 ≤ c)
+    (lo : |m * P l - abs (D.lower - s)| ≤ δ) (hi : |m * P r - abs (D.upper - s)| ≤ δ)
+    (nk : 0 ≤ κ) (sk : κ ≤ 2) (cost : 4 * D.loss s + 2 * δ ≤ κ * (ρ * c / 4))
+    (φ : ℝ → ℝ) (contract : ∀ x y, |φ x - φ y| ≤ |x - y|) :
+    ENNReal.ofReal m *
+      eVariationOn (fun t => φ (cut (c / m) (interpolate P l r t))) (Icc l r) ≤
+        ENNReal.ofReal ((2 + κ) * (1 + 24 * η / ρ) * D.area) :=
+  interface_variation D ne pr small hp hq one lr pm hc lo hi nk sk cost φ contract
+
+example {α : Type*} {η : ℝ} {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L) (hl : 0 ≤ L)
+    (W : Windows α) (D E : Family P.pinwheelCompletion η)
+    (slabs : ∀ k ∈ D.keys, ∃ i t, SlabUse W P.pinwheelCompletion k i t)
+    (smooth : ∀ k ∈ E.keys, SmoothUse W P.pinwheelCompletion k)
+    (δ : ℝ) {u : ℝ} (pu : 0 ≤ u) (long : ∀ k ∈ E.keys, u ≤ E.width k) :
+    2 * D.total + u ^ 2 * E.jumps δ ≤ 2 * P.waste :=
+  joint_charge P hl W D E slabs smooth δ pu long
+
+example {τ ρ η κ : ℝ} {α β γ : Type*} {n : ℕ} {L : ℝ}
+    (P : Packing (Fin n) L L) (hl : 0 ≤ L)
+    (W : Windows γ) (F G : Family P.pinwheelCompletion η)
+    (slabs : ∀ k ∈ F.keys, ∃ i t, SlabUse W P.pinwheelCompletion k i t)
+    (smooth : ∀ k ∈ G.keys, SmoothUse W P.pinwheelCompletion k)
+    (S : Finset β) (D : β → Piece α η ρ κ) (fit : Matched S D F)
+    (A : Accuracy τ ρ η κ) (δ : ℝ)
+    (long : ∀ k ∈ G.keys, 1 - ρ - 4 * η ≤ G.width k) :
+    (∑ i ∈ S, (D i).variation) + ENNReal.ofReal (G.jumps δ) ≤
+      ENNReal.ofReal ((2 + τ) * P.waste) :=
+  finite_charge P hl W F G slabs smooth S D fit A δ long
+
+example (f : ℝ → ℝ) (c : ℝ) (S : Set ℝ) :
+    eVariationOn (fun t => min (f t) c) S + eVariationOn (fun t => cut c (f t)) S =
+      eVariationOn f S :=
+  variation_split f c S
+
+example :
+    ∃ A M J : ℝ, 0 < A ∧ 0 < M ∧ 0 < J ∧ ∀ {α : Type*} {ι : Type} {tile : ι → UnitSquare}
+      {W : Windows α} {ρ η κ τ δ : ℝ} {G : Family tile η},
+      Accuracy τ ρ η κ → (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →
+      0 < δ → δ ≤ Real.pi / 8 → Complete W G ρ → ∀ {d p}, Active W tile d p ρ η →
+      ∀ v : ℝ, |v| ≤ 2 * δ → |fderiv ℝ (sectionAngle tile δ d) p (v, 1)| ≤
+        G.price δ (localLoss A M J ρ η δ) d p :=
+  smooth_price
+
+example :
+    ∃ A M J : ℝ, 0 < A ∧ 0 < M ∧ 0 < J ∧
+    ∀ {α : Type*} [Fintype α] {n : ℕ} {L δ ρ η κ τ : ℝ}
+      (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {Q : α → Tube P.pinwheelCompletion δ} {R : α → Work}, Parallel Q →
+      (∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H) →
+      0 < δ → δ ≤ Real.pi / 8 → Accuracy τ ρ η κ →
+      (∑ i, (Q i).total (R i)) ≤
+        ENNReal.ofReal ((2 + τ + excess A M J ρ η δ) * P.waste) :=
+  common_charge
+
+example {l γ h : ℝ} {I : Set ℝ} {w : ℝ → ℝ}
+    (pl : 0 < l) (pg : 0 < γ) (g : γ ≤ 1 / 10) (ph : 0 < h)
+    (large : 10 ≤ γ * l) (slow : 3 ≤ h * (γ * l))
+    (distortion : ∀ t ∈ I, |w t - l| ≤ γ * l) :
+    ∃ f D M L, Padded f D M L ∧ 12 ≤ D ∧ 1 ≤ h * D ∧ L ≤ h ∧ D * L ≤ 3 / γ ∧
+      (1 - 5 * γ) * l ≤ M ∧ l ≤ 2 * D ∧
+      ∀ t ∈ I, D ≤ w t ∧ w t ≤ (1 + γ) * l :=
+  launch_weight pl pg g ph large slow distortion
+
+example {α : Type*} [Fintype α] {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
+    (Q : α → Tube tile δ) (R : α → Work) (long : α → Bool) (ν : α → Measure ℝ)
+    (d : TransportDirection) :
+    movingMeasure Q R long ν d univ = along Q d (moving Q R long ν) ∧
+    ∀ x : ℝ, movingMeasure Q R long ν d {p | (d.physical.symm p).1 = x} = 0 :=
+  moving_measure Q R long ν d
+
+example :
+    ∃ A M J : ℝ, 0 < A ∧ 0 < M ∧ 0 < J ∧
+    ∀ {α β : Type*} [Fintype α] [Fintype β] {n : ℕ}
+      {L δ ρ η κ τ m ε T e K N C E : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {Q : α → Tube P.pinwheelCompletion δ} {R : α → Work} {long : α → Bool},
+      Parallel Q → (∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H) →
+      0 < δ → δ ≤ Real.pi / 8 → Accuracy τ ρ η κ →
+      0 ≤ K → 0 < e → 0 < N → 0 ≤ C → 0 < E →
+      Selection Q R long L m ε T K e →
+      ∀ Y : β → Batch e N, (∑ j, (Y j).cost) ≤ C * E → AssignedEnds long Q R Y →
+      ∃ ν : α → Measure ℝ,
+        (∀ i, TimeMeasure ((Q i).value (R i)) (R i).first (R i).last (ν i)) ∧
+        ∀ μ : ℝ, six Q R long T μ ν / ENNReal.ofReal E ≤
+          ENNReal.ofReal (multiplier m ε (τ + excess A M J ρ η δ) * (P.waste / E)
+            + 25 * C * (K / N)) :=
+  six_terms
+
+example :
+    ∃ K J C A : ℝ, 0 < K ∧ 0 < J ∧ 0 < C ∧ 0 < A ∧
+    ∀ u ξ : ℝ, 0 < u → 0 < ξ →
+    ∃ ρ > (0 : ℝ), ∀ D > (0 : ℝ), ∃ h > (0 : ℝ), ∃ δ₀ > (0 : ℝ),
+    ∀ {α : Type*} [Fintype α] {n : ℕ} {L δ : ℝ}
+      (P : Packing (Fin n) L L), 0 ≤ L → 0 < δ → δ ≤ δ₀ →
+      ∀ {Q : α → Tube P.pinwheelCompletion δ}, Parallel Q →
+      (∀ i, ∃ q b, (Q i).Scaled q K J A ρ ξ D h b) →
+      ∀ a b : α → ℝ, (∀ i, (Q i).l + 2 ≤ a i ∧ a i ≤ b i ∧ b i ≤ (Q i).r - 3) →
+      ∃ R : α → Work,
+        (∀ i, (R i).first ∈ Icc (a i - 1 / 4) (a i) ∧ (R i).last ∈ Icc (b i) (b i + 1 / 4)) ∧
+        δ ≤ Real.pi / 8 ∧ (∃ η κ, ∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H) ∧
+        (∀ i, (Q i).total (R i) ≠ ∞) ∧
+        ∀ {β : Type*} [Fintype β] {long : α → Bool} {m ε T e k N c E : ℝ},
+          0 ≤ k → 0 < e → 0 < N → 0 ≤ c → 0 < E →
+          Selection Q R long L m ε T k e →
+          ∀ Y : β → Batch e N, (∑ j, (Y j).cost) ≤ c * E → AssignedEnds long Q R Y →
+          ∃ ν : α → Measure ℝ,
+            (∀ i, TimeMeasure ((Q i).value (R i)) (R i).first (R i).last (ν i)) ∧
+            ∀ μ : ℝ, six Q R long T μ ν / ENNReal.ofReal E ≤
+              ENNReal.ofReal (multiplier m ε u * (P.waste / E) + 25 * c * (k / N)) :=
+  stage
+
+example {z : ℕ → ℝ≥0∞} {w m ε u k N : ℕ → ℝ} {C D : ℝ}
+    (mass : Tendsto m atTop (nhds 1)) (width : Tendsto ε atTop (nhds 0))
+    (loss : Tendsto u atTop (nhds 0)) (reset : Tendsto (fun j => k j / N j) atTop (nhds 0))
+    (bounded : ∀ᶠ j in atTop, 0 ≤ w j ∧ w j ≤ D)
+    (estimate : ∀ᶠ j in atTop, z j ≤
+      ENNReal.ofReal (multiplier (m j) (ε j) (u j) * w j + 25 * C * (k j / N j))) :
+    ∀ t > (0 : ℝ), ∀ᶠ j in atTop, z j ≤ ENNReal.ofReal (2 * w j + t) :=
+  six_limit mass width loss reset bounded estimate
+
+open WastedSpace.SharpWaste.Spans WastedSpace.FourAngles Asymptotics
+
+example {f g : ℝ → ℝ} {η : ℝ} (p : 0 < η) (cf : Continuous f) (ig : Integrable g)
+    (ng : ∀ t, 0 ≤ g t)
+    (step : ∀ x y, |f x - f y| ≤ ∫ t in uIcc x y, g t) :
+    Mask (mask η f) (fun t => (4 / η) * g t) ∧
+    Mask (mask η (-f)) (fun t => (4 / η) * g t) ∧
+    ∀ t, mask η f t + mask η (-f) t ≤ 1 :=
+  opposite_masks p cf ig ng step
+
+example :
+    ∃ C B : ℝ, 0 < C ∧ 0 < B ∧
+    ∀ {n : ℕ} {L δ : ℝ} (P : Packing (Fin n) L L),
+    0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 → ∀ d : TransportDirection,
+    let v := d.sectionVelocity (capVelocity P.pinwheelCompletion δ)
+    let q := magnitude P.pinwheelCompletion δ d
+    (∫⁻ t, lineFlux v t) ≤ ENNReal.ofReal (B * P.waste) ∧
+    ∃ w : Point → ℝ≥0∞, (∫⁻ p, w p) ≤ ENNReal.ofReal (C * P.waste) ∧
+    ∀ {α : Type*} [Fintype α] {T : α → Tube P.pinwheelCompletion δ} {U : α → Work}
+      {long : α → Bool} {m ε W k e ρ η κ Z : ℝ} {μ : α → Measure ℝ},
+    Parallel T → (∀ i, ∃ b a, (T i).Ready (U i) ρ η κ b a) →
+    (∀ i, (T i).total (U i) ≠ ∞) → 0 ≤ k → 0 < e → Selection T U long L m ε W k e →
+    (∀ i, TimeMeasure ((T i).value (U i)) (U i).first (U i).last (μ i)) →
+    SectionBound (shortSet T long d) T U Z →
+    let V := comparisonField T U long d
+    let K := 2 * k * e
+    ∀ {χ ψ φ g : ℝ → ℝ} {I : Set ℝ} {D h : ℝ} {H J H' J' : ℝ → ℝ → ℝ≥0∞},
+    Gate χ → MeasurableSet I → (∀ x ∉ I, χ x = 0) →
+    Mask ψ g → Mask φ g → (∀ t, ψ t + φ t ≤ 1) → Measurable g → 0 ≤ D →
+    Pairs q V χ ψ h D H J → Pairs q V χ φ (-h) D H' J' →
+    Measurable (Function.uncurry J) → Measurable (Function.uncurry J') →
+    2 * (bulk H + bulk H') ≤ ENNReal.ofReal |h| *
+      (movingMeasure T U long μ d (zone d I) + residual Z K (2*δ) v ψ φ g) +
+      2 * (pairError V q v J w K (2*δ) D h + pairError V q v J' w K (2*δ) D (-h)) :=
+  packing_return
+
+example {r a s E e b f : ℝ} {z : ℝ≥0∞}
+    {P N : ℝ≥0∞}
+    {M peak phase jump total bad loss u v w : ℝ}
+    (pa : 0 < a) (nf : 0 ≤ f)
+    (energy : 2 * (1 - r) ≤ a * M + loss)
+    (moment : M ≤ a / distance a * peak + phase + u)
+    (peaks : peak ≤ normalized E P / 2 + v)
+    (angles : phase ≤ (distance a / 8 + f / 2) * jump +
+      (2 * f + 2 * b ^ 3 * e ^ 2) * total + b * bad)
+    (back : jump ≤ normalized E N / 2 + w)
+    (account : P + N ≤ z) (fin : z / ENNReal.ofReal E ≠ ∞)
+    (small : loss + a * (a / distance a * v + u +
+      (distance a / 8 + f / 2) * w + f / 4 * normalized E N +
+      (2 * f + 2 * b ^ 3 * e ^ 2) * total + b * bad) ≤ tolerance s / 2) :
+    SpanTest r s a E z :=
+  span_estimate pa nf energy moment peaks angles back account fin small
+
+example {r b : ℝ} (h : r < 1) (p : 0 < b) :
+    coefficientAt r ≤ directionalCost r b ∧
+      (directionalCost r b = coefficientAt r ↔ b = optimizer r) :=
+  minimum h p
+
+example :
+    7.84052681683115 < coefficientAt (1/2) ∧ coefficientAt (1/2) < 7.84052681683116 :=
+  half_coefficient
+
+example {r : ℝ} (f : SpanFamilies r) (hr : 0 < r) (hu : r < 1) :
+    (fun k : ℕ => minimumWaste (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => orientationWaste 4 (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  SpanFamilies.asymptotic f hr hu
+
+example {r : ℝ} (supply : WindowSupply r) (hr : 0 < r) (hu : r < 1) :
+    (fun k : ℕ => minimumWaste (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => orientationWaste 4 (k + r)) ~[atTop]
+        (fun k => coefficientAt r * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  WindowSupply.asymptotic supply hr hu
+
+open Restart
+
+example {C M α K J A ρ ξ D γ : ℝ} (pc : 0 < C) (pm : 0 < M)
+    (pa : 0 < α) (pg : 0 < γ) (sg : γ ≤ 1 / 10) (nf : 0 ≤ ξ)
+    (pr : launchPrice K J A ρ γ ≤ D) :
+    ∃ B > (0 : ℝ), ∀ h δ₀ : ℝ, 0 < h → 0 < δ₀ →
+    ∃ X Y : ℝ, 1 ≤ X ∧ 0 < Y ∧ ∀ x ≥ X, ∀ W ≥ Y, W ≤ x ^ 2 →
+    ∀ δ : ℝ, 1 / x ^ 2 ≤ δ → δ ≤ 1 / x → 0 < δ ∧ δ ≤ δ₀ ∧ δ ≤ slopeCutoffAngle ∧
+    ∀ {n : ℕ} (P : Packing (Fin n) (x ^ 30) (x ^ 30)), P.waste ≤ C * x ^ 18 →
+    ∀ (d : TransportDirection) {s r : ℝ}
+      (F : TransverseFlow (d.sectionVelocity (capVelocity P.pinwheelCompletion δ)) s),
+    s ≤ -1 → gridPhase s = 1 → 0 ≤ r → s + 2 ≤ r →
+    ∃ (S : Finset ℤ) (Q : ↥S → Tube P.pinwheelCompletion δ),
+      LongGrid F r W M (1 / x ^ 6) α (1 / x ^ 3) K J A ρ ξ D h γ S Q ∧
+      Covers Q s r (x ^ 30) (B * x ^ 23) :=
+  long_family pc pm pa pg sg nf pr
+
+example :
+    ∃ C > (0 : ℝ), ∀ {d : TransportDirection} {n : ℕ} {L δ : ℝ}
+    (P : Packing (Fin n) L L), 0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
+    ∀ {s r U N e γ K J A ρ ξ D h k α : ℝ}
+      (F : TransverseFlow (d.sectionVelocity
+        (capVelocity P.pinwheelCompletion δ)) s) {Y : System},
+    Compatible F Y U N e → 0 < e → 0 ≤ k → 0 < γ → γ ≤ 1 / 10 → 0 ≤ ξ →
+    launchPrice K J A ρ γ ≤ D → ShortPrice K J A ρ D (3 * (k + 1)) N → 3 * k ≤ D →
+    0 < h → δ ≤ h → e * U ≤ h * δ → 10 ≤ γ * (U / 2) → 3 ≤ h * (γ * (U / 2)) →
+    e ≤ γ / 2 → C * N * e ≤ γ / 2 → (1 + γ) * (3 * U) * (k * e) ≤ 1 / 8 →
+    α ≤ 1 → 36 * (1 + 12 * Real.pi) * α ≤ h →
+    ∀ {p : Restart.Piece}, live Y r p → p.born + 2 ≤ r →
+    ∀ z : Point, z.2 ∈ Icc p.born r →
+      z.1 ∈ Icc (F.position z.2 p.left) (F.position z.2 p.right) →
+      TraceFit P d δ (3 * U) α e z →
+      ‖capField P.pinwheelCompletion δ (d.physical z)‖ ≤ k * e →
+      ∃ Q, ShortTube F p.left p.right p.born r z.2 (reading P.pinwheelCompletion δ d z)
+        K J A ρ ξ D h γ (e * U) k e Q :=
+  launched_piece
+
+example {M α : ℝ} (hm : 10 ≤ M) (pa : 0 < α) (sa : α ≤ 1 / 4) :
+    ∃ C > (0 : ℝ), ∀ {d : TransportDirection} {n : ℕ} {L : ℝ}
+    (P : Packing (Fin n) L L), 0 ≤ L →
+    ∀ {δ e U : ℝ}, 0 < e → e ≤ 1 → 0 < δ → δ ≤ Real.pi / 8 → 0 < U → 3 * U ≤ 1 / e →
+    let tile := P.pinwheelCompletion
+    ∃ S : Set Point, MeasurableSet S ∧
+      volume S ≤ ENNReal.ofReal (C * P.waste / (3 * U * e ^ 3)) ∧
+      ∀ z ∈ Icc 0 L ×ˢ Icc 0 L, z ∉ S → transverseFlat P d M e α z →
+      ∀ {k : ℝ}, (k + α) * e ≤ δ / 2 → (k + α) ^ 2 * e ≤ α →
+        ‖capField tile δ (d.physical z)‖ ∈ Icc (3 * α * e) (k * e) →
+        TraceFit P d δ (3 * U) α e z ∧
+        ∀ {s r W β N K J A ρ ξ D h γ : ℝ} {I : Finset ℤ}
+          {F : TransverseFlow (d.sectionVelocity (capVelocity tile δ)) s}
+          {Y : System} {Q : ↥I → Tube tile δ},
+          LongGrid F r W M e α β K J A ρ ξ D h γ I Q →
+          Compatible F Y U N e → 3 * U + W + β ≤ M / e →
+          Icc (z.2 - 10 * M / e) (z.2 + 10 * M / e) ⊆ Icc s r →
+          ∀ {p : Restart.Piece} {b : ℝ}, live Y b p → z.2 ∈ Icc p.born b →
+          z.1 ∈ Icc (F.position z.2 p.left) (F.position z.2 p.right) →
+          ∀ {T : Tube tile δ}, ShortTube F p.left p.right p.born b z.2 (reading tile δ d z)
+            K J A ρ ξ D h γ (e * U) k e T →
+            -3 * U ≤ T.a ∧ T.b ≤ L + 3 * U ∧ ∀ i, Disjoint T.region (Q i).region :=
+  grid_separation hm pa sa
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L), 0 ≤ L →
+      ∀ {δ U e N s r : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → 0 < U → 0 < e → 0 < N →
+      C * N * e ≤ 1 / 4 → s ≤ r →
+      ∀ {d : TransportDirection} (F : TransverseFlow
+        (d.sectionVelocity (capVelocity P.pinwheelCompletion δ)) s),
+        ∃ (Y : Batch e N) (S : Finset Life), BoardSchedule F r U Y S :=
+  board_schedule
+
+example :
+    ∃ C > (0 : ℝ), ∀ {M α : ℝ}, 10 ≤ M → 0 < α → α ≤ 1 / 4 →
+    ∃ B > (0 : ℝ), ∀ (d : TransportDirection) {n : ℕ} {L δ : ℝ}
+    (P : Packing (Fin n) L L),
+    0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
+    ∀ {s r W β U N e γ K J A ρ ξ D h k Z : ℝ}, 0 < U → 0 < N → 0 < e → 0 ≤ k →
+    0 < γ → γ ≤ 1 / 10 → 0 ≤ ξ → launchPrice K J A ρ γ ≤ D →
+    ShortPrice K J A ρ D (3 * (k + 1)) N → 3 * k ≤ D →
+    0 < h → δ ≤ h → e * U ≤ h * δ → 10 ≤ γ * (U / 2) → 3 ≤ h * (γ * (U / 2)) →
+    e ≤ γ / 2 → C * N * e ≤ γ / 2 → (1 + γ) * (3 * U) * (k * e) ≤ 1 / 8 →
+    36 * (1 + 12 * Real.pi) * α ≤ h → 3 * U ≤ 1 / e → 3 * U + W + β ≤ M / e →
+    (k + α) * e ≤ δ / 2 → (k + α) ^ 2 * e ≤ α →
+    s ≤ -(10 * M / e) → L + 10 * M / e ≤ r →
+    ∀ {I : Finset ℤ} {Q : ↥I → Tube P.pinwheelCompletion δ}
+      {F : TransverseFlow (d.sectionVelocity
+        (capVelocity P.pinwheelCompletion δ)) s},
+      LongGrid F r W M e α β K J A ρ ξ D h γ I Q → Covers Q s r L Z →
+      ∃ X : Set Point, MeasurableSet X ∧ volume X ≤ ENNReal.ofReal
+        (B * P.waste / (3 * U * e ^ 3)) ∧
+        ∃ f : Family P d s r δ W M e α β U N k K J A ρ ξ D h γ Z,
+          f.flow = F ∧ Anchored f (eligible P d M e α δ k X)
+            (reading P.pinwheelCompletion δ d) ∧
+          ∀ z, eligible P d M e α δ k X z → TraceFit P d δ (3 * U) α e z :=
+  direction_family
+
+example {n : ℕ} {L s r δ W M e α β U N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {d : TransportDirection}
+    {f : Family P d s r δ W M e α β U N k K J A ρ ξ D h γ Z}
+    {good : Point → Prop} {slope : Point → ℝ} (chosen : Anchored f good slope)
+    (start : s ≤ -4) (stop : L + 5 ≤ r) (pn : 0 < N) (pe : 0 < e) :
+    ∃ X : Set Point, MeasurableSet X ∧ volume X ≤
+      ENNReal.ofReal (75 * ((diskArea 200).toReal * P.waste) / (N * e)) ∧
+      ∀ R : ↥f.chosen → Work, (∀ i, Adjusted (f.short i) (R i)) →
+      ∀ x ∈ Icc 0 L ×ˢ Icc 0 L, good x → x ∉ X →
+        ∃ i, x.1 ∈ closedStrip (f.short i) x.2 ∧ x.2 ∈ Ioo (R i).first (R i).last :=
+  Anchored.cover chosen start stop pn pe
+
+open Joint in
+example {n : ℕ} {L s r δ W M e α β U N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L}
+    (f : ∀ j, Family P (Joint.axis j) s r δ W M e α β U N k K J A ρ ξ D h γ Z)
+    {a ε E u μ : ℝ} (hl : 0 ≤ L) (hp : 0 < δ) (hs : δ ≤ Real.pi / 8)
+    (pw : 0 < W) (pe : 0 < e) (pn : 0 < N) (nk : 0 ≤ k) (pad : 1 ≤ 3 * U)
+    (nz : 0 ≤ Z) (pg : 0 < γ) (sg : γ ≤ 1 / 10) (start : s ≤ -4) (stop : L + 5 ≤ r)
+    (scale : 0 < E) (low : P.waste / E ≤ coefficientAt a)
+    (err : max (multiplier (1 - 5 * γ) γ u - 2) 0 * coefficientAt a +
+      25 * (2 * (diskArea 200).toReal * coefficientAt a) * (k / N) ≤ ε)
+    {R : Index f → Work} (near : ∀ i, Adjusted (windows f i) (R i))
+    {η κ : ℝ} (ready : ∀ i, ∃ B H, (windows f i).Ready (R i) ρ η κ B H)
+    (spans : ∀ ν : Index f → Measure ℝ,
+      (∀ i, TimeMeasure ((windows f i).value (R i)) (R i).first (R i).last (ν i)) →
+      six (windows f) R (long f) W μ ν / ENNReal.ofReal E ≤
+        ENNReal.ofReal (2 * (P.waste / E) + ε) →
+      ∀ d, SectionBound (shortSet (windows f) (long f) d) (windows f) R
+        ((Z + 2 * (3 * U)) * (2 * k * e)) →
+        BothSpans (windows f) R (long f) W μ ν d a ε E) :
+    Samples P (windows f) R a ε E u :=
+  Joint.samples f (spec := usual a) (a := a) (μ := μ) hl hp hs pw pe pn nk pad nz pg sg
+    start stop scale low err near ready spans
+
+example {K J A ρ ξ γ k N M α D h δ₀ C : ℝ}
+    (pc : 0 < C) (pg : 0 < γ) (sg : γ ≤ 1 / 10) (nf : 0 ≤ ξ)
+    (pn : 0 < N) (nk : 0 ≤ k) (dp : launchPrice K J A ρ γ ≤ D)
+    (price : ShortPrice K J A ρ D (3 * (k + 1)) N) (scale : 3 * k ≤ D)
+    (ph : 0 < h) (pd : 0 < δ₀) (pm : 10 ≤ M) (pa : 0 < α) (sa : α ≤ 1 / 4)
+    (accuracy : 36 * (1 + 12 * Real.pi) * α ≤ h) :
+    ∃ B Z : ℝ, 0 < B ∧ 0 < Z ∧ ∀ᶠ x : ℝ in atTop,
+      ∀ δ : ℝ, 1 / x ^ 2 ≤ δ → δ ≤ 1 / x → 0 < δ ∧ δ ≤ δ₀ ∧ δ ≤ slopeCutoffAngle ∧
+      ∀ {n : ℕ} (P : Packing (Fin n) (x ^ 30) (x ^ 30)), P.waste ≤ C * x ^ 18 →
+        ∃ s r : ℝ, s ≤ -10 ∧ x ^ 30 + 10 ≤ r ∧
+          ∃ f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z, Anchors f B :=
+  common_scale pc pg sg nf pn nk dp price scale ph pd pm pa sa accuracy
+
+example {a : ℝ} (tests : MatchedTests a) (ha : 0 < a) (hu : a < 1) :
+    WindowSupply a :=
+  MatchedTests.supply tests ha hu
+
+example {a : ℝ} (tests : MatchedTests a) (ha : 0 < a) (hu : a < 1) :
+    (fun k : ℕ => minimumWaste (k + a)) ~[atTop]
+        (fun k => coefficientAt a * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => orientationWaste 4 (k + a)) ~[atTop]
+        (fun k => coefficientAt a * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  MatchedTests.asymptotic tests ha hu
+
+example :
+    ∃ C V Y : ℝ, 0 < C ∧ 0 < V ∧ 0 < Y ∧
+    ∀ {n : ℕ} {L δ : ℝ} (P : Packing (Fin n) L L), 0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
+    ∀ {d : TransportDirection} {s r W M e α β K J A ρ ξ D h γ : ℝ}
+      {F : TransverseFlow (d.sectionVelocity (capVelocity P.pinwheelCompletion δ)) s}
+      {S : Finset ℤ} {Q : ↥S → Tube P.pinwheelCompletion δ} {R : ↥S → Work} {η κ : ℝ},
+    LongGrid F r W M e α β K J A ρ ξ D h γ S Q → 0 < W → γ ≤ 1 / 10 →
+    0 < K → 0 < D → (D + Y) * β < δ →
+    (∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H) →
+    let g := magnitude P.pinwheelCompletion δ d
+    let cost := (2 * W + 2) * C * ((diskArea 200).toReal * P.waste)
+    movingError W Q R g F.position ≤ ENNReal.ofReal cost ∧
+    straightError W Q R g ≤ ENNReal.ofReal cost + ENNReal.ofReal (V * P.waste ^ 2) :=
+  two_approximations
+
+example :
+    ∃ C G T : ℝ, 0 < C ∧ 0 < G ∧ 0 < T ∧
+    ∀ {n : ℕ} {L δ : ℝ} (P : Packing (Fin n) L L),
+    0 ≤ L → 0 < δ → δ ≤ slopeCutoffAngle →
+    ∀ {d : TransportDirection} {s r W M e α β U N k K J A ρ ξ D h γ Z η κ : ℝ}
+      (f : Family P d s r δ W M e α β U N k K J A ρ ξ D h γ Z),
+    6 ≤ U → 0 < e → 0 < N → 0 ≤ k → 0 < α → 0 ≤ ξ → γ ≤ 1 / 10 →
+    3 * U * (k * e) ≤ 1 / 2 → tiltLimit T N k α U e ≤ δ / 2 →
+    2 * Real.pi * (3 * U) * (tiltLimit T N k α U e + k * e) ≤ 1 →
+    ∀ {X : Set Point}, Anchored f (eligible P d M e α δ k X)
+        (reading P.pinwheelCompletion δ d) →
+      (∀ z, eligible P d M e α δ k X z → TraceFit P d δ (3 * U) α e z) →
+    ∀ R : ↥f.chosen → Work, (∀ i, ∃ B H, (f.short i).Ready (R i) ρ η κ B H) →
+      ComparisonBounds f R C G :=
+  short_comparison
+
+example :
+    ∃ C G V H : ℝ, 0 < C ∧ 0 < G ∧ 0 < V ∧ 0 < H ∧
+    ∀ {K α N k D γ ξ : ℝ}, 0 < K → 0 < α → 0 < N → 0 ≤ k → 0 < D →
+      γ ≤ 1 / 10 → 0 ≤ ξ →
+    ∀ᶠ x : ℝ in atTop, ∀ {n : ℕ} {L δ : ℝ} {P : Packing (Fin n) L L},
+      0 ≤ L → 1 / x ^ 2 ≤ δ → δ ≤ slopeCutoffAngle →
+    ∀ {s r M J A ρ h Z B : ℝ}
+      {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}, Anchors f B →
+    ∀ R : Joint.Index f → Work, (∃ η κ, ∀ i, ∃ B H, (Joint.windows f i).Ready (R i) ρ η κ B H) →
+      Approximations f R C G V H :=
+  matched_approximations
+
+open Joint in
+example {M ε C V τ ξ γ : ℝ} (pm : 0 < M) (pe : 0 < ε)
+    (pc : 0 < C) (pv : 0 < V) (pt : 0 < τ)
+    (nf : 0 ≤ ξ) (fee : 2 * ξ * (diskArea 200).toReal * M ≤ ε / 8)
+    (sg : γ ≤ 1 / 10) {Z : ℝ} (nz : 0 ≤ Z) :
+    ∀ᶠ x : ℝ in atTop,
+    ∀ {n : ℕ} {δ : ℝ} {P : Packing (Fin n) (x ^ 30) (x ^ 30)},
+      0 < δ → δ ≤ Real.pi / 8 → P.waste ≤ M * x ^ 18 →
+    ∀ {s r m α N k K J A ρ D h G H : ℝ}
+      {f : Matched P x s r δ m α N k K J A ρ ξ D h γ Z}
+      {R : Index f → Work} {ν : Index f → Measure ℝ}, s ≤ -4 → x ^ 30 + 5 ≤ r →
+      (∀ i, Adjusted (windows f i) (R i)) → Approximations f R C G V H →
+      six (windows f) R (long f) (x ^ 2) (1 / x ^ 7) ν / ENNReal.ofReal (x ^ 18) ≤
+        ENNReal.ofReal (2 * M + ε) →
+      ∀ d,
+      let b := normalized (x ^ 18) (baseCost (windows f) R (long f) (x ^ 2) (1 / x ^ 7) d)
+      b ≤ 2 * M + ε ∧ ∀ E : Set ℝ, volume E ≤ ENNReal.ofReal (fraction M ε * x ^ 30) →
+        ∃ y ∈ Icc 0 (x ^ 30), y ∉ E ∧ excess (magnitude P.pinwheelCompletion δ d)
+          ((b / 2 + ε / 2) / x ^ 12) (x ^ 30) y ≤ ENNReal.ofReal (τ * x ^ 12) :=
+  capped_sections pm pe pc pv pt nf fee sg nz
+
+example {f g w : ℝ → ℝ} {S : Set ℝ} {x a b T η ε σ h : ℝ}
+    (r : SampleLine f g w S x a b T η ε σ)
+    (px : 0 < x) (ph : 0 < η) (small : |h| ≤ x ^ 21) {q : ℝ → ℝ≥0∞} (mq : Measurable q) :
+    (∫⁻ t in S, q (signShift f h t)) ≤ ∫⁻ t, q t :=
+  SampleLine.shift_integral r px ph small mq
+
+open Joint in
+example {a M ε σ C V : ℝ} (ha : 0 < a) (hu : a < 1)
+    (hm : 1 ≤ M) (pe : 0 < ε) (ps : 0 < σ) (pc : 0 < C) (pv : 0 < V) :
+    ∃ T η : ℝ, 0 < T ∧ 0 < η ∧ η ≤ 1 ∧
+    ∀ {ξ γ Z : ℝ}, 0 ≤ ξ → 2 * ξ * (diskArea 200).toReal * M ≤ ε / 8 →
+      γ ≤ 1 / 10 → 0 ≤ Z → ∀ᶠ x : ℝ in atTop,
+    ∀ {n l : ℕ} {δ : ℝ} {P : Packing (Fin n) (x ^ 30) (x ^ 30)},
+      (∃ r ∈ Icc (a / 2) a, x ^ 30 = (l : ℝ) + r) → 1 / x ^ 2 ≤ δ →
+      δ ≤ slopeCutoffAngle → P.waste ≤ M * x ^ 18 →
+    ∀ {s r m α N k K J A ρ D h G H : ℝ}
+      {f : Matched P x s r δ m α N k K J A ρ ξ D h γ Z}
+      {R : Index f → Work} {ν : Index f → Measure ℝ}, s ≤ -4 → x ^ 30 + 5 ≤ r →
+      (∀ i, Adjusted (windows f i) (R i)) → Approximations f R C G V H →
+      six (windows f) R (long f) (x ^ 2) (1 / x ^ 7) ν / ENNReal.ofReal (x ^ 18) ≤
+        ENNReal.ofReal (2 * M + ε) →
+      ∀ {p : ℝ}, |p| ≤ x ^ 12 → ∀ d,
+      let b := normalized (x ^ 18) (baseCost (windows f) R (long f) (x ^ 2) (1 / x ^ 7) d)
+      b ≤ 2 * M + ε ∧ ∀ E : Set ℝ, volume E ≤ ENNReal.ofReal (fraction M ε / 8 * x ^ 30) →
+      ∃ y ∈ Icc 0 (x ^ 30), y ∉ E ∧ ∃ w : ℝ → ℝ,
+      ∀ U : Set ℝ, MeasurableSet U → volume U ≤ ENNReal.ofReal (x ^ 23 / 2) →
+      ∃ S : Set ℝ, Disjoint S U ∧
+        SampleLine (traceLine P.pinwheelCompletion δ d y)
+          (fun t => magnitude P.pinwheelCompletion δ d (y,t)) w S x a b T η ε σ ∧
+        Increments P.pinwheelCompletion δ d y p x S :=
+  phase_lines ha hu hm pe ps pc pv
+
+open Real in
+example {I : Set ℝ} (mi : MeasurableSet I) {u v : ℝ → ℝ}
+    {right : Bool} {H E C z : ℝ}
+    (iu : IntegrableOn (fun t => (cos (u t))⁻¹ - 1) I)
+    (iv : IntegrableOn (fun t => (cos (v t))⁻¹ - 1) I)
+    (nh : 0 ≤ H) (sh : H ≤ 1 / 2)
+    (angles : ∀ t ∈ I, u t ∈ Icc 0 H ∧ v t ∈ Icc 0 H)
+    (phase : 4 * integerDistance (directed right (∫ t in I, (cos (v t))⁻¹ - 1) -
+      directed right (∫ t in I, (cos (u t))⁻¹ - 1) - directed right z) ≤ E)
+    (nz : 0 ≤ z) (cap : z ≤ C) (sc : C ≤ 1 / 4) (ne : 0 ≤ E) (se : E ≤ 1 / 2) :
+    ENNReal.ofReal z ≤ (∫⁻ t in I, ENNReal.ofReal (rise (u t) (v t))) +
+      ENNReal.ofReal (E / 4) + ENNReal.ofReal (4 * C * H) *
+        ∫⁻ t in I, ENNReal.ofReal |v t - u t| :=
+  wrap_integral mi iu iv nh sh angles phase nz cap sc ne se
+
+open Joint in
+example {a M ε σ C V : ℝ} (ha : 0 < a) (hu : a < 1)
+    (hm : 1 ≤ M) (pe : 0 < ε) (ps : 0 < σ) (pc : 0 < C) (pv : 0 < V) :
+    ∃ T η b₀ : ℝ, 0 < b₀ ∧ 0 < T ∧ 0 < η ∧ η ≤ 1 ∧
+    ∀ {m α m' α' : ℝ}, 0 < m → 0 < α → 0 < m' → 0 < α' →
+    ∀ {ξ γ Z K D : ℝ}, 0 ≤ ξ → 2 * ξ * (diskArea 200).toReal * M ≤ ε / 8 →
+      γ ≤ 1 / 10 → 0 ≤ Z → 0 < K → 0 < D → ∀ᶠ x : ℝ in atTop,
+    ∀ {n l : ℕ} {δ : ℝ} {P : Packing (Fin n) (x ^ 30) (x ^ 30)},
+      (∃ r ∈ Icc (a / 2) a, x ^ 30 = (l : ℝ) + r) → 1 / x ^ 2 ≤ δ →
+      δ ≤ slopeCutoffAngle → P.waste ≤ M * x ^ 18 →
+    ∀ {s r N k J A ρ h G H : ℝ}
+      {f : Matched P x s r δ m α N k K J A ρ ξ D h γ Z}
+      {R : Index f → Work} {ν : Index f → Measure ℝ}, s ≤ -10 → x ^ 30 + 10 ≤ r →
+      (∀ i, Adjusted (windows f i) (R i)) → Approximations f R C G V H →
+      (∃ l m, ∀ i, ∃ B H, (windows f i).Ready (R i) ρ l m B H) →
+      six (windows f) R (long f) (x ^ 2) (1 / x ^ 7) ν / ENNReal.ofReal (x ^ 18) ≤
+        ENNReal.ofReal (2 * M + ε) →
+      ∀ {p : ℝ}, 0 < p → p ≤ x ^ 12 → ∀ j,
+      let d := across (axis j)
+      let b := normalized (x ^ 18) (baseCost (windows f) R (long f) (x ^ 2) (1 / x ^ 7) d)
+      b ≤ 2 * M + ε ∧ ∃ y w cost S G,
+        ComparisonLine (f j) (traceLine P.pinwheelCompletion δ d y)
+          (fun t => magnitude P.pinwheelCompletion δ d (y,t)) w cost S G
+          x y a b T η ε (2 * σ) p (b₀ / x ^ 6) ∧
+        (∫⁻ t, ENNReal.ofReal (windowDensity P.pinwheelCompletion (d.physical (y,t)))) ≤ 1 ∧
+        (∀ i, ((f j).large i).clipped (R ⟨j,.inl i⟩) y ≤ 1 / x ^ 7) ∧
+        FlatPaths (f j) G y p m α ∧ FlatPaths (f j) G y p m' α' :=
+  comparison_pairs ha hu hm pe ps pc pv
+
+example {B t ζ : ℝ} (nb : 0 ≤ B) (pt : 0 < t) (st : t ≤ 1 / 2) (pz : 0 < ζ) :
+    ∃ m : ℝ, 10 ≤ m ∧ ∀ᶠ x : ℝ in atTop, JointSlab B m t ζ x :=
+  joint_slab nb pt st pz
+
+open Joint in
+example {B m t ζ x : ℝ} (good : JointSlab B m t ζ x)
+    {n : ℕ} {L s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {j : Bool} {p y a b T η ε σ : ℝ} {u g w cost : ℝ → ℝ} {S G : Set ℝ}
+    (c : ComparisonLine (f j) u g w cost S G x y a b T η ε σ p (B / x ^ 6))
+    (right : Bool) (flat : FlatPaths (f j) G y p m (t / 3)) (nt : 0 ≤ t)
+    (cut : 1 / x ^ 2 ≤ δ) (sg : γ ≤ 1 / 10) (nf : 0 ≤ ξ)
+    {C d : ℝ} (pd : 0 < d) (step : p * ((b / 2 + ε) / x ^ 12) ≤ C)
+    (sc : C ≤ 1 / 4) (se : phaseFee x (B / x ^ 6) ≤ 1 / 2)
+    (start : s ≤ -10) (stop : L + 10 ≤ r)
+    {R : Index f → Work} {V F V' F' : ℝ}
+    (adj : ∀ i, Adjusted (windows f i) (R i)) (approx : Approximations f R V F V' F')
+    (work : ∃ η κ, ∀ i, ∃ B H, (windows f i).Ready (R i) ρ η κ B H)
+    (low : ∀ i, ((f j).large i).clipped (R ⟨j, .inl i⟩) y ≤ 1 / x ^ 7) :
+    let peak := peakOn (windows f) R (long f) (x ^ 2) (1 / x ^ 7)
+      (across (axis j)) (min y (remote L right)) (max y (remote L right))
+    peak ≠ ∞ →
+    ENNReal.ofReal p * ENNReal.ofReal (2 * (1 - a) - 5 * σ) ≤
+      pathBudget x p C d t B ζ η σ ξ P.waste V peak
+        (pathMass (f j) G u y p right (jumpPart (t * (1 / x ^ 6)))) :=
+  energy_budget good (f := f) (j := j) c right flat nt cut sg nf pd step sc se start stop adj approx work low
+
+open Joint in
+example {x B C F t rate U : ℝ}
+    {n : ℕ} {L s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {j : Bool} {p y a b T η ε σ : ℝ} {u g w cost : ℝ → ℝ} {S G : Set ℝ}
+    (c : ComparisonLine (f j) u g w cost S G x y a b T η ε σ p (B / x ^ 6))
+    (right : Bool) (flat : FlatPaths (f j) G y p M α)
+    (cap : B ≤ k) (cut : 3 * α ≤ 2 * t) (pt : 0 < t)
+    (nr : 0 ≤ rate) (price : comparisonSlack F N α (x ^ 2) ξ (1 / x ^ 6) ≤
+      rate * (t * (1 / x ^ 6)))
+    (pg : 0 < γ) (sg : γ ≤ 1 / 10) (nc : 0 ≤ C)
+    (start : s ≤ -10) (stop : L + 10 ≤ r)
+    {R : Index f → Work} {V V' : ℝ} (covers : Guaranteed f U)
+    (adj : ∀ i, Adjusted (windows f i) (R i)) (approx : Approximations f R V F V' C)
+    (work : ∃ η κ, ∀ i, ∃ B H, (windows f i).Ready (R i) ρ η κ B H)
+    (fin : ∀ i, (windows f i).total (R i) ≠ ∞)
+    {ν : Index f → Measure ℝ}
+    (law : ∀ i, TimeMeasure ((windows f i).value (R i)) (R i).first (R i).last (ν i))
+    (bound : SectionBound (shortSet (windows f) (long f) (across (axis j))) (windows f) R
+      ((Z * x ^ 23 + 2 * (3 * x ^ 2)) * (2 * k * (1 / x ^ 6)))) :
+    let mass := returnOn (windows f) R (long f) ν
+      (across (axis j)) (min y (remote L right)) (max y (remote L right))
+    2 * pathMass (f j) G u y p right (jumpPart (t * (1 / x ^ 6))) ≤
+      jumpBudget x p B T η σ Z k δ C U rate P.waste mass :=
+  jump_budget (f := f) (j := j) c right flat cap cut pt nr price pg sg nc start stop covers adj approx work fin law bound
+
+example {a : ℝ} (ha : 0 < a) (hu : a < 1) : MatchedTests a :=
+  matched_tests ha hu
+
+example {f : ℝ → ℝ} {l r μ A h : ℝ}
+    (cf : Continuous f) (out : ∀ x, x ≤ l ∨ r ≤ x → f x = 0)
+    (ph : 0 < h) (ha : h ≤ A) (lt : A < μ)
+    (paid : eVariationOn (fun t => min (f t) μ) univ ≤ ENNReal.ofReal (2 * A))
+    (hit : ∃ x, h ≤ f x) :
+    ∃ u v, u ≤ v ∧ h ≤ f u ∧ h ≤ f v ∧
+      (∀ t ∈ Icc u v, 2 * h - A ≤ f t ∧ f t ≤ A) ∧
+      (∀ t ∉ Icc u v, f t < h) :=
+  principal_interval cf out ph ha lt paid hit
+
+example {n : ℕ} {L δ ρ η κ B H : ℝ}
+    {P : Packing (Fin n) L L} {Q : Tube P.pinwheelCompletion δ} {R : Work}
+    (hl : 0 ≤ L) (hp : 0 < δ) (hs : δ ≤ Real.pi / 8)
+    (ready : Q.Ready R ρ η κ B H) (flat : Q.slope = 0) (id' : Q.transform = id)
+    {a τ ε d μ : ℝ} (pd : 0 < d) (nt : 0 ≤ τ) (lt : τ < a) (ne : 0 ≤ ε)
+    (cutoff : (a + ε) * d < μ)
+    (paid : eVariationOn (fun t => min (Q.clipped R t) μ) univ ≤
+      ENNReal.ofReal (2 * ((a + ε) * d)))
+    (hit : ∃ x, (a - τ) * d ≤ Q.clipped R x) :
+    ∃ u v, u ≤ v ∧ (a - τ) * d ≤ Q.clipped R u ∧ (a - τ) * d ≤ Q.clipped R v ∧
+      (∀ t ∈ Icc u v, (a - 2 * τ - ε) * d ≤ Q.clipped R t ∧ Q.clipped R t ≤ (a + ε) * d) ∧
+      (∀ t ∉ Icc u v, Q.clipped R t < (a - τ) * d) :=
+  long_interval hl hp hs ready flat id' pd nt lt ne cutoff paid hit
+
+open WastedSpace.SharpWaste.ThreeAngles Real
+open scoped Topology
+
+example {r σ Bv Bh Th Tv Nv Nh : ℝ}
+    (hr : r < 1) (pos : 0 < σ)
+    (bv : 0 ≤ Bv) (bh : 0 ≤ Bh) (th : 0 ≤ Th)
+    (tv : 0 ≤ Tv) (nv : 0 ≤ Nv) (nh : 0 ≤ Nh)
+    (pv : 8 * (1 - r) * σ ≤ (Bv / 2) ^ 2 * Th)
+    (ph : 8 * (1 - r) * σ ≤ (Bh / 2) ^ 2 * Tv)
+    (jv : 16 * (1 - r) ≤ Bv / 2 * σ * Nv)
+    (jh : 16 * (1 - r) ≤ Bh / 2 * σ * Nh)
+    (total : Bv + Bh + Th + Tv + Nv + Nh ≤ 2 * coefficientAt r) :
+    let a := optimizer r
+    Bv = 2 * a ∧ Bh = 2 * a ∧ Th = 2 * a / 3 ∧ Tv = 2 * a / 3 ∧
+    Nv = 2 * a / 3 ∧ Nh = 2 * a / 3 ∧ σ = √(2 * a) :=
+  SharpWaste.ThreeAngles.coefficients hr pos bv bh th tv nv nh pv ph jv jh total
+
+example {a M lo hi H : ℝ} (ha : 0 < a) (hu : a < 1)
+    (hm : 1 ≤ M) (pl : 0 < lo) : SpanFamilies a (testsFor M lo hi H) :=
+  SharpWaste.ThreeAngles.separate_families ha hu hm pl
+
+example {r lo η : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pl : 0 < lo) (pe : 0 < η) (hi H : ℝ) :
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.waste ≤ (coefficientAt r + ε) * E →
+      ∃ (δ : ℝ) (ι : Type) (_ : Fintype ι) (Q : ι → Tube P.pinwheelCompletion δ)
+        (R : ι → Work) (long : ι → Bool) (W μ : ℝ) (ν : ι → Measure ℝ),
+        Parallel Q ∧ (∀ i, TimeMeasure ((Q i).value (R i)) (R i).first (R i).last (ν i)) ∧
+        (∃ m s K e, Selection Q R long L m s W K e) ∧
+        six Q R long W μ ν / ENNReal.ofReal E ≤ ENNReal.ofReal (2 * (P.waste / E) + ε) ∧
+        ∀ d ∈ Icc lo hi, HighAt P H d →
+          balanced Q R long W μ ν r η d E ∧
+          ∃ i, |(P.tile i).inclination * (L ^ (1 / 5 : ℝ)) ^ 2 - optimizer r| < η :=
+  SharpWaste.ThreeAngles.sharp_charges hr hu pl pe hi H
+
+example {r η : ℝ} (hr : 0 < r) (hu : r < 1) (pe : 0 < η) :
+    ∃ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let v := L ^ (1 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + ε) * L ^ (3 / 5 : ℝ) →
+        ∃ i j z, (P.tile i).inclination < (P.tile j).inclination ∧
+          (P.tile j).inclination < (P.tile z).inclination ∧
+          (∀ q, orientation (P.tile q).angle = orientation (P.tile i).angle ∨
+            orientation (P.tile q).angle = orientation (P.tile j).angle ∨
+            orientation (P.tile q).angle = orientation (P.tile z).angle) ∧
+          (P.tile i).inclination * v ^ 2 < η ∧
+          |(P.tile j).inclination * v ^ 2 - optimizer r| < η ∧
+          |(P.tile z).inclination * v - √(2 * optimizer r)| < η :=
+  three_orientation_sharp_tilts hr hu pe
+
+example {r η : ℝ} (hr : 0 < r) (hu : r < 1) (pe : 0 < η) :
+    ∃ ε > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + ε) * L ^ (3 / 5 : ℝ) →
+        ∃ i, (∀ j, (P.tile j).inclination ≤ (P.tile i).inclination) ∧
+          |(P.tile i).inclination * L ^ (1 / 5 : ℝ) - √(2 * optimizer r)| < η :=
+  three_orientation_high_tilt hr hu pe
+
+open Typical
+
+example {c : ℝ → ℝ} {a L E : ℝ} (h : Excess c a L E) (S : Set ℝ) :
+    (∫⁻ y in S, ENNReal.ofReal (c y)) ≤ ENNReal.ofReal a * volume S + ENNReal.ofReal (E * L) :=
+  h.control S
+
+example {r u v τ q η : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pu : 0 < u) (pv : 0 < v) (pt : 0 < τ) (pq : 0 < q) (pη : 0 < η)
+    (tiny : 9 * u < optimizer r)
+    (gap : u * (2 * optimizer r / 3) * √(2 * optimizer r) < 8 * v) :
+    ∃ ε > (0 : ℝ), ε ≤ 1 ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + ε) * L ^ (3 / 5 : ℝ) →
+        ∃ δ, 0 < δ ∧ δ ≤ Real.pi / 8 ∧
+          Separated P.pinwheelCompletion δ x (optimizer r) u η ∧
+          Budget P δ ε (fun j _ _ _ bill =>
+            Lines P.pinwheelCompletion δ j x (optimizer r) r u v τ q bill) :=
+  principal_profiles hr hu pu pv pt pq pη tiny gap
+
+example {α g : ℝ → ℝ} {x a Q ε : ℝ} (h : Matches α g x a Q ε) :
+    ∃ l s, 0 ≤ l ∧ l < s ∧ s ≤ x ^ 30 ∧ |(s - l) / x ^ 24 - Q / a ^ 2| ≤ ε ∧
+      ∀ z ∈ ({α,g} : Set (ℝ → ℝ)), ENNReal.ofReal (Q - ε) ≤ traceEnergy z ∧
+        traceEnergy z ≤ ENNReal.ofReal (Q + ε) ∧
+        (∫⁻ t, ENNReal.ofReal ((z t - block (Icc l s) (a / x ^ 12) t) ^ 2)) ≤ ENNReal.ofReal ε ∧
+        ∀ ρ > (0 : ℝ), (∫⁻ t in {t | ρ ≤ |z t * x ^ 12 - a|}, ENNReal.ofReal (z t ^ 2)) ≤
+          ENNReal.ofReal ((1 + a / ρ) * ε) := by
+  obtain ⟨l,s,hl,ls,hs,len,tiles,smooth⟩ := h
+  refine ⟨l,s,hl,ls,hs,len,?_⟩
+  simp only [mem_insert_iff,mem_singleton_iff]
+  rintro z (rfl|rfl)
+  · exact tiles
+  exact smooth
+
+example {r ε : ℝ} (hr : 0 < r)
+    (hu : r < 1) (pe : 0 < ε) :
+    ∃ σ > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ, 0 < δ ∧ δ ≤ Real.pi / 8 ∧ ∀ j : TransportDirection,
+        ∃ X : Set ℝ, MeasurableSet X ∧ volume X ≤ ENNReal.ofReal (ε * L) ∧
+          ∀ y ∈ Icc 0 L, y ∉ X →
+            Matches (fun t => raw P.tile (j.physical (y,t)))
+              (fun t => magnitude P.pinwheelCompletion δ j (y,t)) x a (2 * (1 - r)) ε :=
+  three_orientation_principal_intervals hr hu pe
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    coefficientAt r ≤ liminf (Gap.ratio r) atTop :=
+  Gap.lower_limit hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    Gap.StrictGap r ↔ ¬ Gap.SharpSequence r :=
+  Gap.strict_iff_no_sequence hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    Gap.StrictGap r ↔ ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      let extra := (orientationPackingNumber 4 L : ℝ) - orientationPackingNumber 3 L
+      c * E ≤ extra ∧ extra ≤ 1800 * E :=
+  Gap.strict_iff_count_gain hr hu
+
+example {r : ℝ} (hr : 0 < r) :
+    Gap.StrictGap r ↔ ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.waste ≤ (coefficientAt r + c) * E →
+        ∀ S : Finset Real.Angle, S.card ≤ 3 → c * E ≤ (Gap.outsideSet P S).card :=
+  Gap.strict_iff_many_outside hr
+
+example {r : ℝ} (gap : Gap.StrictGap r) (hr : 0 < r) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.waste ≤ (coefficientAt r + c) * E →
+        ∀ S : Finset Real.Angle, S.card ≤ 4 → (∀ i, orientation (P.tile i).angle ∈ S) →
+          ∀ θ ∈ S, c * E ≤ Gap.orientationCount P θ :=
+  gap.each_orientation hr
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) : ¬ Gap.SharpSequence r :=
+  Gap.no_sharp_sequence hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    coefficientAt r < liminf (Gap.ratio r) atTop :=
+  Gap.strict_gap hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    ∃ c > (1 : ℝ), ∀ᶠ k : ℕ in atTop, c * minimumWaste (k + r) ≤ orientationWaste 3 (k + r) :=
+  Gap.strict_comparison hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      let extra := (orientationPackingNumber 4 L : ℝ) - orientationPackingNumber 3 L
+      c * E ≤ extra ∧ extra ≤ 1800 * E :=
+  Gap.count_gain hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.waste ≤ (coefficientAt r + c) * E →
+        ∀ S : Finset Real.Angle, S.card ≤ 3 → c * E ≤ (Gap.outsideSet P S).card :=
+  Gap.many_outside hr hu
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+    ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let E := L ^ (3 / 5 : ℝ)
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.waste ≤ (coefficientAt r + c) * E →
+        ∀ S : Finset Real.Angle, S.card ≤ 4 → (∀ i, orientation (P.tile i).angle ∈ S) →
+          ∀ θ ∈ S, c * E ≤ Gap.orientationCount P θ :=
+  (Gap.strict_gap hr hu).each_orientation hr
+
+example (x y j k A C B D : ℂ) :
+    Gap.corners x y j k A A C C B B D D - (y - x) * (k - j) =
+      (C - A) * (D - B) :=
+  Gap.four_corners x y j k A C B D
+
+example (γ : ℝ) (h : Real.cos γ ≠ 0) :
+    Real.sin γ * Real.tan γ - (1 / Real.cos γ - 1) = 1 - Real.cos γ :=
+  Gap.high_speed γ h
+
+example {a b l : ℝ} (pl : 0 < l) (room : a + l ≤ b)
+    (f : ℝ → ℝ) (hf : Integrable f)
+    (he : Integrable (fun x => |f x - (Ico a b).indicator (fun _ => (1 : ℝ)) x|)) :
+    2 * l - 4 * (∫ x, |f x - (Ico a b).indicator (fun _ => (1 : ℝ)) x|) ≤
+      ∫ x, |f x - f (x - l)| :=
+  Gap.long_difference pl room f hf he
+
+example {r u v τ q η b : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pu : 0 < u) (pv : 0 < v) (pt : 0 < τ) (pq : 0 < q) (pη : 0 < η)
+    (tiny : 9 * u < optimizer r)
+    (gap : u * (2 * optimizer r / 3) * √(2 * optimizer r) < 8 * v)
+    (pb : 0 < b) (sb : 4 * b ≤ √(2 * optimizer r) / 2) :
+    ∃ ε > (0 : ℝ), ε ≤ 1 ∧ ε ≤ η ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + ε) * L ^ (3 / 5 : ℝ) →
+        ∃ δ, 0 < δ ∧ δ ≤ Real.pi / 8 ∧
+          Separated P.pinwheelCompletion δ x (optimizer r) u η ∧
+          ∃ z : Fin n, let d := (P.tile z).inclination * L ^ (1 / 5 : ℝ)
+          d ∈ Icc (√(2 * optimizer r) / 2) (2 * √(2 * optimizer r)) ∧
+          HighAt P (2 * optimizer r) d ∧
+          ∃ ζ ∈ Ioc 0 η, Typical.Bundle (Gap.priced b) P δ ε r ζ d (fun j _ _ _ bill =>
+            Lines P.pinwheelCompletion δ j x (optimizer r) r u v τ q bill) :=
+  Gap.shared_profiles hr hu pu pv pt pq pη tiny gap pb sb
+
+example {r b ε : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pb : 0 < b) (sb : 4 * b ≤ √(2 * optimizer r) / 2)
+    (pe : 0 < ε) (se : ε ≤ 1 / 64) :
+    ∃ σ > (0 : ℝ), σ ≤ ε ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ, 0 < δ ∧ δ ≤ Real.pi / 8 ∧ Gap.Cuts P δ x a r ε ∧
+          ∃ z : Fin n, let d := (P.tile z).inclination * L ^ (1 / 5 : ℝ)
+          d ∈ Icc (√(2 * a) / 2) (2 * √(2 * a)) ∧ HighAt P (2 * a) d ∧
+          ∃ ζ ∈ Ioc 0 ε, ∃ u v τ : ℝ, u ≤ a ∧
+            Typical.Bundle (Gap.priced b) P δ σ r ζ d (fun j _ _ _ bill =>
+            Lines P.pinwheelCompletion δ j x a r u v τ (ε / 5) bill) :=
+  Gap.common_sections hr hu pb sb pe se
+
+example {r b ε B : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pb : 0 < b) (sb : 4 * b ≤ √(2 * optimizer r) / 2)
+    (pB : 0 < B) (pe : 0 < ε) (se : ε ≤ 1 / 64) :
+    ∃ σ > (0 : ℝ), σ ≤ ε ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ, 0 < δ ∧ δ ≤ Real.pi / 8 ∧ Gap.Buffered P δ x a r ε B ∧
+          ∃ z : Fin n, let d := (P.tile z).inclination * L ^ (1 / 5 : ℝ)
+          d ∈ Icc (√(2 * a) / 2) (2 * √(2 * a)) ∧ HighAt P (2 * a) d ∧
+          ∃ ζ ∈ Ioc 0 ε, ∃ u v τ : ℝ, u ≤ a ∧
+            Typical.Bundle (Gap.priced b) P δ σ r ζ d (fun j _ _ _ bill =>
+            Lines P.pinwheelCompletion δ j x a r u v τ (ε / 5) bill) :=
+  Gap.buffered_sections hr hu pb sb pB pe se
+
+example {r b B ε : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pb : 0 < b) (sb : 4 * b ≤ √(2 * optimizer r) / 2)
+    (pB : 0 < B) (pe : 0 < ε) :
+    ∃ σ > (0 : ℝ), σ ≤ ε ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ γ σ' : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < γ ∧ σ' ∈ Ioc 0 ε ∧ Gap.ClockBoard P δ γ x a r b B σ' ε positive :=
+  Gap.signed_width_law hr hu pb sb pB pe
+
+example {r b B τ t : ℝ} (hr : 0 < r) (hu : r < 1)
+    (pb : 0 < b) (sb : 4 * b ≤ √(2 * optimizer r) / 2)
+    (pB : 0 < B) (pt : 0 < t) (pτ : 0 < τ) :
+    ∃ σ > (0 : ℝ), σ ≤ τ ∧ ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ γ σ' ε : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < γ ∧ σ' ∈ Ioc 0 ε ∧ ε ∈ Ioc 0 τ ∧ Gap.ClockBoard P δ γ x a r b B σ' ε positive ∧
+          ∃ h ∈ Ioc 0 (x ^ 12), ∃ y l u z i j,
+            Gap.ClockSection P δ γ x a r σ' B h ε positive .vertical y l u ∧
+            Gap.ClockSection P δ γ x a r σ' B h ε positive .horizontal z i j ∧
+            (z + L / 8 ≤ l ∨ u + L / 8 ≤ z) ∧
+            Gap.ShortSpans P δ γ x y l u t τ .vertical ∧
+            Gap.ShortSpans P δ γ x z i j t τ .horizontal :=
+  Gap.short_principal_spans hr hu pb sb pB pt pτ
+
+example {r B ε : ℝ} (hr : 0 < r) (hu : r < 1) (pB : 0 < B) (pe : 0 < ε) :
+    ∃ σ ∈ Ioc 0 ε, ∃ q ∈ Ioc 0 ε, ∃ η ∈ Ioc 0 (ε / 18), ∃ τ ∈ Ioc 0 ε,
+      ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ p σ' e : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < p ∧ σ' ∈ Ioc 0 e ∧ e ∈ Ioc 0 ε ∧ Gap.ClockBoard P δ p x a r q B σ' e positive ∧
+          ∃ h ∈ Ioc 0 (x ^ 12), ∃ y l u z i j,
+            Gap.ClockSection P δ p x a r σ' B h e positive .vertical y l u ∧
+            Gap.ClockSection P δ p x a r σ' B h e positive .horizontal z i j ∧
+            (z + L / 8 ≤ l ∨ u + L / 8 ≤ z) ∧
+            Gap.PrincipalRuns P δ p x q (2 * (1 - r) / a ^ 2) σ' B η τ y l u z i j :=
+  Gap.principal_runs hr hu pB pe
+
+example {r B ε : ℝ} {m : ℕ} (hr : 0 < r) (hu : r < 1)
+    (pB : 0 < B) (pe : 0 < ε) (pm' : 0 < m) (ma : 1 ≤ m * optimizer r) :
+    let η := 10 * (2 * (1 - r) / optimizer r ^ 2 + 1) / m
+    ∃ σ ∈ Ioc 0 ε, ∃ q ∈ Ioc 0 ε, ∃ τ ∈ Ioc 0 (ε / (m * optimizer r)),
+      ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ p σ' e : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < p ∧ σ' ∈ Ioc 0 e ∧ e ∈ Ioc 0 ε ∧ Gap.ClockBoard P δ p x a r q B σ' e positive ∧
+          let h := x ^ 12 / (m * a)
+          h ∈ Ioc 0 (x ^ 12) ∧ ∃ y l u z i j,
+            Gap.ClockSection P δ p x a r σ' B h e positive .vertical y l u ∧
+            Gap.ClockSection P δ p x a r σ' B h e positive .horizontal z i j ∧
+            (z + L / 8 ≤ l ∨ u + L / 8 ≤ z) ∧
+            Gap.MeshWidths P δ p y l u h (η * x ^ 24) .vertical ∧
+            Gap.MeshWidths P δ p z i j h (η * x ^ 24) .horizontal ∧
+            Gap.PrincipalRuns P δ p x q (2 * (1 - r) / a ^ 2) σ' B η τ y l u z i j :=
+  Gap.mesh_runs hr hu pB pe pm' ma
+
+example {r B ε : ℝ} {m : ℕ} (hr : 0 < r) (hu : r < 1)
+    (big : 1 ≤ B) (pe : 0 < ε) (small : ε ≤ 1) (pm' : 0 < m) (ma : 1 ≤ m * optimizer r) :
+    let S : ℝ := 2 * (1 - r) / optimizer r ^ 2
+    let η : ℝ := 10 * (S + 1) / m
+    ∃ σ ∈ Ioc 0 ε, ∃ q ∈ Ioc 0 ε, ∃ τ ∈ Ioc 0 (ε / (m * optimizer r)),
+      ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ p σ' e : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < p ∧ σ' ∈ Ioc 0 e ∧ e ∈ Ioc 0 ε ∧ Gap.ClockBoard P δ p x a r q B σ' e positive ∧
+          let w := x ^ 12 / (m * a)
+          w ∈ Ioc 0 (x ^ 12) ∧ ∃ y l u z i j,
+            Gap.ClockSection P δ p x a r σ' B w e positive .vertical y l u ∧
+            Gap.ClockSection P δ p x a r σ' B w e positive .horizontal z i j ∧
+            (z + L / 8 ≤ l ∨ u + L / 8 ≤ z) ∧
+            Gap.MeshWidths P δ p y l u w (η * x ^ 24) .vertical ∧
+            Gap.MeshWidths P δ p z i j w (η * x ^ 24) .horizontal ∧
+            Gap.LongRuns P δ p x q S σ' B η τ y l u z i j w ε :=
+  Gap.long_runs hr hu big pe small pm' ma
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q S η ε w : ℝ} {j : Bool}
+    (fields : Gap.FieldControl f R j p q S η) (pw : 0 < w)
+    (lower : Gap.longFloor p q x w S η ε ≤ Gap.longDifference f R j p q w) :
+    let b := q * (1 / x ^ 6)
+    let G := Gap.longField f R j p b (1 / x ^ 7)
+    let U := ENNReal.ofReal (1 + 1 / x ^ 5) *
+      ENNReal.ofReal ((4 * (S * x ^ 24) + η * x ^ 24) * (p - 2 * b))
+    ∃ ν : Measure Point, ν univ ≤ U ∧ Gap.Localizes (Joint.axis j) (f j).flow G ν (p - 2 * b) ∧
+      ∀ A : Set Point, MeasurableSet A → ∀ base : ℝ,
+        ENNReal.ofReal w * ν A ≤
+          2 * (∫⁻ z in Metric.cthickening w A, ENNReal.ofReal |G z - base|) +
+          (ENNReal.ofReal w * U - Gap.longFloor p q x w S η ε) :=
+  Gap.FieldControl.long_local fields pw lower
+
+example {r B ε : ℝ} {m : ℕ} (hr : 0 < r) (hu : r < 1)
+    (big : 1 ≤ B) (pe : 0 < ε) (four : 4 ≤ m) (ma : 1 ≤ m * optimizer r) :
+    let S : ℝ := 2 * (1 - r) / optimizer r ^ 2
+    let η : ℝ := 10 * (S + 1) / m
+    ∃ ε' ∈ Ioc 0 ε, ∃ σ ∈ Ioc 0 ε', ∃ q ∈ Ioc 0 ε', ∃ τ ∈ Ioc 0 (ε' / (m * optimizer r)),
+      ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      let a := optimizer r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∃ δ p σ' e : ℝ, ∃ positive : Bool, 0 < δ ∧ δ ≤ slopeCutoffAngle ∧
+          0 < p ∧ σ' ∈ Ioc 0 e ∧ e ∈ Ioc 0 ε' ∧ Gap.ClockBoard P δ p x a r q B σ' e positive ∧
+          let w := x ^ 12 / (m * a)
+          w ∈ Ioc 0 (x ^ 12) ∧ ∃ y l u z i j,
+            Gap.ClockSection P δ p x a r σ' B w e positive .vertical y l u ∧
+            Gap.ClockSection P δ p x a r σ' B w e positive .horizontal z i j ∧
+            (z + L / 8 ≤ l ∨ u + L / 8 ≤ z) ∧
+            Gap.MeshWidths P δ p y l u w (η * x ^ 24) .vertical ∧
+            Gap.MeshWidths P δ p z i j w (η * x ^ 24) .horizontal ∧
+            Gap.RestartRuns P δ p x q S σ' B η τ y l u z i j w ε' (1 / m) :=
+  Gap.restart_runs hr hu big pe four ma
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q S η ζ w : ℝ} {j : Bool}
+    (fields : Gap.FieldControl f R j p q S η) (pw : 0 < w)
+    (lower : Gap.restartFloor p q x w S η ζ ≤ Gap.restartDifference f R j p q w) :
+    let b := q * (1 / x ^ 6)
+    let G := Gap.restartField (Joint.windows f) R (Joint.long f) (Joint.axis j) p b
+    let U := ENNReal.ofReal ((4 * (S * x ^ 24) + η * x ^ 24) * (p - 2 * b))
+    ∃ ν : Measure Point, ν univ ≤ U ∧ Gap.Localizes (Joint.axis j) (f j).flow G ν (p - 2 * b) ∧
+      ∀ A : Set Point, MeasurableSet A → ∀ base : ℝ,
+        ENNReal.ofReal w * ν A ≤
+          2 * (∫⁻ z in Metric.cthickening w A, ENNReal.ofReal |G z - base|) +
+          ENNReal.ofReal ((48 * ζ * (S + 1) + 217 * η) * ((p - 2 * b) * w * x ^ 24)) :=
+  Gap.FieldControl.restart_local fields pw lower
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q σ S η : ℝ} {j : Bool} (budget : Gap.RunBudget f R p q S σ η)
+    (hl : 0 ≤ L) (hp : 0 < δ) (cap : δ ≤ slopeCutoffAngle) (px : 0 < x) (ns : 0 ≤ σ)
+    {ι : Type} (I : Finset ι) (a t d : ι → ℝ)
+    (T : Finset ↥(f j).grid) (hit : ∀ i ∈ T, Gap.MeetsBox f j I a t d i) :
+    let A := 2 * (p * x ^ 6) ^ 2
+    let W := ∑ k ∈ I, ENNReal.ofReal (4 * (d k + (x ^ 2 + 1 / x ^ 3)))
+    let E := ∫⁻ u, lineFlux ((Joint.axis j).sectionVelocity (capVelocity P.pinwheelCompletion δ)) u
+    (∑ i ∈ T, Gap.lowBill f R j i) ≤ ENNReal.ofReal (2 / x ^ 12) *
+      (ENNReal.ofReal A * (W + E) + ENNReal.ofReal (σ / 5 * A * x ^ 30)) :=
+  Gap.RunBudget.low_boxes budget hl hp cap px ns I a t d T hit
+
+example {p q x w S η ε ζ : ℝ} (px : 0 < x) (pw : 0 < w)
+    (sep : 2 * (q * (1 / x ^ 6)) < p) (ns : 0 ≤ S) (nh : 0 ≤ η)
+    (ne : ε ∈ Icc 0 1) (nz : 0 ≤ ζ) :
+    Gap.fieldLoss x p q w S η ε ζ ≤
+      ENNReal.ofReal (Gap.meshLoss x S η ε ζ * ((p - 2 * (q * (1 / x ^ 6))) * w * x ^ 24)) :=
+  Gap.field_loss_bound px pw sep ns nh ne nz
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q σ S η w ε ζ θ : ℝ} (budget : Gap.RunBudget f R p q S σ η)
+    (hl : 0 ≤ L) (hp : 0 < δ) (cap : δ ≤ slopeCutoffAngle)
+    (ns : 0 ≤ σ) (sep : 2 * (q * (1 / x ^ 6)) < p) (pw : 0 < w)
+    (lower : ∀ j, Gap.longFloor p q x w S η ε ≤ Gap.longDifference f R j p q w ∧
+      Gap.restartFloor p q x w S η ζ ≤ Gap.restartDifference f R j p q w)
+    (U : Set Point) (mu : MeasurableSet U)
+    (empty : U ⊆ (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ)
+    {ι : Type} (I : Finset ι) (a t d : Bool → ι → ℝ)
+    (cover : ∀ j, Gap.BoxCover j (Gap.marginRegion x U) I (a j) (t j) (d j)) (v z : Bool → ℝ)
+    (nt : 0 ≤ θ)
+    (osc : ∀ j, Gap.deviation f R j p q w U (v j) (z j) ≤
+      ENNReal.ofReal w * ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ)))
+    (loss : Gap.fieldLoss x p q w S η ε ζ ≤ ENNReal.ofReal w * ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ)))
+    (low : ∀ j, Gap.boxBill P δ x p σ j I (d j) ≤ ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ))) :
+    volume U ≤ ENNReal.ofReal ((9 * σ + 8 * (2 + σ) * θ) * L ^ (3 / 5 : ℝ)) :=
+  Gap.RunBudget.small_waste budget hl hp cap ns sep pw lower U mu empty I a t d cover v z
+    nt osc loss low
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q σ S η w ε ζ θ : ℝ} (budget : Gap.RunBudget f R p q S σ η)
+    (hl : 0 ≤ L) (hp : 0 < δ) (cap : δ ≤ slopeCutoffAngle)
+    (ns : 0 ≤ σ) (sep : 2 * (q * (1 / x ^ 6)) < p) (pw : 0 < w)
+    (lower : ∀ j, Gap.longFloor p q x w S η ε ≤ Gap.longDifference f R j p q w ∧
+      Gap.restartFloor p q x w S η ζ ≤ Gap.restartDifference f R j p q w)
+    (V : Set Point) (mv : MeasurableSet V)
+    {ι : Type} (I : Finset ι) (c : ι → Point) (d : ι → ℝ)
+    (sub : V ⊆ ⋃ i ∈ I, Metric.closedBall (c i) (d i)) (v z : Bool → ℝ)
+    (nt : 0 ≤ θ)
+    (osc : ∀ j, Gap.deviation f R j p q w V (v j) (z j) ≤
+      ENNReal.ofReal w * ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ)))
+    (loss : Gap.fieldLoss x p q w S η ε ζ ≤
+      ENNReal.ofReal w * ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ)))
+    (low : ∀ j, Gap.boxBill P δ x p σ j I (fun i => d i + (3 * x ^ 2 + 3)) ≤
+      ENNReal.ofReal (θ * L ^ (3 / 5 : ℝ))) :
+    volume (V ∩ (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ) ≤
+      ENNReal.ofReal ((9 * σ + 8 * (2 + σ) * θ) * L ^ (3 / 5 : ℝ)) :=
+  Gap.RunBudget.observation_waste budget hl hp cap ns sep pw lower V mv I c d sub v z
+    nt osc loss low
+
+example {r H ε : ℝ} (hr : 0 < r) (hu : r < 1) (ph : 0 ≤ H) (pe : 0 < ε) :
+    ∃ σ > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      let x := rootScale L
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∀ (j : Bool) (b y : ℝ) (Y : Set Point), MeasurableSet Y → (∀ z ∈ Y, ‖z‖ ≤ b) →
+          (∀ z ∈ Y, |z.1 - y| ≤ H * x ^ 24) →
+          Gap.velocityMass P.pinwheelCompletion (slopeWeight (2 * (2 * optimizer r / x ^ 12)))
+            (Joint.axis j) Y ≤ ENNReal.ofReal (ε * x ^ 18) :=
+  Gap.low_bands hr hu ph pe
+
+example {r H ε : ℝ} (hr : 0 < r) (hu : r < 1) (ph : 0 ≤ H) (pe : 0 < ε) :
+    ∃ σ > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let L := (k : ℝ) + r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+        ∀ (j : Bool) (c : ℝ), Gap.velocityMass P.pinwheelCompletion
+          (slopeWeight (4 * optimizer r / L ^ (2 / 5 : ℝ))) (Joint.axis j)
+          {z | |z.1 - c| ≤ H * L ^ (4 / 5 : ℝ)} ≤ ENNReal.ofReal (ε * L ^ (3 / 5 : ℝ)) :=
+  Gap.band_derivative hr hu ph pe
+
+example {r H ε : ℝ} (hr : 0 < r) (hu : r < 1) (ph : 0 ≤ H) (pe : 0 < ε) :
+    ∃ θ ∈ Ioc (0 : ℝ) 1, ∀ᶠ m : ℕ in atTop, ∀ κ > (0 : ℝ),
+      ∃ e ∈ Ioc 0 κ, ∃ σ ∈ Ioc 0 e, ∃ q ∈ Ioc 0 e, ∃ τ ∈ Ioc 0 (e / (m * optimizer r)),
+      ∀ᶠ k : ℕ in atTop, let L := (k : ℝ) + r
+      ∀ {n : ℕ} (P : Packing (Fin n) L L), P.UsesAtMost 3 →
+        P.waste ≤ (coefficientAt r + σ) * L ^ (3 / 5 : ℝ) →
+          Gap.StripRuns P r H ε θ e q τ m :=
+  Gap.strip_runs hr hu ph pe
+
+example {n : ℕ} {L δ s x c sign H θ ε : ℝ} {P : Packing (Fin n) L L}
+    {F : TransverseFlow (TransportDirection.horizontal.sectionVelocity
+      (capVelocity P.pinwheelCompletion δ)) s}
+    (control : Gap.StripControl P F x c sign H θ ε)
+    {ι : Type} (I : Finset ι) (a b : ι → ℝ)
+    (thin : (∑ i ∈ I, ENNReal.ofReal (b i - a i)) +
+      I.card * ENNReal.ofReal (2 * (H + 20) * x ^ 12) ≤ ENNReal.ofReal (θ / 2 * x ^ 24))
+    (Y : Set Point) (bound : ℝ) (my : MeasurableSet Y) (bd : ∀ z ∈ Y, ‖z‖ ≤ bound)
+    (side : ∀ z ∈ Y, sign * (z.2 - c) ≤ H * x ^ 12)
+    (sub : Y ⊆ Gap.strips F I a b (H * x ^ 12)) :
+    Gap.velocityMass P.pinwheelCompletion (slopeWeight δ) .horizontal Y ≤
+      ENNReal.ofReal (ε * x ^ 18) :=
+  control I a b thin Y bound my bd side sub
+
+example {ι : Type*} [Fintype ι] {q : ι → UnitSquare} {H : Finset ι}
+    {a b j k v : ℝ} {p r s t : ι} (f : Gap.CleanFrame q H a b j k)
+    (low : ∀ i ∉ H, |(q i).angle| ≤ v)
+    (bl : (a, j) ∈ (q p).openTile) (br : (b, j) ∈ (q r).openTile)
+    (tl : (a, k) ∈ (q s).openTile) (tr : (b, k) ∈ (q t).openTile) :
+    let Q := Icc a b ×ˢ Icc j k
+    ‖Gap.xPhase (q s) - Gap.xPhase (q p)‖ * ‖Gap.yPhase (q r) - Gap.yPhase (q p)‖ ≤
+      4 * Real.pi * Gap.edgeLength q a b j k +
+      (2 * Real.pi) ^ 2 * ((volume (Gap.frameHoles q Q)).toReal +
+        64 * v ^ 2 * (Gap.lowTiles q H Q).card) :=
+  f.estimate low bl br tl tr
+
+example {ι : Type*} [Fintype ι] {q : ι → UnitSquare} {H : Finset ι} {v c p l u : ℝ}
+    (hp : p ≠ 0)
+    (dis : Pairwise fun i j => Disjoint (q i).openTile (q j).openTile)
+    (high : ∀ i ∈ H, (q i).angle = 0) (low : ∀ i ∉ H, |(q i).angle| ≤ v)
+    (μ ρ τ : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ρ] [IsProbabilityMeasure τ]
+    {G : Set Point} (mg : MeasurableSet G)
+    (points : ∀ᵐ z ∂μ.prod ρ, z ∉ G →
+      Gap.CleanColumn q H l u z.1 ∧ z.2 ∈ Icc l u ∧ ∃ i, z ∈ (q i).openTile)
+    {F : Set (Point × Point)} (mf : MeasurableSet F)
+    {E : Point × Point → ℝ} (ie : Integrable E ((μ.prod μ).prod (Gap.heightPairs p τ)))
+    (nn : ∀ z, 0 ≤ E z)
+    (pairs : ∀ᵐ z ∂(μ.prod μ).prod (Gap.heightPairs p τ), z ∉ F →
+      Gap.RectangleTest q H v c p l u z.1 z.2 (E z)) :
+    let ν := Gap.heightPairs p τ
+    ∃ w : ℂ, ‖w‖ = 1 ∧ (∫ z, ‖axialPhase q z - w‖ ∂μ.prod ρ) ≤
+      (∫ x, Gap.columnLoss q l u x ∂μ) + 2 * (μ.prod ρ).real G +
+      ((∫ z, E z ∂(μ.prod μ).prod ν) + 4 * ((μ.prod μ).prod ν).real F) :=
+  Gap.half_period_phase hp dis high low μ ρ τ mg points mf ie nn pairs
+
+open Gap in
+example {ι : Type*} {n : ℕ} {L γ R M e α ε : ℝ}
+    {P : Packing (Fin n) L L} {H : Finset (Fin n)}
+    (hl : 0 ≤ L) (pos : 0 < |γ|) (angle : |γ| ≤ 1 / 20)
+    (high : ∀ i ∈ H, (P.tile i).signedAngle = γ)
+    (low : ∀ i ∉ H, (P.tile i).inclination ≤ |γ| / 2)
+    (pm : 0 < M) (pe : 0 < e) (tol : 0 < ε) (tiny : ε ≤ 1 / 32)
+    (small : α ≤ 2 * ε ^ 4) (shift : halfHeight γ ≤ M / e)
+    (I : Finset ι) (Q : ι → PhasePatch) (E : ι → Set Point)
+    (fits : ∀ i ∈ I, (Q i).Fits L γ R (M / e))
+    (me : ∀ i ∈ I, MeasurableSet (E i)) (fe : ∀ i ∈ I, volume (E i) ≠ ∞)
+    (flat : ∀ i ∈ I, ∀ z ∈ (Q i).outer, z ∉ E i → horizontalFlat P.pinwheelCompletion M e α z) :
+    ∃ w : ι → ℂ, (∀ i ∈ I, ‖w i‖ = 1) ∧
+    ε ^ 2 * (∑ i ∈ I, ∫ z in (Q i).target, affineError P.tile (highFrame γ) (w i) z) ≤
+      16485 * ε ^ 3 * (∑ i ∈ I, volume.real (Q i).outer) +
+      2 * (∑ i ∈ I, (volume.real (offHigh P.tile H (Q i).outer) + volume.real (E i))) +
+      200 * R / lineThreshold γ * ∑ i ∈ I, volume.real ((Q i).holes P) :=
+  Gap.lock_rectangles hl pos angle high low pm pe tol tiny small shift I Q E fits me fe flat
+
+open Gap in
+example {ι : Type*} {n : ℕ} {L γ R M e α ε T A K W d : ℝ}
+    {P : Packing (Fin n) L L} {H : Finset (Fin n)}
+    (hl : 0 ≤ L) (pos : 0 < |γ|) (angle : |γ| ≤ 1 / 20)
+    (high : ∀ i ∈ H, (P.tile i).signedAngle = γ)
+    (low : ∀ i ∉ H, (P.tile i).inclination ≤ |γ| / 2)
+    (pm : 0 < M) (pe : 0 < e) (tol : 0 < ε) (tiny : ε ≤ 1 / 32)
+    (small : α ≤ 2 * ε ^ 4) (shift : halfHeight γ ≤ M / e)
+    (I : Finset ι) (Q : ι → PhasePatch) (E : ι → Set Point)
+    (fits : ∀ i ∈ I, (Q i).Fits L γ R (M / e))
+    (me : ∀ i ∈ I, MeasurableSet (E i)) (fe : ∀ i ∈ I, volume (E i) ≠ ∞)
+    (flat : ∀ i ∈ I, ∀ z ∈ (Q i).outer, z ∉ E i → horizontalFlat P.pinwheelCompletion M e α z)
+    (area : (∑ i ∈ I, volume.real (Q i).outer) ≤ A * T)
+    (bad : (∑ i ∈ I, (volume.real (offHigh P.tile H (Q i).outer) + volume.real (E i))) ≤
+      ε ^ 3 * T)
+    {V : Set Point} (mv : MeasurableSet V) (sub : ∀ i ∈ I, (Q i).outer ⊆ V)
+    (nk : 0 ≤ K) (nw : 0 ≤ W) (nr : 0 ≤ R)
+    (count : ∀ z ∈ V, z ∉ ⋃ j, (P.pinwheelCompletion j).closedTile → overlapAt I Q z ≤ K)
+    (waste : volume (V ∩ (⋃ j, (P.pinwheelCompletion j).closedTile)ᶜ) ≤ ENNReal.ofReal W)
+    (enough : R * (K * W) ≤ lineThreshold γ * (ε ^ 3 * T))
+    (a b l u : ι → ℝ) (G : ι → Set ℝ)
+    (target : ∀ i ∈ I, (Q i).target = Icc (a i) (b i) ×ˢ Icc (l i) (u i))
+    (pd : 0 < d) (inside : ∀ i ∈ I, G i ⊆ Icc (l i) (u i))
+    (size : ∀ i ∈ I, d ≤ volume.real (G i)) :
+    ∃ (w : ι → ℂ) (y : ι → ℝ), (∀ i ∈ I, ‖w i‖ = 1) ∧ (∀ i ∈ I, y i ∈ G i) ∧
+      (∑ i ∈ I, ∫ z in (Q i).target, affineError P.tile (highFrame γ) (w i) z) ≤
+        (16485 * A + 202) * ε * T ∧
+      d * (∑ i ∈ I, ∫ x in Icc (a i) (b i), affineError P.tile (highFrame γ) (w i) (x, y i)) ≤
+        (16485 * A + 202) * ε * T :=
+  Gap.return_sections hl pos angle high low pm pe tol tiny small shift I Q E fits me fe flat
+    area bad mv sub nk nw nr count waste enough a b l u G target pd inside size
+
+open Gap in
+example {ι : Type*} :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L γ δ t₀ K d B : ℝ}
+      {P : Packing (Fin n) L L} {H : Finset (Fin n)},
+      0 ≤ L → 0 < |γ| → |γ| ≤ 1 / 20 → |γ| ≤ δ / 2 → δ ≤ slopeCutoffAngle →
+      (∀ i ∈ H, (P.tile i).signedAngle = γ) →
+      (∀ i ∉ H, (P.tile i).inclination ≤ |γ| / 2) →
+      ∀ (I : Finset ι) (a b l r m c s : ι → ℝ) (E : ι → Set ℝ) (w : ι → ℂ)
+        (G : TransverseFlow (TransportDirection.horizontal.sectionVelocity
+          (capVelocity P.pinwheelCompletion δ)) t₀),
+      (∀ i ∈ I, l i + 2 ≤ r i) → (∀ i ∈ I, s i ∈ Icc (l i) (r i)) →
+      (∀ i ∈ I, 4 * |γ| * (r i - l i) ≤ m i) → (∀ i ∈ I, a i + 2 * m i + 3 ≤ b i) →
+      let Q := fun i => returnBox (a i) (b i) (l i) (r i) (m i)
+      (∀ i ∈ I, Q i ⊆ rect L L) →
+      (∀ p, (∑ i ∈ I, (Q i).indicator (fun _ => (1 : ℝ)) p) ≤ K) →
+      (∀ i ∈ I, MeasurableSet (E i)) → (∀ i ∈ I, E i ⊆ Icc (a i + m i) (b i - m i)) →
+      (∀ i ∈ I, ∀ x ∈ E i, G.position x (c i) ∈ Icc (l i) (r i)) →
+      (∀ i ∈ I, ‖w i‖ = 1) → 0 < d →
+      let f := fun i => affineError P.tile (highFrame γ) (w i)
+      d * (∑ i ∈ I, ∫ y in Icc (a i) (b i), f i (y,s i)) ≤ B →
+      (∑ i ∈ I, ∫ x in E i, f i (x,G.position x (c i))) ≤ B / d +
+        C * (K * P.waste) + 36 * π * γ ^ 2 * ∑ i ∈ I, volume.real (offHigh P.tile H (Q i)) :=
+  Gap.return_boxes (ι := ι)
+
+open Gap in
+example (I : Finset ℕ) (a : ℝ) {q A B : ℝ} (nz : q ≠ 0)
+    {U V : Set ℝ} (mu : MeasurableSet U) (mv : MeasurableSet V) (pa : 0 < A) (pb : 0 < B)
+    (cu : volume U ≤ ENNReal.ofReal A) (cv : volume V ≤ ENNReal.ofReal B) :
+    ∃ z ∈ Ioc a (a + |q|), |q| * (markedBlocks I q U z).card ≤ 2 * A ∧
+      |q| * (markedBlocks I q V z).card ≤ 2 * B :=
+  Gap.common_shift I a nz mu mv pa pb cu cv
+
+open Gap Joint in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {j : Bool} {p q y l u B H τ : ℝ}
+    {a r' σ B' w ε t η E : ℝ} {positive : Bool} {m g k' : ℕ}
+    (band : RunBand f R j p q y l u B H τ)
+    (sec : ClockSection P δ p x a r' σ B' w ε positive (axis j) y l u)
+    (short : ShortSpans P δ p x y l u t η (axis j))
+    (start : s ≤ -5) (right : Bool) (pg : 0 < g) (pk : 0 < k') (pw : 0 < w)
+    (eq : w * (a / x ^ 12) = 1 / m) (ne : 0 ≤ ε) (ph : 0 < H)
+    (pt : 0 < t * (u - l) + η * x ^ 24)
+    {ok : ℝ → Prop} (extra : OffLines E ok) (nn : 0 ≤ E)
+    (room : g * (k' * w) ≤ u - l) :
+    let v := clockShift (axis j) right positive w
+    let len := g * (k' * w)
+    let width := fun z => (1 - cos p) * spanWidth P (axis j) (f j).flow p y right z
+    ∃ (T : Set ℝ) (z : ℝ) (b : ℕ) (X Y : Finset ℕ),
+      FixedLabels (f j).flow (f (!j)).flow L H T ∧
+      u - l - 2 * len ≤ b * len ∧ b * len ≤ u - l ∧ X ⊆ Finset.range b ∧ Y ⊆ Finset.range b ∧
+      len * X.card ≤ 2 * (g * (k' : ℝ) * (ε * x ^ 24) + (g + 1 : ℝ) * (18 * H + E)) ∧
+      len * Y.card ≤ 2 * (t * (u - l) + η * x ^ 24) ∧
+      BlockSample (Finset.range b) g k' m l u v ε t width
+        (fun z => ok z ∧ ObservedRun f R j p q y B H τ T z) z X Y :=
+  band.blocks sec short start right pg pk pw eq ne ph pt extra nn room
+
+open Gap in
+example {s r L y τ p S x η H : ℝ} {v w : Point → ℝ} {F : TransverseFlow v s}
+    {G : TransverseFlow w r} {c : ℕ → ℝ} {W : ℕ → Bool → ℝ}
+    {m : ℕ} {I : Finset ℕ} {side : Bool} {E ε noise : ℝ}
+    {U : ℕ → Snapshot L y τ}
+    (chain : MeasuredChain F G y τ L c W m I side p S x η H E ε noise U)
+    (pe : 0 ≤ ε) (half : ε ≤ 1 / 2) (nn : 0 ≤ noise) :
+    let g := fun i => (1 - cos p) * gained F G U c i side
+    let d := fun i => (1 - cos p) * withdrawn F G U c i side
+    let bound := variationBound p S x η τ H E ε noise m I.card
+    (∑ i ∈ Finset.range m, g i) ≤ bound ∧ (∑ i ∈ Finset.range m, d i) ≤ bound ∧
+      (∑ i ∈ Finset.range m, (g i + d i)) ≤ 2 * bound :=
+  chain.variation pe half nn
+
+open Gap in
+example {r H ε : ℝ} (hr : 0 < r) (hu : r < 1)
+    (ph : 0 ≤ H) (pe : 0 < ε) {D : ℕ} (pd : 0 < D)
+    {k n : ℕ → ℕ} (P : ∀ i, Packing (Fin (n i)) (k i + r) (k i + r))
+    (grow : Tendsto k atTop atTop) (three : ∀ i, (P i).UsesAtMost 3)
+    (conv : Tendsto (fun i => (P i).waste / (k i + r) ^ (3 / 5 : ℝ))
+      atTop (nhds (coefficientAt r))) :
+    ∀ᶠ g : ℕ in atTop, ∃ θ ∈ Ioc (0 : ℝ) 1, ∀ᶠ stride : ℕ in atTop,
+      ∀ κ > (0 : ℝ), let m := stride * (g * D)
+        ∃ e ∈ Ioc 0 κ, ∃ q ∈ Ioc 0 e, ∃ τ ∈ Ioc 0 (e / (m * optimizer r)),
+          ∀ᶠ i : ℕ in atTop, SampledRuns (P i) r H ε θ e q τ g stride m :=
+  Gap.sampled_sequence hr hu ph pe pd P grow three conv
+
+open Gap in
+example {r H ε radius err : ℝ} (hr : 0 < r) (hu : r < 1)
+    (ph : 0 ≤ H) (pe : 0 < ε) {D : ℕ} (pd : 0 < D)
+    (pr : 1 ≤ radius) (price : 0 < err)
+    {k n : ℕ → ℕ} (P : ∀ i, Packing (Fin (n i)) (k i + r) (k i + r))
+    (grow : Tendsto k atTop atTop) (three : ∀ i, (P i).UsesAtMost 3)
+    (conv : Tendsto (fun i => (P i).waste / (k i + r) ^ (3 / 5 : ℝ))
+      atTop (nhds (coefficientAt r))) :
+    ∀ᶠ g : ℕ in atTop, ∃ θ ∈ Ioc (0 : ℝ) 1, ∀ᶠ stride : ℕ in atTop,
+      ∀ κ > (0 : ℝ), let m := stride * (g * D)
+        ∃ e ∈ Ioc 0 κ, ∃ q ∈ Ioc 0 e, ∃ τ ∈ Ioc 0 (e / (m * optimizer r)),
+          ∀ᶠ i : ℕ in atTop, HistoryRuns (P i) r H ε θ e q τ radius err g stride (g * D) :=
+  Gap.history_sequence hr hu ph pe pd pr price P grow three conv
+
+open Gap Joint in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ l u a e width : ℝ}
+    {positive : Bool} {g stride d : ℕ} {U : Set ℝ}
+    {radius err β κ H θ : ℝ} {Q' : Set Point}
+    (hist : HistoryAvailable f R p q a S η τ B y l u e radius err positive g stride d)
+    (thin : ThinSamples f y H θ a η e positive g stride d)
+    (hl : 0 ≤ L) (hs : δ ≤ slopeCutoffAngle) (px : 0 < x) (pa : 0 < a)
+    (pk : 0 < stride) (pd : 0 < d) (ct : τ ∈ Ioc 0 (κ / ((stride * d : ℕ) * a)))
+    (eq : |β| = p) (shape : PhaseAngles P δ (4 * a / x ^ 12) β)
+    (clear : OffSlope P δ (4 * a / x ^ 12) p Q')
+    (safe : OffLines (η * x ^ 24 / 4) (AvoidsArea (f false).flow L y (τ * x ^ 12) Q'))
+    (side : Bool) (mu : MeasurableSet U) (pw : 0 < width)
+    (labels : ENNReal.ofReal (2 * (2 * (radius * x ^ 12))) * volume U ≤
+      ENNReal.ofReal width * ENNReal.ofReal (η * x ^ 24 / 4)) :
+    let m := stride * d
+    let w := x ^ 12 / (m * a)
+    let L₀ := η * x ^ 24
+    let len := g * (stride / (m : ℝ))
+    ∃ Q bit, CleanBits P .vertical p Q bit ∧
+    ∃ mesh : BandMesh f R false side p q y l u (B * x ^ 12) L₀ (τ * x ^ 12) (2 * len)
+      η S η L₀ g stride m (clockShift .horizontal side positive w) e (a / x ^ 12) len L₀
+      (fun z => HistoryTest f y (τ * x ^ 12) (radius * x ^ 12) (1 / x ^ 2)
+        (x ^ 11) width U Q z ∧
+          AvoidsArea (f false).flow L y (τ * x ^ 12) Q' z),
+      mesh.history ≤ ENNReal.ofReal (err * x ^ 36) ∧
+      mesh.cutLoss ≤ ENNReal.ofReal (err * x ^ 24) ∧
+      mesh.blockHistory ≤ ENNReal.ofReal (2 * err * x ^ 36) ∧
+      ENNReal.ofReal (1 - cos p) * mesh.expanding ≤
+        ENNReal.ofReal (unionPrice a S len err * x ^ 24) ∧
+      mesh.turnError β (4 * a / x ^ 12) ≤ ENNReal.ofReal (unionPrice a S len err * x ^ 24) ∧
+      mesh.OffReadings (4 * a / x ^ 12) ∧
+      Thin mesh.gaps mesh.gapStart mesh.gapEnd x H θ ∧
+      (∀ I ⊆ Finset.range mesh.nodes.m,
+        (∑ _i ∈ I, (2 * ENNReal.ofReal (τ * x ^ 12) + 2 * ENNReal.ofReal (τ * x ^ 12))) ≤
+          ENNReal.ofReal (8 * κ * S * x ^ 24)) ∧
+      ∀ w i, mesh.potential β (len ^ 2) w i ≤ ENNReal.ofReal (len ^ 2) * ENNReal.ofReal L₀ :=
+  hist.phase_sample thin hl hs px pa pk pd ct eq shape clear safe side mu pw labels
+
+open Gap in
+example {a S W err : ℝ} {d : ℕ}
+    (pa : 0 < a) (ps : 0 < S) (nw : 0 ≤ W) (pe : 0 < err) (pd : 0 < d) :
+    ∀ᶠ stride : ℕ in atTop, ∀ K ≥ (0 : ℝ), ∀ᶠ x : ℝ in atTop,
+      let m := stride * d
+      let η := 10 * (S + 1) / m
+      ∀ {n : ℕ} {L δ p τ clip : ℝ} (P : Packing (Fin n) L L),
+      L = x ^ 30 → 0 < δ → δ ≤ slopeCutoffAngle → 0 < p →
+      p * x ^ 6 ≤ 2 * √(2 * a) → τ ∈ Ioc 0 (1 / (m * a)) → clip ≤ 1 →
+      P.waste ≤ W * x ^ 18 →
+      ∀ I : Finset ℕ, I.card * (stride / (m : ℝ)) ≤ 2 * (a / x ^ 12 * (S * x ^ 24)) →
+      BandMesh.transportCost P δ (η * x ^ 24) (τ * x ^ 12) p (4 * a / x ^ 12) clip K I ≤
+        ENNReal.ofReal (err * x ^ 24) :=
+  Gap.transport_small pa ps nw pe pd
+
+open Gap Joint Gap.BandMesh in
+example {n : ℕ} {L x s r δ M α N₀ k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N₀ k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S σ η y B H τ : ℝ}
+    {side : Bool} {l u t short E v e rate b allowance : ℝ} {g stride m : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B H τ t short S η E g stride m v e rate b allowance ok)
+    {β d w overlap : ℝ} (eq : |β| = p) (shape : PhaseAngles P δ σ β)
+    (hl : 0 ≤ L) (hs : δ ≤ slopeCutoffAngle) (off : Msh.OffReadings σ)
+    (nd : 0 ≤ d) (pw : 0 < w) {N : ℕ} {a : ℕ → ℕ} (order : Monotone a)
+    (last : a N ≤ Msh.nodes.m) {U X : ℕ → Set ℝ}
+    (ma : ∀ i ∈ Finset.range N, MeasurableSet (U i))
+    (mx : ∀ i ∈ Finset.range N, MeasurableSet (X i))
+    {R₀ : ℕ → Set ℝ} (sub : ∀ i ∈ Finset.range N, U i ⊆ Msh.anchors (a i) w ∪ R₀ i)
+    (padded : ∀ i ∈ Finset.range N, ∀ z ∈ U i, ∀ t ∈ Icc 0 w, z + t ∈ X i)
+    (cover : FlightCover (f true).flow (f false).flow L β overlap (Finset.range N)
+      (Msh.labelsAt ∘ a) (fun i => Msh.labelsAt (a (i + 1))) X)
+    {q' : ℕ → Point → ℝ} (model : ∀ i ∈ Finset.range N, Prediction P δ σ β (q' i))
+    (Y : ℕ → Set ℝ) :
+    let F := (f true).flow
+    let G := (f false).flow
+    let c := Msh.labelsAt ∘ a
+    let V := fun i => Msh.anchors (a i) w
+    let value := fun i => clippedValue (Msh.character β (a i)) d w
+    let buffer := fun i => V (i + 1) \ (carryX F G (c i) (c (i + 1)) '' U i ∪ Y i)
+    let change := fun i => ∫⁻ z in U i,
+      meanTurn (physicalTurns F G (q' i) (c i) (c (i + 1))) (offsetPairs w) z
+    (∑ i ∈ Finset.range N, value i (V i \ U i)) ≤
+      ENNReal.ofReal d * ENNReal.ofReal H +
+      (∑ i ∈ Finset.range N, (ENNReal.ofReal d * volume (buffer i) + value (i + 1) (Y i) +
+        value i (R₀ i))) +
+      (transportCost P δ H τ p σ d overlap (Finset.range N) +
+        ENNReal.ofReal (2 * π) * ∑ i ∈ Finset.range N, change i) :=
+  Msh.physical_balance eq shape hl hs off nd pw order last ma mx sub padded cover model Y
+
+open Gap in
+example {a S B err radius : ℝ} {d : ℕ}
+    (pa : 0 < a) (ps : 0 < S) (nw : 0 ≤ B) (pe : 0 < err) (pd : 0 < d)
+    (fine : 1 ≤ d * a) (pr : 1 ≤ radius) :
+    ∃ k : ℕ, ∀ᶠ stride : ℕ in atTop, ∀ᶠ x : ℝ in atTop, ∃ W H : ℝ,
+      let m := stride * d
+      let η := 10 * (S + 1) / m
+      ∀ {n : ℕ} {L δ p τ : ℝ} (P : Packing (Fin n) L L),
+      L = x ^ 30 → 0 < δ → δ ≤ slopeCutoffAngle → 0 < p →
+      p * x ^ 6 ≤ 2 * √(2 * a) → τ ∈ Ioc 0 (1 / (m * a)) →
+      P.waste ≤ B * x ^ 18 → CoverGrid.Ready P δ x p a S η τ radius err W H d k :=
+  CoverGrid.grid_ready pa ps nw pe pd fine pr
+
+open Gap Joint in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z₀ : ℝ}
+    {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z₀}
+    {R : Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {β radius err W pad width : ℝ} {k' N' : ℕ} {j : ℕ → ℕ} {U : Set ℝ}
+    (ready : CoverGrid.Ready P δ x p a S η τ radius err W pad d k')
+    (hl : 0 ≤ L) (hs : δ ≤ slopeCutoffAngle) (eq : |β| = p)
+    (shape : PhaseAngles P δ (4 * a / x ^ 12) β)
+    (pk : 0 < stride) (pd : 0 < d) (hy : y ∈ Icc 0 L) (board : Icc 0 L ⊆ Icc s r)
+    (test : ∀ z, ok z → FlightTest (f true).flow (f false).flow r y (radius * x ^ 12)
+      (1 / x ^ 2) (x ^ 11) width U z)
+    (step : |stride * v| = x ^ 12 / (d * a)) (band : u - l ≤ (S + 1) * x ^ 24)
+    (order : Monotone j) (strict : StrictMonoOn j (Iic N')) (last : j N' ≤ Msh.nodes.m)
+    (off : Msh.OffReadings (4 * a / x ^ 12)) {w clip : ℝ}
+    (cap : clip ∈ Icc (0 : ℝ) 1) (pw : 0 < w) {Z : ℕ → Set ℝ}
+    (mz : ∀ i ∈ Finset.range N', MeasurableSet (Z i))
+    (sub : ∀ i ∈ Finset.range N', Z i ⊆ Msh.trimmed pad w (j i) (j (i + 1)))
+    {q' : ℕ → Point → ℝ}
+    (model : ∀ i ∈ Finset.range N', Prediction P δ (4 * a / x ^ 12) β (q' i))
+    (Y : ℕ → Set ℝ) :
+    let F := (f true).flow
+    let G := (f false).flow
+    let c := Msh.labelsAt ∘ j
+    let V := fun i => Msh.anchors (j i) w
+    let value := fun i => clippedValue (Msh.character β (j i)) clip w
+    let buffer := fun i => V (i + 1) \ (carryX F G (c i) (c (i + 1)) '' Z i ∪ Y i)
+    let change := fun i => ∫⁻ z in Z i,
+      meanTurn (physicalTurns F G (q' i) (c i) (c (i + 1))) (offsetPairs w) z
+    (∑ i ∈ Finset.range N', value i (V i \ Z i)) ≤
+      ENNReal.ofReal clip * ENNReal.ofReal (η * x ^ 24) +
+      (∑ i ∈ Finset.range N',
+        (ENNReal.ofReal clip * volume (buffer i) + value (i + 1) (Y i))) +
+      (ENNReal.ofReal (err * x ^ 24) +
+        ENNReal.ofReal (2 * π) * ∑ i ∈ Finset.range N', change i) :=
+  Msh.grid_balance ready hl hs eq shape pk pd hy board test step band order strict last off
+    cap pw mz sub model Y
+
+open Gap in
+example {r H ε : ℝ} (hr : 0 < r) (hu : r < 1) (ph : 0 ≤ H) (pe : 0 < ε)
+    {k n : ℕ → ℕ} (P : ∀ i, Packing (Fin (n i)) (k i + r) (k i + r))
+    (grow : Tendsto k atTop atTop) (three : ∀ i, (P i).UsesAtMost 3)
+    (conv : Tendsto (fun i => (P i).waste / (k i + r) ^ (3 / 5 : ℝ))
+      atTop (nhds (coefficientAt r))) :
+    ∀ᶠ i : ℕ in atTop, ∃ γ, PhaseBand (P i) r H ε γ :=
+  Gap.phase_band hr hu ph pe P grow three conv
+
+open Gap in
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {L δ σ γ : ℝ} (P : Packing (Fin n) L L),
+    0 ≤ L → 0 < δ → δ ≤ slopeCutoffAngle → PhaseAngles P δ σ γ →
+      (∫⁻ z in rect L L, ENNReal.ofReal (sourceError P δ σ γ z)) ≤
+        ENNReal.ofReal (C * P.waste) :=
+  Gap.source_area
+
+open Gap in
+example {v w g : Point → ℝ} {s r : ℝ} {F : TransverseFlow v s} {G : TransverseFlow w r}
+    (h : TransversePair F G) (hg : ContDiff ℝ 1 g)
+    {I : Finset ℕ} {a b : ℕ → ℝ} (ord : SeparatedSteps I a b)
+    {l B : ℝ} (nb : 0 ≤ B) (μ : Measure Point) [IsProbabilityMeasure μ]
+    (support : ∀ᵐ z ∂μ, z ∈ Icc (0 : ℝ) l ×ˢ Icc (0 : ℝ) l)
+    {A X : ℕ → Set ℝ} (ma : ∀ i ∈ I, MeasurableSet (A i)) (mx : ∀ i ∈ I, MeasurableSet (X i))
+    (padded : ∀ i ∈ I, ∀ x ∈ A i, ∀ t ∈ Icc 0 l, x + t ∈ X i)
+    {Y : Set Point} (my : MeasurableSet Y)
+    (cover : ∀ i ∈ I, ∀ y, leafX F G (a i) y ∈ X i →
+      ∀ t ∈ uIoc (leafTime F G (a i) y) (leafTime F G (b i) y), (F.sectionPath y t).swap ∈ Y) :
+    (∑ i ∈ I, ∫⁻ x in A i, meanTurn (physicalTurns F G g (a i) (b i)) μ x) ≤
+      ENNReal.ofReal l * (phaseVariation g Y +
+        (∑ i ∈ I, ∫⁻ x in X i, endExcess F G g (a i) (b i) B x) +
+          ENNReal.ofReal (2 * B) * ∑ i ∈ I, volume (A i)) :=
+  Gap.turn_budget h hg ord nb μ support ma mx padded my cover
+
+open Gap in
+example {v w : Point → ℝ} {s r : ℝ} {F : TransverseFlow v s} {G : TransverseFlow w r}
+    (h : TransversePair F G) (a b : ℝ) {d l : ℝ}
+    (nd : 0 ≤ d) (pl : 0 < l) {D H : ℝ → ℂ}
+    (md : Measurable D) (ud : ∀ t, ‖D t‖ = 1) (mh : Measurable H) (uh : ∀ t, ‖H t‖ = 1)
+    {E : ℝ → ℝ≥0∞} (me : Measurable E)
+    {A X : Set ℝ} (ma : MeasurableSet A) (mx : MeasurableSet X)
+    (padded : ∀ x ∈ A, ∀ t ∈ Icc 0 l, x + t ∈ X) {Q : ℝ → ℝ}
+    (cost : ∀ t ∈ X, ‖D (carryX F G a b t) - H t * gridPhase (Q t)‖ₑ ≤ E t)
+    {U V Z W R : Set ℝ} (dis : Disjoint Z A) (start : Z ∪ A ⊆ U)
+    (finish : V ⊆ carryX F G a b '' A ∪ R ∪ W) :
+    clippedValue D d l V + clippedValue H d l Z ≤
+      clippedValue H d l U + ENNReal.ofReal d * volume W +
+        (anchorFee F G a b d l A X Q E + clippedValue D d l R) :=
+  Gap.clipped_step h a b nd pl md ud mh uh me ma mx padded cost dis start finish
+
+example {n : ℕ} {L x δ p q S σ η : ℝ} {P : Packing (Fin n) L L} {B τ y l u z i j : ℝ}
+    (runs : Gap.PrincipalRuns P δ p x q S σ B η τ y l u z i j)
+    (hl : 0 ≤ L) (hp : 0 < δ) (cap : δ ≤ slopeCutoffAngle) (px : 0 < x) :
+    ∃ s v M α N k K J A ρ ξ D h γ Z : ℝ,
+      ∃ (f : Matched P x s v δ M α N k K J A ρ ξ D h γ Z) (R : Joint.Index f → Work),
+        Gap.RunBudget f R p q S σ η ∧ (∀ dir, Gap.FieldControl f R dir p q S η) ∧
+        Gap.RunBand f R true p q y l u (B * x ^ 12) (η * x ^ 24) (τ * x ^ 12) ∧
+        Gap.RunBand f R false p q z i j (B * x ^ 12) (η * x ^ 24) (τ * x ^ 12) :=
+  Gap.PrincipalRuns.fields runs hl hp cap px
+
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+    {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+    {p q y l u B H τ : ℝ} {j : Bool}
+    (band : Gap.RunBand f R j p q y l u B H τ)
+    (hy : y ∈ Icc 0 L) (pb : 0 < B) :
+    ∃ V : Set ℝ, MeasurableSet V ∧ volume V ≤ ENNReal.ofReal (18 * H) ∧
+      ∀ z ∈ Icc l u, z ∉ V → ∀ right : Bool, ∃ I : Set ℝ, OrdConnected I ∧ I.Nonempty ∧
+        I ⊆ (if right then Icc (y + B) L else Icc 0 (y - B)) ∧
+        Gap.runError f R j p q y z right I ≤ ENNReal.ofReal (3 * τ) :=
+  Gap.RunBand.error band hy pb
+
+example {v : Point → ℝ} {s C : ℝ} {F : TransverseFlow v s}
+    {d : TransportDirection} {Z : Point → ℝ} {ν : Measure Point}
+    (control : Gap.Localizes d F Z ν C) (h w : ℝ) (nw : 0 ≤ w)
+    (k : Point → ℝ) (near : ∀ z, |k z - h| ≤ w) :
+    (∫⁻ z, ENNReal.ofReal |Z (Gap.endpoint d F (k z) z) - Z (Gap.endpoint d F h z)|
+      ∂Gap.flightMeasure F h) ≤
+      ENNReal.ofReal (2 * w) * ν univ +
+        ENNReal.ofReal C * (ENNReal.ofReal (2 * w) * ∫⁻ t, lineFlux v t) :=
+  control.2.1.2 h w nw k near
+
+example {v : Point → ℝ} {s h u : ℝ} (F : TransverseFlow v s)
+    (hv : ContDiff ℝ 1 v) (hu : u ∈ Set.uIcc 0 h) :
+    (Gap.flightMeasure F h).map (Gap.arrival F u) ≤ volume :=
+  Gap.flight_marginal F hv hu
+
+example {v : Point → ℝ} {s : ℝ} (F : TransverseFlow v s)
+    (hv : ContDiff ℝ 1 v) (h : ℝ) {g : Point → Point → ℝ≥0∞}
+    (mg : Measurable (Function.uncurry g)) :
+    (∫⁻ z, g (Gap.arrival F 0 z) (Gap.arrival F h z) ∂Gap.flightMeasure F h) =
+      ∫⁻ z, g (Gap.arrival F (-h) z) (Gap.arrival F 0 z) ∂Gap.flightMeasure F (-h) :=
+  Gap.flight_reverse F hv h mg
+
+example {H q ε ξ : ℝ} (pq : 0 < q) (pe : 0 < ε) (nf : 0 ≤ ξ)
+    (fine : 48 * ξ * ((diskArea 200).toReal * H) ≤ ε * q)
+    (G Z : ℝ) (ng : 0 ≤ G) (nz : 0 ≤ Z) :
+    ∀ᶠ x : ℝ in atTop, ∀ b w : ℝ, q / x ^ 6 ≤ b → 0 ≤ w → w ≤ H * x ^ 18 →
+      ENNReal.ofReal (G * x ^ 23) + ENNReal.ofReal (Z * x ^ 23) +
+        ENNReal.ofReal (24 * ξ * ((diskArea 200).toReal * w) / b) ≤
+        ENNReal.ofReal (ε * x ^ 24) :=
+  Gap.label_scale pq pe nf fine G Z ng nz
+
+example (J : ℕ → Set ℝ) {ε : ℝ} (step : ℕ → Gap.Step ε) {n s t : ℕ} {p x y : ℝ}
+    (intervals : ∀ i ≤ n, OrdConnected (J i)) (shared : ∀ i ≤ n, p ∈ J i)
+    (px : p ≤ x) (xy : x ≤ y) (out : x ∉ J 0)
+    (a : Gap.First J x s) (b : Gap.First J y t) (tn : t ≤ n)
+    (growth : ∀ i < n, (step i).turn = some 0)
+    (gain : ∀ i < n, volume (Gap.arrivals J i) ≤ ENNReal.ofReal (step i).gain) :
+    y - x ≤ t * ε - s * ε + ε + ∑ i ∈ Finset.range n, ((step i).cost + (step i).error) :=
+  Gap.first_speed J step intervals shared px xy out a b tn growth gain
+
+open Gap in
+example {n : ℕ} {L δ σ γ r l : ℝ} {P : Packing (Fin n) L L}
+    (G : TransverseFlow (TransportDirection.horizontal.sectionVelocity
+      (capVelocity P.pinwheelCompletion δ)) r) (shape : PhaseAngles P δ σ γ)
+    (hl : 0 ≤ L) (hs : δ ≤ slopeCutoffAngle) (pl : 0 < l) (a : ℝ)
+    {A X : Set ℝ} (ma : MeasurableSet A) (mx : MeasurableSet X)
+    (padded : ∀ x ∈ A, ∀ t ∈ Icc 0 l, x + t ∈ X)
+    (inside : ∀ t ∈ X, onLeaf G a t ∈ rect L L) {w : ℂ} (unit : ‖w‖ = 1) :
+    (∫⁻ x in A, ENNReal.ofReal (pairMean (leafCharacter P G γ a) (offsetPairs l) x)) ≤
+      2 * (∫⁻ t in X, ENNReal.ofReal (affineError P.tile (highFrame γ) w (onLeaf G a t))) +
+        ENNReal.ofReal (4 * π * |γ| ^ 3 * l) * volume A :=
+  leaf_pair_trace G shape hl hs pl a ma mx padded inside unit
+
+open Gap.TraceGrid in
+example {L d : ℝ} {I : Finset ℕ} {T U V : ℕ → Set ℝ} (pd : 0 < d)
+    (sub : ∀ i ∈ I, T i ⊆ U i \ V i)
+    (hu : ∀ i ∈ I, OrdConnected (U i)) (bu : ∀ i ∈ I, BddBelow (U i) ∧ BddAbove (U i))
+    (hv : ∀ i ∈ I, OrdConnected (V i)) (bv : ∀ i ∈ I, BddBelow (V i) ∧ BddAbove (V i)) :
+    (∑ k ∈ selected L d I T, volume (cell d k.2)) ≤
+      (∑ i ∈ I, volume (U i \ V i)) + I.card * ENNReal.ofReal (128 * d) :=
+  Gap.TraceGrid.width pd sub hu bu hv bv
+
+example {J : Finset (ℕ × ℕ)} {Y : ℕ × ℕ → ℝ} {d s γ : ℝ}
+    (pd : 0 < d) (hs : |s| ≤ d) (small : 196 * |γ| ≤ 1)
+    (sep : ∀ k ∈ J, ∀ l ∈ J, k.2 = l.2 → k.1 ≠ l.1 → 14 * d < |Y k - Y l|)
+    {Q : ℕ × ℕ → Set Point} (sub : ∀ k ∈ J, Q k ⊆ Gap.TraceGrid.tube d s γ k.2 (Y k))
+    (z : Point) : (∑ k ∈ J, (Q k).indicator (fun _ => (1 : ℝ)) z) ≤ 7 :=
+  Gap.TraceGrid.overlap pd hs small sep sub z
+
+open Gap in
+example {v w : Point → ℝ} {s r d shift a : ℝ}
+    {F : TransverseFlow v s} {G : TransverseFlow w r} {z : Point}
+    (pair : TransversePair F G) (dir : |shift| = d)
+    (loc : z.2 ∈ uIoo (G.position z.1 a) (G.position z.1 a + 9 * shift)) :
+    |leafX F G a (F.label z) - z.1| ≤ 6 * d :=
+  TraceGrid.projection pair dir loc
+
+open Gap Joint Gap.TraceGrid in
+example {r₀ B C d b₀ radius : ℝ} (hu : r₀ < 1) (big : 1 ≤ B)
+    (pc : 0 < C) (pd : 0 < d) (pb : 0 < b₀) (pr : 0 < radius) :
+    let a := optimizer r₀
+    let S := 2 * (1 - r₀) / a ^ 2
+    ∃ ω > (0 : ℝ), ∀ η ∈ Ioc 0 ω, ∃ ε > (0 : ℝ), ∀ q ∈ Ioc 0 ε, ∀ᶠ x : ℝ in atTop,
+    ∀ {n : ℕ} {L s r δ M α N k K J A ρ ξ D h γ Z : ℝ} {P : Packing (Fin n) L L}
+      {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z} {R : Joint.Index f → Work}
+      {p σ e β y : ℝ} {positive : Bool},
+      1 ≤ L → x = rootScale L → P.waste ≤ C * x ^ 18 → 0 < p → |β| = p →
+      4 * p ≤ 1 / x ^ 2 → σ ∈ Ioc 0 e → e ∈ Ioc 0 ε → y ∈ Icc 0 L →
+      ClockBoard P δ p x a r₀ q B σ e positive → RunBudget f R p q S σ η →
+      ∃ U : Set ℝ, MeasurableSet U ∧
+        ENNReal.ofReal (2 * (2 * (radius * x ^ 12))) * volume U ≤
+          ENNReal.ofReal (ω * x ^ 12) * ENNReal.ofReal (η * x ^ 24 / 4) ∧
+        ∀ b ≥ b₀, ∀ err ≤ ω, ReturnTests f R p q S σ y β (d * x ^ 12) b err (ω * x ^ 12) U :=
+  TraceGrid.return_tests hu big pc pd pb pr
+
+open Gap Joint Gap.TraceGrid Gap.CoverGrid in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {β radius err W pad width D' σ : ℝ}
+    {k' : ℕ} {I : Finset ℕ} {U : Set ℝ}
+    (ready : Ready P δ x p a S η τ radius err W pad d k')
+    (shape : PhaseAngles P δ (4 * a / x ^ 12) β) (eq : |β| = p)
+    (hl : 0 ≤ L) (hs : δ ≤ slopeCutoffAngle) (hy : y ∈ Icc 0 L)
+    (board : Icc 0 L ⊆ Icc s r)
+    (test : ∀ z, ok z → FlightTest (f true).flow (f false).flow r y (radius * x ^ 12)
+      (1 / x ^ 2) (x ^ 11) width U z)
+    (hx : 8 ≤ x) (pa : 0 < a) (ps : 0 < S) (pk : 0 < stride) (pd : 0 < d) (pg : 0 < g)
+    (len : b = g / (d : ℝ)) (sb : b ≤ 1 / 4) (step : |stride * v| = x ^ 12 / (d * a))
+    (small : 4 * p ≤ 1 / x ^ 2) (tilt : p * x ^ 6 ∈ Icc (√(2 * a) / 2) (2 * √(2 * a)))
+    (reach : b ≤ radius * a) (fine : 1 / (d : ℝ) ≤ b ^ 3)
+    (window : 64 * D' ≤ 2 * b ^ 2 * x ^ 12 / a)
+    (fineStep : 1 ≤ d * a) (history : Msh.history ≤ ENNReal.ofReal (err * x ^ 36))
+    (flux : (∫⁻ t, lineFlux (returnVelocity P δ) t) ≤ ENNReal.ofReal (b ^ 3 * x ^ 24))
+    (nw : 0 ≤ width) (mu : MeasurableSet U)
+    (tests : ReturnTests f R p q S σ y β D' b err width U)
+    (prior : ∀ i ∈ I, ∃ u ∈ Msh.nodes.wholeStarts, u + g = i)
+    (last : Msh.nodes.m ∉ I) :
+    let m := 50 * b ^ 2 * x ^ 12 / a
+    (∑ i ∈ I, ∫⁻ z in Msh.returnCore m (64 * D') i (i - g),
+      ENNReal.ofReal (pairMean (Msh.character β i) (offsetPairs (64 * D')) z)) ≤
+        ENNReal.ofReal ((7 + 1024 * S) * b ^ 3 * x ^ 24) :=
+  Msh.end_traces ready shape eq hl hs hy board test hx pa ps pk pd pg len sb step small tilt
+    reach fine window fineStep history flux nw mu tests prior last
+
+open Gap Joint Gap.TraceGrid Gap.CoverGrid in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {β radius err W pad width D' σ r₀ H ε q' D₀ u' e' : ℝ}
+    {k' : ℕ} {U : Set ℝ} {positive : Bool}
+    (ready : Ready P δ x p a S η τ radius err W pad d k')
+    (scale : x = rootScale L) (opt : a = optimizer r₀)
+    (band : PhaseBand P r₀ H ε β) (hL : 1 ≤ L)
+    (clock : ClockBoard P δ p x a r₀ q' D₀ u' e' positive)
+    (small : 4 * p ≤ 1 / x ^ 2) (cover : u - l + 4 * p * L ≤ H * x ^ 24)
+    (off : Msh.OffReadings (4 * a / x ^ 12)) (span : u - l ≤ (S + 1) * x ^ 24)
+    (hy : y ∈ Icc 0 L) (board : Icc 0 L ⊆ Icc s r)
+    (test : ∀ z, ok z → FlightTest (f true).flow (f false).flow r y (radius * x ^ 12)
+      (1 / x ^ 2) (x ^ 11) width U z)
+    (hx : 8 ≤ x) (pa : 0 < a) (ps : 0 < S) (pk : 0 < stride) (pd : 0 < d) (pg : 0 < g)
+    (len : b = g / (d : ℝ)) (sb : b ≤ 1 / 4) (step : |stride * v| = x ^ 12 / (d * a))
+    (reach : b ≤ radius * a) (fine : 1 / (d : ℝ) ≤ b ^ 3)
+    (window : 64 * D' ≤ 2 * b ^ 2 * x ^ 12 / a)
+    (fineStep : 1 ≤ d * a) (history : Msh.history ≤ ENNReal.ofReal (err * x ^ 36))
+    (flux : (∫⁻ t, lineFlux (returnVelocity P δ) t) ≤ ENNReal.ofReal (b ^ 3 * x ^ 24))
+    (nw : 0 ≤ width) (mu : MeasurableSet U)
+    (tests : ReturnTests f R p q S σ y β D' b err width U)
+    (pos : 0 ≤ ε) (na : 0 ≤ η) (cheap : err ≤ b ^ 3) (price : lowPrice a S ε η x d ≤ b)
+    {I : Finset ℕ} (sub : I ⊆ Msh.nodes.wholeStarts) (last : ∀ i ∈ I, i + g ≠ Msh.nodes.m)
+    {V : ℕ → Set ℝ} (mv : ∀ i ∈ I, MeasurableSet (V i))
+    (keep : ∀ i ∈ I, V i ⊆ Msh.trimmed pad (64 * D') i (i + g))
+    (deep : ∀ i ∈ I, ∀ z ∈ V i,
+      let u := carryX (f true).flow (f false).flow (Msh.labelsAt i) (Msh.labelsAt (i + g)) z
+      let m := 50 * b ^ 2 * x ^ 12 / a
+      Icc (u - m) (u + 64 * D' + m) ⊆ (Msh.intervals (i + g)).run side)
+    {Q : ℕ → ℝ → ℝ} (mq : ∀ i ∈ I, Measurable (Q i)) :
+    let F := (f true).flow
+    let G := (f false).flow
+    let c := Msh.labelsAt
+    let cut := 4 * a / x ^ 12
+    let low := fun i => physicalTurns F G (phaseSource P β cut) (c i) (c (i + g))
+    let raw := fun i => physicalTurns F G (binarySource P β cut) (c i) (c (i + g))
+    let phase := fun i z => Msh.character β i z * gridPhase (Q i z)
+    (∑ i ∈ I, ∫⁻ z in V i, ENNReal.ofReal (pairMean (phase i) (offsetPairs (64 * D')) z)) ≤
+      ENNReal.ofReal ((9 + 1024 * S + 2 * π) * b ^ 3 * x ^ 24) +
+      ENNReal.ofReal (4 * π) * ∑ i ∈ I, ∫⁻ z in windowPoints (64 * D') (V i),
+        ENNReal.ofReal |raw i z - (Q i z + low i z)| :=
+  Msh.end_prediction ready scale opt band hL clock small cover off span hy board test hx pa ps
+    pk pd pg len sb step reach fine window fineStep history flux nw mu tests pos na cheap price
+    sub last mv keep deep mq
+
+open Gap Joint Gap.TraceGrid Gap.CoverGrid in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {r₀ H ε sign θ q' D₀ u' e' β radius err W pad width ζ : ℝ}
+    {D' σ : ℝ} {k' : ℕ} {U : Set ℝ} {positive : Bool}
+    (ready : Ready P δ x p a S η τ radius err W pad d k')
+    (scale : x = rootScale L) (opt : a = optimizer r₀)
+    (band : PhaseBand P r₀ H ε β) (hL : 1 ≤ L)
+    (clock : ClockBoard P δ p x a r₀ q' D₀ u' e' positive)
+    (small : 4 * p ≤ 1 / x ^ 2) (cover : u - l + 4 * p * L ≤ H * x ^ 24)
+    (str : StripControl P (f false).flow x y sign H θ ε)
+    (thin : Thin Msh.gaps Msh.gapStart Msh.gapEnd x H θ)
+    (outward : ∀ z ∈ insideSpan L y side, sign * (z - y) ≤ 0)
+    (nh : 0 ≤ H) (st : θ ∈ Ioc 0 1) (time : τ ∈ Ioc 0 (1 / ((stride * d : ℕ) * a)))
+    (off : Msh.OffReadings (4 * a / x ^ 12)) (span : u - l ≤ (S + 1) * x ^ 24)
+    (hy : y ∈ Icc 0 L) (board : Icc 0 L ⊆ Icc s r)
+    (test : ∀ z, ok z → FlightTest (f true).flow (f false).flow r y (radius * x ^ 12)
+      (1 / x ^ 2) (x ^ 11) width U z)
+    (step : |stride * v| = x ^ 12 / (d * a)) (hx : 8 ≤ x) (pa : 0 < a) (ps : 0 < S)
+    (pk : 0 < stride) (pd : 0 < d) (pg : 0 < g)
+    (wide : d * a ≤ x) (large : 2 * (d * a) + 6 ≤ b ^ 3 * x)
+    (len : b = g / (d : ℝ)) (sb : b ≤ 1 / 128) (fine : 1 / (d : ℝ) ≤ b ^ 3)
+    (meshSmall : (256 * S + 1) * b ^ 2 ≤ 1) (reach : b ≤ radius * a)
+    (window : 64 * D' ≤ 2 * b ^ 2 * x ^ 12 / a)
+    (ne : 0 ≤ ζ) (flux : 24 * g * (∫⁻ t, lineFlux (returnVelocity P δ) t) ≤
+      ENNReal.ofReal (ζ * x ^ 24))
+    (base : Msh.blockHistory ≤ ENNReal.ofReal (2 * ζ * x ^ 36))
+    (pos : 0 ≤ ε) (na : η ∈ Icc 0 b) (nt : τ ≤ b)
+    (cheap : 16 * (a + 1) * ζ ≤ b ^ 3) (cost : err ∈ Icc 0 (b ^ 3))
+    (low : lowPrice a (128 * S + 1) ε (η + 2 * τ) x d ≤ b)
+    (extra : 25600 * √(2 * a) * (128 * S + 1) ≤ b * x ^ 6)
+    (fineStep : 1 ≤ d * a) (history : Msh.history ≤ ENNReal.ofReal (err * x ^ 36))
+    (nw : 0 ≤ width) (mu : MeasurableSet U)
+    (tests : ReturnTests f R p q S σ y β D' b err width U)
+    {I : Finset ℕ} (sub : I ⊆ Msh.nodes.wholeStarts) (growth : I ⊆ Msh.growth)
+    (last : ∀ i ∈ I, i + g ≠ Msh.nodes.m)
+    {V : ℕ → Set ℝ} (mv : ∀ i ∈ I, MeasurableSet (V i))
+    (keep : ∀ i ∈ I, V i ⊆ Msh.trimmed pad (64 * D') i (i + g))
+    (deep : ∀ i ∈ I, ∀ z ∈ V i,
+      let u := carryX (f true).flow (f false).flow (Msh.labelsAt i) (Msh.labelsAt (i + g)) z
+      let m := 50 * b ^ 2 * x ^ 12 / a
+      Icc (u - m) (u + 64 * D' + m) ⊆ (Msh.intervals (i + g)).run side)
+    (broad : b ^ 2 * x ^ 12 / a ≤ 64 * D')
+    (room : ∀ i ∈ I, ENNReal.ofReal (64 * D') ≤ volume ((Msh.intervals i).run side))
+    (regular : ∀ i ∈ I, Msh.blockError i ≤ ENNReal.ofReal (b ^ 2 / 128))
+    (inside : ∀ i ∈ I, ∀ z ∈ V i, Icc z (z + 64 * D') ⊆ Msh.blockRun i g) :
+    (∑ i ∈ I, volume (V i)) ≤
+      ENNReal.ofReal (12288 * (52 + 2040 * S + 156 / a + 2 * π * (11 + 540 * S)) * b * x ^ 24) :=
+  Msh.tested_width ready scale opt band hL clock small cover str thin outward nh st time off
+    span hy board test step hx pa ps pk pd pg wide large len sb fine meshSmall reach window
+    ne flux base pos na nt cheap cost low extra fineStep history nw mu tests sub growth last mv
+    keep deep broad room regular inside
+
+open Gap Joint Gap.TraceGrid Gap.CoverGrid in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {w pad : ℝ} (pair : TransversePair (f true).flow (f false).flow)
+    (hy : y ∈ Icc 0 L) (na : 0 ≤ velocity a x) (small : velocity a x ≤ 1 / 4)
+    (slow : ∀ z, |TransportDirection.vertical.sectionVelocity
+      (capVelocity P.pinwheelCompletion δ) z| ≤ velocity a x)
+    (time : τ ∈ Icc 0 (b ^ 3 / a)) (np : 0 ≤ pad) (nw : 0 ≤ w)
+    (px : 0 < x) (pa : 0 < a) (ps : 0 < S) (pp : 0 < p) (angle : p ≤ π)
+    (tilt : p * x ^ 6 ≤ 2 * √(2 * a)) (pk : 0 < stride) (pd : 0 < d)
+    (len : b = g / (d : ℝ)) (pb : 0 < b) (sb : b ≤ 1)
+    (window : w ≤ 2 * b ^ 2 * x ^ 12 / a) (tiny : 65536 * (S + 1) * b ≤ S)
+    (edges :
+      let C := Msh.nodes.coarse
+      ∀ q ∈ Icc 0 L, (∑ k ∈ Finset.range C.m, CoverGrid.edge (f false).flow (velocity a x) pad
+        (Msh.labelsAt (C.node k)) (Msh.labelsAt (C.node (k + 1))) q) ≤ b ^ 3 * x ^ 24)
+    (flux : (∫⁻ z, lineFlux (returnVelocity P δ) z) ≤ ENNReal.ofReal (b ^ 3 * x ^ 24))
+    {I : Finset ℕ} (sub : I ⊆ Msh.nodes.wholeStarts) (growth : I ⊆ Msh.growth)
+    (regular : ∀ i ∈ I, Msh.blockError i ≤ ENNReal.ofReal (b ^ 2 / 128))
+    (lower : S * (a * x ^ 12) / 2 ≤ b * I.card)
+    (upper : b * I.card ≤ 2 * (S * (a * x ^ 12))) :
+    ENNReal.ofReal (S * x ^ 24 / 64) ≤
+      ∑ i ∈ I, volume (Msh.testStarts pad (50 * b ^ 2 * x ^ 12 / a) w i) :=
+  Msh.tested_lower pair hy na small slow time np nw px pa ps pp angle tilt pk pd len pb sb
+    window tiny edges flux sub growth regular lower upper
+
+open Gap Joint Gap.TraceGrid Gap.CoverGrid in
+example {n : ℕ} {L x s r δ M α N k K J A ρ ξ D h γ Z : ℝ}
+    {P : Packing (Fin n) L L} {f : Matched P x s r δ M α N k K J A ρ ξ D h γ Z}
+    {R : Joint.Index f → Work} {p q S η y B τ a : ℝ}
+    {side : Bool} {l u t short E v e b allowance : ℝ} {g stride d : ℕ}
+    {ok : ℝ → Prop}
+    (Msh : BandMesh f R false side p q y l u B (η * x ^ 24) (τ * x ^ 12) t
+      short S η E g stride (stride * d) v e (a / x ^ 12) b allowance ok)
+    {r₀ H ε sign θ q' D₀ u' e' β radius err W pad width ζ : ℝ}
+    {D' σ : ℝ} {k' : ℕ} {U : Set ℝ} {positive : Bool}
+    (ready : Ready P δ x p a S η τ radius err W pad d k')
+    (scale : x = rootScale L) (opt : a = optimizer r₀)
+    (band : PhaseBand P r₀ H ε β) (hL : 1 ≤ L)
+    (clock : ClockBoard P δ p x a r₀ q' D₀ u' e' positive)
+    (small : 4 * p ≤ 1 / x ^ 2) (cover : u - l + 4 * p * L ≤ H * x ^ 24)
+    (str : StripControl P (f false).flow x y sign H θ ε)
+    (thin : Thin Msh.gaps Msh.gapStart Msh.gapEnd x H θ)
+    (outward : ∀ z ∈ insideSpan L y side, sign * (z - y) ≤ 0)
+    (nh : 0 ≤ H) (st : θ ∈ Ioc 0 1) (time : τ ∈ Ioc 0 (1 / ((stride * d : ℕ) * a)))
+    (off : Msh.OffReadings (4 * a / x ^ 12)) (span : u - l ≤ (S + 1) * x ^ 24)
+    (hy : y ∈ Icc 0 L) (board : Icc 0 L ⊆ Icc s r)
+    (test : ∀ z, ok z → FlightTest (f true).flow (f false).flow r y (radius * x ^ 12)
+      (1 / x ^ 2) (x ^ 11) width U z)
+    (step : |stride * v| = x ^ 12 / (d * a)) (hx : 8 ≤ x) (pa : 0 < a) (ps : 0 < S)
+    (pk : 0 < stride) (pd : 0 < d) (pg : 0 < g)
+    (wide : d * a ≤ x) (large : 2 * (d * a) + 6 ≤ b ^ 3 * x)
+    (len : b = g / (d : ℝ)) (sb : b ≤ 1 / 128) (fine : 1 / (d : ℝ) ≤ b ^ 3)
+    (meshSmall : (256 * S + 1) * b ^ 2 ≤ 1) (reach : b ≤ radius * a)
+    (window : 64 * D' ≤ 2 * b ^ 2 * x ^ 12 / a)
+    (ne : 0 ≤ ζ) (flux : 24 * g * (∫⁻ t, lineFlux (returnVelocity P δ) t) ≤
+      ENNReal.ofReal (ζ * x ^ 24))
+    (base : Msh.blockHistory ≤ ENNReal.ofReal (2 * ζ * x ^ 36))
+    (pos : 0 ≤ ε) (na : η ∈ Icc 0 b) (nt : τ ≤ b)
+    (cheap : 16 * (a + 1) * ζ ≤ b ^ 3) (cost : err ∈ Icc 0 (b ^ 3))
+    (low : lowPrice a (128 * S + 1) ε (η + 2 * τ) x d ≤ b)
+    (extra : 25600 * √(2 * a) * (128 * S + 1) ≤ b * x ^ 6)
+    (fineStep : 1 ≤ d * a) (history : Msh.history ≤ ENNReal.ofReal (err * x ^ 36))
+    (nw : 0 ≤ width) (mu : MeasurableSet U)
+    (tests : ReturnTests f R p q S σ y β D' b err width U)
+    (duration : t = 2 * b) (shorter : short ≤ b)
+    (broad : b ^ 2 * x ^ 12 / a ≤ 64 * D') (long : 1 ≤ S * (a * x ^ 12))
+    (narrow : 12288 * (52 + 2040 * S + 156 / a + 2 * π * (11 + 540 * S)) * b < S / 64) :
+    False :=
+  Msh.mesh_conflict ready scale opt band hL clock small cover str thin outward nh st time off
+    span hy board test step hx pa ps pk pd pg wide large len sb fine meshSmall reach window
+    ne flux base pos na nt cheap cost low extra fineStep history nw mu tests duration shorter broad
+    long narrow
+
+open Gap in
+example {C M α η radius : ℝ} (pc : 0 < C) (pm : 0 < M) (pa : 0 < α)
+    (pn : 0 < η) (pr : 0 < radius) :
+    ∃ W > (0 : ℝ), ∀ᶠ x : ℝ in atTop, ∀ {n : ℕ} {L δ s r y : ℝ}
+      {P : Packing (Fin n) L L}, L = x ^ 30 → P.waste ≤ C * x ^ 18 →
+      1 / x ^ 2 ≤ δ → δ ≤ slopeCutoffAngle → s ≤ -1 → L ≤ r → y ∈ Icc 0 L →
+      ∀ G : TransverseFlow (TransportDirection.horizontal.sectionVelocity
+          (capVelocity P.pinwheelCompletion δ)) s,
+      ∃ U : Set ℝ, MeasurableSet U ∧
+        ENNReal.ofReal (2 * (2 * (radius * x ^ 12))) * volume U ≤
+          ENNReal.ofReal (W * x ^ 11) * ENNReal.ofReal (η * x ^ 24 / 4) ∧
+        ∀ z : Point, z.1 ∈ Icc 0 L → G.position y (G.label z.swap) ∈ Icc 0 L →
+          G.label z.swap ∉ U → horizontalFlat P.pinwheelCompletion M (1 / x ^ 6) α z :=
+  flat_sample pc pm pa pn pr
+
+example {a b S x m w err M₀ : ℝ} {N : ℕ} {G D : ℝ≥0∞}
+    (px : 0 < x) (pa : 0 < a) (ps : 0 < S) (pb : 0 < b) (sb : b ≤ 1)
+    (nm : 0 ≤ m) (nw : 0 ≤ w) (cost : err ∈ Icc 0 (b ^ 3))
+    (margin : m ≤ M₀ * b * x ^ 12 / a) (window : w ≤ 2 * b ^ 2 * x ^ 12 / a)
+    (count : (N : ℝ) ≤ x ^ 12)
+    (gain : G ≤ ENNReal.ofReal ((128 * S + 1) * b ^ 3 * x ^ 24))
+    (drift : D ≤ ENNReal.ofReal (3 * b ^ 3 * x ^ 24)) :
+    ENNReal.ofReal (b ^ 2) * (G +
+      ENNReal.ofReal (5 * err * x ^ 24 + N * (8 * w + 4 * m))) +
+      (ENNReal.ofReal (err * x ^ 24) + ENNReal.ofReal (2 * Real.pi) * D) ≤
+    ENNReal.ofReal ((128 * S + 7 + (16 + 4 * M₀) / a + 6 * Real.pi) * b ^ 3 * x ^ 24) :=
+  Gap.across_price px pa ps pb sb nm nw cost margin window count gain drift
+
+example {n g : ℕ} {X : Finset ℕ} (C : Gap.NodeChain (Gap.stepNodes n g X))
+    (F : ℕ → ℕ → ℝ≥0∞) :
+    (∑ k ∈ Finset.range C.coarse.m, F (C.coarse.node k) (C.coarse.node (k+1))) =
+      (∑ i ∈ C.wholeStarts, F i (i+g)) +
+      (∑ i ∈ Finset.range C.m \ C.steps (Gap.stepStarts n g X), F i (i+1)) :=
+  C.coarse_sum F
+
+example {n g : ℕ} {X : Finset ℕ} (C : Gap.NodeChain (Gap.stepNodes n g X)) :
+    C.coarse.m * g ≤ 2 * C.m :=
+  C.coarse_size
+
+example {l ε x : ℝ} {n : ℕ} (J : ℕ → Set ℝ) (step : ℕ → Gap.Step ε)
+    (pl : 0 < l) (pe : 0 ≤ ε)
+    (intervals : ∀ i ≤ n, OrdConnected (J i))
+    (gain : ∀ i < n, volume (Gap.arrivals J i) ≤ ENNReal.ofReal (step i).gain)
+    (fine : ε + ∑ i ∈ Finset.range n, ((step i).cost + (step i).error) ≤ l / 6)
+    (inside : Icc (x - 3 * l) (x + 4 * l) ⊆ J n)
+    {i : ℕ} (h : i ≤ n) (near : ↑(n - i) * ε ≤ l) :
+    Icc (x - l) (x + 2 * l) ⊆ J i :=
+  Gap.terminal_slab J step pl pe intervals gain fine inside h near
+
+example {ι : Type*} (s : Finset ι) (I : ι → Set ℝ)
+    (hi : ∀ i ∈ s, OrdConnected (I i)) (lo : ∀ i ∈ s, BddBelow (I i))
+    (up : ∀ i ∈ s, BddAbove (I i)) (d : ι → ℝ)
+    {l : ℝ} (hl : 0 ≤ l) (Z : Set ℝ)
+    (μ : Measure Point) [IsProbabilityMeasure μ]
+    (support : ∀ᵐ z ∂μ, z ∈ Icc (0 : ℝ) l ×ˢ Icc (0 : ℝ) l) :
+    let H := fun y => ∑ i ∈ s, d i * (I i).indicator (fun _ => (1 : ℝ)) y
+    (∫⁻ x in Z, Gap.meanTurn H μ x) ≤ ENNReal.ofReal ((∑ i ∈ s, |d i|) * (2 * l)) :=
+  Gap.reset_window s I hi lo up d hl Z μ support
+
+example {K b : ℝ} (pk : 1 ≤ K) (pb : 0 < b) (sb : b ≤ 1 / 16)
+    (o : Gap.Observations K b) : o.ν.real univ ≤ 624 * K * b * o.T :=
+  Gap.swept_width pk pb sb o
+
+example {r : ℝ} (hr : 0 < r) (hu : r < 1) (h : Gap.SamplingHypothesis r) :
+    Gap.StrictGap r :=
+  Gap.strict_of_sampling hr hu h
+
+end SharpWaste
 
 example {a b : ℝ} {m n : ℕ} (P : Packing (Fin n) a b) (h : m ≤ n) (i : Fin m) :
     (P.firstTiles h).tile i = P.tile (Fin.castLE h i) := rfl
@@ -157,27 +3388,47 @@ example :
       minimumSide (k ^ 2 + m) - k ≤ C * ((k : ℝ) ^ (-(2 / 5) : ℝ) + m / (k : ℝ)) :=
   minimumSide_extra_upper
 
-example {k : ℕ} {r : ℝ}
-    (hk : 4000000 ^ 3 ≤ (k : ℝ)) (hr : 0 ≤ r) (half : r ≤ 1 / 2) :
-    orientationWaste 2 (k + r) ≤ 72 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ)) :=
-  two_orientation_above_upper hk hr half
+example {k : ℕ} (hk : 6 ≤ k) :
+    let q := ⌊Real.sqrt (2 * (k : ℝ))⌋₊
+    let L : ℝ := k - (1 / (q : ℝ)) ^ 3
+    0 ≤ L ∧ L < k ∧ ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box L L)
+      ((k : ℝ) ^ 2 - (4 * Real.sqrt (2 * k) + 2)) :=
+  Goebel.Bands.compression_fits hk
+
+example {k : ℕ} (hk : 1 ≤ k) :
+    let L := (k : ℝ) - 1 / Real.sqrt k
+    ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box L L) ((k : ℝ) ^ 2 - (9 * Real.sqrt k + 6)) :=
+  Goebel.Bands.prescribed_shortfall hk
+
+example {k : ℕ} (hk : 1 ≤ k) :
+    (packingDeficiency k : ℝ) ≤ 4 * Real.sqrt (2 * k) + 2 :=
+  Deficiency.packingDeficiency_sqrt_upper hk
 
 example {k : ℕ} {r : ℝ}
-    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hr : 0 < r) (half : r ≤ 1 / 2) :
+    (hk : 1 ≤ k) (hr : 0 ≤ r) (lt : r < 1) :
+    orientationWaste 2 (k + r) ≤ 5 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ)) :=
+  two_orientation_above_upper hk hr lt
+
+example {L : ℝ} (hL : 0 ≤ L) :
+    orientationWaste 2 L ≤ 5 * L ^ (2 / 3 : ℝ) :=
+  two_orientation_all_sides hL
+
+example {k : ℕ} {r : ℝ}
+    (hk : 1 ≤ k) (hr : 0 < r) (half : r ≤ 1 / 2) :
     orientationWaste 2 (k - r) ≤
-      60 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ)) :=
+      9 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ)) :=
   two_orientation_below_upper hk hr half
 
-example {k : ℕ} (hk : 16000000 ^ 3 ≤ (k : ℝ)) :
+example {k : ℕ} (hk : 1 ≤ k) :
     ∃ L : ℝ, 0 ≤ L ∧ L < k ∧
-      (k : ℝ) ^ 2 - orientationPackingNumber 2 L ≤ 62 * Real.sqrt k :=
+      (k : ℝ) ^ 2 - orientationPackingNumber 2 L ≤ 4 * Real.sqrt (2 * k) + 2 :=
   two_orientation_compression hk
 
 example {k m : ℕ}
-    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hm : m ≤ k) :
+    (hk : 1 ≤ k) (hm : m ≤ k) :
     ∃ L : ℝ, 0 ≤ L ∧ L ≤ k ∧
       L ^ 2 - ((k ^ 2 - m : ℕ) : ℝ) ≤
-        min (m : ℝ) (61 * max (Real.sqrt k) (((k : ℝ) * m) ^ (1 / 3 : ℝ))) ∧
+        min (m : ℝ) (9 * max (Real.sqrt k) (((k : ℝ) * m) ^ (1 / 3 : ℝ))) ∧
       ∃ P : Packing (Fin (k ^ 2 - m)) L L, P.UsesAtMost 2 :=
   two_orientation_deletions_upper hk hm
 
@@ -263,24 +3514,24 @@ example :
 example :
     ∃ c > (0 : ℝ), ∀ {k : ℕ} {r : ℝ}, 4000000 ^ 3 ≤ (k : ℝ) → 0 ≤ r → r ≤ 1 / 2 →
       let w := min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))
-      c * w ≤ orientationWaste 2 (k + r) ∧ orientationWaste 2 (k + r) ≤ 72 * w :=
+      c * w ≤ orientationWaste 2 (k + r) ∧ orientationWaste 2 (k + r) ≤ 5 * w :=
   two_orientation_above_bounds
 
 example {k : ℕ} {r : ℝ}
-    (hk : 4000000 ^ 3 ≤ (k : ℝ)) (hr : 0 ≤ r) (half : r ≤ 1 / 2) :
+    (hk : 1 ≤ k) (hr : 0 ≤ r) (lt : r < 1) :
     ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box (k + r) (k + r))
-      (((k : ℝ) + r) ^ 2 - 72 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))) :=
-  two_orientation_above_fits hk hr half
+      (((k : ℝ) + r) ^ 2 - 5 * min (k * r) ((k : ℝ) ^ (2 / 3 : ℝ))) :=
+  two_orientation_above_fits hk hr lt
 
 example {k : ℕ} {r : ℝ}
-    (hk : 16000000 ^ 3 ≤ (k : ℝ)) (hr : 0 < r) (half : r ≤ 1 / 2) :
+    (hk : 1 ≤ k) (hr : 0 < r) (half : r ≤ 1 / 2) :
     ∃ β : ℝ, Staircase.Fits {0, β} (Staircase.box (k - r) (k - r))
-      (((k : ℝ) - r) ^ 2 - 60 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))) :=
+      (((k : ℝ) - r) ^ 2 - 9 * max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))) :=
   two_orientation_below_fits hk hr half
 
-example {k : ℕ} (hk : 16000000 ^ 3 ≤ (k : ℝ)) :
+example {k : ℕ} (hk : 1 ≤ k) :
     ∃ (L β : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
-      (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
+      (k : ℝ) ^ 2 - n ≤ 4 * Real.sqrt (2 * k) + 2 ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
   two_orientation_compression_witness hk
 
 example :
@@ -292,7 +3543,7 @@ example :
 example :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {r : ℝ}, 0 < r → r ≤ 1 / 2 →
       let w := max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))
-      c * w ≤ orientationWaste 2 (k - r) ∧ orientationWaste 2 (k - r) ≤ 60 * w :=
+      c * w ≤ orientationWaste 2 (k - r) ∧ orientationWaste 2 (k - r) ≤ 9 * w :=
   two_orientation_below_bounds
 
 example :
@@ -300,7 +3551,7 @@ example :
       (∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L), 0 ≤ L → L < k → P.UsesAtMost 2 →
         c * Real.sqrt k ≤ (k : ℝ) ^ 2 - n) ∧
       ∃ (L β : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
-        (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
+        (k : ℝ) ^ 2 - n ≤ 4 * Real.sqrt (2 * k) + 2 ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) :=
   two_orientation_compression_bounds
 
 open CompressionAngles in
@@ -352,6 +3603,22 @@ example {k : ℕ} (hk : 1000 ^ 5 ≤ (k : ℝ)) :
       (k : ℝ) ^ 2 - n ≤ 150 * (k : ℝ) ^ (2 / 5 : ℝ) ∧
       ∀ i, (P.tile i).angle ∈ ({0, β, α} : Set ℝ) :=
   three_witness hk
+
+open CompressionAngles in
+example {k : ℕ} (hk : 12 ^ 5 ≤ k) :
+    let t := (k : ℝ) ^ (1 / 5 : ℝ)
+    ∃ (L z p : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
+      0 < z ∧ z * t ^ 3 ≤ 3.001 ∧ 0 < p ∧ p * t ≤ 2.75 ∧
+      (k : ℝ) ^ 2 - n ≤ 15.24 * t ^ 2 + 54 * t ∧
+      ∀ i, (P.tile i).angle ∈ ({0, Real.arctan z, Real.arctan p} : Set ℝ) :=
+  three_explicit_large hk
+
+open CompressionAngles in
+example {k : ℕ} (hk : 1 ≤ k) :
+    ∃ (L : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧ P.UsesAtMost 3 ∧
+      (k : ℝ) ^ 2 - n ≤ min (20 * (k : ℝ) ^ (2 / 5 : ℝ))
+        (15.24 * (k : ℝ) ^ (2 / 5 : ℝ) + 54 * (k : ℝ) ^ (1 / 5 : ℝ)) :=
+  three_explicit hk
 
 open CompressionAngles in
 example :
@@ -449,7 +3716,7 @@ example :
       let r := (k : ℝ) - side 2 n
       c * U k r / k ≤ side 2 n - side 3 n ∧
       side 2 n - side 3 n ≤ side 2 n - minimumSide n ∧
-      side 2 n - minimumSide n ≤ 580 * U k r / k :=
+      side 2 n - minimumSide n ≤ 44 * U k r / k :=
   NonintegerOptima.savings
 
 open CompressionAngles NonintegerOptima in
@@ -583,7 +3850,7 @@ example :
       (∀ {L : ℝ} (P : Packing (Fin (k ^ 2 - m)) L L), 0 ≤ L → P.UsesAtMost 2 →
         c * w ≤ P.waste) ∧
       ∃ (L : ℝ) (P : Packing (Fin (k ^ 2 - m)) L L),
-        0 ≤ L ∧ L ≤ k ∧ P.UsesAtMost 2 ∧ P.waste ≤ 61 * w :=
+        0 ≤ L ∧ L ≤ k ∧ P.UsesAtMost 2 ∧ P.waste ≤ 9 * w :=
   two_orientation_deletions_bounds
 
 example :
@@ -1441,6 +4708,13 @@ example (fit : 308 ≤ strictPackingNumber 18) (hk : 1 ≤ k) (hr : 17 ≤ r) :
 example (fit : 423 ≤ strictPackingNumber 21) (hk : 1 ≤ k) (hr : 20 ≤ r) :
     cStar (k+r)+2 ≤ cStar k+r := twenty ct bt fit hk hr
 
+example (fit : 510 ≤ strictPackingNumber 23) (hk : 1 ≤ k) (hr : 22 ≤ r) :
+    cStar (k+r)+3 ≤ cStar k+r := twenty_two ct bt fit hk hr
+
+example (fit21 : 423 ≤ strictPackingNumber 21) (fit22 : 465 ≤ strictPackingNumber 22)
+    (fit23 : 510 ≤ strictPackingNumber 23) (hk : 21 ≤ k) : cStar k + 4 ≤ k :=
+  linear_from_twenty_one ct bt fit21 fit22 fit23 hk
+
 example (fit : 308 ≤ strictPackingNumber 18) (hk : 1 ≤ k) :
     ∃ i, k ≤ i ∧ i < k+17 ∧ cStar (i+1) ≤ cStar i := nonincrease ct bt fit hk
 
@@ -1449,6 +4723,240 @@ example (fit : 308 ≤ strictPackingNumber 18) {i j : ℕ} (hi : 1 ≤ i) (le : 
   level_span ct bt fit hi le same
 
 end DeficiencySteps
+
+section DeletionThresholds
+
+open Deficiency Deficiency.Steps Finite.SixDeletions
+
+variable {k d e r h : ℕ} (ct : CornerTest) (bt : ChainTest)
+
+example : Tendsto cStar atTop atTop := tendsto_cStar
+
+example (hk : 1 ≤ k) :
+    deletionThreshold d ≤ k ↔ d < k ^ 2 ∧ ∀ n ≥ k, minimumSide (n ^ 2 - d) = n :=
+  Thresholds.le_iff_minimumSide hk
+
+example (k : ℕ) : ∃ n ≥ k, cStar n = tailMinimum k := Thresholds.attained k
+
+example (hk : 1 ≤ k) : deletionThreshold d ≤ k ↔ d ≤ tailMinimum k :=
+  Thresholds.inverse hk
+
+example : Monotone deletionThreshold := Thresholds.monotone
+
+example (hd : 1 ≤ d) :
+    IsGreatest {n : ℕ | 1 ≤ n ∧ packingDeficiency n ≤ d} (deletionThreshold d - 1) :=
+  Thresholds.last_failure hd
+
+example : deletionThreshold 0 = 1 ∧ deletionThreshold 1 = 2 :=
+  ⟨Thresholds.zero, Thresholds.one⟩
+
+example (hd : 1 ≤ d)
+    (step : ∀ n : ℕ, 1 ≤ n → packingDeficiency (n + r) ≤ packingDeficiency n + h) :
+    deletionThreshold d + r ≤ deletionThreshold (d + h) :=
+  Thresholds.translate hd step
+
+example (hd : 1 ≤ d) : deletionThreshold d < deletionThreshold (d + 2) :=
+  Thresholds.add_two hd
+
+example (hd : 1 ≤ d) (hh : 1 ≤ h) :
+    deletionThreshold d + h - 1 ≤ deletionThreshold (d + h) :=
+  Thresholds.add ct bt hd hh
+
+example (d : ℕ) : d ≤ deletionThreshold d := Thresholds.linear ct bt d
+
+example (hd : 1 ≤ d) (he : 1 ≤ e) :
+    deletionThreshold d + deletionThreshold e ≤ deletionThreshold (d + e) + 2 :=
+  Thresholds.superadditive ct hd he
+
+example (six : minimumSide 6 = 3) (uniform : Uniform) (small : FiniteChecks) :
+    deletionThreshold 2 = 2 := Thresholds.two ct six uniform small
+
+example (six : minimumSide 6 = 3) (uniform : Uniform) (small : FiniteChecks) {loss : ℕ}
+    (bound : ∀ d e : ℕ, 1 ≤ d → 1 ≤ e →
+      deletionThreshold d + deletionThreshold e ≤ deletionThreshold (d + e) + loss) :
+    2 ≤ loss := Thresholds.sharp ct six uniform small bound
+
+example (hd : 1 ≤ d) (he : 1 ≤ e) (cost : packingDeficiency (r + 1) ≤ e) :
+    deletionThreshold d + r ≤ deletionThreshold (d + e) :=
+  Thresholds.increment ct hd he cost
+
+example (fit : 157 ≤ strictPackingNumber 13) (hd : 1 ≤ d) :
+    deletionThreshold d + 12 ≤ deletionThreshold (d + 12) := Thresholds.twelve ct fit hd
+
+example (fit : 308 ≤ strictPackingNumber 18) (hd : 1 ≤ d) :
+    deletionThreshold d + 17 ≤ deletionThreshold (d + 16) := Thresholds.sixteen ct fit hd
+
+example (fit : 423 ≤ strictPackingNumber 21) (hd : 1 ≤ d) :
+    deletionThreshold d + 20 ≤ deletionThreshold (d + 18) := Thresholds.eighteen ct fit hd
+
+example (fit : 510 ≤ strictPackingNumber 23) (hd : 1 ≤ d) :
+    deletionThreshold d + 22 ≤ deletionThreshold (d + 19) := Thresholds.nineteen ct fit hd
+
+example (fit : 510 ≤ strictPackingNumber 23) {j : ℕ} (hj : 1 ≤ j) :
+    22 * j + 2 ≤ deletionThreshold (19 * j) := Thresholds.nineteen_mul ct fit hj
+
+example (fit13 : 157 ≤ strictPackingNumber 13) (fit21 : 423 ≤ strictPackingNumber 21)
+    (fit23 : 510 ≤ strictPackingNumber 23) (hd : 12 ≤ d) :
+    d + 1 + max (2 * (d / 18)) (3 * (d / 19)) ≤ deletionThreshold d :=
+  Thresholds.block_bound ct bt fit13 fit21 fit23 hd
+
+example (h : minimumSide 73 = 9 ∨ minimumSide 91 = 10 ∨ minimumSide 111 = 11) :
+    minimumSide 58 = 8 := Thresholds.fifty_eight ct bt h
+
+example (h : deletionThreshold 9 ≤ 9) :
+    deletionThreshold 7 ≤ 8 ∧ deletionThreshold 6 ≤ 7 := Thresholds.of_nine ct bt h
+
+end DeletionThresholds
+
+section ThresholdAsymptotics
+
+open Deficiency Deficiency.Thresholds Asymptotics
+open scoped Topology
+
+example : (fun d : ℕ => (deletionThreshold d : ℝ)) =Θ[atTop]
+    (fun d => (d : ℝ) ^ (8 / 3 : ℝ)) := deletionThreshold_theta
+
+example : (fun k : ℕ => (tailMinimum k : ℝ)) =Θ[atTop]
+    (fun k => (k : ℝ) ^ (3 / 8 : ℝ)) := tailMinimum_theta
+
+example : liminf tailRatio atTop = liminf gridRatio atTop := tail_liminf
+
+example : limsup normalized atTop = (liminf gridRatio atTop) ^ (-(8 / 3) : ℝ) :=
+  normalized_limsup
+
+example : liminf normalized atTop = (limsup tailRatio atTop) ^ (-(8 / 3) : ℝ) :=
+  normalized_liminf
+
+example {k : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ tailMinimum k) :
+    ∃ r, 1 ≤ r ∧ r ≤ gap (tailMinimum k) ∧
+      cStar k ≤ tailMinimum k + packingDeficiency r := excursion hk hd
+
+example (ct : Steps.CornerTest) (bt : Steps.ChainTest)
+    {k : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ tailMinimum k) :
+    let t := k - deletionThreshold (tailMinimum k) + 2
+    2 ≤ t ∧ t ≤ gap (tailMinimum k) + 1 ∧
+      cStar k + 1 ≤ tailMinimum k + Steps.envelope t ∧
+      Steps.envelope t ≤ packingDeficiency t :=
+  excursion_envelope ct bt hk hd
+
+example : ∃ B > (0 : ℝ), ∀ k : ℕ, 1 ≤ k → 1 ≤ tailMinimum k →
+    (cStar k : ℝ) - tailMinimum k ≤ B * (gap (tailMinimum k) : ℝ) ^ (3 / 8 : ℝ) :=
+  excursion_bound
+
+example (ratio : Tendsto stepRatio atTop (𝓝 1)) :
+    (fun k : ℕ => (cStar k : ℝ) - tailMinimum k) =o[atTop] (fun k => (k : ℝ) ^ (3 / 8 : ℝ)) :=
+  excursion_isLittleO ratio
+
+example {b : ℝ} (hb : 0 < b) (h : Tendsto normalized atTop (𝓝 b)) :
+    Tendsto stepRatio atTop (𝓝 1) := stepRatio_tendsto hb h
+
+example {a : ℝ} (ha : 0 < a) :
+    Tendsto (fun k : ℕ => (cStar k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ)) atTop (𝓝 a) ↔
+      Tendsto (fun d : ℕ => (deletionThreshold d : ℝ) / (d : ℝ) ^ (8 / 3 : ℝ)) atTop
+        (𝓝 (a ^ (-(8 / 3) : ℝ))) := Thresholds.tendsto_iff ha
+
+example {a : ℝ} (ha : 0 < a) :
+    Tendsto Coefficients.normalized atTop (𝓝 a) ↔
+      Tendsto normalized atTop (𝓝 (a ^ (-(8 / 3) : ℝ))) := tendsto_deficiency_iff ha
+
+example : {b | MapClusterPt b atTop normalized} =
+    Set.Icc (liminf normalized atTop) (limsup normalized atTop) := Thresholds.limit_points
+
+example {a : ℝ} (ha : a < 8 / 3 * limsup normalized atTop) :
+    ∃ᶠ d in atTop, a < gapRatio d := large_gaps ha
+
+example : ((8 / 3 * limsup normalized atTop : ℝ) : EReal) ≤
+    limsup (fun d => (gapRatio d : EReal)) atTop := gap_limsup
+
+example {ε : ℝ} (hε : 0 < ε) {m n : ℕ} (h : m ≤ n) :
+    (jumps ε m n : ℝ) * Real.log (1 + ε) ≤
+      Real.log ((deletionThreshold n : ℝ) / deletionThreshold m) := jump_bound hε h
+
+example {ε : ℝ} (hε : 0 < ε) : ∃ C : ℕ, ∀ n : ℕ, jumps ε n (2 * n) ≤ C :=
+  dyadic_jumps hε
+
+example {ε : ℝ} (hε : 0 < ε) :
+    (fun n : ℕ => (jumps ε 1 n : ℝ)) =O[atTop] (fun n => Real.log (n : ℝ)) :=
+  logarithmic_jumps hε
+
+end ThresholdAsymptotics
+
+section ThresholdConstants
+
+open Deficiency Deficiency.Thresholds Asymptotics
+
+example {d : ℕ} (hd : 1 ≤ d) : (d - 1) ^ 2 ≤ 32 * deletionThreshold d :=
+  quadratic_lower hd
+
+example (d : ℕ) :
+    max ⌈(((d : ℝ) + 1) / 20) ^ (5 / 2 : ℝ)⌉₊
+      ⌈((Real.sqrt (675 ^ 2 + 9525 * (d + 1 : ℝ)) - 675) / 381) ^ 5⌉₊ ≤
+        deletionThreshold d :=
+  three_lower d
+
+example (h : ∀ k : ℕ, 2 ≤ k → (packingDeficiency k : ℝ) < 25 * (k : ℝ) ^ (3 / 8 : ℝ))
+    {d : ℕ} (hd : 1 ≤ d) :
+    ⌊(((d : ℝ) + 1) / 25) ^ (8 / 3 : ℝ)⌋₊ + 1 ≤ deletionThreshold d :=
+  hosono_lower h hd
+
+example (eight : Effective.Eight) (red : Effective.Reduction)
+    (checks : Effective.Checks) {d : ℕ} (hd : 1 ≤ d) :
+    deletionThreshold d ≤ ⌈23 / 2 * (d : ℝ) ^ (8 / 3 : ℝ)⌉₊ :=
+  effective_upper eight red checks hd
+
+example (red : Effective.Reduction) (test : Effective.Tail.Triangle)
+    {d : ℕ} (hd : 101 ≤ d) :
+    deletionThreshold d ≤ ⌈19 / 2 * (d : ℝ) ^ (8 / 3 : ℝ)⌉₊ :=
+  large_upper red test hd
+
+example (red : Effective.Reduction) {d m : ℕ}
+    (lo : 9 ≤ d) (hi : d ≤ 100) (hm : d < m ^ 2) (test : Effective.Rates d m) :
+    deletionThreshold d ≤ m := upper_of_rates red lo hi hm test
+
+-- At an integer endpoint the lower test is strict and the upper test is inclusive.
+example : ⌊(((199 : ℝ) + 1) / 25) ^ (8 / 3 : ℝ)⌋₊ + 1 = 257 := by
+  have hi := (lower_test 199 257).mpr (by decide)
+  have lo := (lower_test 199 256).not.mpr (by decide)
+  push_cast at hi lo
+  omega
+
+example : ⌈23 / 2 * (8 : ℝ) ^ (8 / 3 : ℝ)⌉₊ = 2944 := by
+  have hi := (upper_test 23 8 2944).mpr (by decide)
+  have lo := (upper_test 23 8 2943).not.mpr (by decide)
+  push_cast at hi lo
+  omega
+
+example (h : limsup gridRatio atTop ≤ 64 / (18 : ℝ) ^ (3 / 8 : ℝ)) :
+    9 / 32768 ≤ liminf normalized atTop := hosono_liminf h
+
+example (h : limsup gridRatio atTop ≤ 64 / (18 : ℝ) ^ (3 / 8 : ℝ))
+    {a : ℝ} (ha : a < 3 / 4096) : ∃ᶠ d in atTop, a < gapRatio d :=
+  hosono_gaps h ha
+
+example {r : ℝ} (hr : 0 < r) (h : r ^ (1 / 8 : ℝ) ≤ liminf gridRatio atTop) :
+    (limsup normalized atTop) ^ 3 ≤ 1 / r := limsup_of_eighth_root hr h
+
+example (h : (54975581388800000 / 2644666443 : ℝ) ^ (1 / 8 : ℝ) ≤ liminf gridRatio atTop) :
+    limsup normalized atTop < 0.003636920 := separated_upper h
+
+example (h : (439804651110400000 / 2644666443 : ℝ) ^ (1 / 8 : ℝ) ≤ liminf gridRatio atTop) :
+    limsup normalized atTop < 0.001818460 := middle_upper h
+
+example (k d : ℕ) : Example.cost k ≤ d ↔ k < Example.cutoff d := Example.inverse k d
+
+example : Monotone Example.cost ∧ Example.cost 1 = 1 := ⟨Example.monotone, Example.one⟩
+
+example (m n : ℕ) : Example.cost (m + n) ≤ Example.cost m + Example.cost n :=
+  Example.subadditive m n
+
+example : (fun k : ℕ => (Example.cost k : ℝ)) =Θ[atTop] (fun k => (k : ℝ) ^ (3 / 8 : ℝ)) :=
+  Example.cost_theta
+
+example (j : ℕ) :
+    32 * Example.cutoff (8 ^ (j + 1) - 1) < Example.cutoff (8 ^ (j + 1)) :=
+  Example.jumps j
+
+end ThresholdConstants
 
 example {k : ℕ} (hk : 2 ≤ k) : minimumSide (k ^ 2 - 1) = k :=
   StripMeasure.minimumSide_sq_sub_one hk
@@ -1589,6 +5097,12 @@ example {n : ℕ} (hn : 0 < n) :
   Goebel.two_fits hn
 
 example {n : ℕ} (hn : 0 < n) :
+    let X := Real.sqrt n
+    let D := (⌊X⌋₊ : ℝ) + 1 - X
+    side 2 n ≤ X + min D (3 / (2 * X / D) ^ (1 / 3 : ℝ)) :=
+  Goebel.side_two_calibrated hn
+
+example {n : ℕ} (hn : 0 < n) :
     minimumSide n ≤ side 2 n ∧ side 2 n ≤ Real.sqrt n + 3 / (2 * Real.sqrt n) ^ (1 / 3 : ℝ) :=
   ⟨WastedSpace.NonintegerOptima.minimum_le (by decide) n, Goebel.side_two hn⟩
 
@@ -1604,6 +5118,10 @@ example {β : ℝ} (base : Fits {0, β} (box 42.488224 42.488224) 1765)
 
 example {n : ℕ} (hn : 10000 ≤ n) : side 2 n < Real.sqrt n + 1 / 2 :=
   Goebel.side_half hn
+
+example (checked : Goebel.HalfUnit.Certificates) {n : ℕ} (hn : 1948 ≤ n) :
+    side 2 n < Real.sqrt n + 1 / 2 :=
+  Goebel.HalfUnit.side_half_from_1948 checked hn
 
 example {n : ℕ} (hn : 0 < n) :
     side 3 n ≤ Real.sqrt n + 1000 / (n : ℝ) ^ (1 / 5 : ℝ) :=
@@ -1638,17 +5156,18 @@ example {η : ℝ} (he : 0 < η) (he' : η < 2) :
       side 2 n - √n ≤ 3 / (k : ℝ) ^ (1 / 3 : ℝ) :=
   uniform_gap he he'
 
-example {α Δ : ℝ} (ha : 0 < α) (hd : 0 < Δ) (room : α / 2 + Δ < 1) :
-    let t₀ := 3 / Δ
-    let t := t₀ + α / (3 * (t₀ + 1) ^ 2)
-    let h := α / 2 + 3 / t
-    let q := (⌈t ^ 2 / 2⌉₊ : ℝ)
+example {α Δ : ℝ} (ha : 0 < α) (hd : 0 < Δ)
+    (room : α / 2 + Δ < 1) :
+    let D := 1 - α / 2
+    let h := α / 2 + Δ - Δ ^ 3 / (27 * D)
+    let q := (⌈9 * D / (2 * Δ ^ 2)⌉₊ : ℝ)
     let H := q - 1 + h
     let B := q ^ 2 + 1 - H ^ 2
     let c := (q * H - √B) / (q ^ 2 + 1)
     let s := (H + q * √B) / (q ^ 2 + 1)
-    0 < h ∧ h < α / 2 + Δ ∧ 0 < c ∧ 0 < s ∧ c ^ 2 + s ^ 2 = 1 ∧
-      ∀ k : ℕ, ⌈27 / (2 * Δ ^ 3)⌉₊ ≤ k →
+    α / 2 < h ∧ h < α / 2 + Δ ∧ 0 < c ∧ 0 < s ∧ s < 2 * Δ / 3 ∧
+      c ^ 2 + s ^ 2 = 1 ∧ q * c + s = H ∧
+      ∀ k : ℕ, ⌈27 * D / (2 * Δ ^ 3) - α / 2⌉₊ ≤ k →
         Fits {0, arccos c} (box (k + h) (k + h)) (↑(k ^ 2 + ⌊α * k⌋₊ : ℕ) : ℝ) :=
   Goebel.Bands.fixed_tilt ha hd room
 
@@ -1658,8 +5177,18 @@ example {α : ℝ} (ha : 0 < α) (ha' : α < 2) :
       (1000 < Δ * (K : ℝ) ^ (2 / 5 : ℝ) → belowFrom (side 3) α Δ K) ∧
       (belowFrom (side 2) α Δ K → c ≤ Δ * (K : ℝ) ^ (1 / 3 : ℝ)) ∧
       (commonFrom α Δ K → belowFrom (side 2) α Δ K) ∧
-      (⌈27 / (2 * Δ ^ 3)⌉₊ ≤ K → commonFrom α Δ K) :=
+      (⌈27 * (1 - α / 2) / (2 * Δ ^ 3) - α / 2⌉₊ ≤ K → commonFrom α Δ K) :=
   cutoff_bounds ha ha'
+
+example {α Δ : ℝ} {K : ℕ} (hd : 0 < Δ) (left : 64 * Δ ≤ α / 2)
+    (right : 64 * Δ ≤ 1 - α / 2) (pack : stacksFrom α Δ K) :
+    ⌈27 * (1 - α / 2 - 2 * Δ) / (2 * Δ ^ 3)⌉₊ ≤ K :=
+  stacksFrom_lower hd left right pack
+
+example {y ε : ℝ} (yp : 0 < y) (hy : y < 1) (ep : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, orientationWaste 2 (k + y) ≤
+      (3 * (4 * (1 - y)) ^ (1 / 3 : ℝ) + ε) * (k : ℝ) ^ (2 / 3 : ℝ) :=
+  Goebel.Bands.fixed_fraction_eventually yp hy ep
 
 end GridGaps
 
@@ -1746,6 +5275,10 @@ example (checks : StripChecks) {k m : ℕ} (hk : 2 ≤ k) (km : k ≤ m) :
     (1311 < n → side 2 n < m + √2 / 2) :=
   checks.extensions hk km
 
+example {L : ℝ} {n : ℕ} (free : 586 < n → ∃ T < L, T ∈ feasibleSides n)
+    (two : 1309 < n → ∃ T < L, T ∈ sides 2 n) : Rivals L n :=
+  ⟨free, two⟩
+
 example (strips : StripChecks)
     (stairs : ∀ a b : ℕ, 1 ≤ a → 1 ≤ b → b < 100 →
       (a = ⌊(b : ℝ) / √2⌋₊ ∨ a = ⌊(b : ℝ) / √2⌋₊ + 1) →
@@ -1755,7 +5288,7 @@ example (strips : StripChecks)
   ⟨strips, stairs, longer⟩
 
 example {L : ℝ} {n : ℕ} (h : Goebel.Family L n) (checks : CutoffChecks) :
-    (688 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
+    (586 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧
     (1311 < n → side 2 n < L) :=
   h.cutoffs checks
 
@@ -2464,4 +5997,262 @@ end Disk
 end Planar
 
 end Piercing
+
+namespace Covering
+
+example {L : ℝ} (hL : 0 ≤ L) (Θ : Set Real.Angle) :
+    capacity L Θ = budget L Θ := duality hL Θ
+
+example {L : ℝ} (hL : 0 ≤ L) (Θ : Set Real.Angle) :
+    IsLeast (costs L Θ) (budget L Θ) := minimum_cover hL Θ
+
+example {L ε : ℝ} (hL : 0 ≤ L) (Θ : Set Real.Angle) (he : 0 < ε) :
+    ∃ a ∈ weights L Θ, budget L Θ - ε < a := exists_near_capacity hL Θ he
+
+example {ι : Type} [Fintype ι] {x L : ℝ} (hx : 0 < x) (lt : x < L)
+    {Θ : Set Real.Angle} (P : Packing ι x x)
+    (allowed : ∀ i, orientation (P.tile i).angle ∈ Θ) :
+    (Fintype.card ι : ℝ) ≤ budget L Θ := card_le_budget hx lt P allowed
+
+example {k : ℕ} (hk : 0 < k) :
+    saving k Set.univ ≤ packingDeficiency k := saving_le_deficiency hk
+
+example {k m : ℕ} (hk : 0 < k) (hm : 0 < m) {Θ : Set Real.Angle}
+    (h : ∀ θ ∈ Θ, ∃ z : ℤ, m * cosine θ = z) :
+    (k : ℝ) / m ≤ saving k Θ := common_denominator hk hm h
+
+example {k m : ℕ} (hk : 0 < k) (hm : 0 < m) {q : UnitSquare}
+    (fit : q.closedTile ⊆ board k) (hs : 0 < sine (orientation q.angle)) (z : ℤ) :
+    let θ := orientation q.angle
+    |(grid k m).real q.closedTile / m - 1| ≤
+      min (|m * cosine θ - z| / ((m : ℝ) ^ 2 * cosine θ * sine θ)) (sine θ / m) :=
+  grid_discrepancy hk hm fit hs z
+
+example {d m : ℕ} (hd : 0 < d) (hm : 0 < m) {Θ : Set Real.Angle}
+    (h : ∀ θ ∈ Θ, (∃ z : ℤ, 8 * (d : ℝ) * |m * cosine θ - z| ≤ sine θ) ∨
+      4 * (d : ℝ) * m * sine θ ≤ 1) :
+    (d : ℝ) / (1 - 1 / (4 * (d : ℝ) * m ^ 2)) ≤ saving (↑(2 * d * m : ℕ)) Θ :=
+  line_saving hd hm h
+
+example (Θ : Finset Real.Angle) {d : ℕ} (hd : 0 < d) :
+    ∃ k : ℕ, 2 * d ≤ k ∧ k ≤ 2 * d * (33 * d ^ 2) ^ (2 ^ Θ.card - 1) ∧
+      (d : ℝ) < saving k (insert 0 (Θ : Set Real.Angle)) :=
+  finite_list Θ hd
+
+example (Θ : Finset Real.Angle) {d N : ℕ} (hd : 0 < d) (hN : 1 < N)
+    (works : ∀ k : ℕ, 1 ≤ k → k ≤ N → saving k (withUpright Θ) ≤ d) :
+    Real.log (Real.log N) <
+      Θ.card * Real.log 2 + Real.log (Real.log (33 * (d : ℝ) ^ 2)) :=
+  list_size_lower Θ hd hN works
+
+example (Θ : Finset Real.Angle) :
+    ∃ c : ℝ, 0 < c ∧ ∀ K : ℕ, ∃ k : ℕ, K ≤ k ∧
+      c * (k : ℝ) ^ (1 / ((Θ.card : ℝ) + 1)) < saving k (withUpright Θ) :=
+  fixed_list Θ
+
+section
+open MeasureTheory Set
+
+variable {a b c d N : ℝ} {Θ : Set Real.Angle} {μ : Measure Point} [IsFiniteMeasure μ]
+
+example {x X y Y r T : ℝ} (cov : TestsOn (box a b c d) Θ μ)
+    (light : μ.real (box a b c d) ≤ (b - a) * (d - c))
+    (hr : 0 < r) (wt : b - a ≤ T) (ht : d - c ≤ T) (tn : T ≤ N)
+    (l : a + r ≤ x) (u : X + r ≤ b) (bot : c + r ≤ y) (top : Y + r ≤ d)
+    (xx : x ≤ X) (yy : y ≤ Y) :
+    μ.real (Icc x X ×ˢ Icc y Y) - (X - x) * (Y - y) ≤ 4 * (T / r) * worst N Θ :=
+  interior_excess cov light hr wt ht tn l u bot top xx yy
+
+example {n m i j : ℕ} (cov : TestsOn (box a b c d) Θ μ) (up : 0 ∈ Θ)
+    (h : Cut.Split a b n m) (v : Cut.Split c d i j) :
+    ((n : ℝ) + m) * (i + (j : ℝ)) ≤ μ.real (box a b c d) +
+      μ.real (Icc (b - m) (a + n) ×ˢ Ioo c d) +
+      μ.real (Ioo a b ×ˢ Icc (d - j) (c + i)) +
+      μ.real (Icc (b - m) (a + n) ×ˢ Icc (d - j) (c + i)) :=
+  Cut.four_corners cov up h v
+
+example {F : ℝ → ℝ} {m E u : ℝ} (P : Phase F m E) (hu : 0 < u)
+    (small : u ≤ 1 / 4) (X Y : ℝ) :
+    F Y - F X ≤ 16 * m * u ^ 2 + 11 * E / u := P.oscillation hu small X Y
+
+example (ν : Measure ℝ) [IsFiniteMeasure ν] {u v : ℝ} (le : u ≤ v) :
+    ν.real (closedArc u v) ≤ (v - u) * ν.real univ + discrepancy ν :=
+  closedArc_le ν le
+
+example (ν : Measure ℝ) [IsFiniteMeasure ν] {s : ℝ} (hs : 0 < s) (le : s ≤ c)
+    (hc : c < 1) (t : ℝ) :
+    (∫ x, periodLoad c s t x ∂ν) = ν.real univ - (1 - c) / (c * s) *
+      (windowMean (primitive ν) (1 - c) (t + s) - windowMean (primitive ν) (1 - c) t) :=
+  period_identity ν hs le hc t
+
+example {ν : Measure ℝ} [IsFiniteMeasure ν] {E : ℝ}
+    (h : TiltedTests ν E) (he : 0 ≤ E) : Steps ν E :=
+  h.steps he
+
+example {p A D : ℝ} {ν : Measure ℝ} (h : Band A D p ν) (ha : 1 ≤ A) (hd : 1 ≤ D)
+    (hp : 2 ≤ p) : discrepancy ν ≤ 621 * A ^ 2 * D / p :=
+  h.bound ha hd hp
+
+example {A : ℝ} (ha : 1 ≤ A) (h : BandEstimates Θ A) :
+    worst N Θ ≤ 2 * A * (9936 * A ^ 2) ^ 9 + 1 :=
+  worst_le_of_bands ha h N
+
+example {A L : ℝ} (ha : 1 ≤ A) (h : BandEstimates Θ A) (hl : 0 < L) :
+    saving L Θ ≤ 2 * A * (9936 * A ^ 2) ^ 9 + 1 :=
+  bounded_of_bands ha h hl
+
+example {A : ℝ} (ha : 1 ≤ A) (h : BandEstimates Θ A) (cov : TestsOn (box a b c d) Θ μ)
+    (w : a < b) (t : c < d) :
+    (b - a) * (d - c) - μ.real (box a b c d) ≤
+      max (b - a) (d - c) / min (b - a) (d - c) * (2 * A * (9936 * A ^ 2) ^ 9 + 1) :=
+  rectangle_of_bands ha h cov w t
+
+open scoped Topology in
+example {C : ℝ} (bound : ∀ k : ℕ, 0 < k → saving k univ ≤ C) :
+    Tendsto (fun k : ℕ => saving k univ / (packingDeficiency k : ℝ)) atTop (𝓝 0) :=
+  saving_ratio bound
+
+open scoped Topology in
+example {A : ℝ} (ha : 1 ≤ A) (h : BandEstimates univ A) :
+    Tendsto (fun k : ℕ => saving k univ / (packingDeficiency k : ℝ)) atTop (𝓝 0) :=
+  saving_ratio_of_bands ha h
+
+example {A L ε : ℝ} (ha : 1 ≤ A) (h : BandEstimates Θ A) (hl : 0 < L) (he : 0 < ε) :
+    ∃ w ∈ weights L Θ, L ^ 2 - (2 * A * (9936 * A ^ 2) ^ 9 + 1) - ε < w :=
+  fractional_of_bands ha h hl he
+
+example {s : ℝ} (q : UnitSquare) (hc : 0 < c) (hs : 0 < s)
+    (hcos : Real.cos q.angle = c) (hsin : |Real.sin q.angle| = s)
+    (center : q.center.1 = a + (c + s) / 2) (y : ℝ) :
+    c * chord q y = Wall.level a s y - Wall.level (a + c) s y :=
+  Wall.row q hc hs hcos hsin center y
+
+example (m : ℕ) {H : ℝ} (depth : 22 * (2 : ℝ) ^ m ≤ H) :
+    ∃ z M f, Wall.Profile ((1 / 2 ^ m) / 10) (1 / 2 ^ m) z M f ∧
+      z ≤ H ∧ H - 1 / 2 ^ m ≤ M + (H - z) ∧ ∀ y, 0 ≤ f y ∧ f y ≤ 1 :=
+  Wall.profile m depth
+
+example {H : ℝ} (depth : 22 ≤ H) :
+    ∃ m : ℕ, ∃ z M f, Wall.Profile ((1 / 2 ^ m) / 10) (1 / 2 ^ m) z M f ∧
+      z ≤ H ∧ H - 44 / H < M + (H - z) ∧ ∀ y, 0 ≤ f y ∧ f y ≤ 1 :=
+  Wall.at_depth depth
+
+end
+
+namespace Sparse
+open MeasureTheory Set
+
+example {n : ℕ} {L : ℝ} (lower : (n : ℝ) < L) (upper : L ≤ (n : ℝ) + 1) :
+    budget L {0} = (n : ℝ) ^ 2 := upright_budget lower upper
+
+example {N : ℕ} {sides : Set ℝ} {C : ℝ} (hN : 1 ≤ N) (last : (N : ℝ) ∈ sides)
+    (upper : sides ⊆ Ioc 0 (N : ℝ)) :
+    0 ∈ counts C sides ↔ 2 * (N : ℝ) - 1 ≤ C := zero_iff hN last upper
+
+example : Monotone angles := angles_mono
+
+example {N : ℕ} {θ : Real.Angle} (h : θ ∈ angles N) :
+    ∃ t : ℝ, |t| ≤ Real.pi / 6 ∧ orientation t = θ := angle_bound h
+
+example {N : ℕ} (h : 2 ≤ N) :
+    ((angles N).card : ℝ) ≤ 38 * (1 + Real.log (Real.log N / Real.log 2) /
+      Real.log (17 / 16)) := angles_card h
+
+example {ν : Measure ℝ} [IsFiniteMeasure ν] {u E : ℝ} {D : ℕ}
+    (he : 0 ≤ E) (hu : 0 < u) (sm : u ≤ 1 / 16)
+    (hd : 1 ≤ (D : ℝ)) (fine : 1 / u ≤ (D : ℝ) ^ 16)
+    (tests : ∀ s ∈ magnitudes u D, TiltedTest ν E s) :
+    discrepancy ν ≤ 514 * ν.real univ * u ^ 2 + 64 * D * (E / u) :=
+  oscillation he hu sm hd fine tests
+
+example {N : ℕ} {ν : Measure ℝ} {A D p : ℝ} (h : Band (sines N) A D p ν)
+    (ha : 1 ≤ A) (hd : 1 ≤ D) (hp : 2 ≤ p) (top : p ^ 94 ≤ N) :
+    discrepancy ν ≤ 395010 * A ^ 2 * D / p ^ 2 := h.bound ha hd hp top
+
+variable {A C : ℝ} (ha : 1 ≤ A) (est : Estimates A)
+
+include ha est
+
+example {N : ℕ} {L : ℝ} (pos : 0 < L) (le : L ≤ N) :
+    saving L (withUpright (angles N)) ≤ ceiling A := simultaneous ha est pos le
+
+example {N : ℕ} {L ε : ℝ} (pos : 0 < L) (le : L ≤ N) (he : 0 < ε) :
+    ∃ w ∈ weights L (withUpright (angles N)), L ^ 2 - ceiling A - ε < w :=
+  fractional ha est pos le he
+
+example {N : ℕ} {a b c d : ℝ} {μ : Measure Point} [IsFiniteMeasure μ]
+    (side : ComparableSides N (b - a) (d - c))
+    (cov : TestsOn (box a b c d) (withUpright (angles N)) μ) :
+    (b - a) * (d - c) - μ.real (box a b c d) ≤ ceiling A :=
+  rectangle ha est side cov
+
+example (hc : ceiling A ≤ C) :
+    ∃ m : ℕ → ℕ, (∀ N, IsLeast (counts C (integerSides N)) (m N)) ∧
+      (fun N => (m N : ℝ)) =Θ[atTop] (fun N : ℕ => Real.log (Real.log N)) :=
+  integer_order ha est hc
+
+example (hc : ceiling A ≤ C) :
+    ∃ m : ℕ → ℕ, (∀ N : ℕ, IsLeast (counts C (Ioc 0 (N : ℝ))) (m N)) ∧
+      (fun N => (m N : ℝ)) =Θ[atTop] (fun N : ℕ => Real.log (Real.log N)) :=
+  real_order ha est hc
+
+example (lines : LineEstimates A) {d : ℝ} (hd : 0 < d) :
+    ∃ R c : ℝ, 0 < R ∧ 0 < c ∧ ∀ N k : ℕ, k ≤ N → 8 * R ≤ k →
+      ∀ μ : Measure Point, IsFiniteMeasure μ → Covers k (withUpright (angles N)) μ →
+      d ≤ (k : ℝ) ^ 2 - μ.real (board k) → c * k ≤ μ.real (boundary k R) :=
+  persistent ha est lines hd
+
+end Sparse
+
+namespace Restricted
+open MeasureTheory Set
+
+example {A r h s u v : ℝ} {σ : Measure ℝ} (piece : Piece A r h s σ)
+    (ha : 1 ≤ A) (le : u ≤ v) :
+    σ.real (closedArc u v) - (v - u) * σ.real univ ≤ 32 * A * cost (v - u) r h s :=
+  piece.bound ha le
+
+example (C : ℝ) (hc : 0 ≤ C) :
+    ∃ (q α : ℝ) (k : ℕ), 16 ≤ q ∧ 0 < α ∧ α ≤ 1 / 2 ∧
+      1 ≤ (k : ℝ) - α ∧ (k : ℝ) - α < q ^ 2 ∧
+      C * (q + α * (k - α)) < saving (k - α : ℝ) (angles (1 / q)) :=
+  short_board C hc
+
+example {q α : ℝ} (hq : 16 ≤ q) (ha : 0 ≤ α) (small : α ≤ 1 / 2) :
+    ∃ k : ℕ, 1 ≤ k ∧ (q + α * q ^ 2) / 64 ≤ saving (k - α : ℝ) (angles (1 / q)) :=
+  sharp_offset hq ha small
+
+example {A B q L : ℝ} (hb : 1 ≤ B) (est : Estimates B)
+    (ha : 1 ≤ A) (arcs : ArcEstimates (uniform B) A) (hq : 2 ≤ q) (hl : 0 < L) :
+    saving L (angles (1 / q)) ≤ near A *
+      (q + min ((⌈L⌉₊ - L) * q ^ 2) ((L - ⌊L⌋₊) * L)) :=
+  saving_le hb est ha arcs hq hl
+
+end Restricted
+
+namespace Directional
+open MeasureTheory Set
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {f : Ω → Point → ℝ} {Z : Set Ω} {ε δ L : ℝ}
+
+example (sys : System μ f L) (hl : 0 ≤ L) (he : 0 ≤ ε) (hd : 0 ≤ δ)
+    (mz : MeasurableSet Z) (good : ∀ ω ∉ Z, ∃ p, Agrees (f ω) p ε δ) :
+    budget (L / (1 + 2 * δ)) (Restricted.angles ε) ≤
+      μ.real univ + penalty ε * μ.real Z :=
+  reduction sys hl he hd mz good
+
+example {k : ℕ} (hk : 0 < k) (sys : System μ f k) (hd : 0 ≤ δ)
+    {q A B M : ℝ} (hq : 2 ≤ q) (long : q ^ 2 ≤ k)
+    (hb : 1 ≤ B) (est : Restricted.Estimates B)
+    (ha : 1 ≤ A) (arcs : Restricted.ArcEstimates (Restricted.uniform B) A)
+    (mz : MeasurableSet Z) (good : ∀ ω ∉ Z, ∃ p, Agrees (f ω) p (1 / q) δ)
+    (rate : δ * (k : ℝ) ^ 2 ≤ M * q) :
+    (k : ℝ) ^ 2 - μ.real univ ≤ 8 * μ.real Z +
+      (Restricted.near A + (4 + 2 * Restricted.near A) * M) * q :=
+  power_bound hk sys hd hq long hb est ha arcs mz good rate
+
+end Directional
+
+end Covering
 end SquarePacking

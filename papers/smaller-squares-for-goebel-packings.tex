@@ -33,7 +33,7 @@
 
 \begin{abstract}
 Every four-staircase Göbel square, standard Göbel strip or longer strip
-with more than 688 tiles admits a strictly smaller packing. This includes
+with more than 586 tiles admits a strictly smaller packing. This includes
 upright extensions. We combine two blocks to obtain
 $s(1309)\le36.651401<19+25/\sqrt2$.
 Above 1311 tiles, upright squares and a single other tilt suffice for
@@ -61,7 +61,7 @@ the replacement.
 \toprule
 Family & Unrestricted & At most three & At most two\\
 \midrule
-Four staircases & $N>688$ & $N>1309$ & $N>1309$\\
+Four staircases & $N>362$ & $N>1309$ & $N>1309$\\
 Standard strip & $N>586$ & $N>1037$ & $N>1311$\\
 Longer strip & All & $N>582$ & $N>1309$\\
 \bottomrule
@@ -84,10 +84,10 @@ Then $\withangles{s}{3}(N_m)\le m+0.702259$ for $m\ge33$, and
 \]
 \end{theorem}
 
-Deleting tiles from a beaten arrangement preserves the comparison at
-its stated side. The cutoff leaves open whether $s(688)=14+9\sqrt2$.
-A staircase can resist local compression \cite{local} even when a
-different packing fits in a smaller square.
+Without extensions, four staircases admit a strict improvement for $N>265$.
+For example, the \cert{data/n688.pin}{packing of 688 squares} \cite{witness}
+gives $s(688)\le26.72688784323165700301<14+9\sqrt2$ even though the
+staircase resists local compression \cite{local}.
 
 \newpage
 \section{Two constructions}
@@ -270,17 +270,19 @@ $b\le m$. For a longer strip use the true base integer part
 $2+\lfloor(v+2)/\sqrt2\rfloor$. All floors use integer square roots.
 For $x=b/\sqrt2-q$ compare fractional parts by $2(q+y)^2<b^2$.
 
-Of 16,254 parameter choices, the grid beats 6,159 and the other
-certificates beat 10,045. The remaining 50 choices give 39 distinct counts.
-For these we also test all smaller positive excesses, finding no additional
-counts. The largest remaining staircase and standard strip counts are
-688 and 586. Every longer strip in the catalogue, starting at 18 tiles,
-is beaten. In particular the \cert{data/units.json}{973-square certificate}
-and four extensions give $s(1237)\le35.666638353929<18+25/\sqrt2$.
+Of 16,254 choices, the grid beats 6,159 and the other certificates beat
+10,046. For example, four extensions of the \cert{data/units.json}{973-square packing}
+give $s(1237)\le35.666638353929<18+25/\sqrt2$.
+The remaining 49 choices give 38 distinct counts. The largest are
+265 for unextended staircases, 362 for extended staircases and 586 for
+standard strips. Every longer strip in the catalogue, starting at 18 tiles,
+is beaten. Deleting tiles preserves each strict improvement at the original
+side. Testing smaller positive excesses in the remaining cases adds no counts.
 
 The \cert{verify.py}{checker} tests containment and separation along edge
-normals for 140 rectangle packings, 38 layouts from \cite{register}
-and the packing of Section~\ref{four}. The last has a separate vertex test.
+normals for 140 rectangle packings, 38 layouts from \cite{register},
+the \cert{check688.py}{688-square certificate} \cite{witness} and the
+packing of Section~\ref{four}. The last has a separate vertex test.
 Only the rectangle packings enter the restricted comparisons.
 Given these finite packing inputs,
 \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Cutoffs.lean}{Lean derives the common cutoffs}
@@ -499,6 +501,10 @@ Electronic Journal of Combinatorics \textbf{9} (2002), R14.
 \bibitem{register} goodpjw2008, \href{https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/265}{Squares in Squares Union and Register Packings},
 v.~265, Kaggle. Adapted data under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 See the \cert{data/credits.csv}{source credits}, including V.~Jambula and S.~Khachatryan for 972.
+\bibitem{witness} sigmaborov and emanuelemiranda, packing of 688 squares,
+in goodpjw2008, \href{https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/275}{Squares in Squares Union and Register Packings}, v.~275.
+\href{https://github.com/jlevy/squares/issues/1432}{Exact certificate} posted by
+J.~de Winter, The Squares Project. \cert{data/credits688.csv}{Source credits} (CC BY 4.0).
 \bibitem{angles} H.~Karakuş,
 \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf}{Three orientations suffice for optimal-order square packing},
 working manuscript (2026).

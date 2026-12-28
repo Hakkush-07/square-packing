@@ -59,44 +59,52 @@ private theorem cell_comparison {ι : Type*} (tile : ι → UnitSquare) (g : Uni
     {v : ι → ℝ} {osc : ℝ} (hv : ∀ i, v i ∈ Icc 0 1)
     (hlocal : ∀ i j, (disk g.center 4 ∩ (tile i).closedTile).Nonempty →
       (disk g.center 4 ∩ (tile j).closedTile).Nonempty → |v i - v j| ≤ osc) :
-    ∃ c ∈ Icc (0 : ℝ) 1, ∀ i, (g.closedTile ∩ (tile i).closedTile).Nonempty →
-      |v i - c| ≤ osc := by
+    ∃ c ∈ Icc (0 : ℝ) 1,
+      (c < 1 → ∃ j, (g.closedTile ∩ (tile j).closedTile).Nonempty ∧ v j < 1) ∧
+      ∀ i, (g.closedTile ∩ (tile i).closedTile).Nonempty → |v i - c| ≤ osc := by
   by_cases hit : ∃ j, (g.closedTile ∩ (tile j).closedTile).Nonempty
   · obtain ⟨j, hj⟩ := hit
     have sub : g.closedTile ⊆ disk g.center 4 :=
       g.closedTile_subset_disk.trans (disk_mono _ (by norm_num))
-    exact ⟨v j, hv j, fun i hi => hlocal i j (hi.mono (inter_subset_inter_left _ sub))
+    exact ⟨v j, hv j, fun lt => ⟨j, hj, lt⟩, fun i hi =>
+      hlocal i j (hi.mono (inter_subset_inter_left _ sub))
       (hj.mono (inter_subset_inter_left _ sub))⟩
-  · exact ⟨0, ⟨le_rfl, zero_le_one⟩, fun i hi => (hit ⟨i, hi⟩).elim⟩
+  · exact ⟨1, ⟨zero_le_one, le_rfl⟩, fun h => (lt_irrefl _ h).elim,
+      fun i hi => (hit ⟨i, hi⟩).elim⟩
 
-/-- The comparison constant charges at least half the off-slit uncovered
-area. This includes empty grid cells. -/
-private theorem gap_cost {h c : ℝ} (h₀ : 0 ≤ h) (hc : c ∈ Icc 0 1) (b : Prop) [Decidable b]
-    (hb : b → 1 / 2 ≤ h) : (if b then 1 / 2 else 0) - h ≤ c * (1 - h) := by
+/-- An empty cell or one meeting only tiles with v = 1 can use c = 1.
+The lower bound for the test is needed only in the other cells. -/
+private theorem gap_cost {h c d : ℝ} (h₀ : 0 ≤ h) (hc : c ∈ Icc 0 1) (hd : d ≤ 1)
+    (b : Prop) [Decidable b] (hb : b → c < 1 → d ≤ h) :
+    (if b then d else 0) - h ≤ c * (1 - h) := by
   by_cases hhit : b
   · rw [ite_eq_left hhit]
-    have u := mul_nonneg (sub_nonneg.mpr hc.2) (sub_nonneg.mpr (hb hhit))
-    linarith [hc.1]
+    rcases hc.2.eq_or_lt with eq | lt
+    · rw [eq, one_mul]; linarith
+    linarith only [mul_nonneg (sub_nonneg.mpr hc.2) (sub_nonneg.mpr (hb hhit lt)),
+      mul_nonneg hc.1 (sub_nonneg.mpr hd)]
   · rw [ite_eq_right hhit]
     linarith [mul_nonneg (sub_nonneg.mpr hc.2) h₀, hc.1]
 
-/-- Cell cancellation with a common tile cutoff and a general normalized slit
-weight. The comparison is over full unit cells of the larger integer board,
-so it applies also to cells meeting the thin outer border. The slit width σ
-used to control oscillation can be zero independently of the board excess ε. -/
-theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1)
+/-- Localized cancellation. The set A may be restricted to the cells
+meeting a tile below the cutoff, including exterior tiles. The value d
+is paid on the remaining uncovered area. -/
+theorem localized_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1)
     (P : Packing (Fin n) (k + ε) (k + ε)) (H : Point → ℝ)
     (hm : Measurable H) (hB : ∃ B, ∀ p, |H p| ≤ B) (hn : ∀ p, 0 ≤ H p)
-    (hoff : ∀ p ∉ AboveInt.slitSet ε, 1 / 2 ≤ H p)
     (cell_abs : ∀ i, (∫ p in ((integerGrid (k + 1) (k + 1)).tile i).closedTile, |1 - H p|) ≤ L)
     (hL : 0 ≤ L) (hS : 0 ≤ S) (v : UnitSquare → ℝ) (hv : ∀ q, v q ∈ Icc 0 1)
     (haxis : ∀ q : UnitSquare, q.inclination = 0 → v q = 0)
+    (A : Set Point) (hA : MeasurableSet A) {d : ℝ} (hd : d ≤ 1)
+    (hoff : ∀ i j, (((integerGrid (k + 1) (k + 1)).tile i).closedTile ∩
+      (P.pinwheelCompletion j).closedTile).Nonempty → v (P.pinwheelCompletion j) < 1 →
+      ∀ p ∈ ((integerGrid (k + 1) (k + 1)).tile i).closedTile, p ∉ A → d ≤ H p)
     (osc : ∀ z i j, (disk z 4 ∩ (P.pinwheelCompletion i).closedTile).Nonempty →
       (disk z 4 ∩ (P.pinwheelCompletion j).closedTile).Nonempty →
       |v (P.pinwheelCompletion i) - v (P.pinwheelCompletion j)| ≤ S *
         (localWaste ((⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet σ)
           10 z).toReal) :
-    (n : ℝ) - (∫ p in rect (k + ε) (k + ε), H p) + AboveInt.nonSlitWaste P ε / 2 ≤
+    (n : ℝ) - (∫ p in rect (k + ε) (k + ε), H p) + volume.real (P.uncovered \ A) * d ≤
       ∑ i, (1 - v (P.tile i)) * (1 - ∫ p in (P.tile i).closedTile, H p) +
         L * S * (diskArea 12).toReal * AboveInt.nonSlitWaste P σ +
         ∑ i, |1 - ∫ p in ((integerGrid (k + 1) (k + 1)).tile i).closedTile, H p| := by
@@ -106,12 +114,12 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
   let R := rect b b
   let G := integerGrid (k + 1) (k + 1)
   let U := (⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet σ
-  let N := P.uncovered \ AboveInt.slitSet ε
+  let N := P.uncovered \ A
   let W := fun z => (localWaste U 10 z).toReal
   let T (i : Fin n) := (P.tile i).openTile
   let part (i : Fin n) := (T i).indicator (fun p => v (P.tile i) * (1 - H p))
   let F := fun p => (∑ i, part i p) - P.uncovered.indicator H p +
-    N.indicator (fun _ => (1 / 2 : ℝ)) p
+    N.indicator (fun _ => d) p
   have ha : 0 ≤ a := by dsimp [a]; positivity
   have hb : 0 ≤ b := by dsimp [b]; positivity
   have small : rect a a ⊆ R := by
@@ -126,12 +134,10 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
   have hmT (i : Fin n) : MeasurableSet (T i) := (P.tile i).isOpen_openTile.measurableSet
   have hmU : MeasurableSet P.uncovered := (measurableSet_Icc.prod measurableSet_Icc).diff
     (MeasurableSet.iUnion fun i => (P.tile i).isClosed_closedTile.measurableSet)
-  have hmN : MeasurableSet N := hmU.diff ((measurableSet_lt (measurable_fract.comp measurable_fst)
-    measurable_const).union
-      (measurableSet_lt (measurable_fract.comp measurable_snd) measurable_const))
+  have hmN : MeasurableSet N := hmU.diff hA
   have ipart (i : Fin n) : IntegrableOn (part i) R :=
     ((c₁.sub hir).const_mul _).indicator (hmT i)
-  have iN : IntegrableOn (N.indicator fun _ : Point => (1 / 2 : ℝ)) R :=
+  have iN : IntegrableOn (N.indicator fun _ : Point => d) R :=
     (integrableOn_const finR.ne).indicator hmN
   have iParts : IntegrableOn (fun p => ∑ i, part i p) R :=
     integrable_finsetSum _ (fun i _ => ipart i)
@@ -140,7 +146,7 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
   have iF : IntegrableOn F R := iCovered.add iN
   have iU := integral_uncovered_eq_sub_tiles P (hir.mono_set small)
   have total : (∫ p in R, F p) = ∑ i, v (P.tile i) * (1 - ∫ p in (P.tile i).closedTile, H p) -
-      (∫ p in P.uncovered, H p) + AboveInt.nonSlitWaste P ε / 2 := by
+      (∫ p in P.uncovered, H p) + volume.real (P.uncovered \ A) * d := by
     dsimp only [F]
     rw [integral_add iCovered iN, integral_sub iParts (hir.indicator hmU),
       integral_finsetSum _ (fun i _ => ipart i), setIntegral_indicator hmU,
@@ -148,7 +154,7 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
       setIntegral_indicator hmN,
       inter_eq_right.mpr (show N ⊆ R from sdiff_subset.trans (sdiff_subset.trans small)),
       setIntegral_const,
-      smul_eq_mul, ← div_eq_mul_one_div]
+      smul_eq_mul]
     congr 2
     apply Finset.sum_congr rfl
     intro i _
@@ -168,7 +174,7 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
     let g := G.tile i
     let O := S * W g.center
     have hO : 0 ≤ O := mul_nonneg hS ENNReal.toReal_nonneg
-    obtain ⟨c, hc, approx⟩ := cell_comparison P.pinwheelCompletion g
+    obtain ⟨c, hc, witness, approx⟩ := cell_comparison P.pinwheelCompletion g
       (fun i => hv (P.pinwheelCompletion i)) (osc g.center)
     have hit (j) {p : Point} (hp : p ∈ g.closedTile) (hq : p ∈ (P.pinwheelCompletion j).openTile) :
         |v (P.pinwheelCompletion j) - c| ≤ O :=
@@ -190,7 +196,7 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
           ⟨j, (P.tile j).openTile_subset_closedTile hj⟩)
         have hfalse : p ∉ N := fun h => htrue h.1
         rw [show F p = (∑ i, part i p) - P.uncovered.indicator H p + N.indicator
-          (fun _ => (1 / 2 : ℝ)) p from rfl, indicator_of_notMem htrue, indicator_of_notMem hfalse,
+          (fun _ => d) p from rfl, indicator_of_notMem htrue, indicator_of_notMem hfalse,
           sub_zero, add_zero, Finset.sum_eq_single j]
         · exact indicator_of_mem hj _
         · intro i _ hij
@@ -215,7 +221,9 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
             exact gap (mem_iUnion.mpr ⟨Sum.inr j, hj⟩)
           · obtain ⟨j, hj⟩ := mem_iUnion.mp h
             exact gap (mem_iUnion.mpr ⟨Sum.inl j, hj⟩)
-        have hcost := gap_cost (hn p) hc (p ∉ AboveInt.slitSet ε) (hoff p)
+        have hcost := gap_cost (hn p) hc hd (p ∉ A) (fun hp lt => by
+          obtain ⟨j,meet,low⟩ := witness lt
+          exact hoff i j meet low p hg hp)
         apply le_trans _ (le_add_of_nonneg_right (mul_nonneg hO (abs_nonneg _)))
         simpa [F, part, outside, HU, N, indicator, sub_eq_add_neg, add_comm] using hcost
     have csub : g.closedTile ⊆ R := G.contained i
@@ -244,6 +252,33 @@ theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : �
   dsimp only [W, G, U] at sum
   dsimp only at all
   nlinarith only [splitGrid, total, iU, sum, err]
+
+/-- Cell cancellation with a common tile cutoff and a general normalized slit
+weight. The comparison is over full unit cells of the larger integer board,
+so it applies also to cells meeting the thin outer border. The slit width σ
+used to control oscillation can be zero independently of the board excess ε. -/
+theorem grid_cell_balance {n k : ℕ} {ε σ L S : ℝ} (he : 0 ≤ ε) (he' : ε ≤ 1)
+    (P : Packing (Fin n) (k + ε) (k + ε)) (H : Point → ℝ)
+    (hm : Measurable H) (hB : ∃ B, ∀ p, |H p| ≤ B) (hn : ∀ p, 0 ≤ H p)
+    (hoff : ∀ p ∉ AboveInt.slitSet ε, 1 / 2 ≤ H p)
+    (cell_abs : ∀ i, (∫ p in ((integerGrid (k + 1) (k + 1)).tile i).closedTile, |1 - H p|) ≤ L)
+    (hL : 0 ≤ L) (hS : 0 ≤ S) (v : UnitSquare → ℝ) (hv : ∀ q, v q ∈ Icc 0 1)
+    (haxis : ∀ q : UnitSquare, q.inclination = 0 → v q = 0)
+    (osc : ∀ z i j, (disk z 4 ∩ (P.pinwheelCompletion i).closedTile).Nonempty →
+      (disk z 4 ∩ (P.pinwheelCompletion j).closedTile).Nonempty →
+      |v (P.pinwheelCompletion i) - v (P.pinwheelCompletion j)| ≤ S *
+        (localWaste ((⋃ i, (P.pinwheelCompletion i).closedTile)ᶜ \ AboveInt.slitSet σ)
+          10 z).toReal) :
+    (n : ℝ) - (∫ p in rect (k + ε) (k + ε), H p) + AboveInt.nonSlitWaste P ε / 2 ≤
+      ∑ i, (1 - v (P.tile i)) * (1 - ∫ p in (P.tile i).closedTile, H p) +
+        L * S * (diskArea 12).toReal * AboveInt.nonSlitWaste P σ +
+        ∑ i, |1 - ∫ p in ((integerGrid (k + 1) (k + 1)).tile i).closedTile, H p| := by
+  have m : MeasurableSet (AboveInt.slitSet ε) :=
+    (measurableSet_lt (measurable_fract.comp measurable_fst) measurable_const).union
+      (measurableSet_lt (measurable_fract.comp measurable_snd) measurable_const)
+  simpa only [AboveInt.nonSlitWaste, div_eq_mul_one_div (volume.real _)]
+    using localized_cell_balance he he' P H hm hB hn cell_abs hL hS v hv haxis
+      (AboveInt.slitSet ε) m (by norm_num : (1 : ℝ) / 2 ≤ 1) (fun _ _ _ _ p _ => hoff p) osc
 
 /-- A Lipschitz tile cutoff. It is one below the lower threshold and tapers
 linearly to zero over an interval of width `K ε` in the truncated inclination. -/

@@ -9,9 +9,9 @@
 \maketitle
 \begin{abstract}
 How fast can the number of deletions needed to shrink a square grid
-increase? Over any interval of at least twelve steps the total increase
-is at most the length of the interval. Every seventeen consecutive
-steps include a nonincrease. The construction reserves half a tile at
+increase? The increase over $r$ steps is at most $r$ for $r\ge12$
+and at most $r-3$ for $r\ge22$. Every seventeen consecutive steps
+include a nonincrease. The construction reserves half a tile at
 a corner and restores this space at each enlargement. Its initial cost
 of at most one tile also gives a sharp bound for the distance to a
 sequence whose increments are at most one.
@@ -52,13 +52,18 @@ $t$ & Tiles & $D(t)$ at most & Applies for & Increase at most\\
 13 & 157 & 12 & $r\ge12$ & $r$\\
 18 & 308 & 16 & $r\ge17$ & $r-1$\\
 21 & 423 & 18 & $r\ge20$ & $r-2$\\
+23 & 510 & 19 & $r\ge22$ & $r-3$\\
 \bottomrule
 \end{tabular}
 \end{center}
-In particular, seventeen strictly positive integer increments would
-sum to at least seventeen, contradicting the third row. These lengths
-are sufficient. We leave open whether $\cstar(k+1)\le\cstar(k)+1$ for
-every $k\ge2$ and whether $\cstar$ is nondecreasing.
+For example, $D(23)\le23^2-510=19$. For $r\ge22$ we may take $t=23$,
+giving $F(r+1)\le19+(r+1)-23=r-3$. At $r=22$ the overlap construction
+allows the endpoint $t=r+1$.
+
+The row for $t=18$ rules out seventeen consecutive strict increases,
+which would sum to at least seventeen. We leave open whether
+$\cstar(k+1)\le\cstar(k)+1$ for every $k\ge2$ and whether $\cstar$ is
+nondecreasing.
 
 \newpage
 \section{Opening a corner}
@@ -324,10 +329,11 @@ The entry $t=18$ gives $A(k+r)\le A(k)-1$ whenever $r\ge17$,
 using the second packing below.
 \end{proof}
 
-\subsection*{The three finite inputs}
-The layouts were reconstructed from the first figures in the
-linked Squares Project entries and adjusted to give strict rational
-certificates. The credits below refer to the original packings.
+\subsection*{The four finite inputs}
+We reconstructed the first three layouts from the linked Squares Project
+figures. For 510 tiles we used the \href{\repo/tree/main/verification/external/grid-deficiency}{atlas data}
+of Joshua Levy's Squares Project (CC BY 4.0). We adjusted the coordinates
+to obtain strict rational certificates. The table credits the original packings.
 \begin{center}
 \begin{tabular}{rll}
 \toprule
@@ -336,6 +342,7 @@ Tiles & Construction & Consequence\\
 \href{https://squaremath.org/cases/157.html}{157} & Joost de Winter & $13-D(13)\ge1$\\
 \href{https://squaremath.org/cases/308.html}{308} & Evan Daniel & $18-D(18)\ge2$\\
 \href{https://squaremath.org/cases/423.html}{423} & Sergio Fern\'andez Rubio & $21-D(21)\ge3$\\
+\href{https://squaremath.org/cases/510.html}{510} & Sergio Fern\'andez Rubio & $23-D(23)\ge4$\\
 \bottomrule
 \end{tabular}
 \end{center}

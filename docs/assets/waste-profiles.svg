@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 386" role="img" aria-labelledby="title desc">
+<title id="title">Two limits of wasted area divided by k to the power three fifths</title>
+<desc id="desc">At scaled shift c the limit rises from zero to twice A at c equal to A and stays there. At fixed positive offset r it falls from a right limit of twice A to zero at one, passing through 7.841 at one half. The grid at offset zero wastes nothing.</desc>
+<style>
+  .paper { fill: #f7fafc }
+  text { font: 18px "Helvetica Neue", Arial, sans-serif; fill: #20334b }
+  .heading { font-size: 21px; font-weight: 600 }
+  .guide { fill: none; stroke: #c9d6df; stroke-width: 1.5; stroke-dasharray: 5 4 }
+  .axis { fill: none; stroke: #6d8395; stroke-width: 1.5 }
+  .curve { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round }
+  .transition { color: #007969 }
+  .profile { color: #285da2 }
+  .dot { fill: currentColor }
+  .value { fill: currentColor; font-weight: 600 }
+  .hole { stroke: currentColor; stroke-width: 3 }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #151d27 }
+    text { fill: #e5edf4 }
+    .guide { stroke: #415466 }
+    .axis { stroke: #9aacbc }
+    .transition { color: #62cbb4 }
+    .profile { color: #86bafa }
+  }
+</style>
+<rect width="960" height="386" rx="12" class="paper"/>
+<g text-anchor="middle">
+  <text class="heading" x="256" y="40">Just above the grid</text>
+  <text class="heading" x="736" y="40">Across the row</text>
+</g>
+<g id="axes">
+  <path class="guide" d="M68 81 H444 M548 81 H924 M256 81 V277 M736 128.46 V277"/>
+  <path class="axis" d="M68 66 V277 H452 M548 66 V277 H932"/>
+  <g text-anchor="end">
+    <text x="51" y="87">2A</text><text x="51" y="283">0</text>
+    <text x="531" y="87">2A</text><text x="531" y="283">0</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="68" y="308">0</text><text x="256" y="308">A</text><text x="444" y="308">2A</text>
+    <text x="548" y="308">0</text><text x="736" y="308">½</text><text x="924" y="308">1</text>
+    <text x="256" y="352">Scaled shift  c = r k<tspan dy="-8" font-size="14">2/5</tspan></text>
+    <text x="736" y="352">Fixed offset  r</text>
+  </g>
+</g>
+<g class="transition">
+  <path class="curve" d="M68 277 L256 81 H444"/>
+  <circle class="dot" cx="68" cy="277" r="6"/>
+  <circle class="dot" cx="256" cy="81" r="6"/>
+  <text class="value" x="119" y="164">2c</text>
+  <text class="value" x="276" y="116">2A ≈ 10.346</text>
+</g>
+<g class="profile">
+  <!-- (r, F(r)/(2A)) = (1-t^5, t^2), sampled from t=1 down to t=0. -->
+  <polyline class="curve" points="548 81
+    570.92 85.87 592.71 90.68 613.41 95.42 633.06 100.11 651.70 104.73
+    669.38 109.30 686.12 113.80 701.98 118.24 716.97 122.62 731.15 126.94
+    744.53 131.19 757.17 135.39 769.08 139.52 780.30 143.60 790.86 147.61
+    800.79 151.56 810.12 155.45 818.88 159.28 827.09 163.04 834.77 166.75
+    841.97 170.39 848.69 173.98 854.96 177.50 860.81 180.96 866.25 184.36
+    871.31 187.70 876.01 190.97 880.37 194.19 884.41 197.34 888.14 200.44
+    891.59 203.47 894.76 206.44 897.68 209.35 900.37 212.20 902.83 214.98
+    905.08 217.71 907.13 220.37 909.00 222.98 910.71 225.52 912.25 228.00
+    913.65 230.42 914.91 232.78 916.04 235.07 917.06 237.31 917.97 239.48
+    918.79 241.60 919.51 243.65 920.15 245.64 920.71 247.57 921.21 249.44
+    921.65 251.24 922.03 252.99 922.35 254.67 922.64 256.30 922.88 257.86
+    923.09 259.36 923.26 260.80 923.41 262.18 923.53 263.49 923.63 264.75
+    923.72 265.94 923.78 267.08 923.84 268.15 923.88 269.16 923.91 270.11
+    923.94 271.00 923.96 271.82 923.97 272.59 923.98 273.29 923.99 273.94
+    923.99 274.52 924.00 275.04 924.00 275.50 924.00 275.90 924.00 276.23
+    924.00 276.51 924.00 276.72 924.00 276.88 924.00 276.97 924.00 277.00"/>
+  <circle class="paper hole" cx="548" cy="81" r="6"/>
+  <circle class="dot" cx="736" cy="128.46" r="6"/>
+  <circle class="dot" cx="548" cy="277" r="6"/>
+  <circle class="dot" cx="924" cy="277" r="6"/>
+  <text class="value" x="751" y="117">7.8405…</text>
+  <text class="value" x="591" y="197">2A(1 − r)<tspan dy="-8" font-size="14">2/5</tspan></text>
+</g>
+</svg>

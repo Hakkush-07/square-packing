@@ -18,7 +18,7 @@ open CompressionAngles
 
 private theorem upper_two :
     ∀ᶠ k : ℕ in atTop, ∀ r : ℝ, 0 < r → r < 1 →
-      orientationWaste 2 (k - r) ≤ 144 * U k r := by
+      orientationWaste 2 (k - r) ≤ 10 * U k r := by
   obtain ⟨_, _, low⟩ := two_orientation_below_bounds
   obtain ⟨_, _, high⟩ := two_orientation_above_bounds
   filter_upwards [low, tendsto_natCast_atTop_atTop.eventually_ge_atTop
@@ -38,13 +38,13 @@ private theorem upper_two :
     linarith [U_cube (k := k) hr.le, mul_le_mul_of_nonneg_left half (sq_nonneg (k : ℝ)),
       sq_nonneg (k : ℝ)]
   exact z.trans ((mul_le_mul_of_nonneg_left ((min_le_right ..).trans step)
-    (by norm_num : (0 : ℝ) ≤ 72)).trans_eq (by ring))
+    (by norm_num : (0 : ℝ) ≤ 5)).trans_eq (by ring))
 
 /-- Approach a restricted optimum from the left while keeping the
 same upper integer. A short positive displacement suffices. -/
 private theorem left_waste :
     ∀ᶠ k : ℕ in atTop, ∀ {r : ℝ} {n : ℕ},
-      side 2 n = k - r → 0 < r → r < 1 → side 2 n ^ 2 - n ≤ 290 * U k r := by
+      side 2 n = k - r → 0 < r → r < 1 → side 2 n ^ 2 - n ≤ 22 * U k r := by
   filter_upwards [upper_two, tendsto_natCast_atTop_atTop.eventually_ge_atTop (3 : ℝ)]
     with k upper hk
   intro r n eq hr lt
@@ -66,7 +66,7 @@ theorem savings :
       let r := (k : ℝ) - side 2 n
       c * U k r / k ≤ side 2 n - side 3 n ∧
       side 2 n - side 3 n ≤ side 2 n - minimumSide n ∧
-      side 2 n - minimumSide n ≤ 580 * U k r / k := by
+      side 2 n - minimumSide n ≤ 44 * U k r / k := by
   obtain ⟨c, hc, improve⟩ := improvement
   have tend := large_ceiling (minimum_le (b := 2) (by decide))
   refine ⟨c, hc, ?_⟩

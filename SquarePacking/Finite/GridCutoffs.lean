@@ -2,6 +2,8 @@ module
 
 public import SquarePacking.Finite.UniformGap
 public import SquarePacking.Finite.Goebel.FixedTilt
+public import SquarePacking.Finite.Goebel.FixedFraction
+public import SquarePacking.Finite.Goebel.StackCutoff
 import Mathlib.Tactic.Linarith
 
 /-! # How soon a prescribed excess fits
@@ -84,14 +86,14 @@ private theorem necessary {α Δ c p : ℝ} {N K : ℕ} {f : ℕ → ℝ}
 
 /-- Necessary and sufficient scales for a starting grid K. The sufficient
 unrestricted bound uses only three angles. A common pair attains the
-two-orientation scale with explicit constant 27/2. -/
+two-orientation scale with leading coefficient 27(1-α/2)/2. -/
 theorem cutoff_bounds {α : ℝ} (ha : 0 < α) (ha' : α < 2) :
     ∃ c > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ Δ : ℝ, 0 < Δ → Δ < δ → ∀ K : ℕ,
       (belowFrom minimumSide α Δ K → c ≤ Δ * (K : ℝ) ^ (2 / 5 : ℝ)) ∧
       (1000 < Δ * (K : ℝ) ^ (2 / 5 : ℝ) → belowFrom (side 3) α Δ K) ∧
       (belowFrom (side 2) α Δ K → c ≤ Δ * (K : ℝ) ^ (1 / 3 : ℝ)) ∧
       (commonFrom α Δ K → belowFrom (side 2) α Δ K) ∧
-      (⌈27 / (2 * Δ ^ 3)⌉₊ ≤ K → commonFrom α Δ K) := by
+      (⌈27 * (1 - α / 2) / (2 * Δ ^ 3) - α / 2⌉₊ ≤ K → commonFrom α Δ K) := by
   obtain ⟨c, hc, all⟩ := proportional ha ha'
   obtain ⟨N, start⟩ := eventually_atTop.1 ((eventually_ge_atTop 1).and all)
   have hn := (start N le_rfl).1
@@ -122,9 +124,49 @@ theorem cutoff_bounds {α : ℝ} (ha : 0 < α) (ha' : α < 2) :
     obtain ⟨L, hl, bound, pack⟩ := fit k hk
     exact (Goebel.fit_side hl pack).trans_lt bound
   · intro lo
-    obtain ⟨hp, short, _, _, _, fit⟩ := Goebel.Bands.fixed_tilt ha hd (by linarith)
+    obtain ⟨hp, short, _, _, _, _, _, fit⟩ := Goebel.Bands.fixed_tilt ha hd (by linarith)
     refine ⟨_, fun k hk => ⟨_, ?_, ?_, fit k (lo.trans hk)⟩⟩
-    · exact add_nonneg (Nat.cast_nonneg _) hp.le
+    · exact add_nonneg (Nat.cast_nonneg _) (by linarith)
     · linarith only [short]
+
+open Goebel.Bands
+
+/-- A rectangular upright core and two bands containing only parallel stacks.
+The angle, core dimensions, stack heights, spacings and offset may all vary. -/
+def stacksFrom (α Δ : ℝ) (K : ℕ) : Prop :=
+  ∀ k : ℕ, K ≤ k → ∃ (a b : ℕ) (c s h : ℝ)
+    (A : StackLayout (k + h) (k + h - b) c s) (B : StackLayout b (k + h - a) c s),
+    0 < c ∧ 0 < s ∧ s ≤ c ∧ c ^ 2 + s ^ 2 = 1 ∧ 0 ≤ h ∧ h < α / 2 + Δ ∧
+    (k : ℝ) ^ 2 + ⌊α * k⌋₊ ≤
+      (a : ℝ) * b + (∑ i, (A.height i : ℝ)) + ∑ i, (B.height i : ℝ)
+
+/-- For the parallel-stack model the leading coefficient of the explicit
+fixed-tilt bound is necessary, even with separate tilts for different k. -/
+theorem stacksFrom_lower {α Δ : ℝ} {K : ℕ} (hd : 0 < Δ) (left : 64 * Δ ≤ α / 2)
+    (right : 64 * Δ ≤ 1 - α / 2) (pack : stacksFrom α Δ K) :
+    ⌈27 * (1 - α / 2 - 2 * Δ) / (2 * Δ ^ 3)⌉₊ ≤ K := by
+  have test (k : ℕ) (hk : K ≤ k) (large : 1 ≤ (k : ℝ) * Δ) :
+      27 * (1 - α / 2 - 2 * Δ) ≤ 2 * k * Δ ^ 3 := by
+    obtain ⟨a, b, c, s, h, A, B, cp, sp, sc, unit, hp, hi, count⟩ := pack k hk
+    obtain ⟨U, au⟩ := A.le_capacity cp sp unit
+    obtain ⟨V, bv⟩ := B.le_capacity cp sp unit
+    apply stack_cutoff_lower U V cp sp sc unit hd left right large hp hi.le
+    rw [show 2 * (α / 2) = α by ring]
+    exact count.trans (add_le_add (add_le_add le_rfl au) bv)
+  apply Nat.ceil_le.mpr
+  rw [div_le_iff₀ (by positivity)]
+  rcases le_or_gt 1 ((K : ℝ) * Δ) with large | small
+  · linarith only [test K le_rfl large]
+  let n := ⌈1 / Δ⌉₊
+  have ge : 1 ≤ (n : ℝ) * Δ := (div_le_iff₀ hd).mp (Nat.le_ceil _)
+  have kn : K ≤ n := by
+    exact_mod_cast (le_of_mul_le_mul_right (small.le.trans ge) hd)
+  have hi : (n : ℝ) * Δ < 1 + Δ := by
+    have lt : (n : ℝ) < 1 / Δ + 1 := Nat.ceil_lt_add_one (by positivity)
+    linarith only [mul_lt_mul_of_pos_right lt hd, div_mul_cancel₀ (1 : ℝ) hd.ne']
+  have dl : Δ ≤ 1 := by linarith
+  have cost := mul_le_mul_of_nonneg_right (show (n : ℝ) * Δ ≤ 2 by linarith) (sq_nonneg Δ)
+  exfalso
+  linarith only [test n kn ge, cost, mul_le_of_le_one_right hd.le dl, right, hd]
 
 end SquarePacking.WastedSpace.GridCutoffs

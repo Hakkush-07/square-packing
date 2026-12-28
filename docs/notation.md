@@ -43,7 +43,7 @@ D(k)=k^2-P(k^-)=c^\ast(k)+1=\lim_{x\uparrow k}W(x).
 
 At side three, $P(3)=9$. [Five squares fit below three and six require three](grid-deficiency.md). Thus $P(3^-)=5$, $D(3)=4$ and $c^\ast(3)=3$.
 
-For a fixed number $d$ of deletions, [$K(d)$](grid-deficiency.md#fixed-deletion-thresholds) is the least positive integer $K$ with $K^2>d$ such that $s(k^2-d)=k$ for **every** integer $k\ge K$. This definition does not assume that $c^\ast(k)$ increases with $k$.
+For a fixed number $d$ of deletions, [$K(d)$](grid-deficiency.md#fixed-deletion-thresholds) is the least positive integer $K$ with $K^2>d$ such that $s(k^2-d)=k$ for **every** integer $k\ge K$. Thus $K(0)=1$. Write $c_{\min}(k)=\min_{n\ge k}c^\ast(n)$ for the minimum on the tail. For $k\ge1$ the [inverse law](grid-deficiency.md#the-last-failure) is $K(d)\le k\iff d\le c_{\min}(k)$, even if $c^\ast$ sometimes decreases.
 
 For a rectangle with positive integer sides $a,b$, [horizontal compression](../SquarePacking/Deficiency/Compression.lean#L22) reduces the width $a$ while keeping the height $b$ fixed. Its deletion cost is [`horizontalDeficiency`](../SquarePacking/Deficiency/Compression.lean#L41), written $D_x(a,b)$.
 
@@ -63,6 +63,14 @@ D^{(j)}(k)=k^2-P^{(j)}(k^-)=(c^\ast)^{(j)}(k)+1.
 Restricting the angles gives $s^{(j)}(n)\ge s(n)$ and $W^{(j)}(x)\ge W(x)$. The [orientation guide](orientations.md) explains when equality is possible.
 
 [`orientation`](../SquarePacking/Geometry/LocalOrientation.lean#L26) · [`UnitSquare.inclination`](../SquarePacking/Geometry/AngularEnergy.lean#L44) · [`Packing.UsesAtMost`](../SquarePacking/WastedSpace/Orientations.lean#L23) · [Restricted side](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L22) · [Restricted count](../SquarePacking/WastedSpace/Orientations.lean#L41) · [Restricted waste](../SquarePacking/WastedSpace/Orientations.lean#L46)
+
+## Covering measures
+
+For [covering measures](covering-measures.md), the board $B_L=(0,L)^2$ is open and the test tiles are closed. The set $\Theta$ specifies the allowed orientations. The minimum mass $\tau_\Theta(L)$ giving every test mass at least one equals the supremum of finite fractional packing weights, with pointwise capacity one even on tile boundaries.
+
+Write $S_\Theta(L)=L^2-\tau_\Theta(L)$ for the best saving. The count $m_C(N)$ asks for the fewest nonzero orientations in one list, with the upright orientation included, keeping $S_\Theta(k)\le C$ for every integer $1\le k\le N$. For $m_C^{\mathrm{real}}(N)$ the same bound must hold for every real side $0<L\le N$. Both [minimum list lengths](covering-measures.md#how-many-angles-must-a-common-list-contain) count orientations modulo a quarter turn.
+
+For [restricted angles](covering-measures.md#restricted-angles), a scalar subscript $\varepsilon=1/q$ denotes all orientations with $\lvert\sin\theta\rvert\le\varepsilon$ in the principal quarter-turn interval. The offsets $\alpha=\lceil L\rceil-L$ and $\beta=L-\lfloor L\rfloor$ measure distance to the next and previous integer. Both vanish for integer $L$.
 
 ## Higher dimensions and piercing
 

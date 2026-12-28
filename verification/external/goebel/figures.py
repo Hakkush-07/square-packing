@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import runpy
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
@@ -253,6 +254,43 @@ def ring_svg():
     return "\n".join([*lines, '</g></svg>']) + "\n"
 
 
+def half_unit_svg():
+    """Enlarge the lower end of the first end layout without moving any tiles."""
+    folder = HERE / "half-unit"
+    recipe = json.loads((folder / "ends.json").read_text())[0]
+    k, h, parts = runpy.run_path(str(folder / "ends.py"))["packing"](recipe)
+    assert sum(w*d for *_, w, d in parts) == 1950 and k+h == Fraction("44.64748009")
+    side, zoom = float(k+h), float(recipe[3]-1+h)
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'width="1200" height="644" viewBox="0 0 1200 644" role="img" aria-labelledby="title desc">',
+        '<title id="title">Two bands and a square grid at side 44.64748009</title>',
+        '<desc id="desc">The packing holds 1,950 tiles. The enlarged lower left corner '
+        'shows how tilted stacks end against upright tiles.</desc>',
+        '<defs><clipPath id="corner"><rect width="544" height="544"/></clipPath>',
+        f'<g id="layout" stroke="{INK}">']
+    for x, y, c, s, w, d in parts:
+        color = PALETTE[1] if c*s else GOLD if w == 1 else PALETTE[0]
+        lines.append(rectangle((*map(float, (x, y, c, s)), w, d), color))
+    lines += [
+        '</g></defs><rect width="1200" height="644" rx="12" fill="#fff"/>',
+        f'<g font-family="Helvetica, Arial, sans-serif" fill="{INK}" text-anchor="middle" '
+        'font-size="27" font-weight="bold">',
+        '<text x="300" y="46">1,950 tiles at side 44.64748009</text>',
+        '<text x="900" y="46">Lower left corner</text></g>']
+    for x, size, stroke in [(28, side, .051), (628, zoom, .025)]:
+        scale = 544/size
+        lines += [
+            f'<g transform="translate({x} 72)"><g clip-path="url(#corner)">',
+            f'<use xlink:href="#layout" transform="translate(0 544) scale({scale} {-scale})" '
+            f'stroke-width="{stroke}"/></g>',
+            f'<rect width="544" height="544" fill="none" stroke="{INK}" stroke-width="2"/></g>']
+    span = 544*zoom/side
+    lines.append(f'<rect x="28" y="{616-span}" width="{span}" height="{span}" '
+                 'fill="none" stroke="#bd4331" stroke-width="4"/></svg>')
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check figures and table without writing")
@@ -262,6 +300,7 @@ def main():
     path, table = comparison_table(data)
     outputs = {path: table, DOCS / "assets" / "goebel-families.svg": families_svg()}
     outputs[DOCS / "assets" / "goebel-ring.svg"] = ring_svg()
+    outputs[DOCS / "assets" / "goebel-half-unit.svg"] = half_unit_svg()
     cert = json.loads((HERE / "witnesses.json").read_text())
     for n in SHOWN:
         packing = four_blocks() if n == 1309 else layout(cert[f"n{n}"])

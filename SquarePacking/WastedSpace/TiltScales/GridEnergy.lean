@@ -37,32 +37,32 @@ private theorem unit_mass (hr : 0 ≤ r) (half : r ≤ 1 / 2)
   rw [setIntegral_prod_mul, unit, unit, mul_one]
 
 /-- The cutoff starts changing immediately above zero, independently of r. -/
-private def high (t : ℝ) (q : UnitSquare) := min 1 (q.inclination / t)
+def tiltCutoff (t : ℝ) (q : UnitSquare) := min 1 (q.inclination / t)
 
-private theorem high_mem (ht : 0 < t) (q : UnitSquare) : high t q ∈ Icc (0 : ℝ) 1 :=
+theorem tiltCutoff_mem (ht : 0 < t) (q : UnitSquare) : tiltCutoff t q ∈ Icc (0 : ℝ) 1 :=
   ⟨le_min zero_le_one (div_nonneg q.inclination_nonneg ht.le), min_le_left ..⟩
 
-private theorem oscillation (ht : 0 < t) (q q' : UnitSquare) :
-    |high t q - high t q'| ≤
+theorem tiltCutoff_oscillation (ht : 0 < t) (q q' : UnitSquare) :
+    |tiltCutoff t q - tiltCutoff t q'| ≤
       |AboveInt.slitInclination 0 q - AboveInt.slitInclination 0 q'| / t := by
   simp only [AboveInt.slitInclination, mul_zero, sub_zero,
     max_eq_right q.inclination_nonneg, max_eq_right q'.inclination_nonneg]
   have eq : |q.inclination / t - q'.inclination / t| = |q.inclination - q'.inclination| / t := by
     rw [← sub_div, abs_div, abs_of_pos ht]
   rw [← eq]
-  simpa [high] using abs_min_sub_min_le_max (1 : ℝ) (q.inclination / t) 1 (q'.inclination / t)
+  simpa [tiltCutoff] using abs_min_sub_min_le_max (1 : ℝ) (q.inclination / t) 1 (q'.inclination / t)
 
 private theorem low_deficit (hr : 0 ≤ r) (half : r ≤ 1 / 2) (ht : 0 < t)
     (q : UnitSquare) :
-    (1 - high t q) * (1 - ∫ z in q.closedTile, extraSquareTest r z) ≤
+    (1 - tiltCutoff t q) * (1 - ∫ z in q.closedTile, extraSquareTest r z) ≤
       8 * r * (if q.inclination ≤ t then q.inclination ^ 2 else 0) := by
   split
-  · have h := high_mem ht q
+  · have h := tiltCutoff_mem ht q
     exact (mul_le_mul_of_nonneg_left (AboveInt.one_sub_integral_extraSquareTest_le_sq q hr half)
       (sub_nonneg.mpr h.2)).trans (mul_le_of_le_one_left (by positivity)
         (sub_le_self _ h.1))
   · rename_i h
-    simp [high, min_eq_left ((one_le_div ht).mpr (lt_of_not_ge h).le)]
+    simp [tiltCutoff, min_eq_left ((one_le_div ht).mpr (lt_of_not_ge h).le)]
 
 private theorem weight_bound (hr : r ≤ 1 / 2) (z : Point) : |extraSquareTest r z| ≤ 4 := by
   have b (x : ℝ) : |retainedWeight r x| ≤ 2 := by
@@ -95,11 +95,12 @@ theorem grid_energy_balance :
     (fun _ hz => (by norm_num : (1:ℝ) / 2 ≤ 1).trans
       (AboveInt.one_le_extraSquareTest_of_notMem_slitSet hr small hz))
     (fun _ => integral_abs_extraSquareTest_tile _ hr half) (by positivity) (by positivity)
-    (high t) (high_mem ht) (fun q hq => by simp [high, hq])
+    (tiltCutoff t) (tiltCutoff_mem ht) (fun q hq => by simp [tiltCutoff, hq])
     (fun z i j hi hj => by
       have h := stab _ P.pinwheelCompletion (P.pinwheelCompletion_disjoint ha ha)
         le_rfl hη.le z i j hi hj
-      exact (oscillation ht _ _).trans ((div_le_div_of_nonneg_right h ht.le).trans_eq (by ring)))
+      exact (tiltCutoff_oscillation ht _ _).trans
+        ((div_le_div_of_nonneg_right h ht.le).trans_eq (by ring)))
   simp only [integral_extraSquareTest k hr small, unit_mass hr half,
     sub_self, abs_zero, Finset.sum_const_zero, add_zero] at cut
   refine cut.trans (add_le_add ?_ ?_)

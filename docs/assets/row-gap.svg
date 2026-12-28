@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" role="img" aria-labelledby="title desc">
+<title id="title">Leading coefficient above the area side</title>
+<desc id="desc">The horizontal variable is the area side minus k. The normalized gap is zero on an exact grid. For positive offsets u the limiting profile A times (1 minus u) to the power two fifths falls from a right limit of 5.173 to zero, passing through 3.920 at one half.</desc>
+<style>
+  .paper { fill: #f7fafc }
+  text { font: 18px "Helvetica Neue", Arial, sans-serif; fill: #20334b }
+  .label { font-weight: 600; font-size: 20px }
+  .guide { fill: none; stroke: #c9d6df; stroke-width: 1.5 }
+  .axis { fill: none; stroke: #6d8395; stroke-width: 1.5 }
+  .curve { fill: none; stroke: #285da2; stroke-width: 4 }
+  .hole { stroke: #285da2; stroke-width: 3 }
+  .grid { fill: #007969 }
+  .dot { fill: #285da2 }
+  .note { font-weight: 600; fill: #285da2 }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #151d27 }
+    text { fill: #e5edf4 }
+    .guide { stroke: #344154 }
+    .axis { stroke: #9aacbc }
+    .curve, .hole { stroke: #86bafa }
+    .grid { fill: #62d5b9 }
+    .dot, .note { fill: #86bafa }
+  }
+</style>
+<rect class="paper" width="960" height="396"/>
+<text class="label" x="40" y="36">Leading coefficient of the gap above √n</text>
+<circle class="grid" cx="742" cy="29" r="6"/>
+<text x="757" y="35">Exact grid</text>
+<path class="guide" d="M105 82 H867 M105 190 H867 M867 82 V298"/>
+<path class="axis" d="M105 65 V298 H887"/>
+<path class="guide" stroke-dasharray="6 5" d="M105 134.3 H486 V298"/>
+<!-- u = 1 - t^5, coefficient = A t^2. Origins (105,298), scales 762 and 216/A. -->
+<polyline class="curve" points="105.00 82.00 166.42 89.14 223.81 96.16 277.38 103.06 327.32 109.84 373.81 116.50
+    417.05 123.04 457.19 129.46 494.42 135.76 528.90 141.94 560.77 148.00 590.19 153.94
+    617.31 159.76 642.26 165.46 665.17 171.04 686.17 176.50 705.39 181.84 722.94 187.06
+    738.93 192.16 753.47 197.14 766.65 202.00 778.59 206.74 789.35 211.36 799.05 215.86
+    807.75 220.24 815.53 224.50 822.48 228.64 828.65 232.66 834.12 236.56 838.95 240.34
+    843.19 244.00 846.90 247.54 850.13 250.96 852.94 254.26 855.36 257.44 857.43 260.50
+    859.20 263.44 860.69 266.26 861.95 268.96 863.00 271.54 863.86 274.00 864.57 276.34
+    865.15 278.56 865.61 280.66 865.97 282.64 866.26 284.50 866.47 286.24 866.64 287.86
+    866.76 289.36 866.84 290.74 866.90 292.00 866.94 293.14 866.97 294.16 866.98 295.06
+    866.99 295.84 867.00 296.50 867.00 297.04 867.00 297.46 867.00 297.76 867.00 297.94
+    867.00 298.00"/>
+<circle class="paper hole" cx="105" cy="82" r="7"/>
+<circle class="dot" cx="486" cy="134.3" r="6"/>
+<circle class="grid" cx="105" cy="298" r="7"/>
+<circle class="grid" cx="867" cy="298" r="7"/>
+<g text-anchor="end">
+  <text x="84" y="88">A</text>
+  <text x="84" y="196">A/2</text>
+  <text x="84" y="304">0</text>
+</g>
+<text class="note" x="131" y="70">A ≈ 5.173</text>
+<text class="note" x="505" y="117">3.920…</text>
+<g text-anchor="middle">
+  <text x="105" y="332">0</text>
+  <text x="486" y="332">1/2</text>
+  <text x="867" y="332">1</text>
+  <text class="label" x="486" y="373">Area side above the grid,  u = √n − k</text>
+</g>
+</svg>

@@ -22,10 +22,12 @@ D(k)=c^\ast(k)+1=\Theta(k^{3/8}).
 | --- | --- |
 | [What happens on small grids?](#values-and-bounds-by-grid-size) | The first 25 grids give exact values and intervals. For example, $c^\ast(5)=5$ and $6\le c^\ast(9)\le9$. |
 | [When do fixed deletions stop helping?](#fixed-deletion-thresholds) | Six deletions still force side $k$ from $k=9$, seven from $11$ and eight from $16$. These are sufficient starting sides. |
+| [How do the starting sides combine?](#combining-last-failures) | The least starting sides satisfy $K(d+e)\ge K(d)+K(e)-2$ for $d,e\ge1$. The loss of two is sharp. |
+| [How fast does the starting side grow?](#growth-and-limits-of-the-starting-side) | $K(d)=\Theta(d^{8/3})$. The normalized starting sides and grid deficiencies converge together. |
 | [How much waste is there just below an integer?](#the-jump-in-wasted-space) | It tends to $D(k)$ as the side approaches $k$ from below, then drops to zero at $k$. |
 | [How fast does the cost grow?](#the-cost-of-shrinking-a-perfectly-tiled-square) | The order is $k^{3/8}$. Four orientations suffice. With only three the cost grows like $k^{2/5}$. |
 | [What can we guarantee on a given grid?](#an-explicit-deletion-bound-for-every-grid) | For every $k\ge2$, removing $\lfloor(2k/23)^{3/8}\rfloor$ tiles still forces side $k$. |
-| [How much can the threshold increase in $r$ steps?](#twelve-steps-and-a-reusable-corner) | At most $r$ for $r\ge12$, $r-1$ for $r\ge17$ and $r-2$ for $r\ge20$. |
+| [How much can the threshold increase in $r$ steps?](#twelve-steps-and-a-reusable-corner) | At most $r$ for $r\ge12$, $r-1$ for $r\ge17$, $r-2$ for $r\ge20$ and $r-3$ for $r\ge22$. |
 | [Does $D(k)/k^{3/8}$ converge?](#limit-points) | Its limit points form a closed interval. Whether the endpoints agree is open. |
 | [What bounds are known for the endpoints?](#deficiency-coefficients) | The upper endpoint is at most $64/18^{3/8}\approx21.65$. A working manuscript gives a lower endpoint of at least $8.2172$. |
 
@@ -75,7 +77,7 @@ Each range includes both endpoints. **†** marks a bound that uses one of the f
 
 The four marked rows use [Juneyoung Lee’s HOL Light proof for 12](https://github.com/jlevy/squares/issues/1142), [Joost de Winter’s result for 30](https://github.com/jlevy/squares/issues/1368) and [Poojan Vachharajani’s results for 43 and 248](https://github.com/jlevy/squares/issues/1444). Without those inputs, [13](https://squaremath.org/cases/13.html), [31](https://squaremath.org/cases/31.html), [44](https://squaremath.org/cases/44.html) and [249](https://squaremath.org/result/t-439.html) tiles still force the corresponding side. In each marked row this lowers the left endpoint by one and leaves the right endpoint unchanged.
 
-**Verification.** The two counts in each row link to the arguments or constructions. The [table check](verification.md#grid-deficiency-tables) recomputes the intervals and the figure. The [Squares Project survey](https://github.com/jlevy/squares/blob/64160cf45196af29a7600d96760cb3df11ac0ef7/packing/frontier/STATUS.md) covers counts through 324. The [saved rational packings](../verification/external/grid-deficiency/README.md) verify the upper endpoints at sides 19–25 offline. The [increment bounds](#twelve-steps-and-a-reusable-corner) also use the certificates at sides 13, 18 and 21.
+**Verification.** The two counts in each row link to the arguments or constructions. The [table check](verification.md#grid-deficiency-tables) recomputes the intervals and the figure. The [Squares Project survey](https://github.com/jlevy/squares/blob/64160cf45196af29a7600d96760cb3df11ac0ef7/packing/frontier/STATUS.md) covers counts through 324. The [saved rational packings](../verification/external/grid-deficiency/README.md) verify the upper endpoints at sides 19–25 offline. The [increment bounds](#twelve-steps-and-a-reusable-corner) also use the certificates at sides 13, 18, 21 and 23.
 
 ### Guarantees for larger grids
 
@@ -90,22 +92,28 @@ These guarantees hold at **every** side in the indicated range. A smaller lower 
 
 The [combined seven-deletion proof](../SquarePacking/Finite/SevenDeletions.lean#L77) takes both cited ranges as inputs. The last three rows also yield [nine, ten and eleven cubic deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid), respectively.
 
-For an upper bound, [556 tiles below side 24](../verification/external/grid-deficiency/data/556.txt) give $D(24)\le20$. The [reusable corner](#twelve-steps-and-a-reusable-corner) then gives $c^\ast(k)\le F(k)\le20+k-24$ for $k\ge24$. Together with [Hosono’s uniform upper bound, Theorem 1](https://github.com/jlevy/squares/issues/1249), this gives
+For an upper bound, start at $c^\ast(1)=0$ and apply the [22-step bound](#twelve-steps-and-a-reusable-corner) with $r=k-1$. This gives $c^\ast(k)\le k-4$ for $k\ge23$. The [423-tile](../verification/external/steps/data/423.txt) and [465-tile](../verification/external/grid-deficiency/data/465.txt) packings give the same inequality at sides 21 and 22, respectively.
+
+The [two-orientation construction](orientations.md#deleting-tiles-from-the-grid) gives $D(k)\le\lfloor4\sqrt{2k}+2\rfloor$ for every $k\ge1$. Combining these estimates with [Hosono’s uniform upper bound, Theorem 1](https://github.com/jlevy/squares/issues/1249) gives
 
 ```math
-c^\ast(k)\le\min\left\lbrace k-4,\;\left\lceil25k^{3/8}\right\rceil-2\right\rbrace
-\qquad(k\ge24).
+c^\ast(k)\le\min\left\lbrace k-4,\;\left\lfloor4\sqrt{2k}+1\right\rfloor,\;\left\lceil25k^{3/8}\right\rceil-2\right\rbrace
+\qquad(k\ge21).
 ```
 
-**Verification.** The lower bounds combine the linked results. The [Lean deduction for eight](../SquarePacking/Finite/EightDeletions.lean#L170) takes four cited cases or ranges as inputs. The [nine-deletion proof](https://github.com/asa20261224/squares-k2-minus-9/blob/fe374ed5898eb224bfd5237345328c46210ced64/README.md) is an external Lean project with compiled certificate checks. The linear upper bound uses [Lean and computation](verification.md#twelve-steps). Hosono’s bound is a cited theorem valid from $k=2$.
+At $k=1000$ the three terms are $996$, $179$ and $332$. The middle term gives the smallest bound here. Hosono’s bound eventually wins because $3/8<1/2$.
+
+**Verification.** The lower bounds combine the linked results. The [Lean deduction for eight](../SquarePacking/Finite/EightDeletions.lean#L170) takes four cited cases or ranges as inputs. The [nine-deletion proof](https://github.com/asa20261224/squares-k2-minus-9/blob/fe374ed5898eb224bfd5237345328c46210ced64/README.md) is an external Lean project with compiled certificate checks. The [linear upper bound](../SquarePacking/Deficiency/Steps/Envelope.lean#L119) uses [Lean and computation](verification.md#twelve-steps). The [square-root upper bound](../SquarePacking/Finite/Goebel/Compression.lean#L114) is entirely in Lean. Hosono’s bound is a cited theorem valid from $k=2$.
 
 ## Fixed deletion thresholds
 
+[Paper](../papers/fixed-deletion-thresholds-in-square-packing.pdf) · [LaTeX](../papers/fixed-deletion-thresholds-in-square-packing.tex) · [Lean and inputs](verification.md#fixed-deletion-thresholds)
+
 Fix the number $d$ of deleted tiles. How large must the grid be for these deletions to leave the required side unchanged **from then on**?
 
-Let $K(d)$ be the least positive integer $K$ with $K^2>d$ such that $s(k^2-d)=k$ for every integer $k\ge K$. Such a threshold exists because $c^\ast(k)$ tends to infinity.
+Let $K(d)$ be the least positive integer $K$ with $K^2>d$ such that $s(k^2-d)=k$ for every integer $k\ge K$. Such a threshold exists because $c^\ast(k)$ tends to infinity. In particular, $K(0)=1$.
 
-For $k^2>d$ we have $s(k^2-d)=k$ exactly when $d\le c^\ast(k)$. A single packing with $s(j^2-d)<j$ forces $K(d)\ge j+1$. An upper bound needs a proof for **all** subsequent grids. We do not assume monotonicity in $k$.
+For $k^2>d$ we have $s(k^2-d)=k$ exactly when $d\le c^\ast(k)$. A single packing with $s(j^2-d)<j$ forces $K(d)\ge j+1$. An upper bound needs a proof for **all** subsequent grids.
 
 | Deletions $d$ | $K(d)$ | Obstruction to starting earlier | Sufficient range |
 | ---: | ---: | --- | --- |
@@ -126,6 +134,154 @@ For $k^2>d$ we have $s(k^2-d)=k$ exactly when $d\le c^\ast(k)$. A single packing
 
 **Verification.** The table uses monotonicity in the [number of tiles](../SquarePacking/Deficiency/Basic.lean#L135). The † entries use the same reports as above. Without the 12-square result we have $4\le K(4)\le5$, and without the 248-square result we have $K(8)\le17$. The upper bounds for 10–13 use the [partially formalized reductions](verification.md#effective-deficiency).
 
+### The last failure
+
+For $d\ge1$, the last side where the guarantee fails is exactly $K(d)-1$. Count the invalid sides $k^2\le d$ as failures too, since $D(k)\le k^2$. This gives two ways to read the same information.
+
+```math
+K(d)=1+\max\lbrace k\ge1:D(k)\le d\rbrace,
+\qquad K(d)\le k\iff d\le\min_{n\ge k}c^\ast(n).
+```
+
+Thus $K$ is nondecreasing even if $c^\ast$ sometimes decreases. The [inverse law](../SquarePacking/Deficiency/Thresholds/Basic.lean#L78) recovers the smallest value of $c^\ast$ on each tail.
+
+### Explicit bounds on the starting side
+
+At the first guaranteed side $m=K(d)$ we have $d+1\le D(m)$. The [two-orientation construction](../SquarePacking/Finite/Goebel/Compression.lean#L114) gives $D(m)\le4\sqrt{2m}+2$. For $d\ge1$ this yields the [fully formalized bound](../SquarePacking/Deficiency/Thresholds/Explicit.lean#L27)
+
+```math
+K(d)\ge\left\lceil\frac{(d-1)^2}{32}\right\rceil.
+```
+
+The [three-orientation construction](orientations.md#strict-compression) gives a second [fully formalized lower bound](../SquarePacking/Deficiency/Thresholds/Three.lean#L17). Set $u=d+1$. Solving $u\le20t^2$ and $u\le15.24t^2+54t$ at $t=K(d)^{1/5}$ gives
+
+```math
+K(d)\ge\max\left\lbrace
+\left\lceil (u/20)^{5/2}\right\rceil,
+\left\lceil\left(\frac{\sqrt{675^2+9525u}-675}{381}\right)^5\right\rceil
+\right\rbrace.
+```
+
+[Hosono’s Theorem 1](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md) gives $D(m)<25m^{3/8}$. In the other direction the [two-angle argument](#an-explicit-deletion-bound-for-every-grid) rules out compression on every grid from a specified side onward. Together they give
+
+```math
+\left\lfloor\left(\frac{d+1}{25}\right)^{8/3}\right\rfloor+1
+\le K(d)\le\left\lceil\frac{a}{2}d^{8/3}\right\rceil,
+\qquad
+a=\begin{cases}
+23 & 1\le d\le100,\\
+19 & d\ge101.
+\end{cases}
+```
+
+The strict inequality matters. At $d=199$ the power inside the floor is exactly $256$, so this argument rules out starting at $256$. The quadratic bound is strongest here. At $10,000$ deletions three orientations more than double the quadratic lower bound, and Hosono’s estimate gives the largest value.
+
+| Deletions $d$ | Quadratic lower bound | Three-orientation lower bound | Hosono lower bound | Two-angle upper bound |
+| ---: | ---: | ---: | ---: | ---: |
+| 101 | 313 | 59 | 43 | 2,101,748 |
+| 199 | 1,226 | 317 | 257 | 12,823,261 |
+| 1,000 | 31,188 | 17,722 | 18,764 | 950,000,000 |
+| 10,000 | 3,124,376 | 7,808,875 | 8,688,453 | 440,950,939,194 |
+
+**Verification.** [Lean proves the conversions](../SquarePacking/Deficiency/Thresholds/Explicit.lean) and the [table checker](../verification/external/grid-deficiency/README.md) verifies the rounding. The last two columns use different inputs. Hosono’s estimate is cited. The upper bound uses the [partially formalized two-angle proof](verification.md#effective-deficiency). From $d=101$ the Fourier estimate and the triangle check suffice.
+
+### Combining last failures
+
+For positive deletion counts $d,e$ we have
+
+```math
+K(d+e)\ge K(d)+K(e)-2.
+```
+
+Take the last failing sides $i=K(d)-1$ and $j=K(e)-1$. If both are at least two, the [corner overlap](#twelve-steps-and-a-reusable-corner) gives $D(i+j-1)\le D(i)+D(j)\le d+e$. So the combined guarantee must start at side $i+j$ or later. If either side is one, monotonicity suffices. Equality at $d=e=1$ follows from $K(1)=K(2)=2$.
+
+More generally, if $D(k+r)\le D(k)+h$ for every $k\ge1$, apply it at $k=K(d)-1$ to get $K(d+h)\ge K(d)+r$. The [interval bounds](#twelve-steps-and-a-reusable-corner) give $K(d+h)\ge K(d)+h-1$ for $d,h\ge1$. In particular, $K(d)\ge d$ and no value occurs three times in succession.
+
+**One packing, infinitely many bounds.** The [510-square packing](../verification/external/grid-deficiency/data/510.txt) gives $D(23)\le19$, hence $K(19)\ge24$. Each further 19 deletions add at least 22 to the starting side. Thus $K(19j)\ge22j+2$ for $j\ge1$, for example $K(38)\ge46$. Using whole blocks of 18 or 19 and the general bound for the remainder gives
+
+```math
+K(d)\ge d+1+\max\bigl(2\lfloor d/18\rfloor,3\lfloor d/19\rfloor\bigr)
+\qquad(d\ge12).
+```
+
+The [proof](../SquarePacking/Deficiency/Thresholds/Finite.lean#L85) starts with the 157-square packing for $12\le d<18$. The table also gives the displayed inequality for $d=10,11$.
+
+**A test for 58 squares.** If 58 fit below side eight, then $D(8)\le6$. Moving one, two or three steps gives $D(9)\le8$, $D(10)\le9$ and $D(11)\le10$. So proving **any one** of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would [prove $s(58)=8$](../SquarePacking/Deficiency/Thresholds/Finite.lean#L109). Likewise, [if $K(9)=9$](../SquarePacking/Deficiency/Thresholds/Finite.lean#L117), then $K(7)\le8$ and $K(6)\le7$. These implications leave the cases open.
+
+### Growth and limits of the starting side
+
+Fixing the deletion count reverses the exponent. Since $c^\ast(k)=\Theta(k^{3/8})$, its minimum $c_{\min}(k)$ over all sides from $k$ onward has the same order. The [inverse law](#the-last-failure) then gives
+
+```math
+K(d)=\Theta(d^{8/3}).
+```
+
+**The two limit problems are equivalent.** For every $A>0$,
+
+```math
+\lim_{k\to\infty}\frac{c^\ast(k)}{k^{3/8}}=A
+\quad\Longleftrightarrow\quad
+\lim_{d\to\infty}\frac{K(d)}{d^{8/3}}=A^{-8/3}.
+```
+
+The same [equivalence holds for $D(k)$](../SquarePacking/Deficiency/Thresholds/Limits.lean#L124) since the difference after normalization is $k^{-3/8}$. **Whether either limit exists remains open.**
+
+For the forward implication, let $m=K(d)$. The last failure and the first guaranteed side give $c^\ast(m-1)<d\le c^\ast(m)$. Dividing by $m^{3/8}$ squeezes $d/m^{3/8}$ to $A$.
+
+The reverse implication needs some geometry. The inverse sees only the minimum on each tail, so it can miss large values of $c^\ast(k)$. Put $d=c_{\min}(k)\ge1$, $i=K(d)-1$ and $\Delta_d=K(d+1)-K(d)$. Then $K(d)\le k<K(d+1)$, so $1\le k-i\le\Delta_d$. Joining the last failing board at $i$ to a board of side $k-i$ gives
+
+```math
+0\le c^\ast(k)-d\le D(k-i)\le B\Delta_d^{3/8}
+```
+
+for an absolute $B$. If $K(d)/d^{8/3}$ converges, then $K(d+1)/K(d)\to1$. This ratio condition alone makes $\Delta_d=o(K(d))$, so the [difference above the tail minimum](../SquarePacking/Deficiency/Thresholds/Excursions.lean#L120) is $o(k^{3/8})$.
+
+**Even without convergence**, the limit points of $X_d=K(d)/d^{8/3}$ fill a [closed interval](../SquarePacking/Deficiency/Thresholds/Limits.lean#L92). Its endpoints are
+
+```math
+\begin{aligned}
+\limsup_{d\to\infty}X_d
+  &=\left(\liminf_{k\to\infty}\frac{c^\ast(k)}{k^{3/8}}\right)^{-8/3},\\
+\liminf_{d\to\infty}X_d
+  &=\left(\limsup_{k\to\infty}\frac{c_{\min}(k)}{k^{3/8}}\right)^{-8/3}.
+\end{aligned}
+```
+
+Only the second formula needs the tail minimum. Any eventual lower bound $c^\ast(k)\ge a k^{3/8}$ with $a>0$ passes unchanged to the tail minimum, so the two normalized lower limits agree. The interval fills in because $K$ is nondecreasing, so $X_{d+1}\ge(d/(d+1))^{8/3}X_d$. A downward crossing of any interior level misses it by a vanishing amount.
+
+**Numerical consequences.** Since $c_{\min}(k)\le c^\ast(k)$, [Hosono’s upper coefficient](#upper-coefficient) gives
+
+```math
+\liminf_{d\to\infty}X_d\ge \frac{18}{64^{8/3}}=\frac{9}{32768}.
+```
+
+In the other direction, a lower coefficient $R^{1/8}$ for $c^\ast$ gives $(\limsup X_d)^3\le1/R$. The [separated directions manuscript](#lower-coefficient) would give $\limsup X_d<0.003636920$. The proposed [middle-angle extension](#middle-angle-extension) would halve this bound to $0.001818460$. [Lean checks both conversions](../SquarePacking/Deficiency/Thresholds/Numerical.lean#L53) assuming the respective coefficient estimates. Neither estimate supplies a starting grid for a given $d$.
+
+### Gaps between starting sides
+
+**Large additive gaps recur.** The [gap bound](../SquarePacking/Deficiency/Thresholds/Gaps.lean#L75) gives
+
+```math
+\limsup_{d\to\infty}\frac{\Delta_d}{d^{5/3}}
+\ge \frac{8}{3}\limsup_{d\to\infty}X_d.
+```
+
+Indeed $(d+1)^{8/3}-d^{8/3}\ge(8/3)d^{5/3}$. If $\Delta_d\le a d^{5/3}$ eventually, summing gives $K(d)\le(3a/8)d^{8/3}+O(1)$.
+
+With Hosono’s coefficient this gives [infinitely many gaps](../SquarePacking/Deficiency/Thresholds/Numerical.lean#L44) larger than $a d^{5/3}$ for each $a<3/4096$.
+
+**Large relative jumps are sparse.** Fix $\varepsilon>0$ and let $J$ count the indices $m\le d<n$ with $K(d+1)\ge(1+\varepsilon)K(d)$. The product of all the ratios is $K(n)/K(m)$. Each ratio is at least one, so $(1+\varepsilon)^J\le K(n)/K(m)$. This gives the [finite bound](../SquarePacking/Deficiency/Thresholds/Jumps.lean#L32)
+
+```math
+J\le\frac{\log(K(n)/K(m))}{\log(1+\varepsilon)}.
+```
+
+The growth law bounds this count independently of $N$ on $[N,2N)$ and by $O_\varepsilon(\log N)$ on $[1,N)$. Whether $K(d+1)/K(d)\to1$ for square packings remains open.
+
+An [abstract example](../SquarePacking/Deficiency/Thresholds/Example.lean#L110) shows why the growth law alone cannot settle this. Even a nondecreasing, subadditive cost of order $k^{3/8}$ can have inverse thresholds that jump by a factor greater than $32$ at every positive power of eight. The first jump is from $8$ to $257$. These are values for the example alone.
+
+**Verification.** [Lean proves the growth, limits and gap results](verification.md#fixed-deletion-thresholds) using the two-sided order of $c^\ast$ and the [ordinary join](../SquarePacking/Deficiency/Coefficients/Join.lean#L52). Only the numerical consequences use the additional coefficient estimates.
+
 ## The jump in wasted space
 
 Let $P(x)$ be the largest number of unit squares that fit at side $x$ and $W(x)=x^2-P(x)$ the uncovered area. Write $P(k^-)$ for the largest count that fits at **some** side strictly below $k$. Once that many tiles fit, they also fit at every larger side up to $k$. So $P(x)=P(k^-)$ throughout some interval immediately to the left of $k$.
@@ -137,6 +293,8 @@ Let $P(x)$ be the largest number of unit squares that fit at side $x$ and $W(x)=
 For example, just below side three the area approaches nine while the tile count stays at five. At side three a complete grid fits. This explains the jump of four even though the change in side length can be arbitrarily small.
 
 The [uniform waste bound](wasted-space.md#approaching-an-integer-from-below) applies throughout the half-unit interval below $k$, including sides where the tile count is still changing.
+
+A [covering measure](covering-measures.md#strict-compression) of mass $k^2-d$ certifies $D(k)\ge d$. The [bounded-saving theorem](covering-measures.md#bounded-savings) limits this method. With all orientations tested, the largest such $d$ stays bounded as $D(k)$ grows.
 
 **Verification.** Lean proves the [relation between the thresholds](../SquarePacking/Deficiency/Basic.lean#L189), the [constant tile count just below $k$](../SquarePacking/Deficiency/Basic.lean#L219) and the [left limit](../SquarePacking/Deficiency.lean#L32).
 
@@ -161,7 +319,7 @@ c^\ast(k)\ge\left\lfloor(2k/23)^{3/8}\right\rfloor
 \ge\left\lfloor\tfrac25 k^{3/8}\right\rfloor.
 ```
 
-For an integer $d\ge1$, the first floor guarantees $s(k^2-d)=k$ whenever $23^3d^8\le (2k)^3$. In particular $K(d)\le\lceil(23/2)d^{8/3}\rceil$. Testing a particular $d$ directly can improve the starting side.
+For an integer $d\ge1$, the first floor guarantees $s(k^2-d)=k$ whenever $23^3d^8\le (2k)^3$. From $d=101$ the [test for the starting side](#explicit-bounds-on-the-starting-side) improves $23$ to $19$. For smaller $d$ a direct calculation can also improve the starting side.
 
 | Deletions $d$ | First $k$ from the floor | Sufficient $k$ by direct calculation |
 | ---: | ---: | ---: |
@@ -171,7 +329,18 @@ For an integer $d\ge1$, the first floor guarantees $s(k^2-d)=k$ whenever $23^3d^
 | 12 | 8680 | 8400 |
 | 13 | 10746 | 10500 |
 
+For $14\le d\le100$ the [direct checks](../verification/external/effective/README.md) apply from $k=\lfloor Fd^{8/3}\rfloor$ inclusive. The multiplier $F$ is $11.5$ for $14$–$15$, $10$ for $16$–$17$ and $9.5$ for $18$–$100$. The [side calculator](../verification/external/interpolation/README.md#calculate-a-lower-bound) uses these same cutoffs.
+
 These starting sides describe this particular argument. For nine deletions the [specialized proof](#guarantees-for-larger-grids) starts at 32. Neither calculation establishes the least possible starting side.
+
+**For very large grids**, the [growing area correction](finite-square-packing.md#a-growing-area-correction) gives another explicit bound. Write $k=K-1$. When the correction reaches the number of deletions, the grid cap forces side $K$. In particular, the [last Fourier estimate](../papers/a-growing-area-correction-for-square-packing.pdf#page=11) gives
+
+```math
+c^\ast(K)\ge\left\lfloor((K-1)/2)^{3/8}\right\rfloor
+\qquad(K\ge 3\cdot10^{24}+1).
+```
+
+The [Lean deduction](../SquarePacking/Finite/Growth/Refinements.lean#L88) uses the [manuscript estimates and exact numerical checks](verification.md#a-growing-area-correction).
 
 **Why two angles?** The proof uses one tilt threshold to discard horizontal lines and a second to estimate the remaining tilt energy. At nine deletions, [comparing two disk radii](../SquarePacking/Deficiency/Effective/Projection.lean#L73) around the same tile centers tightens the projection bound. Above 100 deletions a [Fourier estimate](../SquarePacking/Deficiency/Effective/Tail.lean#L101) controls the energy at all larger scales.
 
@@ -183,12 +352,15 @@ These starting sides describe this particular argument. For nine deletions the [
 
 If a small board can shrink, how much does that help on a larger one? A packing below side $t$ gives a bound on the increase over **every** interval of length $r\ge t-1$, regardless of the starting side $k$.
 
-| Interval length | Upper bound on $c^\ast(k+r)-c^\ast(k)$ | Packing used |
-| --- | --- | --- |
-| $r\ge1$ | $r+1$ | $D(1)=1$ |
-| $r\ge12$ | $r$ | [Joost de Winter’s 157 squares](https://squaremath.org/cases/157.html) give $D(13)\le12$ |
-| $r\ge17$ | $r-1$ | [Evan Daniel’s 308 squares](https://squaremath.org/cases/308.html) give $D(18)\le16$ |
-| $r\ge20$ | $r-2$ | [Sergio Fernández Rubio’s 423 squares](https://squaremath.org/cases/423.html) give $D(21)\le18$ |
+The last column applies the [last failure argument](#combining-last-failures) for every $d\ge1$.
+
+| Interval length | Upper bound on $c^\ast(k+r)-c^\ast(k)$ | Packing used | Consequence for $K$ |
+| --- | --- | --- | --- |
+| $r\ge1$ | $r+1$ | $D(1)=1$ | $K(d+r+1)\ge K(d)+r$ |
+| $r\ge12$ | $r$ | [Joost de Winter’s 157 squares](https://squaremath.org/cases/157.html) give $D(13)\le12$ | $K(d+12)\ge K(d)+12$ |
+| $r\ge17$ | $r-1$ | [Evan Daniel’s 308 squares](https://squaremath.org/cases/308.html) give $D(18)\le16$ | $K(d+16)\ge K(d)+17$ |
+| $r\ge20$ | $r-2$ | [Sergio Fernández Rubio’s 423 squares](https://squaremath.org/cases/423.html) give $D(21)\le18$ | $K(d+18)\ge K(d)+20$ |
+| $r\ge22$ | $r-3$ | [Sergio Fernández Rubio’s 510 squares](https://squaremath.org/cases/510.html) give $D(23)\le19$ | $K(d+19)\ge K(d)+22$ |
 
 For example, every 17 consecutive steps contain at least one step where $c^\ast$ stays the same or decreases. Otherwise its increase would be at least 17, while the 308-square packing limits it to 16.
 
@@ -201,6 +373,14 @@ c^\ast(k+r)-c^\ast(k)\le F(r+1),
 \qquad F(j)=\min_{1\le i\le j}\bigl(D(i)+j-i\bigr).
 ```
 
+**Why 22 steps?** The [510-tile packing](../verification/external/grid-deficiency/data/510.txt) fits strictly below side 23, so $D(23)\le23^2-510=19$. At $r=22$ the overlap construction allows $i=r+1=23$. The same choice of $i$ works for every longer interval, giving
+
+```math
+c^\ast(k+r)-c^\ast(k)\le F(r+1)\le19+(r+1)-23=r-3.
+```
+
+Thus the threshold increases by at most 19 over any 22 consecutive steps. The starting lengths in the table are sufficient and may admit improvements.
+
 The envelope $F$ tracks the true cost to within one deletion. For every $j\ge1$,
 
 ```math
@@ -210,7 +390,7 @@ F(j+1)=\min\lbrace D(j+1),F(j)+1\rbrace,
 
 The gap is sharp since $F(2)=2$ and $D(2)=3$.
 
-**Verification.** Lean + computation. The [envelope](../SquarePacking/Deficiency/Steps/Envelope.lean#L59) and [increment bounds](../SquarePacking/Deficiency/Steps/Envelope.lean#L76) use [two geometric tests](../verification/external/steps/README.md#geometric-inputs) checked over the reals. The three numerical improvements each require one [rational packing](../verification/external/steps/README.md#finite-inputs). Feasibility suffices in each case.
+**Verification.** Lean + computation. The [envelope](../SquarePacking/Deficiency/Steps/Envelope.lean#L59) and [increment bounds](../SquarePacking/Deficiency/Steps/Envelope.lean#L76) use [two geometric tests](../verification/external/steps/README.md#geometric-inputs) checked over the reals. Each of the four numerical improvements, including the [22-step bound](../SquarePacking/Deficiency/Steps/Envelope.lean#L113), requires one [rational packing](../verification/external/steps/README.md#finite-inputs). Feasibility suffices in each case.
 
 [Paper and diagrams](../papers/twelve-steps-and-a-reusable-corner.pdf) · [LaTeX](../papers/twelve-steps-and-a-reusable-corner.tex) · [Run the checks](verification.md#twelve-steps)
 
@@ -291,7 +471,8 @@ Reversing the main tilt lets two blocks meet directly. Varying the integer start
 ## Open questions
 
 - [Can 58 unit squares fit below side eight?](#fixed-deletion-thresholds)
-- Does $D(k)/k^{3/8}$ converge? If so, what is its limit?
+- Does $D(k)/k^{3/8}$ converge? [Equivalently](#growth-and-limits-of-the-starting-side), does $K(d)/d^{8/3}$ converge?
+- Does $K(d+1)/K(d)\to1$? The [sparsity bound](#gaps-between-starting-sides) allows isolated large jumps.
 - Is $c^\ast(k)$ nondecreasing, as [Friedman conjectured](https://erich-friedman.github.io/papers/squares/squares.html)?
 - Is $c^\ast(k+1)\le c^\ast(k)+1$ for every $k\ge2$? The step from one to two increases the threshold by two.
 
@@ -300,6 +481,11 @@ Reversing the main tilt lets two blocks meet directly. Varying the integer start
 | Result | Proof and inputs |
 | --- | --- |
 | [Values by grid size](#values-and-bounds-by-grid-size) and [fixed deletions](#fixed-deletion-thresholds) | [Packing checks and table arithmetic](verification.md#grid-deficiency-tables) · [Reported inputs](#reported-equalities) · [Bounds for all larger sides](#guarantees-for-larger-grids) |
+| [Last failure and inverse](#the-last-failure) | **Lean** · [Definition and proofs](../SquarePacking/Deficiency/Thresholds/Basic.lean) · [No three equal thresholds](../SquarePacking/Deficiency/Thresholds/Propagation.lean#L33) |
+| [Explicit starting sides](#explicit-bounds-on-the-starting-side) | **Lean** for the [quadratic](../SquarePacking/Deficiency/Thresholds/Explicit.lean#L27) and [three-orientation](../SquarePacking/Deficiency/Thresholds/Three.lean#L17) bounds · **Cited** lower estimate and **partial Lean** upper estimate · [Inputs and rounding](verification.md#fixed-deletion-thresholds) |
+| [Growth and limits of the starting side](#growth-and-limits-of-the-starting-side) | **Lean** · [Order](../SquarePacking/Deficiency/Thresholds/Growth.lean#L127) · [Endpoints](../SquarePacking/Deficiency/Thresholds/Endpoints.lean) · [Equivalence](../SquarePacking/Deficiency/Thresholds/Limits.lean#L51) |
+| [Threshold gaps](#gaps-between-starting-sides) | **Lean** · [Additive gaps](../SquarePacking/Deficiency/Thresholds/Gaps.lean#L70) · [Relative jumps](../SquarePacking/Deficiency/Thresholds/Jumps.lean#L53) · [Abstract example](../SquarePacking/Deficiency/Thresholds/Example.lean) · [Numerical consequences and assumptions](verification.md#fixed-deletion-thresholds) |
+| [Combining last failures](#combining-last-failures) | **Lean + computation** · [Superadditivity](../SquarePacking/Deficiency/Thresholds/Propagation.lean#L58) · [Finite consequences and inputs for sharpness](verification.md#fixed-deletion-thresholds) |
 | [Thresholds](../SquarePacking/Deficiency/Basic.lean#L152) and waste | **Lean** · [Left limit](../SquarePacking/Deficiency.lean#L32) |
 | Growth order | **Lean** · [Two-sided theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L138) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) · [Matching bounds for packings](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) |
 | Explicit bound | **Partial Lean** · [Perimeter test](../SquarePacking/Deficiency/Effective/Levels.lean#L148) · [Paper, computation and cited input](verification.md#effective-deficiency) |

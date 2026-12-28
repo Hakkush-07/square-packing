@@ -69,14 +69,16 @@ D(k+r)-D(k)\le F(r+1)
 
 | Setting | Verified result |
 | --- | --- |
-| Long steps | The increase is at most $r$ for $r\ge12$, at most $r-1$ for $r\ge17$ and at most $r-2$ for $r\ge20$. |
+| Long steps | The increase is at most $r$ for $r\ge12$, $r-1$ for $r\ge17$, $r-2$ for $r\ge20$ and $r-3$ for $r\ge22$. |
 | Envelope | $F(k+1)=\min\lbrace D(k+1),F(k)+1\rbrace$ and $0\le D(k)-F(k)\le1$, with the upper gap attained at $k=2$. |
 
 The first step from side one to side two increases $D$ by two. It remains open whether $D(k+1)\le D(k)+1$ for every $k\ge2$ and whether $D$ is nondecreasing.
 
-[Paper](../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean proof](../SquarePacking/Deficiency/Steps/Envelope.lean) · [Geometric inequalities and three packings](../verification/external/steps/README.md)
+[Paper](../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean proof](../SquarePacking/Deficiency/Steps/Envelope.lean) · [Geometric inequalities and four packings](../verification/external/steps/README.md)
 
 ## Covering measures
+
+The [fractional packing theorem and finite-list bounds](covering-measures.md) use closed tiles strictly inside the board. The questions below also test tiles that touch the walls. The [absolute bound on savings](covering-measures.md#bounded-savings) still applies because restricting any cover to the open board preserves all interior tests. It gives no numerical bound for a particular side.
 
 Let $\mu$ be a finite nonnegative measure giving mass at least one to each **closed** unit square contained in $[0,k]^2$. Its saving is $A=k^2-\mu([0,k]^2)$. A packing at a strictly smaller side can be dilated slightly, then each enlarged tile replaced by its concentric unit square. The resulting closed tiles are disjoint, so $D(k)\ge\lceil A\rceil$ even when $\mu$ has atoms.
 
@@ -86,7 +88,7 @@ For integers $k\ge2$, let $V$ and $H$ be the unions of the interior vertical and
 | --- | --- |
 | Mass on the grid lines | $A\le(\mu(V)+\mu(H))/(k-1)+\mu(V\cap H)/(k-1)^2$. Thus $\mu(V\cup H)\ge (k-1)^2 A/(2k-1)$. |
 | An interior cross $S$ formed by the two open strips $i<x<i+1$ or $j<y<j+1$, with $1\le i,j\le k-2$ integral | $\mathrm{area}(S)-\mu(S)\ge A$. |
-| Changes to area measure confined to a boundary band of width $R$, with uniformly bounded mass on every unit grid edge including its endpoints | The saving is at most $O(R+1)$. |
+| Changes to area measure confined to a boundary band of width $R$, with uniformly bounded mass on every unit grid edge including its endpoints | The proposed $O(R+1)$ bound follows from the [uniform ceiling](covering-measures.md#bounded-savings), which is independent of $R$ and the edge masses. |
 | Certificates on every $(k+r)\times(k+s)$ rectangle of mass $m_0+rv+sh+rs p$, for independent nonnegative integers $r,s$ | If savings stay nonnegative along arbitrarily large extensions with $r=s$, then $p=1$, $v=h=k$ and the saving is constant. |
 
 To obtain the grid-line inequality, omit one unit interval from each coordinate axis and separate the remaining intervals by small gaps. The products give $(k-1)^2$ disjoint closed squares. As the gaps shrink, the limiting closed product still has mass at least $(k-1)^2$. Averaging over the two omitted intervals counts interior grid points more often, yielding the correction terms above.

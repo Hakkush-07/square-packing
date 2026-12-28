@@ -128,25 +128,26 @@ theorem exists_prediction_density :
   rw [← lift] at bound
   exact bound.trans (mul_le_mul_right (lintegral_mono_set Ioc_subset_Iic_self) _)
 
-/-- The transported phase predicts the horizontal or vertical tile phase in every
-board section at nonnegative time. Only off-slit waste pays the inverse cutoff. -/
-theorem exists_gridPhase_section_prediction :
+/-- Capping the chordal error at u charges exceptional paths at most u
+each. The good paths still cost only a constant times the waste. -/
+theorem exists_capped_section_prediction :
     ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {n : ℕ} {a ε : ℝ}, 0 ≤ a → 0 < ε → ε ≤ η →
       ∀ (P : Packing (Fin n) a a) (d : TransportDirection),
       let tile := P.pinwheelCompletion
       let τ := Real.sqrt ε
       ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile (2 * τ)) s),
         s < -10 ∧ (∀ t ≤ s, ∀ l, averagedInclination tile (d.physical (l, t)) = 0) ∧
-        ∀ y ≥ 0, (∫⁻ x in Icc 0 a, ‖d.phase tile (x, y) -
+        ∀ y ≥ 0, ∀ u ≥ (0 : ℝ), (∫⁻ x in Icc 0 a, min (ENNReal.ofReal u)
+          ‖d.phase tile (x, y) -
           gridPhase (F.predictedLift (gridPhaseRate d tile τ) (x, y))‖ₑ) ≤
-          ENNReal.ofReal (C * (P.waste + AboveInt.nonSlitWaste P ε / τ)) := by
+          ENNReal.ofReal (C * (P.waste + u * (P.waste + AboveInt.nonSlitWaste P ε / τ))) := by
   obtain ⟨A, η, hA, hη, flows⟩ := exists_gridPhase_surviving_labels
   obtain ⟨B, hB, estimate⟩ := exists_prediction_density
   obtain ⟨J, hJ, distortion⟩ := exists_gridVelocity_variation
   obtain ⟨H, hH, disp⟩ := exists_flow_displacement_bound.{0}
   let d₀ := (diskArea 10).toReal
-  let L := 2 * (2 * H + J) + 8 * Real.pi * (B * d₀ + 2)
-  let C := 2 * A + L
+  let L := (2 * H + J) + 8 * Real.pi * (B * d₀ + 2)
+  let C := A + L
   have hd₀ : 0 ≤ d₀ := ENNReal.toReal_nonneg
   have hL : 0 ≤ L := by dsimp [L]; positivity
   refine ⟨C, min η (1 / 256), by dsimp [C]; positivity, lt_min hη (by norm_num), ?_⟩
@@ -154,7 +155,7 @@ theorem exists_gridPhase_section_prediction :
   obtain ⟨s, F, G, hs, mG, subG, incoming, loss, good⟩ :=
     flows ha he (hes.trans (min_le_left ..)) P d
   refine ⟨s, F, hs, incoming, ?_⟩
-  intro y hy
+  intro y hy u hu
   let q := gridPhaseRate d tile τ
   let b := d.velocity tile (2 * τ)
   let D (p : Point) := ENNReal.ofReal B * d.wasteDensity tile p +
@@ -248,27 +249,57 @@ theorem exists_gridPhase_section_prediction :
       ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 4),
       ← ENNReal.ofReal_mul (by positivity)]
     congr 1; ring
-  have badMass : (∫⁻ x in F.position y '' bad, e x) ≤
-      2 * ENNReal.ofReal (A * T + (2 * H + J) * E) := by
-    have ub (x) : e x ≤ 2 := by
-      rw [show e x = ENNReal.ofReal ‖d.phase tile (x, y) - gridPhase _‖ from (ofReal_norm _).symm,
-        ← ENNReal.ofReal_ofNat (n := 2)]
-      apply ENNReal.ofReal_le_ofReal
-      apply (norm_sub_le ..).trans
-      simp only [TransportDirection.phase, norm_gridPhase]; norm_num
-    apply (lintegral_mono ub).trans
-    simpa only [setLIntegral_const] using mul_le_mul_right badArea 2
-  change (∫⁻ x in Icc 0 a, e x) ≤ _
+  have badMass : (∫⁻ x in F.position y '' bad, min (ENNReal.ofReal u) (e x)) ≤
+      ENNReal.ofReal u * ENNReal.ofReal (A * T + (2 * H + J) * E) := by
+    apply (lintegral_mono (fun _ => min_le_left ..)).trans
+    simpa only [setLIntegral_const] using mul_le_mul_right badArea (ENNReal.ofReal u)
+  change (∫⁻ x in Icc 0 a, min (ENNReal.ofReal u) (e x)) ≤ _
   apply (lintegral_mono_set covers).trans ((lintegral_union_le ..).trans
-    ((add_le_add badMass goodMass).trans ?_))
-  rw [← ENNReal.ofReal_ofNat (n := 2), ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2),
-    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    ((add_le_add badMass ((lintegral_mono (fun _ => min_le_right ..)).trans goodMass)).trans ?_))
+  rw [← ENNReal.ofReal_mul hu,← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal
-  change _ ≤ C * T
-  calc
-    _ = 2 * A * T + L * E := by dsimp only [L]; ring
-    _ ≤ 2 * A * T + L * T := by
-      exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hY) hL)
-    _ = _ := by dsimp only [C]; ring
+  have le : E ≤ T := le_add_of_nonneg_right hY
+  have c₁ : A * T + (2 * H + J) * E ≤ C * T := by
+    have extra : 0 ≤ (8 * Real.pi * (B * d₀ + 2)) * T := by positivity
+    unfold C L
+    linarith only [extra,mul_le_mul_of_nonneg_left le (show 0 ≤ 2 * H + J by positivity)]
+  have c₂ : 8 * Real.pi * ((B * d₀ + 2) * E) ≤ C * E := by
+    unfold C L
+    linarith only [show 0 ≤ (A + (2 * H + J)) * E by positivity]
+  change _ ≤ C * (E + u * T)
+  linarith only [mul_le_mul_of_nonneg_left c₁ hu,c₂]
+
+/-- The transported phase predicts the horizontal or vertical tile phase in every
+board section at nonnegative time. Only off-slit waste pays the inverse cutoff. -/
+theorem exists_gridPhase_section_prediction :
+    ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {n : ℕ} {a ε : ℝ}, 0 ≤ a → 0 < ε → ε ≤ η →
+      ∀ (P : Packing (Fin n) a a) (d : TransportDirection),
+      let tile := P.pinwheelCompletion
+      let τ := Real.sqrt ε
+      ∃ (s : ℝ) (F : TransverseFlow (d.velocity tile (2 * τ)) s),
+        s < -10 ∧ (∀ t ≤ s, ∀ l, averagedInclination tile (d.physical (l, t)) = 0) ∧
+        ∀ y ≥ 0, (∫⁻ x in Icc 0 a, ‖d.phase tile (x, y) -
+          gridPhase (F.predictedLift (gridPhaseRate d tile τ) (x, y))‖ₑ) ≤
+          ENNReal.ofReal (C * (P.waste + AboveInt.nonSlitWaste P ε / τ)) := by
+  obtain ⟨C,η,hC,hη,cap⟩ := exists_capped_section_prediction
+  refine ⟨3 * C,η,by positivity,hη,?_⟩
+  intro n a ε ha he small P d tile τ
+  obtain ⟨s,F,hs,incoming,le⟩ := cap ha he small P d
+  refine ⟨s,F,hs,incoming,?_⟩
+  intro y hy
+  apply le_trans _ ((le y hy 2 (by norm_num)).trans ?_)
+  · apply lintegral_mono
+    intro x
+    refine le_min ?_ le_rfl
+    dsimp only
+    rw [← ofReal_norm]
+    apply ENNReal.ofReal_le_ofReal
+    apply (norm_sub_le ..).trans
+    simp only [TransportDirection.phase, norm_gridPhase]; norm_num
+  apply ENNReal.ofReal_le_ofReal
+  have nn : 0 ≤ AboveInt.nonSlitWaste P ε / Real.sqrt ε :=
+    div_nonneg ENNReal.toReal_nonneg (Real.sqrt_nonneg _)
+  dsimp only [τ]
+  linarith only [mul_nonneg hC.le nn]
 
 end SquarePacking.WastedSpace

@@ -3,13 +3,18 @@ module
 -- Square packing
 public import SquarePacking.WastedSpace
 public import SquarePacking.WastedSpace.BelowInteger
+public import SquarePacking.WastedSpace.BelowInteger.Deletions
+public import SquarePacking.WastedSpace.Transition
+public import SquarePacking.WastedSpace.Row
 public import SquarePacking.Deficiency
 public import SquarePacking.Deficiency.Asymptotics
 public import SquarePacking.Deficiency.Coefficients
 public import SquarePacking.Deficiency.Effective.Bound
 public import SquarePacking.Deficiency.Steps.Envelope
+public import SquarePacking.Deficiency.Thresholds
 public import SquarePacking.AddingSquares
 public import SquarePacking.Orientations
+public import SquarePacking.Covering
 public import SquarePacking.Finite
 public import SquarePacking.StripMeasure
 

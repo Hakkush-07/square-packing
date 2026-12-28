@@ -20,9 +20,9 @@ namespace SquarePacking.Deficiency.Effective
 
 /-- Progress is bounded on every segment whose endpoint lies below the
 current budget ceiling. The rate may change at each ceiling. -/
-theorem right_sum {r u w : ℝ} {spent time : ℝ → ℝ} (ru : r ≤ u)
-    (hw : 0 ≤ w) (start : spent r = 0) (cts : ContinuousOn spent (Icc r u))
-    (mono : MonotoneOn spent (Icc r u)) {n : ℕ} (rate : ℕ → ℝ)
+theorem right_sum_of_nonneg {r u w : ℝ} {spent time : ℝ → ℝ} (ru : r ≤ u)
+    (hw : 0 ≤ w) (start : 0 ≤ spent r) (cts : ContinuousOn spent (Icc r u))
+    (_mono : MonotoneOn spent (Icc r u)) {n : ℕ} (rate : ℕ → ℝ)
     (pos : ∀ i < n, 0 < rate i)
     (localBound : ∀ i < n, ∀ a b, r ≤ a → a ≤ b → b ≤ u → spent b ≤ (i + 1 : ℝ) * w →
       rate i * (time b - time a) ≤ spent b - spent a)
@@ -42,23 +42,33 @@ theorem right_sum {r u w : ℝ} {spent time : ℝ → ℝ} (ru : r ≤ u)
           time b - time a ≤ w / rate j := by
         rw [le_div_iff₀ hp, mul_comm]
         exact (localBound j jlt a b ra ab bu cost).trans (by linarith)
+      by_cases early : (j : ℝ) * w ≤ spent r
+      · exact (tail r le_rfl rb early).trans (le_add_of_nonneg_left
+          (Finset.sum_nonneg fun i hi => div_nonneg hw
+            (pos i ((Finset.mem_range.mp hi).trans jlt)).le))
+      have h0 := le_of_not_ge early
+      have jpos : 0 < j := by
+        by_contra! z
+        have : j = 0 := by omega
+        simp [this, start] at early
       by_cases h : (j : ℝ) * w ≤ spent b
-      · have h0 : spent r ≤ (j : ℝ) * w := start.trans_le (by positivity)
-        obtain ⟨a, ⟨ra, ab⟩, ha⟩ :=
+      · obtain ⟨a, ⟨ra, ab⟩, ha⟩ :=
           intermediate_value_Icc rb (cts.mono (Icc_subset_Icc le_rfl bu)) ⟨h0, h⟩
-        by_cases hj' : j = 0
-        · subst j
-          simpa using tail r le_rfl rb (by simp [start])
-        have first := ih (by omega) (by omega) a ra (ab.trans bu) ha.le
+        have first := ih jpos jlt.le a ra (ab.trans bu) ha.le
         linarith [tail a ra ab ha.ge]
-      · have h0 := mono (show r ∈ Icc r u from ⟨le_rfl, ru⟩) ⟨rb, bu⟩ rb
-        have jpos : 0 < j := by
-          by_contra! z
-          have : j = 0 := by omega
-          simp [this] at h
-          linarith
-        exact (ih jpos (by omega) b rb bu (le_of_not_ge h)).trans
+      · exact (ih jpos jlt.le b rb bu (le_of_not_ge h)).trans
           (le_add_of_nonneg_right (div_nonneg hw hp.le))
   exact aux n hn le_rfl u ru le_rfl finish
+
+/-- Original zero-start version for grid deficiency. -/
+theorem right_sum {r u w : ℝ} {spent time : ℝ → ℝ} (ru : r ≤ u)
+    (hw : 0 ≤ w) (start : spent r = 0) (cts : ContinuousOn spent (Icc r u))
+    (mono : MonotoneOn spent (Icc r u)) {n : ℕ} (rate : ℕ → ℝ)
+    (pos : ∀ i < n, 0 < rate i)
+    (localBound : ∀ i < n, ∀ a b, r ≤ a → a ≤ b → b ≤ u → spent b ≤ (i + 1 : ℝ) * w →
+      rate i * (time b - time a) ≤ spent b - spent a)
+    (finish : spent u ≤ (n : ℝ) * w) (hn : 0 < n) :
+    time u - time r ≤ ∑ i ∈ Finset.range n, w / rate i :=
+  right_sum_of_nonneg ru hw start.ge cts mono rate pos localBound finish hn
 
 end SquarePacking.Deficiency.Effective

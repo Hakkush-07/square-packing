@@ -63,7 +63,7 @@ positive lower threshold on the shortfall r. -/
 theorem two_orientation_below_bounds :
     ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {r : ℝ}, 0 < r → r ≤ 1 / 2 →
       let w := max (Real.sqrt k) (((k : ℝ) ^ 2 * r) ^ (1 / 3 : ℝ))
-      c * w ≤ orientationWaste 2 (k - r) ∧ orientationWaste 2 (k - r) ≤ 60 * w := by
+      c * w ≤ orientationWaste 2 (k - r) ∧ orientationWaste 2 (k - r) ≤ 9 * w := by
   obtain ⟨C,hC,estimate⟩ := TwoOrientationBelow.joint_estimate
   obtain ⟨D,hD,powers⟩ := below_powers hC
   obtain ⟨a,ha,lower⟩ := minimumWaste_below_integer_three_eighths
@@ -72,9 +72,10 @@ theorem two_orientation_below_bounds :
       ((tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 3 / 8)).comp tendsto_natCast_atTop_atTop)
   refine ⟨1/D,by positivity,?_⟩
   filter_upwards [lower,grow.eventually_ge_atTop 1,
-    tendsto_natCast_atTop_atTop.eventually_ge_atTop (16000000^3 : ℝ)] with k low large hk
+    tendsto_natCast_atTop_atTop.eventually_ge_atTop (2 : ℝ)] with k low large hk
   intro r hr half w
-  refine ⟨?_,two_orientation_below_upper hk hr half⟩
+  have hk1 : 1 ≤ k := by exact_mod_cast (show 1 ≤ (k : ℝ) by linarith)
+  refine ⟨?_, two_orientation_below_upper hk1 hr half⟩
   have hl : 1 ≤ (k : ℝ) - r := by linarith
   obtain ⟨P,h⟩ := orientationPackingNumber_attained 2 (k - r)
   have big := large.trans ((low r hr half).trans (minimumWaste_le P (zero_le_one.trans hl)))
@@ -102,10 +103,10 @@ theorem two_orientation_compression_bounds :
       (∀ {L : ℝ} {n : ℕ} (P : Packing (Fin n) L L), 0 ≤ L → L < k → P.UsesAtMost 2 →
         c * Real.sqrt k ≤ (k : ℝ) ^ 2 - n) ∧
       ∃ (L β : ℝ) (n : ℕ) (P : Packing (Fin n) L L), 0 ≤ L ∧ L < k ∧
-        (k : ℝ) ^ 2 - n ≤ 62 * Real.sqrt k ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) := by
+        (k : ℝ) ^ 2 - n ≤ 4 * Real.sqrt (2 * k) + 2 ∧ ∀ i, (P.tile i).angle ∈ ({0, β} : Set ℝ) := by
   obtain ⟨c,hc,bounds⟩ := two_orientation_below_bounds
   refine ⟨c,hc,?_⟩
-  filter_upwards [bounds,tendsto_natCast_atTop_atTop.eventually_ge_atTop (16000000^3 : ℝ)]
+  filter_upwards [bounds,eventually_ge_atTop 1]
     with k bound hk
   refine ⟨?_,two_orientation_compression_witness hk⟩
   intro L n P hl lt h
@@ -141,7 +142,7 @@ theorem two_orientation_deletions_bounds :
       (∀ {L : ℝ} (P : Packing (Fin (k ^ 2 - m)) L L), 0 ≤ L → P.UsesAtMost 2 →
         c * w ≤ P.waste) ∧
       ∃ (L : ℝ) (P : Packing (Fin (k ^ 2 - m)) L L),
-        0 ≤ L ∧ L ≤ k ∧ P.UsesAtMost 2 ∧ P.waste ≤ 61 * w := by
+        0 ≤ L ∧ L ≤ k ∧ P.UsesAtMost 2 ∧ P.waste ≤ 9 * w := by
   obtain ⟨c,hc,bounds⟩ := two_orientation_below_bounds
   have grow : Tendsto (fun k : ℕ => c * Real.sqrt k) atTop atTop :=
     (tendsto_const_mul_atTop_of_pos hc).mpr
@@ -150,7 +151,7 @@ theorem two_orientation_deletions_bounds :
   have hd : 0 < d := by unfold d; positivity
   refine ⟨d,hd,?_⟩
   filter_upwards [bounds,grow.eventually_ge_atTop 1,
-    tendsto_natCast_atTop_atTop.eventually_ge_atTop (16000000^3 : ℝ)] with k below large hk
+    eventually_ge_atTop 1] with k below large hk
   intro m hm w
   have f : 0 ≤ max (Real.sqrt k) (((k : ℝ)*m)^(1/3 : ℝ)) := by positivity
   have m0 := Nat.cast_nonneg (α := ℝ) m
@@ -190,7 +191,7 @@ theorem two_orientation_deletions_bounds :
     rw [Packing.waste,Fintype.card_fin,← pow_two]
     apply loss.trans
     unfold w
-    rw [mul_min_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 61)]
+    rw [mul_min_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 9)]
     exact min_le_min (by linarith) le_rfl
 
 end SquarePacking.WastedSpace

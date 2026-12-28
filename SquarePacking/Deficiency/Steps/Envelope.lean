@@ -4,9 +4,9 @@ public import SquarePacking.Deficiency.Steps.Intervals
 
 /-! # Twelve steps and the one-deletion envelope
 
-The two geometric inputs are uniform inequalities over the reals. The
-three numerical bounds use separate rational packings, with no assumption
-of optimality. See verification/external/steps.
+The two geometric inputs are uniform inequalities over the reals. Each
+interval bound uses one rational packing. The linear bound also uses the
+side-22 packing from the grid table. See verification/external/steps.
 -/
 
 @[expose] public section
@@ -107,6 +107,27 @@ theorem seventeen (fit : 308 ≤ strictPackingNumber 18) {k r : ℕ} (hk : 1 ≤
 theorem twenty (fit : 423 ≤ strictPackingNumber 21) {k r : ℕ} (hk : 1 ≤ k) (hr : 20 ≤ r) :
     cStar (k + r) + 2 ≤ cStar k + r :=
   witness ct bt hk (by omega) (by decide) (by omega) fit (by decide)
+
+/-- The side-23 packing gives an increase of at most 19 over 22 steps.
+The overlap case allows the starting length 22. -/
+theorem twenty_two (fit : 510 ≤ strictPackingNumber 23) {k r : ℕ} (hk : 1 ≤ k) (hr : 22 ≤ r) :
+    cStar (k + r) + 3 ≤ cStar k + r :=
+  witness ct bt hk (by omega) (by decide) (by omega) fit (by decide)
+
+/-- Starting at side one gives the linear bound from 23 onwards.
+The two smaller boards are covered by their own strict packings. -/
+theorem linear_from_twenty_one (fit21 : 423 ≤ strictPackingNumber 21)
+    (fit22 : 465 ≤ strictPackingNumber 22) (fit23 : 510 ≤ strictPackingNumber 23)
+    {k : ℕ} (hk : 21 ≤ k) : cStar k + 4 ≤ k := by
+  by_cases large : 23 ≤ k
+  · have bound := twenty_two ct bt fit23 (k := 1) (r := k - 1) le_rfl (by omega)
+    rw [Nat.add_sub_of_le (by omega : 1 ≤ k)] at bound
+    have zero := packingDeficiency_eq_cStar_add_one (k := 1) (by decide)
+    rw [one] at zero
+    omega
+  have d := packingDeficiency_eq_cStar_add_one (k := k) (by omega)
+  rcases (show k = 21 ∨ k = 22 by omega) with rfl | rfl <;>
+    norm_num [packingDeficiency] at d <;> omega
 
 theorem nonincrease (fit : 308 ≤ strictPackingNumber 18) {k : ℕ} (hk : 1 ≤ k) :
     ∃ i, k ≤ i ∧ i < k + 17 ∧ cStar (i + 1) ≤ cStar i := by

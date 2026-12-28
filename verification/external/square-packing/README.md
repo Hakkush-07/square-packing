@@ -35,7 +35,7 @@ A failed assertion, unfinished subdivision, nonzero exit or sanitizer error stop
 [inputs.txt](inputs.txt) lists `n scaled flag` in order of $n$. The tested or cited side is $L=\mathrm{scaled}/10^8$.
 
 - **1** identifies one of the 15 local measures. [finite.py](finite.py) checks its total mass is below $n$ and the traversal verifies coverage at side $L$, supplying a `BoardCertificate n L`.
-- **0** identifies one of the 32 [cited bounds](data/survey.csv) $s(n)\ge L$. The arithmetic uses these bounds as hypotheses. Their original proofs are outside this replay. They are used only in the deduction about beating the grid on $6\le x<10$.
+- **0** identifies one of the 32 [cited bounds](data/survey.csv) $s(n)\ge L$. The arithmetic uses these bounds as hypotheses. Their original proofs are outside this replay. They enter the [grid comparison](../../../docs/wasted-space.md#when-can-a-packing-beat-the-grid) on $6\le x<10$. The [side calculator](../interpolation/README.md#calculate-a-lower-bound) also compares them with later bounds.
 
 For each $6\le k\le9$, the grid argument on $[k,k+1)$ uses the rows from $k^2+1$ through $(k+1)^2-5$. The last row has $L=k+1$. All earlier rows satisfy $L^2-n>5$, with the smallest value $5.000029026404$ at $n=65$. The six half-integer boards and both periodic constructions are independent of all cited inequalities.
 

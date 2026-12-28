@@ -125,20 +125,22 @@ theorem locallyFinite_tileTimes {ι : Type*} (tile : ι → UnitSquare)
   rw [mem_preimage, d.closedTile_sectionTile] at hs
   exact ⟨s, ⟨ht.1.le, ht.2.le⟩, hs⟩
 
-/-- The section phase is continuous along the entire surviving trajectory, including
-entry and exit times and contacts shared by consecutive tiles. -/
-theorem continuous_phase {ι : Type*} {tile : ι → UnitSquare}
+/-- Continuity up to the ends of any part of a trajectory free of lateral contacts. -/
+theorem continuousOn_phase {ι : Type*} {tile : ι → UnitSquare}
     (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    {d : TransportDirection} {τ l : ℝ} (hl : l ∈ F.survivingLabels d tile τ) :
-    Continuous (d.phase tile ∘ F.sectionPath l) := by
-  let path := F.sectionPath l
+    {d : TransportDirection} {l : ℝ} {I : Set ℝ}
+    (avoid : ∀ s ∈ I, ∀ i, F.sectionPath l s ∉ (d.sectionTile (tile i)).lateralEdges) :
+    ContinuousOn (d.phase tile ∘ F.sectionPath l) I := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  let path := F.sectionPath l ∘ (Subtype.val : ↑I → ℝ)
   let T (i : ι) := path ⁻¹' (d.sectionTile (tile i)).closedTile
   let G := (⋃ i, path ⁻¹' (d.sectionTile (tile i)).openTile)ᶜ
-  have hp := F.continuous_sectionPath l
+  have hp : Continuous path := (F.continuous_sectionPath l).comp continuous_subtype_val
   have hT (i : ι) : IsClosed (T i) := (d.sectionTile (tile i)).isClosed_closedTile.preimage hp
   have hG : IsClosed G := (isOpen_iUnion fun i =>
     (d.sectionTile (tile i)).isOpen_openTile.preimage hp).isClosed_compl
-  have hf := F.locallyFinite_tileTimes tile hd d l
+  have hf := (F.locallyFinite_tileTimes tile hd d l).preimage_continuous
+    (continuous_subtype_val (p := fun t => t ∈ I))
   apply (hf.option_elim' (s := G)).continuous
   · apply eq_univ_of_forall
     intro s
@@ -152,17 +154,26 @@ theorem continuous_phase {ι : Type*} {tile : ι → UnitSquare}
     · exact hG
     · exact hT i
   · rintro (_ | i)
-    · exact continuous_gridPhase.continuousOn.congr fun s hs =>
+    · exact (continuous_gridPhase.comp continuous_subtype_val).continuousOn.congr fun s hs =>
         d.phase_outside tile fun i hi => hs (mem_iUnion.mpr ⟨i, hi⟩)
     · let q := d.sectionTile (tile i)
-      have he (s : ℝ) (hs : s ∈ T i) := d.phase_on_closedTile tile hd hs
-        (F.avoids_lateralEdges hl s i)
+      have he (s : ↑I) (hs : s ∈ T i) := d.phase_on_closedTile tile hd hs
+        (avoid s s.property i)
       by_cases hi : (tile i).inclination ≤ slopeCutoffAngle
       · have hc : Continuous (fun s => q.verticalPhase (path s)) := continuous_gridPhase.comp
           ((continuous_snd.comp hp).sub (((q.continuous_coord.comp hp).snd).add continuous_const))
-        exact hc.continuousOn.congr fun s hs => by simpa [hi] using he s hs
-      · exact continuous_gridPhase.continuousOn.congr fun s hs => by
-          simpa [hi, path, sectionPath] using he s hs
+        exact hc.continuousOn.congr fun s hs => by simpa [hi, path, Set.domRestrict] using he s hs
+      · exact (continuous_gridPhase.comp continuous_subtype_val).continuousOn.congr fun s hs => by
+          simpa [hi, path, sectionPath, Set.domRestrict] using he s hs
+
+/-- The section phase is continuous along the entire surviving trajectory, including
+entry and exit times and contacts shared by consecutive tiles. -/
+theorem continuous_phase {ι : Type*} {tile : ι → UnitSquare}
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    {d : TransportDirection} {τ l : ℝ} (hl : l ∈ F.survivingLabels d tile τ) :
+    Continuous (d.phase tile ∘ F.sectionPath l) := by
+  exact continuousOn_univ.mp (F.continuousOn_phase hd (fun s _ i =>
+    F.avoids_lateralEdges hl s i))
 
 end TransverseFlow
 end SquarePacking

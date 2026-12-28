@@ -51,6 +51,8 @@ For $d=9$ only, row 2 gives an additional cap on $A$ in row 0. The [interval-uni
 
 For a multiplier the script computes $\lfloor Fd^{8/3}\rfloor$ by integer cube root and checks both neighboring cubes. The 44,603 terminal cells include those excluded by the nine-deletion cap. The program checks that every integer in the range occurs exactly once.
 
+The [combined side calculator](../interpolation/README.md#calculate-a-lower-bound) reads the same inclusive cutoffs from `finite_cutoffs()` in [`verify.py`](verify.py). Given the geometric reduction and the rate test at a starting side, [`upper_of_rates`](../../../SquarePacking/Deficiency/Thresholds/Explicit.lean#L97) extends the result to every larger side.
+
 **Rounding.** Square roots use integer square roots with denominator $10^9$. The rate test uses fixed point with denominator $10^{12}$. The script decreases the chord lower bound and increases every cost, the upper bound on $G=A-Z$ and the remaining budget. In the negative square in $Q$ it uses a lower bound for the positive part. It selects the largest certified rate among 23 trials at each right endpoint, subtracts one unit of fixed-point precision for strictness and rounds the reciprocal up. Only positive rates with a strict final comparison pass.
 
 The [Lean summation proof](../../../SquarePacking/Deficiency/Effective/Budget.lean) partitions by spent perimeter. [The contradiction](../../../SquarePacking/Deficiency/Effective/Levels.lean#L148) uses the inequality before division by $G$, so $G=0$ is included. Increasing the grid size only increases the chord term. The proof does not use monotonicity of $c^\ast$.
