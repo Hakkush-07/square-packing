@@ -23,8 +23,7 @@ How many tiles can we remove from a square grid while still forcing
 its original side length? We give an explicit bound of order $k^{3/8}$
 valid at every integer $k\ge2$. The proof uses two different cutoffs
 on tile angles, a finite calculation with rational bounds, and a
-Fourier estimate for large deletion counts. For nine deletions a
-comparison of two projection radii gives the sufficient side $4030$.
+Fourier estimate for large deletion counts.
 \end{abstract}
 
 Let $s(n)$ denote the least side of a square containing $n$ closed
@@ -42,10 +41,22 @@ Equivalently, the first inequality says $s(k^2-d)=k$ whenever
 $0\le d<k^2$ is an integer and $23^3d^8\le (2k)^3$.
 \end{theorem}
 
-The bound makes the lower exponent in
+This makes the exponent in
 \href{\srcb}{\emph{The cost of shrinking a perfectly tiled square}}
-effective. In particular it specifies the integer part and the starting
-grid. The constants are sufficient. We do not assume $\cstar$ is monotone.
+effective. The \href{\repo/blob/main/papers/the-limiting-grid-deficiency-in-square-packing.pdf}{sharp asymptotic formula}
+determines the leading coefficient but gives no starting grid.
+Theorem~\ref{main} applies from side two without assuming monotonicity.
+
+\lead{Nine deletions.}
+The floor first reaches nine at $4031$. Comparing two projection radii
+in Section~9b lowers the sufficient side to $4030$ for this method.
+The \href{https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64}{specialized proof of asa.jp}
+gives $s(k^2-9)=k$ for every $k\ge32$.
+
+\lead{Large grids.}
+For $k\ge3\cdot10^{24}+1$ the argument in
+\href{\repo/blob/main/papers/a-growing-area-correction-for-square-packing.pdf}{\emph{A growing area correction for square packing}}
+gives the stronger bound $\cstar(k)\ge\lfloor((k-1)/2)^{3/8}\rfloor$.
 
 \lead{Outline.}
 A strict compression loses a central chord on almost every horizontal

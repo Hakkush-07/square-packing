@@ -18,7 +18,7 @@ For another example, build the module on its first `import` line. The `open` lin
 | Subject | Example import after `SquarePacking.` | Mathematics |
 | --- | --- | --- |
 | [Wasted space](#wasted-space) | [`WastedSpace`](../SquarePacking/WastedSpace.lean) | [Sharp coefficient at fixed fractional part](wasted-space.md#the-cost-of-half-a-unit-in-square-packing) |
-| [Grid deficiency](#grid-deficiency) | [`Deficiency.Asymptotics`](../SquarePacking/Deficiency/Asymptotics.lean) | [Growth order](grid-deficiency.md#the-cost-of-shrinking-a-perfectly-tiled-square) and [limit points](grid-deficiency.md#limit-points) |
+| [Grid deficiency](#grid-deficiency) | [`Deficiency.SharpLimit`](../SquarePacking/Deficiency/SharpLimit.lean) | Unconditional lower bound. [The exact limits use Hosono’s upper bound](grid-deficiency.md#the-limiting-grid-deficiency) |
 | [Adding squares to a grid](#adding-squares-to-a-grid) | [`AddingSquares`](../SquarePacking/AddingSquares.lean) | [Side increase for extra tiles](adding-squares.md) |
 | [Orientations and tilt](#orientations-and-tilt) | [`Orientations`](../SquarePacking/Orientations.lean) | [Optimal angles and tilt counts](orientations.md) |
 | [Covering measures](#covering-measures) | [`Covering`](../SquarePacking/Covering.lean) | [Fractional duality, finite orientation lists and bounded savings](covering-measures.md) |
@@ -82,7 +82,41 @@ The grid theorems take `GridCertificates` for twelve local boards and `CitedBoun
 
 ## Grid deficiency
 
-`packingDeficiency k` is the minimum number $D(k)$ of deletions that allow a smaller square. For $k\ge1$, `cStar k` is the last count that still forces side $k$, so $c^\ast(k)=D(k)-1$. The two theorems give the [sharp order of the threshold](../SquarePacking/Deficiency/Asymptotics.lean#L33) and the [limit points of $D(k)/k^{3/8}$](../SquarePacking/Deficiency/Asymptotics.lean#L58).
+`packingDeficiency k` is the minimum number $D(k)$ of deletions that allow a smaller square. For $k\ge1$, `cStar k` is the last count that still forces side $k$, so $c^\ast(k)=D(k)-1$. The [sharp lower bound](../SquarePacking/Deficiency/WallSequence.lean#L66) is unconditional. The constant [`Wall.critical`](../SquarePacking/Deficiency/Wall.lean#L24) is $64/18^{3/8}$. The [exact limits](grid-deficiency.md#the-limiting-grid-deficiency) take one upper estimate as a hypothesis.
+
+```lean
+import SquarePacking.Deficiency.SharpLimit
+open SquarePacking SquarePacking.Deficiency Filter
+open scoped Topology
+
+#check WallSequence.critical_le_liminf
+#check SharpLimit.grid_liminf
+#check SharpLimit.threshold_limsup
+#check SharpLimit.critical_between
+
+example : ∀ᶠ k : ℕ in atTop, minimumSide (k ^ 2 - ⌊21 * (k : ℝ) ^ (3 / 8 : ℝ)⌋₊) = k :=
+  SharpLimit.below (by norm_num) SharpLimit.critical_between.1
+
+example (upper : limsup Thresholds.gridRatio atTop ≤ Wall.critical) :
+    Tendsto Thresholds.normalized atTop (𝓝 (9 / 32768)) :=
+  SharpLimit.threshold_limit upper
+```
+
+The first example rules out strict compression with $\lfloor21k^{3/8}\rfloor$ deletions for all sufficiently large $k$. The second gives the limiting coefficient of $K(d)$ under the [upper estimate from Hosono’s Theorem 2](verification.md#the-limiting-grid-deficiency). [`grid_limsup_of_hosono`](../SquarePacking/Deficiency/SharpLimit/Bounds.lean#L52) derives `upper` from the stated error bound. The same hypothesis gives [both grid limits](../SquarePacking/Deficiency/SharpLimit.lean#L27), the [ratio and mean gap](../SquarePacking/Deficiency/SharpLimit.lean#L53) and [strict compression with coefficient 22](../SquarePacking/Deficiency/SharpLimit.lean#L77).
+
+<details>
+<summary>Following the lower bound from a packing to the wall inequality</summary>
+
+| [Paper](../papers/the-limiting-grid-deficiency-in-square-packing.pdf) | Lean proof |
+| --- | --- |
+| §5. Choose a dividing column before testing the two intervals | [Translated labels](../SquarePacking/Deficiency/StripCover/Scan.lean#L69) · [Ordered covering on both axes](../SquarePacking/Deficiency/OrderedCover.lean#L45) |
+| §§6–10. Bound the area used in both directions together | [Slope on an upper row](../SquarePacking/Deficiency/ShortSlope/Estimate.lean#L31) · [Simultaneous area bound](../SquarePacking/Deficiency/PhysicalWindows.lean#L28) |
+| §§11–12. Charge changes between sampled tilts | [Wall costs](../SquarePacking/Deficiency/WallAllocation.lean) · [Local jump bound](../SquarePacking/Deficiency/WallSequence/Passage.lean#L32) · [Sampled profiles](../SquarePacking/Deficiency/WallSequence/Local.lean#L83) |
+| §13. Optimize over the four walls | [Open lists](../SquarePacking/Deficiency/OpenList.lean#L91) · [Product inequality](../SquarePacking/Deficiency/Wall/Product.lean#L79) · [Scalar optimization](../SquarePacking/Deficiency/Wall.lean#L52) · [Liminf for actual packings](../SquarePacking/Deficiency/WallSequence.lean#L66) |
+
+</details>
+
+The following two theorems give the [sharp order of the threshold](../SquarePacking/Deficiency/Asymptotics.lean#L33) and the [limit points of $D(k)/k^{3/8}$](../SquarePacking/Deficiency/Asymptotics.lean#L58).
 
 ```lean
 import SquarePacking.Deficiency.Asymptotics
@@ -131,7 +165,7 @@ In [`Thresholds`](../SquarePacking/Deficiency/Thresholds.lean), `gridRatio` and 
 | Question | Start with | Proof ingredients |
 | --- | --- | --- |
 | [When can a square grid shrink?](grid-deficiency.md) | [Lower bound and left limit](../SquarePacking/Deficiency.lean) · [Matching bounds for packings](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) | [Compression](../SquarePacking/Deficiency/Compression.lean) · [Chord counting](../SquarePacking/Deficiency/ChordCounting.lean) · [Four-orientation construction](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) |
-| What can we prove about normalized deficiency? | [Deficiency.Coefficients](../SquarePacking/Deficiency/Coefficients.lean) and [limit points](../SquarePacking/Deficiency/Coefficients/Limits.lean) | [Path certificate](../SquarePacking/Deficiency/Coefficients/Paths.lean), [four-wall optimization](../SquarePacking/Deficiency/Coefficients/Budget.lean), [split contacts](../SquarePacking/Deficiency/Coefficients/Charging.lean), [middle angles](../SquarePacking/Deficiency/Coefficients/Middle.lean), [signed blocks](../SquarePacking/Deficiency/Coefficients/Blocks.lean) and [remaining assumptions](verification.md#deficiency-coefficients) |
+| Which steps in the earlier coefficient arguments are formalized? | [Deficiency.Coefficients](../SquarePacking/Deficiency/Coefficients.lean) and [limit points](../SquarePacking/Deficiency/Coefficients/Limits.lean) | [Path certificate](../SquarePacking/Deficiency/Coefficients/Paths.lean), [four-wall optimization](../SquarePacking/Deficiency/Coefficients/Budget.lean), [split contacts](../SquarePacking/Deficiency/Coefficients/Charging.lean), [middle angles](../SquarePacking/Deficiency/Coefficients/Middle.lean), [signed blocks](../SquarePacking/Deficiency/Coefficients/Blocks.lean) and [remaining assumptions](verification.md#deficiency-coefficients) |
 | What explicit lower bound holds for all grids? | [Effective deficiency](../SquarePacking/Deficiency/Effective/Bound.lean) | [Radius comparison](../SquarePacking/Deficiency/Effective/Projection.lean), [finite rates](../SquarePacking/Deficiency/Effective/Levels.lean), [Fourier scale](../SquarePacking/Deficiency/Effective/Tail.lean) and [remaining assumptions](verification.md#effective-deficiency) |
 | How fast can the deletion threshold increase? | [Envelope and interval bounds](../SquarePacking/Deficiency/Steps/Envelope.lean) | [Corner](../SquarePacking/Deficiency/Steps/Corner.lean), [border](../SquarePacking/Deficiency/Steps/Join.lean), [overlap](../SquarePacking/Deficiency/Steps/Overlap.lean) and [external inputs](../verification/external/steps/README.md) |
 
@@ -508,6 +542,7 @@ example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 1015
 | How do planar bounds transfer to cubes? | [CubePacking](../SquarePacking/CubePacking.lean) | [Two opposite faces and six faces](#following-the-two-cube-transfers) give independent bounds. |
 | [When do nine to eleven deletions still force side $k$?](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [NineDeletions](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [TenDeletions](../SquarePacking/CubePacking/TenDeletions.lean#L39) · [ElevenDeletions](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) | The [half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L98) and the [whole-interval deduction](../SquarePacking/CubePacking/SixFace.lean#L106) apply to each of the [three planar ranges](grid-deficiency.md#guarantees-for-larger-grids). |
 | How many cubes force side three? | [Finite cube packings](../SquarePacking/CubePacking/Finite.lean) | The [16-cube proof](../SquarePacking/CubePacking/Sixteen.lean) uses shared side-three checks and [three groups of local inputs](../verification/external/sixteen/README.md#what-lean-proves). Each of the [earlier results](verification.md#checking-a-side-three-result-on-its-own) also has a separate import. |
+| [How many cubic deletions are necessary?](cubic-asymptotics.md#a-lower-bound-from-the-planar-coefficient) | [DeletionLower](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L53) | The [one-plane inequality](../SquarePacking/CubePacking/SixFace.lean#L65) and the [planar lower limit](../SquarePacking/Deficiency/WallSequence.lean#L66) give every coefficient below $(39/28)C_\ast$ [eventually](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L24). |
 | [How many deletions suffice to shrink a cubic grid?](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [DeletionUpper](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) | [ShellBounds](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean) sums the [shell recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194). The [planar theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) gives exponent $11/8$ for cubes, and the [staircase proof](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) independently gives $7/5$. |
 | What happens at large cubic side lengths? | [CubePacking.Asymptotics](../SquarePacking/CubePacking/Asymptotics.lean) | [Direct construction](../SquarePacking/CubePacking/CubicWaste.lean), [shells](../SquarePacking/CubePacking/Asymptotics/Shell.lean) and [analytic estimates](cubic-asymptotics.md#lean-verification-of-the-cubic-asymptotics). |
 
@@ -520,10 +555,13 @@ Both arguments use the [geometry of plane sections](../SquarePacking/CubePacking
 - **Two opposite faces.** [Dichotomy](../SquarePacking/CubePacking/Dichotomy.lean) gives a geometric alternative for one tile at a wall. [Transfer](../SquarePacking/CubePacking/Transfer.lean) turns it into a deletion bound. [WastedVolume](../SquarePacking/CubePacking/WastedVolume.lean) uses the same alternative at real side lengths.
 - **Six faces.** [SixFace](../SquarePacking/CubePacking/SixFace.lean) combines the wall inequalities and [corner count](../SquarePacking/CubePacking/SixFace/Counting.lean). A [planar obstruction with $j\ge2$ deletions](../SquarePacking/CubePacking/SixFace.lean#L76) yields at least $j+1$ cubic deletions. The integer bound gives $j+2$ for [seven](../SquarePacking/CubePacking/SixFace.lean#L113), [eight](../SquarePacking/CubePacking/SixFace.lean#L119) and [nine](../SquarePacking/CubePacking/SixFace.lean#L125) planar deletions.
 
-These commands build the six-face proof and check both orientation covers.
+The half-strip proof also gives a [uniform factor of $7/6$](../SquarePacking/CubePacking/SixFace.lean#L138) and the [offset bound](../SquarePacking/CubePacking/SixFace.lean#L148) for $c_2^\ast(k)\ge2$. The lower limit uses the one-plane proof. The [verification guide](verification.md#finite-transfers-from-the-plane) separates their inputs.
+
+These commands build the six-face proof and its asymptotic consequence and check both orientation covers.
 
 ```sh
 lake build SquarePacking.CubePacking.SixFace
+lake build SquarePacking.CubePacking.Asymptotics.DeletionLower
 lake exe checkSixFace
 ```
 

@@ -25,7 +25,9 @@ Notice that **40 squares fit in a smaller container than the longer strip uses f
 
 These are sufficient cutoffs. Without extensions, four staircases admit a strict improvement for $N>265$. Three orientations suffice for an unextended longer strip when $N>202$ and for four staircases with at least one extension when $N>1300$.
 
-At 688, a [smaller packing exists](#changing-the-outer-layer), yet retaining 108 boundary positions of the staircase limits any smaller board to at most 672 tiles.
+**Lean + computation.** For side at least 100, [Lean constructs the improvement](../SquarePacking/Finite/Goebel/Comparison.lean#L24). Below 100 the [cutoff proof](../SquarePacking/Finite/Goebel/Cutoffs.lean#L116) uses [checked layouts and comparisons](verification.md#smaller-göbel-packings).
+
+At 688, a [smaller packing exists](#changing-the-outer-layer), yet retaining 108 boundary positions of the staircase limits any smaller board to at most 672 tiles. This [upper bound is partially formalized](verification.md#changing-the-outer-layer).
 
 An unextended staircase can [resist local compression](square-packing.md#local-optimality-of-staircase-packings) even as the gap between its side and the optimum [tends to half a unit](#the-half-unit-saving).
 
@@ -196,6 +198,8 @@ Measure the 48 staircase cells from the **new walls**. In each corner count rows
 
 The fronts and rim enclose room for at most 568 tiles, including those on the boundary. The remaining space is the **ring**. After a slight expansion the proof uses 100 marked points, each covered by at most one ring tile. At most one tile per core corner can miss all the marks. This leaves at most $568+100+4=672$ tiles. The example on the right fills the core and puts 100 upright tiles in the ring at side $15+8\sqrt2$.
 
+The [668-tile construction](../SquarePacking/Finite/Goebel/Ring.lean#L43) is proved in Lean. For the [672 upper bound](../SquarePacking/Finite/Goebel/Ring.lean#L115) and the [vacancy count](../SquarePacking/Finite/Goebel/Ring.lean#L170), the [paper](../papers/changing-the-outer-layer-of-a-goebel-square.pdf) supplies the mark coverage and area estimates.
+
 ### Loss for the whole staircase family
 
 Let $a,b$ be positive integers with $b\ge4$ and $a-1<b/\sqrt2<a+1$. The original packing has $N=2a(a+1)+b^2$ tiles at side $L_0=a+1+b/\sqrt2$. Let $M(a,b)$ be the largest count on any smaller board subject to retaining the four fronts $i+j=a$ and the rim of the centred tilted array of side $b-2$. Put $z=(1+b/\sqrt2-a)/2$. Then
@@ -249,7 +253,7 @@ The 362-square case comes from extending the 65-square staircase eleven times, g
 
 The column “Side certified here” gives exact rational upper bounds for $s(N)$. The orientation count describes each of these packings. For instance, 1,384 tiles fit with three orientations at 37.69647602 and with two at 37.70225900.
 
-At 861 tiles the three-orientation packing improves on the Göbel staircase. [SquareMath](https://squaremath.org/cases/861.html) credits Sergio Fernández Rubio (GeiserX) with a smaller verified packing of side 29.79613087702605.
+For 861 tiles, our three-orientation packing improves on the Göbel staircase. A [construction by Sergio Fernández Rubio (GeiserX)](https://squaremath.org/cases/861.html) gives the stronger upper bound $s(861)\le29.79613087702605$.
 
 | Tiles | Comparison | Family side, rounded | Other listed value | Side certified here | Orientations |
 | ---: | --- | ---: | ---: | ---: | ---: |

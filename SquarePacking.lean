@@ -10,6 +10,7 @@ public import SquarePacking.Deficiency
 public import SquarePacking.Deficiency.Asymptotics
 public import SquarePacking.Deficiency.Coefficients
 public import SquarePacking.Deficiency.Effective.Bound
+public import SquarePacking.Deficiency.SharpLimit
 public import SquarePacking.Deficiency.Steps.Envelope
 public import SquarePacking.Deficiency.Thresholds
 public import SquarePacking.AddingSquares

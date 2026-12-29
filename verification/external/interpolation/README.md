@@ -98,7 +98,7 @@ For example, the trial at $k=282$ with base $17.2946$ covers $79{,}677$ through 
 
 ### Perimeter tests
 
-[`layers.py`](layers.py) checks the numerical inequalities of [Five units above the area bound](../../../papers/five-units-above-the-area-bound.pdf). The [proof guide](../../../docs/verification.md#five-units-above-the-area-bound) separates the geometric arguments from the checks. All comparisons use fractions or integers. The script refuses to run with Python assertions disabled.
+[`layers.py`](layers.py) checks the numerical inequalities for [Theorem 1 of A growing area correction for square packing](../../../papers/a-growing-area-correction-for-square-packing.pdf). The proof uses [common perimeter and flux estimates](../../../papers/a-growing-area-correction-for-square-packing.pdf#page=2) and [weighted integrals for waste at most five](../../../papers/a-growing-area-correction-for-square-packing.pdf#page=6). The [proof guide](../../../docs/verification.md#five-units-above-the-area-bound) separates the geometric arguments from the checks. All comparisons use fractions or integers. The script refuses to run with Python assertions disabled.
 
 1. Check the supporting tangents for the disk perimeter by enclosing $\pi$ with Machin’s formula and using alternating Taylor bounds. Check the flux coefficients and both sets of inequalities for the linear weight.
 2. For each of eight signed tests, bound the positive kernel and the two envelopes on 384 equal intervals. The factor $s$ in the moment is integrated exactly. Round each contribution **up** to a multiple of $10^{-12}$. Both tests in equation (7) must pass.
@@ -107,7 +107,7 @@ For example, the trial at $k=282$ with base $17.2946$ covers $79{,}677$ through 
 
 ## Growing correction
 
-[Theorem and comparison](../../../docs/finite-square-packing.md#a-growing-area-correction) · [Paper](../../../papers/a-growing-area-correction-for-square-packing.pdf) · [Lean hypotheses](../../../SquarePacking/Finite/Growth.lean) · [Verification scope](../../../docs/verification.md#a-growing-area-correction)
+[Theorem and comparison](../../../docs/finite-square-packing.md#a-growing-area-correction) · [Theorem 2](../../../papers/a-growing-area-correction-for-square-packing.pdf) · [Tests up to 101](../../../papers/a-growing-area-correction-for-square-packing.pdf#page=10) · [Fourier estimate](../../../papers/a-growing-area-correction-for-square-packing.pdf#page=16) · [Lean hypotheses](../../../SquarePacking/Finite/Growth.lean) · [Verification scope](../../../docs/verification.md#a-growing-area-correction)
 
 ```sh
 dir=verification/external/interpolation

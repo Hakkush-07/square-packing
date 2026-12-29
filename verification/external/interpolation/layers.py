@@ -1,4 +1,4 @@
-"""Exact scalar and coverage checks for Five units above the area bound."""
+"""Exact scalar and coverage checks for the five-unit area correction."""
 
 import argparse
 import sys

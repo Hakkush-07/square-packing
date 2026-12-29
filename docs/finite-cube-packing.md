@@ -14,29 +14,31 @@ The proposed [computer-assisted proof for 16 cubes](#sixteen-cubes-and-the-commo
 
 Any packing of more than 16 cubes contains a packing of 16, and the grid attains side three through 27. Equivalently, $c_3^{\ast}(3)\ge11$. The proof combines Lean with [external geometric checks](../verification/external/sixteen/README.md#reproducing-the-checks) to determine which marks can belong to the same tile. It leaves open whether 15 cubes fit below side three.
 
-Two shorter proofs use different ways of counting. The [19-cube proof](#why-19-cubes-need-side-three) assigns weights to 42 points. The [22-cube proof](#why-22-cubes-need-side-three) gives a symmetric set of 21 points that meets every possible tile. Lean verifies the entire 21-point argument.
+Two shorter proofs use different ways of counting. The [19-cube proof](#why-19-cubes-need-side-three) assigns weights to 42 points. Lean proves the count using an [external orientation check](../verification/external/side-three-covers/README.md). The [22-cube proof](#why-22-cubes-need-side-three) gives a symmetric set of 21 points that meets every possible tile. [Lean](../SquarePacking/CubePacking/TwentyTwo.lean#L15) verifies the entire 21-point argument.
 
 ## Results by count
 
-| Number of cubes | Minimum side or lower bound | Argument |
+| Number of cubes | Minimum side or lower bound | Argument and verification |
 |---|---|---|
-| $2\le n\le8$ | $s_3(n)=2$ | [Centre point](#small-counts-and-the-first-cube-beyond-a-grid) |
-| $9\le n\le10$ | $s_3(n)=2+1/\sqrt2$ | [Eight marks and two layers](#small-counts-and-the-first-cube-beyond-a-grid) |
-| $n=12$ | $s_3(12)\ge2.708$ | [Eleven marks](unavoidable-sets.md#where-to-place-the-eleven-marks) |
-| $16\le n\le27$ | $s_3(n)=3$ | [Adjacent edge midpoints and their common face](#sixteen-cubes-and-the-common-face), proposed computer-assisted proof |
-| $n=m^3+1$, $m\ge1$ | $s_3(n)\ge2+(m-1)/\sqrt2$ | [Grid of marks](#small-counts-and-the-first-cube-beyond-a-grid) |
-| $58\le n\le64$ | $s_3(n)=4$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $n=113$ | $s_3(113)>4.97607$ | [Square-containing sections](#twenty-squares-from-114-cubes) with $s(20)=5$ |
-| $114\le n\le125$ | $s_3(n)=5$ | [Square-containing sections](#twenty-squares-from-114-cubes) with $s(20)=5$. Planar area suffices from 117. |
-| $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
-| $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes), computer-assisted |
+| $2\le n\le8$ | $s_3(n)=2$ | [Centre point](#small-counts-and-the-first-cube-beyond-a-grid) · [Lean](../SquarePacking/CubePacking/SmallCounts.lean#L28) |
+| $9\le n\le10$ | $s_3(n)=2+1/\sqrt2$ | [Eight marks and two layers](#small-counts-and-the-first-cube-beyond-a-grid) · [Lean](../SquarePacking/CubePacking/SmallCounts.lean#L57) |
+| $n=12$ | $s_3(12)\ge2.708$ | [Eleven marks](unavoidable-sets.md#where-to-place-the-eleven-marks) · [Lean](../SquarePacking/CubePacking/SmallCounts.lean#L67) |
+| $16\le n\le27$ | $s_3(n)=3$ | [Adjacent edge midpoints and their common face](#sixteen-cubes-and-the-common-face) · Proposed proof using [Lean](../SquarePacking/CubePacking/Sixteen.lean#L49) and [external geometric checks](verification.md#side-three) |
+| $n=m^3+1$, $m\ge1$ | $s_3(n)\ge2+(m-1)/\sqrt2$ | [Grid of marks](#small-counts-and-the-first-cube-beyond-a-grid) · [Lean](../SquarePacking/CubePacking/SmallCounts.lean#L23) |
+| $58\le n\le64$ | $s_3(n)=4$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
+| $n=113$ | $s_3(113)>4.97607$ | [Square-containing sections](#twenty-squares-from-114-cubes) · [Lean](../SquarePacking/CubePacking/SquareSections.lean#L116) + [computation](verification.md#square-containing-sections) with [de Winter’s $s(20)=5$](https://github.com/jlevy/squares/issues/1227) |
+| $114\le n\le125$ | $s_3(n)=5$ | [Square-containing sections](#twenty-squares-from-114-cubes) · [Lean](../SquarePacking/CubePacking/SquareSections.lean#L76) + [computation](verification.md#square-containing-sections) with [de Winter’s $s(20)=5$](https://github.com/jlevy/squares/issues/1227). [Planar area](../SquarePacking/CubePacking/SquareSections.lean#L65) suffices from 117. |
+| $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
+| $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
+| $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
 | $k^3-7\le n\le k^3$, integers $9\le k\le10$ | $s_3(n)=k$ | [Seven deletions](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/SevenDeletions.lean) |
 | $k^3-9\le n\le k^3$, integers $11\le k\le15$ | $s_3(n)=k$ | [Nine deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/NineDeletions.lean#L26) |
 | $k^3-10\le n\le k^3$, integers $16\le k\le31$ | $s_3(n)=k$ | [Ten deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/TenDeletions.lean#L39) |
 | $k^3-11\le n\le k^3$, integers $k\ge32$ | $s_3(n)=k$ | [Eleven deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) |
 
-Each guarantee continues at every larger grid size. The table gives the strongest of these intervals at each side. The [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8 and the transfer from side nine give $s_3(k^3-7)=k$ for every $k\ge5$. The [half-strip bound](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) then gives $s_3(1322)=11$, $s_3(4086)=16$ and $s_3(32757)=32$ at the next three starting sides.
+Each guarantee in the last four rows continues at every larger grid size. The [Lean transfers](verification.md#finite-transfers-from-the-plane) use the same half-strip computation and [local or cited planar bounds](grid-deficiency.md#guarantees-for-larger-grids).
+
+The [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8 and the transfer from side nine give $s_3(k^3-7)=k$ for every $k\ge5$. The [half-strip bound](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) then gives $s_3(1322)=11$, $s_3(4086)=16$ and $s_3(32757)=32$ at the next three starting sides.
 
 The thresholds above are the endpoints proved by these arguments. They need not be the first counts that force each side. The [planar transfer](cubic-asymptotics.md#what-the-transfer-gives-at-side-three) gives a different way to obtain exact sides from square packings. The [side-four point construction](unavoidable-sets.md#between-52-and-59-marks-at-side-four) is a separate working argument.
 

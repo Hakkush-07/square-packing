@@ -1690,6 +1690,1981 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Coefficients.Middle.numerical
 
+/-- info: 'SquarePacking.Deficiency.OpenList.threshold_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.threshold_count
+
+/-- info: 'SquarePacking.Deficiency.OpenList.split_exact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.split_exact
+
+/-- info: 'SquarePacking.Deficiency.OpenList.open_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.open_bound
+
+/-- info: 'SquarePacking.Deficiency.OpenList.coefficient_sq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.coefficient_sq
+
+/-- info: 'SquarePacking.Deficiency.OpenList.extremizer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.extremizer
+
+/-- info: 'SquarePacking.Deficiency.OpenList.optimal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.optimal
+
+/-- info: 'SquarePacking.Deficiency.OpenList.both_sides' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OpenList.both_sides
+
+/-- info: 'SquarePacking.Deficiency.Ordered.price_isLUB' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Ordered.price_isLUB
+
+/-- info: 'SquarePacking.Deficiency.Ordered.clip_price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Ordered.clip_price
+
+/-- info: 'SquarePacking.Deficiency.Ordered.overlap_price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Ordered.overlap_price
+
+/-- info: 'SquarePacking.Deficiency.Ordered.ordered_cover' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Ordered.ordered_cover
+
+/-- info: 'SquarePacking.Deficiency.Sampling.ordered_mesh' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.ordered_mesh
+
+/-- info: 'SquarePacking.Deficiency.Sampling.stable_labels' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.stable_labels
+
+/-- info: 'SquarePacking.Deficiency.Sampling.mesh_area' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.mesh_area
+
+/-- info: 'SquarePacking.Deficiency.Sampling.spatial_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.spatial_bound
+
+/-- info: 'SquarePacking.Deficiency.Sampling.energy_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.energy_bound
+
+/-- info: 'SquarePacking.Deficiency.Sampling.mesh_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.mesh_limit
+
+/-- info: 'SquarePacking.Deficiency.Sampling.wall_inequality' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Sampling.wall_inequality
+
+/-- info: 'SquarePacking.Deficiency.Wall.product_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.product_lower
+
+/-- info: 'SquarePacking.Deficiency.Wall.tests_iff_product' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.tests_iff_product
+
+/-- info: 'SquarePacking.Deficiency.Wall.product_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.product_upper
+
+/-- info: 'SquarePacking.Deficiency.Wall.critical_pow' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.critical_pow
+
+/-- info: 'SquarePacking.Deficiency.Wall.coefficient_of_mesh' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.coefficient_of_mesh
+
+/-- info: 'SquarePacking.Deficiency.Wall.feasible_iff' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.feasible_iff
+
+/-- info: 'SquarePacking.Deficiency.Wall.critical_allocation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Wall.critical_allocation
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.upper_moment' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.upper_moment
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.lower_moments' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.lower_moments
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.flat_sections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.flat_sections
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.middle_band' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.middle_band
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.line_restriction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.line_restriction
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.strip_energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.strip_energy
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.signed_columns' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.signed_columns
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.profile_limits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.profile_limits
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.straight_primitive' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.straight_primitive
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.two_wall_phases' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.two_wall_phases
+
+/-- info: 'SquarePacking.Deficiency.StripCover.block_peak' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.block_peak
+
+/-- info: 'SquarePacking.Deficiency.StripCover.clipped_peak' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.clipped_peak
+
+/-- info: 'SquarePacking.Deficiency.StripCover.good_rows' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.good_rows
+
+/-- info: 'SquarePacking.Deficiency.StripCover.rowLift_phase' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.rowLift_phase
+
+/-- info: 'SquarePacking.Deficiency.StripCover.Alignment.transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.Alignment.transfer
+
+/-- info: 'SquarePacking.Deficiency.StripCover.face_order' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.face_order
+
+/-- info: 'SquarePacking.Deficiency.StripCover.offset_price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.offset_price
+
+/-- info: 'SquarePacking.Deficiency.StripCover.tent_height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.tent_height
+
+/-- info: 'SquarePacking.Deficiency.StripCover.Route.distance' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.Route.distance
+
+/-- info: 'SquarePacking.Deficiency.StripCover.Route.nominal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.Route.nominal
+
+/-- info: 'SquarePacking.Deficiency.StripCover.Scan.price_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.Scan.price_bound
+
+/-- info: 'SquarePacking.Deficiency.StripCover.Layout.price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.Layout.price
+
+/-- info: 'SquarePacking.Deficiency.StripCover.block_cover' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripCover.block_cover
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Line.difference' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Line.difference
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Line.phase' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Line.phase
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.core_inside' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.core_inside
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.one_line' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.one_line
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Column.pitch' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Column.pitch
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.column_sum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.column_sum
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.vertical_comparison' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.vertical_comparison
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Aligned.oscillation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Aligned.oscillation
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Aligned.energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Aligned.energy
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Band.cost_sum' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Band.cost_sum
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Band.Room.window' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Band.Room.window
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Selection.distinct' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Selection.distinct
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Selection.physical' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Selection.physical
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.Band.construct' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.Band.construct
+
+/-- info: 'SquarePacking.Deficiency.ColumnPitch.from_sections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ColumnPitch.from_sections
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.signed_speed' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.signed_speed
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.transport_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.transport_cost
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.Good.on_board' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.Good.on_board
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.Good.source_small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.Good.source_small
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.Good.energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.Good.energy
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.Good.travel' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.Good.travel
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.weighted_defect' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.weighted_defect
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.Transport.sections' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.Transport.sections
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.physical_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.physical_cost
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.selection' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.selection
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.most_strips' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.most_strips
+
+/-- info: 'SquarePacking.Deficiency.StripFlow.most_blocks' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.StripFlow.most_blocks
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.Controls.price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.Controls.price
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.Controls.loss' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.Controls.loss
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.Parameters.conditions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.Parameters.conditions
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.on_blocks' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.on_blocks
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.columnLift_phase' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.columnLift_phase
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.both_axes' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.both_axes
+
+/-- info: 'SquarePacking.Deficiency.OrderedCover.typical_lines' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.OrderedCover.typical_lines
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.moving_slab' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.moving_slab
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.height_loss' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.height_loss
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.Selected.piece' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.Selected.piece
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.common' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.common
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.end_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.end_bound
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.long_fit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.long_fit
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.lattice_parallel' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.lattice_parallel
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.inset' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.inset
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.separated' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.separated
+
+/-- info: 'SquarePacking.Deficiency.MovingWindows.fixed_offsets' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.MovingWindows.fixed_offsets
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.projected_error' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.projected_error
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.center' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.center
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.rise_by_parts' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.rise_by_parts
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.row_estimate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.row_estimate
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.read_height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.read_height
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.rescale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.rescale
+
+/-- info: 'SquarePacking.Deficiency.ShortSlope.short_input' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.ShortSlope.short_input
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.translated_change' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.translated_change
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.long_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.long_grid
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.Rails.lattice' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.Rails.lattice
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.short_launch' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.short_launch
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.moments' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.moments
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.slope_change' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.slope_change
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.physical_steps' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.physical_steps
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.frozen_input' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.frozen_input
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.penalty_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.penalty_cost
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.physical_fixed' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.physical_fixed
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.average_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.average_grid
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.charge_measurable' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.charge_measurable
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.change_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.change_eq
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.response_measurable' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.response_measurable
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.joint.average' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.joint.average
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.normalized' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.normalized
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.w13' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.w13
+
+/-- info: 'SquarePacking.Deficiency.PhysicalWindows.at_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.PhysicalWindows.at_scale
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.phase_slope' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.phase_slope
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.slope_error' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.slope_error
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.endpoint_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.endpoint_bound
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.endpoint_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.endpoint_lower
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.free_of_separated' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.free_of_separated
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.w7' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.w7
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.selection' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.selection
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.coverage' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.coverage
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.paths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.paths
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.shift_marginal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.shift_marginal
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.two_large_tilts' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.two_large_tilts
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.w4' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.w4
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.padding' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.padding
+
+/-- info: 'SquarePacking.Deficiency.WallEndpoints.samples' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallEndpoints.samples
+
+/-- info: 'SquarePacking.Deficiency.WallProfiles.path_error' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallProfiles.path_error
+
+/-- info: 'SquarePacking.Deficiency.WallProfiles.w17' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallProfiles.w17
+
+/-- info: 'SquarePacking.Deficiency.WallShift.joint_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.joint_bound
+
+/-- info: 'SquarePacking.Deficiency.WallShift.double_count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.double_count
+
+/-- info: 'SquarePacking.Deficiency.WallShift.fixed_shift' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.fixed_shift
+
+/-- info: 'SquarePacking.Deficiency.WallShift.real_grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.real_grid
+
+/-- info: 'SquarePacking.Deficiency.WallShift.ratio_gain' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.ratio_gain
+
+/-- info: 'SquarePacking.Deficiency.WallShift.modulo_shift' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.modulo_shift
+
+/-- info: 'SquarePacking.Deficiency.WallShift.weighted_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.weighted_lower
+
+/-- info: 'SquarePacking.Deficiency.WallShift.gain_comparison' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.gain_comparison
+
+/-- info: 'SquarePacking.Deficiency.WallShift.gain_shift' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallShift.gain_shift
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.axis_traces' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.axis_traces
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.signed_lines' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.signed_lines
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.local_profile_limits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.local_profile_limits
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.window_transport' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.window_transport
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.Fit.transport' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.Fit.transport
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.pair_fit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.pair_fit
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.centers' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.centers
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.models' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.models
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.sample_lines' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.sample_lines
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.Endpoint.fit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.Endpoint.fit
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.Endpoint.bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.Endpoint.bound
+
+/-- info: 'SquarePacking.Deficiency.WallPhase.sampled_gain' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPhase.sampled_gain
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.pair_variation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.pair_variation
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.density' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.density
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.omit_high' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.omit_high
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.remove_both' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.remove_both
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.enlargement' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.enlargement
+
+/-- info: 'SquarePacking.Deficiency.WallVariation.retained' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallVariation.retained
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.endpoint' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.endpoint
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.moving_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.moving_bound
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.charge_high' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.charge_high
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.floor_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.floor_bound
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.majorant_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.majorant_bound
+
+/-- info: 'SquarePacking.Deficiency.WallPeaks.peaks' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPeaks.peaks
+
+/-- info: 'SquarePacking.Deficiency.WallGain.local_gain' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallGain.local_gain
+
+/-- info: 'SquarePacking.Deficiency.WallPotential.pointwise' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPotential.pointwise
+
+/-- info: 'SquarePacking.Deficiency.WallPotential.global_bounds' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPotential.global_bounds
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.shifted' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.shifted
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.transfer
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.cancel' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.cancel
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.signs' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.signs
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.high_end' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.high_end
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.linked' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.linked
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.invariant' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.invariant
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.response_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.response_eq
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.quarter' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.quarter
+
+/-- info: 'SquarePacking.Deficiency.WallReturn.physical' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallReturn.physical
+
+/-- info: 'SquarePacking.Deficiency.WallJump.bill_total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.bill_total
+
+/-- info: 'SquarePacking.Deficiency.WallJump.price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.price
+
+/-- info: 'SquarePacking.Deficiency.WallJump.exceptions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.exceptions
+
+/-- info: 'SquarePacking.Deficiency.WallJump.pull' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.pull
+
+/-- info: 'SquarePacking.Deficiency.WallJump.integrate' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.integrate
+
+/-- info: 'SquarePacking.Deficiency.WallJump.paired' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.paired
+
+/-- info: 'SquarePacking.Deficiency.WallJump.masked_bill' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.masked_bill
+
+/-- info: 'SquarePacking.Deficiency.WallJump.w16' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallJump.w16
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.jump_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.jump_scale
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.coefficients' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.coefficients
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.priced_jump' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.priced_jump
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.finite_price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.finite_price
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.normalize' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.normalize
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.density_add' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.density_add
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.rectangle' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.rectangle
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.project_total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.project_total
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.project_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.project_interval
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.account_exact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.account_exact
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.enlarge' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.enlarge
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.combine' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.combine
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.physical' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.physical
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.normalized_error' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.normalized_error
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.residual_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.residual_limit
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.sum_columns' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.sum_columns
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.sum_strips' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.sum_strips
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.eventually_window' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.eventually_window
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.measurable_jumps' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.measurable_jumps
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.local_to_wall' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.local_to_wall
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.height_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.height_limit
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.wall_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.wall_limit
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.wall_jumps' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.wall_jumps
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.absorb' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.absorb
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.four_walls' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.four_walls
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.sample_budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.sample_budget
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.common_limits' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.common_limits
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.real_budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.real_budget
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.project_budget' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.project_budget
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.sample_mesh' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.sample_mesh
+
+/-- info: 'SquarePacking.Deficiency.WallPrice.coefficient' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallPrice.coefficient
+
+/-- info: 'SquarePacking.Deficiency.LocalEstimates.axis_energy' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.LocalEstimates.axis_energy
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.middle_add' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.middle_add
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.long_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.long_cost
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.axis_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.axis_cost
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.four_cost' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.four_cost
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.bounded' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.bounded
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.cap_data' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.cap_data
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.cap_integral' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.cap_integral
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.cap_loss' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.cap_loss
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.cap_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.cap_limit
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.good_columns' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.good_columns
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.cut_average' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.cut_average
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.choose_cut' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.choose_cut
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.low_integral' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.low_integral
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.low_peak' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.low_peak
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.select_height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.select_height
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.two_passages' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.two_passages
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.height_tests' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.height_tests
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.common_height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.common_height
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.finite_mesh' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.finite_mesh
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.captured_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.captured_eq
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.primitive_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.primitive_le
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.missing_width' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.missing_width
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.exact_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.exact_scale
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.rescale_cell' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.rescale_cell
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.strip_integral' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.strip_integral
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.energy_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.energy_limit
+
+/-- info: 'SquarePacking.Deficiency.WallAllocation.joint_sample' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallAllocation.joint_sample
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.total
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.cap_excess' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.cap_excess
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.capped' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.capped
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.level_data' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.level_data
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.level_charge' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.level_charge
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.cap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.cap
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.choose' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.choose
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.cuts' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.cuts
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.paid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.paid
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.integrable' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.integrable
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.cost_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.cost_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.value_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.value_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.paid_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.paid_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.angle' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.angle
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.limit_upper' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.limit_upper
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.height' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.height
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.board_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.board_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.scale_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.scale_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.passages' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.passages
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.inside_region' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.inside_region
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.mesh' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.mesh
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.units' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.units
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.side' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.side
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.mass_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.mass_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.admissible' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.admissible
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.points_card' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.points_card
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.index' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.index
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Indexed.order' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Indexed.order
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Indexed.cap' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Indexed.cap
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Indexed.mean_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Indexed.mean_eq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.scale_identity' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.scale_identity
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.tolerance' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.tolerance
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.payment' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.payment
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.primitive_small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.primitive_small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.step_pos' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.step_pos
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.step_small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.step_small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.decreasing' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.decreasing
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.step_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.step_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.prices' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.prices
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.d_pos' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.d_pos
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.angle_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.angle_le
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.field_continuous' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.field_continuous
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.tested' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.tested
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.exact_trace' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.exact_trace
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.regular' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.regular
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.profiles' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.profiles
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.variation' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.variation
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.measurable_response' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.measurable_response
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.disjoint' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.disjoint
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.inside' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.inside
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.charge' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.charge
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.total' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.total
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.projected_sFinite' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.projected_sFinite
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.radius_pos' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.radius_pos
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.samples' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.samples
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.growth' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.growth
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.room' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.room
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.section_small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.section_small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.widths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.widths
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.selection' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.selection
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.grid' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.grid
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.data' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.data
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.cut' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.cut
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.span' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.span
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.low_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.low_eq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.mid_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.mid_eq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.high_eq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.high_eq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.subseq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.subseq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.stable' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.stable
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.small_power' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.small_power
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.width_scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.width_scale
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.strips' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.strips
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.traces' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.traces
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.band_part' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.band_part
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.available' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.available
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.slack' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.slack
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.enough' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.enough
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.obstruction' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.obstruction
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.of_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.of_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.const' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.const
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.power' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.power
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.full' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.full
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.add' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.add
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.mul' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.mul
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.div' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.div
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.scale' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.scale
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.right' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.right
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.over' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.over
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.raise' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.raise
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.four' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.four
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.sq' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.sq
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.potential_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.potential_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.reach_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.reach_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.movement_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.movement_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.radius_order' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.radius_order
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.sides_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.sides_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.jump_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.jump_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.peak_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.peak_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.pair_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.pair_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.phase_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.phase_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.extra_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.extra_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.bound_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.bound_limit
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.eventually_small' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.eventually_small
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.plus' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.plus
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.times' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.times
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.twice' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.twice
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.thrice' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.thrice
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.potential_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.potential_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.movement_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.movement_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.sides_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.sides_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.jump_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.jump_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.phase_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.phase_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.peak_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.peak_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.pair_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.pair_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.extra_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.extra_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.uniform' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.uniform
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.finite_long' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.finite_long
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.portion' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.portion
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.flow' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.flow
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.Ready.compare' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.Ready.compare
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Price.At.below' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Price.At.below
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.count' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.count
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.ready' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.ready
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Limits.margins' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Limits.margins
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Board.intervals' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Board.intervals
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Close.room' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Close.room
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.node_size' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.node_size
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Close.model' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Close.model
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.close_at' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.close_at
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.shortfall_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.shortfall_le
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.shortfall_bound' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.shortfall_bound
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.Stable.Fits.local_price' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.Stable.Fits.local_price
+
+/-- info: 'SquarePacking.Deficiency.WallSequence.critical_le_liminf' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.WallSequence.critical_le_liminf
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.grid_liminf' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.grid_liminf
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.threshold_limsup' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.threshold_limsup
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.hosono_coefficient' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.hosono_coefficient
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.grid_limsup_of_hosono' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.grid_limsup_of_hosono
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.grid_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.grid_limit
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.threshold_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.threshold_limit
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.deficiency_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.deficiency_limit
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.threshold_asymptotic' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.threshold_asymptotic
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.step_limit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.step_limit
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.gap_mean' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.gap_mean
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.below' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.below
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.above' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.above
+
+/-- info: 'SquarePacking.Deficiency.SharpLimit.critical_between' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.SharpLimit.critical_between
+
 /-- info: 'SquarePacking.Deficiency.Effective.add_right' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -1980,6 +3955,16 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Thresholds.normalized_bounds
 
+/-- info: 'SquarePacking.Deficiency.Thresholds.grid_bdd' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.grid_bdd
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.grid_bdd_below' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.grid_bdd_below
+
 /-- info: 'SquarePacking.Deficiency.Thresholds.deletionThreshold_theta' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -2065,6 +4050,11 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Thresholds.gap_limsup
 
+/-- info: 'SquarePacking.Deficiency.Thresholds.gapRatio_cesaro' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.gapRatio_cesaro
+
 /-- info: 'SquarePacking.Deficiency.Thresholds.jump_bound' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -2124,6 +4114,11 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Thresholds.liminf_of_grid_upper
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.hosono_power' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.hosono_power
 
 /-- info: 'SquarePacking.Deficiency.Thresholds.hosono_liminf' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -3034,6 +5029,26 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.CubePacking.cStar_transfer_onePlane
+
+/-- info: 'SquarePacking.CubePacking.cStar_seven_sixths' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.cStar_seven_sixths
+
+/-- info: 'SquarePacking.CubePacking.cStar_transfer_offset' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.cStar_transfer_offset
+
+/-- info: 'SquarePacking.CubePacking.eventually_lt_deficiency_ratio' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.eventually_lt_deficiency_ratio
+
+/-- info: 'SquarePacking.CubePacking.deficiency_liminf_onePlane' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.CubePacking.deficiency_liminf_onePlane
 
 /-- info: 'SquarePacking.CubePacking.cStar_transfer_max' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/

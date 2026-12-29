@@ -133,4 +133,26 @@ theorem minimumSide_cube_sub_ten_of_planar (half : SixFace.Replay .halfStrip) {k
   have h10 : 10 ≤ k ^ 3 := (by decide : 10 ≤ 3 ^ 3).trans (Nat.pow_le_pow_left hk 3)
   exact (le_cStar_iff (by omega) h10).mp (ten_le_cStar_of_planar_eight half hk planar)
 
+/-- A uniform multiplicative consequence of the half-strip bound.
+For a planar threshold of six, the floor bound gives exactly seven. -/
+theorem cStar_seven_sixths (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 2 ≤ k)
+    (hp : 2 ≤ SquarePacking.cStar k) :
+    7 * SquarePacking.cStar k ≤ 6 * cStar k := by
+  by_cases small : SquarePacking.cStar k ≤ 6
+  · have := cStar_strict_of_planar_two half hk hp
+    omega
+  · have := cStar_transfer_halfStrip half hk
+    omega
+
+/-- Keeping the additive one, every coefficient strictly below 7/6 works. -/
+theorem cStar_transfer_offset (half : SixFace.Replay .halfStrip) {k : ℕ} (hk : 2 ≤ k)
+    (hp : 2 ≤ SquarePacking.cStar k) {a : ℝ} (ha : 0 < a) (small : a < 7 / 6) :
+    1 + ⌊a * SquarePacking.cStar k⌋₊ ≤ cStar k := by
+  have bound : 7 * (SquarePacking.cStar k : ℝ) ≤ 6 * (cStar k : ℝ) := by
+    exact_mod_cast cStar_seven_sixths half hk hp
+  have pos : 0 < (SquarePacking.cStar k : ℝ) :=
+    Nat.cast_pos.mpr (by omega)
+  rw [add_comm, ← Nat.lt_iff_add_one_le, Nat.floor_lt (by positivity)]
+  linarith only [bound, mul_lt_mul_of_pos_right small pos]
+
 end SquarePacking.CubePacking

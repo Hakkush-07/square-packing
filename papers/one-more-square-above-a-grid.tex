@@ -72,7 +72,10 @@ for the lower bound. The formal proof obtains this sign by bounding the
 area lost from the two overlaps and matching the retained corners of the
 central hole to disjoint pieces of those overlaps.
 It also verifies the transverse count and the smoothed diagonal Fourier estimate.
-For the upper bound, Lean uses the cited $O(x^{3/5})$ waste estimate as an input.
+Lean also proves the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/OrientationThreshold.lean\#L179}{upper bound for all $1\le m\le k$} using the three-orientation construction.
+For $m=1$, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-first-extra-square-and-the-waste-transition.pdf}{\emph{The first extra square and the waste transition}}
+gives the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Transition.lean\#L102}{exact limit}
+$k^{2/5}(s(k^2+1)-k)\to\frac{10}{3}3^{2/5}$.
 
 \section{A periodic weight that tests both coordinates}\label{sec:weight}
 Let $S_\eps$ be the union of horizontal and vertical strips where either coordinate has fractional part in $[0,\eps)$. We call these strips slits. Throughout, boundaries of tiles and strips are immaterial for integration.

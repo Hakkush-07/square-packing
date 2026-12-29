@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 744 566" role="img" aria-labelledby="title desc">
+  <title id="title">Waste between consecutive grids at side k + r</title>
+  <desc id="desc">For k = 2 the waste at r = 1/2 is 2.25. It drops by one at r = 1/√2 when a fifth square fits, then by four at r = 1 when the grid holds nine. For large k, dividing waste by k to the power three fifths and taking the limit at fixed r gives zero at both ends and a decreasing curve with right limit 2A at zero.</desc>
+  <style>
+    text { font: 22px "Helvetica Neue", Arial, sans-serif; fill: #20334b }
+    .title { font-size: 25px; font-weight: 600 }
+    .value { font-weight: 600 }
+    .paper { fill: #f7fafc }
+    .axis { fill: none; stroke: #6d8395; stroke-width: 1.5 }
+    .guide { fill: none; stroke: #aabfce; stroke-width: 1.5; stroke-dasharray: 5 5 }
+    .rule { stroke: #c9d6df; stroke-width: 1.5 }
+    .curve { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round }
+    .jump { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 6 5 }
+    .hole { stroke: currentColor; stroke-width: 3 }
+    .finite { color: #007565 }
+    .limit { color: #285da2 }
+    .drop { color: #a34c09 }
+    .ink { fill: currentColor }
+    .tile { fill: #193a64; stroke: #849bb6; stroke-width: 1 }
+    .waste { fill: #ffd449; stroke: #193a64; stroke-width: 1.5 }
+    @media (max-width: 520px) {
+      text { font-size: 26px }
+      .title { font-size: 27px }
+    }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e5edf4 }
+      .paper { fill: #151d27 }
+      .axis { stroke: #9aacbc }
+      .guide { stroke: #576a7d }
+      .rule { stroke: #344154 }
+      .finite { color: #62d5b9 }
+      .limit { color: #86bafa }
+      .drop { color: #ffb675 }
+      .tile { fill: #395d88; stroke: #bfd2e4 }
+      .waste { stroke: #bfd2e4 }
+    }
+  </style>
+  <defs>
+    <rect id="tile" class="tile" width="28" height="28"/>
+  </defs>
+  <rect class="paper" width="744" height="566" rx="10"/>
+  <text class="title" x="26" y="35">Exact waste</text>
+  <text x="714" y="35" text-anchor="end">W(2 + r)</text>
+  <path class="guide" d="M60 64H612 M336 144.5V248 M450.323 140.892V248"/>
+  <path class="axis" d="M60 56V248H612"/>
+  <g text-anchor="end">
+    <text x="42" y="71">4</text>
+    <text x="42" y="255">0</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="60" y="279">0</text>
+    <text x="336" y="279">½</text>
+    <text x="450.323" y="279">1/√2</text>
+    <text x="612" y="279">1</text>
+    <text x="712" y="279">r</text>
+  </g>
+  <!-- r maps to 60 + 552r. Each quadratic uses control x at the midpoint. -->
+  <g class="drop">
+    <path class="jump" d="M450.323 94.892V140.892 M612 64V248"/>
+    <text class="ink value" x="465" y="89">−1</text>
+    <text class="ink value" x="675" y="86" text-anchor="middle">D(3) = 4</text>
+  </g>
+  <g class="finite">
+    <path class="curve" d="M60 248Q255.161 182.946 450.323 94.892 M450.323 140.892Q531.161 104.419 612 64"/>
+    <circle class="ink" cx="60" cy="248" r="6"/>
+    <circle class="ink" cx="336" cy="144.5" r="7"/>
+    <text x="321" y="133" class="ink value" text-anchor="end">2.25</text>
+    <circle class="paper hole" cx="450.323" cy="94.892" r="6"/>
+    <circle class="ink" cx="450.323" cy="140.892" r="6"/>
+    <circle class="paper hole" cx="612" cy="64" r="6"/>
+    <circle class="ink" cx="612" cy="248" r="6"/>
+  </g>
+  <!-- Three packings at one scale, 28 units per tile. -->
+  <g transform="translate(92 88)">
+    <rect class="waste" width="70" height="70"/>
+    <use xlink:href="#tile"/>
+    <use xlink:href="#tile" x="42"/>
+    <use xlink:href="#tile" y="42"/>
+    <use xlink:href="#tile" x="42" y="42"/>
+    <text x="85" y="42">4 tiles</text>
+  </g>
+  <g transform="translate(493 132)">
+    <rect class="waste" width="75.79899" height="75.79899"/>
+    <use xlink:href="#tile"/>
+    <use xlink:href="#tile" x="47.79899"/>
+    <use xlink:href="#tile" y="47.79899"/>
+    <use xlink:href="#tile" x="47.79899" y="47.79899"/>
+    <use xlink:href="#tile" transform="translate(37.899495 37.899495) rotate(45) translate(-14 -14)"/>
+    <text x="37.8995" y="104" text-anchor="middle">5 tiles</text>
+  </g>
+  <g transform="translate(633 124)">
+    <rect class="tile" width="84" height="84"/>
+    <path class="tile" style="fill:none" d="M28 0V84 M56 0V84 M0 28H84 M0 56H84"/>
+    <text x="42" y="112" text-anchor="middle">9 tiles</text>
+  </g>
+  <path class="rule" d="M26 300H718"/>
+  <text class="title" x="26" y="336">Limit as k → ∞ at fixed r</text>
+  <text x="714" y="336" text-anchor="end">W(k + r) / k<tspan dy="-9" font-size="0.77em">3/5</tspan></text>
+  <path class="guide" d="M336 398.868V508"/>
+  <path class="axis" d="M60 364V508H612"/>
+  <g text-anchor="end">
+    <text x="42" y="372">2A</text>
+    <text x="42" y="515">0</text>
+  </g>
+  <g class="limit">
+    <!-- Parameter t decreases from 1 to 0, with r = 1 - t^(5/2). -->
+    <polyline class="curve" points="
+        60,364 93.856,367.6 126.434,371.2 157.752,374.8 187.825,378.4 216.671,382
+        244.306,385.6 270.749,389.2 296.017,392.8 320.127,396.4 343.099,400 364.95,403.6
+        385.7,407.2 405.368,410.8 423.972,414.4 441.533,418 458.072,421.6 473.609,425.2
+        488.164,428.8 501.76,432.4 514.419,436 526.163,439.6 537.016,443.2 547,446.8
+        556.142,450.4 564.465,454 571.995,457.6 578.761,461.2 584.789,464.8 590.109,468.4
+        594.75,472 598.745,475.6 602.126,479.2 604.928,482.8 607.19,486.4 608.951,490
+        610.254,493.6 611.15,497.2 611.691,500.8 611.945,504.4 612,508"/>
+    <circle class="paper hole" cx="60" cy="364" r="6"/>
+    <circle class="ink" cx="60" cy="508" r="6"/>
+    <circle class="ink" cx="612" cy="508" r="6"/>
+    <circle class="ink" cx="336" cy="398.868" r="7"/>
+    <text class="ink value" x="351" y="387">7.8405…</text>
+    <text class="ink value" x="124" y="454">2A(1 − r)<tspan dy="-9" font-size="0.77em">2/5</tspan></text>
+  </g>
+  <g class="drop">
+    <text class="ink value" x="675" y="440" text-anchor="middle">Jump → 0</text>
+    <path d="M675 453V466L625 499" stroke="currentColor" fill="none" stroke-width="2"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="60" y="540">0</text>
+    <text x="336" y="540">½</text>
+    <text x="612" y="540">1</text>
+    <text x="712" y="540">r</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tikz}
 \usepackage{squarepacking}
-\paperdetails[Just below an integer]{Square packing just below an integer}{Signed blocks, a smaller error term and the interval of limit points}
+\paperdetails[Just below an integer]{Square packing just below an integer}{Signed blocks and a proposed refinement of the upper error term for grid deficiency}
 \colorlet{sea}{flowgreen}
 \colorlet{brick}{gaporange}
 \newcommand{\parthead}[2]{\section*{#1\quad #2}}
@@ -9,24 +9,23 @@
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
 \newcommand{\checks}{\repo/verification/external/coefficients}
 \newcommand{\srcb}{\repo/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}
-\newcommand{\ka}{Karaku\c{s}}
+\newcommand{\sharpgrid}{\href{\repo/papers/the-limiting-grid-deficiency-in-square-packing.pdf}{\emph{The limiting grid deficiency in square packing}}}
 \allowdisplaybreaks
 \newcommand{\srcc}{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\as}{\asymp}
 \newcommand{\loss}{\mathcal L}
-\newcommand{\cst}{C_{\rm H}}
+\newcommand{\cst}{C_\ast}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We reverse the main tilt in a construction of Hiroaki Hosono
-(wand125) and vary the integer starting heights of the wall blocks.
-This preserves Hosono's leading coefficient and reduces the upper
-error term to \(O(k^{1/3})\). Independently, a join losing one tile
-shows that the limit points of normalized square deficiency form an
-interval.
+How closely can a construction approach the sharp leading term for
+grid deficiency? We propose reducing the error in Hiroaki Hosono's
+upper bound from \(O(k^{7/20})\) to \(O(k^{1/3})\) by reversing the
+main tilt and varying the integer starting heights of the wall blocks.
+We also give a geometric join that costs one tile.
 \end{abstract}
 
 For an integer \(k\ge1\), write \(D(k)\) for the minimum number of deletions from
@@ -35,7 +34,7 @@ Tiles may rotate freely and have pairwise disjoint interiors. Then \(D(1)=1\) an
 \(D(k)=\cstar(k)+1\). Put \(p=3/8\) and \(a_k=D(k)/k^p\).
 The two normalizations with \(D\) and \(\cstar\) have the same limit points.
 
-\begin{theorem}
+\begin{theorem}[Proposed refinement]
 As \(k\) tends to infinity through the integers,
 \[
  D(k)\le \cst k^{3/8}+O(k^{1/3}),\qquad
@@ -54,33 +53,32 @@ at which each block in a wall starts. This controls the cumulative rounding erro
 Section 9 computes the actual limiting cost for this family, and shows why varying
 the three leading scales alone cannot lower \(\cst\).
 
-\lead{What can be said about the limit.}
-Sections 1--2 give the exact inequality
-\[
- D(m+n)\le D(m)+D(n)+1 .
-\]
-It implies that the set of subsequential limits of \(a_k\) is the entire closed
-interval between its liminf and limsup. We give a sufficient criterion for
-convergence in terms of two integer dilations and an example explaining why
-the additive inequality alone cannot establish convergence.
-The unrestricted limit and its value remain open here.
+\lead{Why the coefficient is sharp.}
+The lower bound in \sharpgrid{} gives \(\liminf a_k\ge\cst\) for
+arbitrary packings. Together with \href{\srcc}{Hosono's Theorem 2} this
+gives \(a_k\to\cst\). The limit uses only the original upper estimate.
+The proposed refinement concerns the rate from above.
 
 \lead{Sources and scope.}
-The lower order \(D(k)\gtrsim k^{3/8}\) is due to
-\href{\srcb}{Hakan \ka}. The upper exponent is due to
+The \href{\srcb}{rectangle argument} gives \(D(k)\gtrsim k^{3/8}\).
+The upper exponent is due to
 \href{https://github.com/squarepacker/k2-minus-c-upper/blob/v1.1/paper/paper.tex}{Sungjoon Ryu}.
 Our geometry builds on the tilted columns of
 \href{https://arxiv.org/abs/2508.04603v2}{Hong Duc Bui}, Ryu's bands, and
 \href{\srcc}{Hosono's two-block construction and cut identities, \S\S2--6}.
 We rederive the geometry needed for the signed tilt and raised starts.
-The proof is asymptotic. It gives no explicit cutoff for \(k\).
+The argument gives no explicit cutoff for \(k\).
 
 \lead{Reading guide.}
-The first two sections concern arbitrary packings. Sections 3--4 give the local
+Sections 1--2 isolate what follows from the join
+\(D(m+n)\le D(m)+D(n)+1\) and growth of order \(k^{3/8}\).
+They give an interval of limit points and a criterion for convergence
+using two dilations. Sections 3--4 give the local
 geometry, including the exact correction for the last cut. Sections 5--7
 estimate the cost of filling the two sloping margins at each band end.
 Sections 8--9 assemble and optimize the construction.
 
+\clearpage
 \parthead{1}{Joining two compressed squares}
 \textbf{Proposition.} For positive integers \(m,n\) one has
 \begin{equation}\label{addition}
@@ -154,7 +152,7 @@ below \(b-\delta\). From the last such low value up to this crossing,
 \eqref{growth} forces a length at least \((2\delta/C)^{1/p}\) times the crossing
 index. All intervening terms lie in \([b-\delta,b+\delta)\).
 
-\parthead{2}{What would force convergence?}
+\parthead{2}{A convergence criterion using dilations}
 Equation \eqref{growth} shows that it suffices to attain the liminf along
 a sequence of scales \(k_j\) with \(k_{j+1}/k_j\to1\).
 There is a useful version with just two fixed dilation factors.
@@ -210,8 +208,8 @@ Concavity and \(f(0)=0\) imply subadditivity, preserved by the ceiling.
 Also \(E(2k)\le 2^p E(k)+1\) since \(f(2x)=2^p f(x)\).
 Yet along \(k=\floor{2^{j+s}}\) the normalized value tends to
 \(1+10^{-3}\sin(2\pi s)\) for each fixed \(0\le s<1\).
-This example concerns the logical strength of the estimates.
-It says nothing about whether square packings actually oscillate.
+Thus the dyadic estimate and subadditivity alone permit oscillations.
+For square packings the sharp bounds in the introduction rule them out.
 
 \parthead{3}{A block with either sign of tilt}
 We turn to the upper bound. Write \(\mathcal T(\chi,z,L)\) for
@@ -699,8 +697,8 @@ makes the three error terms explicit. With \(x=\sqrt v\), subtracting
  +\frac{4(x-1)^2(3x^2+2x+1)}{x^3}.
 \]
 Hence the minimum limiting coefficient over these fixed parameter choices
-is \(64/18^{3/8}\). This computation concerns this family only.
-It does not constrain the optimum over all packings from below.
+is \(64/18^{3/8}\). The separate wall argument in \sharpgrid{}
+gives the same lower bound over all packings.
 
 \lead{Conclusion.}
 Since \(k=18 n^{48}\), the stationary construction gives
@@ -712,7 +710,14 @@ Since \(k=18 n^{48}\), the stationary construction gives
 \]
 No subsequence restriction is involved, as the scale \(n\) is real.
 All tile counts, column starts in height and row indices requiring integrality
-were rounded in the construction. The error estimate is one-sided for the
-minimum \(D(k)\). In particular it does not imply that its normalized
-values converge to the displayed constant.
+were rounded in the construction. A matching lower estimate with error
+\(O(k^{1/3})\) would require quantitative control of the approach to
+\(\cst\) from below.
+
+\lead{Scope of the checks.}
+Lean verifies the \href{\repo/SquarePacking/Deficiency/Coefficients/Join.lean}{one-tile join}
+and the \href{\repo/SquarePacking/Deficiency/Coefficients/Blocks.lean}{block identities and optimization}.
+The \href{\checks/README.md\#upper-bound}{288 sample blocks} illustrate the
+local geometry. The assembly of the blocks and the cumulative rounding
+estimate remain manuscript arguments under review.
 \end{document}

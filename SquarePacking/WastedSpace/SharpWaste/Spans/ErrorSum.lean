@@ -23,14 +23,14 @@ open Charging
 variable {ι : Type} {tile : ι → UnitSquare} {δ ρ η κ B H C : ℝ}
     {Q : Tube tile δ} {R : Work}
 
-theorem open_budget (data : Q.Basic)
+theorem open_budget_of_le (time : Q.l ≤ Q.r)
     (i : Integrable (windowDensity tile) volume) :
     Q.budget = ∫ p in Q.region, windowDensity tile (Q.d.physical p) := by
   let w := windowDensity tile ∘ Q.d.physical
   have iw : Integrable w volume := (physical_volume Q.d).integrable_comp_of_integrable i
   have ir := iw.indicator Q.measurable
   change Restart.swept Q.F w Q.a Q.b Q.l Q.r = ∫ p in Q.region, w p
-  rw [Restart.swept,intervalIntegral.integral_of_le (by linarith [data.time] : Q.l ≤ Q.r),
+  rw [Restart.swept,intervalIntegral.integral_of_le time,
     ← integral_Icc_eq_integral_Ioc,integral_Icc_eq_integral_Ioo,
     ← integral_indicator Q.measurable]
   rw [Measure.volume_eq_prod] at ir ⊢
@@ -45,11 +45,16 @@ theorem open_budget (data : Q.Basic)
   have out (y : ℝ) : (y,t) ∉ Q.region := fun h => ht ⟨h.1,h.2.1⟩
   simp only [indicator_of_notMem (out _),integral_zero]
 
+theorem open_budget (data : Q.Basic)
+    (i : Integrable (windowDensity tile) volume) :
+    Q.budget = ∫ p in Q.region, windowDensity tile (Q.d.physical p) :=
+  open_budget_of_le (by linarith [data.time]) i
+
 variable {n : ℕ} {L : ℝ} {P : Packing (Fin n) L L} {α : Type}
     {T : α → Tube P.pinwheelCompletion δ} {S : Finset α} {d : TransportDirection}
 
-theorem sum_budgets (hl : 0 ≤ L) (par : Parallel T) (axis : ∀ i ∈ S, (T i).d = d)
-    (basic : ∀ i ∈ S, (T i).Basic) :
+theorem sum_budgets_of_le (hl : 0 ≤ L) (par : Parallel T) (axis : ∀ i ∈ S, (T i).d = d)
+    (time : ∀ i ∈ S, (T i).l ≤ (T i).r) :
     (∑ i ∈ S, (T i).budget) ≤ (diskArea 200).toReal * P.waste := by
   obtain ⟨iw,mass⟩ := window_density_mass P hl
   let w := fun p => windowDensity P.pinwheelCompletion (d.physical p)
@@ -64,11 +69,16 @@ theorem sum_budgets (hl : 0 ≤ L) (par : Parallel T) (axis : ∀ i ∈ S, (T i)
     _ = ∑ i ∈ S, ∫ p in (T i).region, w p := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [open_budget (basic i hi) iw,axis i hi]
+      rw [open_budget_of_le (time i hi) iw,axis i hi]
     _ ≤ _ := by
       rw [← integral_biUnion_finset S (s := fun i => (T i).region)
         (fun i _ => (T i).measurable) apart (fun _ _ => it.integrableOn)]
       exact setIntegral_le_integral it (ae_of_all _ fun _ => ENNReal.toReal_nonneg)
+
+theorem sum_budgets (hl : 0 ≤ L) (par : Parallel T) (axis : ∀ i ∈ S, (T i).d = d)
+    (basic : ∀ i ∈ S, (T i).Basic) :
+    (∑ i ∈ S, (T i).budget) ≤ (diskArea 200).toReal * P.waste :=
+  sum_budgets_of_le hl par axis (fun i hi => by linarith [(basic i hi).time])
 
 def patchBill (Q : Tube tile δ) (R : Work) :=
   ∫ t in Icc R.first R.last, Q.M * patchError Q R t

@@ -72,7 +72,7 @@ D(k+r)-D(k)\le F(r+1)
 | Long steps | The increase is at most $r$ for $r\ge12$, $r-1$ for $r\ge17$, $r-2$ for $r\ge20$ and $r-3$ for $r\ge22$. |
 | Envelope | $F(k+1)=\min\lbrace D(k+1),F(k)+1\rbrace$ and $0\le D(k)-F(k)\le1$, with the upper gap attained at $k=2$. |
 
-The first step from side one to side two increases $D$ by two. It remains open whether $D(k+1)\le D(k)+1$ for every $k\ge2$ and whether $D$ is nondecreasing.
+The first step from side one to side two increases $D$ by two. For later steps, see the [questions about monotonicity and one-step increases](grid-deficiency.md#open-questions).
 
 [Paper](../papers/twelve-steps-and-a-reusable-corner.pdf) · [Lean proof](../SquarePacking/Deficiency/Steps/Envelope.lean) · [Geometric inequalities and four packings](../verification/external/steps/README.md)
 

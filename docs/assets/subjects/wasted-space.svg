@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">The gaps in a five-square packing</title>
+  <desc id="desc">Diagonal hatching marks the uncovered area between four corner squares and a fifth turned through 45 degrees.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .edge { fill: none; stroke: #243c5d }
+    .gold { fill: #ffdf87; stroke: #9c5400 }
+    .mark { fill: none; stroke: #b25a05 }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .edge { stroke: #a4c5e2 }
+      .gold { fill: #ac7327; stroke: #ffe09a }
+      .mark { stroke: #ffbf6b }
+    }
+  </style>
+  <defs>
+    <pattern id="gaps" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect class="gold" width="5" height="5" stroke-width="0"/>
+      <path class="mark" stroke-width=".95" d="M-1 1L1 -1 M0 5L5 0 M4 6L6 4"/>
+    </pattern>
+  </defs>
+  <g transform="translate(42.515 5.515) scale(1.2)">
+    <rect width="54.142136" height="54.142136" fill="url(#gaps)"/>
+    <path class="tile" stroke-width="1.1" d="M0 0h20v20H0z M34.142136 0h20v20h-20z M0 34.142136h20v20H0z M34.142136 34.142136h20v20h-20z"/>
+    <path class="tile" stroke-width="1.1" d="M27.071068 12.928932L41.213204 27.071068L27.071068 41.213204L12.928932 27.071068Z"/>
+    <rect class="edge" width="54.142136" height="54.142136" stroke-width="1.5"/>
+  </g>
+</svg>

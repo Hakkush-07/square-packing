@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.CubePacking.Asymptotics.CommonAxis
+public import SquarePacking.CubePacking.Asymptotics.DeletionLower
 public import SquarePacking.CubePacking.Asymptotics.DeletionUpper
 public import SquarePacking.CubePacking.Asymptotics.Exterior
 public import SquarePacking.CubePacking.Asymptotics.FaceConservation
@@ -16,6 +17,7 @@ public import SquarePacking.CubePacking.CubicWaste
 
 /-! # Cubic wasted volume, local face-normal conservation, exterior phase, and deletion estimates
 
+`DeletionLower` transfers the planar lower limit with factor 39/28 using the one-plane replay.
 In `SquarePacking.HypercubePacking`, two independent applications of the
 shell recurrence give upper bounds for the cubic deletion threshold.
 

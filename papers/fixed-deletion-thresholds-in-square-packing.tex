@@ -4,23 +4,24 @@
 \usepackage{squarepacking}
 \captionsetup{hypcap=false}
 \paperdetails{Fixed deletion thresholds in square packing}
-  {An inverse relation for grid deficiency, its limiting coefficients and the gaps between thresholds}
+  {The inverse of grid deficiency, its leading constant and the mean gap between thresholds}
 \newcommand{\cm}{c_{\min}}
 \newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
 \newcommand{\source}[2]{\href{\repo/papers/#1.pdf}{\emph{#2}}}
 \newcommand{\lean}[2]{\href{\repo/SquarePacking/Deficiency/Thresholds/#1.lean}{#2}}
+\newcommand{\gridlimit}{\source{the-limiting-grid-deficiency-in-square-packing}{The limiting grid deficiency in square packing}}
 \newcommand{\hosono}{\href{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}{Hosono}}
 \begin{document}
 \maketitle
 \begin{abstract}
-How large must a square grid be before deleting a fixed number of tiles
-never allows a smaller container? The least starting side $K(d)$ for $d$
-deletions has order $d^{8/3}$. We show that its normalized values converge
-if and only if the normalized grid deficiencies converge. Inversion alone
-recovers only the minimum on each tail. A geometric join bounds the part
-lost in passing to that minimum. We also determine the interval of limit
-points, bound the gaps between thresholds and derive finite inequalities
-from individual packings.
+How large must a square grid be before deleting $d$ tiles never allows
+a smaller container? The sharp lower bound for grid deficiency and
+Hosono's construction give $K(d)\sim(9/32768)d^{8/3}$ for the least
+such starting side. Conversely, convergence of $K(d)/d^{8/3}$ forces
+convergence of the normalized grid deficiency. A geometric join
+controls the difference between the deficiency and its minimum on
+each tail. We derive finite bounds from individual packings and show
+that the mean of $(K(d+1)-K(d))/d^{5/3}$ tends to $3/4096$.
 \end{abstract}
 
 \section{The last grid that can shrink}
@@ -62,7 +63,8 @@ two bounds gives the asserted order.
  \quad\Longleftrightarrow\quad
  \lim_{d\to\infty}\frac{K(d)}{d^q}=A^{-q}.}
 \]
-The equivalence leaves existence open. We assume no monotonicity of $\cstar$.
+Neither direction assumes monotonicity of $\cstar$. Section~\ref{sharp}
+applies the sharp value $A=64/18^{3/8}$ to the thresholds and their gaps.
 
 \newpage
 \section{Combining last failures}
@@ -133,20 +135,16 @@ below side $23$ suffice for $K(38)\ge46$ even if a larger packing exists.
 \section{What inversion loses}\label{exc}
 The function $K$ records every tail minimum of $\cstar$. A rise above
 that minimum is invisible to $K$ if a later grid returns to the same
-level. The following elementary join bounds the height of such a rise.
+level. The following join bounds the height of such a rise.
 
 \begin{lemma}\label{join}
 For all $m,n\ge1$, $D(m+n)\le D(m)+D(n)+1$.
 \end{lemma}
-\begin{proof}
-Choose $0<\eta<1$ small enough that the optimal strict counts at
-$m,n$ fit at sides $m-\eta,n-\eta$. In a square of side
-$S=m+n-\eta$ put these packings in $[0,m-\eta]^2$ and $[m,S]^2$.
-Fill $[0,m]\times[m-\eta,S]$ and its transpose with upright grids.
-Their intersection is $[m-\eta,m]^2$, contained in one corner tile
-of each grid. Delete one of those tiles. The resulting strict packing
-has $P(m^-)+P(n^-)+2mn-1$ tiles, as required.
-\end{proof}
+The two compressed squares occupy opposite corners. Two upright grids
+fill the intervening rectangles, losing a single tile where they overlap.
+See \S1 of \source{square-packing-just-below-an-integer}{Square packing just below an integer}
+for the diagram and proof, or the
+\href{\repo/SquarePacking/Deficiency/Coefficients/Join.lean}{Lean proof of the join}.
 
 \noindent Taking $n=1$ gives $D(m+1)\le D(m)+2$, so
 $K(d+2)>K(d)$ by \eqref{move}. No positive threshold occurs three
@@ -265,10 +263,11 @@ Equation~\eqref{loss} now gives $U_k\to A$.
 \end{proof}
 
 \newpage
-\section{Large gaps and sparse jumps}
+\section{What the order bound says about gaps}
 The additive gap $\Delta_d$ and the relative change $K(d+1)/K(d)$
 measure different phenomena. The first must repeatedly be large on
-the scale $d^{5/3}$. A fixed percentage increase can occur only rarely.
+the scale $d^{5/3}$. Even before using the sharp coefficient, the order
+bound limits the number of jumps of a fixed positive percentage.
 
 \begin{proposition}
 With the left side allowed to be infinite,
@@ -293,10 +292,14 @@ product telescopes to $K(n)/K(m)$. Use $K(d)=\Theta(d^q)$ for the
 two stated ranges.
 \end{proof}
 
-\subsection*{Can the exceptional indices disappear?}
-For actual packings this remains open. Even a nondecreasing, subadditive
-integer cost of order $k^p$ can have very large relative jumps in its
-inverse. Here is an abstract example. Set $F(0)=0$ and define
+\subsection*{Why the order alone cannot rule out repeated jumps}
+For square packings $K(d+1)/K(d)\to1$ by Section~\ref{sharp}. Thus for
+each fixed $\varepsilon>0$ only finitely many jumps have relative size
+at least $\varepsilon$. What prevents us from deducing this directly
+from the order $k^p$ and the join?
+
+Consider a nondecreasing, subadditive integer cost with the same order.
+Set $F(0)=0$ and define
 \[
  F(d)=d\,32^{\lfloor\log_8 d\rfloor}\quad(d\ge1),\qquad
  D_0(k)=\min\{d\ge0:k\le F(d)\}.
@@ -327,8 +330,14 @@ gives $D(m)\le4\sqrt{2m}+2$. Hence
 \begin{equation}\label{quad}
  K(d)\ge\left\lceil\frac{(d-1)^2}{32}\right\rceil .
 \end{equation}
-The following comparisons use additional inputs. Each direction uses
-only its own packing estimate.
+The three-orientation construction in
+\source{how-many-orientations-does-strict-compression-need}{How many orientations does strict compression need?}
+gives $u=d+1\le\min\{20t^2,15.24t^2+54t\}$ for $t=m^{1/5}$.
+Solving both inequalities gives
+\begin{equation}\label{three}
+ K(d)\ge\max\left\{\left\lceil(u/20)^{5/2}\right\rceil,
+ \left\lceil\left(\frac{\sqrt{675^2+9525u}-675}{381}\right)^5\right\rceil\right\}.
+\end{equation}
 
 \begin{proposition}\label{explicit}
 With \hosono's Theorem~1 for the lower bound and the estimates in
@@ -357,24 +366,24 @@ sufficient starting sides.
 \noindent To check endpoints exactly, the lower test at side $m$ is
 $(d+1)^8<25^8m^3$. For $d=199$ this rules out $m=256$ by equality.
 In the upper test equality is sufficient. At $d=8$ the general formula
-gives $2944$ exactly. These examples test rounding. They do not give
-the strongest available bounds.
+gives $2944$ exactly. These examples illustrate how equality affects
+rounding in the two tests.
 
 \begin{center}
-\begin{tabular}{rrrr}
+\begin{tabular}{rrrrr}
 \toprule
-$d$ & Lower from \eqref{quad} & Lower from Proposition~\ref{explicit}
-     & Upper from Proposition~\ref{explicit}\\
+$d$ & Lower \eqref{quad} & Lower \eqref{three} & Hosono, lower & Two angles, upper\\
 \midrule
-101 & 313 & 43 & 2\,101\,748\\
-199 & 1\,226 & 257 & 12\,823\,261\\
-1\,000 & 31\,188 & 18\,764 & 950\,000\,000\\
-10\,000 & 3\,124\,376 & 8\,688\,453 & 440\,950\,939\,194\\
+101 & 313 & 59 & 43 & 2\,101\,748\\
+199 & 1\,226 & 317 & 257 & 12\,823\,261\\
+1\,000 & 31\,188 & 17\,722 & 18\,764 & 950\,000\,000\\
+10\,000 & 3\,124\,376 & 7\,808\,875 & 8\,688\,453 & 440\,950\,939\,194\\
 \bottomrule
 \end{tabular}
 \end{center}
-The quadratic estimate is stronger at $1\,000$ deletions. The larger
-exponent in Proposition~\ref{explicit} wins at $10\,000$.
+The quadratic bound is strongest at $1\,000$ deletions. At $10\,000$
+the three-orientation bound more than doubles it, and Hosono's gives
+the largest lower bound.
 
 \subsection*{The first unresolved sides}
 For nine deletions the uniform test starts at $4031$, and a direct
@@ -390,65 +399,61 @@ Consequently any one of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would
 prove $s(58)=8$.
 
 \newpage
-\section{Numerical consequences for the endpoints}
-Theorem~\ref{endpoints} converts coefficient estimates without requiring
-either sequence to converge. Write $L=\liminf_d X_d$ and $H=\limsup_d X_d$.
-For $B,R>0$ we have
+\section{The sharp constant and the mean gap}\label{sharp}
+Recall $p=3/8$, $q=8/3$ and $X_d=K(d)/d^q$. Put
 \[
- \limsup_k U_k\le B\ \Longrightarrow\ L\ge B^{-q},
- \qquad
- \liminf_k U_k\ge R^{1/8}\ \Longrightarrow\ H^3\le 1/R.
+ C_\ast=\frac{64}{18^{3/8}},\qquad b=C_\ast^{-q}=\frac{9}{32768}.
 \]
-The first implication uses $V_k\le U_k$. The second follows from
-$3q=8$, so the decimal bounds below can be checked by cubing rationals.
+The two bounds on the grid deficiency play opposite roles in the inverse
+problem. We use Theorem~\ref{endpoints} to separate them.
 
-\subsection*{A lower bound from a construction}
+\paragraph{An upper bound on the starting side.}
+The wall argument in \gridlimit{} gives $\liminf_k U_k\ge C_\ast$.
+Since the upper endpoint for $X_d$ is $(\liminf_k U_k)^{-q}$, this
+alone gives $\limsup_d X_d\le b$.
+
+\paragraph{A lower bound on the starting side.}
 Building on \href{https://github.com/squarepacker/k2-minus-c-upper/blob/v1.1/paper/paper.tex}{Sungjoon Ryu's construction},
-\hosono's Theorem~2 gives
-$\cstar(k)\le(64/18^p)k^p+O(k^{7/20})$. Since $7/20<p$,
+\hosono's Theorem~2 gives $\cstar(k)\le C_\ast k^p+O(k^{7/20})$.
+Since $7/20<p$ and $V_k\le U_k$, we obtain $\limsup_k V_k\le C_\ast$,
+hence $\liminf_d X_d\ge b$. Combining the bounds gives
 \[
- L\ge\frac{18}{64^{8/3}}=\frac{9}{32768}=0.000274658203125.
+ \boxed{K(d)\sim\frac{9}{32768}d^{8/3}},\qquad
+ \frac{K(d+1)}{K(d)}
+ =\left(1+\frac1d\right)^q\frac{X_{d+1}}{X_d}\longrightarrow1.
 \]
-In particular, for every $a<3/4096$ there are arbitrarily large $d$
-with $\Delta_d>a d^{5/3}$. This follows from the additive gap bound
-and $H\ge L$.
 
-\subsection*{Upper bounds conditional on geometric estimates}
-The two manuscripts below give different hypotheses on $\liminf U_k$.
-The first uses separate horizontal and vertical trajectories. The
-second proposes a stronger joint estimate for intermediate tilts.
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-Input & $R$ in $\liminf U_k\ge R^{1/8}$ & Consequence\\
-\midrule
-\source{separating-the-two-directions-in-square-packing}{Separating the two directions}
- & $54975581388800000/2644666443$ & $H<0.003636920$\\
-\source{middle-angles-in-square-packing}{Middle angles}
- & $439804651110400000/2644666443$ & $H<0.001818460$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The second numerator is eight times the first, halving the exact
-upper bound on $H$. Both rows are conditional. The proposed geometric
-assignment in the second row is still under review.
-
-For any $0<A<\liminf U_k$ there is a starting side $k_0(A)$ such that
-$\cstar(k)\ge Ak^p$ for $k\ge k_0(A)$. This implies only
+\paragraph{What the limit says about gaps.}
+A relative change tending to zero still allows large additive gaps.
+For $\Delta_d=K(d+1)-K(d)$ we have
 \[
- K(d)\le\max\{k_0(A),\lceil(d/A)^q\rceil\}.
+ \boxed{\displaystyle
+ \lim_{n\to\infty}\frac1n\sum_{d=1}^n\frac{\Delta_d}{d^{5/3}}
+ = qb=\frac{3}{4096}.}
 \]
-Without control of $k_0(A)$ even a large coefficient may say little
-about a small value such as $K(9)$.
+Indeed, put $h_d=d((1+1/d)^q-1)$. Substituting $K(d)=d^q X_d$ gives
+\[
+ \frac{\Delta_d}{d^{5/3}}=d(X_{d+1}-X_d)+h_d X_{d+1}.
+\]
+The mean of the first term is $X_{n+1}-n^{-1}\sum_{d=1}^n X_d$, which
+tends to zero. The second term tends to $qb$ since $h_d\to q$.
+The mean alone does not imply convergence of the individual ratios $\Delta_d/d^{5/3}$.
 
-\subsection*{Proofs and inputs}
-The \href{\repo/SquarePacking/Deficiency/Asymptotics.lean}{order theorem}
-combines \source{the-cost-of-shrinking-a-perfectly-tiled-square}{The cost of shrinking a perfectly tiled square}
-with a four-orientation construction. The \lean{Limits}{limit theorems},
-\lean{Gaps}{gap bound}, \lean{Jumps}{jump count}, \lean{Example}{comparison example}
-and \lean{Explicit}{quadratic bound} have Lean proofs without external hypotheses.
-The \href{\repo/docs/verification.md\#fixed-deletion-thresholds}{verification guide}
-lists the geometric checks, strict packings, paper reductions and cited
-inputs for the other statements. Lean checks the \lean{Numerical}{coefficient conversions}
-from the indicated hypotheses.
+\paragraph{Finite bounds.}
+Fix $0<A<C_\ast$. Choose $k_0$ so that $\cstar(k)\ge Ak^p$ for every
+$k\ge k_0$. Then $K(d)\le\max\{k_0,\lceil(d/A)^q\rceil\}$. The limit
+supplies no explicit $k_0$. Section~\ref{finite} gives effective bounds
+for individual values of $d$.
+
+\paragraph{Proofs and inputs.}
+The \href{\repo/SquarePacking/Deficiency/Asymptotics.lean}{order theorem},
+\lean{Limits}{inversion}, \lean{Gaps}{gap bound}, \lean{Jumps}{jump count},
+\lean{Example}{example} and bounds from \lean{Explicit}{two} and
+\lean{Three}{three} orientations have Lean proofs without external hypotheses.
+The \href{\repo/SquarePacking/Deficiency/SharpLimit/Bounds.lean}{upper endpoint bound}
+uses the \href{\repo/SquarePacking/Deficiency/WallSequence.lean}{formal wall argument}.
+The \href{\repo/SquarePacking/Deficiency/SharpLimit.lean}{exact limits}
+take the limsup estimate from Hosono as input. The
+\href{\repo/docs/verification.md\#fixed-deletion-thresholds}{verification guide}
+lists the finite checks and cited results used in the other bounds.
 \end{document}

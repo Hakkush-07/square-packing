@@ -19,7 +19,7 @@ Let $s_d(n)$ be the least side length of a $d$-dimensional cube containing $n$ u
 \[
  s_d(k^d-1)=k\qquad(d,k\ge2).
 \]
-The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also establish a dimension-transfer principle: for each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $\cstar_d(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $\cstar_d(k)+1\ge C_d(\cstar_2(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three we recover the stronger explicit transfer $\cstar_3(k)\ge1+\lfloor 2\cstar_2(k)/3\rfloor$ using an exact computational check of the orientations. No asymptotic estimate for planar deficiency is needed.
+The proof extends a strip-measure argument to arbitrary dimension by using the distribution of a linear combination of independent uniform random variables to estimate sections of a tile near a wall. We also compare waste across dimensions. For each fixed $d\ge2$ there is a constant $C_d>0$ such that $W_d(x)\ge C_dW_2(x)$ for all $x\ge1$, where $W_d$ denotes minimum wasted volume. In particular, writing $\cstar_d(k)$ for the largest number of deletions from a $k^d$-tile grid that do not permit strict compression, we obtain $\cstar_d(k)+1\ge C_d(\cstar_2(k)+1)$. This proof uses local rigidity at a square face of the container, an exact square-inscription lemma and a bound on the volume of gaps near the walls. Both results are computer-free. In dimension three a separate six-face estimate gives $\cstar_3(k)\ge1+\cstar_2(k)$ for $k\ge2$ using a finite orientation certificate and the planar two-deletion theorem.
 \end{abstract}
 \noindent\textit{Keywords:} hypercube packing, square packing, deletion thresholds, sections of cubes, strip measure.\\
 \textit{MSC 2020:} 52C17, 52C15, 52A20.
@@ -45,7 +45,7 @@ Thus the deficiency $D_d(k)$ is the minimum number of deletions needed for stric
 \end{equation}
 Indeed, $P_d(x)$ is constant and equal to the strict packing count for all $x<k$ sufficiently close to $k$.
 
-The planar problem has a substantial literature; see the survey and catalogue in \cite{Atlas}, and \cite{KearneyShiu,Strip} for lower bounds on $s_2(n)$. Friedman's cube-packing catalogue \cite{Friedman} records constructions in dimension three. The Square Packing Atlas \cite[Section 8]{Atlas} explicitly asks whether, for every fixed $j$, the equality $s_3(k^3-j)=k$ holds for all large $k$, and notes the absence of a printed proof of the single-deletion case in its survey. Our first result proves the single-deletion case for all dimensions and all integral side lengths.
+For the planar problem, see the survey and catalogue in \cite{Atlas} and the lower bounds on $s_2(n)$ in \cite{KearneyShiu,Strip}. Friedman's cube-packing catalogue \cite{Friedman} records constructions in dimension three. The Square Packing Atlas \cite[Section 8]{Atlas} asked whether, for every fixed $j$, the equality $s_3(k^3-j)=k$ holds for all large $k$. Our first result proves the single-deletion case for all dimensions and all integral side lengths.
 
 \begin{theorem}[One missing hypercube]\label{thm:one}
 For all integers $d,k\ge2$,
@@ -75,9 +75,10 @@ proves the explicit bound
 \begin{equation}\label{eq:main}
  \cstar_3(k)\ge1+\left\lfloor 2\cstar_2(k)/3\right\rfloor\qquad(k\ge2).
 \end{equation}
-Its proof and the finite orientation certificate appear in \cite{Cube}.
-The arbitrary-dimensional results below hold independently of any growth
-estimate for the planar deficiency.
+The same paper gives a stronger bound by counting at all six faces.
+We compare the two coefficients in Section~\ref{sec:consequences}.
+The arbitrary-dimensional results below are independent of both
+certificates and of any planar growth estimate.
 
 \section{Sections of a unit hypercube}\label{sec:sections}
 Let $Q$ be a unit $d$-cube. Choose intrinsic coordinates so that its vertical unit normal has components
@@ -508,16 +509,29 @@ for the other $L-G$ tiles. Consequently
 \]
 Letting $y\downarrow x$ proves the comparison.
 
-\section{Consequences and further questions}
+\clearpage
+\section{Consequences and further questions}\label{sec:consequences}
 \begin{corollary}[Finite exact values]\label{cor:finite}
-For integers $d,k\ge2$ and $0\le j\le k^d$, the following implications hold:
-\begin{align*}
- &j=1\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
- &1+\lfloor a_d\cstar_2(k)\rfloor\ge j\quad\Longrightarrow\quad s_d(k^d-j)=k,\\
- &1+\lfloor 2\cstar_2(k)/3\rfloor\ge j\quad\Longrightarrow\quad s_3(k^3-j)=k\qquad(d=3).
-\end{align*}
+For integers $d,k\ge2$ and $0\le j\le k^d$, either $j=1$ or
+$j\le1+\lfloor a_d\cstar_2(k)\rfloor$ implies $s_d(k^d-j)=k$.
 \end{corollary}
-The first assertion is unconditional; the second and third follow from the transfer inequalities. In particular, the planar result $s_2(6)=3$ \cite{KearneyShiu} implies $s_3(24)=3$. More generally, all known planar lower bounds on deficiency immediately give corresponding bounds in dimension three through the explicit coefficient. No specific planar bound is used to prove the transfer itself.
+This follows from Theorem~\ref{thm:one} and Corollary~\ref{cor:offset}.
+For $d=3$, \eqref{eq:main} already gives $s_3(24)=3$ from
+$s_2(6)=3$ \cite{KearneyShiu}.
+
+\paragraph{The cubic coefficient.}
+Write $u=\cstar_2(k)$ and $v=\cstar_3(k)$. The half-strip estimate
+of \cite{Cube} gives $v\ge\lceil7u/6\rceil$ for $u\ge2$.
+The planar two-deletion theorem $K(2)=2$ \cite{Thresholds} says
+precisely that $u\ge2$ for every $k\ge2$. Hence
+\[
+ v\ge1+\lfloor a u\rfloor\qquad(0<a<7/6,\ k\ge2).
+\]
+Indeed $v$ is an integer strictly larger than $a u$. In particular
+$a=1$ improves the factor $2/3$ in \eqref{eq:main} with the same
+additive one. This gives $s_3(23)=3$ from the same six-square theorem.
+The endpoint $a=7/6$ with this offset would require more information,
+since both six-face inequalities allow $u=6$, $v=7$.
 
 \begin{corollary}[Transfer of growth]\label{cor:growth}
 If $\cstar_2(k)\to\infty$, then for every fixed $d\ge2$ and every fixed integer $j\ge0$,
@@ -529,7 +543,13 @@ More generally, if $\cstar_2(k)=\Omega(g(k))$ for a nonnegative function $g$, th
 \begin{proof}
 The first two assertions follow from Corollary~\ref{cor:offset} and the last one is Theorem~\ref{thm:waste}.
 \end{proof}
-Several natural questions remain. Can the dimension-dependent constant in \eqref{eq:waste} be made effective and large enough to yield further finite exact values? Can the coefficient $2/3$ in the three-dimensional transfer be improved or obtained without a finite certificate? Is there a corresponding comparison of $W_d$ and $W_m$ for $d>m>2$? The proof of Theorem~\ref{thm:waste} relies on the two-direction fitting lemma, so a transfer directly between higher dimensions would need additional geometric ideas. Finally, the present lower bounds do not determine the optimal growth rates in higher dimensions; constructing packings that approach the lower bounds is a separate problem.
+\paragraph{Further questions.}
+Can one obtain the explicit cubic coefficient $1$ without a finite
+orientation certificate? Can the constants in \eqref{eq:waste} be
+made effective for general $d$ and yield further finite exact values?
+A comparison of $W_d$ with $W_m$ for $d>m>2$ would require a replacement
+for the two-direction fitting lemma in Theorem~\ref{thm:waste}.
+The optimal growth rates in higher dimensions also remain open.
 
 \section*{Formalization}
 Lean verifies Theorems~\ref{thm:one} and~\ref{thm:waste}, the side-two
@@ -540,8 +560,14 @@ volume beneath a nearly seated facet bounds its height. For the other
 tiles meeting the slice, compactness gives a uniform positive lower bound
 on the unused volume near a wall. For the explicit cubic coefficient
 in~\eqref{eq:main}, the Lean proof takes the finite orientation check
-\path{Dichotomy.Covered} as input. Run \path{lake exe checkTwoFace}
+\path{Dichotomy.Covered} as input. Run \texttt{lake exe checkTwoFace}
 in the repository~\cite{Repo} to verify that input with exact arithmetic.
+The improvement in Section~\ref{sec:consequences} uses the half-strip
+tree checked by \texttt{lake exe checkSixFace}. Lean proves the offset
+bound for $u\ge2$ in \path{SquarePacking.CubePacking.cStar_transfer_offset}.
+The
+\href{\repo/blob/main/docs/verification.md\#fixed-deletion-thresholds}{planar inputs to $K(2)=2$}
+are separate.
 
 \section*{Acknowledgments}
 ChatGPT assisted in developing and explaining the mathematical arguments.
@@ -553,6 +579,8 @@ Codex assisted with the Lean formalization and preparation of the manuscript.
 \bibitem{Atlas} E. Daniel, \emph{Square Packing Atlas}, Open problems and conjectures, Section 8, \url{https://evand.github.io/square-packing/problems.html}.
 \bibitem{Friedman} E. Friedman, \emph{Cubes in Cubes}, \url{https://erich-friedman.github.io/packing/cubincub/}.
 \bibitem{Strip} H. Karaku\c{s}, A counterexample to Nagamochi's scoring lemma and a new rectangle packing bound, 2026, \href{https://arxiv.org/abs/2609.37410}{arXiv:2609.37410}.
+\bibitem{Thresholds} H. Karaku\c{s}, \emph{Fixed deletion thresholds in square packing}, 2026.
+\href{\repo/blob/main/papers/fixed-deletion-thresholds-in-square-packing.pdf}{Manuscript}.
 \bibitem{Cube} H. Karaku\c{s}, \emph{From square packing to cube packing},
 2026, \href{\repo/blob/main/papers/from-square-packing-to-cube-packing.pdf}{manuscript and proof}.
 \bibitem{Repo} H. Karaku\c{s}, \emph{Square Packing}, Lean formalization and original manuscript of the dimension-transfer theorem, \url{\repo}.

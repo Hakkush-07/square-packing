@@ -41,9 +41,11 @@ as $k\to\infty$, uniformly in $r$.
 
 At half-integers the leading coefficient is
 $\frac{10}{3}(6\sqrt{2})^{2/5}=7.8405268168\ldots$.
-A separate \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace.lean\#L105}{Lean proof of the matching lower bound}
-shows that for each fixed $0<r<1$ the coefficient in Theorem~\ref{main}
-is sharp even with unrestricted orientations.
+For each fixed $0<r<1$, the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/sharp-waste-at-a-fixed-fractional-part.pdf}{matching lower bound}
+(\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace.lean\#L105}{Lean})
+shows that the coefficient in Theorem~\ref{main} is sharp even with
+unrestricted orientations.
 
 For unrestricted orientations Bui~\cite{bui} and McClenagan~\cite{mcc}
 obtained the upper bound $O(L^{3/5})$. We use the grid and two bands of
@@ -721,8 +723,10 @@ $A+O(k^{-1/20})$.
 Lean checks the \leanfile{CappedScale}{choice of scale},
 \leanfile{Envelope}{uniform waste estimate}, \leanfile{Trial}{trial count},
 \leanfile{Inverse}{two side bounds} and \leanfile{FirstExtra}{limsup}.
-The large constants and thresholds
-are sufficient for these estimates and have not been optimized.
+The sufficient constants and thresholds have not been optimized.
+The matching lower bound in
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-first-extra-square-and-the-waste-transition.pdf}{\emph{The first extra square and the waste transition}}
+gives a limit equal to $\frac{10}{3}3^{2/5}$ in Corollary~\ref{extra}.
 
 \clearpage
 \section{Reusing one positive tilt}\label{three}
@@ -751,8 +755,8 @@ For each fixed $0<r<1$, the limit in Section~1 and the separate
     \le\limsup_{k\to\infty}\frac{\withangles{W}{3}(k+r)}{W(k+r)}
     \le (32/27)^{1/5}.
 \]
-The size of the gap is unknown. We give the changes to the construction
-below. The \threefile{Upper}{formal construction} also checks explicit
+These estimates bound the relative gap. We give the changes to the
+construction below. The \threefile{Upper}{formal construction} also checks explicit
 constants in the error estimates.
 
 \subsection{Two different spacings}

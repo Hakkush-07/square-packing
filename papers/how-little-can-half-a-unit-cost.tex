@@ -28,8 +28,9 @@ for bounded boards. Containment and disjointness of interiors are closed
 conditions, so the minimum is attained.
 
 The asymptotic lower bound $W(k+\half)\gg k^{3/5}$ \cite{halfunit}
-ensures that the waste eventually exceeds any fixed constant. It leaves
-a finite question with no evident cutoff. Starting at $6.5$, can a
+ensures that the waste eventually exceeds any fixed constant.
+Even the \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/sharp-waste-at-a-fixed-fractional-part.pdf}{sharp leading coefficient}
+leaves a finite question. Starting at $6.5$, can a
 larger half-integer board ever waste less than the ordinary grid on the
 first board?
 
@@ -490,6 +491,12 @@ Khalili and Gharabaghi, Hosono, and Greff in the
 \repo{verification/external/square-packing/data}{survey extract}.
 The theorem uses those inequalities as inputs. None of the preceding
 results requires them.
+
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/a-growing-area-correction-for-square-packing.pdf}{five-unit comparison}
+extends Theorem~\ref{grid} to $10\le k\le20$ and $k\ge610$.
+In all these ranges, including $6\le k\le9$, the grid stays optimal
+through $x=\sqrt{k^2+6}$, since one extra tile would leave at most
+five units of waste.
 
 \section{Reproduction and scope}
 From the repository root, the command

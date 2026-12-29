@@ -4,7 +4,7 @@
 
 **What is the smallest square that holds $n$ unit squares?** Write $s(n)$ for its side length. The tiles may turn independently and touch along their boundaries. Their interiors must be disjoint.
 
-For example, **$s(281)=17$**. The [side-17 certificate](#eight-deletions-from-a-square-grid) rules out every smaller square. Any packing of 285 tiles contains 281 of them, so it too needs side at least 17. Choosing cells of the $17\times17$ grid gives the matching upper bound for every count from 281 through 289.
+For example, **$s(281)=17$**. The [side-17 certificate](#eight-deletions-from-a-square-grid) rules out every smaller square. Any packing of 285 tiles contains 281 of them, so it too needs side at least 17. Choosing cells of the $17\times17$ grid gives the matching upper bound for every count from 281 through 289. [Lean interval](../SquarePacking/Finite/EightDeletions/Selectors.lean#L204) · [Coverage check and rounding argument](../verification/external/eight-deletions/selectors/README.md)
 
 ## Results by count
 
@@ -94,7 +94,7 @@ W(k+r)\ge\min\lbrace5,8r\rbrace\qquad(k\ge6,\quad 0\le r<1).
 
 With at most $k^2$ tiles the waste is at least $2kr+r^2\ge8r$. With $m>0$ extra tiles, subtracting $8r$ from the waste gives $(k+r-4)^2-(k-4)^2-m$. Solving for the side gives the shifted square root. Outside the [five-unit ranges](#five-units-above-the-area-bound), a short perimeter estimate leaves 423 pairs to check. One periodic cover of side $21.1936$ and its extensions handle them all.
 
-[A simple lower bound for square packing](../papers/a-simple-lower-bound-for-square-packing.pdf) · [LaTeX](../papers/a-simple-lower-bound-for-square-packing.tex) · [Exact checks](../verification/external/interpolation/README.md#three-term-bound) · [Proof coverage](verification.md#three-term-bound)
+[A simple lower bound for square packing](../papers/a-simple-lower-bound-for-square-packing.pdf) · [LaTeX](../papers/a-simple-lower-bound-for-square-packing.tex) · [Exact checks](../verification/external/interpolation/README.md#three-term-bound) · [Partial Lean](../SquarePacking/Finite/Simple.lean#L100) · [Geometric inputs and cited bounds](verification.md#three-term-bound)
 
 ## Selected constructions
 
@@ -140,7 +140,7 @@ For example, adding fifteen periods to the board of side $17.3568$ gives a cover
 python3 -IB verification/external/interpolation/bound.py --details 1040
 ```
 
-The [interpolation calculator](../verification/external/interpolation/README.md#interpolation-alone) takes the best bound from 62 profiles and the area bound. [Paper](../papers/tapered-interpolation.pdf) · [LaTeX](../papers/tapered-interpolation.tex) · [Proof coverage](verification.md#tapered-interpolation)
+The [interpolation calculator](../verification/external/interpolation/README.md#interpolation-alone) takes the best bound from 62 profiles and the area bound. [Paper](../papers/tapered-interpolation.pdf) · [LaTeX](../papers/tapered-interpolation.tex) · [Partial Lean](../SquarePacking/Finite/Interpolation.lean#L48) · [Cover checks and geometric inputs](verification.md#tapered-interpolation)
 
 ### Five units above the area bound
 
@@ -164,7 +164,7 @@ For **$k\ge21$**, it suffices that **$m\ge124$ or $266m>123k$**. For $21\le k\le
 
 For $21\le k\le624$ the [finite check](../verification/external/interpolation/README.md#five-unit-bound) covers **372,471 of 389,580 counts**. Interpolation, [eight deletions](#eight-deletions-from-a-square-grid) and [de Winter’s deletion bound](https://squaremath.org/result/t-458.html) account for 271,326. The perimeter tests add 101,145. The first count outside these tests is $442$. For $k=21$ they cover $443$ through $483$.
 
-[Five units above the area bound](../papers/five-units-above-the-area-bound.pdf) · [LaTeX](../papers/five-units-above-the-area-bound.tex) · [Interpolation example](../papers/tapered-interpolation.pdf#page=7) · [Verification](verification.md#five-units-above-the-area-bound)
+[Theorem 1 in A growing area correction for square packing](../papers/a-growing-area-correction-for-square-packing.pdf) · [Proof and grid comparison](../papers/a-growing-area-correction-for-square-packing.pdf#page=9) · [LaTeX](../papers/a-growing-area-correction-for-square-packing.tex) · [Interpolation example](../papers/tapered-interpolation.pdf#page=7) · [Partial Lean](../SquarePacking/Finite/FiveUnits.lean#L90) · [Layer estimates, cited bounds and checks](verification.md#five-units-above-the-area-bound)
 
 ### A growing area correction
 
@@ -176,7 +176,7 @@ s(n)^2\ge\min\left\lbrace (k+1)^2,n+\max\left\lbrace 5,(k/14)^{3/8}\right\rbrace
 
 The second entry is a strict lower bound whenever $s(n)<k+1$. The power first exceeds five at **$k=1024$**. At $k=3584$ it equals eight, so even $3584^2+1$ tiles need side strictly greater than $\sqrt{3584^2+9}$. From $k=3097313$ the denominator improves from 14 to 11.
 
-At larger scales, [four more choices of the Fourier parameters](../papers/a-growing-area-correction-for-square-packing.pdf#page=11) improve the denominator further. The last column also gives a [deletion bound](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid).
+At larger scales, [four more choices of the Fourier parameters](../papers/a-growing-area-correction-for-square-packing.pdf#page=18) improve the denominator further. The last column also gives a [deletion bound](grid-deficiency.md#an-explicit-deletion-bound-for-every-grid).
 
 | $k$ at least | $11\cdot10^8$ | $13\cdot20^8/2$ | $9\cdot100^8/2$ | $3\cdot10^{24}$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -202,7 +202,7 @@ python3 -IB verification/external/interpolation/lower.py --details 390937 391250
 python3 -IB verification/external/interpolation/lower.py --no-reports --details 37 42 43 58 93
 ```
 
-[A growing area correction for square packing](../papers/a-growing-area-correction-for-square-packing.pdf) · [LaTeX](../papers/a-growing-area-correction-for-square-packing.tex) · [Proof coverage](verification.md#a-growing-area-correction)
+[Theorem 2 in A growing area correction for square packing](../papers/a-growing-area-correction-for-square-packing.pdf) · [Comparison with interpolation](../papers/a-growing-area-correction-for-square-packing.pdf#page=19) · [LaTeX](../papers/a-growing-area-correction-for-square-packing.tex) · [Partial Lean](../SquarePacking/Finite/Growth.lean#L78) · [Chord and Fourier estimates and checks](verification.md#a-growing-area-correction)
 
 ### Fifteen strict side bounds
 
@@ -213,7 +213,7 @@ The [original fifteen measures](../verification/external/square-packing/data/fin
 - The cases 65 and 83 enter the [comparison with the grid](wasted-space.md#when-can-a-packing-beat-the-grid). At 65 the margin in the waste inequality is only $8.366602^2-65-5=0.000029026404$.
 - For 42, 74 and 93 tiles the original strict lower bounds were $6.8729$, $8.8882$ and $9.9$. The table uses the stronger [seven-deletion results](#seven-deletions-from-a-square-grid). The earlier proof already excludes 93 tiles at side $9.9$, so the [waste there](../SquarePacking/Finite/Endpoints.lean#L113) is at least $9.9^2-92=6.01$.
 
-**Verification.** Lean [deduces strict inequalities](../SquarePacking/Finite/Endpoints.lean#L63) from the measures. The [finite checks](verification.md#finite-squares-and-half-integer-rectangles) bound the mass and check coverage over all tile placements. The separate grid comparison also uses [32 cited bounds](../verification/external/square-packing/data/survey.csv).
+**Verification.** Lean [deduces strict inequalities](../SquarePacking/Finite/Endpoints.lean#L63) from the measures. The triangle test uses the [planar Brunn–Minkowski inequality](../SquarePacking/Finite/Patches/Triangle.lean#L27). The [finite checks](verification.md#finite-squares-and-half-integer-rectangles) bound the mass and check coverage over all tile placements. The separate grid comparison also uses [32 cited bounds](../verification/external/square-packing/data/survey.csv).
 
 [Finite measures in the paper](../papers/how-little-can-half-a-unit-cost.pdf#page=3) · [All 47 inputs](../verification/external/square-packing/inputs.txt) · [Minimum sides from the strip measure](square-packing.md#minimum-side-lengths-from-the-strip-measure)
 
@@ -235,7 +235,7 @@ The [corner obstruction](../verification/external/six-deletions/README.md#limits
 
 **Consequence for cubes.** The [six-face transfer](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) turns the square theorem into $s_3(k^3-7)=k$ for $k\ge9$.
 
-**Verification.** Lean proves the [rectangle bound](../SquarePacking/Finite/SixDeletions.lean#L21), [side nine](../SquarePacking/Finite/SixDeletions.lean#L41) and the [uniform square theorem](../SquarePacking/Finite/SixDeletions.lean#L55). The [external checks](../verification/external/six-deletions/README.md) verify the wall and corner estimates, check the side-nine data in two ways and replay the four earlier certificates.
+**Lean + computation.** Lean proves the [rectangle bound](../SquarePacking/Finite/SixDeletions.lean#L21), [side nine](../SquarePacking/Finite/SixDeletions.lean#L41) and the [uniform square theorem](../SquarePacking/Finite/SixDeletions.lean#L55). The [external checks](../verification/external/six-deletions/README.md) verify the wall and corner estimates, check the side-nine data in two ways and replay the four earlier certificates.
 
 [Paper](../papers/six-deletions-from-a-square-grid.pdf) · [LaTeX source](../papers/six-deletions-from-a-square-grid.tex) · [Lean theorems](../SquarePacking/Finite/SixDeletions.lean) · [Verification](verification.md#six-deletions)
 
@@ -271,7 +271,7 @@ Can $k^2-7$ unit squares fit below side $k$? For $11\le k\le14$ the answer is **
 
 **Larger boards.** For [137](../SquarePacking/Finite/SevenDeletions.lean#L51), [162](../SquarePacking/Finite/SevenDeletions.lean#L54) and [189](../SquarePacking/Finite/SevenDeletions.lean#L57) tiles we can separate the closed tiles by enlargement and check the charge on each tile directly. The [combined seven-deletion range](grid-deficiency.md#guarantees-for-larger-grids) uses the separate results of [de Winter](https://github.com/jlevy/squares/issues/1325), [his further finite calculations](https://github.com/jlevy/squares/issues/1330) and [Vachharajani](https://github.com/jlevy/squares/issues/1331).
 
-**Verification.** Lean [constructs the fields](../SquarePacking/Finite/SevenDeletions/Lines.lean) and [assigns the payments](../SquarePacking/Finite/SevenDeletions/Requests.lean) from local interval and graph tests. The [eight replays and real-arithmetic checks](../verification/external/seven-deletions/README.md) supply those tests.
+**Lean + computation.** Lean [constructs the fields](../SquarePacking/Finite/SevenDeletions/Lines.lean) and [assigns the payments](../SquarePacking/Finite/SevenDeletions/Requests.lean) from local interval and graph tests. The [eight replays and real-arithmetic checks](../verification/external/seven-deletions/README.md) supply those tests.
 
 **Consequence for cubes.** The [combined planar result](../SquarePacking/Finite/SevenDeletions.lean#L77) and the [half-strip transfer](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) give $s_3(n)=k$ for $k^3-9\le n\le k^3$ at every $k\ge11$. [Lean proof and inputs](../SquarePacking/CubePacking/NineDeletions.lean#L26)
 
@@ -303,7 +303,7 @@ The five cases proved here sharpen [Joost de Winter’s earlier lower bounds](ht
 
 The [Lean corollary](../SquarePacking/Finite/EightDeletions.lean#L170) combines the five local certificates with four cited inputs. These are [Vachharajani at 16](https://github.com/jlevy/squares/issues/1444), [de Winter at 22](https://github.com/jlevy/squares/issues/1416), [Tessera at 23](https://github.com/jlevy/squares/issues/1405) and [asa.jp after Vachharajani from 24 onward](https://github.com/jlevy/squares/issues/1399). Vachharajani’s submission also reports $s(521)=23$. Each local proof is independent of those equalities.
 
-**Verification.** Each Lean interval theorem takes the exact mass and single-tile coverage as hypotheses. [Lean evaluates the masses](../verification/external/eight-deletions/Check.lean) from the files in the table. Separate programs check the placements. The interval and rounding arguments for [selectors](../verification/external/eight-deletions/selectors/PROOF.md) and [area and lines](../verification/external/eight-deletions/PROOF.md) are written proofs outside Lean.
+**Lean + computation.** Each Lean interval theorem takes the exact mass and single-tile coverage as hypotheses. [Lean evaluates the masses](../verification/external/eight-deletions/Check.lean) from the files in the table. Separate programs check coverage over all placements. Written proofs justify the interval bounds and rounding used by the [selector checker at sides 17–18](../verification/external/eight-deletions/selectors/PROOF.md) and the [area and line checker at sides 19–21](../verification/external/eight-deletions/PROOF.md).
 
 [Selector proof and checks for 17–18](../verification/external/eight-deletions/selectors/README.md) · [Area and line proof and checks for 19–21](../verification/external/eight-deletions/README.md) · [Verification scope](verification.md#eight-deletions)
 
@@ -330,8 +330,8 @@ The [proof coverage guide](verification.md#proof-coverage) explains the labels. 
 | Rectangle bound from side 14 | **Lean + computation** · [Wall budget](../SquarePacking/Finite/SixDeletions/Budget.lean) · [Cap and line density](../SquarePacking/Finite/SixDeletions/CapLine.lean) · [Local interpolation](../SquarePacking/Finite/SixDeletions/Interpolation.lean) · [Extension to rectangles](../SquarePacking/Finite/SixDeletions/Extension.lean) · [Checks](verification.md#six-deletions) |
 | 43 and 58 | **Lean + computation** · [Line and selector budgets](../SquarePacking/Finite/SixDeletions/Shortened.lean#L42) · [Checks](verification.md#lower-bounds-for-43-and-58-squares) |
 | Seven deletions at sides 7–14 | **Lean + computation** · [Ownership and selector counting](../SquarePacking/Finite/SevenDeletions/Charge.lean) · [Rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) · [Eight checks](verification.md#seven-deletions) |
-| Eight deletions at sides 17–18 | **Lean + computation** · [Point test](../SquarePacking/Finite/EightDeletions/Selectors.lean#L107) · [Selector counting](../SquarePacking/Finite/EightDeletions/Selectors.lean#L161) · [Coverage](../verification/external/eight-deletions/selectors/README.md#replay) |
-| Eight deletions at sides 19–21 | **Lean + computation** · [Reflected charges](../SquarePacking/Finite/EightDeletions.lean#L63) · [Disjoint counting](../SquarePacking/Finite/EightDeletions.lean#L99) · [Coverage](../verification/external/eight-deletions/README.md#replay) |
+| Eight deletions at sides 17–18 | **Lean + computation** · [Point test](../SquarePacking/Finite/EightDeletions/Selectors.lean#L107) · [Selector counting](../SquarePacking/Finite/EightDeletions/Selectors.lean#L161) · [Coverage](../verification/external/eight-deletions/selectors/README.md#replay) · [Interval and rounding argument](../verification/external/eight-deletions/selectors/PROOF.md) |
+| Eight deletions at sides 19–21 | **Lean + computation** · [Reflected charges](../SquarePacking/Finite/EightDeletions.lean#L63) · [Disjoint counting](../SquarePacking/Finite/EightDeletions.lean#L99) · [Coverage](../verification/external/eight-deletions/README.md#replay) · [Interval and rounding argument](../verification/external/eight-deletions/PROOF.md) |
 | Selected constructions | **Computation** · [Rational layouts](../verification/external/goebel/README.md) · [Exact coordinates at 2,127](../verification/external/tilted-rows/README.md#exact-coordinates) · Lean also [assembles the 1,309 tiles](../SquarePacking/Finite/Goebel/Composition.lean) from the two checked blocks. |
 
 The [corner obstruction](../SquarePacking/Finite/SixDeletions/ProbeLimits.lean) explains why the weights had to change. The proof of $s(75)=9$ uses only the final side-nine certificate.

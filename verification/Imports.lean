@@ -64,6 +64,11 @@ def main : IO Unit := do
         `WastedSpace.GridThreshold.PhaseCount, `WastedSpace.GridThreshold.StrictSign]),
       (`WastedSpace.GridThreshold.Obstruction, [`WastedSpace.GridThreshold.StrictSign,
         `WastedSpace.GridThreshold.CutoffFourier, `WastedSpace.GridThreshold.SmoothedDerivatives]),
+      -- SharpLimit reaches the wall argument and its local estimates. They may
+      -- reuse the scalar budget lemma, but require none of the earlier
+      -- path, middle-angle or signed-block arguments.
+      (`Deficiency.SharpLimit, [`Deficiency.Coefficients.Paths, `Deficiency.Coefficients.Charging,
+        `Deficiency.Coefficients.Middle, `Deficiency.Coefficients.Blocks]),
       (`Finite.Goebel, [`Finite.Measure, `WastedSpace]),
       (`Finite.Grid, [`Finite.HalfIntegers, `Finite.Goebel, `WastedSpace]),
       (`Finite.HalfIntegers, [`Finite.Endpoints, `Finite.Goebel, `WastedSpace]),
@@ -88,6 +93,9 @@ def main : IO Unit := do
       (`CubePacking.TenDeletions, [`CubePacking.SevenDeletions, `CubePacking.GridCover]),
       (`CubePacking.ElevenDeletions, [`Finite.SevenDeletions, `Finite.EightDeletions,
         `CubePacking.SevenDeletions, `CubePacking.GridCover]),
+      -- The cubic lower bound uses the planar wall argument without a two-sided limit.
+      (`CubePacking.Asymptotics.DeletionLower, [`Deficiency.SharpLimit,
+        `CubePacking.Asymptotics.DeletionUpper, `CubePacking.Asymptotics.Staircase]),
       -- Each cubic upper bound should build with its own planar construction.
       (`CubePacking.Asymptotics.DeletionUpper, [`CubePacking.Asymptotics.Staircase]),
       (`CubePacking.Asymptotics.Staircase, [`Deficiency.Asymptotics]),

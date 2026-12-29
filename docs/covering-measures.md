@@ -4,6 +4,8 @@
 
 **How many orientations keep the best covering measure close to the area of the board?** No fixed finite list works for arbitrarily large boards. Through side $N$, the minimum number of nonzero orientations in one common list grows as $\Theta_C(\log\log N)$ for any sufficiently large fixed saving bound $C$. Integer sides alone force this growth. A nested family of lists works for every real side through $N$.
 
+**Partial Lean.** The [lower bound on the list length](../SquarePacking/Covering/Obstruction.lean#L40) is proved in Lean. The matching bounds for [integer](../SquarePacking/Covering/Sparse.lean#L83) and [real sides](../SquarePacking/Covering/Sparse.lean#L91) use [weighted estimates](../SquarePacking/Covering/Sparse/Bounded.lean#L24) proved in the [paper](../papers/bounded-savings-for-square-covering-measures.pdf).
+
 ## The model
 
 On the **open board** $B_L=(0,L)^2$, test every **closed unit square** $Q\subset B_L$ whose orientation belongs to $\Theta$. A cover is a finite nonnegative Borel measure $\mu$ giving each test mass at least one. It can place mass on points or lines. Write
@@ -17,21 +19,21 @@ Area measure gives zero saving. Testing more orientations can only increase the 
 
 ## Results
 
-| Setting | Result |
-| --- | --- |
-| [One list for sides through $N$](#how-many-angles-must-a-common-list-contain) | $m_C(N)=\Theta_C(\log\log N)$ for every fixed $C\ge C_0$. The [construction](#a-nested-list-of-tilts) uses both signs of at most 19 tilts per level. |
-| [All tilts up to thirty degrees](#bounded-savings) | If $[-\pi/6,\pi/6]\subseteq\Theta$, then $0\le S_\Theta(L)\le C$ for every real $L>0$. The same constant bounds the saving on rectangles of aspect ratio at most two. |
-| [Restricted angles](#restricted-angles) | With $\lvert\sin\theta\rvert\le1/q$, the worst saving at offset $\alpha$ below an integer has order $q+\alpha q^2$ for $0\le\alpha\le1/2$. |
-| [Mass near the walls](#where-the-line-mass-must-lie) | For the nested list, any fixed positive saving requires mass of order at least $k$ on the ends of the middle integer grid lines. |
-| [Directional selectors](#directional-selectors) | Under fifth-order agreement with points outside weight $W$, the saving is at most $8W+O(k^{1/3})$. |
-| [Excess in the interior](#how-the-rectangle-bound-works) | For a cover of mass at most the board area under the same tests, an axis-parallel interior rectangle at distance at least $r>0$ from each wall has excess mass at most $4CT/r$, where $T$ is the longer board side. |
-| [A profile along one wall](#a-profile-along-one-wall) | At depth $H\ge22$, a fractional construction using upright rows and dyadic sines loses at most $44/H$ per unit length of wall. |
-| [Upright tests alone](#when-upright-tests-suffice) | At side $L>0$ the minimum mass is $(\lceil L\rceil-1)^2$. Zero extra angles suffice through integer side $N$ exactly when $C\ge2N-1$. |
-| [Any list of $n$ nonzero tilts](#why-fewer-angles-fail) | For any integer $d\ge1$, some $2d\le k\le 2d(33d^2)^{2^n-1}$ has $S_\Theta(k)>d$. |
-| [One fixed list](#choosing-the-line-spacing) | $S_\Theta(k)\gtrsim_\Theta k^{1/(n+1)}$ along arbitrarily large integer sides. |
-| [A common cosine denominator $m$](#a-cover-made-of-lines) | If $m\cos\theta$ is an integer for every listed tilt in $[-\pi/4,\pi/4)$, then $S_\Theta(k)\ge k/m$ for every integer $k\ge1$. |
-| [Fractional packing](#the-dual-packing) | For any orientation set, even an infinite one, the supremum of finite fractional packing weights equals the minimum cover cost. |
-| [Ordinary packing](#strict-compression) | Every ordinary packing at a strictly smaller side using the tested orientations has at most $\tau_\Theta(L)$ tiles. In particular $S_{\mathrm{all}}(k)\le D(k)$. |
+| Setting | Result | Proof and inputs |
+| --- | --- | --- |
+| [One list for sides through $N$](#how-many-angles-must-a-common-list-contain) | $m_C(N)=\Theta_C(\log\log N)$ for every fixed $C\ge C_0$. The [construction](#a-nested-list-of-tilts) uses both signs of at most 19 tilts per level. | [Lean lower bound](../SquarePacking/Covering/Obstruction.lean#L40) · [Partial Lean upper bound](verification.md#covering-measures) |
+| [All tilts up to thirty degrees](#bounded-savings) | If $[-\pi/6,\pi/6]\subseteq\Theta$, then $0\le S_\Theta(L)\le C$ for every real $L>0$. The same constant bounds the saving on rectangles of aspect ratio at most two. | [Partial Lean](../SquarePacking/Covering/Bounded.lean#L93) · Weighted band estimates |
+| [Restricted angles](#restricted-angles) | With $\lvert\sin\theta\rvert\le1/q$, the worst saving at offset $\alpha$ below an integer has order $q+\alpha q^2$ for $0\le\alpha\le1/2$. | [Lean lower bound](../SquarePacking/Covering/Restricted/Strips.lean#L214) · [Partial Lean upper bound](../SquarePacking/Covering/Restricted/Bounded.lean#L151) |
+| [Mass near the walls](#where-the-line-mass-must-lie) | For the nested list, any fixed positive saving requires mass of order at least $k$ on the ends of the middle integer grid lines. | [Partial Lean](../SquarePacking/Covering/Sparse/Localization.lean#L113) · Line estimates |
+| [Directional selectors](#directional-selectors) | Under fifth-order agreement with points outside weight $W$, the saving is at most $8W+O(k^{1/3})$. | [Partial Lean](../SquarePacking/Covering/Restricted/Selectors.lean#L151) · Restricted angles and [choice of exponent](verification.md#covering-measures) |
+| [Excess in the interior](#how-the-rectangle-bound-works) | For a cover of mass at most the board area under the same tests, an axis-parallel interior rectangle at distance at least $r>0$ from each wall has excess mass at most $4CT/r$, where $T$ is the longer board side. | [Lean in terms of the worst saving](../SquarePacking/Covering/Rectangles.lean#L161) · The constant uses the rectangle bound |
+| [A profile along one wall](#a-profile-along-one-wall) | At depth $H\ge22$, a fractional construction using upright rows and dyadic sines loses at most $44/H$ per unit length of wall. | [Lean for the row model](../SquarePacking/Covering/Wall.lean#L245) · [Manuscript, §8](../papers/bounded-savings-for-square-covering-measures.pdf) for the tiles |
+| [Upright tests alone](#when-upright-tests-suffice) | At side $L>0$ the minimum mass is $(\lceil L\rceil-1)^2$. Zero extra angles suffice through integer side $N$ exactly when $C\ge2N-1$. | [Lean](../SquarePacking/Covering/Upright.lean#L40) · [Cutoff](../SquarePacking/Covering/Sparse.lean#L100) |
+| [Any list of $n$ nonzero tilts](#why-fewer-angles-fail) | For any integer $d\ge1$, some $2d\le k\le 2d(33d^2)^{2^n-1}$ has $S_\Theta(k)>d$. | [Lean](../SquarePacking/Covering/Obstruction.lean#L31) |
+| [One fixed list](#choosing-the-line-spacing) | $S_\Theta(k)\gtrsim_\Theta k^{1/(n+1)}$ along arbitrarily large integer sides. | [Lean](../SquarePacking/Covering/Obstruction.lean#L103) |
+| [A common cosine denominator $m$](#a-cover-made-of-lines) | If $m\cos\theta$ is an integer for every listed tilt in $[-\pi/4,\pi/4)$, then $S_\Theta(k)\ge k/m$ for every integer $k\ge1$. | [Lean](../SquarePacking/Covering/Certificate.lean#L59) |
+| [Fractional packing](#the-dual-packing) | For any orientation set, even an infinite one, the supremum of finite fractional packing weights equals the minimum cover cost. | [Lean](../SquarePacking/Covering/Duality.lean#L102) |
+| [Ordinary packing](#strict-compression) | Every ordinary packing at a strictly smaller side using the tested orientations has at most $\tau_\Theta(L)$ tiles. In particular $S_{\mathrm{all}}(k)\le D(k)$. | [Lean](../SquarePacking/Covering/Transfer.lean#L52) |
 
 ## Bounded savings
 
@@ -281,7 +283,7 @@ The [restricted-angle bound](#restricted-angles) therefore yields $k^2-T\le8W+O(
 
 Suppose the error is at most $M\lvert\sin\theta\rvert^b$ in a fixed neighborhood of zero, uniformly across boards, with $b\ge3$. Taking $q=k^{2/(b+1)}$ gives $k^2-T\le8W+O_M(k^{2/(b+1)})$. Fifth-order agreement gives an error of order $k^{1/3}$. For $b>13/3$, saving a fixed positive multiple of $k^{3/8}$ requires $W=\Omega(k^{3/8})$.
 
-This condition concerns the behavior of a family of selectors as $k$ grows. It imposes no such agreement assumption on the [finite certificates](finite-square-packing.md#eight-deletions-from-a-square-grid). The general selector problem remains open.
+This condition concerns the behavior of a family of selectors as $k$ grows. It imposes no such agreement assumption on the [finite certificates](finite-square-packing.md#eight-deletions-from-a-square-grid).
 
 [Proposition 13](../papers/bounded-savings-for-square-covering-measures.pdf#page=22) · [Reduction in Lean](../SquarePacking/Covering/Restricted/Selectors.lean#L98) · [Power bound](../SquarePacking/Covering/Restricted/Selectors.lean#L151)
 

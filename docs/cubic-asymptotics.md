@@ -11,15 +11,16 @@ At a given grid side $k$, abbreviate $c_i^{\ast}(k)$ to $c_i$ for dimensions $i=
 
 | Question | Mathematical result | Status and proof |
 | --- | --- | --- |
-| [How much volume must go unused?](#wasted-volume-at-real-side-lengths) | $W_3(L)\lesssim L^{3/2}$ for every $L\ge1$, with a construction for rectangular boxes as well. | Unconditional construction in Section 10, verified in Lean. |
+| [How much volume must go unused?](#wasted-volume-at-real-side-lengths) | $W_3(L)\lesssim L^{3/2}$ for every $L\ge1$, with a construction for rectangular boxes as well. | Unconditional construction in Section 10, verified in [Lean](../SquarePacking/CubePacking/CubicWaste.lean#L82). |
 | [Is this order sharp?](#phase-transport-at-nonintegral-sides) | Assuming the boundary phase estimate, $W_3(k+r)=\Theta_r(k^{3/2})$ for each fixed $0<r<1$, including $r=1/2$. | Theorem 1.3 gives the lower bound. The derivation of its phase estimate in Section 5 is under review. |
 | [How many deletions suffice to shrink the grid?](#the-shell-construction-and-strict-compression) | $c_3\lesssim k^{11/8}$ by adding shells with planar packings on their faces. | [Complete Lean proof](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) using the four-orientation construction. |
-| [How many deletions are necessary?](#local-conservation-and-the-deletion-count) | The selected-line counting estimate would give $c_3\gtrsim k^{13/12}$. | Lean verifies the deduction in Theorem 1.2. The derivation of its counting estimate in Section 7 is under review. |
+| [How many deletions are necessary?](#a-lower-bound-from-the-planar-coefficient) | The lower limit of $D_3(k)/k^{3/8}$ is at least $(39/28)C_\ast=30.1550019\ldots$. | [Lean and one orientation check](verification.md#finite-transfers-from-the-plane). |
+| [What would the counting estimate imply?](#local-conservation-and-the-deletion-count) | The selected-line counting estimate would give $c_3\gtrsim k^{13/12}$. | Lean verifies the deduction in Theorem 1.2. The derivation of its counting estimate in Section 7 is under review. |
 | [What do the newer estimates give?](#further-draft-bounds) | $k^{8/7}\lesssim c_3\lesssim k^{14/11}$ | Separate draft arguments. The lower bound uses local conservation. The upper construction is independent of it. |
 | [What transfers from the plane?](#packing-cubes-in-three-dimensions) | $W_3(L)\ge W_2(L)/3$ for $L\ge1$. A planar obstruction with $j\ge2$ deletions gives a cubic obstruction with $j+1$ deletions. | Lean reductions with [external orientation checks](verification.md#finite-transfers-from-the-plane). |
-| [How many cubes can we remove and still force side $k$?](#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [Seven](#seven-deletions-from-a-cubic-grid) from $k=5$, nine from $11$, ten from $16$ and eleven from $32$. | Lean deductions from the planar results and half-strip check, with weighted planes for sides 5–8. |
+| [How many cubes can we remove and still force side $k$?](#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [Seven](#seven-deletions-from-a-cubic-grid) from $k=5$, nine from $11$, ten from $16$ and eleven from $32$. | [Lean + computation](verification.md#finite-transfers-from-the-plane) with [local and cited planar bounds](grid-deficiency.md#guarantees-for-larger-grids). Sides 5–8 use [weighted planes](verification.md#weighted-planes). |
 
-The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) treats finite deletion bounds. The [working manuscript on cubic asymptotics](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) contains the direct construction and the analytic arguments under review. [Transfer source](../papers/from-square-packing-to-cube-packing.tex) · [Asymptotics source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
+The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) gives the finite bounds and the lower limit. The [working manuscript on cubic asymptotics](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) contains the direct construction and the analytic arguments under review. [Transfer source](../papers/from-square-packing-to-cube-packing.tex) · [Asymptotics source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
 
 ## Wasted volume at real side lengths
 
@@ -72,9 +73,29 @@ Since $c_3=D_3(k)-1$, this gives $c_3=O(k^{11/8})$. The [Lean proof](../SquarePa
 
 **Wasted volume.** The planar waste exponent $3/5$ of [Bui](https://arxiv.org/abs/2508.04603v2) and [McClenagan](https://arxiv.org/abs/2602.01484) gives $W_3(L)=O(L^{8/5})$ by shells. The direct construction above improves this to $O(L^{3/2})$.
 
+## A lower bound from the planar coefficient
+
+How many deletions are necessary before a smaller cube can work? The [one-plane estimate](#packing-cubes-in-three-dimensions) compares the two first deletion counts directly.
+
+```math
+D_3(k)>\frac{39}{28}D_2(k)-\frac{4913}{2000}.
+```
+
+The [planar wall argument](grid-deficiency.md#the-limiting-grid-deficiency) gives a lower limit of at least $C_\ast=64/18^{3/8}$ for $D_2(k)/k^{3/8}$. Divide by $k^{3/8}$ and the constant loss tends to zero. Subtracting one to recover $c_3$ has the same negligible cost.
+
+```math
+\boxed{\liminf_{k\to\infty}\frac{D_3(k)}{k^{3/8}}
+=\liminf_{k\to\infty}\frac{c_3^\ast(k)}{k^{3/8}}
+\ge\frac{39}{28}\,C_\ast=30.1550019\ldots}
+```
+
+For example, every sufficiently large grid still requires side $k$ after $\lfloor30k^{3/8}\rfloor$ cubes are removed. The bound leaves the true growth rate open. The ratio could even tend to infinity.
+
+**Verification.** The [Lean proof](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L53) uses the [planar lower bound](../SquarePacking/Deficiency/WallSequence.lean#L66) and the [one-plane check](verification.md#finite-transfers-from-the-plane). It works for [every smaller coefficient](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L24) and needs neither Hosono’s upper estimate nor the analytic hypotheses below. [Corollary 3 and proof](../papers/from-square-packing-to-cube-packing.pdf#page=2)
+
 ## Lower bounds in the working manuscript
 
-The upper bounds above are independent of the following arguments. The [manuscript](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) proposes analytic estimates for packings with small gaps. Lean verifies several geometric steps and the conclusions **given the indicated analytic hypotheses**.
+The results above are independent of the following arguments. The [manuscript](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) proposes analytic estimates for packings with small gaps. Lean verifies several geometric steps and the conclusions **given the indicated analytic hypotheses**.
 
 ### Phase transport at nonintegral sides
 
@@ -137,7 +158,9 @@ c_3\ge\left\lfloor\frac{75c_2+44}{62}\right\rfloor,
 
 Either bound can be stronger after rounding. At $c_2=3$ the first requires $c_3\ge4$ and the second only $c_3\ge3$. At $c_2=15$ the first gives $c_3\ge18$ and the second $c_3\ge19$. [Half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L60) · [One-plane bound](../SquarePacking/CubePacking/SixFace.lean#L65) · [Maximum of both integer bounds](../SquarePacking/CubePacking/SixFace.lean#L89)
 
-In fact $c_3\ge c_2+1$ whenever $c_2\ge2$. Write $s_d(n)$ for the least side that holds $n$ tiles. For $2\le j\le k^2$ the finite implication is
+**A uniform factor.** For $c_2\ge2$ the [half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L138) gives $c_3\ge\lceil7c_2/6\rceil$. For $2\le c_2\le6$ this is $c_2+1$. For $c_2\ge7$, the quantity before rounding exceeds $7c_2/6$ by $(4c_2+66)/93>1$. Both numerical inequalities allow $c_2=6$ and $c_3=7$, so by themselves they give no larger uniform factor. The [planar result $K(2)=2$](grid-deficiency.md#fixed-deletion-thresholds) supplies $c_2\ge2$ for all $k\ge2$.
+
+**One more deletion.** Write $s_d(n)$ for the least side that holds $n$ tiles. For $2\le j\le k^2$ the finite implication is
 
 ```math
 s_2(k^2-j)=k\quad\Longrightarrow\quad s_3(k^3-j-1)=k.
@@ -214,7 +237,7 @@ At $k=2$, the [middle-section bound](../SquarePacking/HypercubePacking/MiddleSec
 
 ## Lean verification of the cubic asymptotics
 
-Lean proves the [wasted volume upper bound](../SquarePacking/CubePacking/CubicWaste.lean#L87) and the [deletion upper bound](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) unconditionally. The table covers the analytic lower bounds, where the final counting estimates remain explicit hypotheses.
+Lean proves the [wasted volume upper bound](../SquarePacking/CubePacking/CubicWaste.lean#L87) and the [deletion upper bound](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) unconditionally. The [lower limit](#a-lower-bound-from-the-planar-coefficient) uses a finite orientation check. The table covers the analytic lower bounds, where the final counting estimates remain explicit hypotheses.
 
 | Step | What Lean verifies |
 | --- | --- |

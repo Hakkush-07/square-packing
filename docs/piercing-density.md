@@ -151,7 +151,7 @@ Project the marks in a slab of width one onto its base. Every unit cube in the b
 
 ## The lower bound in space
 
-**Draft.** The strongest proposed lower estimate for unrestricted piercing is
+**Draft.** For unrestricted piercing in three dimensions, the proposed lower bound is
 
 ```math
 \rho_3\ge

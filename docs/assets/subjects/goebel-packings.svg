@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">A Göbel staircase with 40 tiles</title>
+  <desc id="desc">Four corner staircases of six upright unit squares each surround a four-by-four block of diamonds at side 4 + 2√2.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .board { fill: #fff; stroke: #243c5d }
+    .edge { fill: none; stroke: #243c5d }
+    .gold { fill: #ffdf87; stroke: #9c5400 }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .board { fill: #0d1117; stroke: #a4c5e2 }
+      .edge { stroke: #a4c5e2 }
+      .gold { fill: #ac7327; stroke: #ffe09a }
+    }
+  </style>
+  <defs>
+    <g id="stair" class="tile" transform="translate(-3.414214 -3.414214)" stroke-width=".095">
+      <path d="M0 0H3V1H2V2H1V3H0Z"/>
+      <path fill="none" d="M1 0V2 M2 0V1 M0 1H2 M0 2H1"/>
+    </g>
+  </defs>
+  <g transform="translate(75 38) scale(9.6)">
+    <rect class="board" stroke-width=".12" x="-3.414214" y="-3.414214" width="6.828428" height="6.828428"/>
+    <use xlink:href="#stair"/>
+    <use xlink:href="#stair" transform="rotate(90)"/>
+    <use xlink:href="#stair" transform="rotate(180)"/>
+    <use xlink:href="#stair" transform="rotate(270)"/>
+    <g class="gold" transform="rotate(45)" stroke-width=".1">
+      <rect x="-2" y="-2" width="4" height="4"/>
+      <path fill="none" d="M-1 -2V2 M0 -2V2 M1 -2V2 M-2 -1H2 M-2 0H2 M-2 1H2"/>
+    </g>
+    <rect class="edge" stroke-width=".16" x="-3.414214" y="-3.414214" width="6.828428" height="6.828428"/>
+  </g>
+</svg>

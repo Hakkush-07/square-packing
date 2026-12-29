@@ -4,14 +4,16 @@
 
 **A square of side $k$ holds exactly $k^2$ unit squares. How much must its side grow to fit one more?** We may rearrange every tile and turn it independently. Boundaries may touch, but interiors must be disjoint.
 
-Write $s(n)$ for the least side that holds $n$ tiles. For a positive integer $k$, the area bound alone requires an increase of $\sqrt{k^2+1}-k\sim1/(2k)$. The [actual increase](../SquarePacking/WastedSpace/Transition.lean#L108) is much larger.
+Write $s(n)$ for the least side that holds $n$ tiles. For a positive integer $k$, the area bound alone requires an increase of $\sqrt{k^2+1}-k\sim1/(2k)$. The actual increase is much larger.
 
 ```math
 \boxed{\delta_k=s(k^2+1)-k\sim A k^{-2/5}},
 \qquad A=\frac{10}{3}3^{2/5}=5.1728185797\ldots
 ```
 
-For example, [37 tiles need more than side 6.5](finite-square-packing.md#fifteen-strict-side-bounds). At $k=42$, [1,765 tiles fit at side 42.488224](#one-extra-tile-below-the-half-unit-threshold) using two orientations. The same pair beats the half-unit mark at every larger grid size.
+[Lean proof of the sharp limit](../SquarePacking/WastedSpace/Transition.lean#L108) · [Paper](../papers/the-first-extra-square-and-the-waste-transition.pdf)
+
+For example, [37 tiles need more than side 6.5](finite-square-packing.md#fifteen-strict-side-bounds). At $k=42$, [1,765 tiles fit at side 42.488224](#one-extra-tile-below-the-half-unit-threshold) using two orientations. The [checked layout](../verification/external/goebel/README.md#one-extra-square) and a [border construction in Lean](../SquarePacking/Finite/Goebel/Upper.lean#L176) give the same saving at every larger grid size.
 
 ## Main results
 
@@ -25,6 +27,8 @@ For example, [37 tiles need more than side 6.5](finite-square-packing.md#fifteen
 | [How close can we get to the area bound?](#the-uniform-additive-gap) | For fixed $0<\eta<2$ and $1\le m\le(2-\eta)k$, the gap above $\sqrt{k^2+m}$ has order $k^{-2/5}$, or $k^{-1/3}$ with at most two orientations. |
 | [How many extra tiles fit below side $k+3/5$?](#tilted-rows-below-three-fifths) | At least $\lfloor k/4\rfloor$ from $k=46$, $\lfloor k/2\rfloor$ from $165$ and $k$ from $6095$. |
 | [Can we choose the tilt before the grid size?](#one-tilt-for-all-large-grids) | Yes. For fixed $0<\alpha<2$, one tilt suffices alongside the grid from a starting size of order $\Delta^{-3}$. The [sharp leading coefficient for parallel stacks](#the-limit-of-parallel-stacks) is $27(1-\alpha/2)/2$. |
+
+**Proofs.** Lean proves the [asymptotic results](#verification), including the [formula for every count](../SquarePacking/WastedSpace/Row.lean#L39) and the [largest jump](../SquarePacking/WastedSpace/Row.lean#L54). The explicit starting grids at side $k+3/5$ use [Lean + computation](verification.md#tilted-rows). The case $k=46$ has a separate [exact coordinate check](../verification/external/tilted-rows/README.md#exact-coordinates).
 
 ## The first extra square
 

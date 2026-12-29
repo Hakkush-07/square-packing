@@ -17,6 +17,12 @@ The scripts test selected examples from the papers. Lean proves the [general sta
 
 The [four-orientation certificate](four-angle/README.md) verifies a complete packing of 2,473,902,629,914 squares at side 1,572,864.5. It checks both end walls tile by tile and counts the grid and parallel stacks algebraically.
 
+## Comparing the three constructions
+
+[The comparison](../../../docs/assets/orientation-comparison.svg) uses the first [two-orientation layout](../goebel/half-unit/README.md#constructing-the-bases), the [staircase block](#staircase-blocks) at $q=8$ and offset $1/2$, and the [top band](four-angle/README.md#reconstructing-the-board) at its left end. Each window covers $0\le x\le10$. The height intervals are $[0,12]$, $[30,42]$ and $[260,272]$ in the three local coordinate systems. The first window is reflected vertically so all three stacks have negative tilt. Colors distinguish orientations within each window. Angles in the caption are rounded to the nearest hundredth of a degree.
+
+Run `python3 -IB verification/external/orientations/figure.py --check` to compare the drawing with the source layouts. Omit `--check` to redraw it. The geometric checks use the original coordinates before rounding or clipping.
+
 ## One common tilt
 
 The [common-tilt theorem](../../../docs/adding-squares.md#one-tilt-for-all-large-grids) uses one angle for every grid from a specified size onward.

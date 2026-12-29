@@ -2,7 +2,7 @@
 
 [All results](../README.md#results) · [Notation](notation.md) · [I. Number of orientations](#part-i-how-many-orientations-are-necessary) · [II. Tilt counts](#part-ii-how-many-tiles-must-tilt-and-by-how-much) · [Open questions](#open-questions) · [Verification](#verification)
 
-**How many angles does a tight packing need?** At sufficiently large half-integer sides, **three orientations** come [within 3.46% of the least possible waste](#how-close-can-three-orientations-get). **Four orientations** are [necessary](#three-orientation-gap) and [sufficient](#a-four-orientation-upper-bound) to attain the sharp leading coefficient. Three also suffice for the side increase needed to add one tile to a grid. Shrinking the grid with the fewest deletions up to a constant factor takes **four**.
+**How many angles does a tight packing need?** At sufficiently large half-integer sides, **three orientations** come [within 3.46% of the least possible waste](#how-close-can-three-orientations-get). **Four orientations** are [necessary](#three-orientation-gap) and [sufficient](#a-four-orientation-upper-bound) to attain the sharp leading coefficient. Three attain the optimal order of the side increase needed for one extra tile. Shrinking the grid with the fewest deletions up to a constant factor takes **four**.
 
 An **orientation** is a signed angle modulo a quarter turn. Its **inclination** $\alpha_Q$ is the absolute value of the representative in $[-\pi/4,\pi/4)$. Thus $+\theta$ and $-\theta$ give two orientations but one inclination when $0<\theta<\pi/4$.
 
@@ -24,7 +24,9 @@ Each entry gives the order up to constant factors as $k$ grows. **Bold** marks t
 | [Side increase for one extra tile](#adding-tiles-to-a-grid) $s^{(j)}(k^2+1)-k$ | $k^{-1/3}$ | **$\boldsymbol{k^{-2/5}}$** | $k^{-2/5}$ |
 | [Deletions for strict compression](#strict-compression) $D^{(j)}(k)$ | $k^{1/2}$ | $k^{2/5}$ | **$\boldsymbol{k^{3/8}}$** |
 
-**Does the same number of angles attain the exact optimum?** Matching the order allows a constant factor. Exact optimality requires $s^{(j)}(n)=s(n)$. For all sufficiently large $n$, [two orientations suffice exactly when the optimum side is an integer](#noninteger-optima). There are entire [intervals of tile counts](#when-four-orientations-beat-three) where every optimum needs at least four distinct inclinations.
+**Lean** proves all the orders in this table. The [3.46% comparison](../SquarePacking/WastedSpace/ThreeAngles.lean#L38), [strict gap](../SquarePacking/WastedSpace/SharpWaste/Gap/Strict.lean#L156) and [four-orientation coefficient](../SquarePacking/WastedSpace.lean#L105) also have Lean proofs. The [finite checks](verification.md#orientations-and-tilt) test individual constructions independently.
+
+**Does the same number of angles attain the exact optimum?** Matching the order allows a constant factor. Exact optimality requires $s^{(j)}(n)=s(n)$. For all sufficiently large $n$, [two orientations suffice exactly when the optimum side is an integer](#noninteger-optima). There are entire [intervals of tile counts](#when-four-orientations-beat-three) where every optimum needs at least four distinct inclinations. [Lean criterion](../SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean#L49) · [Paper](../papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf)
 
 [Waste](#the-cost-of-limiting-orientations) · [All tile counts](#upper-bounds-for-every-tile-count) · [Near integers](#two-orientations-near-integers) · [Shrinking and enlarging a grid](#shrinking-and-enlarging-a-grid) · [Exact optima](#noninteger-optima) · [Fixed angles](#a-fixed-set-of-angles)
 
@@ -108,6 +110,10 @@ W^{(4)}(3145729/2)\le 421785/4.
 ```
 
 The [integer certificate](../verification/external/orientations/four-angle/README.md) checks the joins between pieces as well as the individual pieces. The bound describes one packing, with no claim of optimality.
+
+![Three views of the ends of tilted stacks. The first has upright and negatively tilted squares. The next uses the same positive angle above and below the stacks. The last uses two distinct positive angles.](assets/orientation-comparison.svg)
+
+**Where the fourth orientation enters.** The [three windows](../verification/external/orientations/README.md#comparing-the-three-constructions) each span $10\times12$ units. On the left, upright tiles meet the tilted stacks in a reflected view of the [1,950-tile packing](goebel-packings.md#less-than-half-a-unit-above-the-area-bound). In the [2,041-tile block](#how-the-third-orientation-helps) both teal layers tilt by about $14.25^\circ$. On the right the lower layer tilts by about $7.17^\circ$ and the upper one by $6.73^\circ$. The fourth orientation lets these layers differ by just $0.44^\circ$.
 
 #### Upper bounds for every tile count
 
@@ -225,7 +231,7 @@ How much must the side increase to fit $k^2+m$ squares? The [bounds for extra ti
 
 At side $k+r$, the exact maximum is $k^2$ throughout $0\le r<c$ with one orientation and $0\le r<c k^{-1/3}$ with two, for an absolute $c>0$. The two-orientation upper bound uses an upright grid and a single chosen tilt. The lower bound allows both angles to vary.
 
-**Why the first extra tile matters.** The signed weight in *Tilt scales and one extra square* gives an obstruction that the waste estimate alone cannot detect. For sufficiently small $r>0$, any packing beating the grid must contain **two distinct signed orientations** within $O(r)$ of upright. It must also have maximum inclination $b$ satisfying $b^2kr\gtrsim1$. With only two orientations, $b=O(r)$, so $kr^3\gtrsim1$. With three or more, the [unrestricted lower bound](adding-squares.md#the-first-extra-square) gives the sharp order. [Proof for one and two orientations](../papers/tilt-scales-and-one-extra-square.pdf#page=12)
+**Why the first extra tile matters.** The signed weight in *Tilt scales and one extra square* gives an obstruction that the waste estimate alone cannot detect. For sufficiently small $r>0$, any packing beating the grid must contain **two distinct signed orientations** within $O(r)$ of upright. It must also have maximum inclination $b$ satisfying $b^2kr\gtrsim1$. With only two orientations, $b=O(r)$, so $kr^3\gtrsim1$. With three or more, the [unrestricted lower bound](adding-squares.md#the-first-extra-square) gives the sharp order. [Separation estimate](../papers/tilt-scales-and-one-extra-square.pdf#page=12) · [Proof for one or two orientations, including Proposition 7](../papers/tilt-scales-and-one-extra-square.pdf#page=13)
 
 **Choosing the angles.** Here the orientations may depend on the grid size. This also applies to the [uniform gap above the area bound](adding-squares.md#the-uniform-additive-gap). For $1\le m\le(2-\eta)k$ with fixed $0<\eta<2$, that gap has order $k^{-1/3}$ with two orientations and $k^{-2/5}$ with three or more.
 
@@ -341,6 +347,8 @@ The table assumes waste $E=L^2-N=O(L^{3/5})$ except in the row on strict compres
 | [When is a fourth inclination necessary?](#when-a-fourth-inclination-is-necessary) | Away from integers, a sharp count at $L^{-1/5}$ forces another group at scale $L^{-1/10}$. |
 | [How many thresholds can be sharp together?](#sharp-counts-at-several-thresholds) | Away from integers, the maximum for $m\ge3$ orientations is $m-2$ fixed exponents. Only the first $m-2$ terms of $2/5,1/5,1/10,\ldots$ attain this maximum. |
 | [Which limiting counts can coexist?](#prescribing-the-limiting-counts) | A nonnegative profile of normalized lower limits $c_\beta$ occurs exactly when $\sum_\beta\sqrt{c_\beta}<\infty$. The positive limits can occur on any finite or countably infinite set of exponents. |
+
+**Lean** · [Forced populations](../SquarePacking/WastedSpace/TiltScales/Simultaneous.lean#L183) · [Simultaneous thresholds](../SquarePacking/WastedSpace/TiltScales/SimultaneousTails.lean#L57) · [Profile criterion in both directions](../SquarePacking/WastedSpace/TailProfiles/Criterion.lean#L56) · [Proof guide](#verification)
 
 ### How many tiles must turn?
 

@@ -75,11 +75,12 @@ $s(K^2-6)=K$ from
 \paper{six-deletions-from-a-square-grid}{Six deletions from a square grid}
 and monotonicity.
 
-We may now assume $k\ge21$. By
-\paper{five-units-above-the-area-bound}{Five units above the area bound},
-we can discard the ranges with $s(n)^2\ge\min\{K^2,n+5\}$.
-In particular, using also the finite interval check in
-\files{layers.py}{layers.py}, we have
+We may now assume $k\ge21$. Theorem~1 of
+\paper{a-growing-area-correction-for-square-packing}{A growing area
+correction for square packing} lets us discard the ranges with
+$s(n)^2\ge\min\{K^2,n+5\}$.
+The offset tests of that theorem, checked in
+\files{layers.py}{layers.py}, leave only counts satisfying
 \[
  266m\le123k,\qquad 3m<k\quad\text{if }k\le146.
 \]
@@ -87,13 +88,12 @@ Consequently $r<.24$. In (2) use $m<k/3$ for $21\le k<120$ and
 $m\le123k/266$ for $k\ge120$.
 
 \paragraph{The perimeter estimate.}
-Use row 0 of Section~2 of
-\paper{a-growing-area-correction-for-square-packing}{A growing area
-correction for square packing}. At level $0<t<u=.047$, take disks of
+Use row 0 of Section~2 of the same paper.
+At level $0<t<u=.047$, take disks of
 radius $.8853$ centered at the tiles with $|\cos\theta\sin\theta|>t$,
 where $\theta$ is the tile angle. Let $p(t)$ be one quarter of the
 integral of $|\nu_x|+|\nu_y|$ around the union, with outer normal $\nu$.
-Equations (2) and (3) there give
+Equations (2) and (3) of that paper give
 \[
  \int_0^u p(t)\,\mathrm dt\le2.2E,\qquad
  L-\frac Er\le (1+2.006t)p(t)+\frac{.502(2.2E)^2}{1-r}.

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 250" role="img" aria-labelledby="title desc">
+  <title id="title">From four walls to eight terms</title>
+  <desc id="desc">The four normalized wall costs sum to at most four. Choose a wall of cost at most one. Equality in the arithmetic–geometric mean bound gives three eighths to low tilts, three eighths to intermediate tilts and two eighths to changes in tilt.</desc>
+  <style>
+    text { font: 23px "Helvetica Neue", Arial, sans-serif; fill: #20334b; text-anchor: middle }
+    .heading { font-size: 26px; font-weight: 600 }
+    .number { font-size: 36px; font-weight: 600 }
+    .paper { fill: #f7fafc }
+    .walls { stroke: #97aabf }
+    .chosen { stroke: #285da2 }
+    .low { fill: #b9d5fa }
+    .middle { fill: #9de1d3 }
+    .changes { fill: #ffcf88 }
+    .part { font-size: 21px; font-weight: 600; fill: #193553 }
+    .seam { stroke: #f7fafc; stroke-width: 3 }
+    @media (max-width: 520px) {
+      text { font-size: 26px }
+      .heading { font-size: 28px }
+    }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #151d27 }
+      text { fill: #e5edf4 }
+      .walls { stroke: #74899f }
+      .chosen { stroke: #86bafa }
+      .seam { stroke: #151d27 }
+    }
+  </style>
+  <rect class="paper" width="744" height="250" rx="10"/>
+  <g fill="none" stroke-width="9">
+    <path class="walls" d="M29 39H187 M24 44V202 M29 207H187"/>
+    <path class="chosen" d="M192 44V202"/>
+  </g>
+  <text x="108" y="108">Total cost</text>
+  <text class="number" x="108" y="156">≤ 4</text>
+  <path class="chosen" fill="none" stroke-width="3" d="M201 100H248 M237 90L248 100L237 110"/>
+  <text class="heading" x="492" y="45">One wall has 2ℓ + 2b + H ≤ 1</text>
+  <rect class="low" x="268" y="75" width="168" height="50"/>
+  <rect class="middle" x="436" y="75" width="168" height="50"/>
+  <rect class="changes" x="604" y="75" width="112" height="50"/>
+  <path class="seam" d="M324 75V125 M380 75V125 M436 75V125 M492 75V125 M548 75V125 M604 75V125 M660 75V125"/>
+  <g>
+    <text class="part" x="296" y="108">2ℓ/3</text>
+    <text class="part" x="352" y="108">2ℓ/3</text>
+    <text class="part" x="408" y="108">2ℓ/3</text>
+    <text class="part" x="464" y="108">2b/3</text>
+    <text class="part" x="520" y="108">2b/3</text>
+    <text class="part" x="576" y="108">2b/3</text>
+    <text class="part" x="632" y="108">H/2</text>
+    <text class="part" x="688" y="108">H/2</text>
+  </g>
+  <text x="492" y="168">At equality, each term is 1/8</text>
+  <text x="352" y="211">2ℓ = 3/8</text>
+  <text x="520" y="211">2b = 3/8</text>
+  <text x="660" y="211">H = 1/4</text>
+</svg>

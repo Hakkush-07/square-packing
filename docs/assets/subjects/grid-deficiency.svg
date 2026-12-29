@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">Four deletions let a three-by-three grid shrink</title>
+  <desc id="desc">The four edge tiles are removed. The middle tile turns, letting the five remaining squares fit at side 2 + 1/√2.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .board { fill: #fff; stroke: #243c5d }
+    .edge { fill: none; stroke: #243c5d }
+    .tilt { fill: #6ed4c0; stroke: #116853 }
+    .mark { fill: none; stroke: #b25a05 }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .board { fill: #0d1117; stroke: #a4c5e2 }
+      .edge { stroke: #a4c5e2 }
+      .tilt { fill: #38b69c; stroke: #b3f4e2 }
+      .mark { stroke: #ffbf6b }
+    }
+  </style>
+  <g transform="translate(4 8)">
+    <rect class="board" width="60" height="60"/>
+    <path class="tile" stroke-width="1.1" d="M0 0H20V20H0Z M40 0H60V20H40Z M0 40H20V60H0Z M40 40H60V60H40Z"/>
+    <rect class="tilt" x="20" y="20" width="20" height="20" stroke-width="1.2"/>
+    <path class="mark" stroke-width="2" stroke-linecap="round" d="M26 6l8 8m0 -8l-8 8 M26 46l8 8m0 -8l-8 8 M6 26l8 8m0 -8l-8 8 M46 26l8 8m0 -8l-8 8"/>
+    <rect class="edge" width="60" height="60" stroke-width="1.5"/>
+  </g>
+  <path class="edge" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M71 38H85 M80 33L85 38L80 43"/>
+  <g transform="translate(92 10.929)">
+    <rect class="board" width="54.142136" height="54.142136"/>
+    <path class="tile" stroke-width="1.1" d="M0 0h20v20H0z M34.142136 0h20v20h-20z M0 34.142136h20v20H0z M34.142136 34.142136h20v20h-20z"/>
+    <path class="tilt" stroke-width="1.1" d="M27.071068 12.928932L41.213204 27.071068L27.071068 41.213204L12.928932 27.071068Z"/>
+    <rect class="edge" width="54.142136" height="54.142136" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,480 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 744 389" role="img" aria-labelledby="title desc">
+<title id="title">How many different tile orientations meet at the ends of the stacks?</title>
+<desc id="desc">Three windows at the same scale. Upright and negatively tilted tiles meet in the first.
+The two positive layers in the second window have the same tilt. In the third they differ by about 0.44 degrees.</desc>
+<style>
+  .paper { fill: #f7fafc }
+  text { font: 22px "Helvetica Neue", Arial, sans-serif; fill: #20334b }
+  .title { font-size: 24px; font-weight: 600 }
+  .grid { fill: #dbe5f1; stroke: #526881 }
+  .stack { fill: #ffcf88; stroke: #904810 }
+  .first { fill: #68cebb; stroke: #05645b }
+  .second { fill: #ac94ec; stroke: #49347b }
+  .frame { fill: none; stroke: #364963; stroke-width: 1.5 }
+  @media (max-width: 520px) {
+    text { font-size: 26px }
+    .title { font-size: 27px }
+  }
+  @media (prefers-color-scheme: dark) {
+    .paper { fill: #151d27 }
+    text { fill: #e5edf4 }
+    .frame { stroke: #b0bdd1 }
+  }
+</style>
+<defs><clipPath id="window"><rect width="10" height="12"/></clipPath></defs>
+<rect class="paper" width="744" height="389" rx="10"/>
+<g stroke-width=".052">
+<g transform="translate(22 0)">
+<text class="title" x="110" y="37" text-anchor="middle">2 orientations</text>
+<defs>
+<rect id="t20" class="grid" x="-.5" y="-.5" width="1" height="1" transform="rotate(0.000000)"/>
+<rect id="t21" class="stack" x="-.5" y="-.5" width="1" height="1" transform="rotate(-20.619836)"/>
+</defs>
+<g transform="translate(0 322) scale(22 -22)" clip-path="url(#window)">
+<use xlink:href="#t20" x="10.147480" y="11.500000"/>
+<use xlink:href="#t20" x="9.147480" y="11.500000"/>
+<use xlink:href="#t20" x="8.147480" y="11.500000"/>
+<use xlink:href="#t20" x="7.147480" y="11.500000"/>
+<use xlink:href="#t20" x="6.147480" y="11.500000"/>
+<use xlink:href="#t20" x="5.147480" y="11.500000"/>
+<use xlink:href="#t20" x="4.147480" y="11.500000"/>
+<use xlink:href="#t20" x="10.147480" y="10.500000"/>
+<use xlink:href="#t20" x="9.147480" y="10.500000"/>
+<use xlink:href="#t20" x="8.147480" y="10.500000"/>
+<use xlink:href="#t20" x="7.147480" y="10.500000"/>
+<use xlink:href="#t20" x="10.147480" y="9.500000"/>
+<use xlink:href="#t20" x="9.147480" y="9.500000"/>
+<use xlink:href="#t21" x="10.003428" y="7.945460"/>
+<use xlink:href="#t21" x="9.067491" y="8.297626"/>
+<use xlink:href="#t21" x="8.131553" y="8.649791"/>
+<use xlink:href="#t21" x="7.195615" y="9.001957"/>
+<use xlink:href="#t21" x="6.259678" y="9.354123"/>
+<use xlink:href="#t21" x="10.003428" y="6.877013"/>
+<use xlink:href="#t21" x="9.067491" y="7.229178"/>
+<use xlink:href="#t21" x="8.131553" y="7.581344"/>
+<use xlink:href="#t21" x="7.195615" y="7.933510"/>
+<use xlink:href="#t21" x="6.259678" y="8.285675"/>
+<use xlink:href="#t21" x="5.323740" y="8.637841"/>
+<use xlink:href="#t21" x="4.387802" y="8.990007"/>
+<use xlink:href="#t21" x="3.451865" y="9.342173"/>
+<use xlink:href="#t21" x="10.003428" y="5.808565"/>
+<use xlink:href="#t21" x="9.067491" y="6.160731"/>
+<use xlink:href="#t21" x="8.131553" y="6.512897"/>
+<use xlink:href="#t21" x="7.195615" y="6.865063"/>
+<use xlink:href="#t21" x="6.259678" y="7.217228"/>
+<use xlink:href="#t21" x="5.323740" y="7.569394"/>
+<use xlink:href="#t21" x="4.387802" y="7.921560"/>
+<use xlink:href="#t21" x="3.451865" y="8.273725"/>
+<use xlink:href="#t21" x="2.515927" y="8.625891"/>
+<use xlink:href="#t21" x="10.003428" y="4.740118"/>
+<use xlink:href="#t21" x="9.067491" y="5.092284"/>
+<use xlink:href="#t21" x="8.131553" y="5.444450"/>
+<use xlink:href="#t21" x="7.195615" y="5.796615"/>
+<use xlink:href="#t21" x="6.259678" y="6.148781"/>
+<use xlink:href="#t21" x="5.323740" y="6.500947"/>
+<use xlink:href="#t21" x="4.387802" y="6.853112"/>
+<use xlink:href="#t21" x="3.451865" y="7.205278"/>
+<use xlink:href="#t21" x="2.515927" y="7.557444"/>
+<use xlink:href="#t21" x="1.579989" y="7.909609"/>
+<use xlink:href="#t21" x="10.003428" y="3.671671"/>
+<use xlink:href="#t21" x="9.067491" y="4.023837"/>
+<use xlink:href="#t21" x="8.131553" y="4.376002"/>
+<use xlink:href="#t21" x="7.195615" y="4.728168"/>
+<use xlink:href="#t21" x="6.259678" y="5.080334"/>
+<use xlink:href="#t21" x="5.323740" y="5.432499"/>
+<use xlink:href="#t21" x="4.387802" y="5.784665"/>
+<use xlink:href="#t21" x="3.451865" y="6.136831"/>
+<use xlink:href="#t21" x="2.515927" y="6.488997"/>
+<use xlink:href="#t21" x="1.579989" y="6.841162"/>
+<use xlink:href="#t21" x="0.644052" y="7.193328"/>
+<use xlink:href="#t20" x="0.500000" y="11.500000"/>
+<use xlink:href="#t20" x="1.500000" y="11.500000"/>
+<use xlink:href="#t20" x="2.500000" y="11.500000"/>
+<use xlink:href="#t20" x="0.500000" y="10.500000"/>
+<use xlink:href="#t20" x="1.500000" y="10.500000"/>
+<use xlink:href="#t20" x="2.500000" y="10.500000"/>
+<use xlink:href="#t20" x="3.500000" y="10.500000"/>
+<use xlink:href="#t20" x="4.500000" y="10.500000"/>
+<use xlink:href="#t20" x="5.500000" y="10.500000"/>
+<use xlink:href="#t20" x="0.500000" y="9.500000"/>
+<use xlink:href="#t20" x="1.500000" y="9.500000"/>
+<use xlink:href="#t20" x="0.500000" y="8.500000"/>
+<use xlink:href="#t21" x="10.003428" y="2.603224"/>
+<use xlink:href="#t21" x="9.067491" y="2.955390"/>
+<use xlink:href="#t21" x="8.131553" y="3.307555"/>
+<use xlink:href="#t21" x="7.195615" y="3.659721"/>
+<use xlink:href="#t21" x="6.259678" y="4.011887"/>
+<use xlink:href="#t21" x="5.323740" y="4.364052"/>
+<use xlink:href="#t21" x="4.387802" y="4.716218"/>
+<use xlink:href="#t21" x="3.451865" y="5.068384"/>
+<use xlink:href="#t21" x="2.515927" y="5.420549"/>
+<use xlink:href="#t21" x="1.579989" y="5.772715"/>
+<use xlink:href="#t21" x="0.644052" y="6.124881"/>
+<use xlink:href="#t21" x="10.003428" y="1.534777"/>
+<use xlink:href="#t21" x="9.067491" y="1.886942"/>
+<use xlink:href="#t21" x="8.131553" y="2.239108"/>
+<use xlink:href="#t21" x="7.195615" y="2.591274"/>
+<use xlink:href="#t21" x="6.259678" y="2.943439"/>
+<use xlink:href="#t21" x="5.323740" y="3.295605"/>
+<use xlink:href="#t21" x="4.387802" y="3.647771"/>
+<use xlink:href="#t21" x="3.451865" y="3.999936"/>
+<use xlink:href="#t21" x="2.515927" y="4.352102"/>
+<use xlink:href="#t21" x="1.579989" y="4.704268"/>
+<use xlink:href="#t21" x="0.644052" y="5.056433"/>
+<use xlink:href="#t21" x="10.003428" y="0.466329"/>
+<use xlink:href="#t21" x="9.067491" y="0.818495"/>
+<use xlink:href="#t21" x="8.131553" y="1.170661"/>
+<use xlink:href="#t21" x="7.195615" y="1.522826"/>
+<use xlink:href="#t21" x="6.259678" y="1.874992"/>
+<use xlink:href="#t21" x="5.323740" y="2.227158"/>
+<use xlink:href="#t21" x="4.387802" y="2.579324"/>
+<use xlink:href="#t21" x="3.451865" y="2.931489"/>
+<use xlink:href="#t21" x="2.515927" y="3.283655"/>
+<use xlink:href="#t21" x="1.579989" y="3.635821"/>
+<use xlink:href="#t21" x="0.644052" y="3.987986"/>
+<use xlink:href="#t21" x="10.003428" y="-0.602118"/>
+<use xlink:href="#t21" x="9.067491" y="-0.249952"/>
+<use xlink:href="#t21" x="8.131553" y="0.102214"/>
+<use xlink:href="#t21" x="7.195615" y="0.454379"/>
+<use xlink:href="#t21" x="6.259678" y="0.806545"/>
+<use xlink:href="#t21" x="5.323740" y="1.158711"/>
+<use xlink:href="#t21" x="4.387802" y="1.510876"/>
+<use xlink:href="#t21" x="3.451865" y="1.863042"/>
+<use xlink:href="#t21" x="2.515927" y="2.215208"/>
+<use xlink:href="#t21" x="1.579989" y="2.567373"/>
+<use xlink:href="#t21" x="0.644052" y="2.919539"/>
+<use xlink:href="#t21" x="8.131553" y="-0.966234"/>
+<use xlink:href="#t21" x="7.195615" y="-0.614068"/>
+<use xlink:href="#t21" x="6.259678" y="-0.261902"/>
+<use xlink:href="#t21" x="5.323740" y="0.090263"/>
+<use xlink:href="#t21" x="4.387802" y="0.442429"/>
+<use xlink:href="#t21" x="3.451865" y="0.794595"/>
+<use xlink:href="#t21" x="2.515927" y="1.146760"/>
+<use xlink:href="#t21" x="1.579989" y="1.498926"/>
+<use xlink:href="#t21" x="0.644052" y="1.851092"/>
+<use xlink:href="#t21" x="5.323740" y="-0.978184"/>
+<use xlink:href="#t21" x="4.387802" y="-0.626018"/>
+<use xlink:href="#t21" x="3.451865" y="-0.273852"/>
+<use xlink:href="#t21" x="2.515927" y="0.078313"/>
+<use xlink:href="#t21" x="1.579989" y="0.430479"/>
+<use xlink:href="#t21" x="0.644052" y="0.782645"/>
+<use xlink:href="#t21" x="2.515927" y="-0.990134"/>
+<use xlink:href="#t21" x="1.579989" y="-0.637968"/>
+<use xlink:href="#t21" x="0.644052" y="-0.285803"/>
+</g>
+<rect class="frame" y="58" width="220" height="264"/>
+</g>
+<g transform="translate(262 0)">
+<text class="title" x="110" y="37" text-anchor="middle">3 orientations</text>
+<defs>
+<rect id="t30" class="grid" x="-.5" y="-.5" width="1" height="1" transform="rotate(0.000000)"/>
+<rect id="t31" class="stack" x="-.5" y="-.5" width="1" height="1" transform="rotate(-1.762391)"/>
+<rect id="t32" class="first" x="-.5" y="-.5" width="1" height="1" transform="rotate(14.250033)"/>
+</defs>
+<g transform="translate(0 322) scale(22 -22)" clip-path="url(#window)">
+<use xlink:href="#t31" x="10.862742" y="-0.849428"/>
+<use xlink:href="#t31" x="10.893497" y="0.150099"/>
+<use xlink:href="#t31" x="10.924251" y="1.149626"/>
+<use xlink:href="#t31" x="10.955006" y="2.149153"/>
+<use xlink:href="#t31" x="10.985761" y="3.148680"/>
+<use xlink:href="#t31" x="9.886385" y="-0.065645"/>
+<use xlink:href="#t31" x="9.917140" y="0.933882"/>
+<use xlink:href="#t31" x="9.947895" y="1.933408"/>
+<use xlink:href="#t31" x="9.978649" y="2.932935"/>
+<use xlink:href="#t31" x="10.009404" y="3.932462"/>
+<use xlink:href="#t31" x="10.040159" y="4.931989"/>
+<use xlink:href="#t31" x="10.070913" y="5.931516"/>
+<use xlink:href="#t31" x="8.879274" y="-0.281390"/>
+<use xlink:href="#t31" x="8.910028" y="0.718137"/>
+<use xlink:href="#t31" x="8.940783" y="1.717664"/>
+<use xlink:href="#t31" x="8.971538" y="2.717191"/>
+<use xlink:href="#t31" x="9.002292" y="3.716718"/>
+<use xlink:href="#t31" x="9.033047" y="4.716245"/>
+<use xlink:href="#t31" x="9.063802" y="5.715772"/>
+<use xlink:href="#t31" x="7.902917" y="0.502392"/>
+<use xlink:href="#t31" x="7.933671" y="1.501919"/>
+<use xlink:href="#t31" x="7.964426" y="2.501446"/>
+<use xlink:href="#t31" x="7.995181" y="3.500973"/>
+<use xlink:href="#t31" x="8.025936" y="4.500500"/>
+<use xlink:href="#t31" x="8.056690" y="5.500027"/>
+<use xlink:href="#t32" x="2.546154" y="-0.980342"/>
+<use xlink:href="#t32" x="3.515385" y="-0.734188"/>
+<use xlink:href="#t32" x="4.484615" y="-0.488034"/>
+<use xlink:href="#t32" x="5.453846" y="-0.241880"/>
+<use xlink:href="#t31" x="6.926560" y="1.286175"/>
+<use xlink:href="#t31" x="6.957315" y="2.285702"/>
+<use xlink:href="#t31" x="6.988069" y="3.285229"/>
+<use xlink:href="#t31" x="7.018824" y="4.284756"/>
+<use xlink:href="#t31" x="7.049579" y="5.284283"/>
+<use xlink:href="#t32" x="0.607692" y="-0.440904"/>
+<use xlink:href="#t32" x="1.576923" y="-0.194750"/>
+<use xlink:href="#t32" x="2.546154" y="0.051404"/>
+<use xlink:href="#t32" x="3.515385" y="0.297558"/>
+<use xlink:href="#t32" x="4.484615" y="0.543712"/>
+<use xlink:href="#t31" x="5.950203" y="2.069957"/>
+<use xlink:href="#t31" x="5.980958" y="3.069484"/>
+<use xlink:href="#t31" x="6.011712" y="4.069011"/>
+<use xlink:href="#t31" x="6.042467" y="5.068538"/>
+<use xlink:href="#t32" x="0.607692" y="0.590842"/>
+<use xlink:href="#t32" x="1.576923" y="0.836996"/>
+<use xlink:href="#t32" x="2.546154" y="1.083150"/>
+<use xlink:href="#t32" x="3.515385" y="1.329304"/>
+<use xlink:href="#t31" x="4.973846" y="2.853740"/>
+<use xlink:href="#t31" x="5.004601" y="3.853266"/>
+<use xlink:href="#t31" x="5.035356" y="4.852793"/>
+<use xlink:href="#t32" x="0.607692" y="1.622589"/>
+<use xlink:href="#t32" x="1.576923" y="1.868742"/>
+<use xlink:href="#t32" x="2.546154" y="2.114896"/>
+<use xlink:href="#t31" x="3.997489" y="3.637522"/>
+<use xlink:href="#t31" x="4.028244" y="4.637049"/>
+<use xlink:href="#t32" x="0.607692" y="2.654335"/>
+<use xlink:href="#t32" x="1.576923" y="2.900488"/>
+<use xlink:href="#t31" x="3.021132" y="4.421304"/>
+<use xlink:href="#t32" x="0.607692" y="3.686081"/>
+<use xlink:href="#t32" x="0.607692" y="5.694868"/>
+<use xlink:href="#t32" x="1.584091" y="5.912799"/>
+<use xlink:href="#t32" x="2.560489" y="6.130730"/>
+<use xlink:href="#t32" x="3.536888" y="6.348662"/>
+<use xlink:href="#t32" x="4.513286" y="6.566593"/>
+<use xlink:href="#t32" x="5.489684" y="6.784524"/>
+<use xlink:href="#t32" x="6.466083" y="7.002455"/>
+<use xlink:href="#t32" x="7.442481" y="7.220386"/>
+<use xlink:href="#t32" x="8.418880" y="7.438317"/>
+<use xlink:href="#t32" x="9.395278" y="7.656249"/>
+<use xlink:href="#t32" x="10.371677" y="7.874180"/>
+<use xlink:href="#t30" x="0.500000" y="7.042801"/>
+<use xlink:href="#t30" x="0.500000" y="8.042801"/>
+<use xlink:href="#t30" x="0.500000" y="9.042801"/>
+<use xlink:href="#t30" x="0.500000" y="10.042801"/>
+<use xlink:href="#t30" x="0.500000" y="11.042801"/>
+<use xlink:href="#t30" x="0.500000" y="12.042801"/>
+<use xlink:href="#t32" x="1.607692" y="6.959281"/>
+<use xlink:href="#t32" x="2.584091" y="7.177212"/>
+<use xlink:href="#t32" x="3.560489" y="7.395143"/>
+<use xlink:href="#t32" x="4.536888" y="7.613074"/>
+<use xlink:href="#t32" x="5.513286" y="7.831005"/>
+<use xlink:href="#t32" x="6.489684" y="8.048936"/>
+<use xlink:href="#t32" x="7.466083" y="8.266868"/>
+<use xlink:href="#t32" x="8.442481" y="8.484799"/>
+<use xlink:href="#t32" x="9.418880" y="8.702730"/>
+<use xlink:href="#t32" x="10.395278" y="8.920661"/>
+<use xlink:href="#t30" x="1.500000" y="8.307213"/>
+<use xlink:href="#t30" x="1.500000" y="9.307213"/>
+<use xlink:href="#t30" x="1.500000" y="10.307213"/>
+<use xlink:href="#t30" x="1.500000" y="11.307213"/>
+<use xlink:href="#t30" x="1.500000" y="12.307213"/>
+<use xlink:href="#t32" x="2.607692" y="8.223693"/>
+<use xlink:href="#t32" x="3.584091" y="8.441624"/>
+<use xlink:href="#t32" x="4.560489" y="8.659555"/>
+<use xlink:href="#t32" x="5.536888" y="8.877487"/>
+<use xlink:href="#t32" x="6.513286" y="9.095418"/>
+<use xlink:href="#t32" x="7.489684" y="9.313349"/>
+<use xlink:href="#t32" x="8.466083" y="9.531280"/>
+<use xlink:href="#t32" x="9.442481" y="9.749211"/>
+<use xlink:href="#t32" x="10.418880" y="9.967142"/>
+<use xlink:href="#t30" x="2.500000" y="9.571626"/>
+<use xlink:href="#t30" x="2.500000" y="10.571626"/>
+<use xlink:href="#t30" x="2.500000" y="11.571626"/>
+<use xlink:href="#t30" x="2.500000" y="12.571626"/>
+<use xlink:href="#t32" x="3.607692" y="9.488106"/>
+<use xlink:href="#t32" x="4.584091" y="9.706037"/>
+<use xlink:href="#t32" x="5.560489" y="9.923968"/>
+<use xlink:href="#t32" x="6.536888" y="10.141899"/>
+<use xlink:href="#t32" x="7.513286" y="10.359830"/>
+<use xlink:href="#t32" x="8.489684" y="10.577761"/>
+<use xlink:href="#t32" x="9.466083" y="10.795693"/>
+<use xlink:href="#t32" x="10.442481" y="11.013624"/>
+<use xlink:href="#t30" x="3.500000" y="10.836038"/>
+<use xlink:href="#t30" x="3.500000" y="11.836038"/>
+<use xlink:href="#t30" x="3.500000" y="12.836038"/>
+<use xlink:href="#t32" x="4.607692" y="10.752518"/>
+<use xlink:href="#t32" x="5.584091" y="10.970449"/>
+<use xlink:href="#t32" x="6.560489" y="11.188380"/>
+<use xlink:href="#t32" x="7.536888" y="11.406312"/>
+<use xlink:href="#t32" x="8.513286" y="11.624243"/>
+<use xlink:href="#t32" x="9.489684" y="11.842174"/>
+<use xlink:href="#t32" x="10.466083" y="12.060105"/>
+<use xlink:href="#t30" x="4.500000" y="12.100451"/>
+<use xlink:href="#t32" x="5.607692" y="12.016931"/>
+<use xlink:href="#t32" x="6.584091" y="12.234862"/>
+<use xlink:href="#t32" x="7.560489" y="12.452793"/>
+<use xlink:href="#t32" x="8.536888" y="12.670724"/>
+<use xlink:href="#t32" x="9.513286" y="12.888655"/>
+</g>
+<rect class="frame" y="58" width="220" height="264"/>
+</g>
+<g transform="translate(502 0)">
+<text class="title" x="110" y="37" text-anchor="middle">4 orientations</text>
+<defs>
+<rect id="t40" class="grid" x="-.5" y="-.5" width="1" height="1" transform="rotate(0.000000)"/>
+<rect id="t41" class="stack" x="-.5" y="-.5" width="1" height="1" transform="rotate(-0.447614)"/>
+<rect id="t42" class="first" x="-.5" y="-.5" width="1" height="1" transform="rotate(7.166643)"/>
+<rect id="t43" class="second" x="-.5" y="-.5" width="1" height="1" transform="rotate(6.725569)"/>
+</defs>
+<g transform="translate(0 322) scale(22 -22)" clip-path="url(#window)">
+<use xlink:href="#t40" x="0.500000" y="-0.499974"/>
+<use xlink:href="#t40" x="0.500000" y="0.500026"/>
+<use xlink:href="#t40" x="0.500000" y="1.500026"/>
+<use xlink:href="#t40" x="0.500000" y="2.500026"/>
+<use xlink:href="#t40" x="0.500000" y="3.500026"/>
+<use xlink:href="#t40" x="0.500000" y="4.500026"/>
+<use xlink:href="#t40" x="0.500000" y="5.500027"/>
+<use xlink:href="#t40" x="0.500000" y="6.500027"/>
+<use xlink:href="#t40" x="0.500000" y="7.500027"/>
+<use xlink:href="#t40" x="0.500000" y="8.500027"/>
+<use xlink:href="#t40" x="0.500000" y="9.500027"/>
+<use xlink:href="#t40" x="0.500000" y="10.500027"/>
+<use xlink:href="#t40" x="0.500000" y="11.500027"/>
+<use xlink:href="#t40" x="0.500000" y="12.500027"/>
+<use xlink:href="#t42" x="5.527222" y="-0.966333"/>
+<use xlink:href="#t42" x="6.519410" y="-0.841577"/>
+<use xlink:href="#t42" x="7.511597" y="-0.716822"/>
+<use xlink:href="#t42" x="1.558472" y="-0.457176"/>
+<use xlink:href="#t42" x="2.550659" y="-0.332421"/>
+<use xlink:href="#t42" x="3.542847" y="-0.207665"/>
+<use xlink:href="#t42" x="4.535035" y="-0.082909"/>
+<use xlink:href="#t42" x="5.527222" y="0.041846"/>
+<use xlink:href="#t42" x="6.519410" y="0.166602"/>
+<use xlink:href="#t42" x="7.511597" y="0.291357"/>
+<use xlink:href="#t42" x="1.558472" y="0.551003"/>
+<use xlink:href="#t42" x="2.550659" y="0.675759"/>
+<use xlink:href="#t42" x="3.542847" y="0.800514"/>
+<use xlink:href="#t42" x="4.535035" y="0.925270"/>
+<use xlink:href="#t42" x="5.527222" y="1.050025"/>
+<use xlink:href="#t42" x="6.519410" y="1.174781"/>
+<use xlink:href="#t42" x="1.558472" y="1.559182"/>
+<use xlink:href="#t42" x="2.550659" y="1.683938"/>
+<use xlink:href="#t42" x="3.542847" y="1.808694"/>
+<use xlink:href="#t42" x="4.535035" y="1.933449"/>
+<use xlink:href="#t42" x="5.527222" y="2.058205"/>
+<use xlink:href="#t42" x="1.558472" y="2.567362"/>
+<use xlink:href="#t42" x="2.550659" y="2.692117"/>
+<use xlink:href="#t42" x="3.542847" y="2.816873"/>
+<use xlink:href="#t42" x="4.535035" y="2.941628"/>
+<use xlink:href="#t42" x="1.558472" y="3.575541"/>
+<use xlink:href="#t42" x="2.550659" y="3.700296"/>
+<use xlink:href="#t42" x="3.542847" y="3.825052"/>
+<use xlink:href="#t42" x="1.558472" y="4.583720"/>
+<use xlink:href="#t42" x="2.550659" y="4.708476"/>
+<use xlink:href="#t42" x="1.558472" y="5.591899"/>
+<use xlink:href="#t41" x="10.780764" y="-0.238380"/>
+<use xlink:href="#t41" x="9.779822" y="-0.355045"/>
+<use xlink:href="#t41" x="8.778880" y="-0.471709"/>
+<use xlink:href="#t41" x="10.788576" y="0.761589"/>
+<use xlink:href="#t41" x="9.787634" y="0.644925"/>
+<use xlink:href="#t41" x="8.786692" y="0.528261"/>
+<use xlink:href="#t41" x="10.796389" y="1.761559"/>
+<use xlink:href="#t41" x="9.795447" y="1.644895"/>
+<use xlink:href="#t41" x="8.794505" y="1.528230"/>
+<use xlink:href="#t41" x="7.793634" y="1.420767"/>
+<use xlink:href="#t41" x="10.804201" y="2.761529"/>
+<use xlink:href="#t41" x="9.803259" y="2.644864"/>
+<use xlink:href="#t41" x="8.802317" y="2.528200"/>
+<use xlink:href="#t41" x="7.801447" y="2.420736"/>
+<use xlink:href="#t41" x="6.800505" y="2.304072"/>
+<use xlink:href="#t41" x="10.812013" y="3.761498"/>
+<use xlink:href="#t41" x="9.811071" y="3.644834"/>
+<use xlink:href="#t41" x="8.810129" y="3.528169"/>
+<use xlink:href="#t41" x="7.809259" y="3.420706"/>
+<use xlink:href="#t41" x="6.808317" y="3.304042"/>
+<use xlink:href="#t41" x="5.807375" y="3.187377"/>
+<use xlink:href="#t41" x="10.819826" y="4.761468"/>
+<use xlink:href="#t41" x="9.818883" y="4.644803"/>
+<use xlink:href="#t41" x="8.817941" y="4.528139"/>
+<use xlink:href="#t41" x="7.817071" y="4.420676"/>
+<use xlink:href="#t41" x="6.816129" y="4.304011"/>
+<use xlink:href="#t41" x="5.815187" y="4.187347"/>
+<use xlink:href="#t41" x="4.814245" y="4.070682"/>
+<use xlink:href="#t41" x="10.827638" y="5.761437"/>
+<use xlink:href="#t41" x="9.826696" y="5.644773"/>
+<use xlink:href="#t41" x="8.825754" y="5.528108"/>
+<use xlink:href="#t41" x="7.824883" y="5.420645"/>
+<use xlink:href="#t41" x="6.823941" y="5.303981"/>
+<use xlink:href="#t41" x="5.822999" y="5.187316"/>
+<use xlink:href="#t41" x="4.822057" y="5.070652"/>
+<use xlink:href="#t41" x="3.821115" y="4.953988"/>
+<use xlink:href="#t41" x="10.835450" y="6.761407"/>
+<use xlink:href="#t41" x="9.834508" y="6.644742"/>
+<use xlink:href="#t41" x="8.833566" y="6.528078"/>
+<use xlink:href="#t41" x="7.832696" y="6.420615"/>
+<use xlink:href="#t41" x="6.831754" y="6.303950"/>
+<use xlink:href="#t41" x="5.830812" y="6.187286"/>
+<use xlink:href="#t41" x="4.829870" y="6.070622"/>
+<use xlink:href="#t41" x="3.828928" y="5.953957"/>
+<use xlink:href="#t41" x="2.827985" y="5.837293"/>
+<use xlink:href="#t40" x="1.500000" y="6.848500"/>
+<use xlink:href="#t40" x="1.500000" y="7.848500"/>
+<use xlink:href="#t40" x="1.500000" y="8.848500"/>
+<use xlink:href="#t40" x="1.500000" y="9.848500"/>
+<use xlink:href="#t40" x="1.500000" y="10.848500"/>
+<use xlink:href="#t40" x="1.500000" y="11.848500"/>
+<use xlink:href="#t40" x="1.500000" y="12.848500"/>
+<use xlink:href="#t43" x="2.555116" y="6.917198"/>
+<use xlink:href="#t43" x="3.548460" y="7.032403"/>
+<use xlink:href="#t43" x="4.541804" y="7.147607"/>
+<use xlink:href="#t43" x="5.535148" y="7.262811"/>
+<use xlink:href="#t43" x="6.528492" y="7.378015"/>
+<use xlink:href="#t43" x="7.521835" y="7.493219"/>
+<use xlink:href="#t43" x="8.515179" y="7.608423"/>
+<use xlink:href="#t43" x="9.508523" y="7.723628"/>
+<use xlink:href="#t43" x="10.501867" y="7.838832"/>
+<use xlink:href="#t43" x="3.555117" y="8.040409"/>
+<use xlink:href="#t43" x="4.548460" y="8.155613"/>
+<use xlink:href="#t43" x="5.541804" y="8.270817"/>
+<use xlink:href="#t43" x="6.535148" y="8.386022"/>
+<use xlink:href="#t43" x="7.528492" y="8.501226"/>
+<use xlink:href="#t43" x="8.521836" y="8.616430"/>
+<use xlink:href="#t43" x="9.515179" y="8.731634"/>
+<use xlink:href="#t43" x="10.508523" y="8.846838"/>
+<use xlink:href="#t43" x="4.555117" y="9.163620"/>
+<use xlink:href="#t43" x="5.548460" y="9.278824"/>
+<use xlink:href="#t43" x="6.541804" y="9.394028"/>
+<use xlink:href="#t43" x="7.535148" y="9.509232"/>
+<use xlink:href="#t43" x="8.528492" y="9.624436"/>
+<use xlink:href="#t43" x="9.521836" y="9.739641"/>
+<use xlink:href="#t43" x="10.515179" y="9.854845"/>
+<use xlink:href="#t43" x="5.555117" y="10.286830"/>
+<use xlink:href="#t43" x="6.548461" y="10.402034"/>
+<use xlink:href="#t43" x="7.541804" y="10.517239"/>
+<use xlink:href="#t43" x="8.535148" y="10.632443"/>
+<use xlink:href="#t43" x="9.528492" y="10.747647"/>
+<use xlink:href="#t43" x="10.521836" y="10.862851"/>
+<use xlink:href="#t43" x="6.555117" y="11.410041"/>
+<use xlink:href="#t43" x="7.548461" y="11.525245"/>
+<use xlink:href="#t43" x="8.541804" y="11.640449"/>
+<use xlink:href="#t43" x="9.535148" y="11.755653"/>
+<use xlink:href="#t43" x="10.528492" y="11.870858"/>
+<use xlink:href="#t43" x="7.555117" y="12.533252"/>
+<use xlink:href="#t43" x="8.548461" y="12.648456"/>
+<use xlink:href="#t43" x="9.541805" y="12.763660"/>
+<use xlink:href="#t43" x="10.535148" y="12.878864"/>
+<use xlink:href="#t40" x="2.500000" y="7.995148"/>
+<use xlink:href="#t40" x="2.500000" y="8.995148"/>
+<use xlink:href="#t40" x="3.500000" y="9.118358"/>
+<use xlink:href="#t40" x="2.500000" y="9.995148"/>
+<use xlink:href="#t40" x="3.500000" y="10.118359"/>
+<use xlink:href="#t40" x="4.500000" y="10.241569"/>
+<use xlink:href="#t40" x="2.500000" y="10.995148"/>
+<use xlink:href="#t40" x="3.500000" y="11.118359"/>
+<use xlink:href="#t40" x="4.500000" y="11.241569"/>
+<use xlink:href="#t40" x="5.500001" y="11.364780"/>
+<use xlink:href="#t40" x="2.500000" y="11.995148"/>
+<use xlink:href="#t40" x="3.500000" y="12.118359"/>
+<use xlink:href="#t40" x="4.500000" y="12.241569"/>
+<use xlink:href="#t40" x="5.500001" y="12.364780"/>
+<use xlink:href="#t40" x="6.500001" y="12.487990"/>
+<use xlink:href="#t40" x="2.500000" y="12.995148"/>
+</g>
+<rect class="frame" y="58" width="220" height="264"/>
+</g>
+</g>
+<rect class="grid" x="23" y="347" width="20" height="20" stroke-width="1.5"/>
+<text x="53" y="364">Upright</text>
+<rect class="stack" x="169" y="347" width="20" height="20" stroke-width="1.5"/>
+<text x="199" y="364">Negative tilt</text>
+<rect class="first" x="353" y="347" width="20" height="20" stroke-width="1.5"/>
+<text x="383" y="364">Positive tilt A</text>
+<rect class="second" x="545" y="347" width="20" height="20" stroke-width="1.5"/>
+<text x="575" y="364">Positive tilt B</text>
+</svg>

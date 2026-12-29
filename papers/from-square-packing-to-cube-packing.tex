@@ -25,9 +25,9 @@ For integers \(k\ge2\), write \(c_i=\cstar_i(k)\). We prove
   \qquad
   c_3+1>\frac{39}{28}(c_2+1)-\frac{4913}{2000}.
 \]
-In particular, if deleting \(j\ge2\) squares from the planar grid
-still requires side \(k\), then deleting \(j+1\) cubes from the cubic
-grid still requires side \(k\).
+The first bound gives \(c_3\ge\lceil7c_2/6\rceil\) for \(c_2\ge2\).
+Combining the second with the planar lower bound gives
+\(\liminf_{k\to\infty}(c_3+1)/k^{3/8}\ge(39/28)(64/18^{3/8})\).
 We first count sections near two opposite faces. To use all six faces,
 we bound the volume near each wall by a combination of section area
 and the number of unit squares that can be extracted. The only regions
@@ -71,14 +71,28 @@ Consequently, for \(2\le j\le k^2\),
 \]
 \end{theorem}
 
-The first estimate can give a stronger conclusion for small counts.
-For example, \(s_2(6)=3\) gives \(\cstar_2(3)\ge3\) and hence
-\(\cstar_3(3)\ge\lfloor269/62\rfloor=4\), so \(s_3(23)=3\).
-This illustrates the transfer. A separate
-\href{\repo/blob/f87a04859c27c63857464c8253254f3d59316ed0/results/finite-cube-packing.md\#seventeen-cubes-and-the-42-marks}{computer-assisted argument}
-uses weighted points and local geometry to reach \(s_3(17)=3\).
-The second estimate gives the larger coefficient for large \(k\).
-We prove both estimates in Section~\ref{sec:six}.
+The first estimate is useful for small counts. For example,
+\(s_2(6)=3\) gives \(\cstar_2(3)\ge3\), hence
+\(\cstar_3(3)\ge\lfloor269/62\rfloor=4\) and \(s_3(23)=3\).
+A separate \href{\repo/blob/main/docs/finite-cube-packing.md\#sixteen-cubes-and-the-common-face}{proposed proof for 16 cubes}
+uses adjacent edge midpoints and their common face. The earlier
+\href{\repo/blob/f87a04859c27c63857464c8253254f3d59316ed0/results/finite-cube-packing.md\#seventeen-cubes-and-the-42-marks}{proof for 17 cubes}
+uses weighted points and local geometry. Neither is needed for
+Theorem~\ref{thm:six}, which we prove in Section~\ref{sec:six}.
+
+\paragraph{A uniform factor.}
+For \(c_2\ge2\) the first bound implies
+\[
+                     c_3\ge\left\lceil\frac{7c_2}{6}\right\rceil .
+\]
+For \(2\le c_2\le6\), the right side is \(c_2+1\). For \(c_2\ge7\),
+\[
+  \frac{75c_2+44}{62}-\frac{7c_2}{6}=\frac{4c_2+66}{93}>1.
+\]
+Taking the floor therefore suffices. The pair \((c_2,c_3)=(6,7)\)
+satisfies both numerical inequalities in Theorem~\ref{thm:six}.
+A larger uniform factor would require more information about the packings.
+We make no claim that this pair occurs.
 
 We begin with a different way to count, using just two opposite walls.
 Its local estimate also controls waste at real side lengths, where
@@ -93,29 +107,39 @@ For every integer \(k\ge2\),
 
 This bound alone gives \(s_3(24)=3\) from the same planar equality.
 Hosono gives a covering-measure proof of \(s_3(25)=s_3(26)=3\)
-\cite{Hosono}. For large \(k\), even the two-face transfer suffices
-to carry over the planar bound \(\cstar_2(k)=\Omega(k^{3/8})\)
-established in \cite{Shrinking}.
+\cite{Hosono}. The two-face estimate also transfers the planar
+order lower bound from \cite{Shrinking}. Counting all six faces
+gives a larger asymptotic coefficient.
 
-\begin{corollary}\label{cor:growth}
-We have \(\cstar_3(k)=\Omega(k^{3/8})\). In particular, for every fixed
-integer \(j\ge0\), \(s_3(k^3-j)=k\) for all sufficiently large \(k\).
+\begin{corollary}[Cubic lower limit]\label{cor:growth}
+Write \(D_i(k)=\cstar_i(k)+1\) and \(C_\ast=64/18^{3/8}\). Then
+\[
+ \liminf_{k\to\infty}\frac{D_3(k)}{k^{3/8}}
+ \ge\frac{39}{28}C_\ast=30.1550019\ldots .
+\]
+In particular, \(s_3(k^3-j)=k\) eventually for every fixed integer \(j\ge0\).
 \end{corollary}
 \begin{proof}
-For an integer \(u\ge0\), \(\lfloor(2u+3)/3\rfloor\ge 2u/3\).
-If \(\cstar_2(k)\ge Ck^{3/8}\) eventually, Theorem~\ref{thm:transfer}
-gives \(\cstar_3(k)\ge(2C/3)k^{3/8}\) on the same range.
-Eventually this exceeds any fixed \(j\), and the definition gives the equality.
+The planar wall estimate \cite{Limit} gives
+\(\liminf_{k\to\infty}D_2(k)/k^{3/8}\ge C_\ast\).
+The one-plane inequality in Theorem~\ref{thm:six} gives
+\[
+ \frac{D_3(k)}{k^{3/8}}>
+ \frac{39}{28}\frac{D_2(k)}{k^{3/8}}-\frac{4913}{2000k^{3/8}} .
+\]
+The last term tends to zero. Taking lower limits proves the bound,
+which also holds for \(\cstar_3(k)=D_3(k)-1\). Eventually
+\(\cstar_3(k)\ge j\), proving the fixed-deletion assertion.
 \end{proof}
 
-\begin{samepage}
-The Square Packing Atlas asks whether the grid remains optimal after any
-fixed number of cubic deletions once \(k\) is large enough \cite[\S8]{Atlas}.
-Corollary~\ref{cor:growth} gives a quantitative answer. In the other
-direction, Karimi constructs packings in a strictly smaller cube after
-\(O(k^{3/2})\) deletions \cite{Karimi}. Determining the order of the cubic
-threshold remains a separate question.
-\par\end{samepage}
+This answers the fixed-deletion question in the Square Packing Atlas
+\cite[\S8]{Atlas}. The coefficient uses only the lower half of the
+planar limit theorem. In the other direction, Karimi's construction
+gives \(O(k^{3/2})\) deletions \cite{Karimi}. The shell construction
+\cite{Shell} adds at most \(3(D_2(j)+1)\) deletions in passing from
+side \(j\) to \(j+1\). Summing the planar estimate
+\(D_2(j)=O(j^{3/8})\) gives \(D_3(k)=O(k^{11/8})\).
+The lower and upper bounds have different exponents, \(3/8\) and \(11/8\).
 
 The obstruction to a direct slicing argument is visible on a single tile.
 With a body diagonal vertical, its central section is a regular hexagon
@@ -978,10 +1002,14 @@ for all real points of every covered box.
 
 \section*{Formalization}
 \pdfbookmark[1]{Formalization}{formalization}
-The two proofs can be built independently. Use
-\path{lake build SquarePacking.CubePacking.Transfer} for two faces and
-\path{lake build SquarePacking.CubePacking.SixFace} for six.
-The names below are relative to \path{SquarePacking.CubePacking}.
+The two-face and six-face proofs can be built independently. The third
+command builds the deduction of Corollary~\ref{cor:growth}.
+\begin{verbatim}
+lake build SquarePacking.CubePacking.Transfer
+lake build SquarePacking.CubePacking.SixFace
+lake build SquarePacking.CubePacking.Asymptotics.DeletionLower
+\end{verbatim}
+The table gives declaration names relative to \path{SquarePacking.CubePacking}.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.10}
 \begin{tabular}{@{}ll@{}}
@@ -999,13 +1027,17 @@ Lemma~\ref{lem:cover}, soundness & \path{Dichotomy.Box.cover_sound}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Corollary~\ref{cor:growth} is the case \(d=3\) of
-\path{cStar_three_eighths} and \path{minimumSide_pow_sub_eventually}
-in \path{SquarePacking.HypercubePacking}.
+Lean proves the factor \(7/6\) in \path{cStar_seven_sixths}.
+The \href{\repo/blob/main/SquarePacking/CubePacking/Asymptotics/DeletionLower.lean}{proof of Corollary~\ref{cor:growth}}
+in \path{deficiency_liminf_onePlane} uses just the one-plane
+replay and the planar lower bound. The limit inferior is
+taken in the extended nonnegative reals, allowing divergence.
+The fixed-deletion assertion also follows independently from
+\path{SquarePacking.HypercubePacking.minimumSide_pow_sub_eventually}.
 The formalization uses Lean~4.36.0. The two-face theorems take
 \path{Dichotomy.Covered} as a hypothesis. The six-face theorems use
 \path{SixFace.Replay} for the corresponding choice of cutting planes.
-Run \path{lake exe checkTwoFace} and \path{lake exe checkSixFace}
+Run \texttt{lake exe checkTwoFace} and \texttt{lake exe checkSixFace}
 from the repository root to check these finite inputs. Both programs
 compile the arithmetic definitions used by the proofs. Their execution
 is external to the Lean kernel.
@@ -1036,6 +1068,15 @@ rectangle packing bound}, 2026.
 \bibitem{Shrinking}
 H.~Karakuş, \emph{The cost of shrinking a perfectly tiled square}, 2026.
 \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf}{Companion manuscript}.
+\bibitem{Limit}
+H.~Karakuş, \emph{The limiting grid deficiency in square packing}, 2026.
+\href{\repo/blob/main/papers/the-limiting-grid-deficiency-in-square-packing.pdf}{Planar theorem}
+and \href{\repo/blob/main/SquarePacking/Deficiency/WallSequence.lean}{Lean proof of the lower bound}.
+\bibitem{Shell}
+H.~Karakuş, \emph{Asymptotic bounds for deficiency and wasted volume
+in cube packing}, Section~9, 2026.
+\href{\repo/blob/main/papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf}{Working manuscript}
+and \href{\repo/blob/main/SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean}{Lean proof of the shell bound}.
 \bibitem{Karimi}
 M.~Karimi, \emph{Packing unit cubes in a cube of side just below an
 integer}, preprint, 2026.

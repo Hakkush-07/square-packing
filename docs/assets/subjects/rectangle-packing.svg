@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">Seven squares in a narrow strip</title>
+  <desc id="desc">The strip is shown sideways. Five diamonds alternate between its two long walls. Upright tiles close the ends. The width is 1.91.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .board { fill: #fff; stroke: #243c5d }
+    .edge { fill: none; stroke: #243c5d }
+    .tilt { fill: #6ed4c0; stroke: #116853 }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .board { fill: #0d1117; stroke: #a4c5e2 }
+      .edge { stroke: #a4c5e2 }
+      .tilt { fill: #38b69c; stroke: #b3f4e2 }
+    }
+  </style>
+  <defs>
+    <rect id="unit" x="-.5" y="-.5" width="1" height="1"/>
+  </defs>
+  <g transform="translate(75 38) scale(19.5 -19.5)">
+    <rect class="board" x="-3.3410678" y="-.955" width="6.6821356" height="1.91" stroke-width=".08"/>
+    <g stroke-width=".06">
+      <use xlink:href="#unit" class="tile" x="-2.8410678" y="-.455"/>
+      <use xlink:href="#unit" class="tilt" transform="translate(-1.8368542 0.2478932) rotate(45)"/>
+      <use xlink:href="#unit" class="tilt" transform="translate(-0.9184271 -0.2478932) rotate(45)"/>
+      <use xlink:href="#unit" class="tilt" transform="translate(0 0.2478932) rotate(45)"/>
+      <use xlink:href="#unit" class="tilt" transform="translate(0.9184271 -0.2478932) rotate(45)"/>
+      <use xlink:href="#unit" class="tilt" transform="translate(1.8368542 0.2478932) rotate(45)"/>
+      <use xlink:href="#unit" class="tile" x="2.8410678" y="-.455"/>
+    </g>
+    <rect class="edge" x="-3.3410678" y="-.955" width="6.6821356" height="1.91" stroke-width=".085"/>
+  </g>
+</svg>

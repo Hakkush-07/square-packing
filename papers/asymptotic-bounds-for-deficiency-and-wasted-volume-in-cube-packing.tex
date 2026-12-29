@@ -18,9 +18,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct packings of rectangular boxes with side lengths in $[N,2N]$ by unit cubes, leaving volume $O(N^{3/2})$ uncovered. Tilted columns of adjustable height fit between parallel walls, and integer cuts reduce the two ends to smaller copies of the same problem. A separate shell construction transfers planar deletion bounds to cubes, giving $\cstar_3(k)=O(k^{11/8})$ with Ryu's planar estimate.
+We construct packings of rectangular boxes with side lengths in $[N,2N]$ by unit cubes, leaving volume $O(N^{3/2})$ uncovered. Tilted columns of adjustable height fit between parallel walls, and integer cuts reduce the two ends to smaller copies of the same problem. A separate shell construction transfers Ryu's planar exponent to cubes, giving $\cstar_3(k)=O(k^{11/8})$.
 
-For independently rotated cubes we propose the lower bounds $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume and $\cstar_3(k)\gtrsim k^{13/12}$ for the deletion threshold. Both arguments use a local conservation estimate for fluxes determined by face normals. The second also uses Serre's compensated-integrability inequality. The construction at exponent $3/2$ is verified in Lean. The analytic lower bounds remain under review.
+For independently rotated cubes we propose the lower bounds $W_3(L)\gtrsim L^{3/2}\dist(L,\Z)$ for the minimum wasted volume and $\cstar_3(k)\gtrsim k^{13/12}$ for the deletion threshold. Both arguments use a local conservation estimate for fluxes determined by face normals. The second also uses Serre's compensated-integrability inequality. Lean verifies both upper bounds. The analytic lower bounds remain under review.
 \end{abstract}
 
 \section{Introduction}
@@ -42,7 +42,19 @@ For $N\ge1$, every rectangular box with side lengths in $[N,2N]$ admits a packin
 
 The choice of axis can vary from tile to tile. This matters at a half-integer side $L$, where any one direction common to all tiles and parallel to a container axis forces waste of at least $L^2/2$. Section~\ref{sec:direct} gives the unconditional construction for Theorem~\ref{thm:direct}. Lean verifies both the volume bound and the edge condition.
 
-The finite transfer inequalities in \cite{repo} compare the deletion thresholds at each integer $k$, and the same section method gives $W_3(L)\ge W_2(L)/3$ for $L\ge1$. How much faster can cubic deficiency grow than planar deficiency? The proposed derivations of the counting and phase estimates below use quantitative local conservation (Section~\ref{sec:conservation}) and remain under review.
+A finite comparison gives a lower bound without any of the analytic
+assumptions below. The one-plane estimate in \cite{repo} gives
+$D_3(k)>(39/28)D_2(k)-4913/2000$. The planar wall bound therefore yields
+\[
+ \liminf_{k\to\infty}\frac{D_3(k)}{k^{3/8}}\ge
+ \frac{39}{28}\frac{64}{18^{3/8}} .
+\]
+This uses the finite orientation check for the one-plane estimate.
+At real side lengths a different cut gives $W_3(L)\ge W_2(L)/3$ for $L\ge1$.
+How much faster can cubic deficiency grow than planar deficiency?
+The proposed derivations of the counting and phase estimates below use
+quantitative local conservation (Section~\ref{sec:conservation}) and
+remain under review.
 
 \begin{theorem}[Deficiency]\label{thm:def}
 Assume the selected-line counting estimate \eqref{eq:master} holds uniformly for all sufficiently large integers $k$ and all packings of $N$ unit cubes at side $0\le s<k$, with $D=k^3-N$ and $\delta=k^{-7/12}$. Then there are constants $C>0$ and $k_0$ such that
@@ -742,7 +754,11 @@ The direct construction gives the exponent $3/2$ at every real side. A proof of 
 
 \clearpage
 \paragraph{Acknowledgment and draft status.}
-ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies Theorem~\ref{thm:direct} in \path{SquarePacking.CubePacking.CubicWaste}, including the coordinate-parallel edge condition. It verifies the shell inequalities in Section~\ref{sec:shell} and the cubic $O(k^{7/5})$ upper bound using Daniel's formalization of Ryu's planar construction. It also verifies the common-axis count in Section~\ref{sec:axial}, the complete-chord projection formula~\eqref{eq:J}, the selected-line count~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}.
+ChatGPT assisted with mathematical exploration, proof development and exposition. Lean verifies Theorem~\ref{thm:direct} in \path{SquarePacking.CubePacking.CubicWaste}, including the coordinate-parallel edge condition. Lean also verifies the shell inequalities in Section~\ref{sec:shell}.
+They give \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/CubePacking/Asymptotics/Staircase.lean}{$O(k^{7/5})$} using Daniel's formalization of Ryu's staircase construction and
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean}{$O(k^{11/8})$} using the planar four-orientation construction.
+
+Lean verifies the common-axis count in Section~\ref{sec:axial}, the complete-chord projection formula~\eqref{eq:J}, the selected-line count~\eqref{eq:count-selected}, and the exterior phase difference~\eqref{eq:boundary-phase}.
 
 For the local conservation argument, Lean proves the junction classification (Lemma~\ref{lem:junction}) and exact cancellation on a tiled neighborhood. For a fixed smoothing kernel the angular divergence tends uniformly to zero with the local waste, including at container walls. At an interior contact of two faces, the normal mismatch and the tested flux are each bounded linearly by the nearby waste. Lean also verifies the area cost of an exposed gap in a mixed slice and the connectedness of the transverse contact graph for two distinct frames.
 

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">Three orientations and four</title>
+  <desc id="desc">Two windows from the checked examples. On the left the teal layers have one tilt. On the right the upper layer uses a fourth orientation, shown in purple.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .board { fill: #fff; stroke: #243c5d }
+    .edge { fill: none; stroke: #243c5d }
+    .tilt { fill: #6ed4c0; stroke: #116853 }
+    .gold { fill: #ffdf87; stroke: #9c5400 }
+    .violet { fill: #bcaff2; stroke: #49347b }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .board { fill: #0d1117; stroke: #a4c5e2 }
+      .edge { stroke: #a4c5e2 }
+      .tilt { fill: #38b69c; stroke: #b3f4e2 }
+      .gold { fill: #ac7327; stroke: #ffe09a }
+      .violet { fill: #7e66bf; stroke: #e2d6ff }
+    }
+  </style>
+  <defs>
+    <!-- Seven-unit windows of orientation-comparison.svg, starting at (0, 2.5) and (0, 3). -->
+    <clipPath id="window"><rect width="7" height="7"/></clipPath>
+    <rect id="t30" class="tile" width="1" height="1" x="-.5" y="-.5"/>
+    <rect id="t31" class="gold" width="1" height="1" x="-.5" y="-.5" transform="rotate(-1.762391)"/>
+    <rect id="t32" class="tilt" width="1" height="1" x="-.5" y="-.5" transform="rotate(14.2500327)"/>
+    <rect id="t40" class="tile" width="1" height="1" x="-.5" y="-.5"/>
+    <rect id="t41" class="gold" width="1" height="1" x="-.5" y="-.5" transform="rotate(-0.4476142)"/>
+    <rect id="t42" class="tilt" width="1" height="1" x="-.5" y="-.5" transform="rotate(7.1666435)"/>
+    <rect id="t43" class="violet" width="1" height="1" x="-.5" y="-.5" transform="rotate(6.7255692)"/>
+  </defs>
+  <g transform="translate(4 70.5) scale(9.285714 -9.285714)">
+    <rect class="board" width="7" height="7" stroke-width=".1"/>
+    <g clip-path="url(#window)" stroke-width=".09">
+      <use xlink:href="#t31" x="6.9573146" y="-0.2142983"/>
+      <use xlink:href="#t31" x="6.9880693" y="0.7852287"/>
+      <use xlink:href="#t31" x="7.018824" y="1.7847556"/>
+      <use xlink:href="#t31" x="7.0495786" y="2.7842826"/>
+      <use xlink:href="#t31" x="5.9502031" y="-0.4300429"/>
+      <use xlink:href="#t31" x="5.9809577" y="0.5694841"/>
+      <use xlink:href="#t31" x="6.0117124" y="1.5690111"/>
+      <use xlink:href="#t31" x="6.0424671" y="2.568538"/>
+      <use xlink:href="#t31" x="4.9738462" y="0.3537395"/>
+      <use xlink:href="#t31" x="5.0046009" y="1.3532665"/>
+      <use xlink:href="#t31" x="5.0353555" y="2.3527934"/>
+      <use xlink:href="#t32" x="2.5461538" y="-0.3851038"/>
+      <use xlink:href="#t31" x="3.9974893" y="1.1375219"/>
+      <use xlink:href="#t31" x="4.028244" y="2.1370488"/>
+      <use xlink:href="#t32" x="0.6076923" y="0.1543346"/>
+      <use xlink:href="#t32" x="1.5769231" y="0.4004884"/>
+      <use xlink:href="#t31" x="3.0211324" y="1.9213043"/>
+      <use xlink:href="#t32" x="0.6076923" y="1.1860806"/>
+      <use xlink:href="#t32" x="0.6076923" y="3.194868"/>
+      <use xlink:href="#t32" x="1.5840907" y="3.4127992"/>
+      <use xlink:href="#t32" x="2.5604892" y="3.6307304"/>
+      <use xlink:href="#t32" x="3.5368876" y="3.8486616"/>
+      <use xlink:href="#t32" x="4.513286" y="4.0665927"/>
+      <use xlink:href="#t32" x="5.4896845" y="4.2845239"/>
+      <use xlink:href="#t32" x="6.4660829" y="4.5024551"/>
+      <use xlink:href="#t32" x="7.4424813" y="4.7203863"/>
+      <use xlink:href="#t30" x="0.5" y="4.5428008"/>
+      <use xlink:href="#t30" x="0.5" y="5.5428008"/>
+      <use xlink:href="#t30" x="0.5" y="6.5428008"/>
+      <use xlink:href="#t32" x="1.6076923" y="4.4592805"/>
+      <use xlink:href="#t32" x="2.5840907" y="4.6772117"/>
+      <use xlink:href="#t32" x="3.5604892" y="4.8951429"/>
+      <use xlink:href="#t32" x="4.5368876" y="5.1130741"/>
+      <use xlink:href="#t32" x="5.513286" y="5.3310053"/>
+      <use xlink:href="#t32" x="6.4896845" y="5.5489364"/>
+      <use xlink:href="#t32" x="7.4660829" y="5.7668676"/>
+      <use xlink:href="#t30" x="1.5" y="5.8072133"/>
+      <use xlink:href="#t30" x="1.5" y="6.8072133"/>
+      <use xlink:href="#t32" x="2.6076923" y="5.7236931"/>
+      <use xlink:href="#t32" x="3.5840907" y="5.9416242"/>
+      <use xlink:href="#t32" x="4.5604892" y="6.1595554"/>
+      <use xlink:href="#t32" x="5.5368876" y="6.3774866"/>
+      <use xlink:href="#t32" x="6.513286" y="6.5954178"/>
+      <use xlink:href="#t32" x="7.4896845" y="6.8133489"/>
+      <use xlink:href="#t30" x="2.5" y="7.0716258"/>
+      <use xlink:href="#t32" x="3.6076923" y="6.9881056"/>
+      <use xlink:href="#t32" x="4.5840907" y="7.2060367"/>
+      <use xlink:href="#t32" x="5.5604892" y="7.4239679"/>
+    </g>
+    <rect class="edge" width="7" height="7" stroke-width=".15"/>
+  </g>
+  <g transform="translate(81 70.5) scale(9.285714 -9.285714)">
+    <rect class="board" width="7" height="7" stroke-width=".1"/>
+    <g clip-path="url(#window)" stroke-width=".09">
+      <use xlink:href="#t40" x="0.5000001" y="0.5000263"/>
+      <use xlink:href="#t40" x="0.5000001" y="1.5000265"/>
+      <use xlink:href="#t40" x="0.5000001" y="2.5000265"/>
+      <use xlink:href="#t40" x="0.5000001" y="3.5000266"/>
+      <use xlink:href="#t40" x="0.5000001" y="4.5000268"/>
+      <use xlink:href="#t40" x="0.5000001" y="5.5000268"/>
+      <use xlink:href="#t40" x="0.5000001" y="6.500027"/>
+      <use xlink:href="#t42" x="1.5584717" y="-0.4326385"/>
+      <use xlink:href="#t42" x="2.5506593" y="-0.3078828"/>
+      <use xlink:href="#t42" x="3.5428469" y="-0.1831272"/>
+      <use xlink:href="#t42" x="4.5350345" y="-0.0583716"/>
+      <use xlink:href="#t42" x="1.5584717" y="0.5755408"/>
+      <use xlink:href="#t42" x="2.5506593" y="0.7002964"/>
+      <use xlink:href="#t42" x="3.5428469" y="0.8250521"/>
+      <use xlink:href="#t42" x="1.5584717" y="1.5837201"/>
+      <use xlink:href="#t42" x="2.5506593" y="1.7084757"/>
+      <use xlink:href="#t42" x="1.5584717" y="2.5918994"/>
+      <use xlink:href="#t41" x="6.8083169" y="0.3040416"/>
+      <use xlink:href="#t41" x="5.8073748" y="0.1873772"/>
+      <use xlink:href="#t41" x="6.8161292" y="1.3040112"/>
+      <use xlink:href="#t41" x="5.8151871" y="1.1873468"/>
+      <use xlink:href="#t41" x="4.8142451" y="1.0706824"/>
+      <use xlink:href="#t41" x="6.8239414" y="2.3039807"/>
+      <use xlink:href="#t41" x="5.8229994" y="2.1873163"/>
+      <use xlink:href="#t41" x="4.8220573" y="2.0706519"/>
+      <use xlink:href="#t41" x="3.8211153" y="1.9539876"/>
+      <use xlink:href="#t41" x="6.8317537" y="3.3039503"/>
+      <use xlink:href="#t41" x="5.8308116" y="3.1872859"/>
+      <use xlink:href="#t41" x="4.8298696" y="3.0706215"/>
+      <use xlink:href="#t41" x="3.8289275" y="2.9539571"/>
+      <use xlink:href="#t41" x="2.8279855" y="2.8372927"/>
+      <use xlink:href="#t40" x="1.5000001" y="3.8484997"/>
+      <use xlink:href="#t40" x="1.5000001" y="4.8484998"/>
+      <use xlink:href="#t40" x="1.5000001" y="5.8484999"/>
+      <use xlink:href="#t40" x="1.5000001" y="6.8485"/>
+      <use xlink:href="#t43" x="2.5551165" y="3.9171984"/>
+      <use xlink:href="#t43" x="3.5484603" y="4.0324026"/>
+      <use xlink:href="#t43" x="4.5418041" y="4.1476067"/>
+      <use xlink:href="#t43" x="5.5351479" y="4.2628109"/>
+      <use xlink:href="#t43" x="6.5284917" y="4.3780151"/>
+      <use xlink:href="#t43" x="7.5218354" y="4.4932193"/>
+      <use xlink:href="#t43" x="3.5551166" y="5.040409"/>
+      <use xlink:href="#t43" x="4.5484604" y="5.1556132"/>
+      <use xlink:href="#t43" x="5.5418042" y="5.2708174"/>
+      <use xlink:href="#t43" x="6.5351479" y="5.3860216"/>
+      <use xlink:href="#t43" x="7.5284917" y="5.5012257"/>
+      <use xlink:href="#t43" x="4.5551167" y="6.1636196"/>
+      <use xlink:href="#t43" x="5.5484605" y="6.2788238"/>
+      <use xlink:href="#t43" x="6.5418043" y="6.394028"/>
+      <use xlink:href="#t43" x="7.5351481" y="6.5092322"/>
+      <use xlink:href="#t43" x="5.5551168" y="7.2868303"/>
+      <use xlink:href="#t43" x="6.5484606" y="7.4020344"/>
+      <use xlink:href="#t43" x="7.5418044" y="7.5172386"/>
+      <use xlink:href="#t40" x="2.5000002" y="4.9951479"/>
+      <use xlink:href="#t40" x="2.5000002" y="5.995148"/>
+      <use xlink:href="#t40" x="3.5000004" y="6.1183585"/>
+      <use xlink:href="#t40" x="2.5000002" y="6.9951481"/>
+      <use xlink:href="#t40" x="3.5000004" y="7.1183586"/>
+      <use xlink:href="#t40" x="4.5000004" y="7.2415691"/>
+    </g>
+    <rect class="edge" width="7" height="7" stroke-width=".15"/>
+  </g>
+</svg>

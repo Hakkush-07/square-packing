@@ -4,22 +4,26 @@
 
 What is the smallest square that can hold a given number of unit squares? Each tile can move and rotate independently. Tiles may touch at their boundaries, but their interiors must be disjoint.
 
-This repository collects my research on [square packing](docs/square-packing.md), from exact answers for individual tile counts to the behavior of large grids. I also study packings in higher dimensions and use sets of points to prove bounds on how many tiles can fit.
+My research on square packing includes sharp asymptotic formulas for wasted space, the minimum side length and the number of tiles we must remove to shrink a grid. I also study how these quantities change when we limit the number of tile orientations. For finite packings, I give exact answers for specific tile counts, general bounds and improvements to classical constructions. Many proofs are formalized in [Lean](docs/lean.md).
 
 [Notation and terminology](docs/notation.md) · [Mathematical references by subject](docs/references.md) · [Related projects and contributors](docs/projects.md)
 
 ## Results
 
-| Square packing | Main question |
-| --- | --- |
-| [Wasted space](docs/wasted-space.md) | How much area must remain uncovered in a square of a given side length? |
-| [Grid deficiency](docs/grid-deficiency.md) | How many tiles must we remove from a full grid for the rest to fit in a smaller square? |
-| [Adding squares to a grid](docs/adding-squares.md) | How much must the side length increase to fit one or more extra tiles? |
-| [Orientations and tilt](docs/orientations.md) | How many angles does a tight packing need? How many tiles must tilt, and by how much? |
-| [Covering measures](docs/covering-measures.md) | How many orientations must one list allow to keep fractional packing waste bounded across a range of boards? |
-| [Finite square packings](docs/finite-square-packing.md) | What exact side lengths and bounds are known for specific tile counts? |
-| [Göbel packings](docs/goebel-packings.md) | When can we improve on Göbel’s staircases and strips of tilted squares? |
-| [Rectangle packing](docs/square-packing.md#narrow-rectangles) | How does the width of a narrow rectangle affect the height needed for a given number of tiles? |
+**[Overview of the main square packing theorems](docs/square-packing.md#theorems)**
+
+Write $s(n)$ for the least side holding $n$ tiles, $P(x)$ for the most tiles that fit at side $x$, and $P(k^-)$ for the most that fit strictly below side $k$.
+
+| Square packing | Figure | Main question |
+| --- | :---: | --- |
+| [Wasted space](docs/wasted-space.md) | <a href="docs/wasted-space.md"><img src="docs/assets/subjects/wasted-space.svg" alt="Hatching marks the gaps between five squares."></a> | How much area must remain empty in a square of side $x$?<br>$W(x)$ = $x^2-P(x)$ |
+| [Grid deficiency](docs/grid-deficiency.md) | <a href="docs/grid-deficiency.md"><img src="docs/assets/subjects/grid-deficiency.svg" alt="Remove four tiles and turn the center tile to shrink the grid."></a> | How many tiles must we remove from a $k\times k$ grid to fit the rest in a smaller square?<br>$D(k)$ = $k^2-P(k^-)$ |
+| [Adding squares to a grid](docs/adding-squares.md) | <a href="docs/adding-squares.md"><img src="docs/assets/subjects/adding-squares.svg" alt="Enlarge a two-by-two grid to fit a fifth square."></a> | How much must the side grow beyond $k$ to fit one more tile?<br>$\delta_k$ = $s(k^2+1)-k$ |
+| [Orientations and tilt](docs/orientations.md) | <a href="docs/orientations.md"><img src="docs/assets/subjects/orientations.svg" alt="Three orientations on the left and four on the right, colored by angle."></a> | How many angles does an optimal packing need? How many tiles must tilt, and by how much? |
+| [Covering measures](docs/covering-measures.md) | <a href="docs/covering-measures.md"><img src="docs/assets/subjects/covering-measures.svg" alt="Weighted vertical lines give an upright and a tilted square the same mass."></a> | How long must one list of angles be to keep fractional packing waste bounded for all sides up to $N$? |
+| [Finite square packings](docs/finite-square-packing.md) | <a href="docs/finite-square-packing.md"><img src="docs/assets/subjects/finite-square-packings.svg" alt="Walter Trump’s eleven-square packing with the side length marked."></a> | For which tile counts $n$ do we know $s(n)$ exactly? What bounds hold for the rest? |
+| [Göbel packings](docs/goebel-packings.md) | <a href="docs/goebel-packings.md"><img src="docs/assets/subjects/goebel-packings.svg" alt="Four staircases surround a block of sixteen diamonds."></a> | Which of Göbel’s staircases and strips can we repack in a smaller square? |
+| [Rectangle packing](docs/square-packing.md#narrow-rectangles) | <a href="docs/square-packing.md#narrow-rectangles"><img src="docs/assets/subjects/rectangle-packing.svg" alt="Five diamonds alternate between the walls of a narrow strip with upright ends."></a> | For $n$ tiles, how does a rectangle’s width $1\le W<2$ determine its minimum height $H_n(W)$? |
 
 | Other research areas | Main question |
 | --- | --- |

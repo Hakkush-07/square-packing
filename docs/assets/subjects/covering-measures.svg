@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="150" height="76" viewBox="0 0 150 76" role="img" aria-labelledby="title desc">
+  <title id="title">Measuring a square by vertical chords</title>
+  <desc id="desc">Each line carries mass one fifth per unit length. Five chords in the upright tile and seven in the tilted tile give mass one to each.</desc>
+  <style>
+    .tile { fill: #b8d7f3; stroke: #365c80 }
+    .edge { fill: none; stroke: #243c5d }
+    .tilt { fill: #6ed4c0; stroke: #116853 }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #365d84; stroke: #a7c9eb }
+      .edge { stroke: #a4c5e2 }
+      .tilt { fill: #38b69c; stroke: #b3f4e2 }
+    }
+  </style>
+  <defs>
+    <!-- The line spacing is one fifth of a tile. The tilt has cosine 4/5. -->
+    <path id="lines" d="M15.2 3V73 M24.4 3V73 M33.6 3V73 M42.8 3V73 M52 3V73 M61.2 3V73 M70.4 3V73 M79.6 3V73 M88.8 3V73 M98 3V73 M107.2 3V73 M116.4 3V73 M125.6 3V73 M134.8 3V73"/>
+    <path id="sloped" d="M75 33.4l36.8 -27.6 27.6 36.8 -36.8 27.6Z"/>
+    <clipPath id="tests">
+      <rect x="19.8" y="15" width="46" height="46"/>
+      <use xlink:href="#sloped"/>
+    </clipPath>
+  </defs>
+  <use xlink:href="#lines" class="edge" stroke-width=".85" opacity=".48"/>
+  <rect class="tile" x="19.8" y="15" width="46" height="46" stroke-width="1.45"/>
+  <use xlink:href="#sloped" class="tilt" stroke-width="1.45"/>
+  <use xlink:href="#lines" class="edge" stroke-width="2.1" clip-path="url(#tests)"/>
+</svg>

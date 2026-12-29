@@ -27,7 +27,9 @@ Version 275 includes the [688-square packing](goebel-packings.md#changing-the-ou
 
 [Daniel’s source revisions, local changes and license](../vendor/evand/README.md)
 
-**[Hiroaki Hosono](https://github.com/wand125/square-packing)** developed covering measures and periodic walls used in the [sharp half-integer minimum](wasted-space.md#how-little-can-half-a-unit-cost). The [certificate notes](../verification/external/square-packing/PROVENANCE.md#periodic-fields-and-verifier) describe how these ideas combine with Joost de Winter’s repeated strips. In higher dimensions Hosono’s centre criterion handles two hypercubes through dimension six. The [extension to dimension seven](hypercube-packing.md#two-cubes-through-dimension-seven) uses separate certificates. [Source and checks](../verification/external/dimension-seven/README.md) · [License](../verification/external/dimension-seven/Hosono-MIT-LICENSE)
+**[Hiroaki Hosono](https://github.com/wand125/square-packing)** developed covering measures and periodic walls used in the [sharp half-integer minimum](wasted-space.md#how-little-can-half-a-unit-cost). The [certificate notes](../verification/external/square-packing/PROVENANCE.md#periodic-fields-and-verifier) describe how these ideas combine with Joost de Winter’s repeated strips. His [Theorem 2 and §10](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md) give the upper estimate used in the [grid deficiency limit](grid-deficiency.md#the-limiting-grid-deficiency).
+
+In higher dimensions Hosono’s centre criterion handles two hypercubes through dimension six. The [extension to dimension seven](hypercube-packing.md#two-cubes-through-dimension-seven) uses separate certificates. [Source and checks](../verification/external/dimension-seven/README.md) · [License](../verification/external/dimension-seven/Hosono-MIT-LICENSE)
 
 ## Finite certificates
 

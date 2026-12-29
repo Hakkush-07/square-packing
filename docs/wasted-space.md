@@ -10,6 +10,8 @@
 
 Let $P(x)$ be the largest number of unit squares that fit at side $x$, and $s(n)$ the least side holding $n$ tiles. Tiles may rotate freely and touch along their boundaries. Their interiors must be disjoint. The waste $W(x)=x^2-P(x)$ grows while the count stays fixed and drops each time another tile fits.
 
+<a id="packing-sweep"></a>
+
 ![A yellow square holds navy unit squares as the side increases from 2 to 4. The graph traces the rising waste and the drops when more tiles fit.](assets/packing-sweep.gif)
 
 The moving dot leaves a small yellow square at each half-integer, $2.5$ and $3.5$. The last tilted arrangement is [Walter Trump’s packing of eleven squares](https://trump.de/square-packing/index.htm).
@@ -18,17 +20,17 @@ The moving dot leaves a small yellow square at each half-integer, $2.5$ and $3.5
 
 Here $k$ is a positive integer. Growth estimates describe large $k$. Writing $f\sim g$ means that $f/g\to1$. The symbols $\lesssim$ and $\gtrsim$ allow constant factors, and $\asymp$ means both bounds hold.
 
-| Question | Answer |
-| --- | --- |
-| [How much does half a unit cost?](#the-cost-of-half-a-unit-in-square-packing) | The ratio $W(k+1/2)/k^{3/5}$ tends to $7.8405268168\ldots$. |
-| [What happens across the whole interval from $k$ to $k+1$?](#one-formula-across-the-row) | Uniformly for $0\le r\le1$, the leading waste at side $k+r$ is the smaller of $2kr$ and $F(r)k^{3/5}$, up to $o(k^{3/5})$. |
-| [What is the leading coefficient at other fixed fractions?](#where-does-the-sharp-coefficient-come-from) | For each fixed $0<r<1$ the coefficient is $\frac{10}{3}(12\sqrt{2}(1-r))^{2/5}$. Four orientations attain it. |
-| [What forces waste in a rectangle?](#why-the-distance-to-an-integer-appears) | For $p=\max\lbrace a\lVert b\rVert,b\lVert a\rVert\rbrace$, where $\lVert t\rVert$ is distance to the nearest integer, $W(a,b)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. |
-| [How small can the waste be at half-integers?](#how-little-can-half-a-unit-cost) | For $k\ge6$ the minimum is $25/4$, attained at $k=6$. The same method gives [bounds for half-integer rectangles](#half-integer-rectangles). |
-| [When can the waste be at most five?](#when-can-a-packing-beat-the-grid) | For $6\le x<21$ or $x\ge610$, exactly when $x^2\le\lfloor x\rfloor^2+5$. The grid stays optimal through $x^2=\lfloor x\rfloor^2+6$. |
-| [What happens just above an integer?](#just-above-an-integer) | If $r\ge0$, $r\to0$ and $rk^{2/5}\to c$ (possibly infinite), then $W(k+r)/k^{3/5}\to 2\min(c,A)$, where $A=\frac{10}{3}3^{2/5}$. Four orientations suffice. |
-| [What happens just below an integer?](#approaching-an-integer-from-below) | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for $0<\delta\le1/2$, even though $W(k)=0$. |
-| [How close to the next integer is the leading term sharp?](#relative-waste-near-the-next-integer) | For $(1-r)k^{3/7}\to\infty$, the smaller of $2kr+r^2$ and $F(r)k^{3/5}$ gives $W(k+r)$ to vanishing relative error. |
+| Question | Answer | Proof and inputs |
+| --- | --- | --- |
+| [How much does half a unit cost?](#the-cost-of-half-a-unit-in-square-packing) | The ratio $W(k+1/2)/k^{3/5}$ tends to $7.8405268168\ldots$. | [Lean](../SquarePacking/WastedSpace.lean#L136) · [Paper](../papers/sharp-waste-at-a-fixed-fractional-part.pdf) |
+| [What happens across the whole interval from $k$ to $k+1$?](#one-formula-across-the-row) | Uniformly for $0\le r\le1$, the leading waste at side $k+r$ is the smaller of $2kr$ and $F(r)k^{3/5}$, up to $o(k^{3/5})$. | [Lean](../SquarePacking/WastedSpace/Row.lean#L20) · [Paper](../papers/the-first-extra-square-and-the-waste-transition.pdf) |
+| [What is the leading coefficient at other fixed fractions?](#where-does-the-sharp-coefficient-come-from) | For each fixed $0<r<1$ the coefficient is $\frac{10}{3}(12\sqrt{2}(1-r))^{2/5}$. Four orientations attain it. | [Lean for both limits](../SquarePacking/WastedSpace.lean#L127) |
+| [What forces waste in a rectangle?](#why-the-distance-to-an-integer-appears) | For $p=\max\lbrace a\lVert b\rVert,b\lVert a\rVert\rbrace$, where $\lVert t\rVert$ is distance to the nearest integer, $W(a,b)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. | [Lean](../SquarePacking/WastedSpace.lean#L22) |
+| [How small can the waste be at half-integers?](#how-little-can-half-a-unit-cost) | For $k\ge6$ the minimum is $25/4$, attained at $k=6$. The same method gives [bounds for half-integer rectangles](#half-integer-rectangles). | [Lean](../SquarePacking/Finite/HalfIntegers.lean#L68) + [computation](verification.md#finite-squares-and-half-integer-rectangles) with [Brunn–Minkowski](../SquarePacking/Finite/Patches/Triangle.lean#L83) |
+| [When can the waste be at most five?](#when-can-a-packing-beat-the-grid) | For $6\le x<21$ or $x\ge610$, exactly when $x^2\le\lfloor x\rfloor^2+5$. The grid stays optimal through $x^2=\lfloor x\rfloor^2+6$. | [Lean](../SquarePacking/Finite/GridIntervals.lean#L63) with [checks and cited bounds](verification.md#five-units-above-the-area-bound) below 21. [Partial Lean](../SquarePacking/Finite/GridIntervals.lean#L87) + [computation](verification.md#five-units-above-the-area-bound) from 610. |
+| [What happens just above an integer?](#just-above-an-integer) | If $r\ge0$, $r\to0$ and $rk^{2/5}\to c$ (possibly infinite), then $W(k+r)/k^{3/5}\to 2\min(c,A)$, where $A=\frac{10}{3}3^{2/5}$. Four orientations suffice. | Lean for [finite $c$](../SquarePacking/WastedSpace/Transition.lean#L70) and [diverging scaled shifts](../SquarePacking/WastedSpace/Transition.lean#L115) |
+| [What happens just below an integer?](#approaching-an-integer-from-below) | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for $0<\delta\le1/2$, even though $W(k)=0$. | [Lean](../SquarePacking/WastedSpace/BelowInteger.lean#L126) |
+| [How close to the next integer is the leading term sharp?](#relative-waste-near-the-next-integer) | For $(1-r)k^{3/7}\to\infty$, the smaller of $2kr+r^2$ and $F(r)k^{3/5}$ gives $W(k+r)$ to vanishing relative error. | [Lean](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L43) |
 
 <a id="why-half-integer-squares-waste-area"></a>
 
@@ -416,7 +418,7 @@ The grid leaves $2kr+r^2$ uncovered, so its leading coefficient is $2c$. The [fo
 
 **Beyond the critical scale.** If $r\to0$ and $rk^{2/5}\to\infty$, [both limits](../SquarePacking/WastedSpace/Transition.lean#L115) are $2A$. This covers, for example, $r=k^{-1/3}$. It also gives the [sharp gap above the area bound](adding-squares.md#the-sharp-coefficient-for-sublinear-counts) for every positive $m=o(k)$.
 
-**Exact optimality below the crossover.** When $c<A$, the [maximum count](../SquarePacking/WastedSpace/Transition.lean#L91) is eventually $k^2$ and $W(k+r)=2kr+r^2$. This holds [uniformly](../SquarePacking/WastedSpace/Transition.lean#L80) for $0\le r\le b k^{-2/5}$ at every fixed $0<b<A$. The [first extra square](adding-squares.md#the-first-extra-square) therefore requires a side increase asymptotic to $A k^{-2/5}$. The exact count at $r=A k^{-2/5}$ remains open.
+**Exact optimality below the crossover.** When $c<A$, the [maximum count](../SquarePacking/WastedSpace/Transition.lean#L91) is eventually $k^2$ and $W(k+r)=2kr+r^2$. This holds [uniformly](../SquarePacking/WastedSpace/Transition.lean#L80) for $0\le r\le b k^{-2/5}$ at every fixed $0<b<A$. The [first extra square](adding-squares.md#the-first-extra-square) therefore requires a side increase asymptotic to $A k^{-2/5}$. At $r=A k^{-2/5}$ the two leading coefficients agree, so the limit alone does not determine the exact tile count.
 
 **How many lines must tilt?** Call a row or column *wrapped* if the integral of squared inclination along it is at least one. Measure inclination in radians from the nearest axis and assign zero in the holes. Write $p_h,p_v$ for the fractions of wrapped rows and columns. Any packing of $n$ squares at this scale satisfies
 
@@ -497,7 +499,7 @@ x\le\sqrt{k^2+6}\quad\Longrightarrow\quad P(x)=k^2.
 
 The grid leaves $x^2-k^2$ units empty. Whenever $W(x)\le5$, no extra tile fits, so the grid realizes that minimum. This proves the equivalence.
 
-**Why does the grid stay optimal for one more unit of area?** Even one extra tile would leave at most $x^2-(k^2+1)\le5$ units empty. Thus the second endpoint is included, with $W(\sqrt{k^2+6})=6$. The grid could stay optimal farther. [Proof and corollary](../papers/five-units-above-the-area-bound.pdf)
+**Why does the grid stay optimal for one more unit of area?** Even one extra tile would leave at most $x^2-(k^2+1)\le5$ units empty. Thus the second endpoint is included, with $W(\sqrt{k^2+6})=6$. The grid could stay optimal farther. [Proof of Corollary 6](../papers/a-growing-area-correction-for-square-packing.pdf#page=9)
 
 The strict waste bound comes from three arguments.
 

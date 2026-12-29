@@ -26,20 +26,20 @@ theorem liminf_of_grid_upper {b : ℝ} (h : limsup gridRatio atTop ≤ b) :
   rw [normalized_liminf]
   exact Real.rpow_le_rpow_of_nonpos tail_limsup_pos (le.trans h) (by norm_num)
 
-/-- Hosono's Theorem 2 gives the displayed hypothesis, with exponent 7/20
-in its error term. The sharper error in the signed-block draft is unnecessary. -/
-theorem hosono_liminf
-    (h : limsup gridRatio atTop ≤ 64 / (18 : ℝ) ^ (3 / 8 : ℝ)) :
-    9 / 32768 ≤ liminf normalized atTop := by
+/-- The reciprocal power used in both endpoint bounds for K. -/
+theorem hosono_power : (64 / (18 : ℝ) ^ (3 / 8 : ℝ)) ^ (-(8 / 3) : ℝ) = 9 / 32768 := by
   have swap := power_swap 18 64
   push_cast at swap
   have power : (64 : ℝ) ^ (8 / 3 : ℝ) = 65536 := by
     rw [show (64 : ℝ) = 4 ^ 3 by norm_num,
       ← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 4)]
     norm_num
-  have le := liminf_of_grid_upper h
-  rw [swap, power] at le
-  exact le_trans (by norm_num) le
+  rw [swap, power]
+  norm_num
+
+/-- Hosono's Theorem 2 supplies this hypothesis with an error of order k^(7/20). -/
+theorem hosono_liminf (h : limsup gridRatio atTop ≤ 64 / (18 : ℝ) ^ (3 / 8 : ℝ)) :
+    9 / 32768 ≤ liminf normalized atTop := hosono_power.ge.trans (liminf_of_grid_upper h)
 
 theorem hosono_gaps
     (h : limsup gridRatio atTop ≤ 64 / (18 : ℝ) ^ (3 / 8 : ℝ))

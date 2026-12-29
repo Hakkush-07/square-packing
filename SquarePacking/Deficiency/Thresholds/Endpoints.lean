@@ -30,10 +30,10 @@ theorem tail_upper : IsBoundedUnder (· ≤ ·) atTop tailRatio :=
 theorem tail_lower : IsBoundedUnder (· ≥ ·) atTop tailRatio :=
   isBoundedUnder_of_eventually_ge (a := (0 : ℝ)) (tail_pos.mono fun _ h => h.le)
 
-private theorem grid_bdd : IsBoundedUnder (· ≤ ·) atTop gridRatio :=
+theorem grid_bdd : IsBoundedUnder (· ≤ ·) atTop gridRatio :=
   isBoundedUnder_of_eventually_le grid_upper
 
-private theorem grid_bdd_below : IsBoundedUnder (· ≥ ·) atTop gridRatio :=
+theorem grid_bdd_below : IsBoundedUnder (· ≥ ·) atTop gridRatio :=
   isBoundedUnder_of_eventually_ge (a := (0 : ℝ))
     (Eventually.of_forall fun _ => by unfold gridRatio; positivity)
 

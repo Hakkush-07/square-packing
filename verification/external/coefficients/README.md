@@ -2,6 +2,8 @@
 
 [Results](../../../docs/grid-deficiency.md#deficiency-coefficients) · [Lower-bound manuscript](../../../papers/separating-the-two-directions-in-square-packing.pdf) · [Upper-bound manuscript](../../../papers/square-packing-just-below-an-integer.pdf) · [Lean](../../../SquarePacking/Deficiency/Coefficients/)
 
+These checks concern the earlier $8.2172$ argument, the proposed $10.6564$ extension and a signed-block construction. The [sharp lower bound](../../../SquarePacking/Deficiency/WallSequence.lean#L66) is proved independently in Lean. The [exact grid limit](../../../docs/verification.md#the-limiting-grid-deficiency) uses Hosono’s upper estimate.
+
 Run from the repository root. Both Python checks use only the standard library. They run in the [continuous checks](../../../.github/workflows/verify.yml).
 
 ```sh
@@ -65,4 +67,4 @@ The full construction remains a paper proof. In particular the examples do not c
 
 Lean proves the [closed interval of limit points](../../../SquarePacking/Deficiency/Asymptotics.lean#L58) independently of the two coefficient estimates and the checks in this directory. The [join](../../../SquarePacking/Deficiency/Coefficients/Join.lean#L52) controls upward steps. The [four-orientation construction](../../../SquarePacking/Deficiency/Asymptotics.lean#L23) gives $D(k)/k^{3/8}\le18000$ for $k\ge10^{32}$, supplying the hypothesis of the [interval argument](../../../SquarePacking/Deficiency/Coefficients/Limits.lean#L45).
 
-Section 2 of [Square packing just below an integer](../../../papers/square-packing-just-below-an-integer.pdf) gives a sufficient condition for convergence. The required dilation estimates remain open.
+Section 2 of [Square packing just below an integer](../../../papers/square-packing-just-below-an-integer.pdf) gives a sufficient condition for convergence. The dilation estimates in that argument remain open. The [limit theorem](../../../docs/grid-deficiency.md#the-limiting-grid-deficiency) establishes convergence by matching the two coefficients directly.

@@ -45,12 +45,40 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf"
   - type: unpublished
+    title: A four-orientation upper bound for square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/a-four-orientation-upper-bound-for-square-packing.pdf"
+  - type: unpublished
+    title: Sharp waste at a fixed fractional part
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/sharp-waste-at-a-fixed-fractional-part.pdf"
+  - type: unpublished
+    title: The first extra square and the waste transition
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-first-extra-square-and-the-waste-transition.pdf"
+  - type: unpublished
     title: Two-orientation square packing near integers
     authors:
       - given-names: Hakan
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-orientation-square-packing-near-integers.pdf"
+  - type: unpublished
+    title: Bounded savings for square covering measures
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/bounded-savings-for-square-covering-measures.pdf"
   - type: unpublished
     title: Three orientations are necessary at large noninteger optima
     authors:
@@ -86,6 +114,27 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/which-tilt-thresholds-can-be-sharp-together.pdf"
+  - type: unpublished
+    title: A simple lower bound for square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/a-simple-lower-bound-for-square-packing.pdf"
+  - type: unpublished
+    title: Tapered interpolation for square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tapered-interpolation.pdf"
+  - type: unpublished
+    title: A growing area correction for square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/a-growing-area-correction-for-square-packing.pdf"
   - type: unpublished
     title: Six deletions from a square grid
     authors:
@@ -136,6 +185,13 @@ references:
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/changing-the-outer-layer-of-a-goebel-square.pdf"
   - type: unpublished
+    title: The limiting grid deficiency in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-limiting-grid-deficiency-in-square-packing.pdf"
+  - type: unpublished
     title: Separating the two directions in square packing
     authors:
       - given-names: Hakan
@@ -170,6 +226,13 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twelve-steps-and-a-reusable-corner.pdf"
+  - type: unpublished
+    title: Fixed deletion thresholds in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/fixed-deletion-thresholds-in-square-packing.pdf"
   - type: unpublished
     title: The cost of shrinking a perfectly tiled square
     authors:
