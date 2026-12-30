@@ -23,13 +23,14 @@ open Lean
 
 
 def modules(root):
-    """Use the same three source trees as the Lake libraries."""
+    """Use the same source trees as the Lake libraries."""
     def fail(error):
         raise error
 
     names = []
     for directory, library, has_root in (
         (root, "SquarePacking", True),
+        (root / "vendor/lin", "CenteredMaximal", False),
         (root / "vendor/evand", "Sqpack", False),
         (root / "vendor/evand/above-int", "AboveInt", True),
     ):

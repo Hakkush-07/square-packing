@@ -110,6 +110,7 @@ The planar piercing paper gives the sharp density $2/\sqrt{3}$ for a set of poin
 | [On the optimal piercing density of unit squares](on-the-optimal-piercing-density-of-unit-squares.pdf) | [Sharp planar density](../docs/piercing-density.md#piercing-unit-squares-in-the-plane) and [the periodic equality case](../docs/piercing-density.md#the-periodic-equality-case) | [LaTeX](on-the-optimal-piercing-density-of-unit-squares.tex)<br>`karakus2026piercing` |
 | [Bounded savings for square covering measures](bounded-savings-for-square-covering-measures.pdf) (working manuscript) | [Rectangle savings and common angle lists](../docs/covering-measures.md) · [Uniform agreement for selectors](../docs/covering-measures.md#directional-selectors) | [LaTeX](bounded-savings-for-square-covering-measures.tex)<br>`karakus2026covering` |
 | [Fractional piercing at side three](fractional-piercing-at-side-three.pdf) | [Weighted piercing of unit cubes in a cube of side three](../docs/unavoidable-sets.md#fractional-piercing-at-side-three) | [LaTeX](fractional-piercing-at-side-three.tex)<br>`karakus2026fractionalpiercing` |
+| [Two columns for the centered square maximal inequality](two-columns-for-the-centered-square-maximal-inequality.pdf) | [Weak type $(1,1)$ bound and integer checks](../byproducts/hardy-littlewood/README.md) | [LaTeX](two-columns-for-the-centered-square-maximal-inequality.tex)<br>`karakus2026twocolumns` |
 
 ## Citation notes
 

@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[The centered square maximal inequality]
+  {Two columns for the centered square maximal inequality}
+  {A periodic lower bound for the planar weak type (1,1) constant}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\artifacts}{https://github.com/Hakkush-07/square-packing/tree/main/byproducts/hardy-littlewood}
+\newcommand{\formal}{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/HardyLittlewood.lean}
+\begin{document}
+\title{\bfseries Two columns for the centered\\square maximal inequality}
+\maketitle
+
+\begin{abstract}
+Two alternating columns of atoms and a recursively filled background give
+a lower bound of $1.78501457$ for the weak type $(1,1)$ constant of the
+centered square maximal operator in the plane. Two integer programs check
+a finite subdivision. A grid refinement recovers the full density correction
+from a strict periodic inequality. Lean verifies this deduction from the
+finite certificate.
+\end{abstract}
+
+For $Q(x,r)=x+[-r,r]^2$, let
+\[
+ Mf(x)=\sup_{r>0}\frac{1}{4r^2}\int_{Q(x,r)}\abs{f(y)}\,dy,
+ \qquad c_2=\sup_{\substack{0\ne f\in L^1(\R^2)\\\lambda>0}}
+ \frac{\lambda\,\abs{\{x:Mf(x)\ge\lambda\}}}{\|f\|_1}.
+\]
+The squares are parallel to the coordinate axes. This is Problem~47
+in \emph{Optimization Constants in Mathematics}~\cite{tao}.
+
+\begin{theorem}\label{thm:main}
+For either strict or non-strict superlevel sets,
+\[
+ \boxed{\displaystyle c_2\ge
+ \frac{227\,122\,773\,650\,525}{127\,238\,609\,992\,919}>1.78501457.}
+\]
+\end{theorem}
+
+\section{One square test for many centers}
+
+We combine Lin's alternating masses and recursive filling~\cite{lin}
+with Ye's use of the actual mass per period~\cite{ye}. The spacing and
+weights determine where an atom alone suffices. The remaining centers
+either collect several atoms and some background, or lie in the background
+itself, where the construction can start again at a smaller scale.
+
+For all centers in $J=[l,u]\times[b,v]$, the radius-$r$ squares share
+\[
+ I_r(J)=\bigcap_{x\in J}Q(x,r)=[u-r,l+r]\times[v-r,b+r].
+\]
+A lower bound on the mass of this intersection works throughout $J$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+  % The intersection of the four corner squares has side lengths 2.4 and 3.3.
+  \foreach \p/\q in {-.9/-.45,.9/.45,-.9/.45,.9/-.45}{
+    \draw[ink!58,thin] (\p-2.1,\q-2.1) rectangle (\p+2.1,\q+2.1);
+  }
+  \filldraw[fill=flowgreen!18,draw=flowgreen,thick] (-1.2,-1.65) rectangle (1.2,1.65);
+  \filldraw[fill=gaporange!13,draw=gaporange,thick] (-.9,-.45) rectangle (.9,.45);
+  \foreach \p/\q in {-.9/-.45,.9/.45,-.9/.45,.9/-.45}
+    \fill[gaporange] (\p,\q) circle (2.2pt);
+  \node[ink] at (0,0) {$J$};
+  \node[flowgreen] at (0,1.12) {$I_r(J)$};
+  \node[anchor=west,text width=6.5cm,align=left,font=\small] at (3.55,0)
+    {The four corner centers already determine the intersection.
+     A point mass on its boundary counts in every square.
+     Background contributes only through area.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{The two-column period}
+
+Take horizontal spacing $d=50\,000\,000$ and periods
+$W=2d$ and $H=76\,343\,180$. The row spacing relative to $d$ is
+$1.5268636$. In each period place masses
+\[
+ m_0=3\,986\,330\,677\,681\,563,\qquad m_1=2\,442\,311\,695\,487\,237
+\]
+at $(0,0)$ and $(d,0)$ respectively. Write $m=m_0+m_1$. The two reflections
+in the coordinate axes preserve both types of atom. Reflect a union of
+$270\,922$ integer rectangles in $[0,d]\times[0,H/2]$ and repeat periodically
+to obtain the base region $B$. The final background $E$ will contain $B$.
+
+\subsection*{Testing a rectangle}
+For a rectangle $J$ in the quarter period, take one row of the table.
+Use all column and row pairs in that entry. The listed radius puts each
+such atom in $I_r(J)$. Let $a$ be their combined mass.
+\begin{center}
+\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Columns & Rows & Radius $r$ & $a$ & Accepted leaves\\
+\midrule
+$0$ & $0$ & $\max(u,v)$ & $m_0$ & $3\,131\,018$\\
+$d$ & $0$ & $\max(d-l,v)$ & $m_1$ & $3\,423\,338$\\
+$0,d$ & $0$ & $\max(u,d-l,v)$ & $m$ & $7\,078\,180$\\
+$0,d$ & $0,H$ & $\max(u,d-l,H-b)$ & $2m$ & $6\,730\,663$\\
+$-d,0,d$ & $0,H$ & $\max(d+u,H-b)$ & $2m+2m_1$ & $1\,445\,572$\\
+$0,d,W$ & $0,H$ & $\max(W-l,H-b)$ & $2m+2m_0$ & $3\,804\,854$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The test, with $T=178501425/10^8$, is the integer inequality
+\begin{equation}\label{eq:test}
+ 10^8\big(a+\abs{I_r(J)\cap B}\big)\ge 178501425\cdot 4r^2 .
+\end{equation}
+Only sufficiency matters. Every selected radius is an integer in $[1,W]$.
+
+\subsection*{Completing the background}
+Start with the quarter period. A rectangle already in $B$ up to area zero
+requires no test. Otherwise accept it if a test succeeds. If unresolved,
+split at the two integer midpoints, rounding down. At depth~23 or when
+no test is retained for the children, put the unresolved rectangle in $E$
+and charge just its area outside $B$. Thus dropping a candidate test
+can only require extra background. Distinct leaves have disjoint interiors.
+In the cell accounting we use half-open rectangles. All endpoints are
+integers, so each unit cell belongs to a whole leaf.
+
+The $23\,704\,194$ splits produce $71\,112\,583$ leaves in one quarter.
+Of these, $25\,613\,625$ pass~\eqref{eq:test}, $4\,213\,871$ lie in $B$ and
+$41\,285\,087$ supply additional background. The resulting area and cost are
+\begin{align*}
+ A&=WH=7\,634\,318\,000\,000\,000,\\
+ P&=m+4(301\,417\,204\,603\,045+1\,351\,998\,540)\\
+  &=7\,634\,316\,599\,575\,140 < A .
+\end{align*}
+The two summands in parentheses are the base and added areas per quarter.
+Theorem~\ref{thm:main} will follow from $c_2\ge TA/P$.
+
+\newpage
+\section{Why recursion gives the full density correction}
+
+We give the integer argument formalized in Lean. Call a unit cell
+$i+[0,1)^2$, $i\in\Z^2$, paid if its assigned mass is at least one.
+
+\begin{lemma}[Lin's periodic principle {\cite{lin}}]\label{lem:lin}
+Assign nonnegative integral masses to unit cells with positive integer
+periods $w,h$ and total mass strictly below $wh$ per period. For every
+unpaid cell suppose there is an integer $0<r\le4(w+h)$ such that the
+cells contained in every radius-$r$ square centered there have combined
+mass strictly greater than $4tr^2$, where $t>0$. Then $c_2\ge t$.
+\end{lemma}
+\begin{proof}
+Let $b$ be the supremum of the fraction of the unit square where $Mf>t$
+for nonnegative functions supported there with integral at most one.
+A function approaching this supremum can be topped up to mass one.
+Inside each paid cell place a translate of that function and distribute
+any remaining mass uniformly. Take a large square of integer side divisible
+by both periods and set the function to zero outside it. Its mean on the
+large square is less than one. Dilating to the unit square preserves the
+averages, so the successful fraction is at most $b$.
+
+Except for a boundary strip of fixed width, all unpaid cells succeed
+by their witnesses. If $\sigma$ is the fraction of paid cells,
+we obtain $b\ge 1-\sigma+\sigma b$ by letting the side tend to infinity
+and the local success fraction tend to $b$. The strict mass deficit gives
+$\sigma<1$, hence $b=1$. This proves the claim even for strict superlevels.
+\end{proof}
+
+\subsection*{Refinement}
+For any integer $n\ge2$, put
+\[
+ q=1+nP,\qquad M=An(q+1),\qquad MP=A(q^2-1).
+\]
+Since $A\ge P+1$ and $q^2\ge P+1$, we have $M\ge q^2$.
+Multiply all lengths by $q$. In each $q$ by $q$ block from a background
+cell give every fine cell mass one and place the remaining $M-q^2$
+units in its lower left cell. Put each atom of weight $m_i$ in the
+unit cell with lower left corner at the scaled atom, giving it mass
+$Mm_i$. Contributions add. The new period has area $Aq^2$ and mass $MP$.
+
+A fine cell outside the scaled background belongs to a successful
+rectangle $qJ$. Use radius $R=qr+1$. The extra unit includes the whole
+cell of each atom on the upper or right boundary of $qI_r(J)$.
+All background cells counted by~\eqref{eq:test} also contribute in full.
+Since $R\le(q+1)r$, the common mass divided by $4R^2$ is at least
+\[
+ \frac{MT}{(q+1)^2}=\frac{TA}{P}\frac{q-1}{q+1}
+ >\frac{TA}{P}\frac{q-2}{q+1}.
+\]
+Here is the endpoint calculation in one coordinate. Let $x$ be the
+integer left endpoint of a fine cell with $ql\le x<qu$. The common
+half-open interval for the whole cell contains
+\[
+ [q(u-r),\,q(l+r)+1)\ \subseteq\ [x+1-R,\,x+R).
+\]
+Indeed $x\le qu-1$ gives the left inequality and $x\ge ql$ gives the right.
+The last unit of the interval contains the atom cell at $q(l+r)$.
+The same calculation in the second coordinate handles a corner atom.
+The radius satisfies $R\le qW+1\le 4q(W+H)$ as required.
+
+Apply Lemma~\ref{lem:lin} at threshold $(TA/P)(q-2)/(q+1)$ and let
+$n\to\infty$. This proves Theorem~\ref{thm:main}.
+
+\newpage
+\section{Checking the bound}
+
+\subsection*{A finite choice of parameters}
+Even $n=2$ in the refinement gives a strict witness threshold above the
+stated decimal. One can also bound the number of recursive stages
+directly. Only $q^2\abs E$ background cells and at most two other cells
+per refined period are paid, so $\sigma\le\abs E/A+2/(Aq^2)<0.16$.
+Write $t=(TA/P)(q-2)/(q+1)$ with $q=1+2P$.
+
+Starting with a unit-mass function and successful fraction $b_0=0$,
+use the construction of Lemma~\ref{lem:lin} repeatedly. At each step choose
+the square large enough that the lost boundary fraction is at most
+$\delta=10^{-10}$. Rescale to side one and add mass to reach integral
+one. The resulting successful fractions satisfy
+\[
+ b_{j+1}\ge 1-\sigma+\sigma b_j-\delta .
+\]
+It follows by summing a geometric series that
+\[
+ t b_{15}\ge t\left(1-0.16^{15}-\frac{\delta}{1-0.16}\right)>1.78501457.
+\]
+Thus the strict decimal can be checked separately from the limiting
+argument for the exact rational bound.
+
+\subsection*{Reproduction}
+The \href{\artifacts}{certificate directory} contains the integer rectangles,
+two C++17 verifiers and a separate numerical search. Run
+\begin{center}
+\texttt{bash byproducts/hardy-littlewood/verify.sh}
+\end{center}
+from the repository root. Both verifiers check disjoint base interiors and
+reconstruct the subdivision. The first integrates $B$ by signed rectangle
+corners. The second sweeps horizontal strips and counts the atoms of each
+common intersection by integer division. Each uses exact arithmetic,
+including signed 128-bit products. The search is unnecessary for verification.
+
+The \href{\formal}{Lean proof} takes the finite condition
+\texttt{Certificate} as a hypothesis. It checks the passage from rectangle
+tests to fine cells, the periodic argument and the exact numerical conclusion.
+The programs establish the finite hypothesis externally. The two replays
+were developed in the same project.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the search, the mathematical argument, the
+verification programs, the formalization and the preparation of this paper.
+
+\begin{thebibliography}{9}\small
+\bibitem{lin} Y.~Lin,
+\href{https://github.com/CoolRmal/centered-maximal-constant/tree/82c71aca752f479625b0bce9d70b84c80ebc34fc}{\emph{Centered maximal constant}},
+weighted lattice and recursive construction, Lean formalization,
+revision \texttt{82c71aca752f}.
+\bibitem{ye} Z.-N.~Ye,
+\href{https://doi.org/10.5281/zenodo.25750179}{\emph{A recursive lower bound for the
+centered square maximal operator in the plane}}, Zenodo, 2026.
+\bibitem{tao} T.~Tao and contributors,
+\href{https://teorth.github.io/optimizationproblems/constants/47a.html}{\emph{Optimization Constants in Mathematics}, Problem~47}.
+\end{thebibliography}
+\end{document}

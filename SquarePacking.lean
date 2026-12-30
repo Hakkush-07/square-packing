@@ -31,6 +31,9 @@ public import SquarePacking.HypercubePacking.Seven
 -- Unavoidable sets and piercing
 public import SquarePacking.Piercing
 
+-- Centered maximal inequality for squares
+public import SquarePacking.HardyLittlewood
+
 -- Fourier detector estimates
 public import SquarePacking.Fourier.IntegerUpperBound
 public import SquarePacking.Fourier.RealDetectorLower

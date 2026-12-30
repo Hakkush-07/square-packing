@@ -43,3 +43,7 @@ For the finite checks behind [six, seven and eight deletions](grid-deficiency.md
 | --- | --- | --- |
 | [Mohsen Karimi, preprint](https://www.preprints.org/manuscript/202611.0598) | Three tilted bands allow a cubic grid to shrink after $O(k^{3/2})$ deletions. | [The shell construction with exponent $11/8$](cubic-asymptotics.md#the-shell-construction-and-strict-compression) |
 | [Bašić and Slivková (2018), §6](https://people.dmi.uns.ac.rs/~bojan.basic/papers/square_pak%20new.pdf#page=17) | They conjectured a limiting density of $2/\sqrt3$ for points that hit the interior of every unit square. | [Finite piercing numbers](unavoidable-sets.md#integer-sides-in-the-plane) · [Proof of the limit](piercing-density.md#piercing-unit-squares-in-the-plane) |
+
+## Centered square averages
+
+[Problem 47](https://teorth.github.io/optimizationproblems/constants/47a.html) concerns the centered maximal operator over axis-parallel squares in the plane. The [two-column lower bound](../byproducts/hardy-littlewood/README.md) uses [Lin’s recursive construction](https://github.com/CoolRmal/centered-maximal-constant/tree/82c71aca752f479625b0bce9d70b84c80ebc34fc/CenteredMaximal/Recursive) and the density correction in [Ye’s manuscript](https://doi.org/10.5281/zenodo.25750179).

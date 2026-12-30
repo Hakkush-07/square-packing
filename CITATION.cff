@@ -297,3 +297,10 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/fractional-piercing-at-side-three.pdf"
+  - type: unpublished
+    title: Two columns for the centered square maximal inequality
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-columns-for-the-centered-square-maximal-inequality.pdf"

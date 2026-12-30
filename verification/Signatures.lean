@@ -7579,3 +7579,21 @@ end Directional
 
 end Covering
 end SquarePacking
+
+namespace SquarePacking.HardyLittlewood
+
+open CenteredMaximal
+
+example (p : Period) (c : p.Checked) (hp : 0 < p.price) (ha : p.price < p.area) :
+    ENNReal.ofReal ((p.k : ℝ) * p.area / (p.d * (p.price : ℝ))) ≤ weakTypeConstant 2 :=
+  Period.normalized c hp ha
+
+example (hc : Certificate) :
+    ENNReal.ofReal ((227122773650525 : ℝ) / 127238609992919) ≤ weakTypeConstant 2 :=
+  square_lower hc
+
+example (hc : Certificate) :
+    ENNReal.ofReal ((178501457 : ℝ) / 100000000) < weakTypeConstant 2 :=
+  square_decimal hc
+
+end SquarePacking.HardyLittlewood

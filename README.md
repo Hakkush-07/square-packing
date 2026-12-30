@@ -30,6 +30,7 @@ Write $s(n)$ for the least side holding $n$ tiles, $P(x)$ for the most tiles tha
 | [Cube packing](docs/finite-cube-packing.md) | How many unit cubes fit in a larger cube? How does [wasted volume](docs/cubic-asymptotics.md) grow with its side length? |
 | [Hypercube packing](docs/hypercube-packing.md) | Which packing bounds hold in every dimension, and how do they change as the dimension grows? |
 | [Unavoidable sets](docs/unavoidable-sets.md) and [piercing](docs/piercing-density.md) | How few points can meet every possible tile in a box? How sparse can they be in the plane? |
+| [Hardy–Littlewood maximal inequality](byproducts/hardy-littlewood/README.md) | How much of the plane can have a large centered square average for a given total mass? |
 | [Related problems](docs/related-problems.md) | How do sloping walls affect packing, and when can a packing be extended to a larger box? |
 
 ## Verify the proofs
@@ -48,12 +49,13 @@ ChatGPT assisted in developing the mathematical arguments. Codex assisted with t
 
 The original Lean source, verification scripts and build configuration use the [Apache License 2.0](LICENSE).
 
-Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the original Markdown documents in `docs/`, `papers/` and `verification/`, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).
+Hakan Karakuş licenses the manuscripts in `papers/` and their included sources, this README, the original Markdown documents in `docs/`, `papers/`, `byproducts/` and `verification/`, and the original figures and animations under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0).
 
 <details>
 <summary>Third-party sources, credits and licenses</summary>
 
 - MIT notices accompany [Evan Daniel’s Lean proofs](vendor/evand/README.md) and [H. Hosono’s work on two hypercubes](verification/external/dimension-seven/Hosono-MIT-LICENSE).
+- [Yongxi Lin’s Lean files](vendor/lin/README.md) for the centered maximal inequality retain the [Apache 2.0 license](vendor/lin/LICENSE).
 - The [square certificate sources and notices](verification/external/square-packing/PROVENANCE.md) cover Hosono’s measures, Joost de Winter’s checker and constructions, and the Squares Project data.
 - The [grid deficiency certificates](verification/external/grid-deficiency/README.md#sources-and-reconstruction) credit the original packings and the Squares Project atlas data under CC BY 4.0.
 - The [Göbel packing credits](verification/external/goebel/README.md#sources-and-licenses) document the 688-square certificate, the adapted 972-square layout and 38 other comparison layouts under CC BY 4.0.

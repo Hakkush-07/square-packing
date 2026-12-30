@@ -31,6 +31,8 @@ Version 275 includes the [688-square packing](goebel-packings.md#changing-the-ou
 
 In higher dimensions Hosono’s centre criterion handles two hypercubes through dimension six. The [extension to dimension seven](hypercube-packing.md#two-cubes-through-dimension-seven) uses separate certificates. [Source and checks](../verification/external/dimension-seven/README.md) · [License](../verification/external/dimension-seven/Hosono-MIT-LICENSE)
 
+**[Yongxi Lin](https://github.com/CoolRmal/centered-maximal-constant)** developed a weighted lattice and a recursive filling argument for the centered maximal inequality. The [two-column construction](../byproducts/hardy-littlewood/README.md) uses [seven Lean files from Lin’s project](../vendor/lin/README.md) and builds on [Zi-Ning Ye’s adaptive background and normalization](https://doi.org/10.5281/zenodo.25750179).
+
 ## Finite certificates
 
 **[Poojan Vachharajani](https://github.com/pj-mathematician/square-packing-proofs)** proved [$s(190)=14$](https://github.com/jlevy/squares/issues/1261) and proposed extending the walls periodically. **[Joost de Winter](https://github.com/JoostdeWinter/square-packing)** proved the [six-deletion cases at sides 10 through 31](https://github.com/jlevy/squares/issues/1290). The [uniform proof here](finite-square-packing.md#six-deletions-from-a-square-grid) adds side nine and adjusts the wall weights so that the saving stays constant as the walls grow. [Line data and checkers for six deletions](../verification/external/six-deletions/README.md#sources-and-licenses) · [Adaptations for seven](../verification/external/seven-deletions/README.md#sources-and-licenses)

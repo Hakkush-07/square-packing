@@ -15,6 +15,16 @@ permissions:
   contents: read
 
 jobs:
+  centered-squares:
+    name: Centered Hardy–Littlewood inequality (two integer replays)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: byproducts/hardy-littlewood
+      - name: Check the period and reconstruct both subdivisions
+        run: bash byproducts/hardy-littlewood/verify.sh
+
   continuous-checks:
     name: Continuous reductions for square and cube certificates
     runs-on: ubuntu-latest
@@ -347,6 +357,11 @@ jobs:
         run: lake env lean --run verification/external/eight-deletions/Check.lean
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean
+      - name: Compare the centered square certificate with the Lean statement
+        shell: bash
+        run: |
+          dir=byproducts/hardy-littlewood
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Check theorem axioms
         run: lake env lean verification/Axioms.lean
       - name: Check public theorem statements and hypotheses

@@ -14113,3 +14113,23 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Covering.Directional.power_bound
+
+/-- info: 'SquarePacking.HardyLittlewood.Period.refined_hit' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HardyLittlewood.Period.refined_hit
+
+/-- info: 'SquarePacking.HardyLittlewood.Period.normalized' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HardyLittlewood.Period.normalized
+
+/-- info: 'SquarePacking.HardyLittlewood.square_lower' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HardyLittlewood.square_lower
+
+/-- info: 'SquarePacking.HardyLittlewood.square_decimal' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.HardyLittlewood.square_decimal

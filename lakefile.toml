@@ -41,6 +41,12 @@ leanOptions = { weak.linter.mathlibStandardSet = false }
 name = "AboveInt"
 srcDir = "vendor/evand/above-int"
 
+[[lean_lib]]
+name = "CenteredMaximal"
+srcDir = "vendor/lin"
+globs = ["CenteredMaximal.+"]
+leanOptions = { weak.linter.mathlibStandardSet = false }
+
 [[lean_exe]]
 name = "checkTwoFace"
 root = "CheckTwoFace"

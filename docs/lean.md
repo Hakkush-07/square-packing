@@ -28,6 +28,7 @@ For another example, build the module on its first `import` line. The `open` lin
 | [Cube packing](#cube-packing) | [`CubePacking.SixFace`](../SquarePacking/CubePacking/SixFace.lean) | [Finite counts](finite-cube-packing.md) and [wasted volume](cubic-asymptotics.md) |
 | [Hypercube packing](#hypercube-packing) | [`HypercubePacking.OneDeletion`](../SquarePacking/HypercubePacking/OneDeletion.lean) | [Deleting one tile](hypercube-packing.md) |
 | [Unavoidable sets and piercing](#unavoidable-sets-and-piercing) | [`Piercing`](../SquarePacking/Piercing.lean) | [Finite boxes](unavoidable-sets.md) and [planar density](piercing-density.md) |
+| [Centered square averages](#centered-square-averages) | [`HardyLittlewood`](../SquarePacking/HardyLittlewood.lean) | [Periodic lower bound for the maximal inequality](../byproducts/hardy-littlewood/README.md) |
 | [Related problems](#related-problems) | [`Deficiency.Steps.Envelope`](../SquarePacking/Deficiency/Steps/Envelope.lean) | [Extending a compressed packing](related-problems.md#twelve-steps-and-the-envelope) |
 
 ## Wasted space
@@ -620,6 +621,20 @@ For finite boxes, start with [finite weights](../SquarePacking/Piercing/Finite.l
 [Twenty marks](../SquarePacking/Piercing/SideThree/Twenty.lean) gives both `closedNumber_of_checks` and `axial_minimum`. [Profiles](../SquarePacking/Piercing/SideThree/Twenty/Profiles.lean) specifies the integer incidence table, and [Boxes](../SquarePacking/Piercing/SideThree/Twenty/Boxes.lean) specifies the centre subdivision and signed violations. [Reproduction commands](verification.md#twenty-ordinary-marks)
 
 </details>
+
+## Centered square averages
+
+The [two-column example](../byproducts/hardy-littlewood/README.md) uses [Lin’s recursive theorem](../vendor/lin/CenteredMaximal/Recursive/Periodic.lean#L65). The normalization theorem applies to any checked integer period with positive mass below its area. The two numerical theorems take the single finite input `Certificate`.
+
+```lean
+import SquarePacking.HardyLittlewood
+open SquarePacking.HardyLittlewood
+
+#print Certificate
+#check Period.normalized
+#check square_lower
+#check square_decimal
+```
 
 ## Related problems
 

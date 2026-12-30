@@ -120,6 +120,7 @@ The [finite cube results](finite-cube-packing.md) illustrate how the pieces fit 
 | [16 cubes](finite-cube-packing.md#sixteen-cubes-and-the-common-face) | Translation, mark budgets, owner maps, common face, 194 patterns, curve and rectangle contradictions, the [interval through 27](../SquarePacking/CubePacking/Sixteen.lean#L49) and the eleven-deletion bound under the normalized checks | Proposed proof using [shared side-three checks](../verification/external/side-three/README.md#continuous-reductions), [ownership and assignment reductions](../verification/external/sixteen/README.md#from-a-separated-packing-to-the-owner-maps), [point comparisons and interval searches](../verification/external/sixteen/README.md#local-point-lists) |
 | [Cubic waste](cubic-asymptotics.md#wasted-volume-at-real-side-lengths) | Upper bound with exponent $3/2$ at every real side $L\ge1$ | The matching lower estimate uses a boundary phase inequality still assumed in Lean. |
 | [Cubic deficiency](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [Upper bound with exponent $11/8$](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) from planar deficiency and shells, and the [earlier staircase bound](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) with exponent $7/5$ | Both upper bounds are unconditional. The [lower bound with exponent $13/12$](cubic-asymptotics.md#local-conservation-and-the-deletion-count) requires a counting estimate. |
+| [Centered Hardy–Littlewood inequality](../byproducts/hardy-littlewood/README.md) | Grid refinement, recursive filling and exact normalization imply $c_2>1.78501457$ | [Two integer replays](#centered-square-averages) check the finite period |
 
 ## Lean proofs
 
@@ -137,7 +138,7 @@ lake env bash verification/replay.sh
 - [Imports.lean](../verification/Imports.lean) reads the source headers. It checks that the root reaches every project module, that the [finite transfers and certificate checkers](lean.md#following-the-two-cube-transfers) build independently, and that the [two cubic upper bounds](cubic-asymptotics.md#the-shell-construction-and-strict-compression) can each use their own planar proof. It keeps the earlier planar order bounds and the four-orientation construction independent of the sharp lower bound and its consequences. It also checks which side-three subdivisions the 19- and 22-cube proofs can import.
 - [Axioms.lean](../verification/Axioms.lean) checks the axiom dependencies of selected theorems against the expected lists.
 - [Signatures.lean](../verification/Signatures.lean) uses representative public theorems with their advertised inputs. An added assumption would break the corresponding example.
-- [replay.sh](../verification/replay.sh) replays the project modules and Daniel’s vendored staircase and above-integer proofs through Lean’s kernel in fresh processes.
+- [replay.sh](../verification/replay.sh) replays the project modules and the vendored proofs by Daniel and Lin through Lean’s kernel in fresh processes.
 
 The [replay driver](../verification/replay.py) uses one worker locally. Run `lake env bash verification/replay.sh --jobs 2` to check two modules at a time. Each module must finish in its own Lean process and confirm its name. After a failure the driver waits for the checks already in progress, reports the failed modules and the number left unchecked, and exits with an error.
 
@@ -187,6 +188,16 @@ For the interval with both endpoints, build `lake build SquarePacking.Piercing.S
 ## External computation
 
 The programs below run separately from the kernel. For each mixed proof, check both the Lean deduction and the external inputs it names. The compiled Lean programs use the same arithmetic definitions as the proofs. Their exit status records the result of an execution. It adds no theorem, axiom or global instance to the library.
+
+### Centered square averages
+
+The [two integer programs](../byproducts/hardy-littlewood/README.md#what-the-computer-checks) establish the [finite hypothesis](../SquarePacking/HardyLittlewood.lean#L34) of the Lean bound. The comparison below checks the period, atom locations and weights, threshold and total mass. CI runs the two replays separately from the Lean build.
+
+```sh
+bash byproducts/hardy-littlewood/verify.sh
+lake build SquarePacking.HardyLittlewood
+lake env lean --run byproducts/hardy-littlewood/Export.lean | diff -u byproducts/hardy-littlewood/inputs.txt -
+```
 
 ### Covering measures
 

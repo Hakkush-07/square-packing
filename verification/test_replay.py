@@ -18,6 +18,7 @@ class Replay(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         for source in ["SquarePacking.lean", "SquarePacking/Example/Proof.lean",
+                       "vendor/lin/CenteredMaximal/Example.lean",
                        "vendor/evand/Sqpack/Example.lean", "vendor/evand/above-int/AboveInt.lean",
                        "vendor/evand/above-int/AboveInt/Example.lean"]:
             path = self.root / source
@@ -51,9 +52,10 @@ esac
         result = self.invoke("ok", "--jobs", "2")
         self.assertEqual(result.returncode, 0, result.stderr)
         calls = (self.root / "calls").read_text().splitlines()
-        self.assertCountEqual(calls, ["AboveInt", "AboveInt.Example", "Sqpack.Example",
+        self.assertCountEqual(calls, ["AboveInt", "AboveInt.Example", "CenteredMaximal.Example",
+                                      "Sqpack.Example",
                                       "SquarePacking", "SquarePacking.Example.Proof"])
-        self.assertIn("| 5 | 5 | 0 | 0 |", self.summary.read_text())
+        self.assertIn("| 6 | 6 | 0 | 0 |", self.summary.read_text())
         self.assertIn("Slowest successful modules", self.summary.read_text())
 
     def test_two_workers_overlap(self):
@@ -75,7 +77,7 @@ esac
         self.assertIn("proof error", result.stderr)
         self.assertIn("status 7", result.stderr)
         text = self.summary.read_text()
-        self.assertIn("| 5 | 0 | 2 | 3 |", text)
+        self.assertIn("| 6 | 0 | 2 | 4 |", text)
         self.assertIn("`AboveInt`", text)
         self.assertIn("`AboveInt.Example`", text)
 
@@ -83,7 +85,7 @@ esac
         result = self.invoke("wrong")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Missing replay confirmation", result.stderr)
-        self.assertIn("| 5 | 0 | 1 | 4 |", self.summary.read_text())
+        self.assertIn("| 6 | 0 | 1 | 5 |", self.summary.read_text())
 
     def test_invalid_worker_count(self):
         result = self.invoke("ok", "--jobs", "0")
