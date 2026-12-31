@@ -8,6 +8,8 @@
 
 ## The model
 
+Here a measure assigns weight to each possible tile in a packing. For the geometric problem of placing unit squares so their union covers the board, see [square covering](square-covering.md).
+
 On the **open board** $B_L=(0,L)^2$, test every **closed unit square** $Q\subset B_L$ whose orientation belongs to $\Theta$. A cover is a finite nonnegative Borel measure $\mu$ giving each test mass at least one. It can place mass on points or lines. Write
 
 ```math

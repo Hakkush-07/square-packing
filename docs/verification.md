@@ -27,6 +27,7 @@ The [finite cube results](finite-cube-packing.md) illustrate how the pieces fit 
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
 | [Half-integer growth](wasted-space.md#the-cost-of-half-a-unit-in-square-packing) | [Matching lower and upper bounds](../SquarePacking/WastedSpace.lean#L81) with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L160) supplies the upper bound in Lean. |
+| [Square covering](square-covering.md) | The [three ranges of excess](../SquarePacking/SquareCovering/Profile/Order.lean), the [sharp coefficient](../SquarePacking/SquareCovering/Sharp/Limits.lean), grid thresholds and inverse estimates | [Proofs by claim](#square-covering) start from the geometry of closed unit squares. The [construction samples](#square-covering-constructions) are independent regression checks. |
 | [Energy on straight lines](wasted-space.md#how-much-tilt-must-a-straight-line-see) | [Exceptional width](../SquarePacking/WastedSpace/SharpWaste.lean#L76) for either direction with unrestricted tile orientations, including the [finite bound for capped inclinations](../SquarePacking/WastedSpace/SharpWaste/LineEnergy.lean#L110) | Lean proves the energy constraint independently of any proposed leading coefficient for waste. |
 | [Relative waste near the next integer](wasted-space.md#relative-waste-near-the-next-integer) | [Upper bound](../SquarePacking/WastedSpace/BelowInteger/Upper.lean#L114), [lower bound](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L26) and [relative asymptotic](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L43) | Lean proves both directions for $0\le r<1$ with $(1-r)k^{3/7}\to\infty$. The number of orientations may grow. The boundary scale is excluded. |
 | [Line energy near the next integer](wasted-space.md#how-much-tilt-must-a-straight-line-see) | [Relative energy](../SquarePacking/WastedSpace/BelowInteger/Sections.lean#L39), [tilt moments](../SquarePacking/WastedSpace/BelowInteger/Moments.lean#L73), [paired paths](../SquarePacking/WastedSpace/BelowInteger/ComparisonPairs.lean#L26) and [shared charges](../SquarePacking/WastedSpace/BelowInteger/Contacts.lean#L26) | The [four span tests](../SquarePacking/WastedSpace/BelowInteger/AllSpans.lean#L28) in Lean give the lower coefficient for every packing in the moving range. |
@@ -158,6 +159,43 @@ lake build SquarePacking.CubePacking.Asymptotics.DeletionUpper
 lake build SquarePacking.CubePacking.Asymptotics.Staircase
 ```
 
+### Square covering
+
+**Lean.** The [covering results](square-covering.md#main-results) start with [closed unit squares](../SquarePacking/SquareCovering/Basic.lean), allowing overlap and overhang. The proofs use no external computations, cited estimates or manuscript-only steps. The [sources guide](projects.md#from-packing-to-covering) credits the methods. The [Python samples](#square-covering-constructions) test individual pieces of the constructions.
+
+Build the order results separately or include the sharp coefficient, inverse results and packing comparisons with the last command.
+
+```sh
+lake build SquarePacking.SquareCovering.Order
+lake build SquarePacking.SquareCovering.Profile.Order
+lake build SquarePacking.SquareCovering
+```
+
+The [import check](../verification/Imports.lean#L52-L65) keeps the order proofs independent of the sharp coefficient. The [signature checks](../verification/Signatures.lean#L7583-L8503) test the advertised hypotheses and the [axiom audit](../verification/Axioms.lean#L14117-L15610) checks the proof dependencies.
+
+Write $\Delta=\lceil L\rceil-L$. In the inverse problem $q=\sqrt n$ and $r=q-\lfloor q\rfloor$.
+
+| Result | Scope | Proof in Lean |
+| --- | --- | --- |
+| [Count and side](square-covering.md#why-a-tiny-increase-matters) | For every positive orientation budget, $N(L)\le n$ exactly when $L\le S(n)$ for $L>0$. The counts giving $S(n)=k$ are exactly $k^2\le n<\Pi(k)$ with the same budget. | [Attainment](../SquarePacking/SquareCovering/Attainment.lean#L109) and the [strict enlargement threshold](../SquarePacking/SquareCovering/Enlargement.lean#L153). |
+| [Three orientations](square-covering.md#how-the-bands-work) | The excess is at most $614400 L^{3/5}$ for $L\ge1$. The [half-integer excess and strict enlargement cost](../SquarePacking/SquareCovering/Order.lean) have order $k^{3/5}$, also with unrestricted orientations. | The [construction](../SquarePacking/SquareCovering/Construction/UpperBound.lean#L69), [lower bound away from the next integer](../SquarePacking/SquareCovering/Rigidity/TransportBound.lean#L89) and [right-hand limit](../SquarePacking/SquareCovering/Strict.lean). |
+| [Three ranges of excess](square-covering.md#approaching-an-integer-from-below) | The [order theorem](../SquarePacking/SquareCovering/Profile/Order.lean) holds for unrestricted covers, including both transitions. | The [upper bound](../SquarePacking/SquareCovering/Profile/Envelope.lean) and [lower inequality](../SquarePacking/SquareCovering/Profile/Gap.lean), including the [transport estimate](../SquarePacking/SquareCovering/Rigidity/TransportBound.lean). |
+| [Sharp covering coefficient](square-covering.md#sharp-coefficient) | For unrestricted covers the [relative limit and uniform additive formula](../SquarePacking/SquareCovering/Sharp/Limits.lean) have coefficient $20/3^{3/5}$. Only the relative limit requires $\Delta L^{3/7}\to\infty$. | The [construction](../SquarePacking/SquareCovering/Sharp/Upper.lean) and [lower bound](../SquarePacking/SquareCovering/Sharp/ProfileLower.lean) use the same [scalar minimum](../SquarePacking/SquareCovering/Sharp/Minimum.lean). At the transition the [upper error estimate](../SquarePacking/SquareCovering/Sharp/Errors.lean) is too large to conclude a matching coefficient. |
+| [Two grid thresholds](square-covering.md#why-a-tiny-increase-matters) | $\Pi(k)-k^2\sim (20/3^{3/5})k^{3/5}\sim s(k^2+m)^2-k^2$ for every eventually positive $m=o(k^{3/5})$, including $m=1$. | The [covering limit](../SquarePacking/SquareCovering/Sharp/Enlargement.lean) uses the right-hand count. The [comparison](../SquarePacking/SquareCovering/GridThresholds.lean) uses the [packing side limits](../SquarePacking/WastedSpace/Transition.lean). Both proofs are in Lean. |
+| [Largest coverable side](square-covering.md#largest-side-for-a-fixed-count) | The [additive estimate](../SquarePacking/SquareCovering/Inverse/Additive.lean) holds for every count. The [ratio tends to one](../SquarePacking/SquareCovering/Inverse/Relative.lean) for nonsquares with $(1-r)q^{3/7}\to\infty$. | Lean uses [attainment](../SquarePacking/SquareCovering/Attainment.lean) and [covering estimates at nearby sides](../SquarePacking/SquareCovering/Inverse/Trial.lean). |
+| [Below a square count](square-covering.md#below-a-square-count) | Matching orders for $n-S(n)^2$ at $n=k^2-m$ with $k^{3/8}\le m\le k$. For smaller positive $m$, the [side bounds](../SquarePacking/SquareCovering/Inverse/Deletions.lean) include the one-tile case. | Lean uses the [three-range profile](../SquarePacking/SquareCovering/Profile/Order.lean) and [scaling inequalities](../SquarePacking/SquareCovering/Inverse/DeletionScale.lean). The bounds do not determine the sharp one-tile threshold. |
+| [Covering and packing](square-covering.md#covering-excess-and-packing-waste) | [Shared leading term](../SquarePacking/SquareCovering/SharpComparison.lean) at interior fractions, the minimum of grid waste and covering excess for $0<r_k<1$ with $(1-r_k)k^{3/7}\to\infty$, and the exact grid example at $k+k^{-2}$. | The [order comparison](../SquarePacking/SquareCovering/Comparison.lean) also works with three orientations for the cover. The sharp result combines the [covering limits](../SquarePacking/SquareCovering/Sharp/Fractions.lean) with the [packing limits](../SquarePacking/WastedSpace/Row.lean) and [relative waste theorem](../SquarePacking/WastedSpace/BelowInteger/Relative.lean). |
+| [Tilt on straight sections](square-covering.md#tilt-on-straight-sections) | In optimal unrestricted covers, [squared tilt](../SquarePacking/SquareCovering/Sharp/Straight.lean) integrates to at least $(2-o(1))\Delta$ on most rows and columns when $\Delta L^{5/8}\to\infty$. | The [section criterion](../SquarePacking/SquareCovering/Sharp/Sections.lean) and [choice of scale](../SquarePacking/SquareCovering/Sharp/SectionScale.lean) give the bound. The [smoothed estimate](../SquarePacking/SquareCovering/Sharp/Regularity.lean) uses the same exceptional coordinates in both directions. |
+| [Small tilts and phase ratios](square-covering.md#which-tilts-carry-the-energy) | For optimal unrestricted covers in the last range, small tilts contribute arbitrarily little on the scale $\Delta L$. Both shifts have the predicted phases on most straight columns. | Lean proves the [band estimate](../SquarePacking/SquareCovering/Sharp/TiltBand.lean), [low-energy bound](../SquarePacking/SquareCovering/Sharp/LowEnergy.lean) and [two ratios](../SquarePacking/SquareCovering/Sharp/OptimalRatio.lean) without a flatness assumption. |
+
+**Conditional steps in Lean.** The sharp lower bound uses the following estimates. The final [lower bound](../SquarePacking/SquareCovering/Sharp/ProfileLower.lean) supplies their inputs for optimal covers and the [limit theorems](../SquarePacking/SquareCovering/Sharp/Limits.lean) require no extra profile hypotheses.
+
+| Estimate | Hypotheses | Where Lean supplies them |
+| --- | --- | --- |
+| [Two moving rows](square-covering.md#comparing-two-moving-rows) | The [pair estimate](../SquarePacking/SquareCovering/Sharp/CoveringPairs.lean) requires bounded marginal densities and pairs on the same vertical line with controlled spacing, tilt and local flatness. | The [sampled comparison](../SquarePacking/SquareCovering/Sharp/SamplePairs.lean) restricts the tilt range, discards exceptional rows and uses [path spacing](../SquarePacking/SquareCovering/Sharp/PathSpacing.lean) and [both marginal bounds](../SquarePacking/SquareCovering/Sharp/SampleArea.lean). |
+| [One column for both spans](square-covering.md#one-column-for-both-spans) | The [two-span estimate](../SquarePacking/SquareCovering/Sharp/TwoSpans.lean) assumes a common sample, a short-window variation bound and inequalities on the scales. | The [finite lower estimate](../SquarePacking/SquareCovering/Sharp/FiniteLower.lean) combines the [profile approximations](../SquarePacking/SquareCovering/Sharp/Approximations.lean), [common sample](../SquarePacking/SquareCovering/Sharp/SpanLaunch.lean) and [restart jumps](../SquarePacking/SquareCovering/Sharp/ProfileJumps.lean). |
+| [One budget for both directions](square-covering.md#one-excess-budget-for-both-directions) | The [six-cost estimate](../SquarePacking/SquareCovering/Sharp/SixCosts.lean) assumes admissible profiles on both axes and variation measures satisfying the interval law. | Lean [chooses the axes and profiles](../SquarePacking/SquareCovering/Sharp/ChooseAxis.lean), [constructs the measures](../SquarePacking/SquareCovering/Sharp/VariationMeasure.lean) and [selects the cheaper direction](../SquarePacking/SquareCovering/Sharp/CheapDirection.lean) using the [joint overlap bound](../SquarePacking/SquareCovering/Sharp/CommonOverlap.lean). |
+
 ### The limiting grid deficiency
 
 ```sh
@@ -197,6 +235,15 @@ The [two integer programs](../byproducts/hardy-littlewood/README.md#what-the-com
 bash byproducts/hardy-littlewood/verify.sh
 lake build SquarePacking.HardyLittlewood
 lake env lean --run byproducts/hardy-littlewood/Export.lean | diff -u byproducts/hardy-littlewood/inputs.txt -
+```
+
+### Square covering constructions
+
+The [covering checks](../verification/external/square-covering/README.md) sample the exact two-column reset, full and shortened blocks, and the area cancellation in the sharp construction. They run in CI using the Python standard library. The [Lean proofs](#square-covering) cover the full parameter ranges independently.
+
+```sh
+python3 -IBu verification/external/square-covering/three_angles.py
+python3 -IBu verification/external/square-covering/blocks.py
 ```
 
 ### Covering measures

@@ -33,6 +33,14 @@ In higher dimensions Hosono’s centre criterion handles two hypercubes through 
 
 **[Yongxi Lin](https://github.com/CoolRmal/centered-maximal-constant)** developed a weighted lattice and a recursive filling argument for the centered maximal inequality. The [two-column construction](../byproducts/hardy-littlewood/README.md) uses [seven Lean files from Lin’s project](../vendor/lin/README.md) and builds on [Zi-Ning Ye’s adaptive background and normalization](https://doi.org/10.5281/zenodo.25750179).
 
+## From packing to covering
+
+The [two square covering papers](../papers/README.md#square-covering) adapt geometric and analytic arguments for packing. In a cover, several tiles can contribute at the same point. The proofs track the extra layers inside the square and the tile area outside it.
+
+- The anonymous manuscript [*Wasted area in a square packed with unit squares*](https://hexagonmath.org/pdf/2611.01452v1), contributed by Alex Gerko under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), supplies the ideas behind the currents, diagonal Fourier test and stripe argument. The [covering transport proof](square-covering-transport.md) distinguishes sums over whole tiles from the contribution of a single owner.
+- [X. Li’s three-phase packing bounds](https://github.com/lixc21/square-packing/tree/4070f3cc76f126a5db341c4f28f7589e13ab83e0) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), described in the [Squares Project review](https://github.com/jlevy/squares/blob/main/docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md), motivate the movable cuts, choice of scales, smooth cutoffs and fixed-grid test in the [covering profile](square-covering.md#approaching-an-integer-from-below).
+- The [sharp covering paper](../papers/the-leading-cost-of-covering-a-square.pdf) adapts Karakuş’s [packing argument](../papers/sharp-waste-at-a-fixed-fractional-part.pdf) and the diagrams of moving windows and staggered contacts. In the covering version the trimmed contacts overlap. Their common area is [charged once](square-covering.md#one-excess-budget-for-both-directions).
+
 ## Finite certificates
 
 **[Poojan Vachharajani](https://github.com/pj-mathematician/square-packing-proofs)** proved [$s(190)=14$](https://github.com/jlevy/squares/issues/1261) and proposed extending the walls periodically. **[Joost de Winter](https://github.com/JoostdeWinter/square-packing)** proved the [six-deletion cases at sides 10 through 31](https://github.com/jlevy/squares/issues/1290). The [uniform proof here](finite-square-packing.md#six-deletions-from-a-square-grid) adds side nine and adjusts the wall weights so that the saving stays constant as the walls grow. [Line data and checkers for six deletions](../verification/external/six-deletions/README.md#sources-and-licenses) · [Adaptations for seven](../verification/external/seven-deletions/README.md#sources-and-licenses)

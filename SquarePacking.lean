@@ -19,6 +19,9 @@ public import SquarePacking.Covering
 public import SquarePacking.Finite
 public import SquarePacking.StripMeasure
 
+-- Covering a square with unit squares
+public import SquarePacking.SquareCovering
+
 -- Cubes and hypercubes
 public import SquarePacking.CubePacking
 public import SquarePacking.CubePacking.Asymptotics

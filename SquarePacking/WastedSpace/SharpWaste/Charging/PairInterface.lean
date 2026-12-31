@@ -75,7 +75,12 @@ def data (P : PairRows tile d a D t B ρ h p i j f g) (C : Accuracy τ ρ η κ)
   weight k := w (h + k - a)
   range _ _ := W.range _
   aligned _ hk := (P.contacts C tiny hk).1
-  separate _ hk := ⟨(P.contacts C tiny hk).2.1.disjoint hd, (P.contacts C tiny hk).2.2.disjoint hd⟩
+  sign := 1
+  unit := abs_one
+  slopesAt k hk := by
+    obtain ⟨h, left, right⟩ := P.contacts C tiny hk
+    simp only [one_mul]
+    exact ⟨h.segments.1.slope (left.disjoint hd), h.segments.2.slope (right.disjoint hd)⟩
 
 include C tiny hd W in
 theorem neighbors : (P.data C tiny hd W).Neighbors (Band.shift i j) L := by

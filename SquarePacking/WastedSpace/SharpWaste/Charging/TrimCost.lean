@@ -73,7 +73,7 @@ theorem adjusted_mass (ne : 0 ≤ η) (pr : 0 < ρ) (small : 8 * η ≤ ρ)
 
 theorem contact (ne : 0 ≤ η) (pr : 0 < ρ) (small : 8 * η ≤ ρ)
     (hp : ρ ≤ p) (hq : ρ ≤ q) (one : p + q = 1) (s : ℝ) :
-    ContactEstimate p q (D.lower - s) (D.upper - s)
+    ContactEstimate p q (D.sign * (D.lower - s)) (D.sign * (D.upper - s))
       (D.adjusted D.left) (D.adjusted D.right)
       ((1 + 24 * η / ρ) * D.area) (D.loss s) := by
   obtain ⟨a, b⟩ := D.adjusted_slopes ne (by linarith) (by linarith) one
@@ -82,12 +82,18 @@ theorem contact (ne : 0 ≤ η) (pr : 0 < ρ) (small : 8 * η ≤ ρ)
   · have le : |q * D.shift| ≤ |D.shift| := by
       rw [abs_mul, abs_of_nonneg (pr.le.trans hq)]
       exact mul_le_of_le_one_left (abs_nonneg _) (by linarith)
-    unfold loss adjusted
-    apply abs_le.mpr
-    constructor <;> linarith only [D.balance one, abs_le.mp le, abs_le.mp (le_refl |D.drift + s|)]
-  · rw [sub_sub_sub_cancel_right]
+    have eq : 2 * (D.adjusted D.left - D.adjusted D.right) -
+        (D.sign * (D.lower - s) + D.sign * (D.upper - s)) =
+        D.sign * (q * D.shift + 2 * (D.drift + s)) := by
+      unfold adjusted
+      linarith only [D.balance one]
+    rw [eq, abs_mul, D.unit, one_mul]
+    apply (abs_add_le ..).trans
+    rw [abs_mul (2 : ℝ), abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact add_le_add le le_rfl
+  · rw [← mul_sub, sub_sub_sub_cancel_right, abs_mul, D.unit, one_mul]
     exact a.trans (by linarith)
-  rw [sub_sub_sub_cancel_right]
+  rw [← mul_sub, sub_sub_sub_cancel_right, abs_mul, D.unit, one_mul]
   exact b.trans (le_add_of_nonneg_right ((abs_nonneg _).trans hs))
 
 end Interface

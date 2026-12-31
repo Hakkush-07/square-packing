@@ -76,8 +76,8 @@ def Piece.width (D : Piece α η ρ κ) (x : α × Bool) := (if x.2 then D.p els
 
 theorem slot_sum (S : Finset β) (D : β → Piece α η ρ κ) :
     (∑ i ∈ S, (D i).rows.area) = ∑ x ∈ slots S D,
-      (D x.1).width x.2 * thickness ((D x.1).rows.tiles x.2.1).base
-        ((D x.1).neighbor x.2) ((D x.1).mid x.2) := by
+      (D x.1).width x.2 * ((D x.1).rows.sign * thickness ((D x.1).rows.tiles x.2.1).base
+        ((D x.1).neighbor x.2) ((D x.1).mid x.2)) := by
   rw [slots, Finset.sum_sigma]
   apply Finset.sum_congr rfl
   intro i _

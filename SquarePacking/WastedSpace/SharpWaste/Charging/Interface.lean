@@ -26,8 +26,14 @@ structure Interface (ι : Type*) (η p q : ℝ) where
   weight : ι → ℝ
   range : ∀ i ∈ indices, weight i ∈ Icc 0 1
   aligned : ∀ i ∈ indices, (tiles i).Aligned η p q
-  separate : ∀ i ∈ indices, Disjoint (tiles i).base.openTile (tiles i).left.openTile ∧
-    Disjoint (tiles i).base.openTile (tiles i).right.openTile
+  /-- Upper minus lower for gaps, lower minus upper for intersections. -/
+  sign : ℝ
+  unit : |sign| = 1
+  slopesAt : ∀ i ∈ indices, let T := tiles i
+    (p - 4 * η) * |Real.tan T.left.angle - Real.tan T.base.angle| ≤
+      2 * (sign * T.mL q) ∧
+    (q - 4 * η) * |Real.tan T.right.angle - Real.tan T.base.angle| ≤
+      2 * (sign * T.mR p)
 
 namespace Interface
 
@@ -38,27 +44,32 @@ def lower := D.sum fun T => Real.tan T.base.angle
 def upper := D.sum fun T => Real.tan T.right.angle
 def shift := D.sum fun T => Real.tan T.left.angle - Real.tan T.right.angle
 def drift := D.sum fun T => T.pitchTerm p q
-def left := D.sum fun T => T.mL q
-def right := D.sum fun T => T.mR p
+def left := D.sum fun T => D.sign * T.mL q
+def right := D.sum fun T => D.sign * T.mR p
 def area := ∑ i ∈ D.indices,
-  ((p - 4 * η) * (D.tiles i).mL q + (q - 4 * η) * (D.tiles i).mR p)
+  ((p - 4 * η) * (D.sign * (D.tiles i).mL q) + (q - 4 * η) * (D.sign * (D.tiles i).mR p))
 
 theorem balance (one : p + q = 1) :
-    2 * (D.left - D.right) = D.lower + D.upper + q * D.shift + 2 * D.drift := by
+    2 * (D.left - D.right) = D.sign * (D.lower + D.upper + q * D.shift + 2 * D.drift) := by
   unfold left right lower upper shift drift sum
   rw [← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
-    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  linarith only [congrArg (fun x => D.weight i * x) ((D.tiles i).balance one)]
+  linarith only [congrArg (fun x => D.weight i * D.sign * x) ((D.tiles i).balance one)]
 
 theorem mass :
     0 ≤ D.left ∧ 0 ≤ D.right ∧
       (p - 4 * η) * D.left + (q - 4 * η) * D.right ≤ D.area := by
   have nn (i) (hi : i ∈ D.indices) :
-      0 ≤ (D.tiles i).mL q ∧ 0 ≤ (D.tiles i).mR p :=
-    ⟨(D.aligned i hi).segments.1.nonneg (D.separate i hi).1,
-      (D.aligned i hi).segments.2.nonneg (D.separate i hi).2⟩
+      0 ≤ D.sign * (D.tiles i).mL q ∧ 0 ≤ D.sign * (D.tiles i).mR p := by
+    obtain ⟨a,b⟩ := D.slopesAt i hi
+    have h := D.aligned i hi
+    constructor
+    · linarith only [a, mul_nonneg (sub_nonneg.mpr h.lp.le)
+        (abs_nonneg (Real.tan (D.tiles i).left.angle - Real.tan (D.tiles i).base.angle))]
+    · linarith only [b, mul_nonneg (sub_nonneg.mpr h.lq.le)
+        (abs_nonneg (Real.tan (D.tiles i).right.angle - Real.tan (D.tiles i).base.angle))]
   refine ⟨Finset.sum_nonneg (fun i hi => mul_nonneg (D.range i hi).1 (nn i hi).1),
     Finset.sum_nonneg (fun i hi => mul_nonneg (D.range i hi).1 (nn i hi).2), ?_⟩
   unfold left right sum area
@@ -97,9 +108,9 @@ theorem slopes (hp : 4 * η ≤ p) (hq : 4 * η ≤ q) :
     exact Finset.sum_congr rfl (fun _ _ => by ring)
   rw [eq, eq']
   exact ⟨weighted_jump D.indices (sub_nonneg.mpr hp) nw
-    (fun i hi => (D.aligned i hi).segments.1.slope (D.separate i hi).1),
+    (fun i hi => (D.slopesAt i hi).1),
     weighted_jump D.indices (sub_nonneg.mpr hq) nw
-    (fun i hi => (D.aligned i hi).segments.2.slope (D.separate i hi).2)⟩
+    (fun i hi => (D.slopesAt i hi).2)⟩
 
 end Interface
 

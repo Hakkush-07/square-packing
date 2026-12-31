@@ -7580,6 +7580,928 @@ end Directional
 end Covering
 end SquarePacking
 
+namespace SquarePacking.SquareCovering
+
+open scoped Topology
+
+variable {b : ℕ∞} {L : ℝ} {n k : ℕ}
+
+example (hL : 0 ≤ L) : number ⊤ L ≤ n ↔
+    ∃ t : Fin n → UnitSquare, ∀ p ∈ rect L L, ∃ i, p ∈ (t i).closedTile :=
+  (number_le_iff le_top hL).trans canCover_top
+
+example (hL : 0 ≤ L) : number 3 L ≤ n ↔
+    ∃ t : Fin n → UnitSquare, Covers t (rect L L) ∧
+      ∃ S : Finset Real.Angle, S.card ≤ 3 ∧ ∀ i, orientation (t i).angle ∈ S := by
+  rw [number_le_iff (by norm_num : 1 ≤ (3 : ℕ∞)) hL]
+  simp only [CanCover, ← usesAtMost_iff]
+  norm_num
+
+example (hb : 1 ≤ b) (L : ℝ) : CanCover b (number b L) L :=
+  number_attained hb L
+
+example (hb : 1 ≤ b) : Monotone (number b) := number_mono hb
+
+example (hb : 1 ≤ b) (hL : 0 < L) :
+    L ^ 2 ≤ (number b L : ℝ) ∧ number b L ≤ ⌈L⌉₊ ^ 2 :=
+  ⟨area_le_number hb hL.le, number_le_grid hb hL⟩
+
+example (hb : 1 ≤ b) (hk : 0 < k) : number b k = k ^ 2 := number_integer hb hk
+
+example (hb : 1 ≤ b) : number b 0 = 1 := number_zero hb
+
+example (L : ℝ) : excess ⊤ L ≤ excess 3 L := excess_le_of_budget (by norm_num) le_top L
+
+example (hb : 1 ≤ b) (hn : 0 < n) : CanCover b n (side b n) := side_attained hb hn
+
+example (hb : 1 ≤ b) (hL : 0 < L) : number b L ≤ n ↔ L ≤ side b n :=
+  number_le_iff_le_side hb hL
+
+example (hb : 1 ≤ b) (k : ℕ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ ε ∈ Set.Ioc 0 δ, number b (k + ε) = enlargement b k :=
+  enlargement_stable hb k
+
+example (hb : 1 ≤ b) (k : ℕ) :
+    ∀ᶠ L in 𝓝[>] (k : ℝ), number b L = enlargement b k :=
+  number_right hb k
+
+example (hb : 1 ≤ b) (k : ℕ) :
+    IsLeast {n : ℕ | (k : ℝ) < side b n}
+      (sInf ((fun ε : ℝ => number b (k + ε)) '' Set.Ioi 0)) :=
+  enlargement_isLeast_side hb k
+
+example (hb : 1 ≤ b) : side b n = k ↔ k ^ 2 ≤ n ∧ n < enlargement b k :=
+  side_eq_integer_iff hb
+
+example (hb : 1 ≤ b) (hL : 1 ≤ L) :
+    excess b L ≤ 3 * L * (⌈L⌉₊ - L) := excess_le_grid_gap hb hL
+
+example (hL : 1 ≤ L) :
+    let δ := (⌈L⌉₊ : ℝ) - L
+    ∃ (n : ℕ) (t : Fin n → UnitSquare), Covers t (rect L L) ∧
+      UsesAtMost t 3 ∧ (n : ℝ) - L ^ 2 ≤ min (3 * L * δ)
+        (614400 * max (√L) (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ))) := by
+  obtain ⟨t, c, a⟩ := number_attained (by norm_num : 1 ≤ (3 : ℕ∞)) L
+  exact ⟨_, t, c, a, three_orientation_upper hL⟩
+
+example (hb : 3 ≤ b) (hL : 1 ≤ L) : excess b L ≤ 614400 * L ^ (3 / 5 : ℝ) :=
+  excess_three_fifths_upper hb hL
+
+open Asymptotics in
+example : (excess 3 =O[atTop] (fun L : ℝ => L ^ (3 / 5 : ℝ))) ∧
+    (excess ⊤ =O[atTop] (fun L : ℝ => L ^ (3 / 5 : ℝ))) :=
+  ⟨excess_three_fifths_isBigO le_rfl, excess_three_fifths_isBigO le_top⟩
+
+open MeasureTheory
+open scoped NNReal
+
+variable {t : Fin n → UnitSquare}
+
+example (c : Covers t (rect L L)) (hl : 0 ≤ L) :
+    (∀ p, 0 ≤ excessDensity t L p) ∧ Integrable (excessDensity t L) ∧
+    (∫ p, excessDensity t L p) = n - L ^ 2 ∧
+    (∑ i, volume.real (remainder t L i)) = n - L ^ 2 :=
+  ⟨c.density_nonneg, c.integral_density hl⟩
+
+example : ∃ K > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L : ℝ}, 0 ≤ L →
+    Covers t (rect L L) → ∃ f, Control t L f ∧ (∫ p, f p) ≤ K * (n - L ^ 2) :=
+  exists_control
+
+example : ∃ K > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L : ℝ}, 0 ≤ L →
+    Covers t (rect L L) → ∀ s : Finset (ℤ × ℤ),
+    (∑ z ∈ s, jump (mesh t L) z) +
+      (∑ i, ∫ p in owned t L i, orientationDist (t i).angle (sample t L p)) ≤
+        K * (n - L ^ 2) :=
+  mesh_variation
+
+example : ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L : ℝ}, 1 ≤ L →
+    Covers t (rect L L) →
+    let E := (n : ℝ) - L ^ 2
+    (∑ i, (t i).inclination) ≤ C * L * E ∧
+    (∑ i, (t i).inclination ^ 2) ≤ C * (E + E ^ 2) :=
+  angular_moments
+
+example (c : Covers t (rect L L)) (hl : 0 < L)
+    {ψ : ℝ → ℝ} {M : ℝ≥0} (lip : LipschitzWith M ψ) (b : ∀ y, ψ y ∈ Set.Icc (0 : ℝ) 1) :
+    let δ := (⌈L⌉₊ : ℝ) - L
+    δ * (∫ y in Set.Icc 0 L, ψ y) ≤ (n - L ^ 2) +
+      (∑ i, (t i).inclination ^ 2 * ∫ p in (t i).closedTile, ψ p.2) +
+      2 * δ * M * (∑ i, (t i).inclination) :=
+  c.weighted_stripe hl lip b
+
+example : ∃ K > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L : ℝ}, 1 ≤ L →
+    Covers t (rect L L) → ∀ {ψ : ℝ → ℝ} {M : ℝ≥0},
+    LipschitzWith M ψ → (∀ y, ψ y ∈ Set.Icc (0 : ℝ) 1) →
+    let δ := (⌈L⌉₊ : ℝ) - L
+    δ * (∫ y in Set.Icc 0 L, ψ y) ≤ (∫ p in rect L L, meshTilt t L p ^ 2 * ψ p.2) +
+      K * (1 + δ * M * L) * (n - L ^ 2) :=
+  mesh_stripe
+
+example : ∃ C > (0 : ℝ), ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 1 ≤ L →
+    L * (⌈L⌉₊ - L) ≤ C * (excess b L + excess b L ^ 2) :=
+  excess_quadratic_lower
+
+namespace Rigidity
+
+example : ∃ K > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L A u : ℝ},
+    1 ≤ L → Covers t (rect L L) → 1 ≤ A → (n : ℝ) - L ^ 2 ≤ A →
+    0 < u → u ≤ 1 → K * A ≤ u * L →
+    L * (⌈L⌉₊ - L) ≤ 8 * energy t L u + K * (A + u * A ^ 2) :=
+  localize
+
+example : ∃ K > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L B : ℝ},
+    1 ≤ L → Covers t (rect L L) → 1 ≤ B → (n : ℝ) - L ^ 2 ≤ B ^ 3 →
+    L * (⌈L⌉₊ - L) ≤ 8 * energy t L (1 / B ^ 2) + K * B ^ 5 :=
+  critical
+
+example {f : Point → ℝ} (h : Control t L f) (hl : 0 ≤ L) (c : Covers t (rect L L))
+    {u w : ℝ} (hu : 0 < u) (hw : 0 ≤ w) :
+    u ^ 2 * volume.real (band t L u) ≤ u ^ 2 * volume.real (interiorBand t L u w) +
+      8 * (u * w) * ∫ p, f p :=
+  collar h hl c hu hw
+
+example {f : Point → ℝ} (h : Control t L f) (hl : 0 ≤ L) (c : Covers t (rect L L)) (m : ℕ) :
+    ∃ r : Point → ℝ, Integrable r ∧ (∀ z, 0 ≤ r z) ∧
+      (∫ z, r z) = (2 * (m : ℝ)) ^ 2 * (3 * (∫ p, f p) + (n - L ^ 2)) ∧
+      ∀ᵐ z : Point, r z < 1 → WindowBounds t L z m :=
+  regular_windows h hl c m
+
+-- Supply exactly the single-band inequality here, so the reduction
+-- cannot silently acquire another input or restrict the orientation budget.
+example {K u₀ δ : ℝ} (hk : 0 < K) (hu : 0 < u₀) (hd : 0 < δ)
+    (bound : ∀ {n : ℕ} {t : Fin n → UnitSquare} {L A u : ℝ},
+      1 ≤ L → Covers t (rect L L) → 1 ≤ A → (n : ℝ) - L ^ 2 ≤ A → 0 < u → u ≤ u₀ →
+      u ^ 2 * volume.real (band t L u) ≤ K * (A + A ^ 2 * √u + A ^ 3 * u ^ 2)) :
+    ∃ c > (0 : ℝ), ∀ᶠ L : ℝ in atTop, δ ≤ ⌈L⌉₊ - L →
+      ∀ {b : ℕ∞}, 1 ≤ b → c * L ^ (3 / 5 : ℝ) ≤ excess b L :=
+  BandEstimate.away bound hk hu hd
+
+example : ∃ K > (0 : ℝ), TransportEstimate K := transport_estimate
+
+example : ∃ K > (0 : ℝ), ∃ u₀ > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L A u : ℝ},
+    1 ≤ L → Covers t (rect L L) → 1 ≤ A → (n : ℝ) - L ^ 2 ≤ A → 0 < u → u ≤ u₀ →
+    u ^ 2 * volume.real (band t L u) ≤ K * (A + A ^ 2 * √u + A ^ 3 * u ^ 2) :=
+  band_estimate
+
+end Rigidity
+
+open Asymptotics
+
+example (hb : 3 ≤ b) (hk : 1 ≤ k) :
+    extra b k ≤ 614400 * (k : ℝ) ^ (3 / 5 : ℝ) :=
+  extra_upper hb hk
+
+example : ∃ c > (0 : ℝ), ∀ {b : ℕ∞} {k : ℕ}, 1 ≤ b → 1 ≤ k → c * √(k : ℝ) ≤ extra b k :=
+  extra_sqrt_lower
+
+example {δ : ℝ} (hd : 0 < δ) :
+    ∃ c > (0 : ℝ), ∀ᶠ L : ℝ in atTop, δ ≤ ⌈L⌉₊ - L →
+      ∀ {b : ℕ∞}, 1 ≤ b → c * L ^ (3 / 5 : ℝ) ≤ (number b L : ℝ) - L ^ 2 :=
+  excess_away_from_next_integer hd
+
+-- Check the two estimates with the actual minimum count and gap.
+example : ∃ C > (0 : ℝ), ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 1 ≤ L →
+    let E := (number b L : ℝ) - L ^ 2
+    L * (⌈L⌉₊ - L) ≤ C * (E + min (E ^ (11 / 3 : ℝ) / L) (E ^ (5 / 2 : ℝ) / √L)) :=
+  excess_gap
+
+-- The lower comparison is uniform in the orientation budget, even at small sides.
+example : ∃ C > (0 : ℝ), ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 1 ≤ L →
+    profile L ≤ C * ((number b L : ℝ) - L ^ 2) :=
+  profile_lower
+
+example {L : ℝ} (hl : 10 ^ 80 ≤ L) :
+    let δ := (⌈L⌉₊ : ℝ) - L
+    (number ⊤ L : ℝ) - L ^ 2 ≤ 3000000000000 * min (L * δ)
+      (max (L ^ (6 / 11 : ℝ) * δ ^ (3 / 11 : ℝ)) (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ))) :=
+  profile_upper hl
+
+example : (fun L : ℝ => (number ⊤ L : ℝ) - L ^ 2) =Θ[atTop] (fun L =>
+    let δ := (⌈L⌉₊ : ℝ) - L
+    min (L * δ) (max (L ^ (6 / 11 : ℝ) * δ ^ (3 / 11 : ℝ))
+      (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)))) :=
+  profile_theta
+
+-- Fix both the numerical coefficient and the unrestricted tile count.
+example {a : ℝ} (ha : 0 < a) :
+    20 / (3 : ℝ) ^ (3 / 5 : ℝ) ≤ 2 * a + 16 * √2 / (√a) ^ 3 ∧
+      (2 * a + 16 * √2 / (√a) ^ 3 = 20 / (3 : ℝ) ^ (3 / 5 : ℝ) ↔
+        a = (12 * √2) ^ (2 / 5 : ℝ)) :=
+  Sharp.minimum ha
+
+example {L : ℝ} (hl : 1 ≤ L) :
+    let δ := (⌈L⌉₊ : ℝ) - L
+    (number ⊤ L : ℝ) - L ^ 2 ≤ 20 / (3 : ℝ) ^ (3 / 5 : ℝ) *
+      (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)) + 10 ^ 13 * L ^ (11 / 20 : ℝ) :=
+  sharp_upper hl
+
+example {α : Type*} {l : Filter α} {L : α → ℝ} (hl : Tendsto L l atTop)
+    (apart : Tendsto (fun i => (⌈L i⌉₊ - L i) * L i ^ (3 / 7 : ℝ)) l atTop)
+    {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ i in l, ((number ⊤ (L i) : ℝ) - L i ^ 2) /
+      (L i ^ (3 / 5 : ℝ) * (⌈L i⌉₊ - L i) ^ (2 / 5 : ℝ)) ≤
+        20 / (3 : ℝ) ^ (3 / 5 : ℝ) + ε :=
+  sharp_upper_relative hl apart pe
+
+-- Match the geometric count at the last transition and in both limiting statements.
+example {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ L : ℝ in atTop, 1 ≤ (⌈L⌉₊ - L) * L ^ (3 / 7 : ℝ) →
+      (20 / (3 : ℝ) ^ (3 / 5 : ℝ) - ε) * (L ^ (3 / 5 : ℝ) * (⌈L⌉₊ - L) ^ (2 / 5 : ℝ)) ≤
+        (number ⊤ L : ℝ) - L ^ 2 :=
+  sharp_lower pe
+
+example {α : Type*} {l : Filter α} {L : α → ℝ} (hl : Tendsto L l atTop)
+    (apart : Tendsto (fun i => (⌈L i⌉₊ - L i) * L i ^ (3 / 7 : ℝ)) l atTop) :
+    Tendsto (fun i => ((number ⊤ (L i) : ℝ) - L i ^ 2) /
+      (L i ^ (3 / 5 : ℝ) * (⌈L i⌉₊ - L i) ^ (2 / 5 : ℝ))) l (𝓝 (20 / (3 : ℝ) ^ (3 / 5 : ℝ))) :=
+  sharp_relative hl apart
+
+example :
+    (fun L : ℝ => ((number ⊤ L : ℝ) - L ^ 2) -
+      20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (L ^ (3 / 5 : ℝ) * (⌈L⌉₊ - L) ^ (2 / 5 : ℝ))) =o[atTop]
+      (fun L : ℝ => L ^ (3 / 5 : ℝ)) :=
+  sharp_additive
+
+-- Use the unrestricted count and check the hypotheses on both endpoints of the row.
+example {r : ℕ → ℝ} {c : ℝ} (hr : ∀ᶠ k in atTop, 0 < r k ∧ r k ≤ 1)
+    (lim : Tendsto r atTop (𝓝 c)) :
+    Tendsto (fun k => ((number ⊤ (k + r k) : ℝ) - (k + r k) ^ 2) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (𝓝 (20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (1 - c) ^ (2 / 5 : ℝ))) :=
+  moving_fraction_excess_limit hr lim
+
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, 0 < r k ∧ r k < 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop) :
+    Tendsto (fun k => ((number ⊤ (k + r k) : ℝ) - (k + r k) ^ 2) /
+      ((1 - r k) ^ (2 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ))) atTop
+      (𝓝 (20 / (3 : ℝ) ^ (3 / 5 : ℝ))) :=
+  fraction_excess_relative hr apart
+
+example {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, 0 < r k ∧ r k < 1)
+    (apart : Tendsto (fun k => (1 - r k) * (k : ℝ) ^ (3 / 7 : ℝ)) atTop atTop) :
+    (fun k => minimumWaste (k + r k)) ~[atTop]
+      (fun k => min (2 * k * r k + r k ^ 2) ((number ⊤ (k + r k) : ℝ) - (k + r k) ^ 2)) :=
+  relative_comparison hr apart
+
+example {r : ℕ → ℝ} {c : ℝ} (pc : 0 < c) (hc : c < 1) (lim : Tendsto r atTop (𝓝 c)) :
+    (fun k => (number ⊤ (k + r k) : ℝ) - (k + r k) ^ 2) ~[atTop]
+      (fun k => minimumWaste (k + r k)) ∧
+    (fun k => minimumWaste (k + r k)) ~[atTop]
+      (fun k : ℕ => 20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (1 - c) ^ (2 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  fraction_comparison ⟨pc, hc⟩ lim
+
+example {r : ℝ} (pr : 0 < r) (hr : r < 1) :
+    (fun k : ℕ => excess ⊤ (k + r)) ~[atTop] (fun k : ℕ => minimumWaste (k + r)) :=
+  (fraction_comparison ⟨pr, hr⟩ tendsto_const_nhds).1
+
+example :
+    (fun k : ℕ => excess ⊤ (k + 1 / 2)) ~[atTop] (fun k : ℕ => minimumWaste (k + 1 / 2)) ∧
+    (fun k : ℕ => minimumWaste (k + 1 / 2)) ~[atTop]
+      (fun k : ℕ => 10 * (2 / 3 : ℝ) ^ (3 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  half_integer_asymptotics
+
+example (hk : 3 ≤ k) :
+    minimumWaste (k + 1 / (k : ℝ) ^ 2) = 2 / (k : ℝ) + 1 / (k : ℝ) ^ 4 :=
+  inverse_square_waste hk
+
+example :
+    Tendsto (fun k : ℕ => minimumWaste (k + 1 / (k : ℝ) ^ 2)) atTop (𝓝 0) ∧
+    Tendsto (fun k : ℕ => excess ⊤ (k + 1 / (k : ℝ) ^ 2) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (𝓝 (20 / (3 : ℝ) ^ (3 / 5 : ℝ))) :=
+  inverse_square_contrast
+
+-- The right-hand count is the minimum over all positive increments.
+example :
+    Tendsto (fun k : ℕ => ((enlargement ⊤ k : ℝ) - (k : ℝ) ^ 2) / (k : ℝ) ^ (3 / 5 : ℝ))
+      atTop (𝓝 (20 / (3 : ℝ) ^ (3 / 5 : ℝ))) :=
+  extra_limit
+
+example :
+    (fun k : ℕ => ((sInf ((fun ε : ℝ => number ⊤ (k + ε)) '' Set.Ioi 0) : ℕ) : ℝ) - (k : ℝ) ^ 2)
+      ~[atTop] (fun k : ℕ => 20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  extra_asymptotic
+
+example :
+    (fun k : ℕ => (enlargement ⊤ k : ℝ) - (k : ℝ) ^ 2) ~[atTop]
+      (fun k : ℕ => 20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ)) ∧
+    (fun k : ℕ => 20 / (3 : ℝ) ^ (3 / 5 : ℝ) * (k : ℝ) ^ (3 / 5 : ℝ)) ~[atTop]
+      (fun k : ℕ => 2 * (k : ℝ) * (minimumSide (k ^ 2 + 1) - k)) ∧
+    (fun k : ℕ => 2 * (k : ℝ) * (minimumSide (k ^ 2 + 1) - k)) ~[atTop]
+      (fun k : ℕ => minimumSide (k ^ 2 + 1) ^ 2 - (k : ℝ) ^ 2) :=
+  grid_thresholds
+
+example {m : ℕ → ℕ} (pos : ∀ᶠ k in atTop, 1 ≤ m k)
+    (small : (fun k => (m k : ℝ)) =o[atTop] (fun k : ℕ => (k : ℝ) ^ (3 / 5 : ℝ))) :
+    (fun k : ℕ => (enlargement ⊤ k : ℝ) - (k : ℝ) ^ 2) ~[atTop]
+      (fun k : ℕ => minimumSide (k ^ 2 + m k) ^ 2 - (k : ℝ) ^ 2) :=
+  extra_equivalent_area pos small
+
+-- Inverse estimates refer to the largest coverable side, with no angle restriction.
+example (n : ℕ) : sideCorrection n =
+    let q := √(n : ℝ)
+    let r := q - ⌊q⌋₊
+    min r (20 / (3 : ℝ) ^ (3 / 5 : ℝ) / 2 * (q ^ (-(2 / 5) : ℝ) * (1 - r) ^ (2 / 5 : ℝ))) :=
+  rfl
+
+example :
+    (fun n : ℕ => √(n : ℝ) - side ⊤ n - sideCorrection n) =o[atTop]
+      (fun n : ℕ => √(n : ℝ) ^ (-(2 / 5) : ℝ)) :=
+  side_additive
+
+example {ι : Type*} {l : Filter ι} {n : ι → ℕ} (grow : Tendsto n l atTop)
+    (apart : Tendsto (fun i =>
+      let q := √(n i : ℝ)
+      (1 - (q - ⌊q⌋₊)) * q ^ (3 / 7 : ℝ)) l atTop) :
+    (fun i => √(n i : ℝ) - side ⊤ (n i)) ~[l] (fun i => sideCorrection (n i)) :=
+  side_relative grow apart
+
+example {ι : Type*} {l : Filter ι} {n : ι → ℕ} (grow : Tendsto n l atTop)
+    (ns : ∀ᶠ i in l, ¬ IsSquare (n i))
+    (apart : Tendsto (fun i =>
+      let q := √(n i : ℝ)
+      (1 - (q - ⌊q⌋₊)) * q ^ (3 / 7 : ℝ)) l atTop) :
+    Tendsto (fun i => (√(n i : ℝ) - side ⊤ (n i)) / sideCorrection (n i)) l (𝓝 1) :=
+  side_relative_limit grow ns apart
+
+example (k m : ℕ) :
+    deletionScale k m = max (((k : ℝ) * m) ^ (3 / 11 : ℝ))
+      ((k : ℝ) ^ (1 / 5 : ℝ) * (m : ℝ) ^ (2 / 5 : ℝ)) :=
+  rfl
+
+example :
+    ∃ c > (0 : ℝ), ∃ C > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ,
+      (k : ℝ) ^ (3 / 8 : ℝ) ≤ m → m ≤ k →
+      c * deletionScale k m ≤ ((k ^ 2 - m : ℕ) : ℝ) - side ⊤ (k ^ 2 - m) ^ 2 ∧
+      ((k ^ 2 - m : ℕ) : ℝ) - side ⊤ (k ^ 2 - m) ^ 2 ≤ C * deletionScale k m :=
+  deletion_bounds
+
+example :
+    ∃ C > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ m : ℕ, 1 ≤ m → (m : ℝ) ≤ (k : ℝ) ^ (3 / 8 : ℝ) →
+      (k : ℝ) - √((k ^ 2 - m : ℕ) : ℝ) ≤ k - side ⊤ (k ^ 2 - m) ∧
+      (k : ℝ) - side ⊤ (k ^ 2 - m) ≤ C * (k : ℝ) ^ (-(5 / 8) : ℝ) :=
+  few_deletions
+
+example :
+    ∃ C > (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      (k : ℝ) - √((k ^ 2 - 1 : ℕ) : ℝ) ≤ k - side ⊤ (k ^ 2 - 1) ∧
+      (k : ℝ) - side ⊤ (k ^ 2 - 1) ≤ C * (k : ℝ) ^ (-(5 / 8) : ℝ) :=
+  one_deletion
+
+-- Count each original and exterior tile, including every edge of an overlap.
+example (hl : 0 ≤ L) :
+    ∀ᵐ p ∂volume, (∑' i, (complete t L i).closedTile.indicator (1 : Point → ℝ) p) =
+      1 + excessDensity t L p :=
+  Sharp.completed_density t hl
+
+example (c : Covers t (rect L L)) (hl : 0 ≤ L) (opt : n = number ⊤ L)
+    {r : ℝ} (hr : 0 ≤ r) :
+    ∑' i, (complete t L i).boundaryLIntegral (Sharp.localMass t L r) ≤
+      4 * (Sharp.localCount r * ENNReal.ofReal (n - L ^ 2)) :=
+  Sharp.edge_mass c hl opt hr
+
+example (c : Covers t (rect L L)) (hl : 0 ≤ L) (opt : n = number ⊤ L) :
+    ∀ᵐ x ∂volume, ∀ (d : TransportDirection) i, x ∈ (complete t L i).closedTile →
+      ‖Sharp.fullPhase d (complete t L) (d.physical.symm x) -
+        (d.sectionTile (complete t L i)).verticalPhase (d.physical.symm x)‖ ≤
+        2 * excessDensity t L x :=
+  Sharp.completed_phase_error c hl opt
+
+-- The flux bound requires the slope estimate only on the active part of the cutoff.
+example (c : Covers t (rect L L)) (hl : 0 ≤ L) (opt : n = number ⊤ L)
+    {r K : ℝ} (hr : 0 ≤ r) (hk : 0 ≤ K) (d : TransportDirection) (C f : Point → ℝ)
+    (cap : ∀ p, C p ≤ 1)
+    (close : ∀ i p, p ∈ (complete t L i).closedTile → C p ≠ 0 →
+      |f p - Real.tan (complete t L i).signedAngle| ≤ K * (Sharp.localMass t L r p).toReal) :
+    ∑' i, (complete t L i).canonical.boundaryLIntegral
+        (d.phaseEdgeFlux (complete t L i) C f) ≤
+      4 * ENNReal.ofReal (2 * K) * (Sharp.localCount r * ENNReal.ofReal (n - L ^ 2)) :=
+  Sharp.phase_flux c hl opt hr hk d C f cap close
+
+section SharpCovering
+
+open Set Sharp
+open scoped ENNReal
+
+-- Active comparisons are proved for the actual smoothed vector and speed.
+example :
+    ∃ B : ℝ≥0∞, B ≠ ⊤ ∧ ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      0 < δ → δ ≤ Real.pi / 8 → ∀ (d : TransportDirection) (C : Point → ℝ),
+      (∀ p, C p ≤ 1) → (∀ p, C p ≠ 0 → ‖vector t L δ p‖ ≤ δ / 4) →
+      ∑' i, (complete t L i).canonical.boundaryLIntegral
+        (d.phaseEdgeFlux (complete t L i) C (speed t L δ)) ≤ B * ENNReal.ofReal (n - L ^ 2) :=
+  Sharp.active_flux
+
+example {ε : ℝ} (pe : 0 < ε) :
+    ∃ T ≥ (1 : ℝ), ∀ {L : ℝ}, 10 ^ 80 ≤ L → T ≤ (⌈L⌉₊ - L) * L ^ (5 / 8 : ℝ) →
+      ∀ {t : Fin (number ⊤ L) → UnitSquare}, Covers t (rect L L) →
+      ∃ B : Set ℝ, MeasurableSet B ∧ volume B ≠ ⊤ ∧ volume.real B ≤ ε * L ∧
+        ∀ y ∈ Icc 0 L, y ∉ B → ∀ (d : TransportDirection) {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+          (∀ x ∈ Icc 0 L, ‖vector t L δ (d.physical (x, y))‖ ≤ δ / 4) →
+          (2 - ε) * (⌈L⌉₊ - L) ≤ ∫ x in Icc 0 L, ‖vector t L δ (d.physical (x, y))‖ ^ 2 :=
+  Sharp.smooth_straight_energy pe
+
+-- The phase estimate is simultaneous in both observation times.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ H : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+      0 ≤ H → H ≤ δ / 4 → ∀ (d : TransportDirection) {s r : ℝ},
+      s ≤ -1 → s ≤ r →
+      let v := d.sectionVelocity (speed t L δ)
+      ContDiff ℝ 1 v ∧ Nonempty (TransverseFlow v s) ∧
+      ∀ F : TransverseFlow v s, ∃ D, TransportBound t L δ H d F r D ∧
+        (∫ y, D y) ≤ C * (n - L ^ 2 : ℝ) :=
+  Sharp.transport
+
+-- Changing the comparison field on horizontal traces costs O(ME) in total.
+example (c : Covers t (rect L L)) (hl : 0 ≤ L) (opt : n = number ⊤ L)
+    {M e : ℝ} (hm : 0 < M) (he : 0 < e) :
+    Integrable (fun z => e * traceCost t L (M / e) z) ∧
+      (∫ z, e * traceCost t L (M / e) z) ≤ 8 * M * (n - L ^ 2 : ℝ) :=
+  Sharp.normalized_trace_cost c hl opt hm he
+
+-- The band and low-energy estimates count the excess of an actual cover.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L s W : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < s → s ≤ 1 / 16 →
+      (n - L ^ 2 : ℝ) ≤ W → 1 ≤ W * s →
+      volume {p | ownerTilt t L p ∈ Icc (s ^ 2) (4 * s ^ 2)} ≤
+        ENNReal.ofReal (C * W ^ 2 / s ^ 3) :=
+  Sharp.tilt_band
+
+example {ε : ℝ} (pe : 0 < ε) :
+    ∃ η > (0 : ℝ), ∃ N ≥ (1 : ℝ), ∀ {L : ℝ}, N ≤ L → 1 ≤ (⌈L⌉₊ - L) * L ^ (3 / 7 : ℝ) →
+      ∀ {t : Fin (number ⊤ L) → UnitSquare}, Covers t (rect L L) →
+      ∀ {δ : ℝ}, 0 < δ → δ ≤ Real.pi / 8 →
+      let d := 1 / inverseScale L ^ 48
+      (∫ p, min ‖vector t L δ p‖ (η * d) ^ 2) ≤ ε * ((⌈L⌉₊ - L) * L) :=
+  Sharp.low_energy pe
+
+-- Both signs use the full horizontal phase on the same columns and heights.
+example {α T ε : ℝ} (ha : 0 < α) (ha' : α ≤ 1 / 4) (pe : 0 < ε) :
+    ∃ N ≥ (1 : ℝ), ∀ {L : ℝ}, N ≤ L → 1 ≤ (⌈L⌉₊ - L) * L ^ (3 / 7 : ℝ) →
+      ∀ {t : Fin (number ⊤ L) → UnitSquare}, Covers t (rect L L) →
+      let x := inverseScale L
+      let d := 1 / x ^ 48
+      let R := profile L * x ^ 24
+      let F := physicalPhase t L .horizontal
+      ∀ {δ u : ℝ}, 0 < δ → δ ≤ Real.pi / 8 → (T + α) * d ≤ δ / 2 → |u| ≤ 1 / d →
+      ∃ U : Set ℝ, MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (ε * L) ∧
+        ∀ a ∈ Icc 0 L, a ∉ U →
+        ∃ V : Set ℝ, MeasurableSet V ∧ volume V ≤ ENNReal.ofReal (ε * R) ∧
+          ∀ y ∈ Icc 0 L, y ∉ V →
+          ‖vector t L δ (a, y)‖ ∈ Icc (3 * α * d) (T * d) →
+          ‖F (a, y)‖ = 1 ∧ ∀ h ∈ ({u, -u} : Set ℝ),
+            ‖F (a, y + h) / F (a, y) - gridPhase (-h * (vector t L δ (a, y)).re)‖ ≤ ε :=
+  Sharp.optimal_ratio ha ha' pe
+
+section MovingWindows
+
+open WastedSpace.SharpWaste
+open WastedSpace.SharpWaste.Restart
+
+-- The schedule includes all stopped neighbors in its accumulated loss.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ U e N s r a b : ℝ},
+      Covers t (rect L L) → 0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
+      0 < U → 0 < e → 0 < N → C * N * e ≤ 1 / 4 → s ≤ r → ∀ m : ℕ, b - a = m * U →
+      let E := (diskArea 200).toReal * (n - L ^ 2 : ℝ)
+      3 * U + C * E ≤ b - a → ∀ d : TransportDirection,
+      let v := d.sectionVelocity (speed t L δ)
+      let w := density t L 200 ∘ d.physical
+      ∀ F : TransverseFlow v s,
+      ∃ (D : System) (ps : List Piece) (es : List Event),
+        D.wall = F.sectionEquiv ∧ D.cost = swept F w ∧ D.U = U ∧ D.B = N * (e * U) ∧
+        D.finish = r ∧ fresh D s a b ps ∧ ps.length = m ∧ Schedule D s ps es ∧
+        es.length * (N * (e * U)) ≤ E ∧
+        ∀ {K : ℝ}, 0 ≤ K → ∀ charge : Event → Piece → ℝ,
+        (∀ ev ∈ es, ∀ p ∈ ev.ends, ∃ u, live D u p ∧
+          charge ev p ≤ 2 * K * e * (F.position u p.right - F.position u p.left)) →
+        loss es charge ≤ 25 * K * E / N :=
+  Sharp.covering_restart
+
+-- The same signed slope is admissible throughout the lifetime of the window.
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+      ∀ (d : TransportDirection) {s a b l r : ℝ}
+        (F : TransverseFlow (d.sectionVelocity (speed t L δ)) s), a ≤ b → l + 2 ≤ r →
+      s ∈ Icc l r → (∀ u ∈ Icc l r, F.position u a + 3 ≤ F.position u b) →
+      let B := Restart.swept F (density t L 200 ∘ d.physical) a b l r
+      let H := 2 * sectionTilt t L δ d a b s + A * B
+      H ≤ δ / 4 →
+      (∀ z ∈ sweptRegion F a b l r, ‖vector t L δ (d.physical z)‖ ≤ H ∧
+        ∀ i, (disk (d.physical z) 4 ∩ (complete t L i).closedTile).Nonempty →
+          (complete t L i).inclination ≤ H) ∧
+      ∀ u ∈ Icc l r, ∀ {c : ℂ}, ‖c‖ = 1 → ∀ σ : ℝ, ∃ c' : ℂ, ‖c'‖ = 1 ∧
+        (∫ x in Icc (F.position u a) (F.position u b), sectionError (tracePhase t L d u) c' σ x) ≤
+        (∫ y in Icc a b, sectionError (tracePhase t L d s) c σ y) +
+          C * B * (1 + (b - a) * (H + |σ|)) :=
+  Sharp.moving_window
+
+-- Compare two fits with different intercepts and either ordering of the sections.
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+      ∀ (d : TransportDirection) {s a b l r : ℝ}
+        (F : TransverseFlow (d.sectionVelocity (speed t L δ)) s), l + 2 ≤ r →
+      let W := fun u => F.position u b - F.position u a
+      (∀ u ∈ Icc l r, 3 ≤ W u) →
+      let B := Restart.swept F (density t L 200 ∘ d.physical) a b l r
+      let err := fun u k σ => ∫ x in Icc (F.position u a) (F.position u b),
+        sectionError (tracePhase t L d u) k σ x
+      ∀ v ∈ Icc l r, ∀ {c : ℂ}, ‖c‖ = 1 → ∀ σ : ℝ,
+        let H := 2 * sectionTilt t L δ d (F.position v a) (F.position v b) v + A * B
+        H ≤ δ / 4 → ∀ u ∈ Icc l r, ∀ k : ℂ, ∀ τ : ℝ, W u * |σ - τ| ≤ 1 →
+          (W u / 2) ^ 2 * |σ - τ| ≤
+            12 * (err v c σ + C * B * (1 + W v * (H + |σ|)) + err u k τ) :=
+  Sharp.shared_slope
+
+-- Both endpoint marginals are required, even for dependent heights.
+example {α T B ε : ℝ} (ha : 0 < α) (ha' : α ≤ 1 / 4)
+    (nt : 0 ≤ T) (hb : 1 ≤ B) (pos : 0 < ε) :
+    ∃ H M e₀ : ℝ, 0 < H ∧ 10 ≤ M ∧ 0 < e₀ ∧
+      ∀ {n : ℕ} {t : Fin n → UnitSquare} {L : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      ∀ {δ e : ℝ}, 0 < δ → δ ≤ 1 / 4 → 0 < e → e ≤ e₀ → H * e ≤ δ / 4 →
+      let g := fun z => ‖vector t L δ z‖
+      let valid := fun z => g z ∈ Icc (3 * α * e) (T * e) ∧ horizontalFlat (complete t L) M e α z
+      ∀ {μ : Measure (Point × Point)} {D : ℝ≥0∞}, μ.map Prod.fst ≤ D • volume →
+        μ.map Prod.snd ≤ D • volume →
+      (∀ᵐ z ∂μ, valid z.1 ∧ valid z.2 ∧ z.2.1 = z.1.1 ∧ |z.2.2 - z.1.2| ≤ B / e ^ 2) →
+      (∫⁻ z, ENNReal.ofReal |g z.1 - g z.2| ∂μ) ≤
+        2 * D * ENNReal.ofReal (ε * (n - L ^ 2 : ℝ) / e ^ 2) :=
+  Sharp.covering_pairs ha ha' nt hb pos
+
+open WastedSpace.SharpWaste.Spans
+
+-- Choose labels once for all intervals, with independent control at the two scales.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L x δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      5 ≤ x → 0 < δ → δ ≤ 1 / 4 → 1 / x ^ 17 ≤ δ / 4 →
+      ∀ d : TransportDirection, ∀ᵐ s : ℝ, s ≤ -2 → ∀ r ≥ s,
+      ∀ F : TransverseFlow (d.sectionVelocity (speed t L δ)) s,
+      let E := transportFactor * (n - L ^ 2 : ℝ)
+      ∃ (D : ℝ → ℝ) (U : Set ℝ), TransportBound t L δ (1 / x ^ 17) d F r D ∧
+        (∫ y, D y) ≤ E ∧ MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (8 * E * x ^ 23) ∧
+        (∀ a ∈ Icc s r, volume (F.position a '' U) ≤ ENNReal.ofReal (9 * E * x ^ 23)) ∧
+        ∀ y ∉ U, D y ≤ 1 / x ^ 17 ∧ neighborhoodCost D (x ^ 26) y ≤ x ^ 3 ∧
+          (∀ u ∈ Icc s r, ∀ z, |F.position u z - F.position u y| ≤ x ^ 48 →
+            ∀ a ∈ Icc s r,
+              |(F.position a z - F.position a y) - (F.position u z - F.position u y)| ≤
+                2 * x ^ 25) ∧
+          (Icc (y - x ^ 26) (y + x ^ 26) ⊆ Icc 0 L → ∀ u : ℝ,
+            Icc (u - (x ^ 25 + 1)) (u + (x ^ 25 + 1)) ⊆ Icc s r →
+            FlatAt t L d (d.physical (F.position u y, u)) (x ^ 25) (C * x ^ 45)) :=
+  Sharp.good_paths
+
+-- The same excluded heights suffice on both spans for every signed shift.
+example {α T ε : ℝ} (ha : 0 < α) (ha' : α ≤ 1 / 4)
+    (nt : 0 ≤ T) (pos : 0 < ε) :
+    ∃ X ≥ (5 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L x δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      X ≤ x → 0 < δ → δ ≤ 1 / 4 → 1 / x ^ 17 ≤ δ / 4 →
+      ∀ᵐ s : ℝ, s ≤ -(x ^ 25 + 11) → ∀ r ≥ L + (x ^ 25 + 11),
+      ∀ F : TransverseFlow (TransportDirection.horizontal.sectionVelocity (speed t L δ)) s,
+      let E := transportFactor * (n - L ^ 2 : ℝ)
+      let e := 1 / x ^ 24
+      let g := fun z => ‖vector t L δ z‖
+      ∀ a ∈ Icc 0 L, ∃ V : Set ℝ, MeasurableSet V ∧
+        volume V ≤ ENNReal.ofReal (9 * E * x ^ 23 + 2 * (x ^ 26 + E)) ∧
+        ∀ h : ℝ, |h| ≤ x ^ 48 → ∀ {G I : Set ℝ}, MeasurableSet G → MeasurableSet I →
+        I ⊆ Icc (-10) (L + 10) →
+        (∀ y ∈ G, y ∈ Icc 0 L \ V ∧ y + h ∈ Icc 0 L \ V) →
+        let p := flight F a id
+        let q := flight F a (fun y => y + h)
+        let A := {z | g (p z) ∈ Icc (3 * α * e) (T * e) ∧ g (q z) ∈ Icc (3 * α * e) (T * e)}
+        (∫⁻ z in A, ENNReal.ofReal |g (q z) - g (p z)| ∂pathMeasure I G) ≤
+          ENNReal.ofReal (ε * (n - L ^ 2 : ℝ) / e ^ 2) :=
+  Sharp.sampled_pairs ha ha' nt pos
+
+open WastedSpace.SharpWaste.Spans
+open WastedSpace.SharpWaste.Charging (Batch)
+
+-- One finite grid works at all physical sections.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L x δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      5 ≤ x → 0 < δ → δ ≤ 1 / 4 → 1 / x ^ 17 ≤ δ / 4 →
+      ∀ d : TransportDirection, ∀ᵐ s : ℝ, s ≤ -(x ^ 25 + 11) → ∀ r ≥ L + (x ^ 25 + 11),
+      ∀ F : TransverseFlow (d.sectionVelocity (speed t L δ)) s,
+      ∃ I : Finset ℤ, RetainedGrid F r x C I ∧
+        GridCover F r (x ^ 8) (gridLoss x (n - L ^ 2 : ℝ)) I :=
+  Sharp.retained_grid
+
+-- Each anchor serves the entire lifetime, including the adjusted ends.
+example :
+    ∃ C A : ℝ, 0 < C ∧ 0 < A ∧ ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+    Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+    ∀ {s r U N T α e : ℝ}
+      {F : TransverseFlow (TransportDirection.vertical.sectionVelocity (speed t L δ)) s}
+      {Y : Batch e N} {S : Finset Life}, CoverSchedule F r U Y S →
+      s ≤ -4 → L + 5 ≤ r → 6 ≤ U → 0 < e → 0 < N → 0 ≤ T → 0 < α →
+      3 * U * (T * e) ≤ 1 / 2 → tiltLimit A N T α U e ≤ δ / 4 →
+      3 * U * (tiltLimit A N T α U e + T * e) ≤ 1 →
+    ∃ (I : Finset Life) (σ : ↥I → ℝ), Selected F S I σ U α e T ∧
+      (∀ i : ↥I, ∀ z : Point, touches F i.val z → Eligible t L δ (3 * U) α e T z →
+        |σ i - signedTilt t L δ z| ≤ slopeCost C N α U * e) ∧
+      MeasurableSet (trims Y) ∧ volume (trims Y) ≤
+        ENNReal.ofReal (75 * ((diskArea 200).toReal * (n - L ^ 2 : ℝ)) / (N * e)) ∧
+      ∀ P : ↥I → WindowProfile, OnLife F P →
+        ∀ z ∈ Icc 0 L ×ˢ Icc 0 L, Eligible t L δ (3 * U) α e T z → z ∉ trims Y →
+          ∃ i : ↥I, touches F i.val z ∧ z.2 ∈ Ioo (P i).work.first (P i).work.last :=
+  Sharp.select_short
+
+-- Interpolation and the slope error enter the lower comparison separately.
+example :
+    ∃ C > (0 : ℝ), ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+    Covers t (rect L L) → 0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
+    ∀ {s r U N T α e J : ℝ}
+      {F : TransverseFlow (TransportDirection.vertical.sectionVelocity (speed t L δ)) s}
+      {Y : Batch e N} {S I : Finset Life} {σ : ↥I → ℝ} {P : ↥I → WindowProfile},
+      CoverSchedule F r U Y S → Selected F S I σ U α e T → OnLife F P →
+      0 < U → 0 ≤ T → 0 < e → (∀ i, U ≤ 4 * (P i).M) →
+      (∀ i : ↥I, ∀ z : Point, touches F i.val z → Eligible t L δ (3 * U) α e T z →
+        |σ i - signedTilt t L δ z| ≤ J * e) →
+      let err := shortError F σ P C
+      let V := shortValue F σ P (2 * T * e)
+      (∑ i, 3 * U * ∫ v in Icc (P i).work.first (P i).work.last, err i v) ≤
+        (6 * U + 12) * C * ((diskArea 200).toReal * (n - L ^ 2 : ℝ)) ∧
+      ∀ i, ∀ z : Point, touches F i.val z →
+        V i z.2 ≤ ‖vector t L δ z‖ + err i z.2 ∧
+        (Eligible t L δ (3 * U) α e T z →
+          ‖vector t L δ z‖ ≤ V i z.2 + err i z.2 +
+            ((2 * α + 2 * J) * e + (P i).floor / (P i).M)) :=
+  Sharp.short_profiles
+
+-- Both estimates use the same grid and work intervals.
+example :
+    ∃ B V A : ℝ, 0 < B ∧ 0 < V ∧ 0 < A ∧
+    ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+    ∀ {s r x C : ℝ} {d : TransportDirection}
+      {F : TransverseFlow (d.sectionVelocity (speed t L δ)) s}
+      {I : Finset ℤ} {Q : ↥I → WindowProfile},
+      5 ≤ x → s ≤ -1 → s + 2 ≤ r → A * (1 / x ^ 11) < δ →
+      RetainedGrid F r x C I → OnGrid F r (x ^ 8) Q →
+      let E := (n : ℝ) - L ^ 2
+      let cost := (2 * x ^ 8 + 2) * B * ((diskArea 200).toReal * E)
+      gridError F (x ^ 8) Q F.position ≤ ENNReal.ofReal cost ∧
+      gridError F (x ^ 8) Q (fun _ y => y) ≤ ENNReal.ofReal cost + ENNReal.ofReal (V * E ^ 2) :=
+  Sharp.two_approximations
+
+-- Choose the column before discarding horizontal path exceptions.
+example {ε ρ M : ℝ} (pe : 0 < ε) (pr : 0 < ρ) (pm : 0 < M) :
+    ∃ C η N : ℝ, 0 < C ∧ 0 < η ∧ 1 ≤ N ∧ ∀ {L : ℝ}, N ≤ L →
+      1 ≤ (⌈L⌉₊ - L) * L ^ (3 / 7 : ℝ) →
+      ∀ {t : Fin (number ⊤ L) → UnitSquare}, Covers t (rect L L) →
+      let d := 1 / inverseScale L ^ 48
+      let R := SquareCovering.profile L * inverseScale L ^ 24
+      let Δ := (⌈L⌉₊ : ℝ) - L
+      let T := M * d
+      let σ := ε * Δ
+      let width := C * (number ⊤ L - L ^ 2 : ℝ) / T + (ε + ε) * L + ρ * L
+      ∀ {δ s r h J W Z A μ B D X κ : ℝ}
+        {F : TransverseFlow (TransportDirection.vertical.sectionVelocity (speed t L δ)) s}
+        {I : Finset ℤ} {Q : ↥I → WindowProfile},
+        0 < δ → δ ≤ 1 / 4 → T ≤ δ / 4 → (M + η) * d ≤ δ / 2 →
+        |h| ≤ 1 / d → |h| ≤ J → s ≤ -4 → L + 5 ≤ r →
+        GridCover F r W Z I → OnGrid F r W Q →
+        0 < W → 0 < A → A < μ → 0 < κ → 0 ≤ X → 0 ≤ Z → 0 ≤ B → 0 ≤ D →
+        (∀ i, (Q i).low F (edge W i) μ ≠ ⊤) →
+        (∑ i, W * (Q i).price F (edge W i) μ) ≤ B →
+        gridError F W Q (fun _ y => y) ≤ ENNReal.ofReal D →
+        width + X + Z + (B / A + D / excessTolerance σ κ T) < L →
+        ∀ E : Set ℝ, volume E ≤ ENNReal.ofReal X →
+        ∃ a ∈ Icc 0 L, a ∉ E ∧ (∀ y, Sharp.envelope t (a, y) ≤ T) ∧
+          ∃ w, ∀ {Y : ℝ}, 0 ≤ Y →
+          T ^ 2 * heightLoss J T (η * d) (ρ * R + Y) ≤ σ →
+          ∀ V : Set ℝ, MeasurableSet V → volume V ≤ ENNReal.ofReal Y →
+          ∃ S : Set ℝ, Disjoint S V ∧ ChosenColumn (column t L δ a) w S L J Δ T (η * d) A κ σ ∧
+            RatioAt t L δ a h ρ S :=
+  Sharp.one_column pe pr pm
+
+-- Both launch maps use the same height loss, including the two flatness tolerances.
+example {α β T₀ ε₀ : ℝ} (ha : 0 < α) (hb : 0 < β) (sb : β ≤ 1 / 4)
+    (pt : 0 < T₀) (pe : 0 < ε₀) :
+    ∃ X M : ℝ, 5 ≤ X ∧ 10 ≤ M ∧ ∀ {n : ℕ} {t : Fin n → UnitSquare} {L x δ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      X ≤ x → 0 < δ → δ ≤ 1 / 4 → 1 / x ^ 17 ≤ δ / 4 →
+      let e := 1 / x ^ 24
+      let K := T₀ * e
+      let E := transportFactor * (n - L ^ 2 : ℝ)
+      PairLimit (fun z => ‖vector t L δ z‖)
+        (fun z => ‖vector t L δ z‖ ∈ Icc (3 * β * e) K ∧ horizontalFlat (complete t L) M e β z)
+        (3 / e ^ 2) (ENNReal.ofReal (ε₀ * (n - L ^ 2 : ℝ) / e ^ 2)) ∧
+      ∀ᵐ s : ℝ, s ≤ -(x ^ 25 + 11) → ∀ r ≥ L + (x ^ 25 + 11),
+      ∀ F : TransverseFlow (TransportDirection.horizontal.sectionVelocity (speed t L δ)) s,
+      ∃ (D : ℝ → ℝ) (ends : Bool → ℝ), (∫ y, D y) ≤ E ∧
+      ∀ {a p Z J Δ T η A ε σ ρ : ℝ} {w : ℝ → ℝ} {I : Finset ℤ},
+      a ∈ Icc 0 L → GridCover F r (x ^ 8) Z I → 0 ≤ Z → 0 < η → K ≤ 1 / 2 →
+      2 * x ^ 25 ≤ p → p ≤ x ^ 48 → p + 2 * E < J →
+      (∀ U : Set ℝ, MeasurableSet U → volume U ≤ ENNReal.ofReal (launchLoss x E Z K) →
+        ∃ S : Set ℝ, Disjoint S U ∧ ChosenColumn (column t L δ a) w S L J Δ T η A ε σ ∧
+          RatioAt t L δ a p ρ S) →
+      ∃ S, SpanSample F r D ends I a p (1 / x ^ 17) K (x ^ 8) (2 * x ^ 25) S w J Δ T η A ε σ ρ ∧
+        FlatOn F a p S 10 e α ∧ FlatOn F a p S M e β ∧
+        ∀ y ∈ S, ∀ z, |z - y| = p ∨ z = y → ∀ u ∈ Icc (-10) (L + 10),
+          move F a u z ∈ Icc 0 L :=
+  Sharp.span_launch ha hb sb pt pe
+
+section
+
+open scoped Interval
+
+variable {n : ℕ} {t : Fin n → UnitSquare} {L δ s r a p H K W B : ℝ}
+    {F : TransverseFlow (TransportDirection.horizontal.sectionVelocity (speed t L δ)) s}
+    {D : ℝ → ℝ} {I : Finset ℤ} {ends : Bool → ℝ} {S : Set ℝ}
+    {w : ℝ → ℝ} {J Δ T η A ε σ ρ : ℝ}
+variable {Q : ↥I → WindowProfile} {μ : ℝ}
+variable {d β C M e α : ℝ} {joint lines : ℝ≥0∞} {g : Point → ℝ≥0∞}
+
+variable {s' E α' τ θ Z : ℝ} {area flux : ℝ≥0∞} {R : Finset Life}
+    {G : TransverseFlow (TransportDirection.vertical.sectionVelocity (speed t L δ)) s'}
+    {q : ↥R → ℝ} {P : ↥R → WindowProfile} {ν : ↥R → Measure ℝ}
+
+-- One sample controls two spans. The horizontal and vertical costs each occur once.
+example (data : SpanSample F r D ends I a p H K W B S w J Δ T η A ε σ ρ)
+    (short : ShortAccount G q P ν K α' e τ Z area)
+    (c : Covers t (rect L L)) (env : ∀ y, Sharp.envelope t (a, y) ≤ T) (small : T ≤ δ)
+    (limit : T ≤ μ) (pw : 0 < W) (fits : OnGrid F r W Q)
+    (left : s ≤ -12) (right : L + 13 ≤ r)
+    (cap : p * (A + ε / 2) ≤ C) (sc : C ≤ 1 / 4)
+    (nr : 0 ≤ ρ) (se : 4 * H + ρ ≤ 1 / 2) (pd : 0 < d) (nb : 0 ≤ β)
+    (flat : FlatOn F a p S M e α) (cut : 3 * α * e ≤ β) (step : p ≤ 1 / e ^ 2)
+    (test : PairLimit (fun z => ‖vector t L δ z‖)
+      (fun z => ‖vector t L δ z‖ ∈ Icc (3 * α * e) K ∧ horizontalFlat (complete t L) M e α z)
+      (3 / e ^ 2) joint)
+    (cost : (∫ y, D y) ≤ E) (room : p + 2 * E < J)
+    (inside : ∀ y ∈ S, ∀ z, |z - y| = p ∨ z = y → ∀ u ∈ Icc (-10) (L + 10),
+      move F a u z ∈ Icc 0 L)
+    (traces : FlatOn F a p S 10 e α') (band : 3 * α' * e ≤ 2 * β)
+    (nk : 0 ≤ K) (space : 0 ≤ B) (nt : 0 ≤ θ) (slack : τ ≤ θ * β)
+    (mg : Measurable g) (ig : (∫⁻ z, g z) ≤ lines)
+    (hor : Controlled (fun z => ‖vector t L δ z‖) g)
+    (vert : Controlled ((fun z => ‖vector t L δ z‖) ∘ Prod.swap) (g ∘ Prod.swap))
+    (cf : (∫⁻ u, lineFlux (TransportDirection.vertical.sectionVelocity (speed t L δ)) u) ≤ flux)
+    (fin : ∀ i, highVar F W μ Q (Icc (ends false) (ends true)) i ≠ ⊤) :
+    ENNReal.ofReal (2 * Δ - 4 * σ) ≤ ENNReal.ofReal (A + ε / 2) * firstMoment t L δ a S ∧
+    2 * (ENNReal.ofReal p * firstMoment t L δ a S) ≤
+      2 * comparisonCost C d β μ H K ρ p Z δ T η σ B θ (volume S) lines joint
+        (gridError F W Q F.position) area flux 0 0 +
+      ENNReal.ofReal (C / d) * (ENNReal.ofReal (1 + H) *
+        ENNReal.ofReal (horizontalCost F W μ Q (ends false) (ends true))) +
+      ENNReal.ofReal (d / 8 + β / 2) * (ENNReal.ofReal (1 + 4 * H) *
+        (ENNReal.ofReal p * shortVariation G q P (2 * K) ν univ) / 2) :=
+  Sharp.two_spans data short c env small limit pw fits left right cap sc nr se pd nb
+    flat cut step (@test) cost room inside traces band nk space nt slack mg ig hor vert cf fin
+
+end
+
+-- Both directions use the same remaining excess, including outside the board.
+section
+
+open WastedSpace.SharpWaste.Charging
+
+example {n : ℕ} {t : Fin n → UnitSquare} {L η : ℝ}
+    {F : Charging.Family (complete t L) η}
+    (c : Covers t (rect L L)) (hl : 0 ≤ L) (privateBands : PrivateStrips F) :
+    Integrable (unusedExcess F) ∧
+      (∫ p, unusedExcess F p) = (n - L ^ 2 : ℝ) - overlapArea F :=
+  privateBands.unused c hl
+
+example :
+    ∃ B > (0 : ℝ), ∀ {α : Type*} [Fintype α] {n : ℕ} {t : Fin n → UnitSquare}
+      {L δ ρ η κ τ : ℝ}, Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      ∀ {Q : α → CoverTube t L δ} {R : α → Work}, Parallel Q →
+      PaidWindows Q R ρ η κ → 0 < δ → δ ≤ ρ → Accuracy τ ρ η κ →
+      (∑ i, (Q i).total (R i)) ≤
+        ENNReal.ofReal ((2 + τ + B * ρ) * (n - L ^ 2 : ℝ)) :=
+  Sharp.common_overlap
+
+example :
+    ∃ K C A : ℝ, 0 < K ∧ 0 < C ∧ 0 < A ∧
+    ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ γ τ ρ η κ : ℝ},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ 1 / 4 →
+      0 < γ → γ ≤ 1 / 10 → Accuracy τ ρ η κ →
+      AnchorPayment t L δ K C A γ ρ η κ :=
+  Sharp.anchor_payment
+
+-- No assumption of bounded variation or of an a priori charge on either axis.
+example {ε : ℝ} (he : 0 < ε) :
+    ∃ τ ρ η κ : ℝ, Accuracy τ ρ η κ ∧ 0 < κ ∧
+    ∀ {n : ℕ} {t : Fin n → UnitSquare} {L δ W T e N γ : ℝ}
+      {V : AxisProfiles t L δ .vertical} {H : AxisProfiles t L δ .horizontal},
+      Covers t (rect L L) → 0 ≤ L → n = number ⊤ L → 0 < δ → δ ≤ ρ →
+      0 < e → 0 < N → 0 ≤ T →
+      V.Ready W T e N γ ρ η κ → H.Ready W T e N γ ρ η κ →
+      V.FiniteProfiles W T e ∧ H.FiniteProfiles W T e ∧
+        ∀ (μ : ℝ) {ν : ↥V.I → Measure ℝ} {νh : ↥H.I → Measure ℝ},
+        VariationLaw V.F V.σ V.P (2 * T * e) ν → VariationLaw H.F H.σ H.P (2 * T * e) νh →
+          (V.lowCost W μ + H.lowCost W μ) + (V.highCost W μ + H.highCost W μ) +
+            (V.returns T e ν + H.returns T e νh) ≤
+          ENNReal.ofReal (sixFactor ε γ T N * (n - L ^ 2 : ℝ)) :=
+  Sharp.six_costs he
+
+example {ε γ T N : ℝ} (he : 0 < ε) (se : ε ≤ 1)
+    (pg : 0 < γ) (sg : γ ≤ ε / 100) (pn : 0 < N)
+    (large : 50 * T * (diskArea 200).toReal ≤ ε * N) :
+    sixFactor ε γ T N ≤ 2 + 3 * ε :=
+  Sharp.sixFactor_le he se pg sg pn large
+
+-- Choose the direction after fixing the cut, preserving the allowed row test.
+example {T β θ f δ₀ ε : ℝ} (pt : 0 < T) (pb : 0 < β) (pth : 0 < θ)
+    (pf : 0 < f) (p0 : 0 < δ₀) (pe : 0 < ε) (se : ε ≤ 1) :
+    ∃ δ α B C R N : ℝ, 0 < δ ∧ δ ≤ 1 / 4 ∧ δ ≤ δ₀ ∧ 0 < α ∧ 3 * α ≤ 2 * β ∧
+      0 < B ∧ 0 < C ∧ 0 < R ∧ 0 < N ∧ ∀ᶠ x : ℝ in atTop, ∀ {n : ℕ}
+      {t : Fin n → UnitSquare} {L : ℝ}, Covers t (rect L L) → 0 ≤ L → n = number ⊤ L →
+      ∀ (μ : ℝ) (test : (Fin n → UnitSquare) → ℝ → Prop),
+      (∀ u, Covers u (rect L L) → ∀ᵐ s : ℝ, test u s) →
+      ∃ (u : Fin n → UnitSquare) (V : AxisProfiles u L δ .vertical)
+        (H : AxisProfiles u L δ .horizontal) (ν : ↥V.I → Measure ℝ),
+        Covers u (rect L L) ∧ test u H.s ∧ Sharp.Comparison V H x B f α T N β θ C R μ ε ν :=
+  Sharp.cheap_direction pt pb pth pf p0 pe se
+
+end
+
+end MovingWindows
+
+end SharpCovering
+
+-- A single exceptional set works simultaneously for the two axes and
+-- all choices of a tile on an overlap. Use the actual tile inclination.
+open Set in
+example {α : Type*} {l : Filter α} {X : α → ℝ} (hl : Tendsto X l atTop)
+    (apart : Tendsto (fun i => (⌈X i⌉₊ - X i) * X i ^ (5 / 8 : ℝ)) l atTop)
+    {ε : ℝ} (pe : 0 < ε) :
+    ∀ᶠ i in l, ∀ t : Fin (number ⊤ (X i)) → UnitSquare,
+      Covers t (rect (X i) (X i)) →
+      ∃ B : Set ℝ, MeasurableSet B ∧ volume B ≠ ⊤ ∧ volume.real B ≤ ε * X i ∧
+        ∀ y ∈ Icc 0 (X i), y ∉ B → ∀ P : ℝ → Point,
+          (P = (fun x => (x, y)) ∨ P = (fun x => (y, x))) →
+          ∀ v : ℝ → ℝ, Measurable v →
+            (∀ x ∈ Icc 0 (X i), ∃ j, P x ∈ (t j).closedTile ∧ |v x| = (t j).inclination) →
+            (2 - ε) * (⌈X i⌉₊ - X i) ≤ ∫ x in Icc 0 (X i), v x ^ 2 := by
+  filter_upwards [optimal_straight_energy hl apart pe] with i h
+  intro t c
+  obtain ⟨B, mb, fin, size, ok⟩ := h t c
+  refine ⟨B, mb, fin, size, ?_⟩
+  rintro y hy keep P (rfl | rfl) v mv inc
+  · exact (ok y hy keep).1.read ⟨mv, inc⟩
+  · exact (ok y hy keep).2.read ⟨mv, inc⟩
+
+example {L : ℝ} (hl : 1 ≤ L) :
+    let x := L ^ (-(5 / 8) : ℝ)
+    let y := L ^ (-(3 / 7) : ℝ)
+    envelope L x = L ^ (3 / 8 : ℝ) ∧ envelope L y = L ^ (3 / 7 : ℝ) ∧
+      envelope L x = L ^ (6 / 11 : ℝ) * x ^ (3 / 11 : ℝ) ∧
+      envelope L y = L ^ (6 / 11 : ℝ) * y ^ (3 / 11 : ℝ) :=
+  Profile.transitions hl
+
+example : ∃ K > (0 : ℝ), ∀ {L : ℝ}, 1 ≤ L → ⌈L⌉₊ - L ≤ L ^ (-(5 / 8) : ℝ) →
+    ((⌈L⌉₊ : ℝ) ^ 2 - L ^ 2) ≤ K * excess ⊤ L :=
+  grid_order
+
+example (hk : 0 < k) : profile k = 0 ∧ excess ⊤ k = 0 :=
+  ⟨profile_integer k, excess_integer le_top hk⟩
+
+-- Test both budgets at the minimum over strictly positive increments.
+-- There is no lower bound on the size of the increment.
+example :
+    let cost := fun b : ℕ∞ => fun k : ℕ =>
+      ((sInf ((fun ε : ℝ => number b (k + ε)) '' Set.Ioi 0) : ℕ) : ℝ) - (k : ℝ) ^ 2
+    (cost ⊤ =Θ[atTop] (fun k : ℕ => (k : ℝ) ^ (3 / 5 : ℝ))) ∧
+    (cost 3 =Θ[atTop] (fun k : ℕ => (k : ℝ) ^ (3 / 5 : ℝ))) ∧
+    ¬ cost ⊤ =O[atTop] (fun k : ℕ => √(k : ℝ)) :=
+  ⟨extra_theta le_top, extra_theta le_rfl, extra_not_sqrt le_top⟩
+
+example (hb : 3 ≤ b) :
+    (fun k : ℕ => (number b ((k : ℝ) + 1 / 2) : ℝ) - ((k : ℝ) + 1 / 2) ^ 2) =Θ[atTop]
+      (fun k => (k : ℝ) ^ (3 / 5 : ℝ)) :=
+  half_integer hb
+
+example (hb : 1 ≤ b) {m : ℕ → ℕ}
+    (hm : (fun k => (m k : ℝ)) =o[atTop] (fun k => (k : ℝ) ^ (3 / 5 : ℝ))) :
+    ∀ᶠ k : ℕ in atTop, side b (k ^ 2 + m k) = k :=
+  side_stable hb hm
+
+example {δ : ℝ} (hd : 0 < δ) :
+    ∃ C > (0 : ℝ), ∀ᶠ L : ℝ in atTop, δ ≤ integerDistance L →
+      ∀ {b : ℕ∞}, 3 ≤ b → excess b L ≤ C * minimumWaste L :=
+  excess_le_waste hd
+
+example {δ : ℝ} (hd : 0 < δ) :
+    ∃ C > (0 : ℝ), ∀ᶠ L : ℝ in atTop, δ ≤ integerDistance L →
+      ∀ {b : ℕ∞}, 1 ≤ b → minimumWaste L ≤ C * excess b L :=
+  waste_le_excess hd
+
+example : ∃ D > (0 : ℝ), ∃ F > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {b : ℕ∞}, 3 ≤ b →
+    let x := (k : ℝ) + 1 / 2
+    excess b x ≤ D * minimumWaste x ∧ minimumWaste x ≤ F * excess b x :=
+  half_integer_comparison
+
+end SquarePacking.SquareCovering
+
 namespace SquarePacking.HardyLittlewood
 
 open CenteredMaximal

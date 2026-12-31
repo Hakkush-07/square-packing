@@ -21,12 +21,13 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
-variable {α : Type*} {S : Finset α} {T : α → Tube tile δ} {U : α → Work}
+variable {α : Type*} {S : Finset α} {T : α → Tube tile δ velField reading} {U : α → Work}
     {d : TransportDirection} {v : Point → ℝ} {A : ℝ}
-variable {u : ℝ} {F : TransverseFlow (d.sectionVelocity (capVelocity tile δ)) u}
+variable {u : ℝ} {F : TransverseFlow (d.sectionVelocity velField) u}
 
 def dropAt (V : ℝ → ℝ → ℝ) {v : Point → ℝ} {u : ℝ} (G : TransverseFlow v u)
     (χ ψ : ℝ → ℝ) (h t x : ℝ) :=
@@ -36,7 +37,7 @@ def tested (V : ℝ → ℝ → ℝ) {v : Point → ℝ} {u : ℝ} (G : Transver
     (χ ψ : ℝ → ℝ) (h : ℝ) := ∫⁻ t, ∫⁻ x, dropAt V G χ ψ h t x
 
 theorem Pieces.drop (p : Pieces S T U d K)
-    (cv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
+    (cv : ContDiff ℝ 1 (d.sectionVelocity velField))
     (c : Cut χ) (a : Mask ψ g) (h t : ℝ) :
     (∫⁻ x, dropAt (field S T U) F χ ψ h t x) ≤
       ∑ i ∈ S, ENNReal.ofReal (2 * testWeight (T i) χ ψ t *
@@ -91,7 +92,7 @@ theorem Pieces.drop (p : Pieces S T U d K)
   ring
 
 theorem Pieces.tested_le (p : Pieces S T U d K)
-    (cv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
+    (cv : ContDiff ℝ 1 (d.sectionVelocity velField))
     (c : Cut χ) (a : Mask ψ g) (h : ℝ) :
     tested (field S T U) F χ ψ h ≤ gainSum S T U χ ψ h := by
   apply (lintegral_mono (p.drop (F := F) cv c a h)).trans

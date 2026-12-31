@@ -21,10 +21,11 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
 
-def trace (Q : Tube tile δ) (R : Work) :=
+def trace (Q : Tube tile δ velField reading) (R : Work) :=
   (Icc R.first R.last).indicator (Q.value R)
 
 private theorem between (law : TimeMeasure (Q.value R) R.first R.last ν)

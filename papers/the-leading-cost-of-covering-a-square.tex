@@ -1,0 +1,2154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{squarepacking}
+\paperdetails[The leading cost of covering a square]{The leading cost of covering a square}
+  {Sharp covering excess, comparison with packing and the inverse count law}
+\colorlet{accent}{gaporange}
+\colorlet{sand}{gaporange!13}
+\colorlet{sky}{softblue}
+\colorlet{sea}{flowgreen}
+\colorlet{tint}{flowgreen!8}
+\newcommand{\SC}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/SquareCovering/#1.lean}{#2}}
+\newcommand{\paperlink}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/#1.pdf}{\emph{#2}}}
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\one}{\mathbf{1}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square of side $L$, write $\Delta=\lceil L\rceil-L$.
+With freely rotating unit squares, the least excess area of a cover
+is asymptotic to $20\,L^{3/5}\Delta^{2/5}/3^{3/5}$ whenever
+$\Delta L^{3/7}\to\infty$. The same coefficient governs the fewest extra
+tiles that allow a strict enlargement of an integer square and
+the extra area needed to pack one more tile. We compare these two
+costs for varying fractional parts and invert the covering law to
+find the largest side attainable with a prescribed tile count.
+\end{abstract}
+
+Let $N(L)$ be the fewest closed unit squares whose union contains
+$[0,L]^2$. Tiles may overlap, extend past the walls and rotate
+independently. Define the excess $C(L)=N(L)-L^2$ and put
+\[
+ \Delta=\lceil L\rceil-L,\qquad K=\frac{20}{3^{3/5}}=10.345637\ldots .
+\]
+
+\begin{theorem}[Sharp excess]\label{thm:sharp}
+As $L\to\infty$ through real values,
+\[
+ C(L)=K L^{3/5}\Delta^{2/5}+o(L^{3/5})
+\]
+uniformly in the fractional part. More precisely,
+\[
+ \frac{C(L)}{L^{3/5}\Delta^{2/5}}\longrightarrow K
+       \qquad\text{if }\Delta L^{3/7}\longrightarrow\infty .
+\]
+\end{theorem}
+
+At an integer $k$ the excess vanishes. At $k+\tfrac12$ it is
+asymptotic to $10(2/3)^{3/5}k^{3/5}$. At $k+r_k$ with
+$r_k>0$ tending to zero, it is asymptotic to $Kk^{3/5}$.
+The change at the integer persists however fast $r_k$ tends to zero.
+Approaching the next integer from below is more delicate. The companion
+paper \cite{source4} gives the order in three ranges. The additive error above
+can exceed the main term close to the next integer.
+
+\paragraph{Guide to the proof.}
+Sections~1--7 and Appendices~A and B prove the lower bound. They
+adapt the phase and variation arguments for packing \cite{source1,source3} to a cover.
+Appendix~C gives the construction independently, refining the
+trapezoid estimates of \cite{source4}. Sections~8 and 9 give the comparison
+with packing and the inverse law. The coefficient here concerns unrestricted orientations.
+
+\section*{How the two bounds meet}
+Suppose $\Delta L^{3/7}\to\infty$. It is convenient to measure length and excess using
+\[
+ e=(\Delta/L)^{1/5},\quad d=e^2,\quad E=Ld,\quad R=E/e,\quad X=L,\quad Z_*=R/d .
+\]
+The leading excess is measured in units of $E$. A band of length $L$ and height
+comparable to $R$ can carry the required shortfall using tilted stacks. At each end the
+stack leaves a shallow trapezoid which can be covered at a cost controlled by a second
+tilt of order $e$.
+
+\subsection*{Construction}
+For a first slope $z=a d$, the two bands cost at most $2Lz+o(E)$ in their interiors. Each
+of four ends has height $(2+o(1))\Delta/z^2$ and costs at most $(2+o(1))\sqrt{2z}$ per
+unit height. The bound in units of $E$ is
+\[
+                2a+16\sqrt2\,a^{-3/2}+o(1).
+\]
+Keeping the area change under a sloping cut is essential to the factor $2$ at each end.
+
+\subsection*{Why the same expression is a lower bound}
+On typical coordinate lines a periodic test forces integrated squared inclination at
+least $(2-o(1))\Delta$. Transporting tile phases controls how the inclination varies
+between lines. Along a given direction, track the variation on long moving strips, split
+into small and large values, and the variation on strips restarted as the accumulated
+overlap grows. Write the corresponding normalized costs as $B_i,T_i,N_i$ for $i=h,v$.
+
+The geometric estimate of Appendix~B bounds the sum of the six
+costs by $2C(L)/E+o(1)$. Of the two sums $B_v+T_h+N_v$ and
+$B_h+T_v+N_h$, choose the smaller and call the leading direction
+vertical. The estimate of \S6 forces this sum to be at least
+\[
+             2b_v+16\sqrt2\,b_v^{-3/2}+o(1),
+\]
+where $b_v$ is a subsequential limit of $B_v/2$. The minimization is
+the same as in the construction.
+
+\subsection*{How overlaps enter}
+The transport field sums full-tile contributions even at multiply covered points. A
+different field, built by choosing one tile, measures orientation. The local Fourier
+calculation in Appendix A has to work for the summed field, including on traces. For a
+staggered interface the two face differences in Appendix B reverse sign. The resulting
+inequality for absolute variation is unchanged. The comparison with packing in \S8 is a
+separate consequence addressing \cite[Q-008]{source5}.
+
+\subsection*{A guide to the scales}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Quantity & Size & Role in the proof\\
+\midrule
+$d$ & $(\Delta/L)^{2/5}$ & Slope of the stacks in a band\\
+$e$ & $(\Delta/L)^{1/5}$ & Scale of the tilt at an end\\
+$R$ & $Le$ & Height of the band, up to a fixed factor\\
+$1/d$ & $e^{-2}$ & Separation used to compare phases\\
+$Z_*$ & $R/d$ & Area scale of the regions with tilt of order $e$\\
+$E$ & $Ld$ & Normalizing factor for the excess\\
+\bottomrule
+\end{tabular*}
+
+\section{Multiplicity, geometry and transport}
+Work along a sequence with $\Delta L^{3/7}\to\infty$ and optimal covers of excess
+$\mathcal E=C(L)=O(E)$. Such an upper bound follows independently from Appendix C. We
+use
+\[
+ d^2R=\Delta=Ee^3,\quad \Delta X=E^2e,\quad dRX=ER,\quad e^2Z_*=R .
+\]
+Here $e\to0$, $E\le e^{-3}$ and $Ee^{3/2}=(\Delta L^{3/7})^{7/10}\to\infty$. In
+particular $1/d=o(R)$ and $E=o(R)$. Constants in estimates may depend on fixed test
+parameters.
+
+\subsection{Complete the cover outside the board}
+Complete the plane outside the board with upright grids. Use the four regions \[
+ (x<0,y>0),\quad (x>L,y<L),\quad
+ (y<0,x<L),\quad(y>L,x>0)
+\] anchored at $(0,0),(L,L),(L,0),(0,L)$ respectively. Boundaries of these regions are
+immaterial. Use $Q$ for any tile of the completed family and put
+\[
+ \nu=\sum_Q\one_Q-1\ge0,\qquad w_j(z)=\int_{B(z,j)}\nu .
+\]
+Thus $\int\nu=\mathcal E$ even if some tiles extend outside the board. Every ball of
+fixed radius meets a uniformly bounded number of tiles. Indeed all original tiles
+meeting the ball lie in a fixed enlargement, and replacing them by an upright grid
+covering that enlargement cannot save a tile in a minimum cover. Also each original tile
+meets the board. Hence $\int w_j=O_j(E)$, and the same bound holds for its integral over
+tile edges counted with multiplicity.
+
+\subsection{Local control of angle}
+For two tiles meeting $B(z,4)$, their angular distance modulo $\pi/2$ is $O(w_{10}(z))$.
+To see this, suppose the ratio were unbounded. Local multiplicity is bounded, so we can
+translate, pass to a subsequence and obtain a tiling in the radius-eight disk. The lost
+excess tends to zero. Join the two limiting centers by a path in the radius-six disk
+transverse to contacts and missing vertices. All tiles crossed have the same limiting
+orientation. In the interior of each positive length contact choose a shorter segment of
+fixed length $\ell>0$. A small neighborhood meets only the two tiles for all
+sufficiently late members of the sequence, by local finiteness and disjoint interiors in
+the limit. In normal coordinates the approximating faces overlap with nonnegative affine
+thickness. Its integral is at least $\ell^2/2$ times the absolute slope difference, and
+is bounded by $w_{10}(z)$. Summing along the finite chain gives a contradiction. The
+zero-excess case follows from the tiling argument directly. The same estimate holds in
+larger fixed boxes with a larger buffer.
+
+\subsection{Fields of angles}
+Choose one owner at each point by a fixed enumeration. Write $\theta\in[-\pi/4,\pi/4)$
+for its signed angle and $\alpha=|\theta|$. The total area of full tiles omitted by this
+assignment is $\int\nu$. Use $\delta=E^{-1/12}$ for a cutoff, distinct from the
+shortfall $\Delta$. On the angle circle define a vector $\mathbf m$ of length
+$\min(\alpha,\delta)$, in the signed first coordinate direction up to $\alpha=\pi/8$.
+Join the values at the two ends of this arc by a constant-speed semicircle on the
+remaining arc. This is uniformly Lipschitz.
+
+Smooth the owner values with a nonnegative smooth radial probability kernel of radius
+$r_0=1/200$ to obtain $\mathbf G=(G_1,G_2)$ and put $g=|\mathbf G|$. Use the same
+smoothing for $f$, starting from $\tan\theta$ up to $\delta/2$ and tapering linearly to
+zero by $\delta$. For $A_{\rm abs}$ smooth the \emph{sum} $\sum_Q\alpha_Q\one_Q$ with a
+probability kernel positive on the radius-65 disk and supported on the radius-70 disk.
+This dominates, up to a fixed constant, the inclination of every tile within distance
+60.
+
+Subtract a nearby tile value inside each differentiated convolution. The extra terms for
+the large kernel are bounded by the local integral of $\nu$. Local angle control gives
+\[
+ |\nabla\mathbf G|+|\nabla f|\lesssim w_{10},\qquad
+ |\nabla A_{\rm abs}|\lesssim w_{200},\quad
+ |f|\lesssim g+w_{10},\quad |f|\lesssim\delta .
+\]
+In particular $|\mathbf G-\mathbf m_Q|\lesssim w_{10}$ everywhere on $Q$, including its
+edges, and $\int|\mathbf G-\mathbf m|=O(E)$. The integral of each line supremum of any
+of the smooth fields is bounded by its integrated variation and hence is $O(E)$ in
+either direction. Multiplying the two line suprema for $A_{\rm abs}$ gives
+$\int(\alpha^2+g^2)=O(E^2)$. All these fields are supported in a fixed enlargement of
+the board.
+
+\subsection{Phase fields on full tiles}
+Let $(\xi_Q,\eta_Q)$ range from zero to one along the two intrinsic tile axes, the first
+pointing at angle $\theta_Q$. Use $\chi(t)=\exp(2\pi i t)$,
+$D_h=\partial_x+f\partial_y$, $D_v=\partial_y-f\partial_x$ and
+\[
+ \begin{aligned}
+ H_h&=\chi(x)+\sum_Q\one_Q\{\chi(x-\xi_Q)-\chi(x)\},\\
+ H_v&=\chi(y)+\sum_Q\one_Q\{\chi(y-\eta_Q)-\chi(y)\}.
+ \end{aligned}
+\]
+These complex fields are bounded. They have modulus one at points covered once. In
+either direction their difference from the owner's character is bounded by $2\nu$. Write
+$r=L-\lfloor L\rfloor$. Far to the left and right the horizontal field is respectively
+$\chi(r\one_{y<0})$ and $\chi(r\one_{y<L})$. Below and above, the vertical field is
+respectively $\chi(r\one_{x>L})$ and $\chi(r\one_{x>0})$.
+
+Where $g\le H=o(\delta)$, every incident tile satisfies
+$|f-\tan\theta_Q|+|g-\alpha_Q|\lesssim w_{10}$. Indeed for $\alpha_Q\le\delta/2$ use the
+smoothing bounds. Otherwise $|\mathbf m_Q|\ge\delta/2$ forces $w_{10}\gtrsim\delta$. For
+angles much larger than $\delta$, apply local rigidity. Unless $w_{10}\gtrsim\alpha_Q$,
+all nearby tile angles are large compared with $\delta$ and their cap vectors lie in a
+common narrow cone by the cap definition, contradicting small $g$.
+
+On one tile the derivative of either real phase along its direction is
+\[
+              1-\cos\theta_Q-f\sin\theta_Q=-(\sec g-1)+O(w_{10}).
+\]
+Thus, on this region, $D_i H_i+2\pi i(\sec g-1)H_i$ has interior density bounded in
+absolute value by $O(w_{10}+\nu)$. The background coefficient is $-\nu$ in the expanded
+field. At the two edges $\xi_Q=0,1$ the horizontal summand vanishes, and at the other
+two edges the normal velocity is $O(w_{10})$. The vertical calculation exchanges the
+edge pairs. Summing the absolute jumps weighted by normal velocity costs at most a
+constant times the edge integral of $w_{10}$. Together these estimates give a total
+error $O(E)$, valid locally with the corresponding area and edge integrals. No
+derivative of an owner boundary is used.
+
+\subsection{A label estimate}
+
+In either direction write \(t\) for longitudinal coordinate, \(z\) for transverse
+coordinate and \(F(t,s)\) for the transverse flow entering from the exterior with label
+\(s\). The velocity \(v\) is \(f\) or \(-f\). Write \(J=\partial_sF>0\). Integration of
+\(J'=v_zJ\) and of the line supremum of velocity gives \[
+ \int\sup_t|J-1|\,ds\le\int |v_z|=O(E),\qquad
+ \sup_{s,t}|F(t,s)-s|=O(E).
+\] Let \(P_H(g)\) be one up to \(H/2\) and fall linearly to zero by \(H\). Put \(q_H(g)=\sec(\min(g,H))-1\) and \[
+ Q_H(t,s)=\int_{-\infty}^t q_H(g(u,F(u,s)))\,du .
+\] Longitudinal coordinates come first in flow expressions. We have \(0\le q_H\lesssim
+H^2\) and \(\int|\nabla q_H|\lesssim HE\). Define \[
+ A_H(s)=\int_{\mathbb R} |(q_H)_z(u,F(u,s))|J(u,s)\,du,\qquad
+ \int A_H\lesssim HE .
+\] The derivatives are taken in any measurable almost-everywhere version. For all
+intervals \([s_1,s_2]\) and all \(t\), \(|Q_H(t,s_2)-Q_H(t,s_1)|\le\int_{s_1}^{s_2}A_H\)
+by absolute continuity in the transverse variable, the monotone substitution and Fubini.
+This gives a common variation bound at all times.
+
+Let \(B_H(s)\) sum the path integrals of \(|J'|\), \(J|P_H'|\) and the variation measure
+of \(H_i\chi(Q_H)\) weighted by \(JP_H\), using path derivatives. The first two
+contributions integrate to $O(E)+O(E/H)$ by the change of variables, and the last one
+integrates to $O(E)$ by the preceding local estimates. Thus \[
+ \int B_H\,ds\lesssim E/H.
+\] For edges the one-dimensional area formula for projection onto the entering label
+gives exactly the normal flux after multiplication by \(J\). In fact differentiation of
+\(F(t,s)=z\) along an edge gives \(J\,ds=dz-v\,dt\). The labels of vertices and of
+tangencies are null by the same area formula on each edge. There are only countably many
+edges. On compact time intervals a path avoiding such labels has only finitely many
+crossings, since an accumulation along a fixed closed edge would force a tangency or
+vertex. Use one-sided traces at crossings. Cutoffs are continuous across edges. Along
+almost every path with \(B_H<1/4\), \(J\ge3/4\) and \(P_H\) stays above \(1/2\). Then
+\(g<H\) throughout, and the field at every ordinary point is within \(O(B_H)\) of the
+incoming character times \(\chi(-Q_H)\). Even on the remaining paths the error times
+\(J\) is bounded by \(O(B_H)\), since the fields are bounded and \(J\le1+B_H\). Values
+at exceptional edge points are only used through almost-everywhere statements.
+
+\section{Straight sections and the energy they must carry}
+
+We record the local fact from Appendix A in a form that works at multiple scales. Let
+\(u\to0\), \(e^3\le u\le e^{3/4}\). On a square of radius \(M/u\) about \(z\) the error
+is controlled by \[
+ K_z=\int_{Q_{100M/u}(z)} w_{10},\qquad \int K_z\,dz=O_M(E/u^2).
+\] Here \(Q_s\) has half-side \(s\). Suppose \(c_1u\le\alpha(z)\le c_2u\) with fixed
+positive bounds. Except on area \(O(E/u^2)\) we can require \(K_z\) below any fixed
+small tolerance and the signed mean angle \(\beta\) of Appendix A to satisfy
+\(|\theta(z)-\beta|\le c_1u/4\). If \(H_h\) has mean distance at most a sufficiently
+small fixed tolerance from a constant of modulus one on \(Q_{10M/u}(z)\), then \[
+ u^2\int_{Q_{M/u}(z)}
+ \left|H_v(X',Y')-c\,\chi(X'\sin\beta+Y'(1-\cos\beta))\right|\lesssim K_z
+\] for some unit \(c\). Exchange axes and reverse the signed angle to exchange \(h,v\).
+In particular the two fields cannot both be that flat. The scaled transverse frequency
+is bounded above and away from zero, so the model has uniformly positive distance from
+all constants on the inner square. The error in this lemma is proportional to \(K_z\)
+even for fixed small flatness tolerance. Appendix A proves the assertion with \(u=e\)
+and gives the precise substitutions for other \(u\).
+
+\subsection{Tilt bands}
+
+For a small fixed \(\kappa>0\) put \(H=\kappa\sqrt u\). At this scale call a label
+regular if the uncentered maximal average of \[
+ B_H+\sup_t |J-1|+u^{-1}A_H
+\] there is below a fixed small \(\epsilon\), and the label is more than \(100M/u\) from
+the incoming step. Use only Lebesgue points and remove the exceptional labels of \S1. By
+the weak \((1,1)\) maximal inequality the excluded length is
+\(O_{\kappa,\epsilon,M}(E/\sqrt u)\), since \(E\sqrt u\ge Ee^{3/2}\to\infty\). At every
+section the excluded image has this same bound, by adding \(\int\sup_t|J-1|\).
+
+At any point of a regular trajectory, on \(Q_{10M/u}\) the corresponding character is
+flat to mean error \(O_M(\epsilon+\kappa^2)\) in the sense above. Indeed the speed is
+\(o(1)\), and the labels within \(30M/u\) of the central label cover each section of
+this box by the maximal Jacobian estimate. All have the same input. On this label
+interval the variation of \(Q_H\) at each time is \(O_M(\epsilon)\), and its change on
+the central trajectory over the time range is \(O_M(H^2/u)\). Finally integrate the
+character error with weight \(J\) using \S1. The same argument for arbitrary fixed radii
+will be used below.
+
+Choose \(\kappa,\epsilon\) sufficiently small. The two projections of \(\{\alpha\ge
+u\}\) have lengths \(O(E/u)\) by \(A_{\rm abs}\). For horizontal exclusions integrate
+the section estimate over the first projection, and for vertical exclusions over the
+second. Adding the exceptional area of the local lemma gives \[
+ |\{u\le\alpha\le2u\}|\lesssim E^2u^{-3/2}+E/u^2
+ \lesssim E^2u^{-3/2}. \tag{2.1}
+\] The constants are uniform. The same order holds with \(g\) replacing \(\alpha\) since
+\(\int|g-\min(\alpha,\delta)|=O(E)\), allowing a constant enlargement of the bands. The
+proof works with fixed constant enlargements of the range of \(u\) as well.
+
+Dyadic summation now gives, for fixed small \(\eta>0\), \[
+ \int_{g\le\eta d} g^2\lesssim \sqrt\eta\,\Delta X+o(\Delta X),\qquad
+ \int(g+|f|)=O(E^2 e^{-4/3}). \tag{2.2}
+\] For the first bound the bands sum as \(E^2\sqrt{\eta d}\) and the part below \(e^3\)
+costs \(O(L^2e^6)=o(\Delta X)\). For the second, below \(u_*=e^{8/3}\) use
+\(O(L^2u_*)\), then \(O(E^2/\sqrt{u_*})\) up to \(e^{3/4}\) and \(O(E^2 e^{-3/4})\)
+above by the square integral. Both integrals in (2.2) admit the same bounds for the
+owner tilt $\alpha$ in place of $g$, using (2.1) directly. All smoothed fields have
+support in a fixed enlargement of the board.
+
+\subsection{Vertical flatness at the middle scale}
+
+On all but \(o(X)\) straight columns \(x\) inside the board, \(H_v\) is flat to mean
+error \(o(1)\) on every box of radius \(M/d\) centered on that column for each
+prescribed fixed \(M\). To prove it take \(\ell=e^{-17/6}\) and \(H=e/\log E\). By (2.2)
+\[
+ \int\sup_t|F(t,s)-s|\,ds=O(E^2 e^{-4/3}+E^2)=o(X\ell).
+\] Here \(E^2 e^{-4/3}/(X\ell)=\Delta\sqrt e\). Use \(J\ge1/2\) to integrate speed, and
+on the exceptional \(O(E)\) labels use the uniform \(O(E)\) travel bound. For almost all
+columns in the stated sense we can therefore require \(\sup_t|F(t,x)-x|=o(\ell)\). We
+may also require on \(I=[x-3\ell,x+3\ell]\) that \[
+ \int_I(B_H+\sup_t|J-1|)\,ds=o(1/d),\qquad
+ \int_I A_H\,ds=o(1).
+\] Indeed the integrals over all centers are \(O(\ell E/H)=o(X/d)\) and \(O(\ell
+HE)=o(X)\), using \(\ell e^3\log E\to0\). Omit the \(O(\ell)\) margin about the input
+step. Since \(1/d=o(\ell)\), every relevant section lies in the image of \(I\). Use \S1
+as for the tilt bands, now with longitudinal error \(O_M(H^2/d)=o(1)\). This proves the
+claim uniformly in height. No straight line is being treated as a characteristic.
+
+\subsection{A phase ratio on a straight column}
+
+Restrict to columns on which every tile within distance four has angle at most \(M_1d\)
+in magnitude, for fixed \(M_1\). This costs at most \(O(X/M_1)\) in width by \(A_{\rm
+abs}\). Put \(u_x(y)=G_1(x,y)/d\), so that \(|u_x|=g/d\) there. For each fixed
+\(\eta>0\) and \(0<\lambda\le1\), let \(h=\lambda/d\). On all but \(o(X)\) further
+columns, for every height with \(|u_x|\ge\eta\) outside a set of length \(o(R)\), one
+has for both signs \[
+ \frac{H_h(x,y\pm h)}{H_h(x,y)}
+ =\chi(\mp\lambda u_x(y))+o(1). \tag{2.3}
+\] In the original coordinates the exchanged character model is
+\(c\chi(-Y\sin\beta+X(1-\cos\beta))\). Here is the averaging detail. Work on the set of
+these centers with vertical flatness. Remove multiple coverage at the point and at its
+two translates (combined area $O(E)$), and failures of \(|\mathbf G-\mathbf m|\le\eta
+d/4\) at cost \(O_\eta(E/d)\). Apply the local lemma at scale \(d\) with fixed large
+\(M\) and reversed axes. Discard the local exceptions (large \(K_z\) or a bad mean
+angle), of area \(O(E/d^2)\). In each grid cell of side \(1/d\) containing any remaining
+admissible point choose one such point, with its model. Its enlarged box covers the
+whole cell and both translates. The sum of the chosen \(K_z\) is \(O_M(E)\) by bounded
+overlap. The integrated errors for the two values and the original value of \(H_h\) sum
+to \(O(E/d^2)\). By Appendix A the integrated error of \(G_1\) from the signed mean in
+the original axes is \(O(E/d)\) on these cells. Replacing the mean by its sine adds
+\(O_{M_1}(d^3)\) pointwise, hence \(O_{M_1}(d^2 L^2)=O_{M_1}(E^2)\) after normalization
+and integration over the relevant centers. Thus the normalized angular error and the
+character errors, including discarded areas, are \(o(RX)\) since
+\(E/(d^2RX)=1/(Ee)=o(1)\). If the sum of the bounded ratio errors has integral at most
+\(\epsilon RX\) with \(\epsilon=o(1)\), discard points with error above
+\(\epsilon^{1/3}\), then columns with discarded length above \(\epsilon^{1/3}R\). This
+removes at most \(\epsilon^{1/3}X\) width and gives (2.3) for both signs. A common model
+on each cell avoids restricting an area estimate to an arbitrary line.
+
+\subsection{The one-sided test on a straight strip}
+Here the covering condition gives more information than transport modulo one when $r$ is
+very small. We prove that except on $o(X)$ of the columns obeying the fixed $M_1$ angle
+restriction,
+\[
+      \frac{1}{R}\int u_x^2\,dy
+       =\frac{1}{\Delta}\int g(x,y)^2\,dy\ \ge 2-o(1).             \tag{2.4}
+\]
+It suffices that the violating fraction tend to zero for each fixed tolerance. Use the periodic test
+\[
+ \Phi(y)=r^{-1}\one_{\{\{y\}<r\}}-1,\qquad 0<r=1-\Delta<1.
+\]
+Its integral from $0$ to $L$ is $\Delta$. On any interval of length $a\le1$ its integral
+is at most $1-a$, and its absolute integral is at most $2\Delta$ by periodicity. These
+statements are uniform even as $r\downarrow0$.
+
+Choose a nonnegative smooth probability density $\psi$ supported in $[-1,1]$, and
+$\psi_x(v)=D^{-1}\psi((v-x)/D)$ with $D=E$. Ignore the two margins of width $2D=o(X)$.
+Test the covering with $\psi_x(v)\Phi(y)$, using $v$ as the horizontal variable. The sum
+of original tile indicators is $\one_{[0,L]^2}+\nu$ almost everywhere. Since
+$\Phi\ge-1$, subtracting the excess costs at most $\int\psi_x\nu$. Use only original
+tiles in the tile sum, including their overhang. Slice each tile into unit segments
+parallel to its near-vertical edge. Replace $\psi_x$ by the mean along each segment, at
+a cost bounded by $C\alpha_Q D^{-2}$ in the weight. The projected length is
+$\cos\theta_Q$ and the arclength factor is $\sec\theta_Q$. Hence
+\[
+ \Delta \le \sum_{Q\ {\rm original}} (\sec\theta_Q-1)\int_Q\psi_x
+   + O\left(\frac{\Delta}{D^2}
+       \sum_{|c_{Q,1}-x|\le D+2}\alpha_Q\right)+\int\psi_x\nu ,
+\]
+where $c_{Q,1}$ is the horizontal center coordinate. By (2.2) for $\alpha$ and the
+omitted mass bound, integrating the middle error in $x$ costs $O(\Delta E^2
+e^{-4/3}/D)=o(\Delta X)$. The last term integrates to $O(E)=o(\Delta X)$ because
+$\Delta/d=Ee\to\infty$.
+
+Let $A$ be the smoothing of the owner's \emph{uncapped} $\alpha$ with the small kernel.
+Then $|\nabla A|\lesssim w_{10}$ and $|A-\alpha_Q|\lesssim w_{10}$ on every incident
+tile. Replacing the first term by
+$\int \psi_x(v)(\sec A(v,y)-1)\,dv\,dy$ costs $O(E)$ integrated in $x$, by local
+multiplicity, the Lipschitz bound for secant on this range, and the excess. Exterior
+tiles have zero inclination.
+
+\subsection{Removing the transverse average}
+Write $a(v)=\int|A_y(v,y)|\,dy$ and $b(v)=\int |A_x(v,y)|\,dy$. Both have integral
+$O(E)$ and $\sup_y A(v,y)\le a(v)$. Outside $O(X/J)$ columns, for arbitrary large fixed
+$J$, we have
+\[
+ a(x)\le Jd,\qquad \int_{x-D}^{x+D}(a+b)\le JDd .
+\]
+For $v$ in this interval,
+\[
+ \int |(\sec A(v,y)-1)-(\sec A(x,y)-1)|\,dy
+   \lesssim (a(v)+a(x))\int_{x-D}^{x+D} b .
+\]
+Averaging against $\psi_x$ costs $O(J^2 D d^2)=o(\Delta)$ since $Dd^2/\Delta=e$. On a
+restricted column $A,g\le M_1d$ and $|A-g|\lesssim w_{10}$, so the line integrals for
+$A$ and $g$ differ by $o(\Delta)$ off $o(X)$ further columns. Use $\sec
+g-1=(1+O_{M_1}(d^2))g^2/2$. Markov's inequality for the integrated errors, then
+$J\to\infty$, proves (2.4). The row statement follows by exchange of axes.
+
+\section{Long windows and high angles}
+
+Throughout the following sections use \[
+ T=U,\quad \mu=e^{9/8},\qquad U=e^{-1/3},\quad b=eU .
+\] Thus \(d\ll\mu\ll e\), \(U=T\to\infty\), \(T=o(1/e)\), \(b=o(\delta)\) and
+\(Ub=o(1)\). Fix \(0<2a_0<K_0\) and \(N\) large. Reserve \(K_0\) for the upper cutoff in
+units of \(e\). The letters \(a(t)\) and \(s\) in the local window arguments will denote
+a moving left edge and a signed phase slope, respectively.
+
+\subsection{Good trajectories}
+
+In the regular-label construction of \S2 take scale \(e\), cutoff \(H=e\log E\), maximal
+tolerance \(\gamma=(\log E)^{-1/2}\) and step exclusion \((\log E)/e\). The excluded
+width on every section is \[
+ O\left(\gamma^{-1}(E/H+E+HE/e)+(\log E)/e\right)=o(R).
+\] Use the term \(e^{-1}A_H\) as in \S2. Longitudinal change over fixed multiples of
+\(1/e\) is \(O_M(e\log^2 E)=o(1)\). Thus \(H_i\) is flat to \(o(1)\) in mean on every
+such box about every point of a good trajectory in direction \(i\). On a good label
+\(J=1+O(\gamma)\) uniformly. For any interval of labels with a good endpoint, image
+lengths at every section differ from the label length by a relative \(O(\gamma)\) by the
+maximal estimate.
+
+Take consecutive intervals of entering labels of width \(T\). Follow their two walls for
+all times. Retain a long window \(W\) if it contains a good label, avoids the entering
+step, and has \[
+ b_W=\int_W w_{200}\le E^{-1/8}.
+\] Here and below the window in an area integral denotes the swept region. Excluded
+label width is at most \(o(R)+O(T+T E^{1+1/8})=o(R)\), and the excluded image width is
+still \(o(R)\) uniformly. This can be done on the full line, with only finitely many
+nonzero budgets. The width of each retained window is \(T+O(b_W)\) by integration of the
+velocity derivative. A zero-budget retained window has zero tilt, as follows also from
+\S4.
+
+\subsection{What a large tilt determines}
+
+At a point on a good horizontal trajectory where \(2a_0 e\le g\le K_0 e\), outside area
+\(o(Z_*)\), Appendix A gives a slope \(s\) and a constant \(c\) on the horizontal
+interval \(I=[x-5U,x+5U]\) at the same height such that \[
+\begin{aligned}
+ &\operatorname{avg}_{I}|H_v-\chi(c+sX')|=o(b),
+ \qquad \operatorname{avg}_{I}|G_1-s|=o(e),\\
+ &|g(x,y)-|s||=o(e),\qquad \operatorname{avg}_{I} A_{\rm abs}=O_{K_0}(e).
+\end{aligned}
+\] No retained vertical long tube meets \(I\). Indeed such a tube would give a good
+vertical point within \(5U+O(T)=o(1/e)\), contradicting the nonconstant affine phase on
+the larger square in Appendix A. Call the points satisfying these requirements
+\textbf{eligible}. All small errors can be made uniform after removing the given area.
+We also use the following comparison from Appendix A. For any pairs on good horizontal
+trajectories with common abscissa, separation at most \(2/d\), and both tilts between
+\(a_0e\) and \(K_0e\), one has \[
+ \int |g_2-g_1|\,d\pi=o(eZ_*) \tag{3.1}
+\] whenever the two marginals of \(\pi\) are dominated by a fixed multiple of physical
+area. These statements apply after exchanging the axes as well.
+
+\subsection{Windows used in the variation estimate}
+
+Fix a smooth \(0\le w\le1\) compactly supported in \((0,1)\), with integral \(m\) close
+to one, and \(0<\xi<1\) (a floor parameter unrelated to the intrinsic coordinate). In
+either direction write \(t\) vertically in local coordinates, changing the signed angle
+and \(G_1\) to their negatives if the axes are exchanged. A window with launch width
+\(l\), budget parameter \(\beta\), and signed slope \(s\) uses \[
+ L_Q(t)=\frac1{ml}\int w((x-a(t))/l)G_1(x,t)\,dx,\qquad
+ P_Q=|L_Q-s|,\qquad p_Q=(P_Q-\xi\beta/(ml))_+.
+\] Before taking the positive part, interpolate \(P_Q\) linearly across the short slabs
+of Appendix B. These slabs surround interfaces between staggered rows. They are disjoint
+within a window and have length \(1/4\). For a retained long window use \(l=T,\
+\beta=b_W,\ s=0\), with no end trims. Sections of a long window exterior to all tiles of
+the board by more than two units in travel time have zero profile.
+
+We charge the variation of \(F_Q=p_Q\) on each retained long window, and of \(F_Q=V_i\)
+on each selected restarted piece in direction \(i\) from \S4. Appendix B proves the
+simultaneous estimate \[
+ \sum_Q ml_Q\operatorname{Var}F_Q
+ \le 2\mathcal E+o(E). \tag{3.2}
+\] Section 4 checks the hypotheses and pays for jumps at their ends.
+\subsection{How a window keeps a reference slope}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small, text=ink}]
+\fill[sea!8] (1,0.5) .. controls (2.4,2.5) and (.5,4.5) .. (1.65,6.5) -- (5.65,6.5) .. controls (4.5,4.5) and (6.4,2.5) .. (5,0.5) -- cycle;
+\foreach \x in {1,5} \draw[very thick,sea] (\x,0.5) .. controls ({\x+1.4},2.5) and ({\x-.5},4.5) .. ({\x+.65},6.5);
+\foreach \x in {2,3,4} \draw[sea!55,densely dashed] (\x,0.5) .. controls ({\x+1.4},2.5) and ({\x-.5},4.5) .. ({\x+.65},6.5);
+\draw[ink!80,very thick] (1,0.5) -- (5,0.5);
+\draw[ink!80,very thick] (1.65,6.5) -- (5.65,6.5);
+\draw[ink,->] (0,.5)--(0,6.5) node[above] {$t$};
+\draw[sea,line width=1.3pt] (1.42,2.5)--(5.42,2.5);
+\fill[sea] (3.1,2.5) circle (2.6pt);
+\draw[sea] (1.17,4.65)--(5.17,4.65);
+\draw[<->,ink] (1,.23)--(5,.23) node[fill=white,midway] {$l\in[U,2U]$};
+\foreach \y/\x in {0.5/5,2.5/5.42,4.65/5.17,6.5/5.65}
+{\draw[ink!50] (\x,\y)--(6.45,\y);}
+\node[anchor=west,align=left] at (6.5,6.5) {\textbf{Stop or restart}\\A trigger spends $Nb$ in local overlap.};
+\node[anchor=west,align=left] at (6.5,4.65) {\textbf{Another ordinary section}\\The intercept can drift by many turns.\\The slope still agrees to $o(e)$.};
+\node[anchor=west,align=left] at (6.5,2.5) {\textbf{Anchor at time $t_*$}\\One eligible point gives an affine fit\\across this entire section.};
+\node[anchor=west,align=left] at (6.5,.5) {\textbf{Launch}\\The walls move with the flow.};
+\end{tikzpicture}
+\end{center}
+\small The same phase reference is propagated both forward and backward from the anchor.
+A neighboring window can force an earlier stop. The lateral motion in the sketch is
+exaggerated.\normalsize
+
+\section{Variable lifetimes and one common slope}
+
+Use the vertical velocity \(D=\partial_t-f\partial_x\), \(t=y\). A restarted window will
+account for the variation transverse to a horizontal comparison. We give the
+construction in this direction and simultaneously use its coordinate exchange. Write
+\(D_0=100\) for the nominal trim at each finite end. For the error scale write
+\(h=\lambda/d\) with \(0<\lambda\le1\) fixed.
+
+\subsection{Partition}
+
+Work inside a large box covering the board, with stationary exterior buffers wider than
+twice the fixed end trim plus 500 units, choosing its transverse width to be an integer
+multiple of \(U\). Use the entire height once unless the following rule calls for a
+restart. There are always at least two live intervals, by the width bounds and the box
+size. At the bottom start intervals of width \(U\). Transport their walls by \(D\) until
+the accumulated cost \(B_Q=\int_Q w_{200}\) on one tube reaches \(Nb\), with \(N\) a
+large fixed number. Since \[
+ \big||I_Q(t)|-|I_Q(t_0)|\big|\le\int_Q |f_x|\le C_{r_0}Nb,
+\] every live width is in \([U-C_{r_0}Nb,2U+C_{r_0}Nb]\). At a trigger restart the
+interval if its width is in \([U,2U]\), bisect it if larger, and otherwise take its
+union with an adjacent interval, stopping that interval as well. The union in the last
+case has width between \(2U-2C_{r_0}Nb\) and \(3U+C_{r_0}Nb\). It can be kept if its
+width is at most \(2U\), and bisected otherwise. Process simultaneous triggers
+successively, clearing any that have already been stopped. The stopped triggering pieces
+have disjoint interiors and each costs exactly \(Nb\). By \(\int w_{200}=O(E)\), the
+entire construction has \(O(E/(Nb))\) events and \(O(E/(Nb))\) pieces touching an
+internal event. This also rules out an accumulation of event times.
+
+Exclude the null set of nonordinary sections when choosing anchors or invoking the trace
+estimates. This is legitimate since the partition has finitely many pieces on each
+board. Set \(V=0\) on pieces of lifetime at most \(2D_0+10\) where \(D_0\) is the fixed
+end trim, and on pieces containing no positive area of eligible points. Among the
+remaining pieces choose one ordinary eligible anchor \((x_*,t_*)\) in each. The union of
+ignored zero-area sets has area zero for each board. A selected piece is disjoint from
+the retained long tubes in its direction throughout its lifetime by separation at the
+anchor and uniqueness of the flow.
+
+There are \(O_{r_0,a_0,K_0}(E/b)+O(E/(Nb))\) selected pieces. For a piece untouched by
+internal events the initial section integral of \(|G_1|\) is zero, whereas the anchor
+section integral is at least \(c'_{a_0}b\). By differentiation over a material interval
+the absolute change is at most \[
+ \int_Q (|DG_1|+|G_1|\,|f_x|)\le C_{r_0} B_Q.
+\] Summing proves the count. In particular \(\sum_{\rm selected} b=O(E)\) at fixed parameters.
+
+\subsection{Uniform estimates without a lifetime factor}
+
+For a selected piece the width is below \(3U\), so the whole anchor section lies in the
+trace of \S3. For a second eligible point its entire section also has this property with
+its own trace. The ratio between the trace length and the section length is bounded.
+
+For a selected piece let \(l\in[U,2U]\) be its launch width. Write \(a(t)\) for its left
+wall, \(I(t)\) for its section and \(F_t(u)\) for the flow from the anchor section. Its
+Jacobian \(J_t\) is positive and \(\partial_t J_t=-f_x(F_t,t)J_t\), so \[
+ \int_{I(t_*)}\sup_t|J_t-1|\,du\le \int_Q |f_x|\le C_{r_0}B_Q.
+\] The supremum may include both sides of \(t_*\), since the variation on the whole path
+dominates it. In particular the flow differs from translation by \(O_{r_0}(B_Q)\) in
+supremum norm on the section. Differentiating \(A_{\rm abs}(F_t,t)J_t\) and using
+boundedness of \(A_{\rm abs}\) to remove \(J_t\) yields \[
+ \int_{I(t_*)}\sup_t A_{\rm abs}(F_t(u),t)\,du
+ \le \int_{I(t_*)} A_{\rm abs}(u,t_*)\,du+C_{r_0}B_Q=O(b).
+\] Indeed, for the core index \(j\) of Appendix B use the unit interval
+\([a(t_*)+j,a(t_*)+j+1]\) in the anchor section. Its image is within \(O(B_Q)\) of the
+interval translated by \(a(t)-a(t_*)\). If a tile meets the moving strip
+\(|x-a(t)-j|\le30\) at any time, every point of the transported interval at that time is
+within \(35\) of the tile. Positivity of the large kernel bounds its inclination by a
+constant times the integral of the displayed supremum over that unit interval. The bound
+is independent of the time and tile. Summing these bounds over \(j\) uses bounded
+overlap, giving \(O(b)\) for the sum of the maxima. At a wall or anywhere else in the
+tube, take a unit interval on an available side of its anchor label. The same argument
+controls all angles sampled by the small kernel there. Thus the inclinations are
+\(O(b)=o(\delta)\) and \(|a'|+\sup_{I(t)}g=O(b)\). The corresponding excess masses
+summed in those strips cost \(O(B_Q)\). Indeed a unit of excess mass within a fixed
+buffer of width 60 of the tube contributes a fixed positive amount to \(B_Q\) by Fubini.
+The width is large, speed small, lifetime greater than one, and a one-sided unit height
+interval suffices even at a time endpoint. The same argument bounds the integral of
+\(w_{10}\) over tile edges inside \(Q\) by \(O(B_Q)\), since edge length in each fixed
+disk is bounded by the local counting bound.
+
+For phase transport let \(q=\sec g-1\) and set \[
+ H(x,t)=c_*+s(x-a(t))-\int_{t_*}^t q(a(v),v)\,dv
+\] with \(c_*\) chosen to match the anchor fit. Then \[
+ DH=-q(a(t),t)-s(f(x,t)-f(a(t),t)),
+\]
+\[
+ \int \sup_{x\in I(t)} |DH+q|\,dt
+ \le\int_Q (|q_x|+|s||f_x|)=O((b+e)B_Q).
+\] This subtracts the common drift regardless of its size. Let $Z=|H_v-\chi(H)|$. Follow
+$J_t Z$ from the anchor and integrate its variation on labels. Differentiating the
+Jacobian costs $O(\int_Q |f_x|)$ by boundedness. Multiplying both fields by the same
+unit factor with phase derivative $q$ along the flow preserves their distance. Thus the
+remaining interior derivative of $Z$ is controlled by the residual of \S1 and
+$2\pi|DH+q|$. Jumps are bounded by the complex field jumps and cost $O(B_Q)$ by the same
+normal-flux change of variables. The endpoints of material sections have zero label
+measure. Changing back to the physical section gives, in either time direction, for
+every ordinary height,
+\[
+ \int_{I(t)}Z(x,t)\,dx
+ \le o(Ub)+O(B_Q+U(b+e)B_Q)=o(Ub). \tag{4.1}
+\] Indeed, after dividing by \(Ub\), the added terms are bounded by \(O(N/U+N(b+e))\).
+They go to zero for fixed \(N\). The estimate holds on either side of the anchor without
+a length error. If a second eligible point has slope \(s'\), its affine fit on its
+section differs from \(H\), by the chord bound for two unit characters, in mean circle
+distance \(o(b)\). Since \(|s-s'|\,|I(t)|=O(b)<1/2\), the least possible mean over
+shifts of the constant is \(|s-s'|\,|I(t)|/4\). For instance, pairing reflected points
+in the interval gives the lower bound by the circle triangle inequality, and centering
+the affine difference gives equality. Thus \(s'=s+o(e)\).
+
+For long windows take the initial section far in the entering grid, with constant
+entering phase, zero \(A_{\rm abs}\) and slope zero. The same argument with
+\((U,b,B_Q)\) replaced by \((T,b_W,b_W)\) gives nearby inclinations \(O(b_W)=o(\delta)\)
+and mean phase error \[
+ O(b_W/T+b_W^2)=o(b_W)
+\] uniformly. Indeed after division by \(l\beta\) the transport error in either
+application is \(O_N(1/l+\beta+|s|)=o(1)\), uniformly even if \(\beta\) is arbitrarily
+small and positive. If \(b_W=0\) the angle and phase conclusions are exact. The estimate
+of the sum of local suprema and excess masses applies in both families. Hence all
+hypotheses of Appendix B hold with \(\beta=b_W\) or \(b\), respectively. The total
+\(\sum_Q\beta\) is \(O(E)\) at the fixed comparison parameters. In particular (3.2)
+applies.
+
+\subsection{Comparison field and ends}
+
+Let \(w\) be a smooth weight in \([0,1]\) compactly supported in \((0,1)\) with integral \(m>0\), and set \[
+ L_Q(t)=(ml)^{-1}\int w((x-a(t))/l)G_1(x,t)\,dx,\qquad \tau_Q=\xi b/(ml).
+\] Before interpolation put \(P=|L_Q-s|\). In the trimmed working interval interpolate
+\(P\) on the full split slabs as in Appendix B. Define \(p=(P-\tau_Q)_+\) and \[
+ V=\min\{2K_0e,(|s|-\tau_Q-p)_+\}
+\] constant on the entire physical section of the piece within that working interval.
+Give it value zero elsewhere. Before interpolation and trimming, \[
+ V\le |L_Q|,\qquad
+ V\ge g-o(e)-O(\xi e/m)
+\] where the second assertion is for eligible points. Indeed \(L_Q=s+o(e)\) there and \(|s|=g+o(e)\).
+
+On every eligible section of a selected piece, the weighted average differs from the
+common slope by \(o(e)\) since \(w\le1\), \(m\) is bounded below and the entire support
+lies in the trace. For use off eligible sections the upper bound follows directly from
+the reverse triangle inequality.
+
+The sum of the area errors from interpolation is \(O_{r_0,m}(E)\) since each slab has
+length at most one and \(\sum l\int|L_Q'|\lesssim_m \int(|\partial_t
+G_1|+\|f\|_\infty|\partial_xG_1|)\). Any discarded short piece touches an internal cut,
+since the whole box is much longer. On the discarded short pieces and the end trims the
+loss in the eligible lower estimate is bounded by \(K_0e\) per unit area. Their total
+loss is \(O_{D_0}(K_0e U)\) per affected piece and hence \(O(E)\) at fixed parameters by
+the piece counts. Before interpolation the integral of \((V-g)_+\) is bounded by \(O(U
+E)\) by transverse variation of \(G_1\) on each section, as \(g\ge|G_1|\). Thus for the
+actual field \(\int(V-g)_+=o(hE)\). At every height the support of \(V\) on each section
+is contained in the complement of the retained vertical long tubes. Hence \[
+ \sup_y\int V(x,y)\,dx\le 2K_0e\cdot o(R)=o(E).
+\] This local bound suffices for cancellation.
+
+The signed directional derivative measure \(\mathcal D V:=\partial_t V-f\partial_xV\)
+has an ordinary interior density and horizontal jump measures. The moving sides
+contribute zero. On each working interval its cost is bounded by
+\((l+O_{r_0}(Nb))\operatorname{Var} F_Q\). An endpoint on a stationary exterior buffer
+has zero jump because \(L_Q=0\) there. All remaining endpoint jumps combined cost \[
+ O(K_0e U)\,O(E/(Nb))=O(K_0 E/N). \tag{4.2}
+\] This is the only reset loss in the derivative method. There is no need to discard paths crossing internal cuts.
+
+\section{The common budget and selection of sections}
+
+For \(i=v,h\) define two numbers using retained long windows in that direction, \[
+ B_i=\frac{T}{E}\sum_{W}\operatorname{Var}\min(p_W,\mu),\qquad
+ T_i=\frac{T}{E}\sum_W\operatorname{Var}(p_W-\mu)_+ .
+\] Use \(T_i(I)\) for the second quantity restricted to a longitudinal interval. Let
+\(N_i=|D_i V_i|/E\) be the physical variation measure of \S4 in that direction, also
+writing \(N_i\) for its total mass. Then in the limits specified below, \[
+ (B_v+B_h+T_v+T_h+N_v+N_h)\le \frac{2\mathcal E}{E}+o(1). \tag{5.1}
+\] Indeed on long windows the two monotone truncations split the scalar variation
+exactly, the comparison transform has Lipschitz constant one in \(p_Q\), and the ratio
+of actual to nominal widths tends uniformly to one. Apply (3.2), divide by \(m\), and
+add the jump bound \(O(K_0/N)\). The extra factor \(1/m\) in front of \(2\mathcal E/E\)
+changes it by \(o(1)\) as \(m\uparrow1\).
+
+\subsection{Order of choices}
+
+Take a sequence realizing the lower limit of $\mathcal E/E$. All six quantities stay
+bounded by (3.2) and (4.2), with the stage choices below. In choosing a diagonal
+subsequence, at stage $j\ge3$ set \[
+ K_0=j,\quad a_0=1/j,\quad N=j^3,\quad
+ \lambda=j^{-2},\quad \xi=j^{-4},\quad m>1-1/j.
+\] Choose the split threshold \(\rho\) sufficiently small and then the contact trim in
+Appendix B sufficiently small to make its total error at most \(O(E/j)\) apart from the
+factor \(m\). Take a sufficiently large board last at this stage. In particular require
+every error tending to zero at fixed parameters to be as small as needed \textbf{after}
+multiplying by the stage constants and dividing by \(\lambda\) when used. The explicit
+terms \(K_0/N\), \(K_0\lambda\), \(1/K_0\), \(a_0\) and \(\xi/(ma_0)\) tend to zero. The
+cuts, fields and budgets are fixed before any section is sampled.
+
+At each stage interchange the axes if necessary so that
+\[
+ B_v+T_h+N_v\le B_h+T_v+N_h.
+\]
+The two sums use the same six costs. The construction of both
+families of windows is symmetric under this exchange. In particular
+the left side is at most $\mathcal E/E+o(1)$.
+Pass to a subsequence on which $B_v/2\to b_v$. The section estimates
+may be imposed for the first $j$ choices in a countable list of
+rational caps and tolerances, including the corresponding values
+of $D_*$ in (7.1), at stage $j$. Thus we can first fix a
+rational cap larger than $b_v$, then approach $b_v$ from above. The
+estimates for translated sections are uniform or have the stated
+exceptional sets. The choice of a section comes after that of the
+fields and windows.
+
+\subsection{Two approximation scales}
+
+For retained entering labels \(s\) write \(P(t,s)=P_W(t)\) on their long window. Then \[
+\begin{aligned}
+ \iint|g(t,F(t,s))-P(t,s)|\,dt\,ds&=O_m(TE),\\
+ \iint|g(t,s)-P(t,s)|\,dt\,ds&=O_m(TE+E^2).
+\end{aligned} \tag{5.2}
+\] Before interpolation the first difference is at most the integral of
+\(|\partial_z\mathbf G|\) over the transverse section, since the field is scalar there.
+Integrate over \(T\) labels and sum over the disjoint windows. Interpolation costs
+\(O_m(E)\) by the original variation estimate in \S4. For the second line use the
+uniform \(O(E)\) displacement and integrate the transverse derivative over the
+intervening segments. Each transverse point occurs with multiplicity \(O(E)\). We will
+use the stronger first line to compare peaks.
+
+\subsection{A capped column}
+
+Take any fixed \(A>b_v\). On retained vertical entering labels in \([0,L]\) define \[
+ a_v(s)=\frac{\operatorname{Var}_t\min(p_W,\mu)}{2d}
+           +\frac{\xi b_W}{mTd}.
+\] Then \(\int a_v\le X B_v/2+O(\xi X/m)\) by summing the budgets. Since \(p_W\)
+vanishes at both ends and \(\mu/d\to\infty\), \(a_v\le A\) implies \(P(t,s)\le Ad\)
+everywhere. These labels before the cap restriction have total length \((1+o(1))X\)
+since nonretained width is \(o(R)\). By Markov the retained labels with \(a_v\le A\)
+have width at least \((1-b_v/A-o(1))X\), a positive fraction. Use them as \textbf{straight
+abscissas} \(x\). The second line of (5.2) is \(o(dRX)\), so on all but \(o(X)\) of them
+\[
+ \int (|u_x|-A)_+\,dy=o(R).
+\]
+
+Fix \(A'>A\) and any small \(\varepsilon>0\). We can select one of these columns and a
+subset \(S\) of heights such that, with \(u=u_x\), \[
+ |u|\le M_1,\quad \operatorname{Var}u\le M_1,\qquad
+ \eta\le |u|\le A'\ \text{on } S,\qquad
+ R^{-1}\int_S u^2\,dy\ge 2-\varepsilon . \tag{5.3}
+\] Here \(M_1\) is a sufficiently large fixed number and \(\eta>0\) sufficiently small.
+Indeed the line-angle and variation cuts cost \(O(X/M_1)\) by \S2 and
+\(\int|\nabla\mathbf G|=O(E)\). Require (2.3) and (2.4). By (2.2) the energy below
+\(\eta\) in scaled units can be made arbitrarily small on the selected column by
+Markov's inequality, dividing the integral bound by \(d^2R=\Delta\). Above \(A'\) use
+the excess bound and \(|u|\le M_1\). Also require \(|\{|u|\ge\eta/2\}|\le C_\eta R\) on
+that column, using (2.1), summed over the bounded range up to \(M_1d\), with
+\(E^2d^{-3/2}=RX\), and Markov with a sufficiently large constant. All these exclusions
+together leave positive width. Exclude the countably many column abscissas containing
+vertical tile edges. At the remaining abscissas a null set of heights suffices for
+edges, so the path identities of \S1 apply at almost every sampled height. Edge heights
+and all failures of (2.3) can be removed from \(S\).
+
+The selection works in any prescribed set of positive limiting relative width where
+\(a_v\le A\), even if the set depends on the covering. Here any \(A>0\) suffices. The
+earlier strict lower bound on \(A\) was used only to find such a set by Markov. In that
+case choose the cutoffs to cost less than half the available fraction. The same
+assertion holds in the other direction.
+
+\subsection{Separating the two signs}
+
+Put $D_1=C(E+d^{-1})=o(R)$ with $C$ large enough to dominate all horizontal travel and
+shifts $2h$. Drop $y\in S$ with variation of $u$ in $[y-D_1,y+D_1]$ exceeding $\eta/4$.
+By Fubini their length is at most $8D_1M_1/\eta=o(R)$. Also remove heights within $2D_1$
+of a board end and any supported exterior part. The removed energy is $o(R)$.
+
+Take smooth masks \(\psi_\pm(y)=\zeta(\pm u(y))\) with \(0\le\zeta\le1\), zero up to
+\(\eta/2\), one from \(3\eta/4\) on and derivative \(O(1/\eta)\). Their supports are
+disjoint of total length \(O_\eta(R)\) and \(\int|\psi_\pm'|\lesssim M_1/\eta\). All
+comparison paths through a retained height stay on the plateau of the corresponding
+mask. Translating the two groups in opposite directions by \(h\) is injective on their
+union.
+
+\section{A comparison on one span}
+
+Fix the column of (5.3) and take one of the two horizontal spans \(I_x\) joining it to
+the exterior at \(-10\) or \(L+10\). We prove for any \(D_*>0\) that \[
+ \frac1R\int_S z\,dy\le
+ \frac{A'}{2D_*}T_h(I_x)
+ +\frac{D_*}{16}N_v(I_x\times\mathbb R)+o(1). \tag{6.1}
+\] Here \(z=|u|\) and we may further thin \(S\) by length \(o(R)\), adjusting the
+\(o(1)\) in the formula. We keep the first moment in the estimate. The \(o(1)\) includes
+the limits of \S5. This inequality uses the whole span once, combining both signs.
+
+\subsection{Signed phase change}
+
+At height \(y\in S\) set \(z=|u(y)|\) and compare horizontal trajectories passing
+through \(y_1=y\) and \(y_2=y+\sigma h\) \textbf{at the sampled column}. Let
+\(\sigma=-\operatorname{sign}(u)\) on the right span and
+\(\sigma=\operatorname{sign}(u)\) on the left. This sign is fixed on each sign group.
+Require both horizontal trajectories to be good and in retained long windows. Removing
+the excluded heights costs \(o(R)\), since the second-height map is injective. Write
+\(Y_i(t)\) for heights along the paths at abscissa \(t\), and \(g_i(t)=g(t,Y_i(t))\).
+For each \(t\) the two changes of variables \(y\mapsto Y_i(t)\) have Jacobians
+\(1+O(\gamma)\) on the retained sets by the good-label estimates. In detail, if the
+entering label of trajectory \(i\) is \(s_i\), its Jacobian here is
+\(J(t,s_i)/J(x,s_i)\). The initial maps to \(y\) and to \(y+\sigma h\) are injective
+with derivative one on the two sign groups. The horizontal flow preserves injectivity.
+Consequently each map \((t,y)\mapsto(t,Y_i(t))\) has multiplicity one. The spacing
+satisfies \[
+ Y_2(t)-Y_1(t)=\sigma h(1+O(\gamma))
+\] by applying the maximal interval bound at the sample and at \(t\). Thus the pair
+measure \(dt\,dy\) has bounded marginals and \[
+ \iint |g_2-g_1|\,dt\,dy\lesssim hE . \tag{6.2}
+\] Indeed integrate the vertical derivative of \(g\) between the two heights. At fixed
+\(t\) any intervening height requires \(Y_1(t)\) within \(2h\), giving multiplicity
+\(O(h)\). Also \[
+ \int \sup_{t\in I_x}g_i(t)\,dy\lesssim E,
+\] by integrating \(|D_hg|\) up to the zero exterior end and using the same change of
+variables. Discard either peak above \(K_0e\), at cost \(O(R/K_0)\).
+
+Let \(Q_i=\int_{I_x}(\sec g_i-1)\,dt\) with positive length measure for \textbf{both}
+spans. At the remote end both phases agree, by the height margins. For rightward travel
+the initial phase equals the terminal phase plus \(Q_i\) up to \(o(1)\), and for
+leftward travel the sign reverses. The cutoff in \S3 agrees with the actual source on
+good paths. Equation (2.3) therefore gives \[
+ Q_2-Q_1=\lambda z+o(1)\pmod1 .
+\] The error here may be required \(o(\lambda)\) on the diagonal. For large \(j\),
+\(\lambda A'<1/4\). By (6.2), \(\int|Q_2-Q_1|\,dy\lesssim K_0 e h E=K_0\lambda R\). The
+set where the integer is nonzero has length \(O(K_0\lambda R)\). Drop it. All exclusions
+in this paragraph and the preceding one change the normalized energy by \(o(1)\) in the
+specified limits.
+
+\subsection{The peak on the second trajectory}
+
+Write \(\widehat M_2(y)=\max_{I_x}P_W\) using the second trajectory's retained
+horizontal long window. At the sample and the remote end \(P_W\le M_1d\) by the angle
+cutoff on the full column and the exterior condition, even when interpolation uses slab
+ends within one unit. Thus \((p_W-\mu)_+\) vanishes at both ends. It follows that \[
+ \int_S \widehat M_2(y)\,dy
+ \le \mu O(R)+(1+O(\gamma))\,E T_h(I_x)/2+O(\xi E/m).
+\] Use only surviving heights in this and subsequent integrals. Indeed bound the excess
+over \(\mu+\xi b_W/(mT)\) by half the variation on the span. Changing from \(y\) to the
+second entering label counts at most \(T\) per window up to relative \(O(\gamma)\).
+
+Set \(P_*=(1-\widehat M_2/(D_*e))_+\). Multiply the phase equality by \(P_*\) and
+integrate. Since \(h e E=\lambda R\), \(eR=E\) and \(\mu/e=o(1)\), \[
+ \frac1R\int_S z\,dy\le \frac{A'}{2D_*}T_h(I_x)
+ +\frac1{\lambda R}\iint P_*(\sec g_2-\sec g_1)_+\,dt\,dy+o(1).
+ \tag{6.3}
+\] The peak term bounds the discarded fraction \(z(1-P_*)\le A^\prime\widehat
+M_2/(D_*e)\). There is no assumption that physical and averaged maxima are uniformly
+close.
+
+\subsection{Reducing to a positive angle difference}
+
+When \(g_2>g_1\), the positive difference of secants is at most \[
+ (1+O(K_0^2e^2))\,(g_2+g_1)(g_2-g_1)/2 .
+\] The part with \(g_2<2a_0e\) contributes \(O(a_0)\) after normalization by (6.2).
+Where both are at least \(a_0e\), (3.1) gives \(o(1)\) after normalization for fixed
+comparison parameters, since \(e^2 Z_*=R\). Failures of eligibility of the high point
+have area \(o(Z_*)\) and the same conclusion. On the remaining pairs \(\mathcal P\) we
+have \(g_2\ge2a_0e\), \(g_1<a_0e\). Use \[
+ g_2 P_*\le D_*e/4+(g_2-P_W(t))_+ .
+\] This follows by splitting at \(\widehat M_2\) and maximizing \(p(1-p/(D_*e))_+\). By
+the first line of (5.2) the last term, multiplied by \(O(K_0e)\) and integrated, costs
+\(O_m(K_0eTE)=o(\lambda R)\) at fixed parameters. Therefore \[
+ \frac1{\lambda R}\iint P_*(\sec g_2-\sec g_1)_+
+ \le \left(\frac{D_*}8+\frac{a_0}2\right)
+ \frac1{hE}\iint_{\mathcal P}(g_2-g_1)+O(a_0)+o(1). \tag{6.4}
+\]
+
+\subsection{Paying for the return}
+
+Fix one sign group of \S5. Write \(P=(t,Y_2(t))\) for the high physical point,
+\(P_1=(t,Y_1(t))\) for the low one, \(D=D_v\) and \(V=V_v\). The next argument starts at
+\(P\), so it never requires an exceptional set to be stable under a displacement.
+
+Write \(\Psi_t\) for the flow starting at \(P\) in direction \(-\sigma D\) towards its
+partner. Let \(j=\min_{0\le t\le h}\partial_x(\Psi_t)_x\). One has \[
+ 0<j\le1,\qquad \int (1-j)\,dP\le h\|f_x\|_1.
+\] Indeed for \(J_t=\det D\Psi_t\) the absolute path derivative is \(|f_x(\Psi_t
+P)|J_t(P)\). Integrate in \(t\) and \(P\) and change variables at each fixed time. With
+\(P\) as variable, multiplying the original difference by \(j\) costs at most
+\(O_{r_0}(K_0 e hE)=o(hE)\). The change to \(P\) has relative error \(O(\gamma)\) on an
+integral already bounded by \(O(hE)\). Either sign is allowed.
+
+The two low locations \(P_1\) and \(\Psi_h(P)\) are within \(O((\gamma+\delta)h)\) of
+each other. Under \(j\,dP\) restricted to the pairs, both have bounded pushforward
+densities. For \(P_1\) use the good horizontal Jacobians of the pair, and for
+\(\Psi_h(P)\) use \(j\le J_h\). Partition the plane into squares of side a sufficiently
+large multiple of \((\gamma+\delta)h\) according to the first location. Subtract the
+mean of \(g\) on each tripled square, apply both density bounds, and sum the \(L^1\)
+Poincaré inequalities by bounded overlap. Replacing \(g(P_1)\) by \(g(\Psi_h(P))\) costs
+\(O((\gamma+\delta)h\int|\nabla g|)=o(hE)\).
+
+The eligible pairs have area \(O(hE/(a_0e))\) since \(g(P)-g(P_1)\ge a_0e\) and the
+integrated absolute difference is \(O(hE)\). Consequently use of the lower estimate for
+\(V(P)\) costs \(o(hE)+O(\xi hE/(ma_0))\) after the exceptional, interpolation and end
+errors above. For the opposite location the upper estimate in area suffices by its
+bounded pushforward density. Thus the original positive angle differences integrate to
+at most the integral of \[
+ j\,(V(P)-V(\Psi_h(P)))_+
+\] plus the stated errors. The eligible endpoint was never displaced.
+
+Let \(I_x\) be the comparison span, \(\psi\) the mask of \S5 for this group. Ignore
+starting points within \(C\delta h\) of the sides of \(I_x\) at cost \(O(K_0 e\delta h
+R)=o(hE)\). For remaining paths integration along the flow gives the upper bound \[
+ h\int_{I_x\times\mathbb R}\psi\,d(\sigma\mathcal D V)_+.
+\] Here \(V(P)-V(\Psi_h(P))\) has derivative sign \(\sigma\) under integration from the
+partner back to \(P\). For the interior derivative the bound follows from Fubini and
+\(j\le J_t\). At a horizontal jump of height \(u\) write \(P=(x,y)\) and put
+\(\tau=\sigma(y-u)\in(0,h)\). With \(y\) held fixed, the map \(x\mapsto X=(\Psi_\tau
+P)_x\) is injective with \(dX=J_\tau(P)\,dx\ge j(P)\,dx\). The allowed starting heights
+have total length at most \(h\). The contribution of this jump is consequently at most
+\[
+ h\int_{I_x}\psi(u)\,\big(\sigma[V](X,u)\big)_+\,dX,
+ \qquad [V](X,u)=V(X,u+)-V(X,u-).
+\] Sum over the jumps. Material sides are followed by the flow and have no transverse
+crossings on a piece. The height masks have disjoint supports.
+
+Finally the signed integral against each mask is \(o(E)\). Integration by parts bounds its magnitude by \[
+ \|\psi'\|_1\sup_y\int V(x,y)\,dx+2K_0e\|f_x\|_1
+ +O_\eta(K_0e\delta R)=o(E).
+\] Use \S4 and approximate the indicator of \(I_x\) by smooth cutoffs of total variation
+two. The derivative measure has no mass on vertical lines. The cutoff derivative gives
+the side term displayed above. The estimate holds at fixed section parameters, with
+\(K_0\) fixed before the board limit. Each sign therefore costs at most half the
+corresponding absolute integral, up to \(o(E)\).
+
+Sum over the two disjoint masks and use (6.2) on the union for the floor error. This gives \[
+ \frac1{hE}\iint_{\mathcal P}(g_2-g_1)\le
+ \tfrac12 N_v(I_x\times\mathbb R)+O(\xi/(ma_0))+o(1).
+\] Together with (6.3) and (6.4) this proves (6.1). Here \(N_v\) charges no vertical
+line and \(T_h\) is atomless because the interpolated profiles are continuous. Thus the
+two spans can share the sampled abscissa without counting any mass twice.
+
+\section{The lower coefficient}
+Take $A'>A>b_v$ and the column of \S5. Sum (6.1) over its two
+spans. The two discarded subsets of $S$ have total length $o(R)$
+and $z$ is bounded on $S$. Since $z^2\le A'z$, (5.3) gives
+\[
+ \frac{2(2-\varepsilon)}{A'}
+ \le \frac{2}{R}\int_S z\,dy
+ \le \frac{A'}{2D_*}T_h+\frac{D_*}{16}N_v+o(1). \tag{7.1}
+\]
+The horizontal variations add across adjacent spans. The vertical
+variation is integrated over disjoint transverse intervals up to
+their common endpoint, which has zero mass. Choose $D_*=\sqrt{8A'}$
+to make the coefficients equal. Using the cheaper direction gives
+\[
+ \frac{\mathcal E}{E}+o(1)\ge B_v+T_h+N_v
+ \ge B_v+\frac{32(2-\varepsilon)}{A'\sqrt{8A'}}+o(1).
+\]
+Take the board limit, then let $\varepsilon\downarrow0$ and
+$A',A\downarrow b_v$. Boundedness forces $b_v>0$, so
+\[
+ \liminf\frac{\mathcal E}{E}\ge 2b_v+16\sqrt2\,b_v^{-3/2}
+ \ge \frac{10}{3}(12\sqrt2)^{2/5}=K. \tag{7.2}
+\]
+The minimum occurs at $b_v=(12\sqrt2)^{2/5}$. Appendix~C attains
+this coefficient. The argument here only requires one choice of the
+two spans for each cover.
+
+\subsection{When the relative estimate applies}
+The lower bound was proved along every sequence with $\Delta L^{3/7}\to\infty$. The
+scale condition ensures $Ee^{3/2}\to\infty$ in the smallest tilt band in \S2. In the
+construction of Appendix C the same condition makes the cost of finishing the trapezoids
+negligible compared with $E$. The conclusion here concerns the main term at scale
+$L^{3/5}$, with a relative estimate in this range only.
+
+\section{Comparison with packing and strict enlargement}
+\subsection{The coefficient through one period}
+For $0\le r\le1$ set $F(r)=\lim_{k\to\infty}C(k+r)/k^{3/5}$, with $k$ an integer.
+Combining the two bounds gives $F(0)=0$ and $F(r)=K(1-r)^{2/5}$ for $0<r\le1$.
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=1cm,font=\small]
+ \draw[ink!25] (0,4.15)--(9,4.15);
+ \draw[ink!65,->] (0,0)--(9.65,0) node[right] {$r$};
+ \draw[ink!65,->] (0,0)--(0,4.77) node[above] {$F(r)$};
+ \draw[sea, line width=1.25pt] plot[domain=0:1,samples=150] ({9*(1-\x^5)},{4.15*\x^2});
+ \draw[accent,dashed] (4.5,0)--(4.5,3.14511)--(0,3.14511);
+ \node[left,ink] at (0,4.15) {$K$};
+ \node[left,accent] at (0,3.14511) {$7.8405\ldots$};
+ \node[below,ink] at (0,-.04) {$0$};
+ \node[below,ink] at (9,-.04) {$1$};
+ \node[below,accent] at (4.5,-.04) {$1/2$};
+ \fill[ink] (0,0) circle (2.3pt) (9,0) circle (2.3pt);
+ \fill[accent] (4.5,3.14511) circle (2.6pt);
+ \draw[draw=sea,fill=white,thick] (0,4.15) circle (2.7pt);
+ \node[sea] at (5.8,3.84) {$K(1-r)^{2/5}$};
+ \node[anchor=west,text width=3.9cm,align=left,ink] at (10.38,2.38)
+ {At $r=0$ the square tiles exactly. Any positive $r$ tending to zero, however fast, gives the full coefficient $K$ in the limit.};
+\end{tikzpicture}
+\end{center}
+The set of subsequential limits of $C(L)/L^{3/5}$ is exactly $[0,K]$. Every value below
+$K$ occurs for a fixed fractional part. For the endpoint $K$ take $L=k+k^{-2}$. At those
+same sides the area bound and the grid give packing waste $2/k+k^{-4}$ for $k\ge3$.
+
+\subsection{Moving fractional parts}
+Let $W(L)$ be the least uncovered area in a packing inside the
+square, and $s(n)$ the least side packing $n$ unit squares.
+For $0<r_k<1$ put $L=k+r_k$ and suppose
+$(1-r_k)k^{3/7}\to\infty$. We claim
+\[
+ W(L)\sim\min\{2kr_k+r_k^2,C(L)\}.
+\]
+Indeed the relative packing theorem \cite{source6} gives the same minimum
+with $K k^{3/5}(1-r_k)^{2/5}$ in place of $C(L)$. Since $L/k\to1$, by
+Theorem~\ref{thm:sharp} the two second entries are asymptotic.
+Multiplying either entry of a positive minimum by a factor in
+$[1-\epsilon,1+\epsilon]$ keeps its ratio within those bounds.
+In particular if $r_k\to r\in(0,1)$, then
+\[
+ W(k+r_k)\sim C(k+r_k)\sim K(1-r)^{2/5} k^{3/5}.
+\]
+For $r_k=k^{-2}$ the packing cost tends to zero
+while the covering excess is asymptotic to $Kk^{3/5}$.
+
+\subsection{Crossing the integer}
+For the question of Karabash and Soifer \cite{source2}, put
+$\Pi(k)=\min_{\epsilon>0}N(k+\epsilon)$. The count is nondecreasing
+and integer valued. Once it takes its minimum on $(k,\infty)$,
+every smaller positive increment also works. Choose such an
+increment $\epsilon_k\le1/k$. The extra area is bounded and
+$\Delta\to1$, so
+\[
+ \Pi(k)-k^2=C(k+\epsilon_k)+2k\epsilon_k+\epsilon_k^2\sim Kk^{3/5}.
+\]
+The packing threshold \cite{source6} satisfies
+$s(k^2+m)-k\sim (K/2)k^{-2/5}$ for every eventually positive
+integer sequence $m=o(k^{3/5})$. Multiplying by $s(k^2+m)+k$
+gives
+\[
+ \Pi(k)-k^2\sim 2k\big(s(k^2+1)-k\big)\sim s(k^2+m)^2-k^2 .
+\]
+One side counts extra covering tiles. The other measures extra
+packing area in units of one tile.
+
+\section{The largest side for a fixed number of tiles}
+Let $S(n)$ be the largest side coverable by $n$ tiles.
+Attainment follows by compactness as in \cite{source4}. Set
+\[
+ q=\sqrt n,\quad k=\lfloor q\rfloor,\quad r=q-k,\quad
+ d_0=1-r,\quad t=q^{-2/5}d_0^{2/5},\quad A=K/2 .
+\]
+The area bound and the grid put $k\le S(n)\le q$.
+
+\begin{theorem}[Inverse law]
+For all integer counts as $n\to\infty$,
+\[
+ q-S(n)=\min\{r,At\}+o(q^{-2/5}).
+\]
+Along nonsquare counts with $d_0q^{3/7}\to\infty$ we have the
+relative estimate $q-S(n)\sim\min\{r,At\}$.
+\end{theorem}
+
+\begin{proof}
+First consider the relative regime. Then $t/d_0=o(1)$.
+Fix $0<\epsilon<A$. If $L=q-(A+\epsilon)t$ exceeds $k$, the
+shortfall of $L$ from $k+1$ is asymptotic to $d_0$. Consequently
+\[
+ N(L)-n=(-2(A+\epsilon)+K+o(1))qt<0.
+\]
+If $L\le k$, the grid suffices. Together these give
+$u=q-S(n)\le\min\{r,(A+\epsilon)t\}$.
+
+If $S(n)=k$, then $u=r$. Otherwise $S(n)$ lies in $(k,k+1)$,
+and $u=O(t)$ gives $\Delta(S(n))=d_0+u\sim d_0$. Apply the
+covering theorem at the attained side to get
+\[
+ 2qu\ge n-S(n)^2\ge C(S(n))=(K+o(1))qt.
+\]
+This yields the matching lower bound $\min\{r,(A-\epsilon)t\}$
+for all large counts. Let $\epsilon$ decrease to zero.
+
+At squares the additive statement is exact. On nonsquares with
+$d_0\ge q^{-1/4}$ it follows from the relative estimate. For
+$d_0<q^{-1/4}$ take $L=q-\epsilon q^{-2/5}$. Eventually $L>k$
+and $\Delta(L)\to0$, so $C(L)=o(q^{3/5})$ by the additive
+covering theorem. The area saved is asymptotic to
+$2\epsilon q^{3/5}$, hence $N(L)\le n$. Both $u$ and $At$ are
+$o(q^{-2/5})$ here.
+\end{proof}
+
+\subsection{Saving tiles below a square count}
+Here $k$ denotes the next integer above $\sqrt n$. Suppose
+$n=k^2-m$ and $k^{3/8}\le m\le k$. The order theorem of \cite{source4} gives
+\[
+ n-S(n)^2\asymp H,\qquad H=\max\{(km)^{3/11},k^{1/5}m^{2/5}\}.
+\]
+Indeed $H\le m$. If $S(n)\le k-1$, the deficit is at least
+$2k-1-m\ge k-1$. Otherwise the distance to $k$ is at least
+$m/(2k)$ by area. Substitution into the three-range estimate gives
+$C(S(n))\gtrsim\min(m,H)=H$.
+
+Conversely put $L=q-DH/k$ for a large fixed $D$. If $L\le k-1$,
+the grid of side $k-1$ works. Otherwise $k(k-L)\le(1+D)m$,
+so the upper estimate of \cite{source4} gives
+$C(L)\ll(1+D)^{2/5}H$. Since $n-L^2\sim 2DH$ uniformly,
+a sufficiently large $D$ ensures $N(L)\le n$. Thus
+$n-S(n)^2\le n-L^2=O(H)$. The two powers agree at $m=k^{4/7}$.
+
+For $1\le m\le k^{3/8}$ use the construction at
+$\lceil k^{3/8}\rceil$ deletions and monotonicity. This gives
+\[
+ k-\sqrt{k^2-m}\le k-S(k^2-m)\ll k^{-5/8}.
+\]
+For a single saved tile the lower bound is asymptotic to $1/(2k)$.
+The two bounds leave its precise order undetermined.
+
+\clearpage
+\appendix
+\section{Recovering the affine phase}
+
+\subsection{Statement}
+
+Write \(e=(\Delta/L)^{1/5}\), \(\ell=e^{-2}\), \(\chi(u)=\exp(2\pi i u)\), and
+\(Q_t(z)\) for the axis-aligned square with center \(z\) and half-side \(t\). Thus
+\(Z_*=R/d=E/e^3\). Use \S1 throughout and let \(w=w_{10}\) in this appendix. For \(g\le
+Ce\) use the source \(Q=q_{Ce}(g)\) and the error measure \(\mu\) consisting of the
+absolute complex field transport residual and the normal flux of jumps on that region.
+We have \(\int|Q_x|\lesssim_C eE\) and \(\|\mu\|=O(E)\) by \S1. In this appendix \(T\)
+denotes a fixed upper tilt multiplier, independent of the long window width.
+
+Let \(D\) be a measurable set of centers with \[
+  ae\le g(z)\le Te,\quad 0<a<T<\infty,
+  \qquad
+  \inf_{|c|=1}\operatorname{avg}_{Q_{M/e}(z)} |H_h-c|=o_M(1)
+\] uniformly for every fixed radius multiplier \(M\) (local notation). For example take
+points on good horizontal characteristics meeting the band condition. Let \(\pi\) be
+\textbf{any} measure on \(D\times D\) with both marginal measures bounded by \(C_0\)
+times area, supported on \(z_i=(x,y_i)\) with \(|y_1-y_2|\le B\ell\), for fixed
+\(C_0,B\). Then \[
+ \boxed{\displaystyle\int |g(z_2)-g(z_1)|\,d\pi=o(eZ_*).} \tag{P}
+\] For a parametrization by a subset of the plane with area measure it suffices that
+each of the two maps is piecewise smooth, has Jacobian bounded away from zero and has
+uniformly bounded multiplicity. In \S6 both maps are injective on the retained parameter
+set. The shift may vary if the marginal condition is checked. In particular no
+independence between the shift and the tilt field is needed. Merely bounding pointwise
+shifts would not imply bounded marginals.
+
+\subsection{Reference angles}
+
+Fix \(M\ge 10\), and put \(K_z=\int_{Q_{100M/e}(z)}w\). Then \[
+ \int K_z\,dz=O_M(E/e^2)=O_M(eZ_*).
+\] Discard centers with \(K_z>\tau\), for a sufficiently small fixed \(\tau>0\), and
+centers with multiple coverage or with \(|\mathbf G-\mathbf m|>ae/4\). This costs
+\(o(Z_*)\) in area. The cap at any remaining center is unsaturated.
+
+All tiles meeting $Q_{20M/e+100}(z)$ have angular distance $O(K_z)$ from that of the
+center tile. Join centers by a line sampled at unit spacing, selecting an incident tile
+at every sample. Apply \S1 in the radius-one disks about the samples and average.
+Bounded overlap of the averaging disks along this single path proves the assertion. Thus
+a single signed branch near zero applies throughout if $\tau$ is small. Angles need not
+all lie below $\delta$.
+
+Choose a fixed Lipschitz function on the orientation circle agreeing with \(\theta\)
+near zero. Write \(V\) for its owner values, and \(V_0\) for its smoothing by a smooth
+probability kernel of radius one. On \(Q_{20M/e}(z)\), \[
+ \int(|V-V_0|+|V-V_0|^2+|\nabla V_0|)\lesssim K_z .
+\] To see this, subtract a nearby tile value on each kernel, bounding oscillation by
+\(Cw\). Excess mass on the smaller square is bounded by \(O(K_z)\) by Fubini with the
+fixed buffer. The squared bound uses boundedness. The same proof globally gives \(O(E)\)
+for the summed norms.
+
+Set \(\beta=\beta(z)=\operatorname{avg}_{Q_{20M/e}(z)}V_0\). The \(L^1\) Poincaré
+inequality and the two-dimensional \(W^{1,1}\)-to-\(L^2\) Poincaré inequality on a
+square yield \[
+ e\int|\theta-\beta|+\int|\theta-\beta|^2\lesssim_M K_z. \tag{A1}
+\] The second inequality uses \(K_z^2\le K_z\). The integrals are local. In particular
+the sum of $e|\theta_Q-\beta|+|\theta_Q-\beta|^2$ over tiles meeting the inner box is
+$O_M(K_z)$, by integrating over the entire tiles in the larger box and charging
+non-owner portions to $\nu$. Globally the translation inequality gives
+\(\|V_0-\beta\|_1\lesssim_M E/e\). As \(|V|=|\mathbf m|\) at the retained centers, \[
+ \int_{\rm retained}\big|g(z)-|\beta(z)|\big|\,dz=O_M(E/e).
+\] Discard centers with this discrepancy \(>ae/4\) at cost \(O_{M,a}(E/e^2)=o(Z_*)\). We
+now have \(a/3\le|\sin\beta|/e\le 2T\).
+
+\subsection{A quantitative affine phase with no additive flatness error}
+
+Use rotated coordinates \[
+ p=(X-x)\cos\beta+(Y-y)\sin\beta,\qquad
+ q=-(X-x)\sin\beta+(Y-y)\cos\beta,\quad s=ep,\quad t=eq .
+\] Put \(F=\chi(p-X)H_h\) and \(G=\chi(q-Y)H_v\). On \((-3M,3M)^2\) in \((s,t)\) there
+are profiles \(F_0(t)\) and \(G_0(s)\), their longitudinal line averages, such that \[
+ \|F-F_0\|_1+\|G-G_0\|_1\lesssim_M K_z. \tag{A2}
+\] In the rotated coordinates $F$ is the sum of $\chi(p-\xi_Q)$ over incident tiles
+minus $\nu\chi(p)$. In a region of constant membership its $p$ derivative is bounded by
+$2\pi$ times $\nu+\sum_{Q\ni(X,Y)}(1-\cos(\theta_Q-\beta))$. At the edges $\xi_Q=0,1$
+the summand matches the background. At the other edges the normal velocity in the $p$
+direction is at most $|\theta_Q-\beta|$. The same calculation applies to $G$ along $q$.
+Full-tile summation with (A1) gives
+\[
+ \int {\rm Var}_p F\,dq+\int{\rm Var}_q G\,dp\lesssim_M K_z/e . \tag{A3}
+\] On scaling the transverse variable this gives (A2).
+
+Take a complex Lipschitz function \(A\) compactly supported in \((-3M,3M)\) with
+\(\|A'\|_\infty\le1\), and a fixed smooth function \(B_0\) supported there. Consider the
+whole-plane integral of \(\chi(p+q)A(ep)B_0(eq)\) in physical area. Replace each tile by
+the unit square with the same center parallel to the \(p,q\) axes. With
+\(\vartheta=\theta_Q-\beta\), the change on a tile is
+\(O_{M,B_0}(e|\vartheta|+\vartheta^2)\). Indeed, changing the arguments of \(A,B_0\) in
+centered tile coordinates costs \(O(e|\vartheta|)\). After this replacement the two
+frequency factors have arguments \(\cos\vartheta+\sin\vartheta\) and
+\(\cos\vartheta-\sin\vartheta\) on the centered coordinate intervals. Each factor at
+frequency one is \(O(e)\) by subtracting the center value of the slow weight. Each
+changes by \(O(|\vartheta|)\) on moving to the new frequency. Subtracting the products
+leaves \(O(e|\vartheta|+\vartheta^2)\), with no standalone \(e^2\) term. Only tiles in
+(A1) contribute. Excess multiplicity and the summed error cost \(O_{M,B_0}(K_z)\).
+
+On each parallel tile two integrations by parts give exactly the integral of \[
+ \frac{e^2}{(2\pi i)^2} A'(ep)B_0'(eq)
+ (F_c-\chi(p))(G_c-\chi(q)),
+\] where $F_c,G_c$ are the characters of its left and bottom coordinates. Return the
+integration domains to the rotated tiles. This costs $O(e^2\sum_Q|\theta_Q-\beta|)$ by
+symmetric differences. On the common part use the single-tile fields
+$\chi(p-\xi_Q),\chi(q-\eta_Q)$, which differ from $F_c,G_c$ by $O(|\theta_Q-\beta|)$ at
+the same spatial point. This does not require a modulus of continuity of $A'$. At points
+covered once the resulting product is $(F-\chi(p))(G-\chi(q))$. Elsewhere replacing the
+sum by this product costs $O(e^2\int_{\rm box}\nu)$ by bounded multiplicity. Insert
+(A2), using boundedness of all fields. The pure $\chi(p+q)$ term reconstructs the
+starting integral by parts on the plane. Both mixed terms vanish by the integral of one
+test derivative. Consequently
+\[
+ \left|\int A'G_0\right|\left|\int B_0' F_0\right|\lesssim_{M,B_0}K_z. \tag{A4}
+\] By horizontal flatness and \(p-X=-x+(1-\cos\beta)p+q\sin\beta\), the first profile
+\(F_0(t)\) is within \(O_M(K_z)+o_{M,T}(1)\) in \(L^1\) of a unit multiple of
+\(\chi(t\sin\beta/e)\). Choose \(B_0\ge0\) of integral one supported in
+\(|t|<1/(20+20T)\). Integration by parts and the lower bound for \(|\sin\beta|/e\) give
+\(\left|\int B_0' F_0\right|\gtrsim_{a,T}1\) once \(\tau\) is small enough and \(E\) is
+large. \textbf{This is the only use of the qualitative flatness error.} No such error is
+added to the right of (A4).
+
+Any bounded mean-zero test on \((-2M,2M)\) extended by zero is such an \(A'\) up to
+normalization. For precision let \(c\) be the mean of \(G_0\) on this interval and put
+\(h=\overline{G_0-c}/|G_0-c|\), with zero at zeros. Set \(A'=(h-\operatorname{avg}h)/2\)
+there and zero elsewhere. Then \(\int A'G_0=\frac12\int |G_0-c|\), giving the desired
+\(O_{M,a,T}(K_z)\) bound. The mean can be normalized to modulus one by (A2) and
+$\big||G|-1\big|\lesssim\nu$, whose scaled integral here is $O(e^2K_z)$. Undoing the
+rotation gives a unit \(c_z\) with model \[
+ L_z(X,Y)=c_z\chi(X\sin\beta+Y(1-\cos\beta)),\qquad
+ e^2\int_{Q_{M/e}(z)}|H_v-L_z|\lesssim_{M,a,T}K_z. \tag{A5}
+\]
+
+There is also a stronger trace version. For \textbf{every} physical height \(Y\) in the
+smaller box that contains no horizontal tile edge, and any subinterval \(I\) of its
+section, \[
+ e\int_I |H_v(X,Y)-L_z(X,Y)|\,dX\lesssim_{M,a,T}K_z . \tag{A6}
+\] A horizontal trace is a graph over \(p\) with \(dp/dX=\cos\beta\ge1/2\). At almost
+every such \(p\) the difference from \(G_0(ep)\) at the graph point is bounded by the
+variation on the entire corresponding \(q\) line. Apply (A3) and the profile estimate.
+The graph point is off all tile edges for almost every \(p\), so arbitrary values
+assigned on edges are irrelevant. The excluded heights form a single countable set
+independent of all centers. This avoids an issue with using a different
+almost-everywhere assertion at every center. The bound in (A6) uses normalization by
+\(e\). On much shorter traces it alone does not give a sufficiently small average error.
+
+\textbf{Other scales used in \S2.} In Sections~A.2 and A.3 one may replace \(e\)
+throughout by any \(u\) in the stated range and start with \(au\le\alpha\le Tu\) at
+centers of single coverage. Remove the \(K_z\) failures and the centers where
+\(|V-\beta|>au/4\) using the same translation bound. This costs \(O(E/u^2)\) uniformly.
+The condition \(u=o(\delta)\) guarantees that the cap fixes \(\beta\). Use \(O(E/u^2)\)
+in place of the exceptional-area statement at the start of A2. The denominator in (A4)
+only requires sufficiently small fixed mean error in the flatness assumption on the box
+of radius \(10M/u\). Thus (A5) holds uniformly with right side \(O(K_z)\). In the inner
+box the vector discrepancy from \((\beta,0)\) integrates to \(O(K_z/u)\) by (A1), the
+Lipschitz cap and the kernel buffer.
+\subsection{Short traces and separation}
+
+Use \(1\ll U\le e^{-1/3}\), \(b=eU\) as in \S3. Partition the plane into half-open
+squares of side \(1/e\) and choose one surviving center in each occupied square \(Q\).
+Use its model throughout the square and write \(K_Q\) for its \(K_z\). Bounded overlap
+gives \(\sum K_Q\lesssim_M E\). Discard squares with \(K_Q>e^{1/2}\) at cost
+\(O_M(E/e^{5/2})=o(Z_*)\).
+
+On each remaining square enlarged by \(5U+100\), (A5) bounds the integrated character
+discrepancy by \(O(K_Q/e^2)\). By (A1) the integrated discrepancies \(|G_1-\beta|\) and
+\(|A_{\rm abs}-|\beta||\) are \(O_M(K_Q/e)\), where \(A_{\rm abs}\) is the smoothing of
+absolute inclination in \S1. This uses the Lipschitz cap and its identity at \(\beta\),
+the extra fixed kernel buffer, and \(O(eK_Q)\) for the term $|\beta|\nu$ in the
+full-tile smoothing. Average these errors over \([x-5U,x+5U]\) at each center height,
+integrate over the original squares, and apply Fubini. The integrated means are
+\(O(E/e^2)\) and \(O(E/e)\), respectively. The latter bound also holds for the pointwise
+errors of \(G_1\) and of \(g\) relative to \(\beta\) and \(|\beta|\), respectively, by
+the vector estimate. Thresholds \(e\sqrt U=o(b)\) for the character and \(e^{7/6}=o(e)\)
+for inclinations therefore exclude area \(O(Z_*/\sqrt U+Ee^{-13/6})=o(Z_*)\). Since
+\(|\beta-\sin\beta|=O_T(e^3)\), putting \(\sigma=\sin\beta\) gives \[
+\begin{aligned}
+ &\operatorname{avg}_{I_x}|H_v-\chi(c+\sigma X)|=o(b),\qquad
+ \operatorname{avg}_{I_x}|G_1-\sigma|=o(e),\\
+ &|G_1(x,y)-\sigma|+\big|g(x,y)-|\sigma|\big|=o(e),\qquad
+ \operatorname{avg}_{I_x} A_{\rm abs}=O_T(e).
+\end{aligned}
+\] Here \(I_x=[x-5U,x+5U]\) and \(c\) absorbs the height-dependent term.  The use of one
+common model on each grid square is important.
+
+A good vertical characteristic through any point at distance \(o(1/e)\) would make
+\(H_v\) flat on a box of radius \(1/e\) at this center by the assumed vertical analogue
+of horizontal flatness. But its mean discrepancy there from (A5) is \(O(K_Q)=o(1)\), and
+the model has scaled horizontal frequency in \([a/3,2T]\) in absolute value. On a fixed
+scaled interval its distance from every constant has a strictly positive lower bound by
+compactness. Thus no such good vertical characteristic exists. The same excludes a
+retained tube within \(5U\) when all tube points are \(o(1/e)\) from such a
+characteristic at that height.
+
+\subsection{Vertical transport for the general pair lemma}
+
+Fix \(N>4T+4\), then fix \(M\) sufficiently large depending on \(N,B\). Write
+\(H=(B+3)\ell\). Let \(\Phi_t\) be the vertical flow on the plane with velocity
+\((-f,1)\), and \(J_t=\det D\Phi_t=\partial_x(\Phi_t)_x>0\). For nonnegative integrable
+\(F\), set \[
+ \Lambda_F(z)=\int_{-H}^H F(\Phi_t z)J_t(z)\,dt,\qquad
+ \int\Lambda_F=2H\int F .
+\] Call a start bad if \(\Lambda_{|f_x|}>1/2\), \(\Lambda_w>1\), or
+\(\Lambda_{|\nabla\mathbf G|}>Ne\). Their total area is \[
+ O_B(Z_*/N)+o(Z_*)
+\] with the first constant independent of \(N,M\). On the other starts,
+\(J_t'=-(f_x\circ\Phi_t)J_t\) gives \(1/2\le J_t\le3/2\). The variation of \(g\) is
+\(O(Ne)\) and the integral of \(w\) is at most two. If initially \(g\le(T+1)e\),
+throughout the path \(g\le CNe\), and the horizontal excursion is \(O_B(N/e)+O(1)\) by
+the velocity bound.
+
+By Fubini discard centers \(z_1\) whose horizontal interval \(I=[x-1/e,x+1/e]\) at
+height \(y_1\) has more than one quarter bad starts. This costs \(O_B(Z_*/N)+o(Z_*)\).
+The horizontal translation inequality gives \[
+ \int_{\mathbb R^2}\operatorname{avg}_{|u|\le1/e}|g(x+u,y)-g(x,y)|\,dx\,dy
+ \lesssim E/e .
+\] Discard centers with this mean \(>e/8\), at cost \(O(E/e^2)=o(Z_*)\). At least half
+of \(I\) is now good with \(g\le(T+1)e\) initially.
+
+\subsection{Comparing the two affine models}
+On the rectangle \([x-2M/e,x+2M/e]\times[y_1-H,y_1+H]\) let \[
+ \rho(z_1)=e\left(\int_{\rm rect} (|f_x|+|Q_x|/e)+\mu({\rm rect})\right)
+\] using cutoff \(CNe\). By Fubini \(\int \rho=O_{M,N,B,r_0}(HE)=o(Z_*)\). Discard
+\(\rho>1/100\). There is a good trajectory staying within \(M/(4e)\) of \(x\)
+horizontally. Up to the first exit of any part of the interval from the rectangle, the
+length of its image differs from \(2/e\) by at most \(\int_{\rm rect}|f_x|\le\rho/e\),
+by integrating the velocity difference of the two ends. This excludes any such exit, and
+the image lies inside \([x-M/(2e),x+M/(2e)]\). The same argument on all subintervals
+shows the endpoint map at \(y_2\) is a translation up to an error at most \(\rho/e\).
+
+The accumulated source along any two paths differs by at most \(\int_{\rm
+rect}|Q_x|\le\rho\). Write \(\tau=y_2-y_1\), \(X_t=(\Phi_t(X,y_1))_x\) and
+\(\Lambda(X)=\int_0^\tau Q(X_t,y_1+t)\,dt\). On the good subset \(G_*\) of starting
+points with \(g\le(T+1)e\) initially, the path cutoff is valid throughout. Section 1
+applied to this initial section, with \(J_t\ge1/2\) on \(G_*\), gives \[
+ e\int_{G_*}|H_v(X_\tau,y_2)\chi(\Lambda(X))-H_v(X,y_1)|\,dX
+ \le 2e\,\mu({\rm rect})=O(\rho)
+\] for either sign of \(\tau\), with the residual measure in character units. Apply (A6)
+at both heights. The map \(X\mapsto X_\tau\) is injective with derivative at least
+\(1/2\) on this set, so the second trace costs at most twice the physical trace bound.
+The excluded heights have zero measure under either marginal. Substituting the
+approximate translation costs \(O_T(\rho)\) since the second slope is \(O_T(e)\). With
+\(s=e(X-x)\) one obtains some unit \(c\) and \(S_0\subset[-1,1]\) of length at least one
+satisfying \[
+ \int_{S_0}\big|\chi(s(\sin\beta_2-\sin\beta_1)/e)-c\big|\,ds
+ \lesssim_{M,a,T} K_{z_1}+K_{z_2}+\rho .
+\] For \(|\omega|\le4T\), the left side with frequency \(\omega\) is at least
+\(c_T|\omega|\). For example if \(\omega\ne0\), the set of \(s\) with
+\(\operatorname{dist}(\omega s-\arg(c)/(2\pi),\mathbb Z)\le\epsilon|\omega|\) is a union
+of at most \(8T+3\) intervals of length at most \(2\epsilon\) for sufficiently small
+\(\epsilon=\epsilon(T)\). Choose \(\epsilon\) to give total length at most \(1/2\). The
+remaining half-unit of \(S_0\) gives the claim by
+\(|\chi(t)-1|\ge4\operatorname{dist}(t,\mathbb Z)\).
+
+The reference angles are \(O_T(e)\). Consequently \[
+ |g(z_2)-g(z_1)|\le
+ \sum_i\big|g(z_i)-|\beta_i|\big|
+ +C_{M,a,T}e(K_{z_1}+K_{z_2}+\rho).
+\] Integrating the right side using the marginal bounds gives
+\(O_M(E/e)+o(eZ_*)=o(eZ_*)\). On all discarded pairs use \(|g_2-g_1|\le Te\). The
+normalized limsup is thus \(O_{B,T,C_0}(1/N)\) with constant independent of \(N,M\). Let
+\(N\to\infty\) to prove (P). A coordinate exchange changes the signed slope convention,
+so use the signed angle in the exchanged coordinates.
+
+\section{One charge for both directions}
+We prove the bound (3.2). A difficulty arises at interfaces where rows are offset. Short
+contacts individually give too little area. The phase estimate over a whole moving strip
+recovers the needed factor. The argument below reverses the sign of the packing face
+difference and measures multiplicity on actual intersections.
+
+\subsection{Hypotheses}
+Use the fields and grids of \S1. In local coordinates $(x,t)$ let $t$ point along a
+window's direction of travel. Write $G$ for $G_1$, changing its sign together with the
+signed angle under a coordinate exchange, and $H$ for the corresponding longitudinal
+complex field. The smoothing kernel is fixed with radius $r_0=1/200$.
+
+Fix \(0<\rho<1/20\), \(0<\xi<1\) and a smooth window \(0\le w\le1\) supported compactly
+in \((0,1)\) with integral \(m>0\). A tube \(Q\) has a time interval \(I\), transverse
+section \(I(t)\), smooth left edge \(a(t)\), nominal width \(l=l_Q\) and budget
+\(\beta=\beta_Q>0\). In each direction the tube interiors are disjoint, counting the
+long and restarted tubes together. Assume uniformly \[
+ \min_Q l_Q\to\infty,\quad \max_Q\beta_Q\to0,\quad
+ \sum_Q\beta_Q=O(E),\quad
+ |I(t)|=l+O(\beta),\quad |a'|=O(\beta).
+\] Implicit constants may depend on the fixed smoothing radius and auxiliary parameters.
+A zero-budget tube with zero angles can simply be omitted. The following are the local
+input estimates.
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item
+  Choose a closed subinterval of \((0,1)\) with the support of \(w\) in its interior, and an additional fixed margin on both sides within \((0,1)\). For each integer \(j\) in this enlarged core after scaling by \(l\), bound by \(h_j\) the sum of the maximum inclination of tiles meeting \(|x-a(t)-j|\le30\) and the integral of $\nu$ in that moving strip. Require \(\sum_j h_j\le C\beta\). Include a fixed number of extra indices if needed. Assume the angles here are in the range where the signed cap is the identity.
+\item
+  There is a fixed slope \(s=s_Q\), \(|s|l=O(\beta)\), such that for almost every section \[
+   \inf_c\ l^{-1}\int_{I(t)}|H(x,t)-\chi(c+s x)|\,dx=o(\beta)
+  \] uniformly. For long windows \(s=0\). No bound on the change in \(c\) over the whole tube is used.
+\end{itemize}
+
+Write \(w_t(x)=w((x-a(t))/l)\) and \(L(t)=(ml)^{-1}\int w_t G\). Keep a time interval
+\(I^*\) obtained by trimming at least 30 units at each finite working end, with the
+small endpoint adjustment described below. Build \(P\) from \(|L-s|\) by interpolation
+across the split slabs defined below and put \(p=(P-\xi\beta/(ml))_+\). Use the monotone
+1-Lipschitz transforms \(F_Q\) of \(p_Q\) specified in \S\S3--4.
+
+We claim
+\[
+       \sum_Q ml_Q\operatorname{Var}_{I^*}F_Q
+            \le 2\mathcal E+o(E).                                    \tag{B1}
+\] At fixed window parameters first let the board grow, then send the contact trim
+\(\eta\) to zero and then \(\rho\) to zero. An end trim of 100 suffices. There is no
+factor depending on the duration of a window.
+
+\subsection{Persistence of a split and choice of slabs}
+
+Work in one tube. Choose nested closed intervals \(J\subset\operatorname{int}
+J^+\subset(0,1)\) with \(\operatorname{supp}w\subset\operatorname{int}J\) and with the
+\(h_j\) bounds on \(lJ^+\). We continue across \(a(t_0)+lJ\) with a fixed extra margin,
+say \(20\) on both sides. All the fixed boxes used below lie in the controlled region
+for large boards. Denote the nominal trimmed time interval by \(I^0\).
+
+A seed consists of two tiles with vertical center separation in $[0.95,1.05]$, absolute
+transverse offset in $[\rho,1-\rho]$ and midpoint center height $t_0$ within distance
+two of $I^0$. Require the mean of their transverse center coordinates to be within 10 of
+$a(t_0)+l\operatorname{supp}w$. Seeds are locally finite in height.
+
+By the local count bound, small angles and vanishing local excess, any sequence of these
+boxes has an upright limiting tiling on a smaller box. The seed has positive transverse
+contact in the limit. Indeed a vertical separation less than one would give positive
+overlap in the limit. A larger separation would leave an interval of length strictly
+between zero and one on a generic vertical line through the common projection. No
+upright tile can fill that interval without overlap. Thus the separation tends uniformly
+to one.
+
+Here is the local forcing rule. Place the lower center at \((0,0)\) and the upper one at
+\((d,1)\) in an exact limiting tiling, with \(\rho/2\le d\le1-\rho/2\). Points just to
+the right of \(x=1/2\) and just below \(t=1/2\) approach the junction \((1/2,1/2)\). By
+local finiteness a single further tile contains a sequence of these points. Its left
+edge must be at \(x=1/2\) to avoid the lower tile, and its top edge at \(t=1/2\) to
+avoid the upper tile. This forces its center to be \((1,0)\). Reflection in either axis
+gives all other cases. By compactness in a fixed box the same rule produces a tile
+within \(o(1)\) of the forced location whenever the offset lies in the stated compact
+interval and the vertical separation is \(1+o(1)\). The new tile is unique in that
+neighbourhood as two such tiles would have positive limiting overlap.
+
+The qualitative forced location suffices to begin the quantitative estimate. Every
+contact used to obtain a displacement estimate has positive limiting length at least
+\(\rho/2\). This applies to the seed, the horizontal pair in one row and the vertical
+pair crossing to the other row. On a central subinterval of length \(\rho/4\) in the
+projection of the facing edges, the affine normal overlap is nonnegative and contains no
+third tile for all sufficiently large boards. Otherwise a third limiting tile would meet
+a relative interior point of the contact, where the two limiting squares already cover a
+neighbourhood. In a fixed box at the step, choose \(j\) nearest the transverse position
+of a current center relative to \(a(t_0)\). The wall moves by \(O(\beta)\) over that
+box, so the inclinations and the excess mass used are bounded by \(h_j\). In normal
+coordinates each face differs from its center coordinate shifted by \(\pm1/2\) by
+\(O(h_j)\) on this subinterval. The overlap integral is at most \(h_j\), giving a normal
+center difference \(1+O_\rho(h_j)\). For the seed this also upgrades the initial
+estimate on vertical separation.
+
+Order the alternating centers as \((z_n,u_n)\), with even indices in the lower row and
+odd ones in the upper row. Start with the seed at indices \(0,1\) when the upper center
+is to the right, and at \(-1,0\) otherwise. If its signed offset is \(d\), put \(p_0=d\)
+in the first case and \(p_0=1+d\) in the second, and put \(q_0=1-p_0\). For a step to
+the right set \(d_n=z_{n+1}-z_n\). Applying the rule and the two normal displacement
+estimates gives \[
+ z_{n+2}-z_n=1+O_\rho(h_j),\qquad
+ u_{n+2}-u_{n+1}=(-1)^{n+1}+O_\rho(h_j),\qquad
+ d_{n+1}=1-d_n+O_\rho(h_j).
+\] The same estimates in reverse hold to the left. Stop provisionally if a spacing exits
+\([\rho/2,1-\rho/2]\) or a row height departs by \(1/10\) from its expected value
+\(t_0\pm1/2\). Up to and including the step that might cause a stop, every two steps
+advance at least \(1/2\) in absolute transverse distance. Each index \(j\) is therefore
+charged only a bounded number of times. Summing the errors in the displayed recurrences
+and in the seed estimate gives \[
+ d_{2i}=p_0+O_\rho(\beta),\quad d_{2i+1}=q_0+O_\rho(\beta),\qquad
+ u_n=t_0-(-1)^n/2+O_\rho(\beta).
+\] This rules out either stop and continues both rows across the desired interval. In
+particular the sums of the absolute pitch errors within the two rows are
+\(O_\rho(\beta)\). No sum of qualitative \(o(1)\) errors over the width enters this
+argument.
+
+If two seed heights differ by less than \(1/3\), their continued intervals have a common
+interior interval of diverging length because the wall moves by \(O(\beta)\). Take a
+lower center well inside it from the first row pair and the nearest lower center in the
+second pair. Their transverse separation is at most \(1/2+o(1)\) by the pitch estimate
+and their vertical separation at most \(1/3+o(1)\). Their inscribed disks of radius
+\(1/2\) would overlap by area bounded away from zero, so they are the same tile for
+large boards. The two seed heights thus differ by \(O_\rho(\beta)\).
+
+Keep any maximal \(1/3\)-separated set of seed heights, with one seed at each retained
+height. This can be done greedily by enumerating the pairs, also on infinite tubes.
+Every seed is within \(O_\rho(\beta)\) of a retained height. Give each retained height a
+closed slab of half-thickness \(1/8\). The slabs are disjoint. If an endpoint of \(I^0\)
+cuts a slab, move that endpoint outward to the slab edge. Slabs meeting the resulting
+interval in positive length are complete, and the displacement is at most \(1/4\). In
+particular any limiting upright contact of length in \((\rho,1-\rho)\) in the
+convolution neighbourhood of a smooth weight in its normal direction supplies a seed.
+Indeed a line well inside the limiting overlap meets both approximating tile interiors
+with vertical center separation $1+o(1)$, and the weight point is at normal distance at
+most \(r_0+o(1)\) from the seed height. The time and transverse margins in the seed
+definition hold even after the endpoint adjustment. A retained height lies within
+\(O_\rho(\beta)\) of that seed, and \(r_0<1/100\) places the weight point strictly
+inside its slab. This contradicts the omission of slab interiors from the smooth
+integral and gives the precise exclusion needed in (B5).
+
+\subsection{Endpoint and contact estimates}
+
+Write \((x_i,y_i)=(z_{2i},u_{2i})\) and \((x'_i,Y_i)=(z_{2i+1},u_{2i+1})\). Denote their
+angles by \(\theta_i,\theta'_i\), and put \(w_i=w((x_i-a(t_0))/l)\),
+\(A=\sum_iw_i\theta_i\), \(B'=\sum_iw_i\theta'_i\), \(A_0=A-mls\), \(B_0=B'-mls\). The
+prime on \(B'\) distinguishes the upper angle sum from the tube cost. All angle sums in
+absolute value without weights on the continued core are \(O_\rho(\beta)\).
+
+At $t_0-1/8$ each translate by the smoothing disk cuts the relevant lower squares
+between side edges, with a fixed margin from horizontal faces. Chord lengths are
+$\sec\theta_i=1+O(\theta_i^2)$ and centers shift by $O(|\theta_i|)$ relative to the
+corresponding translated grid. The total deviations from abutting chords are
+$O_\rho(\beta)$ by the pitch and angle bounds. The owner angle has size $O(\beta)$ here,
+so replacing the actual integral by the sum over individual chords costs
+$O_\rho(\beta^2)$. Shifting the weight by bounded distances for the kernel, the chord,
+the moving wall and the upper pitch costs $O_w(\beta/l)$. The same calculation above the
+split yields
+\[
+ ml L(t_0-1/8)=A+o(\beta),\qquad ml L(t_0+1/8)=B'+o(\beta).
+\]
+
+Choose one ordinary height in \([t_0+0.45,t_0+0.55]\) and all upper indices in a fixed
+inner interval of the continued core containing the weight support with a fixed
+proportional margin. There are \(\asymp l\) of them. Integrate the phase error over the
+disjoint intervals \([x'_i-1/4,x'_i+1/4]\). These intervals lie strictly inside the
+corresponding tiles, and hence have single coverage by compactness. Here
+$H=\chi(Y_i-1/2+O(|\theta'_i|))$. Using the chord bound for phase distance and
+$l|s|=O(\beta)$, we find that the circle distances of the $Y_i-sx'_i$ from a single
+constant sum to $o(l\beta)+O_\rho(\beta)$. At least one circle error is \(o(1)\), and
+the real range of all these values is \(O_\rho(\beta)\). The same integer lift of the
+constant therefore realizes the circle distances for all indices. Writing this lift as
+\(c\), we get \[
+ \sum_i |Y_i-c-sx'_i|=o(l\beta)+O_\rho(\beta).
+\] In the sum \(\sum_i w_i(Y_{i-1}-Y_i)\) the errors are multiplied by
+\(w_{i+1}-w_i=O_w(1/l)\) after summation by parts. The upper pitches equal one with
+total absolute error \(O_\rho(\beta)\), and \(\sum_iw_i=ml+O_w(1+\beta)\) by comparison
+to a unit grid. Thus the sum is \(-mls+o(\beta)\).
+
+For lower tile \(i\), the two nominal overlap midpoints are \(x_i-q_0/2\) and
+\(x_i+p_0/2\). Write \(m_L,m_R\) for the sums of the affine lower-top minus upper-bottom
+face differences there, weighted by \(w_i\). The actual projected overlap endpoints
+differ from the nominal ones by \(O_\rho(\beta)\). Using the face equation
+\(t=y_i\pm\sec(\theta_i)/2+(x-x_i)\tan(\theta_i)\) gives \[
+\begin{aligned}
+ m_L&=-\sum_i w_i\big[Y_{i-1}-y_i-1+q_0(\theta_i+\theta'_{i-1})/2\big]+o(\beta),\\
+ m_R&=-\sum_i w_i\big[Y_i-y_i-1-p_0(\theta_i+\theta'_i)/2\big]+o(\beta).
+\end{aligned}
+\] The sum of quadratic angle errors is \(O(\beta^2)\), and a shift of an upper angle
+index in the weighted sum costs \(O_w(\beta/l)\). Subtraction proves \[
+ 2(m_L-m_R)=-A_0-B_0+o(\beta). \tag{B2}
+\]
+For each \(w_i>0\) trim \(\eta\) from each end of the actual projected overlaps, with
+\(0<\eta<\rho/10\) fixed. Their interiors project to disjoint intervals for large
+boards, since nominal intervals in a single tile meet at endpoints and successive lower
+tiles have pitch \(1+O_\rho(\beta)\). No third tile meets the contact neighborhood over
+a trimmed interval for large boards by compactness. Since these points must be covered,
+the two faces have nonnegative overlap there. Its affine thickness has supremum
+\(O_\rho(h_j)\) by the normal displacement estimate and the angle bound. The total
+unweighted area \(F\) thus satisfies, up to additive errors
+\(O_{\rho,w}(\eta\beta)+o(\beta)\), \[
+ F\ge p_0m_L+q_0m_R,\qquad
+ 2m_L\ge p_0 Z,\quad 2m_R\ge q_0 Z,\qquad
+ Z=|B_0-A_0|.
+\] Indeed on a retained interval of length \(a\) the midpoint value of a nonnegative
+affine function is at least \(a/2\) times its absolute slope. Sum with weights, apply
+the triangle inequality and shift the upper angle index as above. Errors in length and
+midpoint cost \(O_\rho((\eta+\beta)h_j)\) locally.
+
+Put \(S=A_0+B_0\). Eliminating either midpoint sum with (B2) gives, with the same errors, \[
+ 2F\ge\max\{p_0 Z+q_0 S,\ q_0Z-p_0 S\}
+ \ge\max\{\big||A_0|-|B_0|\big|,\rho(|A_0|+|B_0|)\}. \tag{B3}
+\] The term with nonnegative \(S\)-contribution dominates both
+\(\min(Z,|S|)=\big||A_0|-|B_0|\big|\) and \(\rho(Z+|S|)\ge\rho(|A_0|+|B_0|)\).
+
+If $p_Q>0$ at either endpoint, (B3) forces $F\ge\rho\xi\beta/4$ for small enough trim
+and then sufficiently large boards. All trimmed intersections lie in the controlled core
+and in the slab. They have multiplicity two, hence cost their area in $\nu$. The total
+available over the lifetime of a tube is $O(\beta)$, so only $O_{\rho,\xi}(1)$ such
+slabs per tube are active. Their intersections are disjoint within one direction. Across
+directions, an intersection along a subsequence would limit to a point in the relative
+interiors of perpendicular contacts. The two tiles on one of them already cover a
+neighborhood in the limiting tiling, which excludes the other pair.
+
+\begingroup
+\par\smallskip\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \i in {0,1,2} {
+   \filldraw[fill=sky,draw=ink!75] (2.2*\i,0) rectangle (2.2*\i+2.2,2.2);
+   \filldraw[fill=tint,draw=ink!75] (2.2*\i+.84,2.2) rectangle (2.2*\i+3.04,4.4);
+ }
+ \node[sea] at (1.94,3.3) {$i-1$};
+ \node[sea] at (4.14,3.3) {$i$};
+ \node[ink] at (3.3,.95) {$i$};
+ \draw[accent,line width=2pt] (2.2,2.2)--(3.04,2.2);
+ \draw[sea,line width=2pt] (3.04,2.2)--(4.4,2.2);
+ \draw[ink!55,dashed] (3.04,1.45)--(3.04,2.2);
+ \draw[<->,accent] (2.2,1.65)--(3.04,1.65) node[midway,below] {$p_0$};
+ \draw[<->,sea] (3.04,1.65)--(4.4,1.65) node[midway,below] {$q_0$};
+ \node[anchor=west,text width=6.8cm,align=left,ink] at (8.1,2.2)
+ {\textbf{Limiting staggered rows}\\[5pt]The lower tile $i$ touches two upper tiles. The left contact has length $p_0$ and the right one has length $q_0$. Before passage to the limit the two thicknesses have the same nonnegative sign. Their difference in (B2) retains the sign of the face convention.};
+\end{tikzpicture}\par
+\endgroup
+
+\subsection{Omitting the intersections already used}
+Use a slab if $F_Q$ has different endpoint values. Interpolation followed by the
+transforms is monotone across the slab. Thus its variation times $ml$ is at most
+$\big||A_0|-|B_0|\big|+o(\beta)$, and an unused slab contributes zero. Let $\mathcal V$
+be the union of the trimmed intersections of all used slabs. By (B3) the total
+contribution of slabs is at most $2|\mathcal V|+O_{\rho,\xi,w}(\eta E)+o(E)$, since
+every used slab is active. The bounds for the number of active slabs are independent of
+sufficiently small $\eta$.
+
+Omit every representative slab in the smooth calculation. For $i=h,v$ write $W_i$ for
+the sum of weights $w_t(x)$ in direction $i$ on the working intervals outside the slabs,
+setting them to zero at time boundaries. Each is in $[0,1]$. In physical coordinates put
+\[
+ D(z)=W_h(z)|\partial_xG_1(z)|+W_v(z)|\partial_yG_1(z)|.
+\]
+On the remaining intervals the derivative of a transformed profile is bounded by $|L'|$, with
+\[
+ mlL'=\int w_t(\partial_tG+a'(t)\partial_xG)\,dx .
+\]
+The wall term costs $o(E)$ in total by $\sup|a'|=o(1)$ and the integrated gradient bound. Consequently
+\[
+ \sum_Q ml_Q\operatorname{Var}_{I^*} F_Q
+ \le 2|\mathcal V|+\int D+O_{\rho,\xi,w}(\eta E)+o(E).                \tag{B4}
+\]
+Only the unused excess may pay for $\int D$.
+
+\subsection{Redistributing the unused excess}
+At a point $y$ of exact double coverage, choose the axis along which the two tile
+centers differ most as the normal direction, resolving ties deterministically. On the
+line with normal coordinate the mean of the two centers' normal coordinates, take the
+segment given by intersection of the two transverse projections. Let $\pi_y$ be uniform
+probability along the segment. Use point mass at $y$ if this fails to give a
+nondegenerate segment, or if the coverage is not exactly double. With $K_0'$ the
+smoothing kernel of the angle field put
+\[
+    B(z)=\int (\nu(y)-\one_{\mathcal V}(y))(K_0'*\pi_y)(z)\,dy .
+\]
+The choice is measurable and $\int B=\mathcal E-|\mathcal V|$. On compact inner segments
+of a positive-length limiting upright contact, the adjacent approximating tiles are the
+unique pair covering their intersection. The probabilities then converge weakly to
+normalized length on the full contact, uniformly for points of the intersection over the
+inner segment.
+
+For a contact of length $\ell$ whose face slopes differ by $d$, the least area of a
+nonnegative affine overlap on the contact is $\ell^2d/2$. It is attained by zero
+thickness at one end. Redistribution assigns mass at least $\ell d/2$ per unit length in
+the limit, enough to pay for the angle jump with a factor close to two when $\ell$ is
+close to one. This explains the need to treat intermediate lengths by (B3). In B.6 we
+justify this calculation at the scale of the actual excess, which may be arbitrarily
+small.
+
+\subsection{Pointwise cost at the true overlap scale}
+We show uniformly that
+\[
+        D(z)\le 2B(z)+(O_{K_0'}(\rho)+o(1))w_{10}(z).                \tag{B5}
+\]
+Consider a sequence translated so the test point is zero. Put $\epsilon_n=w_{10}(0)$. If
+this vanishes, so does the gradient by \S1. If it is bounded below along a subsequence
+the cap gives $D(0)=O_{K_0'}(\delta)=o(1)$. It remains to bound
+$(D(0)-2B(0))/\epsilon_n$ when $\epsilon_n\downarrow0$ and $D(0)>0$.
+
+Pass to limits of the boundedly many tiles meeting the radius-four disk and of the two
+scalar weights at zero. There is a tiling near zero. At least one direction has positive
+weight along a subsequence, so the test point lies in a controlled core and all nearby
+limiting tiles are upright. Subtract the cap value of one nearby tile from the scalar
+owner field, then divide by $\epsilon_n$. The resulting field is uniformly bounded by
+local angle control. Extract limiting values on the finitely many tiles. Off limiting
+edges the owner in the smaller disk eventually belongs to the corresponding tile, so
+there is $L^1$ convergence to a function constant on each limiting tile. No rate of
+convergence of center positions is needed.
+
+Convolve with $\nabla K_0'$ and integrate by parts on limiting tiles. There are jumps on
+the contacts and no vertex mass. For each contact $f$ in range let $\ell_f$ be its full
+length, $d_f$ the absolute limiting jump, $k_f=\int_f K_0'(-x)\,d\mathcal H^1(x)$ and
+$w_f$ the limiting weight for its normal direction. Then
+\[
+        \limsup D(0)/\epsilon_n\le\sum_f w_f d_f k_f .
+\]
+The number of terms and the jumps are bounded independently of window parameters.
+Contacts with $\ell_f\le\rho$ cost $O_{K_0'}(\rho)$. For a positive term with
+$\rho<\ell_f<1-\rho$, the offset gives a seed in the window contributing that weight for
+all large $n$. Its midpoint height is within $r_0+o(1)$ of zero in normal coordinates.
+By B.2 zero is strictly in an omitted slab, a contradiction.
+
+It remains to pay for positive terms with $\ell_f\ge1-\rho$. Take proper closed inner
+segments of these contacts and pairwise disjoint thin neighborhoods. On them the two
+approximating faces have nonnegative affine overlap thickness, with no third tile. This
+overlap cannot meet $\mathcal V$ in positive area along a subsequence. Otherwise a
+limiting intersection would be interior to both contacts since $\eta$ is fixed. The pair
+and normal must coincide. The weight at zero and the used slab must belong to the same
+tube, by the diverging transverse support margin, bounded speed, time buffers and
+disjoint parallel tubes. But the representative height tends to the normal coordinate of
+this contact, and $r_0<1/8$ puts zero inside the omitted slab, again a contradiction.
+
+Pass to a further limit of each thickness divided by $\epsilon_n$. On every inner
+segment its integral is at most one, so the affine functions are bounded on compact
+inner segments. Exhausting the contact yields a nonnegative affine limit on its interior
+of absolute slope at least $d_f$, since the face slopes differ by at least the angle
+difference and the cap has Lipschitz constant at most one near zero. Its full integral
+is at least $\ell_f^2d_f/2$. Over the inner segments the kernel average tends uniformly
+to $k_f/\ell_f$. By nonnegativity and exhaustion,
+\[
+        \liminf B(0)/\epsilon_n
+         \ge \tfrac12\sum_{f\ {\rm long},\,w_fd_fk_f>0} k_f\ell_f d_f .
+\]
+Since $w_f\le1$ and $1-\ell_f\le\rho$, this proves (B5). Integrate and apply (B4), then
+let $\eta\downarrow0$ and $\rho\downarrow0$. This proves (B1) with both directions
+included.\qed
+
+\clearpage
+\section{A sharp construction for coverings}
+This appendix is independent of the analytic lower bound. All notation is local. First
+cover a trapezoid, with the lower horizontal side of length $w$, height $H$, left wall
+vertical and right wall of slope $z$ measured relative to the vertical. We use a
+succession of sloping cuts. Each block combines tilted rows and upright columns. The
+tile count in a block is exact.
+
+\subsection{The wall estimate}
+Put $p=\sqrt{2z}$ and suppose $p>0$ is sufficiently small, $w\ge4/z$, $H\ge100/z$. The region
+\[
+       \mathcal T(w,H;z)=\{0\le Y\le H,\quad 0\le X'\le w+zY\}
+\]
+has a cover whose tile count minus area is at most
+\[
+    (2+O(p^{1/4}))p H+O(p^{-3/2})
+          +(\lceil H\rceil-H)(w+zH).                                 \tag{C1}
+\]
+For a partition, excesses of the individual covers add when the tiles are counted with
+repetition. This remains true when these covers extend beyond their own regions.
+
+Choose $p^{1/4}\le\eta\le10^{-3}$. First work in a slab of height
+\[
+                     100/z\le B\le\eta p^{-3}.
+\]
+Begin a block at $(a,s)$, with $a$ an integer. In the coordinates $x=X'-a$, $y=Y-s$, use
+the walls $0\le x\le W+zy$ where $W=w+zs-a$, and an incoming cut $y=qx$. Assume
+\[
+ \begin{gathered}
+ p\le q\le (1+8\eta)p,\qquad
+ g=\sqrt{1+q^2},\quad h=1-1/g,\quad d=g-1=gh,\\
+ N=\left\lfloor1/h\right\rfloor,\quad W=N/g-\epsilon,\qquad
+ (2+900\eta)p\le\epsilon\le(2+1100\eta)p .
+ \end{gathered}                                                        \tag{C2}
+\]
+Here $N$ is a local row count parameter. Define
+\[
+ r=zg/h,\quad M=\lfloor N/r\rfloor,\quad
+ \omega=d/r=h^2/z,\quad q'=q+\omega,\quad F=M-q .
+\]
+We have $N=(1+O(\eta))/z$, $zN\le1+O(p^2)$ since $q\ge p$, and $zM=1+O(p^2)$ since
+$Nh=1+O(p^2)$ and $r\asymp1$. The outgoing cut is $y=F+q'x$. In coordinates $(x,\tau)$
+with $\tau=y-qx$, cover
+\[
+ 0\le\tau\le F+\omega x,\qquad 0\le x\le R(\tau)=\frac{W+z\tau}{1-zq}.
+\]
+All points have $x\le (W+zF)/(1-zq')\le N$, as $zM\le Nh$ and $\epsilon\ge zq'N$. Then
+$\tau\le Mg$, since $0\le N-rM<r$ implies $\omega N<dM+d$ and $d<q$. Also $R(Mg)\le N$
+since $zgM\le Nh$.
+
+\subsection{The rows and columns}
+For $0\le i<M$ put
+\[
+ j_i=\lfloor ri\rfloor,\qquad X_i=R((i+1)g)+q-(N-j_i)/g .
+\]
+Place $N-j_i$ squares from $(X_i,ig+qX_i)$ along $(1,q)/g$ with transverse edge
+$(-q,1)/g$. At every $\tau$ from $ig$ to $(i+1)g$ the right endpoint has abscissa at
+least $R((i+1)g)+q-q/g$. The left endpoint is at most $X_i$. Moreover
+\[
+ X_i-j_i=-\epsilon+(zgi-hj_i)+zg+q+zqR((i+1)g)\le0 .
+\]
+Indeed $0\le zgi-hj_i<h$ and $q(1+zN)\le(2+16\eta)p+O(p^3)$. Thus each row covers all
+required points with $x\ge j_i$.
+
+Any remaining point in row $i$ lies in a column $j\le x\le j+1$ with $0\le j<j_i$. Its
+first possible row is $i_j=\lceil(j+1)/r\rceil$. The full required height in this column
+is contained in
+\[
+            i_jg+qj\ \le y\le F+q'(j+1) .
+\]
+The interval has length at most $M-i_j$ because $\omega(j+1)\le d i_j$ and $F=M-q$. Use
+$M-i_j$ upright tiles starting at the lower endpoint for each $j\ge0$ with $i_j<M$.
+Counting the pairs $(i,j)$ in both orders yields exactly
+\[
+             \sum_{i=0}^{M-1}(N-j_i)+\sum_{j\ge0:\ i_j<M}(M-i_j)=MN .
+\]
+
+\subsection{The cancellation that determines the coefficient}
+The shear has determinant one. Integrate the width up to $\tau=F$ and add the triangle
+above it. The block area is exactly
+\[
+ \mathcal A=\frac{WF+zF^2/2}{1-zq}
+     +\frac{\omega(W+zF)^2}{2(1-zq)(1-zq')}.                           \tag{C3}
+\]
+The triangle has base $(W+zF)/(1-zq)$ and height $\omega(W+zF)/(1-zq')$. As $W=N+O(1)$,
+$M,N\asymp p^{-2}$ and $\omega=O(p^2)$, the two terms give
+\[
+ \begin{aligned}
+ \mathcal A
+ &=WM+zM^2/2-qN+zqNM+\omega N^2/2+O(1)\\
+ &=WM+zM^2/2+dMN-zg^2M^2/2+O(1).
+ \end{aligned}
+\]
+Here $qN(zM-1)=O(p)$, and completing the square uses $\omega r=d$, $dr=zg^2$ and $N-rM=O(1)$. Consequently
+\[
+ \mathcal A=MN-\epsilon M+(d-h)MN-\tfrac12zq^2M^2+O(1)
+             =MN-\epsilon M+O(1).
+\]
+Both discarded terms are bounded since $d-h=O(p^4)$. This gives excess $(2+O(\eta))p M$
+per block. Dropping the positive term $zqNM$ before expansion would change the leading
+coefficient.
+
+\subsection{Passing the cut to the next block}
+Start with $q=p$, $\epsilon=(2+1000\eta)p$ and $W_0=N/g-\epsilon$. Set
+\[
+     a=\lceil w+20-W_0\rceil,\qquad s=(W_0-w+a)/z .
+\]
+Then $20/z\le s<21/z$ and $0\le a\le w$. Cover the left rectangle using $a\lceil
+B\rceil$ upright tiles. The part below the first cut to its right is treated at the end.
+
+While $B-s>40/z$ use one full block and put
+\[
+ h'=1-(1+q'^2)^{-1/2},\qquad N'=\lfloor1/h'\rfloor,\quad
+ b=N+1-N',\qquad (a',s')=(a+b,s+F+q'b).
+\]
+Keep the region in the $b$ columns from $a$ to $a+b$ above the outgoing cut and below
+the slab top for separate treatment. On the right the next incoming line has slope
+exactly $q'$. The parameters satisfy
+\[
+ \begin{aligned}
+ W'&=W+z(F+q'b)-b=N'(1-h')-\epsilon',\\
+ \epsilon'&=\epsilon+(1-N'h')+zdM+h(N-rM)+zq-zq'b .
+ \end{aligned}\tag{C4}
+\]
+
+Here are the details controlling iteration. Up to any first putative failure of (C2),
+$0<q'-q\le8p^2$ since $q\le2p$, and $1\le b\le 2+40/p$ by differentiating
+$1/h=g(g+1)/q^2$, whose derivative in absolute value is at most $5/p^3$ for $p\le
+q\le2p$. These bounds include the step in question for small $p$. Thus $b\le W$, the
+whole block ends below $s+2/z$ and $1/(2z)\le s'-s\le2/z$. The separated columns fit
+within the right wall for every height above their lower boundary. At most
+$2Bz\le\eta/p$ steps occur. The total slope increase is at most $8\eta p$.
+
+The positive increments in (C4) sum to at most $6p^2$ per step since $h'\le2p^2$,
+$zdM\le2p^2$, $h(N-rM)<zg\le p^2$ and $zq\le p^3$. The sum of the magnitudes of the
+negative increments is at most $p^3(2+40/p)\eta/p\le42\eta p$. Both bounds keep the
+tolerance in (C2), completing the induction. The last anchor has $38/z\le B-s\le40/z$.
+
+\par\smallskip
+\begingroup\centering
+\begin{tikzpicture}[x=.91cm,y=.87cm,font=\footnotesize]
+ \fill[sky] (0,0)--(8,0)--(8.6,5.5)--(0,5.5)--cycle;
+ \fill[ink!9] (0,0) rectangle (1.15,5.5);
+ \fill[sand] (1.15,0)--(8,0)--(8.15,1.375)--(1.15,.65)--cycle;
+ \fill[tint] (1.15,2.34)--(3.76,2.755)--(3.76,5.5)--(1.15,5.5)--cycle;
+ \fill[sand] (3.76,4.03)--(8.53,4.95)--(8.6,5.5)--(3.76,5.5)--cycle;
+ \draw[ink] (0,0)--(8,0)--(8.6,5.5)--(0,5.5)--cycle;
+ \draw[ink!70] (1.15,0)--(1.15,5.5) (3.76,2.755)--(3.76,5.5);
+ \draw[accent,thick] (1.15,.65)--(8.15,1.375) (3.76,4.03)--(8.53,4.95);
+ \draw[sea,thick] (1.15,2.34)--(8.38,3.49);
+ \fill[ink] (1.15,.65) circle (2pt) (3.76,2.755) circle (2pt);
+ \node[ink,rotate=90] at (.57,2.75) {initial grid};
+ \node[accent] at (4.5,.45) {bottom};
+ \node[ink] at (4.57,1.88) {full block};
+ \node[sea,align=center] at (2.46,4.03) {$b$ upright\\columns};
+ \node[ink] at (6.03,3.8) {next block};
+ \node[accent] at (5.46,5.03) {remainder};
+ \node[ink] at (1.15,-.31) {$a$};
+ \node[ink] at (3.76,-.31) {$a+b$};
+ \draw[ink!60,dashed] (3.76,0)--(3.76,2.755);
+ \node[anchor=west,text width=5.5cm,align=left,ink] at (9.25,2.7)
+ {The dark dots mark the anchors $(a,s)$ and $(a+b,s+F+q'b)$. The green line is the outgoing cut from the full block. Only its part to the right of the new anchor is used as the next incoming cut.\\[6pt]
+ The slopes are exaggerated. Above the next block the next reset and the final cap are omitted. Tiles may cross the cuts.};
+\end{tikzpicture}\par
+\endgroup
+
+\subsection{Two subsidiary covers}
+We establish two bounds before optimizing the finish.
+
+\textbf{An integer base.} A trapezoid over an integer base $D$ with positive affine
+height of absolute slope $v$ sufficiently small and minimum at least $4/v$ can be
+covered at excess
+\[
+                         O(v^{-1}+D\sqrt v).                            \tag{C5}
+\]
+After exchanging axes and reflecting it is the wall problem with $z=v$, $H=D$. Use
+C.1--C.4 with $\eta=10^{-3}$ fixed and a coarse finish. On each slab the separated
+columns cost $O(b)$ per block by covering each unit column to its greatest height. The
+first and last pieces to the right of the anchors have perimeter $O(p^{-2})$ and
+boundedly many edges, so covering them with all meeting grid cells costs $O(p^{-2})$
+excess by a boundary neighborhood estimate. The full blocks cost $O(p B)$ in all since
+$s'-s=M+O(1)$ and $M\asymp p^{-2}$. The separated columns cost $O(Bzp^{-1})=O(Bp)$. For
+integral slab heights the initial rectangle has zero cost in excess.
+
+For $H\ge100/z$ use one slab if possible. Otherwise split into $\lceil2H/(\eta
+p^{-3})\rceil$ integer lengths differing by at most one. All heights lie in range for
+small $p$ and the widths only grow. Summing gives (C5), since the number of slabs is
+$O(1+Hp^3)$ at this fixed $\eta$. For $H<100/z$, covering one unit row at a time costs
+at most $1+z$ per row.
+
+\textbf{A shallow trapezoid.} For $v>0$ small, $0<D\le100/v$, $0\le z_0\le2v$ and
+$h(x)=R_0+z_0x$ with $R_0=1000/\sqrt v+O(1)$, the region $0\le x\le D$, $0\le y\le h(x)$
+can be covered with excess
+\[
+                                  O(v^{-3/4}).                          \tag{C6}
+\]
+This is the narrow-strip estimate of \cite[\S5]{source4} with $t=\sqrt v$ and
+$z=z_0$. The width and slope hypotheses there give exactly the ranges
+above. In particular its auxiliary tilt is $v^{1/4}$.
+
+\subsection{Finishing the slab sharply}
+Take $\eta=p^{1/4}$ from now on. At each step the base $b\le 2+40/p$ is integral and the
+height above the outgoing line is affine, with absolute slope at most $2p$ and minimum
+at least $38/z$. Remove a rectangle of integer height leaving minimum $1000/\sqrt
+p+O(1)$. This rectangle tiles exactly. Apply (C6) with $v=p$ to the rest after
+reflection. The excess over all separated columns is therefore $O(Bz
+p^{-3/4})=O(Bp^{5/4})$. Covering each column individually to the top would have cost
+order $Bp$, which would affect the leading coefficient.
+
+For the initial and terminal pieces use local coordinates about the first or last
+anchor. The lower piece runs from $y=-s$ to $y=qx$, and the upper piece from $y=qx$ to
+$y=B-s$, with the respective values of $s,q$. In each case the right wall $x=W+zy$ has
+abscissa $N+O(1)$ throughout the relevant heights. Separate off the strip to the right
+of $U=N-\lceil1000/p\rceil$. On $[0,U]$ the affine heights are $\gtrsim p^{-2}$ with
+slopes comparable to $p$. Apply (C5) at cost $O(p^{-3/2})$. In the narrow strip replace
+the sloping cut by the outer horizontal extreme. This adds $O(p^{-1})$ area since its
+variation is $O(1)$. After exchanging axes, the narrow piece has length at most
+$100/p^2$, initial height $1000/p+O(1)$ and slope $z=p^2/2$. Apply (C6) with $v=p^2$ for
+cost $O(p^{-3/2})$.
+
+By (C3) and $M=s'-s+O(1)$ the total block cost is at most $(2+O(p^{1/4}))pB$. Divide $H$
+into slabs as in C.5, now using $\eta=p^{1/4}$ and internal cuts $\lfloor jH/n\rfloor$
+when $n>1$ slabs are needed. Only the last slab can have nonintegral height, so all
+initial rectangles together cost at most $(\lceil H\rceil-H)(w+zH)$. Since
+\[
+       (1+Hp^3/\eta)p^{-3/2}\ll p^{-3/2}+Hp^{5/4},
+\]
+we have proved (C1).
+
+\paragraph{Which costs enter (C1).}
+Here is the accounting for one slab, before the final summation. The initial grid
+contribution vanishes for an integer slab height.
+\[
+\begin{array}{ll}
+\toprule
+\text{Region} &\text{Upper bound for excess}\\
+\midrule
+\text{Initial grid} & a(\lceil B\rceil-B)\\
+\text{Full blocks} & 2pB+O(Bp^{5/4})\\
+\text{All separated columns} & O(Bp^{5/4})\\
+\text{Initial and terminal pieces} & O(p^{-3/2})\\
+\bottomrule
+\end{array}
+\]
+The number of slabs is $O(1+Hp^{11/4})$. Each new slab adds an end cost bounded by
+$O(p^{-3/2})$, so after summation the additional end costs are of the same order as the
+error in the full blocks. A single end cost $O(p^{-3/2})$ remains. It need not be small
+compared with $pH$ for the shortest admissible trapezoids. The next section retains this
+term until the size of $H$ is known.
+
+\subsection{Two bands and four ends}
+For $\Delta\ge L^{-1/2}$ choose
+\[
+ z=(12\sqrt2\,\Delta/L)^{2/5},\quad D=\sqrt{1+z^2},\quad k=\lceil L\rceil ,
+ \qquad m=\left\lfloor\frac{\Delta-z/D}{1-1/D}\right\rfloor .
+\]
+In this range $z=o(\Delta)$. Let $G=k-m$, $H=(m-z)/D$, $S=G+H$. Then
+\[
+ 0\le S-L<1-1/D=O(z^2),\quad \lceil H\rceil-H\le\Delta,\quad
+ H=2\Delta/z^2+O(1/z).
+\]
+In particular $H=o(L)$ and $H\ge100/z$ eventually. Split the larger square of side $S$
+into an upright $G\times G$ grid and two bands of height $H$ with widths $X=S$ and $X=G$
+up to a quarter-turn.
+
+In a band $[0,X]\times[0,H]$ a stack of $m$ tiles from $(u,0)$ along $(z,1)/D$ with
+transverse edge $(1,-z)/D$ covers
+\[
+              u\le x-zy\le u+D,\qquad 0\le y\le H .
+\]
+Indeed at transverse parameter $v\in[0,1]$ the height range is $[-zv/D,(m-zv)/D]$. The
+cost of one stack beyond the area of this parallelogram is $m-DH=z$. Start at $w_0=4/z$
+and use $\lfloor(X-2w_0-zH)/D\rfloor$ consecutive stacks. The two remaining regions,
+after a half-turn at the right end, have the form $\mathcal T(w,H;z)$ with $w_0\le w\le
+w_0+D$.
+\begingroup
+\par\smallskip
+\noindent\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+ \fill[sky] (0,0) rectangle (2.43,2.43);
+ \fill[tint] (0,2.43) rectangle (3.3,3.30);
+ \fill[sand] (2.43,0) rectangle (3.3,2.43);
+ \draw[ink] (0,0) rectangle (3.3,3.30) (0,2.43)--(3.30,2.43) (2.43,0)--(2.43,2.43);
+ \node[ink] at (1.215,1.215) {$G\times G$};
+ \node[sea] at (1.65,2.87) {$S\times H$};
+ \node[accent,rotate=90] at (2.865,1.215) {$G\times H$};
+ \begin{scope}[shift={(4.8,.5)}]
+  \fill[sky] (0,0) rectangle (10.2,2.3);
+  \fill[sand] (0,0)--(1.5,0)--(2.41,2.3)--(0,2.3)--cycle;
+  \fill[sand] (7.8,0)--(10.2,0)--(10.2,2.3)--(8.71,2.3)--cycle;
+  \foreach \a in {1.5,2.4,...,7.81} \draw[sea!65] (\a,0)--++(.91,2.3);
+  \draw[ink] (0,0) rectangle (10.2,2.3);
+  \node[ink,fill=sky,inner sep=3pt] at (5.1,1.15) {tilted stacks};
+  \node[accent] at (.9,1.15) {end};
+  \node[accent] at (9.3,1.15) {end};
+  \draw[<->,ink] (-.32,0)--(-.32,2.3) node[midway,left] {$H$};
+  \node[ink] at (5.1,-.32) {A band of width $X$ with both end pieces};
+ \end{scope}
+\end{tikzpicture}\par
+\endgroup
+
+Summing the stacks, the four ends and the area increase from $L$ to $S$ gives
+\[
+ \begin{aligned}
+ C(L)&\le 2Lz+8\sqrt{2z}\,H+
+ O(L z^2+H z^{5/8}+z^{-3/4}+\Delta/z)\\
+ &\le 2Lz+16\sqrt2\,\Delta z^{-3/2}
+       +O(L z^2+\Delta z^{-11/8}+z^{-3/4}+\Delta/z).
+ \end{aligned}
+\]
+The main terms sum to $(10/3)Lz=K L^{3/5}\Delta^{2/5}$. The relative error tends to zero
+when $\Delta L^{3/7}\to\infty$, since $z^{3/4}/\Delta$ tends to zero precisely then. In
+the whole range $\Delta\ge L^{-1/2}$ the additive error is $O(L^{11/20})$. For smaller
+$\Delta$ the grid gives $C(L)\le2L\Delta+\Delta^2=O(\sqrt L)$.
+
+\subsection{Uniformity}
+The upper bound just proved and (7.2) imply the relative assertion. They also yield the
+uniform additive formula by subsequences. If along a sequence $\Delta$ tends to a
+positive limit, use the relative result. If it tends to zero, use nonnegativity and the
+uniform upper bound to get $C(L)=o(L^{3/5})$. Compactness of $[0,1]$ finishes the
+proof.\qed
+
+\clearpage
+\section*{Formal proofs}
+The \SC{Sharp/Limits}{Lean proofs of the two limits} use finite
+estimates for the geometric covering problem. The
+\SC{Sharp/Upper}{explicit construction} proves, for every $L\ge1$,
+\[
+ C(L)\le K L^{3/5}\Delta^{2/5}+10^{13}L^{11/20}.
+\]
+For the relative limit it retains the finer error terms in
+\SC{Sharp/Errors}{the construction estimate}. The
+\SC{Sharp/ProfileLower}{formal lower bound} also gives
+$C(L)\ge(K-\epsilon)L^{3/5}\Delta^{2/5}$ for each $\epsilon>0$
+and all sufficiently large $L$ with $\Delta L^{3/7}\ge1$.
+This includes the transition, where the construction error
+$z^{-3/4}$ may still be comparable to the main term.
+
+The analytic exposition uses limiting arguments. The formal proof
+chooses \SC{Sharp/Middle}{intermediate scales} by powers and
+sets a positive margin on the column cap. Follow
+\SC{Sharp/Straight}{the straight sections},
+\SC{Sharp/SixCosts}{the joint overlap bound},
+\SC{Sharp/ChooseAxis}{the choice of direction} and
+\SC{Sharp/FiniteLower}{the two-span estimate} to
+\SC{Sharp/PriceMinimum}{the final minimization}.
+For the consequences see \SC{SharpComparison}{moving fractions},
+\SC{Sharp/Enlargement}{strict enlargement},
+\SC{GridThresholds}{the two grid thresholds},
+\SC{Inverse/Additive}{additive inversion},
+\SC{Inverse/Relative}{relative inversion} and
+\SC{Inverse/Deletions}{counts below a square}.
+This manuscript was prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{source1} H. Karaku\c{s},
+\paperlink{sharp-waste-at-a-fixed-fractional-part}{Sharp waste at a fixed fractional part},
+2026. The lower-bound argument and the diagrams of moving windows
+and staggered rows adapt the author's packing manuscripts
+\emph{Four orientations and the sharp waste constant} and
+\emph{The waste constant at fractional sides} (26 December 2026).
+The changes account for multiple coverage, overhang and the sign
+of the contact inequality.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{source2} A. Soifer,
+\href{https://www.wfnmc.org/mc20101.pdf\#page=10}{\emph{Building a Bridge III}},
+Mathematics Competitions 23 (2010), 27--38. See Problem 5 and Conjecture 14 on
+pp.~36--37.
+\bibitem{source3} Anonymous,
+\href{https://hexagonmath.org/pdf/2611.01452v1}{\emph{Wasted area in a square packed
+with unit squares}}, Hexagon 2611.01452v1, 2026, contributed by Alex Gerko,
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Background for phase
+transport, the diagonal frequency, and the covering question on p.~40.
+\bibitem{source4} H. Karaku\c{s},
+\paperlink{covering-a-square-with-unit-squares}{Covering a square with unit squares},
+2026. The construction and diagrams in Appendix~C refine the movable
+cuts of that paper. The method adapts X. Li's
+\href{https://github.com/lixc21/square-packing/tree/4070f3cc76f126a5db341c4f28f7589e13ab83e0}{three-phase
+packing argument}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0})
+as described in the
+\href{https://github.com/jlevy/squares/blob/main/docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md}{Squares
+Project review}.
+\bibitem{source5} The Squares Project,
+\href{https://squaremath.org/asymptotics.html}{\emph{Asymptotic Frontier}},
+A-047 and Q-008.
+\bibitem{source6} H. Karaku\c{s},
+\paperlink{the-first-extra-square-and-the-waste-transition}{The first extra square and the waste transition},
+2026. See also the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/BelowInteger/Relative.lean}{relative
+packing theorem}
+and the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Transition.lean}{packing
+count limit}.
+\end{thebibliography}
+\end{document}

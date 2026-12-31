@@ -18,10 +18,15 @@ open scoped ENNReal
 
 namespace SquarePacking.WastedSpace.SharpWaste.Charging
 
-structure Tube {ι : Type*} (tile : ι → UnitSquare) (δ : ℝ) where
+/-- A moving window. The defaults are the packing velocity and section
+angle. The transport and return estimates also apply to the fields of
+a cover. Packing-specific readiness still uses the default fields. -/
+structure Tube {ι : Type*} (tile : ι → UnitSquare) (δ : ℝ)
+    (velField : Point → ℝ := capVelocity tile δ)
+    (reading : TransportDirection → Point → ℝ := sectionAngle tile δ) where
   d : TransportDirection
   anchor : ℝ
-  F : TransverseFlow (d.sectionVelocity (capVelocity tile δ)) anchor
+  F : TransverseFlow (d.sectionVelocity velField) anchor
   a : ℝ
   b : ℝ
   l : ℝ
@@ -45,13 +50,15 @@ variable {ι : Type*} {tile : ι → UnitSquare} {δ ρ η κ : ℝ}
 
 namespace Tube
 
-variable (Q : Tube tile δ) (R : Work)
+section
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    (Q : Tube tile δ velField reading) (R : Work)
 
 def region := workingRegion Q.F Q.a Q.b Q.l Q.r
 
 def width (t : ℝ) := Q.F.position t Q.b - Q.F.position t Q.a
 
-def mean := wallMean Q.F Q.a Q.w Q.D Q.M (sectionAngle tile δ Q.d)
+def mean := wallMean Q.F Q.a Q.w Q.D Q.M (reading Q.d)
 
 def discrepancy (t : ℝ) := |Q.mean t - Q.slope|
 
@@ -62,6 +69,10 @@ def value := profile R.centers Q.discrepancy Q.transform Q.M Q.floor
 def total := variation Q.M (Q.value R) R.first R.last
 
 def slabValue (t : ℝ) := slabCost Q.discrepancy Q.transform Q.M Q.floor t
+
+end
+
+variable (Q : Tube tile δ) (R : Work)
 
 def phaseCost (t : ℝ) (q : ℂ) :=
   ∫ x in Icc (Q.F.position t Q.a) (Q.F.position t Q.b),
@@ -108,21 +119,24 @@ structure Ready (Q : Tube tile δ) (R : Work) (ρ η κ B H : ℝ) : Prop extend
   capped : 2 * B ≤ δ
   accuracy : affordable B Q.L H Q.D Q.slope δ ρ κ Q.floor
 
-theorem measurable : MeasurableSet Q.region :=
+variable {v : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    (T : Tube tile δ v reading)
+
+theorem measurable : MeasurableSet T.region :=
   (measurableSet_lt measurable_const measurable_snd).inter
     ((measurableSet_lt measurable_snd measurable_const).inter
-      ((measurableSet_lt ((Q.F.continuous_trajectory Q.a).measurable.comp measurable_snd)
+      ((measurableSet_lt ((T.F.continuous_trajectory T.a).measurable.comp measurable_snd)
         measurable_fst).inter (measurableSet_lt measurable_fst
-          ((Q.F.continuous_trajectory Q.b).measurable.comp measurable_snd))))
+          ((T.F.continuous_trajectory T.b).measurable.comp measurable_snd))))
 
-theorem bounded : ∃ C, ∀ p ∈ Q.region, ‖p‖ ≤ C := by
+theorem bounded : ∃ C, ∀ p ∈ T.region, ‖p‖ ≤ C := by
   obtain ⟨A,ha⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (s := Icc Q.l Q.r) (Q.F.continuous_trajectory Q.a).continuousOn
+    (s := Icc T.l T.r) (T.F.continuous_trajectory T.a).continuousOn
   obtain ⟨B,hb⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (s := Icc Q.l Q.r) (Q.F.continuous_trajectory Q.b).continuousOn
-  refine ⟨max (max A B) (max |Q.l| |Q.r|),?_⟩
+    (s := Icc T.l T.r) (T.F.continuous_trajectory T.b).continuousOn
+  refine ⟨max (max A B) (max |T.l| |T.r|),?_⟩
   rintro p ⟨l,r,u,v⟩
-  have i : p.2 ∈ Icc Q.l Q.r := ⟨l.le,r.le⟩
+  have i : p.2 ∈ Icc T.l T.r := ⟨l.le,r.le⟩
   have a := ha _ i
   have b := hb _ i
   rw [Real.norm_eq_abs] at a b
@@ -130,8 +144,8 @@ theorem bounded : ∃ C, ∀ p ∈ Q.region, ‖p‖ ≤ C := by
   apply max_le_max
   · exact abs_le.mpr ⟨by linarith [abs_le.mp a,le_max_left A B],
       by linarith [abs_le.mp b,le_max_right A B]⟩
-  exact abs_le.mpr ⟨by linarith [abs_le.mp (le_max_left |Q.l| |Q.r|)],
-    by linarith [abs_le.mp (le_max_right |Q.l| |Q.r|)]⟩
+  exact abs_le.mpr ⟨by linarith [abs_le.mp (le_max_left |T.l| |T.r|)],
+    by linarith [abs_le.mp (le_max_right |T.l| |T.r|)]⟩
 
 end Tube
 

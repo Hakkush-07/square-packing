@@ -73,9 +73,9 @@ theorem integrableOn_horizontal_distance
   exact (norm_sub_le ..).trans_eq (by rw [one])
 
 /-- Pull back the entire rotated box before using physical flatness. -/
-theorem horizontal_offset_integral
-    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r) :
+theorem horizontal_offset_of_integrable
+    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r)
+    (hi : IntegrableOn (fun p => ‖horizontalCharacter tile p - b‖) (box frame.center r)) :
     let F := rotatedPhase tile frame .horizontal
     (∫ u in box 0 R, ‖gridPhase (horizontalOffset frame u) * F u - b‖) ≤
       ∫ p in box frame.center r, ‖horizontalCharacter tile p - b‖ := by
@@ -95,7 +95,15 @@ theorem horizontal_offset_integral
     exact box_mono _ sub (sectionCoord_inside .vertical frame hp)
   change (∫ u in box 0 R, w u) ≤ _
   rw [← sw, ← lift, eq]
-  exact setIntegral_mono_set (integrableOn_horizontal_distance hd _ _ _)
+  exact setIntegral_mono_set hi
     (ae_of_all _ fun _ => norm_nonneg _) (Filter.Eventually.of_forall inside)
+
+theorem horizontal_offset_integral
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r) :
+    let F := rotatedPhase tile frame .horizontal
+    (∫ u in box 0 R, ‖gridPhase (horizontalOffset frame u) * F u - b‖) ≤
+      ∫ p in box frame.center r, ‖horizontalCharacter tile p - b‖ :=
+  horizontal_offset_of_integrable frame b sub (integrableOn_horizontal_distance hd _ _ _)
 
 end SquarePacking.WastedSpace.SharpWaste

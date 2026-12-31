@@ -27,6 +27,7 @@ Write $s(n)$ for the least side holding $n$ tiles, $P(x)$ for the most tiles tha
 
 | Other research areas | Main question |
 | --- | --- |
+| [Square covering](docs/square-covering.md) | How many unit squares cover a square of side $L$? How many more do we need to cover even a tiny enlargement of a grid? |
 | [Cube packing](docs/finite-cube-packing.md) | How many unit cubes fit in a larger cube? How does [wasted volume](docs/cubic-asymptotics.md) grow with its side length? |
 | [Hypercube packing](docs/hypercube-packing.md) | Which packing bounds hold in every dimension, and how do they change as the dimension grows? |
 | [Unavoidable sets](docs/unavoidable-sets.md) and [piercing](docs/piercing-density.md) | How few points can meet every possible tile in a box? How sparse can they be in the plane? |
@@ -59,6 +60,7 @@ Hakan Karakuş licenses the manuscripts in `papers/` and their included sources,
 - The [square certificate sources and notices](verification/external/square-packing/PROVENANCE.md) cover Hosono’s measures, Joost de Winter’s checker and constructions, and the Squares Project data.
 - The [grid deficiency certificates](verification/external/grid-deficiency/README.md#sources-and-reconstruction) credit the original packings and the Squares Project atlas data under CC BY 4.0.
 - The [Göbel packing credits](verification/external/goebel/README.md#sources-and-licenses) document the 688-square certificate, the adapted 972-square layout and 38 other comparison layouts under CC BY 4.0.
+- The [square covering credits](docs/projects.md#from-packing-to-covering) identify the packing arguments adapted for overlap and overhang under CC BY 4.0.
 - The [six-deletion verifier](verification/external/six-deletions/README.md#sources-and-licenses) includes Poojan Vachharajani’s line data and de Winter’s finite certificates.
 - The [seven-deletion checks](verification/external/seven-deletions/README.md#sources-and-licenses) adapt de Winter’s MIT-licensed verifier.
 - The eight-deletion checks include [MIT notices for asa.jp and Joost de Winter](verification/external/eight-deletions/README.md#sources) and [credits for the selector fields derived from Vachharajani’s table](verification/external/eight-deletions/selectors/NOTICE).

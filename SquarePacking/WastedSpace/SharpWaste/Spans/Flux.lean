@@ -23,10 +23,11 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
-variable {α : Type*} {S : Finset α} {T : α → Tube tile δ} {U : α → Work}
+variable {α : Type*} {S : Finset α} {T : α → Tube tile δ velField reading} {U : α → Work}
     {d : TransportDirection} {v : Point → ℝ} {A : ℝ}
 
 def lineFlux (v : Point → ℝ) (t : ℝ) :=
@@ -70,7 +71,7 @@ theorem flux_estimate {a b : α → ℝ} (hv : ContDiff ℝ 1 v)
   exact add_le_add (setLIntegral_le_lintegral ..)
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (c.variation ab sep) na))
 
-structure Pieces (S : Finset α) (T : α → Tube tile δ) (U : α → Work)
+structure Pieces (S : Finset α) (T : α → Tube tile δ velField reading) (U : α → Work)
     (d : TransportDirection) (K : ℝ) : Prop where
   width : ∀ i ∈ S, (T i).a < (T i).b
   parallel : Parallel T
@@ -78,11 +79,11 @@ structure Pieces (S : Finset α) (T : α → Tube tile δ) (U : α → Work)
   data : ∀ i ∈ S, PieceData (T i) (U i) K
 
 theorem Pieces.rates (p : Pieces S T U d K)
-    (hv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
-    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity (capVelocity tile δ) z| ≤ A)
+    (hv : ContDiff ℝ 1 (d.sectionVelocity velField))
+    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity velField z| ≤ A)
     (c : Gate χ) (t : ℝ) :
     (∑ i ∈ S, ENNReal.ofReal (rate (T i) (U i) χ t)) ≤
-      lineFlux (d.sectionVelocity (capVelocity tile δ)) t + ENNReal.ofReal (A * 2) := by
+      lineFlux (d.sectionVelocity velField) t + ENNReal.ofReal (A * 2) := by
   classical
   let L := S.filter fun i => t ∈ Icc (U i).first (U i).last
   let a (i) := (T i).F.position t (T i).a

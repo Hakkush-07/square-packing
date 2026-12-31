@@ -22,18 +22,19 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
 
-structure PieceData (Q : Tube tile δ) (R : Work) (K : ℝ) : Prop where
+structure PieceData (Q : Tube tile δ velField reading) (R : Work) (K : ℝ) : Prop where
   order : Q.a ≤ Q.b
-  flow : Continuous (Q.d.sectionVelocity (capVelocity tile δ))
+  flow : Continuous (Q.d.sectionVelocity velField)
   cont : Continuous (Q.value R)
   cap : ∀ t, trace Q R t ∈ Icc 0 K
   time : Icc R.first R.last ⊆ Ioo Q.l Q.r
 
-theorem data_of_ready {ρ η κ B H : ℝ} (r : Q.Ready R ρ η κ B H)
+theorem data_of_ready {Q : Tube tile δ} {ρ η κ B H : ℝ} (r : Q.Ready R ρ η κ B H)
     (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
     (hp : 0 < δ) (hs : δ ≤ Real.pi / 8) (nk : 0 ≤ K)
     (eq : Q.transform = compareAt K Q.slope (Q.floor / Q.M)) : PieceData Q R K := by
@@ -49,17 +50,17 @@ theorem data_of_ready {ρ η κ B H : ℝ} (r : Q.Ready R ρ η κ B H)
   intro t ht
   exact ⟨by linarith [ht.1,r.start],by linarith [ht.2,r.stop]⟩
 
-def sectionSignal (Q : Tube tile δ) (R : Work) (t : ℝ) :=
+def sectionSignal (Q : Tube tile δ velField reading) (R : Work) (t : ℝ) :=
   Q.width t * trace Q R t
 
-def testWeight (Q : Tube tile δ) (χ ψ : ℝ → ℝ) (t : ℝ) :=
+def testWeight (Q : Tube tile δ velField reading) (χ ψ : ℝ → ℝ) (t : ℝ) :=
   aperture Q χ t * ψ t
 
-def fee (Q : Tube tile δ) (R : Work) (χ ψ g : ℝ → ℝ) (K t s x : ℝ) :=
+def fee (Q : Tube tile δ velField reading) (R : Work) (χ ψ g : ℝ → ℝ) (K t s x : ℝ) :=
   sectionSignal Q R x * (∫ u in uIcc t s, g u) +
     K * ψ x * (∫ u in uIcc t s, rate Q R χ u)
 
-def pay (Q : Tube tile δ) (R : Work) (χ ψ g : ℝ → ℝ) (K h x : ℝ) :=
+def pay (Q : Tube tile δ velField reading) (R : Work) (χ ψ g : ℝ → ℝ) (K h x : ℝ) :=
   ENNReal.ofReal (sectionSignal Q R x) * sweep volume (fun u => ENNReal.ofReal (g u)) h x +
     ENNReal.ofReal (K * ψ x) * sweep volume (fun u => ENNReal.ofReal (rate Q R χ u)) h x
 

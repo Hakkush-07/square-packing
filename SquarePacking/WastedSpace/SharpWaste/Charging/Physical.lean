@@ -22,8 +22,10 @@ namespace SquarePacking.WastedSpace.SharpWaste.Charging
 
 namespace Tube
 
+section
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    (Q : Tube tile δ) (R : Work) (ν : Measure ℝ)
+    (Q : Tube tile δ velField reading) (R : Work) (ν : Measure ℝ)
 
 def withEnds :=
   ν.restrict (Ioc R.first R.last) +
@@ -35,6 +37,11 @@ def strip := {p : Point | p.2 ∈ Ioo (Q.F.position p.1 Q.a) (Q.F.position p.1 Q
 def physicalMass :=
   (((Q.withEnds R ν).prod volume).restrict Q.strip).map
     (fun p : Point => Q.d.physical p.swap)
+
+end
+
+variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
+    (Q : Tube tile δ) (R : Work) (ν : Measure ℝ)
 
 theorem physical_total :
     Q.physicalMass R ν univ = Q.interiorMass R ν + ∑ b, Q.jump R b := by

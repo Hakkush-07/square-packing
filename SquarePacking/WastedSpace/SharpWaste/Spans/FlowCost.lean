@@ -21,10 +21,11 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
-variable {α : Type*} {S : Finset α} {T : α → Tube tile δ} {U : α → Work}
+variable {α : Type*} {S : Finset α} {T : α → Tube tile δ velField reading} {U : α → Work}
     {d : TransportDirection} {v : Point → ℝ} {A : ℝ}
 
 theorem total_flux :

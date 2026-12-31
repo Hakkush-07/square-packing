@@ -56,6 +56,8 @@ Here $W^{(4)}$ allows at most four orientations, chosen separately at each side 
 = \frac{10}{3}(6\sqrt{2})^{2/5}=7.8405268168\ldots
 ```
 
+The [unrestricted covering problem](square-covering.md#covering-excess-and-packing-waste) has exactly the same leading term at every fixed $0<r<1$. Its excess $C(k+r)$ counts how much tile area is spent on overlaps and overhangs. At half-integers the common coefficient can also be written $10(2/3)^{3/5}$.
+
 For each fixed $0<r<1$, **four orientations are necessary and sufficient** for the sharp coefficient. The [strict gap](orientations.md#three-orientation-gap) and the [shared-tilt construction](orientations.md#how-close-can-three-orientations-get) give
 
 ```math
@@ -178,7 +180,7 @@ Measure the inclination in radians, cap it at $L^{-3/10}$ and set it to zero off
 \int_{\mathbb R} a(x,y)^2\,dy > 2(1-r)-3u.
 ```
 
-The same columns satisfy the inequality for the [smoothed signed angle](../SquarePacking/WastedSpace/SharpWaste/SignedCap.lean#L84) with cap $u$ and smoothing radius $1/200$. [Averaging the kernel with its quarter turn](../SquarePacking/WastedSpace/SharpWaste/TurnKernel.lean#L60) keeps its total mass equal to one and gives the same smoothing rule in both directions. Both estimates also hold for rows, with their own exceptional set. At $r=1/4$, $1/2$ and $3/4$ the thresholds approach $3/2$, $1$ and $1/2$ respectively.
+The same columns satisfy the inequality for the [smoothed signed angle](../SquarePacking/WastedSpace/SharpWaste/SignedCap.lean#L84) with cap $u$ and smoothing radius $1/200$. The [smoothing kernel](../SquarePacking/WastedSpace/SharpWaste/TurnKernel.lean#L113) has total mass one and is invariant under quarter turns and reflection across the diagonal. This gives the same smoothing rule in both directions. Both estimates also hold for rows, with their own exceptional set. At $r=1/4$, $1/2$ and $3/4$ the thresholds approach $3/2$, $1$ and $1/2$ respectively.
 
 The phase decreases along a moving path by a predicted amount $J\ge0$. The exit condition puts $r+J$ close to an integer. Once the error is smaller than $r$, that integer is at least one, so $J\ge1-r-o(1)$. The [comparison with straight lines](../SquarePacking/WastedSpace/SharpWaste/Straightening.lean#L86) charges the change to the transverse variation of the phase speed. The factor two comes from $\sec\theta-1\sim\theta^2/2$. For fixed $r$, the [comparison of both directions](#where-does-the-sharp-coefficient-come-from) turns this constraint into the sharp lower coefficient for $W(L)$.
 
@@ -332,7 +334,7 @@ Take windows with disjoint interiors in each direction and with the [anchor and 
 \sum_Q M_Q\,\mathrm{Var}(F_Q)\le (2+u)E.
 ```
 
-The sum includes **both directions** and both kinds of windows. On a long window, splitting the profile at a threshold gives [exactly two contributions](../SquarePacking/WastedSpace/SharpWaste/Charging/Exterior.lean#L85) whose variations add to the original one. On a restarted window, the third contribution uses the [actual moving width and both end jumps](../SquarePacking/WastedSpace/SharpWaste/Charging/Physical.lean#L82).
+The sum includes **both directions** and both kinds of windows. On a long window, splitting the profile at a threshold gives [exactly two contributions](../SquarePacking/WastedSpace/SharpWaste/Charging/Exterior.lean#L85) whose variations add to the original one. On a restarted window, the third contribution uses the [actual moving width and both end jumps](../SquarePacking/WastedSpace/SharpWaste/Charging/Physical.lean#L89).
 
 This gives [six terms](../SquarePacking/WastedSpace/SharpWaste/Charging/SixTerms.lean#L24), three in each direction. If the waste $E$ and the total restart cost are both $O(L^{3/5})$, [the sum of the six terms divided by $L^{3/5}$ is at most](../SquarePacking/WastedSpace/SharpWaste/Charging/Limit.lean#L40) $2E/L^{3/5}+o(1)$ as the ratio of weight mass to nominal width tends to one, the relative width error and $u$ vanish, and $K/N\to0$. For a [family in each direction](../SquarePacking/WastedSpace/SharpWaste/Spans/JointBudget.lean#L37), Lean [assigns a distinct restart entry](../SquarePacking/WastedSpace/SharpWaste/Spans/Allocation.lean#L60) to each internal end, even after the endpoints move.
 
@@ -415,6 +417,8 @@ For large $k$ and $0<r\le1/2$, [Gerko’s Theorem 3(a)](https://hexagonmath.org/
 ```
 
 The grid leaves $2kr+r^2$ uncovered, so its leading coefficient is $2c$. The [four-orientation construction](../SquarePacking/WastedSpace/Transition/Upper.lean#L37) gives the competing coefficient $2A$. At $c=A$ the two agree. Above $A$ an optimal packing gains order $k^{3/5}$ tiles over the grid.
+
+**Covering the enlarged square.** The coefficient $2A$ has a second interpretation. The least number of extra tiles needed to cover a square of some side strictly larger than $k$ is [asymptotic to the area added to pack one more tile](square-covering.md#why-a-tiny-increase-matters). Both are asymptotic to $2A k^{3/5}$.
 
 **Beyond the critical scale.** If $r\to0$ and $rk^{2/5}\to\infty$, [both limits](../SquarePacking/WastedSpace/Transition.lean#L115) are $2A$. This covers, for example, $r=k^{-1/3}$. It also gives the [sharp gap above the area bound](adding-squares.md#the-sharp-coefficient-for-sublinear-counts) for every positive $m=o(k)$.
 
@@ -534,6 +538,8 @@ W(k+r)=(1+o(1))\min\left\lbrace 2kr+r^2,\; F(r)k^{3/5}\right\rbrace,
 ```
 
 The grid term stays exact. For any fixed $\varepsilon>0$, multiplying only the second term inside the minimum by $1-\varepsilon$ gives an eventual [lower bound](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L26), and multiplying it by $1+\varepsilon$ gives an eventual [upper bound](../SquarePacking/WastedSpace/BelowInteger/Upper.lean#L114). This includes $r=0$, where both bounds vanish.
+
+For $0<r<1$ in the same range, the second term can be replaced by the [covering excess](../SquarePacking/SquareCovering/SharpComparison.lean) $C(k+r)$ without changing the asymptotic formula. The grid can make the two problems diverge sharply. At $r=k^{-2}$ it gives the exact waste $2/k+k^{-4}$ for $k\ge3$, while $C(k+r)\sim 2A k^{3/5}$.
 
 For example, with $\Delta=k^{-1/3}$ the leading term is $\frac{10}{3}(12\sqrt{2})^{2/5}k^{7/15}$. The $\sqrt L$ error in the earlier [four-orientation estimate](../papers/a-four-orientation-upper-bound-for-square-packing.pdf#page=9) is larger than this entire term.
 

@@ -21,10 +21,15 @@ namespace SquarePacking.WastedSpace.SharpWaste.Charging
 variable {α : Type*} {ι : Type} {tile : ι → UnitSquare}
     {δ ρ η κ τ loss : ℝ} {Q : α → Tube tile δ} {R : α → Work}
 
-def Parallel (Q : α → Tube tile δ) := ∀ i j, (Q i).d = (Q j).d →
+def Parallel {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    (Q : α → Tube tile δ velField reading) := ∀ i j, (Q i).d = (Q j).d →
   ∀ p, p ∈ (Q i).region → p ∈ (Q j).region → i = j
 
 namespace Parallel
+
+section
+variable {v : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    {Q : α → Tube tile δ v reading}
 
 open Classical in
 def windows (dis : Parallel Q) (R : α → Work) : Windows α where
@@ -37,16 +42,9 @@ def windows (dis : Parallel Q) (R : α → Work) : Windows α where
     all_goals contradiction
 
 variable (dis : Parallel Q)
-    (ready : ∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H)
 
 theorem region (i : α) : (dis.windows R).region (Q i).d i = (Q i).region := by
   simp [windows]
-
-include ready in
-theorem separated : Separated (dis.windows R) := by
-  intro d i
-  obtain ⟨_,_,T⟩ := ready i
-  exact T.slabs.separated
 
 theorem bound [Finite α] : ∃ C, ∀ d i p, p ∈ (dis.windows R).region d i → ‖p‖ ≤ C := by
   let := Fintype.ofFinite α
@@ -60,9 +58,20 @@ theorem bound [Finite α] : ∃ C, ∀ d i p, p ∈ (dis.windows R).region d i �
       (Finset.single_le_sum (f := fun i => |C i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i))
   contradiction
 
+end
+
+variable (dis : Parallel Q) (ready : ∀ i, ∃ B H, (Q i).Ready (R i) ρ η κ B H)
+
+include ready in
+theorem separated : Separated (dis.windows R) := by
+  intro d i
+  obtain ⟨_,_,T⟩ := ready i
+  exact T.slabs.separated
+
 end Parallel
 
-def slabTotal (Q : Tube tile δ) (R : Work) := ∑ t ∈ R.kept, Q.slabValue t
+def slabTotal {v : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    (Q : Tube tile δ v reading) (R : Work) := ∑ t ∈ R.kept, Q.slabValue t
 
 theorem slab_charges [Fintype α] {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L) (hl : 0 ≤ L)
     {Q : α → Tube P.pinwheelCompletion δ} (dis : Parallel Q)

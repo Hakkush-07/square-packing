@@ -64,6 +64,18 @@ Restricting the angles gives $s^{(j)}(n)\ge s(n)$ and $W^{(j)}(x)\ge W(x)$. The 
 
 [`orientation`](../SquarePacking/Geometry/LocalOrientation.lean#L26) · [`UnitSquare.inclination`](../SquarePacking/Geometry/AngularEnergy.lean#L44) · [`Packing.UsesAtMost`](../SquarePacking/WastedSpace/Orientations.lean#L23) · [Restricted side](../SquarePacking/WastedSpace/CompressionAngles/Interval.lean#L22) · [Restricted count](../SquarePacking/WastedSpace/Orientations.lean#L41) · [Restricted waste](../SquarePacking/WastedSpace/Orientations.lean#L46)
 
+## Square covering
+
+In [square covering](square-covering.md) every point of $[0,L]^2$ must belong to a closed unit square. The tiles can overlap and cross the walls. The [count and excess](../SquarePacking/SquareCovering/Basic.lean#L152) are related by $C(L)=N(L)-L^2$. The excess counts all tile area outside the target and each extra layer of coverage inside it.
+
+| Question | Packing | Covering |
+| --- | --- | --- |
+| At side $L$ | Most tiles $P(L)$ | Fewest tiles $N(L)$ |
+| With $n$ tiles | Least side $s(n)$ | [Greatest side](../SquarePacking/SquareCovering/Attainment.lean#L80) $S(n)$ |
+| Difference in area | Waste $W(L)=L^2-P(L)$ | Excess $C(L)=N(L)-L^2$ |
+
+Write $\Delta=\lceil L\rceil-L$, including $\Delta=0$ at integers. The [strict-enlargement count](../SquarePacking/SquareCovering/Enlargement.lean#L85) is $\Pi(k)=\min_{\epsilon>0}N(k+\epsilon)$. The jump is $\Pi(k)-k^2$. A superscript $(3)$ on any of $N,C,S,\Pi$ allows at most three orientations modulo a quarter turn, chosen for that cover.
+
 ## Covering measures
 
 For [covering measures](covering-measures.md), the board $B_L=(0,L)^2$ is open and the test tiles are closed. The set $\Theta$ specifies the allowed orientations. The minimum mass $\tau_\Theta(L)$ giving every test mass at least one equals the supremum of finite fractional packing weights, with pointwise capacity one even on tile boundaries.

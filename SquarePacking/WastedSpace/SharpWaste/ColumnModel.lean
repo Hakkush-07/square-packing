@@ -44,9 +44,9 @@ theorem column_error (tile : ι → UnitSquare) (frame : UnitSquare) (c : ℂ) (
     UnitSquare.coord_swapAxes, Prod.swap_swap, Prod.snd_swap, Prod.snd_swap, ← mul_sub,
     norm_mul, norm_gridPhase, one_mul]
 
-theorem column_transfer
-    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    (frame : UnitSquare) (c : ℂ) {R r : ℝ} (sub : 2 * r ≤ R) :
+theorem column_transfer_of_measurable
+    (frame : UnitSquare) (c : ℂ) {R r : ℝ} (sub : 2 * r ≤ R)
+    (meas : Measurable (rotatedPhase tile frame .horizontal)) :
     (∫ p in box frame.center r, ‖horizontalCharacter tile p - columnPhase frame c p‖) ≤
       ∫ u in box 0 R, ‖rotatedPhase tile frame .horizontal u - c‖ := by
   let w := fun u => ‖rotatedPhase tile frame .horizontal u - c‖
@@ -57,7 +57,7 @@ theorem column_transfer
     (frame.continuous_coord.measurable.measurableEmbedding frame.coord_injective)
     (fun u => w u.swap) (box 0 R)
   have int : IntegrableOn (fun p => w (frame.coord p).swap) (frame.coord ⁻¹' box 0 R) := by
-    have m := (measurable_rotatedPhase hd frame .horizontal).comp
+    have m := meas.comp
       (measurable_swap.comp frame.continuous_coord.measurable)
     have size : volume (frame.coord ⁻¹' box 0 R) ≠ ⊤ := by
       apply ne_top_of_le_ne_top (show volume (box frame.center (2 * R)) ≠ ⊤ from
@@ -75,6 +75,13 @@ theorem column_transfer
     (Filter.Eventually.of_forall fun p hp => box_mono _ sub (coord_in_double_box frame hp))
 
 /-- One model on the inner square, for both signs of the vertical shift. -/
+theorem column_transfer
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (c : ℂ) {R r : ℝ} (sub : 2 * r ≤ R) :
+    (∫ p in box frame.center r, ‖horizontalCharacter tile p - columnPhase frame c p‖) ≤
+      ∫ u in box 0 R, ‖rotatedPhase tile frame .horizontal u - c‖ :=
+  column_transfer_of_measurable frame c sub (measurable_rotatedPhase hd frame .horizontal)
+
 theorem local_column_model :
     ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ {ι : Type} (tile : ι → UnitSquare),
       (Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) →

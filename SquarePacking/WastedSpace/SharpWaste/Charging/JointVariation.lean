@@ -42,7 +42,9 @@ theorem Matched.total {S : Finset β} {D : β → Piece α η ρ κ} {F : Family
   · exact Finset.image_subset_iff.mpr (fun x hx => (fit x hx).1)
   · intro x hx
     obtain ⟨_, lo, hi, mid, width⟩ := fit x hx
-    rw [Contact.area, lo, hi, mid, width]
+    have pos := (F.valid _ (fit x hx).1).nonneg hd
+    rw [mul_left_comm, ← lo, ← hi, ← mid, ← width]
+    exact mul_le_of_le_one_left pos ((le_abs_self _).trans_eq (D x.1).rows.unit)
   exact fun k hk _ => (F.valid k hk).nonneg hd
 
 theorem joint_variation {n : ℕ} {L : ℝ} (P : Packing (Fin n) L L) (hl : 0 ≤ L)

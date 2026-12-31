@@ -49,6 +49,20 @@ def main : IO Unit := do
       -- BelowInteger.lean itself is the earlier half-unit estimate.
       if dep != `SquarePacking.WastedSpace.BelowInteger && sharp.any (·.isPrefixOf dep) then
         throw <| IO.userError s!"WastedSpace.{entry} unexpectedly depends on {dep}"
+  -- The order results stand alone. The optimized construction uses
+  -- neither the covering lower estimates nor a packing waste theorem.
+  for entry in [`SquareCovering.Profile.Order, `SquareCovering.Order,
+      `SquareCovering.Comparison, `SquareCovering.Inverse.Deletions] do
+    let deps ← reachable graph (`SquarePacking ++ entry)
+    for dep in deps do
+      if (`SquarePacking.SquareCovering.Sharp).isPrefixOf dep then
+        throw <| IO.userError s!"{entry} unexpectedly depends on {dep}"
+  let upper ← reachable graph `SquarePacking.SquareCovering.Sharp.Upper
+  for dep in upper do
+    if [`SquarePacking.SquareCovering.Lower, `SquarePacking.SquareCovering.Rigidity,
+        `SquarePacking.SquareCovering.Profile.Gap, `SquarePacking.SquareCovering.Comparison,
+        `SquarePacking.WastedSpace].any (·.isPrefixOf dep) then
+      throw <| IO.userError s!"SquareCovering.Sharp.Upper unexpectedly depends on {dep}"
   -- A certificate uses arithmetic alone. The two finite transfer proofs are
   -- independent of each other and of the planar asymptotic lower bound.
   let geometry := [`CubePacking.Basic, `HypercubePacking.Basic]
@@ -69,6 +83,126 @@ def main : IO Unit := do
       -- path, middle-angle or signed-block arguments.
       (`Deficiency.SharpLimit, [`Deficiency.Coefficients.Paths, `Deficiency.Coefficients.Charging,
         `Deficiency.Coefficients.Middle, `Deficiency.Coefficients.Blocks]),
+      -- The explicit cover only needs the elementary covering problem.
+      (`SquareCovering.Construction.UpperBound, [`SquareCovering.Attainment,
+        `SquareCovering.Enlargement, `SquareCovering.Lower.Transfer, `WastedSpace]),
+      -- The covering lower bounds apply to every cover, independently of the construction.
+      (`SquareCovering.Lower.Transfer, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Attainment, `SquareCovering.Enlargement]),
+      (`SquareCovering.Rigidity.Away, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Attainment, `SquareCovering.Enlargement]),
+      (`SquareCovering.Rigidity.Detection, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Attainment, `SquareCovering.Enlargement]),
+      (`SquareCovering.Rigidity.Transport, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Attainment, `SquareCovering.Enlargement, `WastedSpace]),
+      (`SquareCovering.Rigidity.TransportBound, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Attainment, `SquareCovering.Enlargement, `WastedSpace]),
+      -- Build the two sides of the covering profile independently.
+      (`SquareCovering.Profile.Envelope, [`SquareCovering.Profile.Gap,
+        `SquareCovering.Rigidity.TransportBound, `SquareCovering.Lower.Transfer,
+        `SquareCovering.Comparison, `WastedSpace]),
+      (`SquareCovering.Profile.Gap, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Profile.Envelope, `SquareCovering.Profile.Block,
+        `SquareCovering.Comparison, `WastedSpace]),
+      (`SquareCovering.Profile.Order, [`SquareCovering.Comparison, `WastedSpace]),
+      -- Row selection and local multiplicity use no construction. Passing to
+      -- optimal covers uses the three-range profile, independently of the
+      -- optimized upper coefficient and the moving-window estimates.
+      (`SquareCovering.Sharp.Sections, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Profile.Envelope, `SquareCovering.Profile.Gap, `SquareCovering.Sharp.Upper,
+        `SquareCovering.Rigidity.Transport,
+        `SquareCovering.Rigidity.TransportBound, `SquareCovering.Comparison, `WastedSpace]),
+      (`SquareCovering.Sharp.Edges, [`SquareCovering.Construction.UpperBound,
+        `SquareCovering.Profile.Envelope, `SquareCovering.Profile.Gap, `SquareCovering.Sharp.Upper,
+        `SquareCovering.Comparison, `WastedSpace]),
+      (`SquareCovering.Sharp.Flux, [`SquareCovering.Sharp.Upper, `SquareCovering.Profile.Order,
+        `SquareCovering.Comparison, `WastedSpace]),
+      (`SquareCovering.Sharp.LocalEnergy, [`SquareCovering.Sharp.Upper, `SquareCovering.Profile.Gap,
+        `SquareCovering.Rigidity.TransportBound, `SquareCovering.Comparison, `WastedSpace]),
+      -- Local transport and the column estimates share analytic lemmas with
+      -- packing. They use neither the sharp construction nor the packing limit.
+      (`SquareCovering.Sharp.Transport, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.OptimalRatio, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SharedSlope, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.CoveringPairs, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SamplePairs, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.EligibleRows, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.CommonSlope, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.ShortProfile, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.Approximations, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.OneColumn, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.FirstMoment, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SampleChoice, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SpanMoment, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.ShortField, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SectionSupport, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.VariationMeasure, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.ShortAccount, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.ReturnPrice, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SpanBound, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.TwoSpans, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.UnusedExcess, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.JointOverlap, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.CommonOverlap, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.AxisLaunch, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SixCosts, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SelectedPayment, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.TwoSpans, `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.SpanLaunch, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.LowEnergy, [`SquareCovering.Sharp.Upper, `SquareCovering.Comparison,
+        `SquareCovering.Sharp.OptimalRatio, `WastedSpace.SharpWaste, `WastedSpace]),
+      -- Both estimates use the same scalar minimum. The lower proof must not
+      -- depend on the sharp construction or the packing comparison.
+      (`SquareCovering.Sharp.ProfileLower, [`SquareCovering.Sharp.Upper,
+        `SquareCovering.Sharp.Errors, `SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      (`SquareCovering.Sharp.Limits, [`SquareCovering.Comparison,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      -- Specializing to moving fractional parts still uses only covering estimates.
+      (`SquareCovering.Sharp.Fractions, [`SquareCovering.Comparison,
+        `WastedSpace.Row, `WastedSpace.Transition, `WastedSpace.BelowInteger.Relative,
+        `WastedSpace.SharpWaste, `WastedSpace]),
+      -- The strict-enlargement coefficient precedes the comparison with packing.
+      (`SquareCovering.Sharp.Enlargement, [`SquareCovering.Comparison,
+        `SquareCovering.SharpComparison, `WastedSpace.Row, `WastedSpace.Transition,
+        `WastedSpace.BelowInteger.Relative, `WastedSpace.SharpWaste, `WastedSpace]),
+      -- The inverse formulas use the covering laws and attainment directly.
+      (`SquareCovering.Inverse.Additive, [`SquareCovering.Comparison,
+        `SquareCovering.SharpComparison, `SquareCovering.Sharp.Enlargement,
+        `WastedSpace.Row, `WastedSpace.Transition, `WastedSpace]),
+      (`SquareCovering.Inverse.Deletions, [`SquareCovering.Comparison,
+        `WastedSpace.Row, `WastedSpace.Transition, `WastedSpace]),
+      -- The exponent proof is independent of the comparison with packing waste.
+      (`SquareCovering.Order, [`SquareCovering.Attainment, `SquareCovering.Comparison,
+        `WastedSpace, `WastedSpace.Orientations]),
+      (`SquareCovering.Strict, [`SquareCovering.Attainment, `SquareCovering.Rigidity.Away,
+        `SquareCovering.Rigidity.Transport, `WastedSpace]),
       (`Finite.Goebel, [`Finite.Measure, `WastedSpace]),
       (`Finite.Grid, [`Finite.HalfIntegers, `Finite.Goebel, `WastedSpace]),
       (`Finite.HalfIntegers, [`Finite.Endpoints, `Finite.Goebel, `WastedSpace]),

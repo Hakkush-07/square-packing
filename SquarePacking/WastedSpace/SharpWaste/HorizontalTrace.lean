@@ -21,11 +21,11 @@ namespace SquarePacking.WastedSpace.SharpWaste
 
 variable {ι : Type*} {tile : ι → UnitSquare} {M e : ℝ}
 
-theorem horizontal_trace_le
-    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+theorem horizontal_trace_of_measurable
     (frame : UnitSquare) (cos : 1 / 2 ≤ Real.cos frame.angle)
     (hm : 0 < M) (he : 0 < e) {g : ℝ → ℝ} (ig : IntegrableOn g (spanI (2 * M)))
     (ng : ∀ x, 0 ≤ g x) {c : ℂ}
+    (meas : Measurable (affineError tile frame c))
     (point : ∀ p ∈ box frame.center (M / e),
       affineError tile frame c p ≤ g (e * (frame.coord p).1))
     (y : ℝ) (hy : y ∈ Icc (frame.center.2 - M / e) (frame.center.2 + M / e))
@@ -53,7 +53,7 @@ theorem horizontal_trace_le
     rw [eq]
     exact point (x, y) ⟨hx, hy⟩
   have mf : Measurable f :=
-    (measurable_affineError hd frame c).comp (measurable_id'.prodMk measurable_const)
+    meas.comp (measurable_id'.prodMk measurable_const)
   have int : IntegrableOn f (Icc a b) := by
     apply ij.mono' mf.aestronglyMeasurable
     filter_upwards [ae_restrict_mem measurableSet_Icc] with x hx
@@ -66,6 +66,19 @@ theorem horizontal_trace_le
     _ ≤ 2 * k * (∫ x in Icc a b, g (k * x + d)) :=
       mul_le_mul eb step (integral_nonneg nf) (by positivity)
     _ ≤ _ := by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left cost (by norm_num)
+
+theorem horizontal_trace_le
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (cos : 1 / 2 ≤ Real.cos frame.angle)
+    (hm : 0 < M) (he : 0 < e) {g : ℝ → ℝ} (ig : IntegrableOn g (spanI (2 * M)))
+    (ng : ∀ x, 0 ≤ g x) {c : ℂ}
+    (point : ∀ p ∈ box frame.center (M / e),
+      affineError tile frame c p ≤ g (e * (frame.coord p).1))
+    (y : ℝ) (hy : y ∈ Icc (frame.center.2 - M / e) (frame.center.2 + M / e))
+    (I : Set ℝ) (hI : I ⊆ Icc (frame.center.1 - M / e) (frame.center.1 + M / e)) :
+    e * (∫ x in I, affineError tile frame c (x, y)) ≤ 2 * ∫ x in spanI (2 * M), g x :=
+  horizontal_trace_of_measurable frame cos hm he ig ng (measurable_affineError hd frame c)
+    point y hy I hI
 
 /-- A uniform horizontal trace bound integrates to the two-dimensional
 area estimate with no change in the error per unit transverse length. -/

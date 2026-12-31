@@ -21,9 +21,9 @@ namespace SquarePacking.WastedSpace.SharpWaste
 
 variable {ι : Type*} {tile : ι → UnitSquare}
 
-theorem vertical_offset_integral
-    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r) :
+theorem vertical_offset_of_integrable
+    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r)
+    (hi : IntegrableOn (fun p => ‖verticalCharacter tile p - b‖) (box frame.center r)) :
     let F := rotatedPhase tile frame .vertical
     (∫ u in box 0 R, ‖gridPhase (horizontalOffset frame.swapAxes u) * F u - b‖) ≤
       ∫ p in box frame.center r, ‖verticalCharacter tile p - b‖ := by
@@ -45,8 +45,16 @@ theorem vertical_offset_integral
     exact box_mono _ sub (sectionCoord_inside .vertical frame hp)
   change (∫ u in box 0 R, w u) ≤ _
   rw [← lift, eq]
-  exact setIntegral_mono_set (integrableOn_vertical_distance hd _ _ _)
+  exact setIntegral_mono_set hi
     (ae_of_all _ fun _ => norm_nonneg _) (Filter.Eventually.of_forall inside)
+
+theorem vertical_offset_integral
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (b : ℂ) {R r : ℝ} (sub : 2 * R ≤ r) :
+    let F := rotatedPhase tile frame .vertical
+    (∫ u in box 0 R, ‖gridPhase (horizontalOffset frame.swapAxes u) * F u - b‖) ≤
+      ∫ p in box frame.center r, ‖verticalCharacter tile p - b‖ :=
+  vertical_offset_of_integrable frame b sub (integrableOn_vertical_distance hd _ _ _)
 
 theorem exists_vertical_test
     (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)

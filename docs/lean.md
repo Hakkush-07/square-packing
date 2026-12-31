@@ -25,6 +25,7 @@ For another example, build the module on its first `import` line. The `open` lin
 | [Finite square packings](#finite-square-packings) | [`Finite.EightDeletions`](../SquarePacking/Finite/EightDeletions.lean) | [Exact values and bounds by count](finite-square-packing.md) |
 | [Göbel packings](#göbel-packings) | [`Finite.Goebel.Cutoffs`](../SquarePacking/Finite/Goebel/Cutoffs.lean) | [Improving staircases and strips](goebel-packings.md) |
 | [Rectangle packing](#rectangle-packing) | [`Finite.Narrow`](../SquarePacking/Finite/Narrow.lean) | [Height at a given width](square-packing.md#narrow-rectangles) |
+| [Square covering](#square-covering) | [`SquareCovering`](../SquarePacking/SquareCovering.lean) | [Three ranges of excess, the sharp coefficient and strict enlargement](square-covering.md) |
 | [Cube packing](#cube-packing) | [`CubePacking.SixFace`](../SquarePacking/CubePacking/SixFace.lean) | [Finite counts](finite-cube-packing.md) and [wasted volume](cubic-asymptotics.md) |
 | [Hypercube packing](#hypercube-packing) | [`HypercubePacking.OneDeletion`](../SquarePacking/HypercubePacking/OneDeletion.lean) | [Deleting one tile](hypercube-packing.md) |
 | [Unavoidable sets and piercing](#unavoidable-sets-and-piercing) | [`Piercing`](../SquarePacking/Piercing.lean) | [Finite boxes](unavoidable-sets.md) and [planar density](piercing-density.md) |
@@ -66,7 +67,7 @@ open SquarePacking.WastedSpace
 | [Selecting windows](wasted-space.md#how-long-can-a-phase-fit-persist) | [Long windows](../SquarePacking/WastedSpace/SharpWaste/LongScale.lean#L104), [eligible rows](../SquarePacking/WastedSpace/SharpWaste/EligibleRows.lean#L23) and [piece count](../SquarePacking/WastedSpace/SharpWaste/SelectedCount.lean#L51) | [Budget on entering labels](../SquarePacking/WastedSpace/SharpWaste/LabelBudget.lean#L38), [short fits](../SquarePacking/WastedSpace/SharpWaste/ShortTraces.lean#L30), [separation](../SquarePacking/WastedSpace/SharpWaste/LongWindow.lean#L23) and [anchor charge](../SquarePacking/WastedSpace/SharpWaste/AnchorCharge.lean#L23) |
 | [Comparing sections](wasted-space.md#how-long-can-a-phase-fit-persist) | [Common slope](../SquarePacking/WastedSpace/SharpWaste/SelectedSlope.lean#L32) and [comparison costs](../SquarePacking/WastedSpace/SharpWaste/ComparisonCost.lean#L51) | [Normalized error](../SquarePacking/WastedSpace/SharpWaste/SlopeScale.lean#L26), [weighted average](../SquarePacking/WastedSpace/SharpWaste/Comparison.lean#L82) and [trims](../SquarePacking/WastedSpace/SharpWaste/SelectedCount.lean#L110) |
 | [Staggered rows and long contacts](wasted-space.md#how-can-both-directions-share-the-same-waste) | [Row persistence](../SquarePacking/WastedSpace/SharpWaste/Charging/PackingPersistence.lean#L22), [slab selection](../SquarePacking/WastedSpace/SharpWaste/Charging/WindowSlabs.lean#L29) and [joint finite estimate](../SquarePacking/WastedSpace/SharpWaste/Charging/Accuracy.lean#L56) | [Upper row fit](../SquarePacking/WastedSpace/SharpWaste/Charging/UpperLift.lean#L22), [slab variation](../SquarePacking/WastedSpace/SharpWaste/Charging/InterfaceVariation.lean#L24), [contact area](../SquarePacking/WastedSpace/SharpWaste/Charging/JointCharge.lean#L81) and [contact matching](../SquarePacking/WastedSpace/SharpWaste/Charging/Assigned.lean#L53) |
-| [Common variation budget](wasted-space.md#how-can-both-directions-share-the-same-waste) | [Whole intervals](../SquarePacking/WastedSpace/SharpWaste/Charging/CommonCharge.lean#L56), [six terms](../SquarePacking/WastedSpace/SharpWaste/Charging/SixTerms.lean#L24), [uniform choices](../SquarePacking/WastedSpace/SharpWaste/Charging/Stage.lean#L24) and [limit](../SquarePacking/WastedSpace/SharpWaste/Charging/Limit.lean#L40) | [Window inputs](../SquarePacking/WastedSpace/SharpWaste/Charging/Prepare.lean#L43), [endpoint averages](../SquarePacking/WastedSpace/SharpWaste/Charging/Endpoint.lean#L36), [derivative bound](../SquarePacking/WastedSpace/SharpWaste/Charging/SmoothPrice.lean#L74), [variation split](../SquarePacking/WastedSpace/SharpWaste/Charging/VariationSplit.lean#L75) and [physical measure](../SquarePacking/WastedSpace/SharpWaste/Charging/Physical.lean#L82) |
+| [Common variation budget](wasted-space.md#how-can-both-directions-share-the-same-waste) | [Whole intervals](../SquarePacking/WastedSpace/SharpWaste/Charging/CommonCharge.lean#L56), [six terms](../SquarePacking/WastedSpace/SharpWaste/Charging/SixTerms.lean#L24), [uniform choices](../SquarePacking/WastedSpace/SharpWaste/Charging/Stage.lean#L24) and [limit](../SquarePacking/WastedSpace/SharpWaste/Charging/Limit.lean#L40) | [Window inputs](../SquarePacking/WastedSpace/SharpWaste/Charging/Prepare.lean#L43), [endpoint averages](../SquarePacking/WastedSpace/SharpWaste/Charging/Endpoint.lean#L36), [derivative bound](../SquarePacking/WastedSpace/SharpWaste/Charging/SmoothPrice.lean#L74), [variation split](../SquarePacking/WastedSpace/SharpWaste/Charging/VariationSplit.lean#L75) and [physical measure](../SquarePacking/WastedSpace/SharpWaste/Charging/Physical.lean#L89) |
 | [Selecting and charging restart pieces](wasted-space.md#how-long-can-a-phase-fit-persist) | [Both families](../SquarePacking/WastedSpace/SharpWaste/Spans/CommonScale.lean#L97), [selection in either direction](../SquarePacking/WastedSpace/SharpWaste/Spans/Directions.lean#L28) and [trim losses](../SquarePacking/WastedSpace/SharpWaste/Spans/Guaranteed.lean#L58) | [Internal ends](../SquarePacking/WastedSpace/SharpWaste/Spans/Allocation.lean#L60), [section mass](../SquarePacking/WastedSpace/SharpWaste/Spans/JointSections.lean#L26) and [joint budget](../SquarePacking/WastedSpace/SharpWaste/Spans/JointBudget.lean#L37) |
 | [Signed returns and the sharp coefficient](wasted-space.md#where-does-the-sharp-coefficient-come-from) | [Path pairs](../SquarePacking/WastedSpace/SharpWaste/Spans/ComparisonPairs.lean#L24), [energy](../SquarePacking/WastedSpace/SharpWaste/Spans/EnergyBudget.lean#L38), [signed return](../SquarePacking/WastedSpace/SharpWaste/Spans/JumpBudget.lean#L34) and [finite error bound](../SquarePacking/WastedSpace/SharpWaste/Spans/FiniteEnergy.lean#L82) | [Four spans](../SquarePacking/WastedSpace/SharpWaste/Spans/AllSpans.lean#L83), [minimum](../SquarePacking/WastedSpace/SharpWaste/Spans/Minimum.lean#L54), [both asymptotics](../SquarePacking/WastedSpace.lean#L105), [ratio limits](../SquarePacking/WastedSpace.lean#L127) and [half-integer limit](../SquarePacking/WastedSpace.lean#L136) |
 | [Waste throughout the row](wasted-space.md#one-formula-across-the-row) | [Uniform formula](../SquarePacking/WastedSpace/Row.lean#L20) · [Moving fractional parts](../SquarePacking/WastedSpace/Row.lean#L29) · [Range of limits](../SquarePacking/WastedSpace/Row.lean#L79) | [Energy on an interval](../SquarePacking/WastedSpace/SharpWaste/Spans/LineLower.lean#L31), [span tests on varying boards](../SquarePacking/WastedSpace/SharpWaste/Spans/AllSpans.lean#L25), [interior lower bound](../SquarePacking/WastedSpace/Row/Interior.lean#L25) and [all extra-tile packings](../SquarePacking/WastedSpace/Row/Uniform.lean#L21). |
@@ -505,6 +506,231 @@ example (h : Narrow.LocalBounds) {W H : ℝ} (lo : 1 ≤ W) (hi : W < 2)
 ```
 
 The [narrow rectangle theorem](../SquarePacking/Finite/Narrow.lean) combines [separating slopes](../SquarePacking/Finite/Narrow/Walk.lean), [total variation](../SquarePacking/Finite/Narrow/Variation.lean) and [parity](../SquarePacking/Finite/Narrow/Parity.lean). See also the [unique minimizing slope](../SquarePacking/Finite/Narrow/Minimum.lean) and the [matching packings](../SquarePacking/Finite/Narrow/Construction.lean).
+
+## Square covering
+
+The two [covering papers](../papers/README.md#square-covering) start with the geometric covering problem. The [weighted covering measures](#covering-measures) used for packing bounds have a separate library.
+
+| Where to read the argument | Where to start in Lean |
+| --- | --- |
+| [Profile paper, Theorems 1–2](../papers/covering-a-square-with-unit-squares.pdf) | [Profile](../SquarePacking/SquareCovering/Profile/Order.lean) · [Strict enlargement and half-integers](../SquarePacking/SquareCovering/Order.lean) · [Exact reset](../SquarePacking/SquareCovering/Construction/Reset.lean) |
+| [Profile paper, §§7–14](../papers/covering-a-square-with-unit-squares.pdf#page=8) | [Wall transport guide](square-covering-transport.md) · [One-sided inequality](../SquarePacking/SquareCovering/Profile/Gap.lean) |
+| [Sharp paper, §§1–7](../papers/the-leading-cost-of-covering-a-square.pdf#page=2) | [Straight sections](../SquarePacking/SquareCovering/Sharp/Straight.lean) · [Choice of direction](../SquarePacking/SquareCovering/Sharp/CheapDirection.lean) · [Lower coefficient](../SquarePacking/SquareCovering/Sharp/ProfileLower.lean) |
+| [Sharp paper, Appendix C](../papers/the-leading-cost-of-covering-a-square.pdf#page=32) | [Construction](../SquarePacking/SquareCovering/Sharp/Upper.lean) · [Both limits](../SquarePacking/SquareCovering/Sharp/Limits.lean) |
+| [Sharp paper, §§8–9](../papers/the-leading-cost-of-covering-a-square.pdf#page=19) | [Moving fractions](../SquarePacking/SquareCovering/SharpComparison.lean) · [Grid thresholds](../SquarePacking/SquareCovering/GridThresholds.lean) · [Inverse law](../SquarePacking/SquareCovering/Inverse/Additive.lean) · [Deletions](../SquarePacking/SquareCovering/Inverse/Deletions.lean) |
+
+For [covers by unit squares](square-covering.md), `extra b k` is the fewest tiles beyond $k^2$ needed to cover a square of some side strictly larger than $k$. The orientation budget `b` can be `⊤` for unrestricted covers or `3` for up to three orientations.
+
+```lean
+import SquarePacking.SquareCovering.Order
+open SquarePacking.SquareCovering
+
+#check three_orientation_upper
+#check excess_away_from_next_integer
+#check extra_theta
+#check extra_not_sqrt
+#check half_integer
+#check side_stable
+```
+
+The [construction for strict enlargement](../SquarePacking/SquareCovering/Construction/UpperBound.lean) uses three orientations. The [lower bound](../SquarePacking/SquareCovering/Rigidity/TransportBound.lean) holds for every positive budget.
+
+For the [full profile](square-covering.md#approaching-an-integer-from-below), `profile L` evaluates `envelope L δ` at the gap to the next integer. The [upper bound](../SquarePacking/SquareCovering/Profile/Envelope.lean) allows unrestricted orientations. The [one-sided inequality](../SquarePacking/SquareCovering/Profile/Gap.lean) holds for every positive budget.
+
+```lean
+import SquarePacking.SquareCovering.Profile.Order
+open SquarePacking.SquareCovering
+
+#check profile_theta
+#check profile_upper
+#check excess_gap
+#check profile_lower
+#check Profile.first
+#check Profile.middle
+#check Profile.last
+#check Profile.transitions
+#check grid_order
+#check profile_integer
+```
+
+For the [sharp coefficient](square-covering.md#sharp-coefficient), write $\Delta=\lceil L\rceil-L$. The three statements concern the unrestricted minimum tile count.
+
+* `sharp_lower` gives coefficient $K-\epsilon$ for every sufficiently large side with $\Delta L^{3/7}\ge1$.
+* `sharp_relative` gives the limit $K=20/3^{3/5}$ when both $L$ and $\Delta L^{3/7}$ tend to infinity.
+* `sharp_additive` gives the error $o(L^{3/5})$ over all real sides, including integers.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.Limits
+open SquarePacking.SquareCovering
+
+#check sharp_lower
+#check sharp_relative
+#check sharp_additive
+#check Sharp.minimum
+#check sharp_upper
+#check sharp_upper_relative
+```
+
+To check one direction on its own, [Sharp.Upper](../SquarePacking/SquareCovering/Sharp/Upper.lean) gives the construction for $L\ge1$ and its relative estimate. [Sharp.ProfileLower](../SquarePacking/SquareCovering/Sharp/ProfileLower.lean) gives the last-range lower bound with the profile as normalization.
+
+For the [comparison with packing](square-covering.md#covering-excess-and-packing-waste), `fraction_comparison` allows $r_k\to r$ for any $0<r<1$. The example specializes it to a fixed fraction. For $0<r_k<1$ with $(1-r_k)k^{3/7}\to\infty$, `relative_comparison` takes the minimum of grid waste and covering excess.
+
+```lean
+import SquarePacking.SquareCovering.SharpComparison
+open SquarePacking SquarePacking.SquareCovering Filter Asymptotics
+
+example {r : ℝ} (pr : 0 < r) (hr : r < 1) :
+    (fun k : ℕ => excess ⊤ (k + r)) ~[atTop] (fun k : ℕ => minimumWaste (k + r)) :=
+  (fraction_comparison ⟨pr, hr⟩ tendsto_const_nhds).1
+
+#check moving_fraction_excess_limit
+#check fraction_excess_relative
+#check fraction_comparison
+#check half_integer_asymptotics
+#check relative_comparison
+#check inverse_square_waste
+#check inverse_square_contrast
+```
+
+For [strict enlargement](square-covering.md#why-a-tiny-increase-matters), the coefficient of the jump in tile count follows from the covering limits alone.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.Enlargement
+open SquarePacking.SquareCovering
+
+#check extra_limit
+#check extra_asymptotic
+```
+
+The [comparison with the first extra square](adding-squares.md#extra-packing-area-and-extra-covering-tiles) uses the packing limit as well. The example combines the three equivalences in `grid_thresholds`. The last theorem allows any eventually positive $m=o(k^{3/5})$ extra packed tiles.
+
+```lean
+import SquarePacking.SquareCovering.GridThresholds
+open SquarePacking SquarePacking.SquareCovering Filter Asymptotics
+
+example : extra ⊤ ~[atTop] (fun k : ℕ => minimumSide (k ^ 2 + 1) ^ 2 - (k : ℝ) ^ 2) := by
+  obtain ⟨count, strips, area⟩ := grid_thresholds
+  exact (count.trans strips).trans area
+
+#check extra_equivalent_area
+```
+
+For the [largest side with a given tile count](square-covering.md#largest-side-for-a-fixed-count), `sideCorrection` is the predicted shortfall from $\sqrt n$. The additive result includes squares. The ratio in `side_relative_limit` uses the nonsquare hypothesis so that the denominator is positive.
+
+```lean
+import SquarePacking.SquareCovering.Inverse.Additive
+open SquarePacking.SquareCovering
+
+#check sideCorrection
+#check side_additive
+#check side_relative
+#check side_relative_limit
+```
+
+The [estimates below a square count](square-covering.md#below-a-square-count) can be checked independently of the sharp coefficient. For $n=k^2-m$, `deletion_bounds` compares $n-S(n)^2$ with `deletionScale k m` when $k^{3/8}\le m\le k$. For smaller deletions, check the bounds on $k-S(n)$.
+
+```lean
+import SquarePacking.SquareCovering.Inverse.Deletions
+open SquarePacking.SquareCovering
+
+#check deletionScale
+#check deletion_bounds
+#check few_deletions
+#check one_deletion
+```
+
+For [tilt on straight sections](square-covering.md#tilt-on-straight-sections), `Sharp.SectionBound.read` specializes the estimate to an actual tile choice. The local version allows an angular error bounded by a fixed multiple of the excess in a disk. `Sharp.edge_mass` sums this local excess along the edges of the completed cover. `Sharp.active_comparison` proves the slope estimate needed for the flux bound, including points on tile boundaries.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.Transport
+open SquarePacking.SquareCovering
+
+#check optimal_straight_energy
+#check Sharp.exists_reading
+#check Sharp.SectionBound.read
+#check Sharp.straight_energy
+#check Sharp.local_straight_energy
+#check Sharp.completed_count
+#check Sharp.completed_density
+#check Sharp.edge_mass
+#check Sharp.completed_phase_error
+#check Sharp.active_comparison
+#check Sharp.active_flux
+#check Sharp.smooth_straight_energy
+#check Sharp.transport
+```
+
+For [small tilts and the two phase ratios](square-covering.md#which-tilts-carry-the-energy), `Sharp.low_energy` and `Sharp.optimal_ratio` apply throughout the last profile range, including the transition. The latter uses $x=(L/\Delta)^{1/120}$, so the tilt scale is $d=x^{-48}$ and the height scale is $L\sqrt d$. The proof first controls a unit phase on boxes and then returns to the full sum on both translates of a straight column.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.FullTrace
+import SquarePacking.SquareCovering.Sharp.LowEnergy
+import SquarePacking.SquareCovering.Sharp.OptimalRatio
+open SquarePacking.SquareCovering
+
+#check Sharp.affine_model
+#check Sharp.full_trace
+#check Sharp.normalized_trace_cost
+#check Sharp.tilt_band
+#check Sharp.smooth_moments
+#check Sharp.low_energy
+#check Sharp.optimal_ratio
+```
+
+For [two moving rows](square-covering.md#comparing-two-moving-rows), `Sharp.covering_pairs` assumes flatness and bounds on both endpoint distributions. `Sharp.sampled_pairs` proves those inputs for paths starting at a common column with a signed shift. Its scale is $e=x^{-24}$ and the shift may have magnitude up to $x^{48}$. The window estimates use the same flow in either direction.
+
+For the [two-span estimate](square-covering.md#one-column-for-both-spans), `Sharp.one_column` allows a further exclusion of heights after the column is chosen. `Sharp.span_launch` gives its required size and supplies both pairs of paths. `Sharp.short_account` builds the vertical variation measure for selected profiles. `Sharp.two_spans` gives the retained energy and the first-moment bound with separate directional costs.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.SpanLaunch
+import SquarePacking.SquareCovering.Sharp.TwoSpans
+open SquarePacking.SquareCovering
+
+#check Sharp.covering_restart
+#check Sharp.moving_window
+#check Sharp.shared_slope
+#check Sharp.long_covering_window
+#check Sharp.covering_pairs
+#check Sharp.good_paths
+#check Sharp.sample_marginal
+#check Sharp.regular_rows
+#check Sharp.sampled_pairs
+#check Sharp.retained_grid
+#check Sharp.select_short
+#check Sharp.Selected.jump_cost
+#check Sharp.two_approximations
+#check Sharp.one_column
+#check Sharp.span_launch
+#check Sharp.short_account
+#check Sharp.SpanSample.span_bound
+#check Sharp.two_spans
+```
+
+For the [joint budget](square-covering.md#one-excess-budget-for-both-directions), `Sharp.common_overlap` sums the weighted variation of a finite family of windows. `Sharp.launch_axis` constructs profiles for either direction from fitted sections and explicit scalar tests. `Sharp.Selected.launch` uses the vertical anchors from the two-span comparison.
+
+Given admissible profiles on both axes, `Sharp.six_costs` proves bounded variation and bounds the six costs for any measures satisfying `Sharp.VariationLaw`. Use `Sharp.AxisProfiles.Ready.law` to obtain such measures and `Sharp.sixFactor_le` to simplify the coefficient. The endpoint atoms use the width at the adjusted endpoints.
+
+```lean
+import SquarePacking.SquareCovering.Sharp.SelectedPayment
+open SquarePacking.SquareCovering
+
+#check Sharp.Isolated.exact_pair
+#check Sharp.PrivateStrips.unused
+#check Sharp.unused_jump
+#check Sharp.common_overlap
+#check Sharp.paymentTests
+#check Sharp.anchor_payment
+#check Sharp.launch_axis
+#check Sharp.Selected.launch
+#check Sharp.AxisProfiles.Ready.finite
+#check Sharp.AxisProfiles.Ready.law
+#check Sharp.six_costs
+#check Sharp.sixFactor_le
+```
+
+[Sharp.cheap_direction](../SquarePacking/SquareCovering/Sharp/CheapDirection.lean) chooses the cheaper of the two orders on the same six costs. [Sharp.finite_lower](../SquarePacking/SquareCovering/Sharp/FiniteLower.lean) applies the two-span estimate in that order. The [scale choices](../SquarePacking/SquareCovering/Sharp/CoverScale.lean) and the [lower proof](../SquarePacking/SquareCovering/Sharp/ProfileLower.lean) discharge the geometric and numerical conditions.
+
+Import [`SquarePacking.SquareCovering`](../SquarePacking/SquareCovering.lean) for all these results as well as `side_attained` and `half_integer_comparison`.
 
 ## Cube packing
 

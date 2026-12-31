@@ -43,10 +43,10 @@ theorem heights (between : y ∈ uIcc (face a (1 / 2) x) (face b (-(1 / 2)) x)) 
   rcases mem_uIcc.mp between with h | h <;> constructor <;> apply abs_le.mpr <;>
     constructor <;> linarith only [D.lower, D.upper, D.pos, l, u, v, h.1, h.2]
 
-theorem order (hd : Disjoint a.openTile b.openTile) :
-    face a (1 / 2) x ≤ face b (-(1 / 2)) x := by
-  by_contra! bad
-  obtain ⟨y, lo, hi⟩ := exists_between bad
+/-- With the faces in reverse order every intervening point belongs to
+both open tiles. This also applies to a covering. -/
+theorem overlap (lo : face b (-(1 / 2)) x < y) (hi : y < face a (1 / 2) x) :
+    (x, y) ∈ a.openTile ∧ (x, y) ∈ b.openTile := by
   obtain ⟨u, v⟩ := D.heights (mem_uIcc.mpr (Or.inr ⟨lo.le, hi.le⟩))
   have first := abs_le.mp u
   have second := abs_le.mp v
@@ -64,13 +64,19 @@ theorem order (hd : Disjoint a.openTile b.openTile) :
       (q.coord (x, y)).2 < e := by
     rw [← sub_neg, face_normal sm tilt]
     exact mul_neg_of_pos_of_neg (by linarith [face_cos sm tilt]) (sub_neg.mpr h)
-  refine disjoint_left.mp hd (show (x, y) ∈ a.openTile from ?_) ?_
+  constructor
   · exact ⟨abs_lt.mp (face_tangent pe D.lower D.xa
       (abs_le.mpr (by constructor <;> linarith))),
       low D.lower (by linarith [abs_le.mp al, D.lower]), high D.lower hi⟩
   exact ⟨abs_lt.mp (face_tangent pe D.upper D.xb
     (abs_le.mpr (by constructor <;> linarith))),
     low D.upper lo, high D.upper (by linarith [abs_le.mp bu, D.upper])⟩
+
+theorem order (hd : Disjoint a.openTile b.openTile) :
+    face a (1 / 2) x ≤ face b (-(1 / 2)) x := by
+  by_contra! bad
+  obtain ⟨y, lo, hi⟩ := exists_between bad
+  exact (disjoint_left.mp hd (D.overlap lo hi).1 (D.overlap lo hi).2).elim
 
 theorem gap (lo : face a (1 / 2) x < y) (hi : y < face b (-(1 / 2)) x) :
     InteriorGap a b η (x, y) ∧ (x, y) ∉ a.closedTile ∧ (x, y) ∉ b.closedTile := by

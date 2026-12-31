@@ -8,7 +8,7 @@ Each title opens a PDF. The result links lead to theorem statements, proof ideas
 
 [Wasted space and asymptotics](#wasted-space-and-asymptotics) · [Grid deficiency](#grid-deficiency) · [Orientations and tilt](#orientations-and-tilt) · [Finite packings and general bounds](#finite-packings-and-general-bounds)
 
-[Constructions and classical packings](#constructions-and-classical-packings) · [Higher-dimensional packing](#higher-dimensional-packing) · [Piercing and related problems](#piercing-and-related-problems) · [Citation notes](#citation-notes) · [Typesetting](#typesetting)
+[Constructions and classical packings](#constructions-and-classical-packings) · [Square covering](#square-covering) · [Higher-dimensional packing](#higher-dimensional-packing) · [Piercing and related problems](#piercing-and-related-problems) · [Citation notes](#citation-notes) · [Typesetting](#typesetting)
 
 ## Wasted space and asymptotics
 
@@ -86,6 +86,15 @@ Each of the three [Göbel families](../docs/goebel-packings.md#when-can-these-pa
 | [Thirteen squares that prevent compression](thirteen-squares-that-prevent-compression.pdf) | [Local optimality from 13 squares in a staircase](../docs/square-packing.md#local-optimality-of-staircase-packings) | [LaTeX](thirteen-squares-that-prevent-compression.tex)<br>`karakus2026thirteen` |
 | [Extra squares and a fixed tilt](extra-squares-and-a-fixed-tilt.pdf) | [One tilt for all large grids](../docs/adding-squares.md#one-tilt-for-all-large-grids) and [the limit of parallel stacks](../docs/adding-squares.md#the-limit-of-parallel-stacks) | [LaTeX](extra-squares-and-a-fixed-tilt.tex)<br>`karakus2026fixedtilt` |
 | [Tilted rows above a square grid](tilted-rows-above-a-square-grid.pdf) | [Explicit tilted rows](../docs/adding-squares.md#tilted-rows-below-three-fifths) below side $k+3/5$ | [LaTeX](tilted-rows-above-a-square-grid.tex)<br>`karakus2026tiltedrows` |
+
+## Square covering
+
+How much tile area goes into overlap and overhang when unit squares must cover every point? The first paper finds the order at every large side. The second gives the sharp coefficient when $(\lceil L\rceil-L)L^{3/7}\to\infty$ and compares the cost of [crossing an integer](../docs/square-covering.md#why-a-tiny-increase-matters) in covering and packing. Both link to the [Lean proofs](../docs/lean.md#square-covering).
+
+| Paper (PDF) | Results and proofs | Source and BibTeX key |
+| --- | --- | --- |
+| [Covering a square with unit squares](covering-a-square-with-unit-squares.pdf) (working manuscript) | [Three ranges of excess](../docs/square-covering.md#approaching-an-integer-from-below), [three orientations](../docs/square-covering.md#how-the-bands-work) and [strict enlargement](../docs/square-covering.md#why-a-tiny-increase-matters) | [LaTeX](covering-a-square-with-unit-squares.tex)<br>`karakus2026coveringprofile` |
+| [The leading cost of covering a square](the-leading-cost-of-covering-a-square.pdf) (working manuscript) | [Sharp coefficient](../docs/square-covering.md#sharp-coefficient), [comparison with packing](../docs/square-covering.md#covering-excess-and-packing-waste) and [the inverse law](../docs/square-covering.md#largest-side-for-a-fixed-count) | [LaTeX](the-leading-cost-of-covering-a-square.tex)<br>`karakus2026sharpcovering` |
 
 ## Higher-dimensional packing
 

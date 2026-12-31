@@ -35,6 +35,7 @@ jobs:
             verification/external/six-deletions
             verification/external/seven-deletions
             verification/external/square-packing
+            verification/external/square-covering
             verification/external/square-sections
             verification/external/tilted-rows
             verification/external/steps
@@ -58,6 +59,10 @@ jobs:
           python3 -IBu verification/external/square-sections/arithmetic.py
       - name: Check the width and loss estimates for tilted rows
         run: python3 -IBu verification/external/tilted-rows/arithmetic.py
+      - name: Sample square covering blocks, areas and resets
+        run: |
+          python3 -IBu verification/external/square-covering/three_angles.py
+          python3 -IBu verification/external/square-covering/blocks.py
       - name: Check corner and border inequalities and the four interval witnesses
         run: |
           python3 -IBu verification/external/steps/geometry.py

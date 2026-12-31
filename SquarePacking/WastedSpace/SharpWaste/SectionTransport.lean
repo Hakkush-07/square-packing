@@ -7,8 +7,8 @@ import Mathlib.Tactic.Ring
 /-! # Transport an affine fit between material sections
 
 Work on a measurable set of labels and change variables only at the
-last step. Charge the Jacobian defect additively, using the bound two
-on chordal error. The formulas work in both time directions.
+last step. Charge the Jacobian defect additively, using a uniform
+bound on chordal error. The formulas work in both time directions.
 -/
 
 @[expose] public section
@@ -25,14 +25,19 @@ theorem sectionError_le {H : ℝ → ℂ} (nh : ∀ y, ‖H y‖ = 1) {c : ℂ} 
     (s y : ℝ) : sectionError H c s y ≤ 2 :=
   (norm_sub_le ..).trans_eq (by rw [nh, norm_sectionPhase, hc]; norm_num)
 
-theorem integrableOn_sectionError {H : ℝ → ℂ} (mh : Measurable H)
-    (nh : ∀ y, ‖H y‖ = 1) {c : ℂ} (hc : ‖c‖ = 1) (s : ℝ)
+theorem integrableOn_sectionError_bounded {H : ℝ → ℂ} (mh : Measurable H)
+    {M : ℝ} (nh : ∀ y, ‖H y‖ ≤ M) {c : ℂ} (hc : ‖c‖ = 1) (s : ℝ)
     {I : Set ℝ} (fin : volume I ≠ ⊤) : IntegrableOn (sectionError H c s) I := by
-  apply (integrableOn_const (C := (2 : ℝ)) fin).mono'
+  apply (integrableOn_const (C := M + 1) fin).mono'
     (mh.sub (continuous_sectionPhase c s).measurable).norm.aestronglyMeasurable
   exact ae_of_all _ fun y => by
     rw [Real.norm_of_nonneg (norm_nonneg _)]
-    exact sectionError_le nh hc s y
+    exact (norm_sub_le ..).trans (add_le_add (nh _) ((norm_sectionPhase ..).trans hc).le)
+
+theorem integrableOn_sectionError {H : ℝ → ℂ} (mh : Measurable H)
+    (nh : ∀ y, ‖H y‖ = 1) {c : ℂ} (hc : ‖c‖ = 1) (s : ℝ)
+    {I : Set ℝ} (fin : volume I ≠ ⊤) : IntegrableOn (sectionError H c s) I :=
+  integrableOn_sectionError_bounded mh (fun y => (nh y).le) hc s fin
 
 /-- Absolute movement of the wall and accumulated phase need no upper bounds. -/
 def drifted (c : ℂ) (s a Q : ℝ) := c * gridPhase (-(Q + s * a))
@@ -80,7 +85,38 @@ theorem image_integral_loss (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
     exact cost y hy
 
 /-- Propagate a fit from the anchor. The charge includes the path residual
-and twice the absolute Jacobian error, both in anchor coordinates. -/
+and the absolute Jacobian error weighted by the chord bound. -/
+theorem transported_fit_bounded (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
+    (t : ℝ) {G : Set ℝ} (mg : MeasurableSet G) (fin : volume G ≠ ⊤)
+    (fin' : volume (F.position t '' G) ≠ ⊤)
+    {H K : ℝ → ℂ} (mh : Measurable H) {M : ℝ} (nh : ∀ y, ‖H y‖ ≤ M)
+    (mk : Measurable K) (nk : ∀ y, ‖K y‖ ≤ M) {c : ℂ} (hc : ‖c‖ = 1)
+    (s a Q : ℝ) (q : ℝ → ℝ) {R : ℝ → ℝ} (ir : IntegrableOn R G)
+    (cost : ∀ y ∈ G, pathResidual H K (F.position t) q y +
+      (M + 1) * |F.jacobian t y - 1| ≤ R y)
+    {D : ℝ} (drift : ∀ y ∈ G, |q y - Q + s * (F.position t y - y - a)| ≤ D) :
+    (∫ x in F.position t '' G, sectionError K (drifted c s a Q) s x) ≤
+      (∫ y in G, sectionError H c s y) + (∫ y in G, R y) + volume.real G * (2 * Real.pi * D) := by
+  have ii := integrableOn_sectionError_bounded mh nh hc s fin
+  have h' := (norm_drifted c s a Q).trans hc
+  have ji := integrableOn_sectionError_bounded mk nk h' s fin'
+  have ic : IntegrableOn (fun _ => 2 * Real.pi * D) G := integrableOn_const fin
+  apply le_trans (image_integral_loss F hv t mg ji ((ii.add ir).add ic) ?_)
+  · rw [integral_add' (ii.add ir) ic, integral_add' ii ir, setIntegral_const, smul_eq_mul]
+  intro y hy
+  let W := sectionError K (drifted c s a Q) s (F.position t y)
+  have nn : 0 ≤ W := norm_nonneg _
+  have err : W ≤ M + 1 :=
+    (norm_sub_le ..).trans (add_le_add (nk _) ((norm_sectionPhase ..).trans h').le)
+  have ctrl : (F.jacobian t y - 1) * W ≤ (M + 1) * |F.jacobian t y - 1| := by
+    rw [mul_comm (M + 1)]
+    exact mul_le_mul (le_abs_self _) err nn (abs_nonneg _)
+  simp only [Pi.add_apply]
+  change F.jacobian t y * W ≤ _
+  have step : W ≤ _ := point_transport H K (F.position t) q hc s a Q y
+  linarith only [ctrl, step, cost y hy, mul_le_mul_of_nonneg_left (drift y hy)
+    (show 0 ≤ 2 * Real.pi by positivity)]
+
 theorem transported_fit (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
     (t : ℝ) {G : Set ℝ} (mg : MeasurableSet G) (fin : volume G ≠ ⊤)
     (fin' : volume (F.position t '' G) ≠ ⊤)
@@ -91,24 +127,8 @@ theorem transported_fit (F : TransverseFlow v t₀) (hv : ContDiff ℝ 1 v)
       2 * |F.jacobian t y - 1| ≤ R y)
     {D : ℝ} (drift : ∀ y ∈ G, |q y - Q + s * (F.position t y - y - a)| ≤ D) :
     (∫ x in F.position t '' G, sectionError K (drifted c s a Q) s x) ≤
-      (∫ y in G, sectionError H c s y) + (∫ y in G, R y) + volume.real G * (2 * Real.pi * D) := by
-  have ii := integrableOn_sectionError mh nh hc s fin
-  have h' := (norm_drifted c s a Q).trans hc
-  have ji := integrableOn_sectionError mk nk h' s fin'
-  have ic : IntegrableOn (fun _ => 2 * Real.pi * D) G := integrableOn_const fin
-  apply le_trans (image_integral_loss F hv t mg ji ((ii.add ir).add ic) ?_)
-  · rw [integral_add' (ii.add ir) ic, integral_add' ii ir, setIntegral_const, smul_eq_mul]
-  intro y hy
-  let W := sectionError K (drifted c s a Q) s (F.position t y)
-  have nn : 0 ≤ W := norm_nonneg _
-  have err : W ≤ 2 := sectionError_le nk h' s _
-  have ctrl : (F.jacobian t y - 1) * W ≤ 2 * |F.jacobian t y - 1| := by
-    rw [mul_comm (2 : ℝ)]
-    exact mul_le_mul (le_abs_self _) err nn (abs_nonneg _)
-  simp only [Pi.add_apply]
-  change F.jacobian t y * W ≤ _
-  have step : W ≤ _ := point_transport H K (F.position t) q hc s a Q y
-  linarith only [ctrl, step, cost y hy, mul_le_mul_of_nonneg_left (drift y hy)
-    (show 0 ≤ 2 * Real.pi by positivity)]
+      (∫ y in G, sectionError H c s y) + (∫ y in G, R y) + volume.real G * (2 * Real.pi * D) :=
+  transported_fit_bounded F hv t mg fin fin' mh (fun y => (nh y).le) mk (fun y => (nk y).le)
+    hc s a Q q ir (by simpa only [one_add_one_eq_two] using cost) drift
 
 end SquarePacking.WastedSpace.SharpWaste

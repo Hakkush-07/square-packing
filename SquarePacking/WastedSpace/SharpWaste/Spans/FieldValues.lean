@@ -23,9 +23,10 @@ open Charging
 
 section
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ ρ η κ B H C : ℝ}
-    {Q : Tube tile δ} {R : Work}
-    {ι' : Type} {S : Finset ι'} {T : ι' → Tube tile δ} {U : ι' → Work}
+    {Q : Tube tile δ velField reading} {R : Work}
+    {ι' : Type} {S : Finset ι'} {T : ι' → Tube tile δ velField reading} {U : ι' → Work}
     {d : TransportDirection} {K : ℝ}
 
 theorem Pieces.value_eq (data : Pieces S T U d K) {i : ι'} (hi : i ∈ S)

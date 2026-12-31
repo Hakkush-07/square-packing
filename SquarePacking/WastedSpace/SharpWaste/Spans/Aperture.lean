@@ -22,8 +22,9 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
 
 structure Cut (χ : ℝ → ℝ) : Prop where
   cont : Continuous χ
@@ -31,17 +32,17 @@ structure Cut (χ : ℝ → ℝ) : Prop where
 
 variable {χ : ℝ → ℝ}
 
-def aperture (Q : Tube tile δ) (χ : ℝ → ℝ) (t : ℝ) :=
+def aperture (Q : Tube tile δ velField reading) (χ : ℝ → ℝ) (t : ℝ) :=
   ∫ x in Icc (Q.F.position t Q.a) (Q.F.position t Q.b), χ x
 
-def endpoint (Q : Tube tile δ) (χ : ℝ → ℝ) (a t : ℝ) :=
+def endpoint (Q : Tube tile δ velField reading) (χ : ℝ → ℝ) (a t : ℝ) :=
   χ (Q.F.position t a) *
-    Q.d.sectionVelocity (capVelocity tile δ) (Q.F.position t a,t)
+    Q.d.sectionVelocity velField (Q.F.position t a,t)
 
-def wallRate (Q : Tube tile δ) (χ : ℝ → ℝ) (t : ℝ) :=
+def wallRate (Q : Tube tile δ velField reading) (χ : ℝ → ℝ) (t : ℝ) :=
   endpoint Q χ Q.b t - endpoint Q χ Q.a t
 
-def rate (Q : Tube tile δ) (R : Work) (χ : ℝ → ℝ) :=
+def rate (Q : Tube tile δ velField reading) (R : Work) (χ : ℝ → ℝ) :=
   (Icc R.first R.last).indicator (fun t => |wallRate Q χ t|)
 
 theorem Cut.derivative (c : Cut χ) (ab : Q.a ≤ Q.b) (t : ℝ) :
@@ -76,19 +77,19 @@ theorem Cut.range_aperture (c : Cut χ) (ab : Q.a ≤ Q.b) (t : ℝ) :
     smul_eq_mul,mul_one]
   rfl
 
-theorem Cut.change_cont (c : Cut χ) (Q : Tube tile δ)
-    (cv : Continuous (Q.d.sectionVelocity (capVelocity tile δ))) :
+theorem Cut.change_cont (c : Cut χ) (Q : Tube tile δ velField reading)
+    (cv : Continuous (Q.d.sectionVelocity velField)) :
     Continuous (wallRate Q χ) := by
   have h (a) : Continuous (endpoint Q χ a) :=
     (c.cont.comp (Q.F.continuous_trajectory a)).mul
       (cv.comp ((Q.F.continuous_trajectory a).prodMk continuous_id'))
   exact (h _).sub (h _)
 
-theorem rate_nn (Q : Tube tile δ) (R : Work) (χ : ℝ → ℝ) (t : ℝ) :
+theorem rate_nn (Q : Tube tile δ velField reading) (R : Work) (χ : ℝ → ℝ) (t : ℝ) :
     0 ≤ rate Q R χ t := indicator_nonneg (fun _ _ => abs_nonneg _) _
 
 theorem Cut.aperture_change (c : Cut χ) (ab : Q.a ≤ Q.b)
-    (cv : Continuous (Q.d.sectionVelocity (capVelocity tile δ)))
+    (cv : Continuous (Q.d.sectionVelocity velField))
     {x y t s : ℝ} (hx : x ∈ Icc R.first R.last) (hy : y ∈ Icc R.first R.last)
     (xt : x ∈ uIcc t s) (yt : y ∈ uIcc t s) :
     |aperture Q χ x - aperture Q χ y| ≤ ∫ u in uIcc t s, rate Q R χ u := by

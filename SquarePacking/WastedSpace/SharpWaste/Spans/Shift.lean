@@ -21,10 +21,11 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
 
-def gain (Q : Tube tile δ) (R : Work) (w : ℝ → ℝ) (h : ℝ) :=
+def gain (Q : Tube tile δ velField reading) (R : Work) (w : ℝ → ℝ) (h : ℝ) :=
   ∫⁻ t, ENNReal.ofReal (2 * w t * max (trace Q R t - trace Q R (t + h)) 0)
 
 theorem signed_shift (law : TimeMeasure (Q.value R) R.first R.last ν)

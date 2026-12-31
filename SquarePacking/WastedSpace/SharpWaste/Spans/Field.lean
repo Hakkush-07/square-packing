@@ -22,20 +22,21 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
-variable {α : Type*} {S : Finset α} {T : α → Tube tile δ} {U : α → Work}
+variable {α : Type*} {S : Finset α} {T : α → Tube tile δ velField reading} {U : α → Work}
     {d : TransportDirection} {v : Point → ℝ} {A : ℝ}
-variable {u : ℝ} {F : TransverseFlow (d.sectionVelocity (capVelocity tile δ)) u}
+variable {u : ℝ} {F : TransverseFlow (d.sectionVelocity velField) u}
 
 def move {v : Point → ℝ} {u : ℝ} (F : TransverseFlow v u) (t s x : ℝ) :=
   F.position s (F.label (x,t))
 
-def strip (Q : Tube tile δ) (t : ℝ) :=
+def strip (Q : Tube tile δ velField reading) (t : ℝ) :=
   Ioo (Q.F.position t Q.a) (Q.F.position t Q.b)
 
-def field (S : Finset α) (T : α → Tube tile δ) (U : α → Work) (t x : ℝ) :=
+def field (S : Finset α) (T : α → Tube tile δ velField reading) (U : α → Work) (t x : ℝ) :=
   ∑ i ∈ S, (strip (T i) t).indicator (fun _ => trace (T i) (U i) t) x
 
 theorem wall_move {w : ℝ} (G : TransverseFlow v w) (cv : ContDiff ℝ 1 v)
@@ -52,8 +53,8 @@ theorem wall_move {w : ℝ} (G : TransverseFlow v w) (cv : ContDiff ℝ 1 v)
   rw [move,eq]
   exact G.position_label (f s,s)
 
-theorem move_strip (G : TransverseFlow (d.sectionVelocity (capVelocity tile δ)) u)
-    (cv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
+theorem move_strip (G : TransverseFlow (d.sectionVelocity velField) u)
+    (cv : ContDiff ℝ 1 (d.sectionVelocity velField))
     (axis : Q.d = d) (t s x : ℝ) : move G t s x ∈ strip Q s ↔ x ∈ strip Q t := by
   have eq (a : ℝ) : move G t s (Q.F.position t a) = Q.F.position s a := by
     apply wall_move G cv (f := fun r => Q.F.position r a) _ t s
@@ -68,7 +69,7 @@ theorem move_strip (G : TransverseFlow (d.sectionVelocity (capVelocity tile δ))
   rfl
 
 theorem Pieces.moved (p : Pieces S T U d K)
-    (cv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ))) (t s x : ℝ) :
+    (cv : ContDiff ℝ 1 (d.sectionVelocity velField)) (t s x : ℝ) :
     field S T U s (move F t s x) =
       ∑ i ∈ S, (strip (T i) t).indicator (fun _ => trace (T i) (U i) s) x := by
   apply Finset.sum_congr rfl

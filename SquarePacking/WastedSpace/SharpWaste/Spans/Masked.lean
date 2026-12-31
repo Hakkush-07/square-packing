@@ -18,14 +18,15 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
 
-def weightedCost (Q : Tube tile δ) (R : Work) (ν : Measure ℝ) (χ ψ : ℝ → ℝ) :=
+def weightedCost (Q : Tube tile δ velField reading) (R : Work) (ν : Measure ℝ) (χ ψ : ℝ → ℝ) :=
   ∫⁻ t, ENNReal.ofReal (testWeight Q χ ψ t) ∂Q.withEnds R ν
 
-def error (Q : Tube tile δ) (R : Work) (χ ψ g : ℝ → ℝ) (K h : ℝ) :=
+def error (Q : Tube tile δ velField reading) (R : Work) (χ ψ g : ℝ → ℝ) (K h : ℝ) :=
   (∫⁻ t, pay Q R χ ψ g K h t) + ∫⁻ t, pay Q R χ ψ g K (-h) t
 
 theorem finite_ends (law : TimeMeasure (Q.value R) R.first R.last ν)
@@ -64,7 +65,7 @@ theorem zone_measurable (d : TransportDirection) {I : Set ℝ} (m : MeasurableSe
     MeasurableSet (zone d I) :=
   m.preimage (measurable_fst.comp d.physical.symm.continuous.measurable)
 
-theorem physical_strip (Q : Tube tile δ) (R : Work) (ν : Measure ℝ) {I : Set ℝ}
+theorem physical_strip (Q : Tube tile δ velField reading) (R : Work) (ν : Measure ℝ) {I : Set ℝ}
     (m : MeasurableSet I) :
     Q.physicalMass R ν (zone Q.d I) = ∫⁻ t,
       volume (I ∩ Ioo (Q.F.position t Q.a) (Q.F.position t Q.b)) ∂Q.withEnds R ν := by

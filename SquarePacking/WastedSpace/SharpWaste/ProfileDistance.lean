@@ -47,9 +47,10 @@ theorem scaled_coord_mem (frame : UnitSquare) (he : 0 < e) {p : Point}
     rw [mul_left_comm, mul_div_cancel₀ _ he.ne']
   exact ⟨aux h.1, aux h.2⟩
 
-theorem exists_trace_majorant
-    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
-    (frame : UnitSquare) (hm : 0 < M) (he : 0 < e) {B : ℝ → ℝ}
+theorem trace_majorant_of_measurable
+    (frame : UnitSquare)
+    (meas : Measurable (rotatedPhase tile frame .vertical))
+    (hm : 0 < M) (he : 0 < e) {B : ℝ → ℝ}
     (var : VariationBound (rotatedPhase tile frame .vertical) (3 * M / e) B) (c : ℂ) :
     let F := scaledPhase (rotatedPhase tile frame .vertical) e
     ∃ g : ℝ → ℝ, IntegrableOn g (spanI (2 * M)) ∧ (∀ x, 0 ≤ g x) ∧
@@ -57,7 +58,7 @@ theorem exists_trace_majorant
         profileDistance F M c ∧
       ∀ p ∈ box frame.center (M / e), affineError tile frame c p ≤ g (e * (frame.coord p).1) := by
   intro F
-  have mf : Measurable F := measurable_scaledPhase (measurable_rotatedPhase hd frame _) _
+  have mf : Measurable F := measurable_scaledPhase meas _
   have uf (p) : ‖F p‖ = 1 := norm_rotatedPhase ..
   have sub : spanI (2 * M) ⊆ spanI (3 * M) := Icc_subset_Icc (by linarith) (by linarith)
   have scaled := var.scale he (by positivity)
@@ -77,5 +78,16 @@ theorem exists_trace_majorant
     simp only [affineError_eq, mul_div_cancel_left₀ _ he.ne']
     exact (norm_sub_le_norm_sub_add_norm_sub _ (lineProfile F (3 * M) (e * (frame.coord p).1))
       _).trans (add_le_add est le_rfl)
+
+theorem exists_trace_majorant
+    (hd : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile)
+    (frame : UnitSquare) (hm : 0 < M) (he : 0 < e) {B : ℝ → ℝ}
+    (var : VariationBound (rotatedPhase tile frame .vertical) (3 * M / e) B) (c : ℂ) :
+    let F := scaledPhase (rotatedPhase tile frame .vertical) e
+    ∃ g : ℝ → ℝ, IntegrableOn g (spanI (2 * M)) ∧ (∀ x, 0 ≤ g x) ∧
+      (∫ x in spanI (2 * M), g x) ≤ e * (∫ x in spanI (3 * M / e), B x) +
+        profileDistance F M c ∧
+      ∀ p ∈ box frame.center (M / e), affineError tile frame c p ≤ g (e * (frame.coord p).1) :=
+  trace_majorant_of_measurable frame (measurable_rotatedPhase hd frame _) hm he var c
 
 end SquarePacking.WastedSpace.SharpWaste

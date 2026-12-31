@@ -23,7 +23,11 @@ variable {α : Type*} {ι : Type} {tile : ι → UnitSquare}
 
 variable [Fintype α]
 
-def Tube.share (T : Tube tile δ) (f : TransportDirection → Point → ℝ) :=
+section
+variable {v : Point → ℝ} {reading : TransportDirection → Point → ℝ}
+    {Q : α → Tube tile δ v reading}
+
+def Tube.share (T : Tube tile δ v reading) (f : TransportDirection → Point → ℝ) :=
   T.region.indicator (f T.d)
 
 theorem Parallel.shares (dis : Parallel Q) {f : TransportDirection → Point → ℝ}
@@ -58,6 +62,8 @@ theorem Parallel.shares (dis : Parallel Q) {f : TransportDirection → Point →
   apply le_trans _ (add_le_add (each .vertical) (each .horizontal))
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_le_sum fun i _ => by cases e : (Q i).d <;> simp [b,e]
+
+end
 
 variable {G : Family tile η}
 

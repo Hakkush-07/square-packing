@@ -20,6 +20,7 @@ For example, [37 tiles need more than side 6.5](finite-square-packing.md#fifteen
 | Question | Answer |
 | --- | --- |
 | [How long does the grid stay optimal?](#the-first-extra-square) | For each fixed $0<b<A$, the maximum count is exactly $k^2$ throughout $0\le r\le b k^{-2/5}$ at side $k+r$ for all sufficiently large $k$. |
+| [How does the extra area compare with covering?](#extra-packing-area-and-extra-covering-tiles) | The area added to pack one more tile is asymptotic to the number of extra tiles needed to cover a strictly larger square. |
 | [How much space do $m$ extra tiles need?](#adding-several-squares) | For $1\le m\le k$, the increase has order $k^{-2/5}+m/k$. For positive $m=o(k)$, the gap above $\sqrt{k^2+m}$ is asymptotic to $A k^{-2/5}$. |
 | [What determines the leading correction for every count?](#one-formula-for-every-count) | The distance $\rho$ from $\sqrt n$ to its ceiling gives $s(n)-\sqrt n=A\rho^{2/5}n^{-1/5}+o(n^{-1/5})$. |
 | [When does the correction have vanishing relative error?](#relative-error-near-the-next-grid) | For nonsquare counts with $\sqrt n=k+a$, the formula is sharp to relative precision if $(1-a)k^{3/7}\to\infty$. |
@@ -92,6 +93,18 @@ For the corrected weight $H$ and slit width $\varepsilon$ in the range below, ev
 [Tile estimate in Section 7](../papers/tilt-scales-and-one-extra-square.pdf#page=7) · [Independent examples](../verification/external/orientations/README.md#signed-tile-margin)
 
 </details>
+
+### Extra packing area and extra covering tiles
+
+Increasing the side from $k$ to $s(k^2+1)$ adds two strips of width $\delta_k$ and a corner of side $\delta_k$. Together they have area $2k\delta_k+\delta_k^2\sim 2A k^{3/5}$. The tiles may be rearranged throughout the enlarged square.
+
+Now allow the tiles to overlap and cross the walls, and require them to cover every point. Let $\Pi(k)$ be the fewest tiles that can [cover a square of some side strictly larger than $k$](square-covering.md#why-a-tiny-increase-matters). The [extra tile count and extra area agree to first order](../SquarePacking/SquareCovering/GridThresholds.lean) as $k\to\infty$.
+
+```math
+\Pi(k)-k^2\sim 2A k^{3/5}\sim s(k^2+1)^2-k^2.
+```
+
+This comparison also holds with $s(k^2+m)$ in place of $s(k^2+1)$ for every eventually positive $m=o(k^{3/5})$. In that range the [side increase](#the-sharp-coefficient-for-sublinear-counts) still has leading coefficient $A$.
 
 ## Adding several squares
 
@@ -343,6 +356,7 @@ Other constructions can start earlier at a particular tolerance. For $\alpha=1$ 
 | Claim | Proof and inputs |
 | --- | --- |
 | First extra tile and $1\le m\le k$ | **Lean** · [Lower bounds](../SquarePacking/WastedSpace/GridThreshold.lean#L46) · [Three-orientation upper bound](../SquarePacking/WastedSpace/OrientationThreshold.lean#L159) · [Exact interval](../SquarePacking/WastedSpace/Transition.lean#L80) · [Sharp coefficient](../SquarePacking/WastedSpace/Transition.lean#L102) · [One and two orientations](orientations.md#shrinking-and-enlarging-grids) |
+| [Extra packing area and extra covering tiles](#extra-packing-area-and-extra-covering-tiles) | **Lean** · [Strict enlargement](../SquarePacking/SquareCovering/Sharp/Enlargement.lean) · [Both comparisons](../SquarePacking/SquareCovering/GridThresholds.lean) |
 | Positive $m=o(k)$ | **Lean** · [Gap above the area side](../SquarePacking/WastedSpace/Transition.lean#L127) · [Increase above the grid](../SquarePacking/WastedSpace/Transition.lean#L138) |
 | Every tile count | **Lean** · [Inversion](../SquarePacking/WastedSpace/Row/Inverse.lean#L58) · [Both limits](../SquarePacking/WastedSpace/Row.lean#L39) · [Largest jump](../SquarePacking/WastedSpace/Row.lean#L54) |
 | Relative error near the next grid | **Lean** · [Both trial sides](../SquarePacking/WastedSpace/BelowInteger/Bracket.lean#L30) · [Relative side correction](../SquarePacking/WastedSpace/BelowInteger/Side.lean#L26) · [Counts below a square](../SquarePacking/WastedSpace/BelowInteger/Deletions.lean#L26) |

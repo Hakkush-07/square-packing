@@ -22,14 +22,15 @@ namespace SquarePacking.WastedSpace.SharpWaste.Spans
 open Charging
 open scoped Interval
 
+variable {velField : Point → ℝ} {reading : TransportDirection → Point → ℝ}
 variable {ι : Type} {tile : ι → UnitSquare} {δ : ℝ}
-    {Q : Tube tile δ} {R : Work} {ν : Measure ℝ}
+    {Q : Tube tile δ velField reading} {R : Work} {ν : Measure ℝ}
     {χ ψ g : ℝ → ℝ} {K : ℝ}
-variable {α : Type*} {S : Finset α} {T : α → Tube tile δ} {U : α → Work}
+variable {α : Type*} {S : Finset α} {T : α → Tube tile δ velField reading} {U : α → Work}
     {d : TransportDirection} {v : Point → ℝ} {A : ℝ}
 variable {φ : ℝ → ℝ} {Z : ℝ} {μ : α → Measure ℝ}
 
-def gainSum (S : Finset α) (T : α → Tube tile δ) (U : α → Work)
+def gainSum (S : Finset α) (T : α → Tube tile δ velField reading) (U : α → Work)
     (χ ψ : ℝ → ℝ) (h : ℝ) :=
   ∑ i ∈ S, gain (T i) (U i) (testWeight (T i) χ ψ) h
 
@@ -37,12 +38,12 @@ def residual (Z K A : ℝ) (v : Point → ℝ) (ψ φ g : ℝ → ℝ) :=
   (tail Z K A v ψ g + tail Z K A v ψ g) + (tail Z K A v φ g + tail Z K A v φ g)
 
 theorem Pieces.errors (p : Pieces S T U d K)
-    (hv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
-    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity (capVelocity tile δ) z| ≤ A)
+    (hv : ContDiff ℝ 1 (d.sectionVelocity velField))
+    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity velField z| ≤ A)
     (c : Gate χ) (a : Mask ψ g) (mg : Measurable g) (nk : 0 ≤ K)
     (bound : SectionBound S T U Z) (h : ℝ) :
     (∑ i ∈ S, error (T i) (U i) χ ψ g K h) ≤
-      let u := tail Z K A (d.sectionVelocity (capVelocity tile δ)) ψ g
+      let u := tail Z K A (d.sectionVelocity velField) ψ g
       ENNReal.ofReal |h| * (u + u) := by
   dsimp only [error]
   rw [Finset.sum_add_distrib,mul_add]
@@ -50,8 +51,8 @@ theorem Pieces.errors (p : Pieces S T U d K)
   exact add_le_add (f h) (by simpa only [abs_neg] using f (-h))
 
 theorem Pieces.opposite (p : Pieces S T U d K)
-    (hv : ContDiff ℝ 1 (d.sectionVelocity (capVelocity tile δ)))
-    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity (capVelocity tile δ) z| ≤ A)
+    (hv : ContDiff ℝ 1 (d.sectionVelocity velField))
+    (na : 0 ≤ A) (vel : ∀ z, |d.sectionVelocity velField z| ≤ A)
     (c : Gate χ) {I : Set ℝ} (m : MeasurableSet I) (supp : ∀ x ∉ I, χ x = 0)
     (a : Mask ψ g) (b : Mask φ g) (sep : ∀ x, ψ x + φ x ≤ 1)
     (mg : Measurable g) (nk : 0 ≤ K) (bound : SectionBound S T U Z)
@@ -59,7 +60,7 @@ theorem Pieces.opposite (p : Pieces S T U d K)
     (sf : ∀ i ∈ S, SFinite ((T i).withEnds (U i) (μ i))) (h : ℝ) :
     gainSum S T U χ ψ h + gainSum S T U χ φ (-h) ≤ ENNReal.ofReal |h| *
       ((∑ i ∈ S, (T i).physicalMass (U i) (μ i) (zone d I)) +
-        residual Z K A (d.sectionVelocity (capVelocity tile δ)) ψ φ g) := by
+        residual Z K A (d.sectionVelocity velField) ψ φ g) := by
   have e := p.errors hv na vel c b mg nk bound (-h)
   rw [abs_neg] at e
   rw [gainSum,gainSum,← Finset.sum_add_distrib,mul_add,residual,mul_add,Finset.mul_sum]

@@ -304,3 +304,17 @@ references:
         family-names: Karakuş
     year: 2026
     url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-columns-for-the-centered-square-maximal-inequality.pdf"
+  - type: unpublished
+    title: Covering a square with unit squares
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/covering-a-square-with-unit-squares.pdf"
+  - type: unpublished
+    title: The leading cost of covering a square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-leading-cost-of-covering-a-square.pdf"

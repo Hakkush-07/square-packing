@@ -37,6 +37,17 @@ How many tiles must leave a $k\times k$ grid before it fits below side $k$? In t
 
 For the finite checks behind [six, seven and eight deletions](grid-deficiency.md#fixed-deletion-thresholds), see the [certificate sources](projects.md#finite-certificates).
 
+## Square covering
+
+For [covering by unit squares](square-covering.md), approaching a grid from below and enlarging it by any positive amount give different costs.
+
+| Source | Contribution | Where it leads |
+| --- | --- | --- |
+| [Soifer (2006)](https://doi.org/10.1016/j.jcta.2005.08.005) and [Soifer (2010), pp. 36–37](https://www.wfnmc.org/mc20101.pdf#page=10) | Problem 5 asks for the count just above an integer. Conjecture 14 predicts a square-root increase. | [The jump has order $k^{3/5}$](square-covering.md#why-a-tiny-increase-matters) |
+| [*Wasted area in a square packed with unit squares*, §5.5](https://hexagonmath.org/pdf/2611.01452v1) | The packing argument uses transport and a diagonal frequency. The manuscript also asks about covering. | [Transport through overlaps](square-covering-transport.md) |
+| [X. Li, three-phase packing bounds](https://github.com/lixc21/square-packing/tree/4070f3cc76f126a5db341c4f28f7589e13ab83e0) | Movable cuts and tests against the fixed grid give methods for studying small distances to an integer. | [Three covering ranges](square-covering.md#approaching-an-integer-from-below) · [Adaptations and credit](projects.md#from-packing-to-covering) |
+| [The Squares Project, Q-008](https://squaremath.org/asymptotics.html) | How does covering excess compare with packing waste away from integers? | [Shared coefficient and an example near a grid](square-covering.md#covering-excess-and-packing-waste) |
+
 ## Cubes and piercing
 
 | Source | Contribution | Where it leads |

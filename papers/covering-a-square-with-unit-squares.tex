@@ -1,0 +1,1115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{squarepacking}
+\paperdetails[Covering a square with unit squares]{Covering a square with unit squares}
+  {The excess profile, three orientations and strict enlargement}
+\colorlet{accent}{gaporange}
+\colorlet{sand}{gaporange!13}
+\colorlet{sky}{softblue}
+\colorlet{sea}{flowgreen}
+\colorlet{tint}{flowgreen!8}
+\newcommand{\SC}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/SquareCovering/#1.lean}{#2}}
+\newcommand{\paperlink}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/#1.pdf}{\emph{#2}}}
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\om}{\Omega}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A grid covers a square of integer side $k$ with $k^2$ unit squares.
+Every strict enlargement costs at least a constant times $k^{3/5}$ extra squares,
+however small the increase in side. Three orientations suffice to attain
+this order. Approaching the next integer from below, the excess area
+changes scale twice. We give matching upper and lower bounds in all
+three ranges, using a movable cut for the construction and a one-sided
+periodic test for the lower bound.
+\end{abstract}
+
+Let $N(L)$ be the fewest closed unit squares covering $[0,L]^2$.
+The tiles may rotate independently, overlap and extend beyond the walls.
+Write $C(L)=N(L)-L^2$ and $\Delta=\lceil L\rceil-L$.
+Area and the grid give $C(k)=0$ at every positive integer $k$.
+
+\begin{theorem}[Excess throughout a unit interval]\label{thm:profile}
+Uniformly for large nonintegral $L$,
+\[
+ C(L)\asymp
+ \begin{cases}
+ L\Delta & 0<\Delta\le L^{-5/8},\\
+ L^{6/11}\Delta^{3/11} & L^{-5/8}\le\Delta\le L^{-3/7},\\
+ L^{3/5}\Delta^{2/5} & L^{-3/7}\le\Delta<1.
+ \end{cases}
+\]
+Write $B=L^{6/11}\Delta^{3/11}$ and $D=L^{3/5}\Delta^{2/5}$. Then
+$C(L)\asymp\min\{L\Delta,\max(B,D)\}$ with absolute constants.
+\end{theorem}
+
+The powers match at both endpoints. The first range gives the order
+achieved by keeping the entire grid. Whether a particular side saves even one
+unit square requires a finer estimate. The companion paper
+\paperlink{the-leading-cost-of-covering-a-square}{The leading cost of covering a square}
+determines the coefficient in the last range when
+$\Delta L^{3/7}\to\infty$.
+
+A superscript $(3)$ allows at most three orientations modulo a quarter
+turn. The angles may depend on the target. Write
+$\Pi(k)=\min_{\epsilon>0}N(k+\epsilon)$ and define
+$\withangles{\Pi}{3}$ analogously.
+
+\begin{theorem}[Three orientations]\label{thm:three}
+For large $L$,
+\[
+ C(L)\le\withangles{C}{3}(L)\ll
+ \min\{L\Delta,\max(\sqrt L,D)\}.
+\]
+In particular $C(L)\asymp\withangles{C}{3}(L)\asymp D$ if
+$\Delta\ge L^{-1/4}$. As $k\to\infty$ through integers,
+\begin{align*}
+ C(k+\tfrac12)&\asymp\withangles{C}{3}(k+\tfrac12)\asymp k^{3/5},\\
+ \Pi(k)-k^2&\asymp\withangles{\Pi}{3}(k)-k^2\asymp k^{3/5}.
+\end{align*}
+\end{theorem}
+
+\paragraph{The cost of crossing an integer.}
+For $0<\epsilon\le1/2$ we have $\Delta\ge1/2$ at $k+\epsilon$.
+Theorem~\ref{thm:profile} gives the lower bound uniformly down to zero.
+For larger increments use monotonicity of $N$. In the opposite direction
+take $\epsilon=1/k$ in the three-orientation bound. The extra area is
+$2+k^{-2}$. This proves the strict-enlargement assertion and rules out
+the square-root prediction of Karabash and Soifer \cite[pp.~36--37]{source5}.
+See also \cite{source2,source3} for the covering problem and \cite{source4} for the comparison
+with packing.
+
+Write $S(n)$ for the largest side coverable by $n$ tiles. The maximum
+exists by compactness. In a maximizing sequence the sides are at most
+$\sqrt n$. Move irrelevant tiles to the origin, so all centers lie in a
+fixed bounded set. Pass to convergent centers and angles. Every point of
+the limiting target is a limit of covered points, and some tile covers
+a subsequence of them. Closedness gives coverage in the limit. Equalities
+of orientations modulo a quarter turn persist after passing to a fixed
+assignment of the finitely many labels. Thus for either angle budget,
+with matching notation,
+\[
+ S(n)=k\quad\Longleftrightarrow\quad k^2\le n<\Pi(k).
+\]
+This follows from area, the grid and the definition of $\Pi$. In
+particular $S(k^2+m)=k$ eventually for $0\le m=o(k^{3/5})$.
+
+\paragraph{Proof outline.}
+Sections~\ref{sec:p1}--\ref{sec:p6} construct the unrestricted cover.
+The tilted bands follow the packing constructions of \cite{source1,source9}. Each band
+leaves a trapezoid at each end. A moving cut lets us
+change the tilt of the rows as we advance through an end.
+Appendix~\ref{app:three} gives the alternative construction for
+Theorem~\ref{thm:three}, where the same two tilts work everywhere.
+Sections~\ref{sec:p7}--\ref{sec:p14} prove a single lower bound for both
+theorems. The proof uses whole tiles to transport complex phases, then
+chooses one owner at each point to bound the phases. A diagonal
+frequency measures squared tilt. Near an integer a second test against
+the fixed grid improves the estimate.
+
+The proof adapts the packing methods of \cite{source1,source6,source7,source8}. In the next six
+sections put $k=\lceil L\rceil$. Letters such as $N$ used as local block
+sizes are distinct from the counting function $N(L)$.
+
+\section{How the construction uses two slopes}\label{sec:p1}
+The excess of a cover of a region is the tile count minus its area. Excesses add on a
+partition into finitely many pieces, even if their covers spill past the cuts. Rounding
+up to the $k\times k$ grid costs $O(L\Delta)$. For $\Delta\ge L^{-5/8}$ choose the first
+slope $z$ and a second tilt scale $t$ by
+\[
+ \begin{array}{c|cc}
+ &z&t\\ \hline
+ L^{-5/8}\le\Delta\le L^{-3/7}&L^{-5/11}\Delta^{3/11}&(Lz)^{-2/3}\\
+ L^{-3/7}\le\Delta<1&(\Delta/L)^{2/5}&\sqrt z
+ \end{array}
+\]
+Then $Lz=\max(B,D)$, $t^{5/2}\le z\le t^2$ and $t\to0$ uniformly. If $\Delta\le 4z$ the
+grid suffices. Otherwise put $\beta=\sqrt{1+z^2}$ and
+\[
+ m=\left\lfloor\frac{\Delta-z/\beta}{1-1/\beta}\right\rfloor,\quad
+ G=k-m,\quad H=(m-z)/\beta,\quad S=G+H .
+\]
+We have $0\le S-L<1-1/\beta=O(z^2)$, $\lceil H\rceil-H\le\Delta$ and $H\asymp
+m\asymp\Delta/z^2=o(L)$. In the middle range $\Delta/z^2=t^{-5/2}$ and $t^{-3/2}=Lz$. In
+the last range $\Delta/z^2\ge t^{-5/2}$ and $\Delta t/z^2=Lz$. Thus
+\[
+          H\gtrsim t^{-5/2},\qquad Ht+t^{-3/2}+\Delta t^{-2}\ll Lz .
+\]
+
+\subsection{A grid and two bands}
+Split the square of side $S$ into a $G\times G$ upright grid and two bands of dimensions
+$S\times H$ and $G\times H$ up to a quarter-turn. In a band $[0,X]\times[0,H]$, a stack
+of $m$ unit squares starting at $(u,0)$, running along $(z,1)/\beta$ with transverse
+edge $(1,-z)/\beta$, covers
+\[
+               u\le x-zy\le u+\beta,\qquad 0\le y\le H .
+\]
+At transverse parameter $v\in[0,1]$ the vertical range is $[-zv/\beta,(m-zv)/\beta]$.
+The stack spends exactly $z$ more than the area of this parallelogram.
+
+Put $w_0=10t^{-2}$ and start at $u=w_0$. Use $J=\lfloor(X-2w_0-zH)/\beta\rfloor$
+consecutive stacks side by side. This is possible since $t^{-2}+zH=o(L)$. After a
+half-turn of the right end, both ends have the form
+\[
+  \mathcal T(w,H;z)=\{0\le Y\le H,\ 0\le X'\le w+zY\},\qquad w_0\le w\le w_0+\beta .
+\]
+\begingroup
+\par\smallskip
+\noindent\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+ \fill[sky] (0,0) rectangle (2.43,2.43);
+ \fill[tint] (0,2.43) rectangle (3.3,3.30);
+ \fill[sand] (2.43,0) rectangle (3.3,2.43);
+ \draw[ink] (0,0) rectangle (3.3,3.30) (0,2.43)--(3.30,2.43) (2.43,0)--(2.43,2.43);
+ \node[ink] at (1.215,1.215) {$G\times G$};
+ \node[sea] at (1.65,2.87) {$S\times H$};
+ \node[accent,rotate=90] at (2.865,1.215) {$G\times H$};
+ \begin{scope}[shift={(4.8,.5)}]
+  \fill[sky] (0,0) rectangle (10.2,2.3);
+  \fill[sand] (0,0)--(1.5,0)--(2.41,2.3)--(0,2.3)--cycle;
+  \fill[sand] (7.8,0)--(10.2,0)--(10.2,2.3)--(8.71,2.3)--cycle;
+  \foreach \a in {1.5,2.4,...,7.81} \draw[sea!65] (\a,0)--++(.91,2.3);
+  \draw[ink] (0,0) rectangle (10.2,2.3);
+  \node[ink,fill=sky,inner sep=3pt] at (5.1,1.15) {$J$ tilted stacks};
+  \node[accent] at (.9,1.15) {end};
+  \node[accent] at (9.3,1.15) {end};
+  \draw[<->,ink] (-.32,0)--(-.32,2.3) node[midway,left] {$H$};
+  \node[ink] at (5.1,-.32) {A band of width $X$ with both end pieces};
+ \end{scope}
+\end{tikzpicture}\par
+\endgroup
+\paragraph{End estimate.} For $t^{5/2}\le z\le t^2$, $w\ge10t^{-2}$ and $H\ge
+100t^{-2}$, each end admits a cover of excess
+\[
+ O\big(Ht+t^{-3/2} + (\lceil H\rceil-H)(w+zH)\big).
+\]
+Here $zH\ll t^{-2}$ by the two schedules. This estimate, proved next, gives the desired
+$O(Lz)$ total excess, including $O(Lz^2)$ for extending the target to side $S$.
+
+\section{A block with a movable upper cut}\label{sec:p2}
+Work in $\mathcal T$ near an anchor $(a,s)$ on a vertical grid line. Use $x=X'-a$,
+$y=Y-s$ and $W=w+zs-a$. The left and right walls are $x=0$ and $x=W+zy$. The incoming
+cut is $y=qx$.
+
+\subsection{Parameters and shape}
+Throughout the construction $t$ is sufficiently small. Assume that for some integer $N$ (a local row length)
+\[
+ t\le q\le 2t,\quad g=\sqrt{1+q^2},\quad d=g-1,\quad h=1-1/g,\quad
+ W=N/g-e ,
+\]
+\[
+ \tfrac14 t^{-2}\le N\le 8t^{-2},\quad 0.9\le Nh\le3,\qquad
+                         500t\le e\le 1500t .
+\]
+Here $d=gh$. The same letter $N$ will denote an integer within each block, distinct from
+the covering function $N(L)$. A row at slope $q$ uses horizontal length $1/g$ per
+square. Replacing one tilted square by an upright one gains width $h$. Set
+\[
+ r=zg/h,\qquad \omega=d/r=h^2/z,\qquad p=q+\omega,\qquad
+ M_*=\lfloor N/r\rfloor .
+\]
+Then $\omega\le4t^{3/2}$, $p\le 3t$ and $1/(2z)\le M_*\le3/z$. Choose an integer $1\le
+M\le M_*$ and let $F=M-10t$. In the shear coordinate $\tau=y-qx$ cover the block
+\[
+ 0\le x\le W+zy,\qquad 0\le\tau\le F+\omega\,\sigma(x),\qquad
+ \sigma(x)=\begin{cases}
+ x & M=M_*,\\
+ \min(x,rM) & M<M_* .
+ \end{cases}
+\]
+Thus a full block passes a straight cut of slope $p$ to the next block. A shorter block
+caps the change of height once the staircase ends.
+
+All points have $x\le(W+zF)/(1-zp)\le N$, since $zM\le Nh$, $zpN\le24t$ and $e\ge500t$.
+Also $\tau\le Mg$. For a shortened block this follows from $\omega r=d$. For a full one
+use $N-rM<r$, hence $\omega N<dM+d$ and $d<10t$.
+
+\subsection{The tilted rows}
+Put $R(v)=(W+zv)/(1-zq)$. This is the right endpoint in $x$ at $\tau=v$, and $R(Mg)\le
+N$ since $zgM\le Nh$. For $0\le i<M$ set
+\[
+ j_i=\lfloor ri\rfloor,\qquad X_i=R((i+1)g)+q-(N-j_i)/g .
+\]
+Start at $(X_i,ig+qX_i)$ and lay $N-j_i$ tiles in direction $(1,q)/g$ with transverse
+edge $(-q,1)/g$. Moving through a tile in the transverse direction adds $1/g+q^2/g=g$ to
+$\tau$, and moving along the row leaves $\tau$ unchanged. The transverse parameter
+sweeps $\tau$ from $ig$ to $(i+1)g$. The right endpoint is at least $R((i+1)g)+q-q/g$.
+The left endpoint is at most $X_i$, where
+\[
+ X_i-j_i=-e+(zgi-hj_i)+zg+q+zqR((i+1)g)<0
+\]
+since $0\le zgi-hj_i<h$ and $zqN\le16t$. This covers the whole required part of the row with $x\ge j_i$.
+
+\section{Completing and counting the block}\label{sec:p3}
+\subsection{Upright columns fill the staircase}
+In the remaining part of row $i$, every $x<j_i$ lies in an integer column $j\le x\le
+j+1$ with $0\le j<j_i$. The first row requiring this column is
+\[
+                        i_j=\left\lceil (j+1)/r\right\rceil .
+\]
+For each column that occurs, $i_j\le M-1$. All required points in the column have
+\[
+             i_j g+qj\ \le y\le\ F+p(j+1).
+\]
+The interval has length at most
+\[
+ M-i_j-10t+q+\omega(j+1)-d i_j\ \le\ M-i_j,
+\]
+since $\omega(j+1)\le\omega r i_j=d i_j$. Place $M-i_j$ upright squares starting at the
+lower endpoint. Counting the pairs $(i,j)$ with $j<j_i$ in both orders gives
+\[
+                \sum_{i=0}^{M-1}(N-j_i)+\sum_{j:i_j<M}(M-i_j)=MN ,
+\]
+where the second sum uses $j\ge0$. In particular, shortening the block does not require
+rounding the full width to a new row.
+
+\subsection{Area comparison}
+Let $\mathcal A$ be the area of the block. The change $(x,y)\mapsto(x,\tau)$ has
+determinant one. For $0\le\tau\le F$ the width is at least $W+z\tau$. For $0\le x\le
+W+zF$ the whole extra height $\omega\min(x,rM)$ above $\tau=F$ lies in the block. Thus
+\[
+ \mathcal A\ge WF+\frac{zF^2}{2}
+             +\omega\int_0^{W+zF}\min(x,rM)\,dx .
+\]
+The last upper endpoint is between $N-4$ and $N$ since $0\le Nh+e-zF\le4$. Extending to
+$N$ costs at most $4dM$. Since $rM\le N$,
+\[
+ \omega\int_0^N\min(x,rM)\,dx
+       =dMN-\frac{drM^2}{2}=dMN-\frac{zg^2 M^2}{2}.
+\]
+Changing $F$ to $M$ in the first two terms costs $O(tN)$ by $zM\le3$. Inserting $W=N-Nh-e$ now gives
+\[
+  \mathcal A\ge MN+(d-h)MN-eM-\tfrac12 zq^2 M^2-O(tN+dM).
+\]
+Here $d-h\ge0$ and $zq^2M^2\ll t^2M$. It follows that
+\[
+            0\le MN-\mathcal A\ll t(M+N).
+\]
+\par The term $dMN$ gained above the cut pays for the change from $N$ to $N/g$. Keeping
+the cap at $rM$ for a short block makes the same cancellation work at every stopping
+height.
+
+\section{Passing from one block to the next}\label{sec:p4}
+First treat a slab of height $B$ with $100t^{-2}\le B\le c t^{-3}$, $c=10^{-3}$,
+measuring $Y$ from its bottom. Use $w$ for its initial width. Start with $q=t$,
+$s=10t^{-2}$ and choose
+\[
+ P=\lceil w+zs\rceil+2,\qquad
+ N=\left\lfloor\frac{P-w-zs-1000t}{h}\right\rfloor,\qquad a=P-N .
+\]
+Then $1.9\le Nh\le3$, $a$ is a nonnegative integer with $a\le w$, and $W=N/g-e$ with
+$1000t\le e<1000t+h$. The part $0\le X'\le a$ takes $a\lceil B\rceil$ tiles. Set aside
+the portion below the incoming cut to its right.
+
+While $B-s>40t^{-2}$ use the block in \S\ref{sec:p2} with
+\[
+           M=\min\big(M_*,\lfloor B-s-30t^{-2}\rfloor\big).
+\]
+The highest point is at most $s+M+3tN\le B-29t^{-2}$. If $M<M_*$, stop after this block. Otherwise put
+\[
+ q'=p,\quad h'=1-(1+p^2)^{-1/2},\quad N'=\lfloor1/h'\rfloor,\quad
+ b=N+1-N',\qquad (a',s')=(a+b,s+F+pb).
+\]
+Since $N\ge\lfloor1/h\rfloor$ and $h'>h$, $b\ge1$. Also $b\le W$ since $N'\gg t^{-2}$
+and $N-W\le4$. Set aside the $b$ columns from $a$ to $a+b$ above the outgoing line up to
+height $B$. The right part starts at the new anchor with exactly slope $q'$. Its width
+$W'=W+z(F+pb)-b=N'(1-h')-e'$ satisfies
+\[
+     e'= e+(1-N'h')+zdM+h(N-rM)+10zt-zpb .
+\]
+
+\subsection{Uniform bounds through all resets}
+Each full step raises $s$ by at least $1/(3z)$ and leaves $B-s'\ge29t^{-2}$. Up to and
+including a first putative violation of $q'\le2t$, the total increase in slope is at
+most $3Bz\cdot4t^4/z\le12ct$. Thus all the new $N'$ satisfy the bounds in
+\S\ref{sec:p2}. The positive terms in $e'-e$ sum to at most $15t^2$ per step since
+$1-N'h'<h'\le2t^2$, $zdM\le6t^2$, $h(N-rM)<hr=zg\le2t^2$ and $10zt\le t^2$. Over all
+steps $\sum b\le8t^{-2}+3Bz$ by telescoping. So the total positive change is at most
+$45ct$, and the total negative change in magnitude is at most $3t^3(8t^{-2}+3Bz)$. These
+estimates keep $e'$ between $500t$ and $1500t$ and close the induction.
+
+There are $O(1+Bz)$ blocks and $\sum M\le2B$ by the increases in $s$ and the final
+height. \S\ref{sec:p3} bounds their combined excess by $O(Bt+t^{-1})$. At the top, use
+the last anchor if we stopped after a reset. After a short block use $(a,s+F)$ instead.
+In either case the height from this anchor to the top lies in $[29t^{-2},40t^{-2}]$.
+\par\smallskip
+\begingroup\centering
+\begin{tikzpicture}[x=.91cm,y=.87cm,font=\footnotesize]
+ \fill[sky] (0,0)--(8,0)--(8.6,5.5)--(0,5.5)--cycle;
+ \fill[ink!9] (0,0) rectangle (1.15,5.5);
+ \fill[sand] (1.15,0)--(8,0)--(8.15,1.375)--(1.15,.65)--cycle;
+ \fill[tint] (1.15,2.34)--(3.76,2.755)--(3.76,5.5)--(1.15,5.5)--cycle;
+ \fill[sand] (3.76,4.03)--(5.91,4.53)--(8.53,4.95)--(8.6,5.5)--(3.76,5.5)--cycle;
+ \draw[ink] (0,0)--(8,0)--(8.6,5.5)--(0,5.5)--cycle;
+ \draw[ink!70] (1.15,0)--(1.15,5.5) (3.76,2.755)--(3.76,5.5);
+ \draw[accent,thick] (1.15,.65)--(8.15,1.375) (3.76,4.03)--(5.91,4.53)--(8.53,4.95);
+ \draw[sea,thick] (1.15,2.34)--(8.38,3.49);
+ \fill[ink] (1.15,.65) circle (2pt) (3.76,2.755) circle (2pt);
+ \node[ink,rotate=90] at (.57,2.75) {initial grid};
+ \node[accent] at (4.5,.45) {bottom};
+ \node[ink] at (4.57,1.88) {full block};
+ \node[sea,align=center] at (2.46,4.03) {$b$ upright\\columns};
+ \node[ink] at (6.03,3.8) {short block};
+ \node[accent] at (5.46,5.03) {top};
+ \node[ink] at (1.15,-.31) {$a$};
+ \node[ink] at (3.76,-.31) {$a+b$};
+ \draw[ink!60,dashed] (3.76,0)--(3.76,2.755);
+ \node[anchor=west,text width=5.5cm,align=left,ink] at (9.25,2.7)
+ {The black dots mark the anchors $(a,s)$ and $(a+b,s+F+pb)$. The green line is the outgoing cut from the full block. Only its part to the right of the new anchor is used as the next incoming cut.\\[6pt]
+ The last cut changes slope once. The diagram exaggerates the slopes and shows the regions to be covered. Tiles can cross their boundaries.};
+\end{tikzpicture}\par
+\endgroup
+
+\section{Two elementary estimates for the ends}\label{sec:p5}
+\subsection{First use the schedule with a coarse finish}
+In \S\ref{sec:p4} each set of $b$ columns above a discarded portion of a cut costs
+$O(b)$ excess by covering each column to its maximum height. The bottom and top pieces
+to the right of the respective anchors have perimeter $O(t^{-2})$ and a bounded number
+of straight sides. Cover them with grid cells meeting them. Cells contributing excess
+lie in a fixed-width boundary neighborhood. Including the initial $a$ columns, the slab
+costs
+\[
+                       O\big(Bt+t^{-2}+(\lceil B\rceil-B)w\big).
+\]
+For $z=t^2$, an integer total height $b_0\ge100t^{-2}$ can be divided into $O(1+b_0t^3)$
+integer slabs in the stated range. If $b_0>ct^{-3}$ take $\lceil2b_0/(ct^{-3})\rceil$
+pieces with lengths differing by at most one. For positive integer heights below
+$100t^{-2}$ cover one unit row at a time, at excess at most $1+z$ per row. This proves
+the following after exchanging axes and reflecting as necessary.
+
+\par Over an integer base of length $b_0$, a positive affine height with absolute slope
+$v$ sufficiently small and minimum at least $10/v$ can be covered with excess
+$O(v^{-1}+b_0\sqrt v)$. Indeed take $z=v$, $t=\sqrt v$ in the preceding argument.
+
+\subsection{A narrow piece next to the sloping wall}
+For $0\le z\le2t^2$ consider $0\le x\le D$, $0\le y\le h(x)=R+zx$, where $0<D\le100t^{-2}$ and $R=1000/t+O(1)$. Put
+\[
+ u=\sqrt t,\quad l=\sqrt{1+u^2},\quad c_0=1/l,\quad s_0=uc_0,\quad
+ d_0=1-c_0,\quad m_0=\lceil h(D)\rceil+1 .
+\]
+Let $I=\lceil(D+u h(D))/l\rceil$. For $0\le i<I$ set $h_i=h(\min(D,(i+1)l))$ and
+\[
+ j_i=\left\lceil(h_i+s_0-m_0 c_0)/d_0\right\rceil .
+\]
+These increase weakly in $[0,m_0-1]$ since $1\le m_0-h_i\le202$, $s_0+d_0<1$ and
+$m_0d_0\to500$. In $il\le x+uy\le(i+1)l$, lay $m_0-j_i$ tiles along $(-s_0,c_0)$ with
+transverse edge $(c_0,s_0)$ from $(il-u(j_i-s_0),j_i-s_0)$. The bottom is at most $j_i$
+and the top at least $m_0c_0+d_0 j_i-s_0\ge h_i$.
+
+These strips exhaust the target since $0\le x+uy\le D+u h(D)$. Their transverse edge
+takes $x+uy$ from $il$ to $(i+1)l$, and on the target in such a strip we have
+$x\le(i+1)l$, hence $h(x)\le h_i$.
+
+At heights $j$ to $j+1$, $0\le j<m_0$, the remaining strips with $j_i>j$ form a suffix.
+If it has size $r_j>0$, its projection has length $lr_j+u$ and takes at most $lr_j+2$
+upright tiles. Since $\sum r_j=\sum j_i$, the total is at most
+\[
+        l\sum_i(m_0c_0+d_0 j_i)+2m_0\le l\sum_i(h_i+s_0+d_0)+2m_0 .
+\]
+The right-endpoint sum for $h_i$ exceeds the area by at most $zlD+(u h(D)+l)h(D)$. This
+and $lI(s_0+d_0)+2m_0$ are $O(t^{-3/2})$.
+
+\section{Finishing the cover}\label{sec:p6}
+\subsection{The columns removed at resets}
+Use the first estimate in \S\ref{sec:p5} for the $b$ columns above each outgoing line.
+Its slope $p$ is between $t$ and $3t$ and the minimum height is at least $29t^{-2}$. The
+combined excess is at most a constant times
+\[
+               (1+Bz)t^{-1}+\sqrt t\sum b\ll Bt+t^{-3/2}.
+\]
+
+\subsection{The first and last pieces}
+Work in local coordinates about their respective anchors, using the top anchor described
+at the end of \S\ref{sec:p4}. The initial piece lies between $y=-10t^{-2}$ and $y=qx$.
+The last lies between $y=f(x)$ and an upper horizontal line at height in
+$[29t^{-2},40t^{-2}]$, with $f(x)=qx$ after a reset and
+\[
+                    f(x)=qx+\omega\min(x,rM)
+\]
+after a shortened block. In both pieces $x\ge0$ and the right wall is $x=\widetilde
+W+zy$, with $\widetilde W=N+O(1)$. In the short case this uses $zF\le3$. All pertinent
+wall positions are within 60 of $N$, by $z\le t^2$ and the bounds on height (for the
+initial piece use $x\le W/(1-zq)$).
+
+At the integer $U=N-\lceil1000/t\rceil$ split off a narrow strip next to the wall. For
+$0\le x\le U$ the wall is irrelevant. Use the affine height estimate in \S\ref{sec:p5},
+since all heights are $\gtrsim t^{-2}$ and slopes are between $t$ and $3t$ in absolute
+value. If the kink $rM$ lies inside, replace it by its integer floor in $f$, which only
+enlarges the region and costs at most $\omega U=O(t^{-1/2})$. The two integer bases
+together cost $O(t^{-1}+\sqrt t\,U)=O(t^{-3/2})$ excess. Omit pieces of zero base.
+
+For $x\ge U$, flatten the initial top upward or the terminal bottom downward to its
+extreme height on the strip. The width is $O(t^{-1})$ and the change in height is
+$O(1)$, so the area increases by $O(t^{-1})$. After taking vertical distance from the
+lower horizontal side as first coordinate and $x-U$ as second, this is exactly the
+narrow piece of \S\ref{sec:p5}. The initial width is $1000/t+O(1)$, and the length is at
+most $41t^{-2}$.
+
+\subsection{Combining slabs}
+The slab estimate is now $O(Bt+t^{-3/2}+(\lceil B\rceil-B)w)$. For $H>ct^{-3}$ take
+$n=\lceil2H/(ct^{-3})\rceil$ slabs with internal cuts at $\lfloor iH/n\rfloor$, $1\le
+i<n$. Each height lies between $100t^{-2}$ and $ct^{-3}$ for sufficiently small $t$.
+Only the last may be nonintegral, and its initial width is at most $w+zH$. Since
+$nt^{-3/2}\ll t^{-3/2}+Ht$, this proves the end estimate in \S\ref{sec:p1}, and hence
+the upper bound.\qed
+
+\subsection{Why the two error balances differ}
+For $H\asymp\Delta/z^2$, the cost of the long stacks is $O(Lz)$ and that of the ends is
+$O(Ht+t^{-3/2}+\Delta t^{-2})$. In the last regime $t=\sqrt z$, balancing $Lz$ with $Ht$
+gives $z=(\Delta/L)^{2/5}$. At $\Delta=L^{-3/7}$ the end term $t^{-3/2}$ catches up. In
+the middle regime we keep all three quantities comparable by solving
+\[
+        Lz=(\Delta/z^2)t=t^{-3/2}.
+\]
+This gives the first line of the table in \S\ref{sec:p1} and explains the exponent $6/11$. At
+$\Delta=L^{-5/8}$ the grid matches this cost.
+
+\section{Overlaps and local control of orientation}\label{sec:p7}
+We now prove a uniform lower estimate for any cover of $\om=[0,L]^2$. Write $E$ for its
+number of tiles minus $L^2$. Our target is
+\[
+                       L\Delta\ll T,\qquad T= E+\min\{ E^{11/3}/L,\ E^{5/2}/\sqrt L\} .                 \tag{1}
+\]
+Define $\mu=\sum_Q\one_Q-\one_\om\ge0$ on the plane. Its integral is $E$. In $\om$
+choose one owner at each point, breaking ties by tile index. The resulting measurable
+sets $A_Q\subset Q$ partition $\om$ and $\sum_Q|Q\setminus A_Q|=E$.
+
+\subsection{A local geometric bound}
+Angles are taken modulo $\pi/2$, with distance on that circle. For two tile centers at
+distance at most 3, their angular distance is at most an absolute constant times the
+mass of $\mu$ in the ball of radius 12 about the first center. A tile centered within
+distance 2 of a wall point has the analogous bound for its angular distance to the
+upright orientation.
+
+To prove this, complete the cover to the plane with upright exterior regions of
+multiplicity one off $\om$. Use two half-planes and two strips for the other sides,
+choosing the wall in question as a half-plane boundary. This leaves the excess density
+unchanged almost everywhere. In the wall case use a second endpoint three units outward
+from the wall point, in that half-plane. Take the line of the two endpoints as the
+horizontal axis (any axis if they coincide), with endpoints at 0 and $l\le5$. Consider
+the window $[-2,l+2]\times[-1/4,1/4]$. Every parallel slice meets each designated region
+in length at least $0.8$ by the inscribed disk or the exterior half-plane.
+
+If the local mass is at least one, the claim is immediate. Otherwise only a bounded
+number of tiles meet this window, since each is contained in the ball and their total
+area there is bounded by the ball area plus one. Clip all sections to the window.
+Partition the transverse interval at vertices, clipping changes and crossings of
+endpoint functions, ignoring identical functions. There are a bounded number of cuts, so
+some subinterval has length bounded below by a positive absolute constant. On it the
+nonempty sections have affine endpoints in fixed order. Their intersection graph is
+fixed and connected since they cover the window slice.
+
+Follow a shortest path between the two designated sections. If adjacent sections are
+nested, the contained one must be a path endpoint, since otherwise it can be bypassed.
+Then the overlap has length at least $0.8$, which suffices by integration. Otherwise the
+two inner endpoints are genuine polygon edges. Their difference in the appropriate order
+is a nonnegative affine overlap length. Its integral is at least half the squared
+subinterval length times the absolute slope difference. It is bounded by the local
+excess mass. The angle distance modulo $\pi/2$ is at most that slope difference by the
+Lipschitz bound for arctangent. Sum along the bounded path.
+
+\subsection{The mesh}
+Use square pixels of side $L/\lceil10L\rceil$ in $\om$. Label each by the orientation of
+a tile covering its center, and use orientation zero outside. Write
+$\phi_Q\in[-\pi/4,\pi/4)$ for a tile angle, $\phi$ for the mesh angle and $g=|\phi|$.
+The local bound applies to adjacent labels, to labels across the wall, and to a pixel
+label and any owner there. The radius-12 balls about pixel centers have bounded overlap
+(enlarge by 1 to allow the tile centers). Thus
+\[
+ \tv(g)+\sum_Q\int_{A_Q}\operatorname{dist}_{\pi/2}(\phi_Q,\phi)\ll E . \tag{2}
+\]
+Here $\tv$ sums variations in both coordinate directions. The same variation bound holds
+for every fixed Lipschitz function of the mesh orientation on the angle circle. Exterior
+pixels are needed only for the variation across the boundary. No bound on the maximum
+number of tiles at a point is used.
+
+\section{Tilt energy and smoothing}\label{sec:p8}
+Writing $a(y)=\operatorname{Var}_x g(\cdot,y)$ on the entire line and
+$c(x)=\operatorname{Var}_y g(x,\cdot)$, we have $g^2\le a(y)c(x)$ almost everywhere. By
+(2), $\int g^2\ll E^2$. Cauchy--Schwarz on $\om$, the owner error and the omitted area
+of full tiles give, with $\beta_Q=|\phi_Q|$,
+\[
+              \sum_Q\beta_Q\ll LE,\qquad \sum_Q\beta_Q^2\ll E+E^2.        \tag{3}
+\]
+We may assume $1<E<L^{3/5}$ and $L$ sufficiently large. The case $E\le1$ uses (3)
+directly in \S\ref{sec:p14}, and $E\ge L^{3/5}$ implies (1) directly. For $u>0$ let
+\[
+ I(u)=\int_{\{g\le u\}}g^2,\qquad
+ \mathcal P=\int_\om(2-\Re U-\Re V).
+\]
+On $A_Q$ put $U=\e(c_1+1/2)$, $V=\e(c_2+1/2)$ for the center $(c_1,c_2)$, where
+$\e(t)=\exp(2\pi\ii t)$. Extend these fields by zero off $\om$. The aim is to control
+$I(u)$ at $u$ of order $E/L$. Small tilts can still cause a substantial change in the
+phases $U,V$.
+
+\subsection{Averaging}
+For $R\ge 1$ let $\rho$ be the normalized square of a real smooth bump supported in the
+unit disk. Put $\rho_r(w)=r^{-2}\rho(w/r)$ and $\av{h}=\rho_R*h$. For bounded $h$ and a
+function $b$ of bounded variation, the $L^1$ translation estimate gives
+\[
+ \norm{(D^j\rho_R)*(bh)-b((D^j\rho_R)*h)}_1
+             \ll_j R^{1-j}\norm{h}_\infty\tv(b).                      \tag{4}
+\]
+Indeed $\int |b(z-w)-b(z)|\,dz\le |w|\tv(b)$ by integrating line variations. The same
+estimate applies to $b$ constant off a bounded set. We will use both a fixed scale and
+scales $R$ depending on the tilts being tested.
+
+\subsection{Suppressing large tilts}
+Fix any $0<\theta<\pi/8$. Write $[t]_a^b=\min(b,\max(a,t))$. For a signed angle near
+zero use the periodic Lipschitz function
+$\ell(t)=\operatorname{dist}(t+\pi/8,(\pi/2)\Z)-\pi/8$, equal to $t$ for $|t|\le\pi/8$.
+Set
+\[
+ t_*=[\ell(\phi)]_{-\theta}^{\theta},\quad G=\tan t_*,\quad H=2(\sec t_*-1),
+ \qquad m_0=[2-2g/\theta]_0^1,\quad m=\rho_1*m_0 .
+\]
+Then $\tv(G)\ll E$, $\tv(H)\ll E\theta$, $\norm H_1\ll E^2$ by (2) and $|\ell(\phi)|\le g$. Also
+\[
+ \norm{1-m}_1\ll E^2/\theta^2,\quad
+ \norm{m-m_0}_1+\norm{\nabla m}_1\ll E/\theta,\quad \norm{\nabla m}_\infty\ll1 .
+\]
+The first bound uses $\{g>\theta/2\}$ and (3)'s mesh estimate. The others use
+translation and variation. In particular $\tv(mG)\ll E$ and $\tv(mH)\ll E\theta$.
+
+Where $m_0>0$, $t_*=\phi$ and $|\phi|<\theta$. For any tile angle in its representative
+interval, $|\phi_Q-\phi|\ll\operatorname{dist}_{\pi/2}(\phi_Q,\phi)$ there. Thus
+replacing $\tan\phi_Q$ and $2(\sec\phi_Q-1)$ on owners by $G,H$ with weight $m$ costs
+$O(E/\theta)$ in $L^1$, by (2) and the bound on $m-m_0$.
+
+\section{Transport from the walls}\label{sec:p9}
+\begingroup
+Use the background $F(x,y)=\e([x]_0^L)\one_{[0,L]}(y)$. For a full tile centered at $c$,
+take axes $a=(\cos\phi_Q,\sin\phi_Q)$ and $a^\perp$, and let $s=a\cdot((x,y)-c)$. On
+that tile put
+\[
+ P_Q=\e(x-s-1/2),\quad d_Q=\cos\phi_Q(P_Q-\e(x)),\quad
+ J_Q=a(P_Q-\e(x)).
+\]
+On $s=\pm1/2$ the difference vanishes. On the other edges $a$ is tangent. Thus extension
+of $J_Q$ by zero gives no boundary divergence. Differentiating along $a$ gives
+$2\pi\ii[(\cos\phi_Q-1)P_Q-\cos\phi_Q\,\e(x)]$ on the tile, hence
+\[
+ \operatorname{div} J_Q=\one_Q\big(-\pi\ii H_Q d_Q-2\pi\ii\e(x)\big),
+                  \qquad H_Q=2(\sec\phi_Q-1).
+\]
+Consequently $J=(F,0)+\sum_Q J_Q$ has divergence $-\pi\ii\sum_Q\one_Q
+H_Qd_Q-2\pi\ii\e(x)\mu$ in distributions. This cancellation uses the full tiles,
+including overhangs.
+
+\subsection{Replace the sum only after taking divergence}
+Set $u_0=F+\sum_Q\one_{A_Q} d_Q$. On an owner this is a convex combination of $\e(x)$
+and $P_Q$, so $|u_0|\le1$. The owner version of $J$ is
+$(u_0,\sum_Q\one_{A_Q}\tan\phi_Q\,d_Q)$. Its $L^1$ difference from $J$ is $O(E)$, and
+the same estimate applies to the source sum. Choose $16\le R\le L/4$ and
+$\theta=R^{-1/2}$. Multiply by $m$ and use \S\ref{sec:p8}. The product rule gives
+\[
+ \partial_x(m u_0)+\partial_y\big(Gm(u_0-F)\big)
+  =-\pi\ii Hm(u_0-F)+r_0+\operatorname{div} r_1,\qquad
+ \norm{r_0}_1+\norm{r_1}_1\ll E\sqrt R .
+\]
+Indeed $\nabla m\cdot J$ costs $O(\norm{\nabla m}_1+E\norm{\nabla m}_\infty)$ by
+comparison with the bounded owner current. All remaining replacements are in $L^1$
+before differentiation.
+
+Let $u=\av{m u_0}$. Averaging this equation yields
+\[
+           \partial_x u+G\partial_y u=-\pi\ii Hu+r,\qquad
+                   \norm{r}_1\ll E\sqrt R+E^2/R ,                     \tag{5}
+\]
+where the two coefficient exchanges cost $O(\tv(G)+R\tv(H))$ by (4). The term
+$\partial_y\av{mGF}$ costs $O(\tv(mG))$ since $G$ vanishes off $\om$ and $F=\e(x)$
+inside $\om$. For $\av{mHF}$, shift the integrand by half a unit in $x$ and average with
+the original. The sign flip bounds the norm by $O(\tv(mH)+\norm{mH}_1/R)$. The convolved
+divergence error costs $O(\norm{r_1}_1/R)$.
+
+\subsection{Transport of the modulus}
+Take twice the real part after multiplication by $\bar u$. The term in $H$ cancels. For
+$A(x)=\int_\R |u(x,y)|^2\,dy$, integration by parts against the variation in $y$ of $G$
+gives
+$\int |A'|\le 2\norm{r}_1+\tv(G)$. At $x=-2R$, $u=1$ on $R\le y\le L-R$ since $m=1$ more
+than one unit outside. The transverse support lies in $[-R,L+R]$. Therefore
+\[
+ \sup_x\int_0^L(1-|u(x,y)|^2)\,dy\ll R+E\sqrt R+E^2/R .\tag{6}
+\]
+For the vertical carrier replace $x$ in the phase by $y$ and measure $s$ along
+$a^\perp$. The transverse coefficient $-\tan\phi_Q$ is approximated by $-G$ with the
+same weighted error. The vertical owner field $v_0$ and its average $v=\av{m v_0}$
+therefore obey (6) with $x,y$ interchanged, starting from the bottom wall.
+\endgroup
+
+\section{Two tests of the phases}\label{sec:p10}
+\subsection{How far are the phases from the upright grid?}
+For any $0<\theta<\pi/8$ use the corresponding $m$ in \S\ref{sec:p8}. We claim
+\[
+            \mathcal P\ll L\big(E/\theta+I(\theta)\big).              \tag{7}
+\]
+In fact $\norm{\operatorname{div}(mJ)}_1\ll E/\theta+I(\theta)$. Use the divergence
+formula in \S\ref{sec:p9}. The terms with $\nabla m$ and $\mu$ are bounded as there. The
+other term costs at most a constant times
+\[
+ \sum_Q\int_Q m\,\beta_Q^2
+ \le I(\theta)+O(E/\theta),
+\]
+by removing the omitted parts, replacing $\beta_Q$ by $g$ on owners by (2), and
+replacing $m$ by $m_0$. Integrating in $y$ and then from far to the left in $x$ gives
+\[
+          \int_\R m J_x\,dy=L+O(E/\theta+I(\theta))
+\]
+for almost every $x$. The transverse flux at infinity is zero, and on the far left the
+background integrates to $L$. Integrate for $x\in[0,L]$ and replace $J_x$ by $u_0$ at
+cost $O(E)$. On $\om$, $|u_0-U|\ll\beta_Q$ since $x-c_1-s=O(\beta_Q)$, so the
+replacement by $U$ costs $O(LE)$ by (3). Taking real parts and using $1-\Re
+U\le2(1-\Re(mU))$ controls the horizontal part of $\mathcal P$. The vertical calculation
+is identical. This proves (7).
+
+\subsection{The diagonal frequency detects squared tilt}
+For a centered unit square $Q_\gamma$ rotated by angle $\gamma$, define
+\[
+ B(\gamma)=-\int_{Q_\gamma}\e(w_1+w_2)\,dw
+   =-\operatorname{sinc}(\cos\gamma+\sin\gamma)
+      \operatorname{sinc}(\cos\gamma-\sin\gamma),
+\]
+where $\operatorname{sinc}(v)=\sin(\pi v)/(\pi v)$ is extended by continuity. This is
+even and smooth. On $[0,\pi/4]$ it is positive except at zero and
+$B(\gamma)=\gamma^2+O(\gamma^4)$. In particular
+\[
+ B(\gamma)\asymp\gamma^2,\qquad
+ |B(\gamma)-B(b)|\ll b|\gamma-b|+|\gamma-b|^2
+       \quad(0\le b,\gamma\le\pi/4).
+\]
+The first moments $\int_{Q_\gamma} w_i\,\e(w_1+w_2)\,dw$ are $O(|\gamma|)$ by smoothness
+and separation of variables at zero. Thus for a smooth weight $f$, Taylor expansion
+about the tile center $c$ gives
+\[
+ \left|\int_Q f(x,y)\e(x+y)\,dx\,dy+
+       B(\beta_Q)\e(c_1+c_2)f(c)\right|
+   \ll \beta_Q|\nabla f(c)|+\sup_Q |D^2f| .                          \tag{8}
+\]
+On owners $\e(c_1+c_2)=UV$. We first apply (8) locally at a scale tuned to the size of
+the tilt. The second application uses a weight chosen to remove large tilts.
+
+\section{Counting each size of tilt}\label{sec:p11}
+Take $0<\lambda\le u_*$, with $u_*$ an absolute small constant, and
+$S_\lambda=\{\lambda\le g\le2\lambda\}$. Each coordinate projection has length $\ll
+E/\lambda$ by the line variations in \S\ref{sec:p8} (ignore pixel boundaries). Fix a
+large absolute $K$ and let $R=K/\lambda$. We prove
+\[
+        \lambda^2|S_\lambda|\ll E+E^2\sqrt\lambda+E^3\lambda^2.         \tag{9}
+\]
+Discard the $2R$ boundary collar. Its contribution on the left is $O(\lambda^2 R
+E/\lambda)=O_K(E)$ by the projection bounds, which suffice alone if $4R\ge L$.
+
+\subsection{A nearly constant angle on a box}
+For a remaining $z$, let $D=z+[-2R,2R]^2$ and $b$ be the mean of $g$ there. Discard if
+$b\notin[\lambda/2,3\lambda]$ or if
+\[
+ \tv(g;D)+\int_D\mu+\sum_Q\int_{A_Q\cap D}\dist_{\pi/2}(\phi_Q,\phi)>1 .
+\]
+The integral in $z$ of $|g(z)-b|$ is $O(RE)$ by translation. The integral of the last
+display's left side is $O(R^2 E)$ by (2). These discards cost $O_K(E)$ in (9).
+
+On each retained box, $\int_D|g-b|^2\ll\tv(g;D)^2\ll1$. Indeed, the deviation is bounded
+by the variation along the horizontal section plus the total vertical variation divided
+by $4R$, by averaging paths with one turn. Multiply by the analogous vertical bound and
+integrate. Every tile meeting the disk of radius $R$ lies in $D$. Their number is
+$O(R^2)$, and $\sum|\beta_Q-b|^2\ll1$ over them by the deviation bound, the owner error
+and the omitted area in $D$. Hence $\sum\beta_Q\ll bR^2+R$.
+
+\subsection{At least one phase loses modulus}
+Apply (8) to $f=\rho_R(z-\cdot)$. Summing the left integrals before taking absolute
+values gives $O(R^{-2})$ by two integrations by parts on the background and
+$\int_D\mu\le1$. The Taylor errors sum to $O(b/R+R^{-2})$ since the gradient costs
+$O(R^{-3})$ and the Hessian costs $O(R^{-4})$ per tile. Replacing $f(c)$ by its tile
+mean costs $O(R^{-2})$ in total by centering. Restricting to owners costs $O(R^{-2})$
+and replacing $B(\beta_Q)$ by $B(b)$ costs $O(b/R+R^{-2})$ by \S\ref{sec:p10} and
+Cauchy--Schwarz. Indeed, $\sum_Q|B(\beta_Q)-B(b)|\ll bR+1$ for the tiles in question,
+and $\|f\|_\infty\ll R^{-2}$. Thus
+\[
+ B(b)|\av{UV}(z)|\ll b/R+R^{-2}.
+\]
+Dividing by $B(b)\gtrsim b^2$ gives $O(K^{-1}+K^{-2})$ since $bR\ge K/2$. Choose $K$
+large enough that $|\av{UV}|\le1/4$. With $\theta=R^{-1/2}$, $|u-\av U|+|v-\av
+V|\ll_K\lambda$ since $\sum\beta_Q/R^2\ll_K\lambda$ and the disk integral of $1-m$ is
+$\ll R\int_Dg^2=O_K(R)$. Indeed $1-m_0\le4Rg^2$, the radius-one neighborhood stays
+inside $D$, and $\int_Dg^2\ll1+b^2R^2$. Since
+\[
+ |\av{UV}-\av U\av V|\le\sqrt{(1-|\av U|^2)(1-|\av V|^2)},
+\]
+we have $2-|u|^2-|v|^2\gtrsim1$ for small $u_*$. Use (6) on the two projections. The
+remaining left side of (9) is $\ll\lambda E(R+E\sqrt R+E^2/R)$ as required. Summing (9)
+down to scale $1/L$, with the smaller tilts costing at most one, gives
+\[
+             I(u)\ll E\log(2L)+E^2\sqrt u+E^3u^2,\qquad 0<u\le u_* .\tag{10}
+\]
+
+\section{A smooth cutoff at many angle levels}\label{sec:p12}
+The logarithm in (10) is too costly close to the integer. We need a second way to test
+the small tilts. For $0<\lambda\le u_*$ construct a smooth weight $0\le\chi\le1$ equal
+to one off a bounded set such that
+\[
+ \int_{g\le\lambda}g^2(1-\chi)+\int_{g\ge8\lambda}g^2\chi
+ +\int g|\nabla\chi|+\int\sup_{|w-z|\le2}|D^2\chi(w)|\,dz\ll E .       \tag{11}
+\]
+
+\subsection{Cutting off a level at its own length scale}
+Take $t_j=2^j\lambda$, $j\ge0$, while $2t_j\le\pi/4$. Choose levels $u_j\in[2t_j,4t_j]$
+for $Z_j=\{g>u_j\}$ so that with $P_j=\per(Z_j)$,
+\[
+                \sum_j t_j P_j\ll\tv(g)\ll E.
+\]
+Indeed the perimeter integrated over levels is the total variation, by counting the
+jumps across each pixel edge, and these intervals have disjoint interiors. Put
+\[
+     f_j=1-\rho_{1/t_j}*\one_{Z_j},\qquad \chi=\prod_j f_j .
+\]
+By translation, $\norm{f_j-\one_{Z_j^c}}_1\ll P_j/t_j$. Where $g\le\lambda$ use
+$1-\chi\le\sum(1-f_j)$ and $\lambda^2/t_j\le t_j$. Where $g\ge8\lambda$ choose
+$4t_j<g\le8t_j$ and use $\chi\le f_j$ there. This proves the first two bounds in (11).
+
+\subsection{Costs of differentiating the product}
+The local supremum over distance two of $|D^a f_j|$, $a=1,2$, has integral $\ll
+t_j^{a-1}P_j$ and maximum $\ll t_j^a$. For the integral, convolve the boundary measure
+with a derivative of order $a-1$ of the kernel, whose local supremum is $O(t_j^{a+1})$
+on a disk of radius $O(1/t_j)$. Hence $\int|\nabla\chi|\ll E/\lambda$. For the Hessian,
+the cross terms cost $\ll\sum_j P_j\sum_{i<j}t_i\ll E$. This proves the last bound.
+
+Cauchy--Schwarz with weights $(1-f_j)\prod_{i\ne j}f_i$, whose sum is at most one, gives
+\[
+          |\nabla\chi|^2/\chi\le\sum_j|\nabla f_j|^2/[f_j(1-f_j)]
+\]
+with zero terms at endpoints. In detail the sum of the weights is the probability of
+exactly one failure for independent trials of success probabilities $f_i$. Where
+$\chi>0$ the term obtained by squaring $(\nabla f_j)\prod_{i\ne j}f_i$ and dividing by
+the weight is $\chi |\nabla f_j|^2/[f_j(1-f_j)]$ when $0<f_j<1$. At a zero or one the
+derivative vanishes.
+
+For $t=t_j$, $f=f_j$, $Z=Z_j$, let $A$ denote uniform averaging on a disk of radius
+$1/t$. Since the kernel is a smooth square, Cauchy--Schwarz under the convolution gives
+$|\nabla f|^2/f\ll t^2 A\one_{Z^c}$ and the analogous bound for $1-f$. Where $f\le1/2$
+multiply the first bound by $2(1-f)\ge1$, using $1-f\ll A\one_Z$. Interchange the roles
+elsewhere. The integral of $(A\one_{Z^c})(A\one_Z)$ is $\ll P_j/t$ by averaging the
+translation estimate over pairs of shifts. Thus $\int|\nabla\chi|^2/\chi\ll E$. On
+$g\ge8\lambda$ use Cauchy--Schwarz with $\int g^2\chi$ over that set. On the rest use
+$8\lambda\int|\nabla\chi|$. This finishes (11).
+
+\section{Testing against the fixed grid}\label{sec:p13}
+Apply (8) again, now to $\chi$ of \S\ref{sec:p12}. We claim
+\[
+            \left|\int_\om \chi B(g)UV\right|\ll 1+E .               \tag{12}
+\]
+To see this, sum the oscillatory integrals over full tiles. The contribution from $\mu$
+is at most $E$. Integrating $\chi\e(x+y)$ over $\om$ by parts once in each variable
+gives $O(1+\norm{\partial_{xy}\chi}_1)$. Indeed there are bounded corner terms and the
+first derivative integrals on the edges are bounded by the same mixed derivative norm,
+since $\nabla\chi$ vanishes at infinity.
+
+For each tile the error in (8) is bounded by a constant times
+\[
+      \int_Q\left(\beta_Q|\nabla\chi(z)|+
+              \sup_{|w-z|\le2}|D^2\chi(w)|\right)\,dz .
+\]
+This follows by comparing the center gradient to each gradient on the tile. The same
+budget replaces $\chi(c)$ in the main term by its average on $Q$. All derivatives up to
+order two used here are bounded uniformly, by the geometric sums of the maximum
+estimates in \S\ref{sec:p12}. Pass to owners at cost $O(E)$, then to mesh angles by (2),
+and apply (11). This proves (12).
+
+\subsection{A second bound for the small tilts}
+Since $B(g)\asymp g^2$, the first term of (11) gives $I(\lambda)\ll E+\int_\om\chi
+B(g)$. Take real parts in (12) and use
+\[
+       1-\Re(UV)=\tfrac12|1-UV|^2\le2(2-\Re U-\Re V)
+           \quad\text{on }\om .
+\]
+Where $g\le8\lambda$, bound $B(g)$ by $O(\lambda^2)$. Above this level use the second
+term of (11). Since $E>1$, this yields
+\[
+                I(\lambda)\ll E+\lambda^2\mathcal P .                \tag{13}
+\]
+
+\subsection{Choosing the scale}
+Fix a sufficiently large constant $M_0$ and put $\lambda=M_0 E/L$. For large $L$ this lies below $u_*$. We obtain
+\[
+           I(\lambda)\ll_{M_0} T= E+\min(E^{11/3}/L,E^{5/2}/\sqrt L). \tag{14}
+\]
+If $E\ge L^{3/7}$ use (10). The term $E\log(2L)$ is absorbed by $E^{5/2}/\sqrt L$, as is
+$E^5/L^2$ since $E\le L^{3/5}$. If $E\le L^{3/7}$ choose $\theta=u_* E^{-2/3}$ in (7).
+By (10) we have $I(\theta)\ll E\log(2L)+E^{5/3}$, so (13) gives
+\[
+     I(\lambda)\ll_{M_0} E+E^{11/3}/L+E^3\log(2L)/L .
+\]
+The last term is $O(E)$ in this range. This is where the power $11/3$ enters the estimate.
+
+\section{The one-sided covering inequality}\label{sec:p14}
+\begingroup
+Let $Y=\{y\in[0,L]:a(y)\le M_0 E/L\}$. By (2) choose $M_0$ so that $|[0,L]\setminus
+Y|\le L/16$. Since $g(x,y)\le a(y)$ on these rows, (14) gives $\int_{\R\times Y}g^2\ll
+T$.
+
+\subsection{From good rows to a slowly varying weight}
+Partition $[0,L]$ into full intervals $I$ of length $S=M E$ and a remainder, with $M$ a
+large fixed constant. Keep a full interval if $|Y\cap I|\ge S/2$ and $\int_I
+a\le\kappa=A S E/L$, for a large absolute constant $A$. The lost length is at most
+$S+2L/16+O(SE/\kappa)\le L/2$ for large $L$. Here $S=o(L)$.
+
+For almost all $y,y'\in I$,
+\[
+ g(x,y)^2\le 2g(x,y')^2+2(a(y)+a(y'))\,|D_y g|(x,I^\circ).
+\]
+Average in $y'\in Y\cap I$ and integrate in $x,y$ with $y\in I$. The bound is
+$4\int_{\R\times(Y\cap I)} g^2+6\kappa\int_\R |D_y g|(x,I^\circ)\,dx$. Summing on kept
+intervals costs $O(T+\kappa E)=O_{M,A}(T)$ since $E^3/L\le T$. Let $\psi$ be a piecewise
+linear tent of height one on each kept interval, zero at the endpoints and elsewhere.
+Then
+\[
+ 0\le\psi\le1,\quad \int_0^L\psi\ge L/4,\quad \operatorname{Lip}(\psi)\le2/S,
+ \qquad \sum_Q\beta_Q^2\int_Q\psi(y)\,dx\,dy\ll_{M,A}T .                \tag{15}
+\]
+The last assertion uses (2) on owners and an error $O(E)$ on omitted parts.
+
+\subsection{The one-sided periodic test}
+Write $\eps=L-\lfloor L\rfloor=1-\Delta$ and $\Phi(x)=\eps^{-1}\one_{\{x-\lfloor
+x\rfloor<\eps\}}-1$. Its integral on $[0,L]$ is $\Delta$. On any interval of length
+$d\le1$ its integral is at most $1-d$, since the positive stripe occupies length at most
+$\eps$. The integral of $|\Phi|$ there is at most $2\Delta$ by periodicity.
+
+Slice a tile parallel to its axis $(\cos\phi_Q,\sin\phi_Q)$ in unit segments. On each
+segment replace $\psi$ by its mean along the segment. The error in the weight is at most
+$\beta_Q\operatorname{Lip}(\psi)$. Projection onto $x$ has length $\cos\phi_Q$ and
+Jacobian at least $1/\sqrt2$. Thus
+\[
+ \int_Q\psi(y)\Phi(x)\,dx\,dy
+ \ll \beta_Q^2\int_Q\psi(y)\,dx\,dy+\Delta\beta_Q\operatorname{Lip}(\psi)
+\]
+as a one-sided upper bound. Subtracting the excess costs at most $E$ since $\mu\ge0$ and
+$\Phi\ge-1$. Equations (3) and (15) now give, for an absolute $C$,
+\[
+ \tfrac14L\Delta\le\Delta\int_0^L\psi\le C_{M,A}T+C\Delta LE/S+E .
+\]
+Choose $M>8C$ to absorb the term $C\Delta L/M$. If $E\le1$, use $\psi\equiv1$ directly
+and (3) to obtain $L\Delta\ll E$. In particular, even the constant weight and (3) alone
+imply $L\Delta\ll E+E^2$ for all $E$. This completes (1). If the linear term in $T$
+dominates we have $E\gg L\Delta$. Otherwise both powers must be $\gtrsim L\Delta$,
+giving $E\gg\max(B,D)$ in the notation of Theorem~1. Taking the minimum over covers
+proves the lower bound.\qed
+\endgroup
+
+\subsection{A shorter route to the strict-enlargement result}
+For $1<E<L^{3/5}$, \S\S\ref{sec:p12}--\ref{sec:p13} may be omitted if only $\Pi(k)$ or
+half-integers are of interest. Apply (10) directly with $u=M_0 E/L$ in the good rows
+above. Use $T'=E\log(2L)+E^{5/2}/\sqrt L$ in the one-sided test, since $E^5/L^2$ and
+$E^3/L$ are both $\ll T'$. This proves $L\Delta\ll T'$ and hence $E\gtrsim L^{3/5}$ for
+$\Delta\ge1/2$, as $E\log(2L)=o(L)$ in this range of $E$.
+
+\clearpage
+\appendix
+\section{An exact reset with three orientations}\label{app:three}
+We now prove the upper bound of Theorem~\ref{thm:three}.
+The movable cut of \S\ref{sec:p2} need not preserve the orientation
+of successive rows. Instead, use two pieces with a common intermediate
+cut. At the end of a pair the next cut is a translate of the first.
+The width returns exactly to its initial value.
+
+\subsection{The two tilts}
+Take a large integer $a$ and put
+\[
+ N=a^2,\quad r=40/a,\quad R=N+\tfrac12-r,\quad
+ z=1/R,\quad \beta=\sqrt{1+z^2}.
+\]
+Let $q=\sqrt{2z+z^2}$, $p=q+z$ and $g=\sqrt{1+q^2}=1+z$.
+Thus $p^2=2z(1+p)$ and $20p\le r\le 1/4$ for $a\ge160$.
+The orientations are $0,-\arctan z,\arctan q$.
+Use the stacks of \S\ref{sec:p1}, now starting at
+$W=N-1-r$. Each end has the form
+\[
+ 0\le Y\le H,\qquad 0\le X\le w+zY,\qquad W\le w\le W+\beta.
+\]
+We claim that its excess is $O(N+rH)$.
+
+Move the origin to $(b,s)$ with $b=\lceil w-W\rceil$,
+$s=R(W-w+b)$. Thus $0\le b\le2$ and $0\le s<R$.
+Cover the first $b$ columns upright. In local coordinates
+$x=X-b,\ y=Y-s$ the wall is $x=W+zy$. Fill up to the initial cut
+$y=px$ with the upright grid. This costs $O(N)$ excess because
+the polygon has boundedly many edges and perimeter $O(N)$.
+Only cells meeting the boundary can contribute excess. Clip the
+construction at the top if the end is short.
+
+\subsection{The pair}
+While the remaining height above the anchor is at least $4R$, set
+$D_0=N+1-r$, $F_0=N-r-2p$. Within $0\le x\le W+zy$ cover
+\[
+\begin{array}{ll}
+ A:&px\le y\le D_0+qx,\\
+ B:&D_0+qx\le y\le D_0+F_0+px .
+\end{array}
+\]
+On these pieces $x\le N+3$ by substituting the top line in the wall
+inequality. The cuts are ordered and lie below the top of the end.
+Above the last cut fill the first two columns upright, at $O(1)$
+excess. Moving the anchor by $(2,2R)$ now restores both the wall
+and the lower cut, because
+\[
+ z(2R)=2,\qquad D_0+F_0+2p=2R.
+\]
+The remaining polygon after the last pair again costs $O(N)$ excess
+by the boundary-cell argument.
+
+In the shear $\tau=y-px$ the area of the pair is exactly
+\[
+ \int_0^{2R-2p}\frac{W+z\tau}{1-zp}\,d\tau
+ =2R(W+1-zp)=2N^2+N-O(rN).
+\]
+We give covers with $N^2$ and $N(N+1)$ tiles respectively. The cost
+per pair is therefore $O(rN)$ and there are at most $H/(2R)$ pairs.
+
+\subsection{Covering the lower piece}
+Write $\xi=x-zy$ and $\tau=y-px$. In the orthonormal coordinates
+\[
+ u=(x+qy)/g,\quad v=(y-qx)/g,\quad d=z/(g^2+zq)
+\]
+place unit squares with lower left corners $(j+iq,i+dj)$,
+for integers $0\le i<N,\ 0\le j<N-i$. We check what these rows reach.
+Choose $i$ with $ig\le\tau+z\le(i+1)g$. This is possible since
+$0\le\tau\le D_0$ and $D_0+z\le Ng$.
+
+First suppose $\xi\le W-i$. The upper cut and $x\le N+3$ give
+$y\le 2N$, so $x=\xi+zy\le N-i+1$.
+We have
+\[
+ gu=\xi+p\tau+p^2x\le W-i+p((i+1)g-z)+2z(1+p)(N-i+1)
+ <g(N-i+iq).
+\]
+Indeed the difference between the middle expression and the right
+side is $-1-r+p+zN+iz^2+2z+2zp(N-i+1)<0$.
+Also $u\ge qv$ and
+$(g^2+zq)v-zu=g\tau$, so $v\ge du$.
+For $0\le h\le i$ put $j_h=\max(0,\lfloor u-hq\rfloor)$.
+Since $u<iq+j_i+1$ and $\tau\le(i+1)g-z$, the same identity gives
+\[
+ (g^2+zq)v\le(i+1)g^2-gz+z(iq+j_i+1)
+ \le(i+1)(g^2+zq)+zj_i .
+\]
+Choose the first $h$ with $v\le h+1+dj_h$.
+Since $j_h$ is nonincreasing and $v\ge du$, we have
+$v\ge h+dj_h$. Hence $u\ge qh$, and
+$u<N-h+hq$ gives $j_h<N-h$. The chosen square covers the point.
+
+Otherwise $W-j-1\le\xi\le W-j$ for some $0\le j<i$. Put
+\[
+ b_j=(j+1)g-z+p(W-j-1).
+\]
+Then $y\ge b_j$ by the lower bound on $\tau+z$. As
+$x\le W-j+2$, the upper cut gives
+\[
+ y-b_j\le D_0+q(W-j+2)-b_j
+ \le N-1-j-3z.
+\]
+For the last inequality use $zR=1$ and $r\ge20p$.
+A stack of $N-1-j$ squares spans this height because
+$\beta(N-1-j-3z)+z\le N-1-j$. Start it at $\xi=W-j-1$,
+$y=b_j$. It covers the full unit width in $\xi$.
+There are $N(N+1)/2$ squares in the rows and $N(N-1)/2$ in the stacks.
+
+\subsection{Covering the upper piece}
+Subtract $D_0$ from $y$ and use the same formulas for $u,v$ in
+the new coordinates. Now $0\le gv\le F_0+zx\le Ng$. Choose
+$0\le i<N$ with $i\le v\le i+1$. Place a row of $N+1-i$ squares
+starting at $(gi+qi,i)$ in the $(u,v)$ frame. If $x\ge i$,
+then $u=gx+qv\ge gi+qi$. At the opposite end
+\[
+ x\le W+z(D_0+gv+qx)\le N-r+zi+3z+2q .
+\]
+Using $zx\le1+3z$ and $r\ge20p$ gives
+$u\le gi+qi+N+1-i$. Thus the row suffices.
+
+For $x<i$ take an integer $0\le j<i$ with $j\le x\le j+1$.
+The vertical range lies between $(j+1)g+qj$ and
+$F_0+p(j+1)$, a span at most $N-1-j$. Cover it with this many
+upright squares. The rows and columns use
+$N(N+3)/2+N(N-1)/2=N(N+1)$ squares. This proves the end estimate.
+
+\subsection{Choosing the scale}
+For nonintegral $L$ choose $a$ so that $N=a^2\asymp
+\min\{\sqrt L,(L/\Delta)^{2/5}\}$. The grid suffices if
+$\Delta\le4z$. Otherwise the band rounding in \S\ref{sec:p1}
+gives $H=O(\Delta N^2)=o(L)$. Both bands have room for the two
+ends, since $N+zH=o(L)$. Quarter turns preserve the list of angles.
+Including the small extension of the target, the total excess is
+\[
+ O(Lz^2+Lz+N+rH)=O(L/N).
+\]
+Here $N^2\ll L$ and $\Delta N^{5/2}\ll L$. Taking the better of
+this cover and the grid proves Theorem~\ref{thm:three}.\qed
+
+\section*{Formal proofs}
+The Lean development starts from closed tiles. The
+\SC{Profile/Order}{uniform order theorem} combines
+\SC{Profile/Envelope}{the construction} with
+\SC{Profile/Gap}{the lower bound}. The proof of
+\SC{Rigidity/TransportBound}{the bound away from the next integer}
+can be used separately. The
+\SC{Construction/Reset}{two-column reset} gives the explicit estimate
+\[
+ \withangles{C}{3}(L)\le\min\{3L\Delta,614400\max(\sqrt L,D)\}
+ \qquad (L\ge1)
+\]
+in \SC{Construction/UpperBound}{the three-orientation construction}.
+See also \SC{Order}{strict enlargement and half-integers} and
+\SC{Attainment}{attainment}. The formal proofs use finite estimates
+and make some different choices of parameters. The manuscripts were
+prepared with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{source1} Anonymous manuscript contributed by Alex Gerko,
+\href{https://hexagonmath.org/pdf/2611.01452v1}{\emph{Wasted area in a square packed
+with unit squares}}, Hexagon 2611.01452v1, 2026,
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Adapted here for covers,
+especially the currents, diagonal frequency and stripe argument. See the covering
+question on p.~40.
+\bibitem{source2} A. Soifer,
+\href{https://doi.org/10.1016/j.jcta.2005.08.005}{\emph{Covering a square of side
+$n+\epsilon$ with unit squares}}, J. Combin. Theory A 113 (2006), 380--383.
+\bibitem{source3} C. Xu and Y. Zhao, \href{https://arxiv.org/abs/2612.22711}{\emph{The
+largest square covered by six unit squares}}, arXiv:2612.22711 (2026), introduction.
+\bibitem{source4} The Squares Project,
+\href{https://squaremath.org/asymptotics.html}{\emph{Asymptotic Frontier}}, Q-008 and
+A-051, consulted on 30 December 2026.
+\bibitem{source5} A. Soifer,
+\href{https://www.wfnmc.org/mc20101.pdf\#page=10}{\emph{Building a Bridge III}},
+Mathematics Competitions 23 (2010), 27--38, Problem 5 and Conjecture 14.
+\bibitem{source6} H. Karaku\c{s},
+\href{https://github.com/Hakkush-07/square-packing}{\emph{Square packing}}, notes on
+wasted space and the three ranges. See also
+\href{https://github.com/jlevy/squares/issues/1491}{\#1491} and
+\href{https://github.com/jlevy/squares/issues/1505}{\#1505}.
+\bibitem{source7} X. Li,
+\href{https://github.com/lixc21/square-packing/tree/4070f3cc76f126a5db341c4f28f7589e13ab83e0}{three-phase
+packing bounds}, revision 4070f3c,
+\href{https://github.com/jlevy/squares/issues/1506}{\#1506},
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 manuscript}. We adapt the
+ideas described in \cite{source8}, including the bent cut, parameter balance, smooth
+level cutoffs and fixed phase test.
+\bibitem{source8} The Squares Project,
+\href{https://github.com/jlevy/squares/blob/main/docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md}{review
+of Li's three-phase packing result}, 30 December 2026. The bent cuts and phase tests are
+adapted here to allow overlaps and overhang.
+\bibitem{source9} R. McClenagan, \href{https://arxiv.org/abs/2602.01484}{\emph{Optimally
+packing a large square by unit squares}}, 2026.
+\end{thebibliography}
+\end{document}
