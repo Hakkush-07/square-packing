@@ -1,6 +1,6 @@
 # Grid deficiency
 
-[All results](../README.md#results) · [Notation](notation.md) · [Main results](#main-results) · [By grid size](#values-and-bounds-by-grid-size) · [By deletion count](#fixed-deletion-thresholds) · [Limiting coefficient](#the-limiting-grid-deficiency) · [Open questions](#open-questions) · [Verification](#verification)
+[All results](../README.md#results) · [Notation](notation.md) · [Main results](#main-results) · [By grid size](#values-and-bounds-by-grid-size) · [By deletion count](#fixed-deletion-thresholds) · [Rectangles](#rectangle-deficiency) · [Limiting coefficient](#the-limiting-grid-deficiency) · [Open questions](#open-questions) · [Verification](#verification)
 
 **How many tiles must we remove from a square grid before the rest fit in a smaller square?** We can rearrange the remaining unit squares and rotate each one freely. They may touch, but their interiors must stay disjoint.
 
@@ -28,6 +28,8 @@ The [lower bound](#the-limiting-grid-deficiency) is proved in Lean. The matching
 | [How fast does the starting side grow?](#growth-and-limits-of-the-starting-side) | $K(d)\sim(9/32768)d^{8/3}$. Consecutive starting sides have ratio tending to one. | [Lean](../SquarePacking/Deficiency/SharpLimit.lean#L42) with [Hosono’s upper bound](verification.md#the-limiting-grid-deficiency) |
 | [How much waste is there just below an integer?](#the-jump-in-wasted-space) | It tends to $D(k)$ as the side approaches $k$ from below, then drops to zero at $k$. | [Lean](../SquarePacking/Deficiency.lean#L32) |
 | [How fast does the cost grow?](#the-cost-of-shrinking-a-perfectly-tiled-square) | The order is $k^{3/8}$. Four orientations suffice. With only three the cost grows like $k^{2/5}$. | Lean for the [unrestricted order](../SquarePacking/Deficiency/Asymptotics.lean#L33) and [orientation bounds](orientations.md#verification) |
+| [What if either side of a rectangle may shrink?](#rectangle-deficiency) | For shorter side $m$, the cost is asymptotic to $\frac{32}{18^{3/8}}m^{3/8}$ uniformly over all aspect ratios. At fixed height it [eventually stays constant](#what-changes-as-the-rectangle-gets-longer). | [Lean lower bound](../SquarePacking/Deficiency/Rectangle/Directional.lean#L43) · [Limit with Hosono’s band](verification.md#sharp-rectangle-deficiency) · [Paper](../papers/sharp-grid-deficiency-in-rectangles.pdf) |
+| [What if only one side of a square needs to shrink?](#shrinking-one-side-of-a-square) | The deletion cost is asymptotically half the cost of shrinking both sides. | [Lean lower bound](../SquarePacking/Deficiency/Rectangle/Lower.lean#L44) · [Limits and cited inputs](verification.md#one-sided-square-deficiency) |
 | [What can we guarantee on a given grid?](#an-explicit-deletion-bound-for-every-grid) | For every $k\ge2$, removing $\lfloor(2k/23)^{3/8}\rfloor$ tiles still forces side $k$. | [Partial Lean](../SquarePacking/Deficiency/Effective/Bound.lean#L104) · [Paper, checks and cited bound](verification.md#effective-deficiency) |
 | [How much can the threshold increase in $r$ steps?](#twelve-steps-and-a-reusable-corner) | At most $r$ for $r\ge12$, $r-1$ for $r\ge17$, $r-2$ for $r\ge20$ and $r-3$ for $r\ge22$. | [Lean](../SquarePacking/Deficiency/Steps/Envelope.lean#L99) + [computation](verification.md#twelve-steps) |
 | [What fixes the leading coefficient?](#the-limiting-grid-deficiency) | Two passages across each typical section and one bound on the area spent along all four walls give the lower bound $C_\ast$. Hosono’s construction attains this coefficient asymptotically. | [Lean limit](../SquarePacking/Deficiency/SharpLimit.lean#L36) with [cited upper bound](verification.md#the-limiting-grid-deficiency) |
@@ -324,6 +326,74 @@ Sungjoon Ryu proved a [lower bound of order $k^{1/3}$](https://doi.org/10.5281/z
 
 [Lower-bound paper](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf) · [LaTeX](../papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex) · [Orientation counts](orientations.md#strict-compression) · [Consequences for cubes](cubic-asymptotics.md#the-shell-construction-and-strict-compression)
 
+## Rectangle deficiency
+
+How much does it cost to shorten **at least one side** of an integer $a\times b$ grid if neither side may grow? On a $1\times b$ grid, shortening the width forces us to remove every tile. Shortening the height costs just one.
+
+Write $D_x(a,b)$ for the fewest deletions that permit width below $a$ at height at most $b$. Under [Evan Daniel’s rectangle convention](../vendor/evand/Sqpack/Conjectures.lean#L214), we can choose the cheaper direction. The first successful deletion count and the last count that still forces both original dimensions satisfy
+
+```math
+D_{\mathrm{rect}}(a,b)=\min\lbrace D_x(a,b),D_x(b,a)\rbrace
+=c_{\mathrm{rect}}^\ast(a,b)+1.
+```
+
+**Uniform theorem.** The shorter side $m=\min(a,b)$ determines the leading term. As $m\to\infty$,
+
+```math
+D_{\mathrm{rect}}(a,b)\sim c_{\mathrm{rect}}^\ast(a,b)
+\sim\kappa m^{3/8},\qquad \kappa=\frac{32}{18^{3/8}}=10.824872479\ldots
+```
+
+For every $\varepsilon>0$, one threshold on $m$ puts **both** counts divided by $m^{3/8}$ within $\varepsilon$ of $\kappa$, however fast the longer side grows. The [sharp lower bound](../SquarePacking/Deficiency/Rectangle/Directional.lean#L43) is entirely in Lean. The [matching limit](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L34) uses [one band of Hosono’s construction](verification.md#the-right-band-estimate). Lean also proves the [upper and lower bounds up to constant factors](../SquarePacking/Deficiency/Rectangle.lean#L64) without that input.
+
+[Sharp grid deficiency in rectangles](../papers/sharp-grid-deficiency-in-rectangles.pdf) · [LaTeX](../papers/sharp-grid-deficiency-in-rectangles.tex) · [Lean examples](lean.md#rectangle-deficiency) · [Verification by claim](verification.md#sharp-rectangle-deficiency)
+
+### Shortening the width
+
+Fix the height $k$ and let $n$ be the width. [Appending upright columns](../SquarePacking/Deficiency/Rectangle/Padding.lean#L53) preserves the number of deletions, so $D_x(n,k)$ cannot increase as $n$ grows. A lower bound on squares alone would therefore leave open how much a very long row could save.
+
+The [width estimate](../SquarePacking/Deficiency/Rectangle.lean#L24) gives $D_x(n,k)\gtrsim k^{3/8}$ for all positive integers $n,k$. The [sharp lower bound](../SquarePacking/Deficiency/Rectangle/Directional.lean#L22) also holds for **every positive width**. For any $c<\kappa$, once $k$ is sufficiently large,
+
+```math
+D_x(n,k)>c k^{3/8}\qquad(n\ge1).
+```
+
+**Why two walls suffice.** For $n<k$, append columns to reach width $k$. A lower bound at that width also holds at the original width. Now suppose $n\ge k$. A horizontal line in a packing of width strictly below $n$ can cross at most $n-1$ tiles through opposite faces. The rest of the line passes through corners or gaps.
+
+Suppose at most $Ck^{3/8}$ deletions suffice along a sequence with $k\to\infty$. Outside a set of heights of length $o(k)$, [one dividing column per row](../SquarePacking/Deficiency/Rectangle/Passages.lean#L41) splits the row into two parts, each passing through essentially every vertical offset modulo one. The proof [bounds the total tilt in terms of height and waste](../SquarePacking/Deficiency/Rectangle/Projection.lean#L19) to control the errors independently of $n$.
+
+These horizontal passages suffice to test the bottom and top walls. The [four walls together](#the-limiting-grid-deficiency) have a budget of four, so one of the two tested walls has cost $w\le2$. The [wall inequality](../SquarePacking/Deficiency/Wall.lean#L81) gives $Cw\ge 2\kappa$. Hence $C\ge\kappa$. Applying the bound in each direction gives the lower estimate in terms of the shorter side.
+
+### One band for an upper bound
+
+[Hosono’s square construction](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-frame) places one band on the right and another above an upright grid. To shorten just the width, [keep the right band and extend the grid to full height](../papers/sharp-grid-deficiency-in-rectangles.pdf#page=2). Only the two ends of that band contribute to the loss.
+
+The [nominal band width](../SquarePacking/Deficiency/Rectangle/Scales.lean#L142) is $p(k)\sim(18^{-1/8}/\sqrt2)k^{5/8}$. At any width $n\ge p(k)$, add $n-p(k)$ upright columns. From the [band packing and loss at one end](verification.md#the-right-band-estimate), Lean derives
+
+```math
+D_x(n,k)\le\kappa k^{3/8}+O(k^{7/20})\qquad(n\ge p(k)).
+```
+
+Together these estimates give [$D_x(n,k)\sim\kappa k^{3/8}$ uniformly for $n\ge p(k)$](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L22). To recover the rectangle theorem, take the shorter side $m$ as the height. The width is at least $m$, so the band fits for all sufficiently large $m$.
+
+### Shrinking one side of a square
+
+On a $k\times k$ grid, either choice of side costs $d(k)=D_x(k,k)=D_{\mathrm{rect}}(k,k)$. Requiring [both sides to shrink](wasted-space.md#two-sided-rectangle-waste) costs $D(k)$, since a rectangle with both sides below $k$ fits in a smaller square. The [square coefficient](#the-limiting-grid-deficiency) is $2\kappa$. Testing the other two walls as well doubles the leading cost.
+
+```math
+d(k)\sim\kappa k^{3/8},\qquad
+\frac{d(k)}{D(k)}\to\frac12,\qquad
+\frac{c_{\mathrm{rect}}^\ast(k,k)}{c^\ast(k)}\to\frac12.
+```
+
+The [diagonal limit](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L20) uses the same right band. The [two ratios](../SquarePacking/Deficiency/Rectangle/Ratio.lean#L34) additionally use [Hosono’s Theorem 2](verification.md#the-limiting-grid-deficiency) for the ordinary square upper bound.
+
+### What changes as the rectangle gets longer?
+
+- **Which side shrinks first?** Fix $\delta>0$. For all sufficiently large $b$ and every $a\ge(1+\delta)b$, [padding](../SquarePacking/Deficiency/Rectangle/Padding.lean#L69) and the diagonal limit give $D_x(a,b)\le d(b)<d(a)\le D_x(b,a)$. At the first successful deletion count, the width can shrink and [the full height is necessary](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L87).
+- **How much can extra columns save?** The [uniform limit with the band estimate](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L66) applies simultaneously at $(a,k)$ and $(k,k)$. As $k\to\infty$, the difference in their deletion thresholds is $o(k^{3/8})$ uniformly over all $a\ge k$.
+- **What if the height stays fixed?** For fixed $b$, the nonincreasing sequence of positive integers $D_x(a,b)$ eventually reaches its minimum as $a$ grows. Meanwhile $D_x(b,a)$ tends to infinity. Thus $D_{\mathrm{rect}}(a,b)$ [stabilizes at $\min_{w\ge1}D_x(w,b)$](../SquarePacking/Deficiency/Rectangle.lean#L117), and [$c_{\mathrm{rect}}^\ast(a,b)$ stabilizes](../SquarePacking/Deficiency/Rectangle.lean#L133) one below it. This proof needs no cited estimate.
+
 ## An explicit deletion bound for every grid
 
 The growth rate alone does not tell us how many tiles we can remove from a particular board. The two-angle argument gives a bound for every integer $k\ge2$.
@@ -429,7 +499,7 @@ s(k^2-\lfloor22k^{3/8}\rfloor)<k.
 
 **Where the constant comes from.** Suppose a smaller square holds $k^2-D$ tiles with $D\le Ck^{3/8}$ along a sequence of growing grids. Put the packing back inside the integer square. Exactly $D$ units of area remain uncovered, however small the shortening was.
 
-1. Track the vertical position of the rows modulo one along a horizontal section. The fraction of exceptional heights tends to zero. One [dividing column](../SquarePacking/Deficiency/OrderedCover.lean#L45) works for every later test. On **each** side of it the rows must pass through essentially every offset. The same holds with the axes exchanged.
+1. Track the vertical position of the rows modulo one along a horizontal section. The fraction of exceptional heights tends to zero. One [dividing column](../SquarePacking/Deficiency/OrderedCover.lean#L70) works for every later test. On **each** side of it the rows must pass through essentially every offset. The same holds with the axes exchanged.
 2. Bound the cost of changing tilt in [both directions together](../SquarePacking/Deficiency/PhysicalWindows.lean#L28). This keeps the same uncovered area from paying twice. Each wall receives three nonnegative quantities $\ell,b,H$ for low tilts, intermediate tilts and changes between sampled tilts. The four costs $2\ell+2b+H$ sum to at most four.
 3. Read the sampled tilts inward from the two exterior zeros. The [inequality for a list with a free endpoint](../SquarePacking/Deficiency/OpenList.lean) applies to both lists, omitting only the jump across the split. Optimizing the resulting estimate gives the [lower bound](../SquarePacking/Deficiency/Wall/Product.lean#L58) $(\ell b)^3 H^2\ge 2^{17}C^{-8}$ on every wall.
 
@@ -544,6 +614,10 @@ The issue is whether a tile edge can pay for two different changes of tilt. The 
 | [Combining last failures](#combining-last-failures) | **Lean + computation** · [Superadditivity](../SquarePacking/Deficiency/Thresholds/Propagation.lean#L58) · [Finite consequences and inputs for sharpness](verification.md#fixed-deletion-thresholds) |
 | [Thresholds](../SquarePacking/Deficiency/Basic.lean#L152) and waste | **Lean** · [Left limit](../SquarePacking/Deficiency.lean#L32) |
 | Growth order | **Lean** · [Two-sided theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) · [Height estimate](../SquarePacking/Deficiency/CompressionNecessity.lean#L138) · [Exponent](../SquarePacking/Deficiency/Compression.lean#L99) · [Matching bounds for packings](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L78) |
+| [Rectangle deficiency](#rectangle-deficiency) | **Lean** · [Geometric threshold](../SquarePacking/Deficiency/Rectangle/Basic.lean#L105) · [Equivalence with Daniel’s definition](../SquarePacking/Deficiency/Rectangle/Daniel.lean#L14) · [Uniform order](../SquarePacking/Deficiency/Rectangle.lean#L64) · [Fixed height](../SquarePacking/Deficiency/Rectangle.lean#L117) |
+| [Sharp rectangle coefficient](#shortening-the-width) | **Lean** · [Lower bound for every width](../SquarePacking/Deficiency/Rectangle/Directional.lean#L22) and [both rectangle counts](../SquarePacking/Deficiency/Rectangle/Directional.lean#L43) · **Lean + cited estimates** · [Uniform limits and comparison with the diagonal](verification.md#sharp-rectangle-deficiency) |
+| [One-band upper bound](#one-band-for-an-upper-bound) | **Lean + cited estimates** · [Band input](verification.md#the-right-band-estimate) · [Rounded width](../SquarePacking/Deficiency/Rectangle/Scales.lean#L142) · [Two ends](../SquarePacking/Deficiency/Rectangle/Optimization.lean#L139) · [Uniform bound](../SquarePacking/Deficiency/Rectangle/Upper.lean#L45) |
+| [One-sided square deficiency](#shrinking-one-side-of-a-square) | **Lean** · [Two walls](../SquarePacking/Deficiency/Rectangle/TwoWalls.lean#L38) · [Lower bounds](../SquarePacking/Deficiency/Rectangle/Lower.lean#L44) · **Lean + cited estimates** · [Limits, ratios and the longer side](verification.md#one-sided-square-deficiency) |
 | Explicit bound | **Partial Lean** · [Perimeter test](../SquarePacking/Deficiency/Effective/Levels.lean#L148) · [Paper, computation and cited input](verification.md#effective-deficiency) |
 | Increments | **Lean + computation** · [Envelope](../SquarePacking/Deficiency/Steps/Envelope.lean#L59) · [Geometric checks and packing certificates](verification.md#twelve-steps) |
 | Limit points | **Lean** · [Closed interval of limit points](../SquarePacking/Deficiency/Asymptotics.lean#L58) · [Upward crossings](#limit-points) |

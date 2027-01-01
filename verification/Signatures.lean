@@ -136,6 +136,486 @@ example {H : ℝ → ℝ} (h : Envelope H) {k m : ℕ} (hk : 6 ≤ k) (hm : 1 �
 
 end Simple
 
+section StrictRectangle
+
+open WastedSpace
+
+example {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    ∃ x y : ℝ, 0 ≤ x ∧ x < a ∧ 0 ≤ y ∧ y < b ∧
+      Nonempty (Packing (Fin (strictRectPackingNumber a b)) x y) :=
+  strictRectPackingNumber_attained ha hb
+
+example {x y a b : ℝ} (hx : 0 ≤ x) (hxa : x < a) (hy : 0 ≤ y) (hyb : y < b) :
+    packingNumber x y ≤ strictRectPackingNumber a b :=
+  packingNumber_le_strictRect hx hxa hy hyb
+
+example {k : ℕ} (hk : 0 < k) : strictRectPackingNumber k k = strictPackingNumber k :=
+  strictRectPackingNumber_integer_square hk
+
+example : ∃ c > (0 : ℝ), ∀ {k : ℕ} {a b : ℝ}, 0 < a → 1 ≤ b →
+    (k : ℝ) - 1 / 2 ≤ a → a < k → c * b ^ (3 / 8 : ℝ) ≤ minimumRectWaste a b :=
+  minimumRectWaste_below_integer_real
+
+example : ∃ c > (0 : ℝ), ∀ {a b x y : ℝ} {n : ℕ}, 0 < a → 0 < b → x < a → y ≤ b →
+    Packing (Fin n) x y →
+    let t := b * (a + 1 - ⌈a⌉₊)
+    c * min t (t ^ (3 / 8 : ℝ)) ≤ a * b - n :=
+  strict_width_waste
+
+example : ∃ c > (0 : ℝ), ∀ {a b : ℝ}, 0 < a → 0 < b →
+    let T := max (b * (a + 1 - ⌈a⌉₊)) (a * (b + 1 - ⌈b⌉₊))
+    c * min T (T ^ (3 / 8 : ℝ)) ≤ a * b - strictRectPackingNumber a b :=
+  two_sided_rectangle_waste
+
+example : ∃ c > (0 : ℝ), ∀ {a b : ℕ}, 0 < a → 0 < b →
+    c * (max (a : ℝ) b) ^ (3 / 8 : ℝ) ≤ (a : ℝ) * b - strictRectPackingNumber a b :=
+  strict_rectangle_integer_waste
+
+example {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (small : max (b * leftFract a) (a * leftFract b) ≤ 1 / 2) :
+    a * b - strictRectPackingNumber a b =
+      b * leftFract a + a * leftFract b - leftFract a * leftFract b :=
+  strict_rectangle_small_defect ha hb small
+
+example {K : ℝ} (hK : 0 < K) :
+    ∃ B : ℝ, ∀ {a b : ℝ}, B ≤ a → B ≤ b →
+      (strictRectPackingNumber a b : ℝ) < a * b - K * (leftFract a + leftFract b) :=
+  strict_rectangle_arbitrary_multiple hK
+
+example : ∃ B : ℝ, ∀ {a b : ℝ}, B ≤ a → B ≤ b →
+    (strictRectPackingNumber a b : ℝ) < a * b - (a + 1 - ⌈a⌉₊) - (b + 1 - ⌈b⌉₊) :=
+  strict_rectangle_sum
+
+end StrictRectangle
+
+section RectangleDeficiency
+
+open Deficiency UnitSquarePacking.Conjectures
+
+variable {a b c : ℕ}
+
+example (ha : 0 < a) (hb : 0 < b) :
+    rectangleDeficiency a b ≤ c ↔
+      ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x ≤ a ∧ y ≤ b ∧ (x < a ∨ y < b) ∧
+        Nonempty (Packing (Fin (a * b - c)) x y) :=
+  rectangleDeficiency_le_iff ha hb
+
+example (ha : 0 < a) (hb : 0 < b) :
+    GridOptimalRect a b c ↔ c ≤ cStarRect a b :=
+  gridOptimalRect_iff ha hb
+
+example (ha : 0 < a) (hb : 0 < b) : GridOptimalRect a b 0 :=
+  (gridOptimalRect_iff ha hb).mpr (Nat.zero_le _)
+
+example (ha : 0 < a) (hb : 0 < b) : ¬ GridOptimalRect a b (a * b) := by
+  rw [gridOptimalRect_iff ha hb]
+  have h := rectangleDeficiency_le_area a b
+  rw [rectangleDeficiency_eq_cStarRect_add_one ha hb] at h
+  exact not_le.mpr h
+
+example (hb : 0 < b) : GridOptimalRect 1 b c ↔ c = 0 := by
+  simp [gridOptimalRect_iff one_pos hb]
+
+example (k : ℕ) : rectangleDeficiency k k = horizontalDeficiency k k :=
+  rectangleDeficiency_self k
+
+example (ha : 0 < a) (t : ℕ) : horizontalDeficiency (a + t) b ≤ horizontalDeficiency a b :=
+  horizontalDeficiency_add_le ha b t
+
+example (hb : 0 < b) (h : b ≤ a) :
+    horizontalDeficiency a b ≤ horizontalDeficiency b b ∧
+    horizontalDeficiency b b ≤ packingDeficiency b ∧
+    horizontalDeficiency a a ≤ horizontalDeficiency b a :=
+  ⟨horizontalDeficiency_le_diagonal hb h, horizontalDeficiency_le_packingDeficiency hb,
+    diagonal_le_horizontalDeficiency hb h⟩
+
+example : ∃ c > (0 : ℝ), ∀ {a b : ℕ}, 0 < a → 0 < b →
+    c * (b : ℝ) ^ (3 / 8 : ℝ) ≤ horizontalDeficiency a b :=
+  horizontalDeficiency_three_eighths_lower
+
+example : ∃ c > (0 : ℝ), ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+    c * ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) ≤ (cStarRect a b : ℝ) ∧
+    (rectangleDeficiency a b : ℝ) ≤ 18000 * ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) :=
+  rectangle_three_eighths_bounds
+
+example : (fun p : ℕ × ℕ => (rectangleDeficiency p.1 p.2 : ℝ)) =Θ[atTop]
+    (fun p => ((min p.1 p.2 : ℕ) : ℝ) ^ (3 / 8 : ℝ)) :=
+  rectangleDeficiency_three_eighths_theta
+
+example : (fun p : ℕ × ℕ => (cStarRect p.1 p.2 : ℝ)) =Θ[atTop]
+    (fun p => ((min p.1 p.2 : ℕ) : ℝ) ^ (3 / 8 : ℝ)) :=
+  cStarRect_three_eighths_theta
+
+example (hb : 0 < b) :
+    ∃ d : ℕ, IsLeast {n | ∃ w : ℕ, 0 < w ∧ horizontalDeficiency w b = n} d ∧
+      ∀ᶠ a : ℕ in atTop, rectangleDeficiency a b = d ∧
+        horizontalDeficiency a b = d ∧ d < horizontalDeficiency b a :=
+  rectangleDeficiency_stabilizes hb
+
+example (hb : 0 < b) : ∃ c : ℕ, ∀ᶠ a : ℕ in atTop, cStarRect a b = c :=
+  cStarRect_stabilizes hb
+
+end RectangleDeficiency
+
+section RectangleBand
+
+open Asymptotics Deficiency.Rectangle Deficiency.Rectangle.Band
+
+-- Spell out the input independently of the local definitions. It only uses
+-- a single band and a per-end estimate, with no hypothesis on the total loss.
+example : HosonoBand ↔
+    ∃ C ≥ (0 : ℝ), ∀ᶠ k : ℕ in atTop,
+      let h := (⌈((18 : ℝ) ^ (-(1 / 8) : ℝ) * (k : ℝ) ^ (1 / 8 : ℝ)) ^
+        (1 / 10 : ℝ)⌉₊ : ℝ) ^ 10
+      let p := ⌈h * Real.sqrt ((k : ℝ) / 2)⌉₊
+      let t : ℝ := 1 / (p : ℝ) + 1 / (p : ℝ) ^ 3
+      let δ : ℝ := 2 * t * ((p : ℝ) * t - 1) / (1 + t ^ 2)
+      ∃ j N : ℕ, 2 * j < k ∧
+        Nonempty (Packing (Fin (p * (k - 2 * j) + 2 * N)) ((p : ℝ) - δ) ((k : ℝ) - δ)) ∧
+        (j : ℝ) * p - N ≤ (k : ℝ) / p + 2 * (p : ℝ) / h ^ 2 + 4 * h ^ 3 +
+          C * h ^ (14 / 5 : ℝ) := Iff.rfl
+
+example : (fun k : ℕ => (width k : ℝ)) ~[atTop]
+    (fun k => rho / Real.sqrt 2 * (k : ℝ) ^ (5 / 8 : ℝ)) :=
+  width_asymptotic
+
+example : ∀ᶠ k : ℕ in atTop, 2 < width k ∧ width k < k := width_range
+
+example {n p k j N : ℕ} (hp : 2 < p) (hn : p ≤ n) (hj : 2 * j ≤ k)
+    (P : Packing (Fin (p * (k - 2 * j) + 2 * N)) ((p : ℝ) - shortening p)
+      ((k : ℝ) - shortening p)) :
+    (horizontalDeficiency n k : ℝ) ≤ 2 * ((j : ℝ) * p - N) :=
+  horizontal_le hp hn hj P
+
+example {r : ℝ} (hr : 0 < r) :
+    2 * (2 * Real.sqrt 2 / r + 4 * r ^ 3) - 32 / (18 : ℝ) ^ (3 / 8 : ℝ) =
+      8 * (r - rho) ^ 2 / r * (r ^ 2 + 2 * rho * r + 3 * rho ^ 2) :=
+  psi_gap hr
+
+example (band : HosonoBand) :
+    ∃ E > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ n : ℕ, width k ≤ n →
+      (horizontalDeficiency n k : ℝ) ≤
+        kappa * (k : ℝ) ^ (3 / 8 : ℝ) + E * (k : ℝ) ^ (7 / 20 : ℝ) :=
+  horizontal_upper band
+
+example (band : HosonoBand) :
+    ∃ E > (0 : ℝ), ∀ᶠ k : ℕ in atTop, (horizontalDeficiency k k : ℝ) ≤
+      kappa * (k : ℝ) ^ (3 / 8 : ℝ) + E * (k : ℝ) ^ (7 / 20 : ℝ) :=
+  diagonal_upper band
+
+example (band : HosonoBand) :
+    ∃ E > (0 : ℝ), ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+      (cStarRect a b : ℝ) ≤ (rectangleDeficiency a b : ℝ) ∧
+      (rectangleDeficiency a b : ℝ) ≤
+        32 / (18 : ℝ) ^ (3 / 8 : ℝ) * ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) +
+          E * ((min a b : ℕ) : ℝ) ^ (7 / 20 : ℝ) :=
+  rectangle_upper band
+
+example (band : HosonoBand) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ n : ℕ, width k ≤ n →
+      (horizontalDeficiency n k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ) < kappa + ε :=
+  horizontal_ratio_upper band hε
+
+example (band : HosonoBand) :
+    limsup (fun k : ℕ => (horizontalDeficiency k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ)) atTop ≤
+      kappa :=
+  diagonal_limsup band
+
+end RectangleBand
+
+section RectangleDiagonal
+
+open Asymptotics Deficiency.Rectangle Topology
+
+-- Neither lower bound uses a construction estimate.
+example : 32 / (18 : ℝ) ^ (3 / 8 : ℝ) ≤
+    liminf (fun k : ℕ => (horizontalDeficiency k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ)) atTop :=
+  diagonal_liminf
+
+example : 32 / (18 : ℝ) ^ (3 / 8 : ℝ) ≤
+    liminf (fun k : ℕ => (cStarRect k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ)) atTop :=
+  diagonal_cStar_liminf
+
+example {c : ℝ} (hc : c < 32 / (18 : ℝ) ^ (3 / 8 : ℝ)) :
+    ∀ᶠ k : ℕ in atTop, ∀ n : ℕ, 0 < n → n ≤ k →
+      c * (k : ℝ) ^ (3 / 8 : ℝ) < horizontalDeficiency n k :=
+  narrow_lower hc
+
+variable (band : HosonoBand)
+include band
+
+example : Tendsto (fun k : ℕ => (horizontalDeficiency k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ))
+    atTop (𝓝 (32 / (18 : ℝ) ^ (3 / 8 : ℝ))) :=
+  diagonal_limit band
+
+example : Tendsto (fun k : ℕ => (cStarRect k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ))
+    atTop (𝓝 (32 / (18 : ℝ) ^ (3 / 8 : ℝ))) :=
+  diagonal_cStar_limit band
+
+example : (fun k : ℕ => (horizontalDeficiency k k : ℝ)) ~[atTop]
+    (fun k => kappa * (k : ℝ) ^ (3 / 8 : ℝ)) :=
+  diagonal_asymptotic band
+
+example : (fun k : ℕ => (cStarRect k k : ℝ)) ~[atTop]
+    (fun k => kappa * (k : ℝ) ^ (3 / 8 : ℝ)) :=
+  diagonal_cStar_asymptotic band
+
+example {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ b : ℕ in atTop, ∀ a : ℕ, (1 + δ) * b ≤ (a : ℝ) →
+      horizontalDeficiency a b < horizontalDeficiency b a :=
+  longer_side_cheaper band hδ
+
+example {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ b : ℕ in atTop, ∀ a : ℕ, (1 + δ) * b ≤ (a : ℝ) →
+      let d := rectangleDeficiency a b
+      d = horizontalDeficiency a b ∧
+      (∃ x : ℝ, 0 < x ∧ x < a ∧ Nonempty (Packing (Fin (a * b - d)) x b)) ∧
+      ∀ {x y : ℝ}, Packing (Fin (a * b - d)) x y → x ≤ a → (b : ℝ) ≤ y :=
+  longer_side_first band hδ
+
+-- Comparing the two conventions also uses Hosono's ordinary square bound.
+variable (upper : limsup (fun k : ℕ => (cStar k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ)) atTop ≤
+  64 / (18 : ℝ) ^ (3 / 8 : ℝ))
+include upper
+
+example : Tendsto (fun k : ℕ => (horizontalDeficiency k k : ℝ) / packingDeficiency k)
+    atTop (𝓝 (1 / 2 : ℝ)) :=
+  diagonal_ratio band upper
+
+example : Tendsto (fun k : ℕ => (cStarRect k k : ℝ) / cStar k) atTop (𝓝 (1 / 2 : ℝ)) :=
+  diagonal_cStar_ratio band upper
+
+end RectangleDiagonal
+
+section RectangleEstimates
+
+open Deficiency.Rectangle Deficiency.LocalEstimates MeasureTheory Set
+open WastedSpace.SharpWaste WastedSpace.SharpWaste.Spans
+open scoped ENNReal Topology
+
+example :
+    ∃ C > (0 : ℝ), ∀ {m : ℕ} {a b : ℝ} (P : Packing (Fin m) a b), 0 ≤ a → 0 ≤ b →
+      ∑ i, (P.tile i).inclination ≤ C * P.waste * b :=
+  first_moment
+
+example :
+    ∃ C > (0 : ℝ), ∀ {m : ℕ} {a b δ : ℝ} (P : Packing (Fin m) a b), 0 ≤ a → 0 ≤ b →
+      0 < δ → δ ≤ Real.pi / 8 → ∃ M : ℝ → ℝ≥0∞, Measurable M ∧
+        (∫⁻ x, M x) ≤ ENNReal.ofReal (C * P.waste) ∧ ∀ x y,
+          ENNReal.ofReal (‖capField P.pinwheelCompletion δ (x, y)‖ +
+            |capVelocity P.pinwheelCompletion δ (x, y)|) ≤ M x :=
+  field_projection
+
+-- Specialize the flexible envelope to the usual smoothed cap.
+example : ∃ C > (0 : ℝ), ∀ {n k m : ℕ} (P : Packing (Fin m) n k), k ≤ n →
+    ∀ {E δ s : ℝ}, P.waste ≤ E → 0 < E → 0 < δ → δ ≤ Real.pi / 8 → 0 < s →
+    let g := fun z => ‖capField P.pinwheelCompletion δ z‖
+    let B := C * (E ^ 2 * s + E + Real.sqrt k)
+    (∑ i, min (P.tile i).inclination (s ^ 2) ^ 2) ≤ B ∧
+      (∫⁻ z, ENNReal.ofReal (min (g z) (s ^ 2) ^ 2)) ≤ ENNReal.ofReal B := by
+  obtain ⟨C, pc, bound⟩ := Deficiency.Rectangle.lower_moments
+  refine ⟨C, pc, ?_⟩
+  intro n k m P le E δ s he pe hp hs ps g B
+  obtain ⟨raw, smooth⟩ := bound P le he pe hp hs ps
+  exact ⟨raw, smooth _ (fun z => ⟨le_min (norm_nonneg _) (sq_nonneg _), min_le_left ..⟩)
+    (fun _ _ => min_le_right ..)⟩
+
+example :
+    ∃ C > (0 : ℝ), ∀ {n k m : ℕ} {δ E ε : ℝ} (P : Packing (Fin m) n k), k ≤ n →
+      P.waste ≤ E → 1 ≤ E → 1 / Real.sqrt E ≤ δ / 2 → δ ≤ slopeCutoffAngle → 0 < ε →
+      let tile := P.pinwheelCompletion
+      let g := magnitude tile δ .vertical
+      ∀ t ∈ Icc (0 : ℝ) k, ∃ U : Set ℝ, MeasurableSet U ∧
+        volume U ≤ ENNReal.ofReal (C * E * Real.sqrt E / ε) ∧
+        ∀ x ∈ Icc (0 : ℝ) n, x ∉ U → ∀ θ, gridPhase θ = phaseSection tile .vertical t x →
+          integerDistance (θ + primitive g x (-5) t) ≤ ε ∧
+          integerDistance (θ - primitive g x t (k + 5)) ≤ ε :=
+  vertical_primitives
+
+example :
+    ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ {α : ℝ}, 0 < α → α ≤ 1 / 4 → ∃ C > (0 : ℝ),
+    ∀ {n k m : ℕ} (P : Packing (Fin m) n k), k ≤ n →
+    ∀ {E e δ κ K : ℝ}, P.waste ≤ E → 0 < E → 0 < e → e ≤ 1 → 1 ≤ E * (α * e) →
+    e ≤ δ / 2 → δ ≤ slopeCutoffAngle → C * e ≤ κ → κ ≤ 1 → 1 ≤ κ * (E * e) →
+    0 < K → (K + α) * e ^ 2 ≤ δ / 2 → (K + α) ^ 2 * e ^ 2 ≤ α →
+    let d := e ^ 2
+    let R := E / e
+    let X := E / d
+    let tile := P.pinwheelCompletion
+    let g := fun p => ‖capField tile δ p‖
+    ∃ (H : Finset ℤ) (U : Set ℝ), (H.card : ℝ) * κ ≤ C ∧ MeasurableSet U ∧
+      volume U ≤ ENNReal.ofReal (B * X / K + C / κ * R) ∧
+      (∀ x ∉ U, (∃ w, RegularLine (traceLine tile δ .vertical x) w (K * d) k) ∧
+        ∀ t, g (x, t) = |signedField tile δ (x, t)| ∧ g (x, t) ≤ K * d) ∧
+      (∫⁻ p in (Icc (0 : ℝ) n \ U) ×ˢ (cells R H)ᶜ, ENNReal.ofReal (g p ^ 2)) ≤
+        ENNReal.ofReal (A * (E ^ 2 * (Real.sqrt (3 * α) * e) + E + Real.sqrt k) +
+          (K * d) ^ 2 * (C * κ * R * X)) :=
+  vertical_energy
+
+example {c : ℝ} (pc : 0 < c) (A B C : ℝ) :
+    Tendsto (fun k : ℕ =>
+      let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+      let e := E ^ (-1 / 3 : ℝ)
+      let R := E / e
+      let X := E / e ^ 2
+      (A * (E + Real.sqrt k) + B * R + C * (E * Real.sqrt E)) / X) atTop (𝓝 0) :=
+  error_limit pc A B C
+
+example {c : ℝ} (pc : 0 < c) (A α K C κ : ℝ) :
+    Tendsto (fun k : ℕ =>
+      let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+      let e := E ^ (-1 / 3 : ℝ)
+      let d := e ^ 2
+      let R := E / e
+      let X := E / d
+      (A * (E ^ 2 * (Real.sqrt (3 * α) * e) + E + Real.sqrt k) +
+        (K * d) ^ 2 * (C * κ * R * X)) / X)
+      atTop (𝓝 (A * Real.sqrt (3 * α) + K ^ 2 * C * κ)) :=
+  vertical_energy_limit pc A α K C κ
+
+end RectangleEstimates
+
+section RectangleStrips
+
+open Deficiency.Rectangle Deficiency.StripFlow Deficiency.StripCover MeasureTheory Set
+open scoped ENNReal Topology
+
+example :
+    ∃ C ≥ (1 : ℝ), ∀ {m n : ℕ} (Q : Packing (Fin m) n n) {H e : ℝ},
+      4 ≤ H → 0 < e → 48 * (C * (H * e)) ≤ 1 →
+      16 * e * (C * Q.waste) ≤ 1 → C * Q.waste ≤ H →
+      ∃ (F : Transport Q) (U : Set ℝ), MeasurableSet U ∧
+        volume U ≤ ENNReal.ofReal (16 * H + C * Q.waste / e) ∧
+        ∀ y ∈ Icc (0 : ℝ) n, y ∉ U →
+          tubeEnergy F y H ≤ ENNReal.ofReal (C * (H * e)) ∧
+          Deficiency.StripFlow.Estimates Q y H (C * (H * e)) e :=
+  wide_strips
+
+variable {m n k a h : ℕ} {Q : Packing (Fin m) n n} {s e T Z : ℝ}
+  (B : WideBlock Q k a h s e T Z)
+
+example {p : ℕ} {P : Packing (Fin p) n k} (ext : SquareExtension P Q)
+    {j r : ℕ} (hj : j < n) (hr : r ≤ h + h) : ∃ v, B.L.q (j + 1) r = P.tile v :=
+  B.selected_original ext hj hr
+
+example : (∑ j ∈ Finset.range n, Columns.squares B.D j) ≤ Z :=
+  B.squares_sum
+
+example : (∑ j ∈ Finset.range n, |B.L.F.travel (j + 1)|) ≤ T + 6 * faceBudget s e T Z :=
+  B.arc_length
+
+example : (∑ j ∈ Finset.range n, Columns.tilt B.L B.ph j ^ 2) ≤ 108 * Z / h :=
+  B.weights.tilt_energy
+
+example {j r : ℕ} (hj : j < n) (hr : r ≤ h + h) :
+    |(B.L.q (j + 1) r).signedAngle - Columns.tilt B.L B.ph j| ≤ B.r j :=
+  B.signed_row hj hr
+
+example {j : ℕ} (hj : j < n) :
+    |B.L.F.travel (j + 1) - Columns.tilt B.L B.ph j| ≤
+      B.r j + 360 * s * |Columns.tilt B.L B.ph j| :=
+  B.relative.travel j hj
+
+example : (B.L.scan (tent h B.ph) (tent_height h B.ph)).trimming ≤
+    112 * (s / h) * (12 * e + 84 * Z) :=
+  B.trim
+
+example (C G M : ℝ) : Tendsto (Tall.relative C G M) atTop (𝓝 0) :=
+  Tall.relative_limit C G M
+
+example (C G M : ℝ) :
+    Tendsto (fun E => Tall.trimming C G M E / (1 / E ^ (5 / 3 : ℝ))) atTop (𝓝 0) :=
+  Tall.trimming_limit C G M
+
+example {c M : ℝ} (pc : 0 < c) (C : ℝ) (pm : 0 < M) :
+    Tendsto (fun k : ℕ =>
+      let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+      (24 * (⌈E ^ (7 / 6 : ℝ)⌉₊ : ℝ) + C * E / (M * Tall.rate E)) / k)
+      atTop (𝓝 (C * c ^ (8 / 3 : ℝ) / M)) :=
+  Tall.exceptional_limit pc C pm
+
+example :
+    ∃ C G : ℝ, 1 ≤ C ∧ 1 ≤ G ∧ ∀ {c η : ℝ}, 0 < c → 0 < η →
+    ∀ᶠ M : ℝ in atTop, ∀ᶠ k : ℕ in atTop,
+      let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+      let h := ⌈E ^ (7 / 6 : ℝ)⌉₊
+      let e := M * Tall.rate E
+      let s := C * (h * e)
+      let T := G * (E + s)
+      let Z := G * s
+      ∀ {m n : ℕ} (P : Packing (Fin m) n k), k ≤ n → P.waste ≤ E →
+        ∀ {p : ℕ} (Q : Packing (Fin p) n n), SquareExtension P Q →
+        ∃ U : Set ℝ, MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (η * k) ∧
+          (∃ F : Transport Q, ∀ y ∈ Icc (0 : ℝ) k, y ∉ U →
+            tubeEnergy F y h ≤ ENNReal.ofReal s) ∧
+          ∀ a : ℕ, (∃ y ∈ rows a h, y ∈ Icc (0 : ℝ) k ∧ y ∉ U) →
+            ∃ B : WideBlock Q k a h s e T Z,
+              (∑ j ∈ Finset.range n, B.r j) ≤ η ∧
+              (B.L.scan (tent h B.ph) (tent_height h B.ph)).trimming ≤ η * Tall.rate E :=
+  uniform_blocks
+
+end RectangleStrips
+
+section UniformRectangle
+
+open Deficiency.Rectangle Deficiency.StripCover MeasureTheory Set
+open scoped ENNReal
+
+-- The exceptional height and the common cut precede the choice of test.
+example {c ε τ : ℝ} (pc : 0 < c) (pe : 0 < ε) (pt : 0 < τ) (B K : ℝ) :
+    ∀ᶠ k : ℕ in atTop, ∀ {m n l : ℕ} (P : Packing (Fin m) n k) (Q : Packing (Fin l) n n),
+    k ≤ n → SquareExtension P Q → P.StrictlyCompressed →
+    P.waste ≤ c * (k : ℝ) ^ (3 / 8 : ℝ) →
+    let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+    let δ := E ^ (-1 / 12 : ℝ)
+    let ν := E ^ (-5 / 6 : ℝ)
+    ∃ U : Set ℝ, MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (ε * k) ∧
+      ∀ y ∈ Icc (0 : ℝ) k, y ∉ U → ∃ j ≤ n, ∀ f : ℝ → ℝ, Deficiency.Ordered.Test f B K →
+        (∫ z in (0 : ℝ)..1, f z) - τ ≤
+          min (rowTest Q δ ν y f 0 j) (rowTest Q δ ν y f j n) :=
+  horizontal_passages pc pe pt B K
+
+-- No hypothesis on a construction, the aspect ratio or a square limit.
+example {c : ℝ} (hc : c < 32 / (18 : ℝ) ^ (3 / 8 : ℝ)) :
+    ∀ᶠ k : ℕ in atTop, ∀ n : ℕ, 0 < n →
+      c * (k : ℝ) ^ (3 / 8 : ℝ) < horizontalDeficiency n k :=
+  horizontal_lower hc
+
+example {c : ℝ} (hc : c < kappa) :
+    ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+      c * ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) < rectangleDeficiency a b :=
+  rectangle_lower hc
+
+example {c : ℝ} (hc : c < kappa) :
+    ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+      c * ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) < cStarRect a b :=
+  cStarRect_lower hc
+
+example (band : HosonoBand) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ n : ℕ, Band.width k ≤ n →
+      |(horizontalDeficiency n k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ) - kappa| < ε :=
+  horizontal_uniform band he
+
+example (band : HosonoBand) {ε : ℝ} (he : 0 < ε) :
+    ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+      let m := min a b
+      |(rectangleDeficiency a b : ℝ) / (m : ℝ) ^ (3 / 8 : ℝ) - kappa| < ε ∧
+      |(cStarRect a b : ℝ) / (m : ℝ) ^ (3 / 8 : ℝ) - kappa| < ε :=
+  rectangle_uniform band he
+
+example (band : HosonoBand) {ε : ℝ} (he : 0 < ε) :
+    ∃ K : ℕ, ∀ {a b : ℕ}, K ≤ min a b →
+      |(cStarRect a b : ℝ) / ((min a b : ℕ) : ℝ) ^ (3 / 8 : ℝ) -
+        32 / (18 : ℝ) ^ (3 / 8 : ℝ)| < ε :=
+  cStarRect_uniform band he
+
+example (band : HosonoBand) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ a : ℕ, k ≤ a →
+      |(cStarRect a k : ℝ) - (cStarRect k k : ℝ)| < ε * (k : ℝ) ^ (3 / 8 : ℝ) :=
+  uniform_diagonal_gap band he
+
+end UniformRectangle
+
 example : ∃ c > (0 : ℝ), ∀ k : ℕ,
     c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2) :=
   WastedSpace.halfInteger_three_fifths
@@ -4777,6 +5257,12 @@ example {L B H Y : ℝ} (hl : 0 ≤ L) (hb : 0 ≤ B) (hh : 0 ≤ H) (hy : 0 < Y
         L * B) ↔ 2 ^ 17 * Y ^ 3 ≤ (L * B) ^ 3 * H ^ 2 :=
   Wall.tests_iff_product hl hb hh hy
 
+example {C L B H W : ℝ} (hc : 0 < C) (hw : 0 < W)
+    (hl : 0 ≤ L) (hb : 0 ≤ B) (hh : 0 ≤ H) (cost : 2 * L + 2 * B + H ≤ W)
+    (tests : Wall.Tests L B H (C ^ (-(8 / 3 : ℝ)))) :
+    64 / (18 : ℝ) ^ (3 / 8 : ℝ) ≤ C * W :=
+  tests.critical_le_mul hc hw hl hb hh cost
+
 -- The four triples are fixed before varying the cap scale or refining the mesh.
 example {l b h : Fin 4 → ℝ} {C : ℝ} (hc : 0 < C)
     (nonneg : ∀ s, 0 ≤ l s ∧ 0 ≤ b s ∧ 0 ≤ h s)
@@ -5054,6 +5540,12 @@ example (D : ℝ) (k : ℕ) (B K : ℝ) :
   loss_eq D k B K
 
 example {c ε : ℝ} (pc : 0 < c) (pε : 0 < ε) :
+    ∃ D > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k),
+      P.StrictlyCompressed → P.waste ≤ c * (k : ℝ) ^ (3 / 8 : ℝ) →
+        Covers (StripCover.rowTest P) k ε (loss D k) :=
+  on_rows pc pε
+
+example {c ε : ℝ} (pc : 0 < c) (pε : 0 < ε) :
     ∃ D > (0 : ℝ), ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k) {a : ℝ},
       0 < a → a < k → (∀ i, (P.tile i).closedTile ⊆ rect a a) →
       P.waste ≤ c * (k : ℝ) ^ (3 / 8 : ℝ) →
@@ -5067,6 +5559,14 @@ example (line : OrderedCover.Line) (k : ℕ) (E ε τ B K : ℝ) :
         (∫ z in (0 : ℝ)..1, f z) - τ ≤
           min (line (E ^ (-1 / 12 : ℝ)) (E ^ (-5 / 6 : ℝ)) y f 0 j)
             (line (E ^ (-1 / 12 : ℝ)) (E ^ (-5 / 6 : ℝ)) y f j k) := Iff.rfl
+
+-- The height can be exactly k, with no lower bound on the width decrease.
+example {c ε τ : ℝ} (pc : 0 < c) (pε : 0 < ε) (pt : 0 < τ) (B K : ℝ) :
+    ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k),
+      (∃ x : ℝ, 0 < x ∧ x < k ∧ ∀ i, (P.tile i).closedTile ⊆ rect x k) →
+      let E := c * (k : ℝ) ^ (3 / 8 : ℝ)
+      P.waste ≤ E → Passages (StripCover.rowTest P) k E ε τ B K :=
+  typical_rows pc pε pt B K
 
 example {c ε τ : ℝ} (pc : 0 < c) (pε : 0 < ε) (pt : 0 < τ) (B K : ℝ) :
     ∀ᶠ k : ℕ in atTop, ∀ {n : ℕ} (P : Packing (Fin n) k k) {a : ℝ},
@@ -5568,8 +6068,14 @@ example :
         Measurable f ∧ (∀ z, f z ∈ Icc 0 cap) ∧
           (∫⁻ z, ENNReal.ofReal (max (f z - g z) 0)) ≤ err ∧
           (∫⁻ z, ENNReal.ofReal (f z)) ≤ err +
-            ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal (16 * n / E ^ 4 + B * E ^ 2 * s) :=
-  Deficiency.WallPotential.global_bounds
+            ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal (16 * n / E ^ 4 + B * E ^ 2 * s) := by
+  -- Recover the original square price by supplying the area-based moment.
+  obtain ⟨C, pc, test⟩ := Deficiency.WallPotential.global_bounds
+  obtain ⟨B, pb, moment⟩ := Deficiency.LocalEstimates.lower_moments
+  refine ⟨C, B, pc, pb, ?_⟩
+  intro n L δ E P hl waste large hp hs w γ ε U ξ e M cap s weight pu wide px pe pm nc
+    scale ps ss
+  exact test P hl hp hs weight pu wide px pe pm nc scale (moment P hl waste large hp hs ps ss).2
 
 example :
     ∃ C B V : ℝ, 0 < C ∧ 0 < B ∧ 0 < V ∧
@@ -5614,8 +6120,13 @@ example :
             ENNReal.ofReal (3 / 2) * fee F dir |h| (2 * δ) cap J + total / (2 * m)) +
           ((translation + ENNReal.ofReal cap * flux F dir h) + dist)) +
         (ENNReal.ofReal rate * pairMass (Icc y t) S (g ∘ Z) (g ∘ Z') Spans.difference +
-          ENNReal.ofReal H * (volume R + ENNReal.ofReal 10 * volume S)) :=
-  Deficiency.WallJump.w16
+          ENNReal.ofReal H * (volume R + ENNReal.ofReal 10 * volume S)) := by
+  obtain ⟨C, V, pc, pv, test⟩ := Deficiency.WallJump.w16
+  obtain ⟨B, pb, moment⟩ := Deficiency.LocalEstimates.lower_moments
+  refine ⟨C, B, V, pc, pb, pv, ?_⟩
+  intro n L δ E P hl waste large hp hs w γ ε U ξ e M cap s weight pu wide px pe pm nc
+    scale ps ss
+  exact test P hl hp hs weight pu wide px pe pm nc scale (moment P hl waste large hp hs ps ss).2
 
 end WallJump
 
@@ -5700,8 +6211,20 @@ example {w : ℝ → ℝ} {γ ε s τ : ℝ} (weight : Weight w γ ε)
         ((translation + ENNReal.ofReal cap * flux F axis h) + dist)
       ENNReal.ofReal (4 * D₀) * len ≤
         ENNReal.ofReal (E / e) * (∫⁻ a in O, account Q R W μ resp f s h E y t a) +
-          residual s z D₀ e u μ len bad high pay mass floor extra joint travel phase :=
-  Deficiency.WallPrice.physical weight ps small pt
+          residual s z D₀ e u μ len bad high pay mass floor extra joint travel phase := by
+  obtain ⟨a, pa, price⟩ := Deficiency.WallPrice.physical weight ps small pt
+  obtain ⟨B₁, pb₁, moment⟩ := LocalEstimates.lower_moments
+  refine ⟨a, pa, ?_⟩
+  intro α Y err pos tol big per K D
+  obtain ⟨C, B, C₁, V, pc, pb, pc₁, pv, ready⟩ := price pos tol big per K D
+  refine ⟨C, B, C₁, B₁, V, pc, pb, pc₁, pb₁, pv, ?_⟩
+  filter_upwards [ready, WallEndpoints.label_scales zero_lt_one 1 Y] with E test scales
+  intro δ u e d β W U lam h H n L P hl waste tile l r F dir ξ J A ρ b η I I₁ I₂ Q R Q₁ Q₂
+    grid₁ grid₂ grid data ν μ M cap v B₀ long wide px pm cover fit pv sv axis g resp f mf
+  have cut : δ ≤ slopeCutoffAngle := scales.2.2.1
+  have pi : δ ≤ Real.pi / 8 := by unfold slopeCutoffAngle at cut; linarith [Real.pi_pos]
+  exact test P hl waste grid₁ grid₂ grid data (B₀ := B₀) long wide px pm cover fit
+    (moment P hl waste scales.1 scales.2.1 pi pv sv).2 mf
 
 example {α : Type} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
     {X : Type*} [LinearOrder X] {m : ℕ} {l r : ℕ → Option X}
@@ -5859,8 +6382,17 @@ open scoped ENNReal Topology
 
 example {c : ℝ} (pc : 0 < c) (r : ℕ) :
     ∀ᶠ k : ℕ in atTop, Deficiency.Coefficients.normalized k ≤ c →
-      ∃ p : Board c, p.r = r ∧ p.k = k :=
+      ∃ p : Board c, p.r = r ∧ p.k = k ∧
+        (p.height = p.k ∧ ∃ a : ℝ, 0 < a ∧ a < p.k ∧ ∀ i, (p.P.tile i).closedTile ⊆ rect a a) ∧
+        p.P.waste = packingDeficiency k :=
   Deficiency.WallSequence.choose pc r
+
+example {c : ℝ} (pc : 0 < c) (r : ℕ) :
+    ∀ᶠ k : ℕ in atTop, (horizontalDeficiency k k : ℝ) / (k : ℝ) ^ (3 / 8 : ℝ) ≤ c →
+      ∃ p : Board c, p.r = r ∧ p.k = k ∧ p.height = k ∧
+        (∃ x : ℝ, 0 < x ∧ x < p.k ∧ ∀ i, (p.original.tile i).closedTile ⊆ rect x p.height) ∧
+        p.P.waste = horizontalDeficiency k k :=
+  Deficiency.Rectangle.choose_horizontal pc r
 
 example {c : ℝ} (p : Board c) {j : ℕ} (hj : j ≤ p.r) :
     ∑ i, (2 * p.lowCost i + 2 * p.midCost i + p.highCost j i) ≤
@@ -5870,11 +6402,39 @@ example {c : ℝ} (p : Board c) {j : ℕ} (hj : j ≤ p.r) :
 variable {c A T K : ℝ} {p : ℕ → Board c} {i : Fin 4} {l b : ℝ≥0∞} {h : ℕ → ℝ≥0∞}
     {m n t : ℕ} {u v : Fin m → Option (Fin n)}
 
-example (f : Limits p i l b h) (pc : 0 < c) {ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) :
+example (f : Limits p i l b h) (pc : 0 < c)
+    (square : ∀ n, (p n).height = (p n).k ∧ SquareCompressed (p n).P)
+    (dir : TransportDirection) : HasPassages p dir :=
+  f.passages pc square dir
+
+example (f : Limits p i l b h) (pc : 0 < c) (width : ∀ n, (p n).original.StrictlyCompressed) :
+    HasPassages p .horizontal :=
+  f.horizontal_passages pc width
+
+example (f : Limits p i l b h) (pc : 0 < c) (width : ∀ n, (p n).original.StrictlyCompressed)
+    (wall : i = 0 ∨ i = 1) :
+    ∀ A : ℝ, 0 < A →
+      4 * c ^ (-(8 / 3 : ℝ)) * A * (1 - A * Real.sqrt A * OpenList.coefficient *
+        (liminf h atTop).toReal / (16 * Real.sqrt 8)) ≤ l.toReal * b.toReal :=
+  f.horizontal_tests pc width wall
+
+example (f : Limits p i l b h) (pc : 0 < c) (tests : HasPassages p (direction i))
+    {ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) :
     ∃ N K : ℝ, 0 < N ∧ 0 < K ∧ ∀ {α : ℝ}, 0 < α → α ≤ 1 / 4 → ∀ᶠ n in atTop,
       ∀ m, ∃ s : Sample (p n) i A ((l.toReal * b.toReal / 2 + ξ) / c ^ (-(8 / 3 : ℝ))) K α m,
         (s.G.card : ℝ) ≤ N :=
-  f.samples pc pa px
+  f.samples pc tests pa px
+
+-- Only lines in the selected direction are required for the mesh inequality.
+example (f : Limits p i l b h) (pc : 0 < c)
+    (tests : ∀ {ε τ : ℝ}, 0 < ε → 0 < τ → ∀ B K : ℝ, ∀ᶠ n in atTop,
+      OrderedCover.PassagesOn (WallAllocation.testLine (p n).P (direction i))
+        (p n).k (p n).height (p n).E ε τ B K)
+    {ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) (m : ℕ) :
+    c ^ (-(8 / 3 : ℝ)) * A * (2 * (m / (m + 1 : ℝ)) -
+      A * Real.sqrt A * OpenList.coefficient * (liminf h atTop).toReal /
+        (8 * Real.sqrt 8)) ≤ l.toReal * b.toReal / 2 + ξ :=
+  f.mesh pc tests pa px m
 
 example (s : Stable p i A T K t u v) (pk : 0 < K) :
     ∃ k : ℕ → ℕ, ∃ hk : Tendsto k atTop atTop, ∃ w, (s.subseq hk).Fits w :=

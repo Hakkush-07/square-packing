@@ -19,12 +19,13 @@ For another example, build the module on its first `import` line. The `open` lin
 | --- | --- | --- |
 | [Wasted space](#wasted-space) | [`WastedSpace`](../SquarePacking/WastedSpace.lean) | [Sharp coefficient at fixed fractional part](wasted-space.md#the-cost-of-half-a-unit-in-square-packing) |
 | [Grid deficiency](#grid-deficiency) | [`Deficiency.SharpLimit`](../SquarePacking/Deficiency/SharpLimit.lean) | Unconditional lower bound. [The exact limits use Hosono’s upper bound](grid-deficiency.md#the-limiting-grid-deficiency) |
+| [Rectangle deficiency](#rectangle-deficiency) | [`Deficiency.Rectangle.Uniform`](../SquarePacking/Deficiency/Rectangle/Uniform.lean) | [Sharp cost of shortening either side](grid-deficiency.md#rectangle-deficiency) and [comparison with a square](grid-deficiency.md#shrinking-one-side-of-a-square) |
 | [Adding squares to a grid](#adding-squares-to-a-grid) | [`AddingSquares`](../SquarePacking/AddingSquares.lean) | [Side increase for extra tiles](adding-squares.md) |
 | [Orientations and tilt](#orientations-and-tilt) | [`Orientations`](../SquarePacking/Orientations.lean) | [Optimal angles and tilt counts](orientations.md) |
 | [Covering measures](#covering-measures) | [`Covering`](../SquarePacking/Covering.lean) | [Fractional duality, finite orientation lists and bounded savings](covering-measures.md) |
 | [Finite square packings](#finite-square-packings) | [`Finite.EightDeletions`](../SquarePacking/Finite/EightDeletions.lean) | [Exact values and bounds by count](finite-square-packing.md) |
 | [Göbel packings](#göbel-packings) | [`Finite.Goebel.Cutoffs`](../SquarePacking/Finite/Goebel/Cutoffs.lean) | [Improving staircases and strips](goebel-packings.md) |
-| [Rectangle packing](#rectangle-packing) | [`Finite.Narrow`](../SquarePacking/Finite/Narrow.lean) | [Height at a given width](square-packing.md#narrow-rectangles) |
+| [Rectangle packing](#rectangle-packing) | [`WastedSpace.TwoSided`](../SquarePacking/WastedSpace/TwoSided.lean) · [`Finite.Narrow`](../SquarePacking/Finite/Narrow.lean) | [Shrinking both sides](wasted-space.md#two-sided-rectangle-waste) · [Height at a given width](square-packing.md#narrow-rectangles) |
 | [Square covering](#square-covering) | [`SquareCovering`](../SquarePacking/SquareCovering.lean) | [Three ranges of excess, the sharp coefficient and strict enlargement](square-covering.md) |
 | [Cube packing](#cube-packing) | [`CubePacking.SixFace`](../SquarePacking/CubePacking/SixFace.lean) | [Finite counts](finite-cube-packing.md) and [wasted volume](cubic-asymptotics.md) |
 | [Hypercube packing](#hypercube-packing) | [`HypercubePacking.OneDeletion`](../SquarePacking/HypercubePacking/OneDeletion.lean) | [Deleting one tile](hypercube-packing.md) |
@@ -111,10 +112,14 @@ The first example rules out strict compression with $\lfloor21k^{3/8}\rfloor$ de
 
 | [Paper](../papers/the-limiting-grid-deficiency-in-square-packing.pdf) | Lean proof |
 | --- | --- |
-| §5. Choose a dividing column before testing the two intervals | [Translated labels](../SquarePacking/Deficiency/StripCover/Scan.lean#L69) · [Ordered covering on both axes](../SquarePacking/Deficiency/OrderedCover.lean#L45) |
+| §5. Choose a dividing column before testing the two intervals | [Translated labels](../SquarePacking/Deficiency/StripCover/Scan.lean#L69) · [Ordered covering on both axes](../SquarePacking/Deficiency/OrderedCover.lean#L70) |
 | §§6–10. Bound the area used in both directions together | [Slope on an upper row](../SquarePacking/Deficiency/ShortSlope/Estimate.lean#L31) · [Simultaneous area bound](../SquarePacking/Deficiency/PhysicalWindows.lean#L28) |
 | §§11–12. Charge changes between sampled tilts | [Wall costs](../SquarePacking/Deficiency/WallAllocation.lean) · [Local jump bound](../SquarePacking/Deficiency/WallSequence/Passage.lean#L32) · [Sampled profiles](../SquarePacking/Deficiency/WallSequence/Local.lean#L83) |
 | §13. Optimize over the four walls | [Open lists](../SquarePacking/Deficiency/OpenList.lean#L91) · [Product inequality](../SquarePacking/Deficiency/Wall/Product.lean#L79) · [Scalar optimization](../SquarePacking/Deficiency/Wall.lean#L52) · [Liminf for actual packings](../SquarePacking/Deficiency/WallSequence.lean#L66) |
+
+The [board construction](../SquarePacking/Deficiency/WallSequence/Choose.lean#L26) measures [all four wall costs together](../SquarePacking/Deficiency/WallSequence/Board.lean#L132). It preserves the original packing’s containment and waste, whether the tiles fit in a [smaller square](../SquarePacking/Deficiency/WallSequence/Choose.lean#L74) or only the [width must decrease](../SquarePacking/Deficiency/Rectangle/Boards.lean#L39). The [mesh inequality](../SquarePacking/Deficiency/WallSequence/Passage.lean#L65) uses profiles on both axes but needs [ordered passages](../SquarePacking/Deficiency/WallSequence/Limits.lean#L25) only along the selected wall. For a smaller square, [both directions are available](../SquarePacking/Deficiency/WallSequence/Limits.lean#L54).
+
+Even an arbitrarily small decrease in width leaves room for [at most $k-1$ central chords](../SquarePacking/Deficiency/StripCover/Peak.lean#L84) on a horizontal line, since each has length at least one. This gives [ordered covering on rows](../SquarePacking/Deficiency/OrderedCover.lean#L43) at full height $k$. The [row estimates](../SquarePacking/Deficiency/WallSequence/Limits.lean#L69) suffice for the [bottom and top wall inequalities](../SquarePacking/Deficiency/WallSequence/Passage.lean#L80). Vertical profiles still control variation.
 
 </details>
 
@@ -133,6 +138,8 @@ example {k : ℕ} (hk : 1 ≤ k) :
 ```
 
 The example joins two copies of a compressed grid. For the join alone, import [`Deficiency.Coefficients.Join`](../SquarePacking/Deficiency/Coefficients/Join.lean). The [general interval theorem](../SquarePacking/Deficiency/Coefficients/Limits.lean#L45) takes an eventual upper bound. In `Deficiency.Asymptotics` the [four-orientation construction](../SquarePacking/WastedSpace/CompressionAngles/Four.lean#L33) supplies [that bound](../SquarePacking/Deficiency/Asymptotics.lean#L51) and matches the [lower bound](../SquarePacking/Deficiency.lean#L23).
+
+For the [cost of shortening one side](#rectangle-deficiency), the same area comparison applies. Only the bottom and top walls need the horizontal test.
 
 For [fixed deletions](grid-deficiency.md#fixed-deletion-thresholds), `Deficiency.deletionThreshold d` is $K(d)$ and `Deficiency.tailMinimum k` is the least $c^\ast(n)$ for $n\ge k$. The [basic theory](../SquarePacking/Deficiency/Thresholds/Basic.lean) derives existence from `tendsto_cStar`. The [propagation proofs](../SquarePacking/Deficiency/Thresholds/Propagation.lean) and [finite applications](../SquarePacking/Deficiency/Thresholds/Finite.lean) separate the [geometric and packing inputs](verification.md#fixed-deletion-thresholds).
 
@@ -170,6 +177,65 @@ In [`Thresholds`](../SquarePacking/Deficiency/Thresholds.lean), `gridRatio` and 
 | Which steps in the earlier coefficient arguments are formalized? | [Deficiency.Coefficients](../SquarePacking/Deficiency/Coefficients.lean) and [limit points](../SquarePacking/Deficiency/Coefficients/Limits.lean) | [Path certificate](../SquarePacking/Deficiency/Coefficients/Paths.lean), [four-wall optimization](../SquarePacking/Deficiency/Coefficients/Budget.lean), [split contacts](../SquarePacking/Deficiency/Coefficients/Charging.lean), [middle angles](../SquarePacking/Deficiency/Coefficients/Middle.lean), [signed blocks](../SquarePacking/Deficiency/Coefficients/Blocks.lean) and [remaining assumptions](verification.md#deficiency-coefficients) |
 | What explicit lower bound holds for all grids? | [Effective deficiency](../SquarePacking/Deficiency/Effective/Bound.lean) | [Radius comparison](../SquarePacking/Deficiency/Effective/Projection.lean), [finite rates](../SquarePacking/Deficiency/Effective/Levels.lean), [Fourier scale](../SquarePacking/Deficiency/Effective/Tail.lean) and [remaining assumptions](verification.md#effective-deficiency) |
 | How fast can the deletion threshold increase? | [Envelope and interval bounds](../SquarePacking/Deficiency/Steps/Envelope.lean) | [Corner](../SquarePacking/Deficiency/Steps/Corner.lean), [border](../SquarePacking/Deficiency/Steps/Join.lean), [overlap](../SquarePacking/Deficiency/Steps/Overlap.lean) and [external inputs](../verification/external/steps/README.md) |
+
+</details>
+
+## Rectangle deficiency
+
+On an integer grid, [shortening either side](grid-deficiency.md#rectangle-deficiency) means one side must decrease and the other may stay fixed. In `SquarePacking`, `horizontalDeficiency n k` counts the deletions needed to reduce the width, `rectangleDeficiency a b` takes the cheaper direction and `cStarRect a b` is one less. For the count when **both** sides must decrease, see [`strictRectPackingNumber`](#rectangle-packing).
+
+**Lower bound for every width.** [`Directional`](../SquarePacking/Deficiency/Rectangle/Directional.lean#L22) proves the sharp lower coefficient [`kappa`](../SquarePacking/Deficiency/Rectangle/Scales.lean#L26) without a construction hypothesis. Here the width can be any positive integer function of the height.
+
+```lean
+import SquarePacking.Deficiency.Rectangle.Directional
+open SquarePacking SquarePacking.Deficiency.Rectangle Filter
+
+#check horizontal_lower
+#check rectangle_lower
+#check cStarRect_lower
+
+example (width : ℕ → ℕ) (hw : ∀ k, 0 < width k) {c : ℝ} (hc : c < kappa) :
+    ∀ᶠ k : ℕ in atTop,
+      c * (k : ℝ) ^ (3 / 8 : ℝ) < horizontalDeficiency (width k) k :=
+  (horizontal_lower hc).mono fun k h => h (width k) (hw k)
+```
+
+**Matching limits.** [`Uniform`](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L34) takes [`HosonoBand`](verification.md#the-right-band-estimate), the packing in the right band and the loss estimate at one end. `horizontal_uniform` starts at `Band.width k`. In `rectangle_uniform` a single threshold on the shorter side works for both counts and every aspect ratio. The example compares the last unsuccessful counts on the rectangle and the square.
+
+```lean
+import SquarePacking.Deficiency.Rectangle.Uniform
+open SquarePacking SquarePacking.Deficiency.Rectangle Filter
+
+#print HosonoBand
+#check horizontal_uniform
+#check rectangle_uniform
+#check cStarRect_uniform
+
+example (band : HosonoBand) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ k : ℕ in atTop, ∀ a : ℕ, k ≤ a →
+      |(cStarRect a k : ℝ) - (cStarRect k k : ℝ)| < ε * (k : ℝ) ^ (3 / 8 : ℝ) :=
+  uniform_diagonal_gap band he
+```
+
+| Question | Import after `SquarePacking.Deficiency.` | Declarations and inputs |
+| --- | --- | --- |
+| How fast do both counts grow? | [`Rectangle`](../SquarePacking/Deficiency/Rectangle.lean) | [`rectangle_three_eighths_bounds`](../SquarePacking/Deficiency/Rectangle.lean#L64) bounds both counts above and below without a cited estimate. [`rectangleDeficiency_stabilizes`](../SquarePacking/Deficiency/Rectangle.lean#L117) identifies the eventual cost at fixed height. |
+| How does this match Daniel’s definition? | [`Rectangle.Daniel`](../SquarePacking/Deficiency/Rectangle/Daniel.lean#L14) | `SquarePacking.gridOptimalRect_iff` relates `GridOptimalRect` to `cStarRect`. |
+| Where does the upper bound enter? | [`Rectangle.Upper`](../SquarePacking/Deficiency/Rectangle/Upper.lean#L24) | `horizontal_upper`, `diagonal_upper` and `rectangle_upper` use `HosonoBand`. Lean checks the [width asymptotic](../SquarePacking/Deficiency/Rectangle/Scales.lean#L142) and [rounding](../SquarePacking/Deficiency/Rectangle/Optimization.lean#L139). |
+| How does the square case determine which side shrinks first? | [`Rectangle.Lower`](../SquarePacking/Deficiency/Rectangle/Lower.lean#L44) · [`Rectangle.Diagonal`](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L20) | `diagonal_liminf` and `diagonal_cStar_liminf` are unconditional. The matching limits and [`longer_side_first`](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L87) use `HosonoBand`. |
+| How do the costs of shrinking one and both sides compare? | [`Rectangle.Ratio`](../SquarePacking/Deficiency/Rectangle/Ratio.lean#L34) | `diagonal_ratio` and `diagonal_cStar_ratio` also take the [ordinary square upper estimate](verification.md#the-limiting-grid-deficiency). |
+
+<details>
+<summary>Following the proof for arbitrarily wide rectangles</summary>
+
+| [Sharp grid deficiency in rectangles](../papers/sharp-grid-deficiency-in-rectangles.pdf) | Where the width is controlled in Lean |
+| --- | --- |
+| §3. Small angles | [Projection](../SquarePacking/Deficiency/Rectangle/Projection.lean#L19) bounds the contribution of inclinations below $1/k$ for waste at most $E$. [Doubling the angle scale](../SquarePacking/Deficiency/Rectangle/SmallAngles.lean#L74) gives [capped energy](../SquarePacking/Deficiency/Rectangle/Moments.lean#L29) of size $O(E^2s+E+\sqrt{k})$ at cutoff $s^2$, uniformly for $n\ge k$. |
+| §4. Rows and columns | [Averaging over a strip](../SquarePacking/Deficiency/Rectangle/Strips.lean#L94) bounds the energy independently of the path length. [The same strips](../SquarePacking/Deficiency/Rectangle/UniformBlocks.lean#L82) supply [columns of original tiles](../SquarePacking/Deficiency/Rectangle/Blocks.lean#L67). |
+| §5. One cut per row | [Weighting by the local slopes](../SquarePacking/Deficiency/Rectangle/Trimming.lean#L52) controls the sum of the errors. [Strict width on the original board](../SquarePacking/Deficiency/Rectangle/BlockCut.lean#L55) gives the peak. [One cut](../SquarePacking/Deficiency/Rectangle/RowBounds.lean#L96) works for every test in [horizontal ordered covering](../SquarePacking/Deficiency/Rectangle/Passages.lean#L41). |
+| §6. Two walls | [Vertical primitives](../SquarePacking/Deficiency/Rectangle/Primitive.lean#L91) and [capped energy](../SquarePacking/Deficiency/WallSequence/Readiness.lean#L40) allow sampling across the width $n$. The [height average](../SquarePacking/Deficiency/WallSequence/Height.lean#L45) still uses $k$. The [two-wall estimate](../SquarePacking/Deficiency/Rectangle/TwoWalls.lean#L38) gives the coefficient, and [padding](../SquarePacking/Deficiency/Rectangle/Padding.lean#L53) covers narrower boards. |
+
+[Build targets and signature checks](verification.md#sharp-rectangle-deficiency) · [Wide rectangle estimates](verification.md#wide-rectangle-estimates)
 
 </details>
 
@@ -494,6 +560,20 @@ The local Göbel proof uses only the geometric hypotheses on the selected tiles.
 
 ## Rectangle packing
 
+For [rectangle deficiency](#rectangle-deficiency), either side may stay fixed. For [two-sided waste](wasted-space.md#two-sided-rectangle-waste), `strictRectPackingNumber a b` counts tiles in a rectangle with both sides strictly smaller. The [width estimate](../SquarePacking/WastedSpace/TwoSided.lean#L65) allows the height to stay fixed. Applying it in both directions gives the quantitative bound for all positive sides. Only the last two results below require sufficiently large sides.
+
+```lean
+import SquarePacking.WastedSpace.TwoSided
+open SquarePacking SquarePacking.WastedSpace
+
+#check strictRectPackingNumber_attained
+#check packingNumber_le_strictRect
+#check two_sided_rectangle_waste
+#check strict_rectangle_small_defect
+#check strict_rectangle_arbitrary_multiple
+#check strict_rectangle_sum
+```
+
 Two tiles in a rectangle of width $1\le W<2$ need height at least two. Here `.mp` selects the necessary condition from `two_iff`, and `⟨P⟩` supplies the packing. `LocalBounds` collects the [three one-tile inequalities](../verification/external/narrow/README.md).
 
 ```lean
@@ -770,7 +850,7 @@ example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 1015
 | [When do nine to eleven deletions still force side $k$?](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [NineDeletions](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [TenDeletions](../SquarePacking/CubePacking/TenDeletions.lean#L39) · [ElevenDeletions](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) | The [half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L98) and the [whole-interval deduction](../SquarePacking/CubePacking/SixFace.lean#L106) apply to each of the [three planar ranges](grid-deficiency.md#guarantees-for-larger-grids). |
 | How many cubes force side three? | [Finite cube packings](../SquarePacking/CubePacking/Finite.lean) | The [16-cube proof](../SquarePacking/CubePacking/Sixteen.lean) uses shared side-three checks and [three groups of local inputs](../verification/external/sixteen/README.md#what-lean-proves). Each of the [earlier results](verification.md#checking-a-side-three-result-on-its-own) also has a separate import. |
 | [How many cubic deletions are necessary?](cubic-asymptotics.md#a-lower-bound-from-the-planar-coefficient) | [DeletionLower](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L53) | The [one-plane inequality](../SquarePacking/CubePacking/SixFace.lean#L65) and the [planar lower limit](../SquarePacking/Deficiency/WallSequence.lean#L66) give every coefficient below $(39/28)C_\ast$ [eventually](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L24). |
-| [How many deletions suffice to shrink a cubic grid?](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [DeletionUpper](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) | [ShellBounds](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean) sums the [shell recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194). The [planar theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) gives exponent $11/8$ for cubes, and the [staircase proof](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) independently gives $7/5$. |
+| [How many deletions suffice to shrink a cubic grid?](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [DeletionUpper](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) | [ShellBounds](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean) sums the [shell recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194). The [planar theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) gives exponent $11/8$ for cubes, and the [staircase proof](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L57) independently gives $7/5$. |
 | What happens at large cubic side lengths? | [CubePacking.Asymptotics](../SquarePacking/CubePacking/Asymptotics.lean) | [Direct construction](../SquarePacking/CubePacking/CubicWaste.lean), [shells](../SquarePacking/CubePacking/Asymptotics/Shell.lean) and [analytic estimates](cubic-asymptotics.md#lean-verification-of-the-cubic-asymptotics). |
 
 </details>

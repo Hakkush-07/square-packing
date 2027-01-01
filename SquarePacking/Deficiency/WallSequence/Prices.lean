@@ -39,27 +39,27 @@ theorem step_limit : Tendsto step atTop (𝓝 0) :=
 The tolerance, inverse response slope and grid floor use the same scale.
 The grid parameters do not depend on the test index. -/
 def Prices (w : ℝ → ℝ) (γ α K D E : ℝ) (r : ℕ) :=
-  ∀ j ≤ r, ∃ C B C₁ B₁ V : ℝ,
-    0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < B₁ ∧ 0 < V ∧
-    C + B + C₁ + B₁ + V ≤ E ^ (1 / 24 : ℝ) ∧
-    WallPrice.Priced w γ (step j) (step r) α 10 (step r) K D C B C₁ B₁ V E
+  ∀ j ≤ r, ∃ C B C₁ V : ℝ,
+    0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < V ∧
+    C + B + C₁ + V ≤ E ^ (1 / 24 : ℝ) ∧
+    WallPrice.Priced w γ (step j) (step r) α 10 (step r) K D C B C₁ V E
 
 theorem prices {w : ℝ → ℝ} {γ : ℝ} (r : ℕ) (weight : Weight w γ (step r)) (K D : ℝ) :
     ∃ α > (0 : ℝ), ∀ᶠ E in atTop, Prices w γ α K D E r := by
   have tests : ∀ᶠ α in 𝓝[>] (0 : ℝ), ∀ j ∈ Finset.range (r + 1),
-      ∀ᶠ E : ℝ in atTop, ∃ C B C₁ B₁ V : ℝ,
-        0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < B₁ ∧ 0 < V ∧
-        C + B + C₁ + B₁ + V ≤ E ^ (1 / 24 : ℝ) ∧
-        WallPrice.Priced w γ (step j) (step r) α 10 (step r) K D C B C₁ B₁ V E := by
+      ∀ᶠ E : ℝ in atTop, ∃ C B C₁ V : ℝ,
+        0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < V ∧
+        C + B + C₁ + V ≤ E ^ (1 / 24 : ℝ) ∧
+        WallPrice.Priced w γ (step j) (step r) α 10 (step r) K D C B C₁ V E := by
     refine (eventually_all_finset _).mpr fun j _ => ?_
     obtain ⟨a, pa, ready⟩ := WallPrice.physical weight (step_pos j) (step_small j) (step_pos r)
     filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ge_mem_nhds pa)]
       with α ha sa
-    obtain ⟨C, B, C₁, B₁, V, pc, pb, pc₁, pb₁, pv, bound⟩ :=
+    obtain ⟨C, B, C₁, V, pc, pb, pc₁, pv, bound⟩ :=
       ready ha sa (le_refl 10) (step_pos r) K D
     filter_upwards [bound, (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 24)).eventually
-      (eventually_ge_atTop (C + B + C₁ + B₁ + V))] with E price size
-    exact ⟨C, B, C₁, B₁, V, pc, pb, pc₁, pb₁, pv, size, price⟩
+      (eventually_ge_atTop (C + B + C₁ + V))] with E price size
+    exact ⟨C, B, C₁, V, pc, pb, pc₁, pv, size, price⟩
   obtain ⟨α, ha, tests⟩ := ((eventually_mem_set.mpr self_mem_nhdsWithin).and tests).exists
   refine ⟨α, ha, ?_⟩
   filter_upwards [(eventually_all_finset _).mpr tests] with E h

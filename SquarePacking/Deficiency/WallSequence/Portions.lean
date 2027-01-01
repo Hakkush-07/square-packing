@@ -45,7 +45,7 @@ theorem finite_long (d : TransportDirection) :
 
 theorem portion {j : ℕ} (cheap : q.highCost j i ≤ 5) {x z : ℝ} {G J : Set ℝ}
     (times : Icc x z ⊆ Icc (-5 : ℝ) (q.k + 5))
-    (small : G ⊆ half q.k (far i)) (wide : J ⊆ half q.k (far i)) :
+    (small : G ⊆ half q.height (far i)) (wide : J ⊆ half q.height (far i)) :
     WallPeaks.high (q.tubes (direction i)) (q.jobs (direction i)) (q.E ^ (1 / 8 : ℝ))
       (q.E ^ (-1 / 2 : ℝ)) x z G ≤ ENNReal.ofReal (5 * q.E) ∧
     (∫⁻ a in Icc x z ×ˢ J, q.responseAt i j a) ≤ ENNReal.ofReal (5 * (q.shift j * q.E)) := by

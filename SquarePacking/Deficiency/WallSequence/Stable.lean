@@ -59,13 +59,13 @@ private theorem fixed {α : ℕ → ℝ} {N : ℕ}
 /-- Fix the mesh, send the endpoint tolerance to zero and choose a
 subsequence with one pair of lists. The labels for positions and cells
 remain finite even when a side or the entire sample is empty. -/
-theorem Limits.stable (f : Limits p i l b h) (pc : 0 < c) {ξ : ℝ}
-    (pa : 0 < A) (px : 0 < ξ) (m : ℕ) :
+theorem Limits.stable (f : Limits p i l b h) (pc : 0 < c)
+    (tests : HasPassages p (direction i)) {ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) (m : ℕ) :
     ∃ K > (0 : ℝ), ∃ t n : ℕ, ∃ u v : Fin m → Option (Fin n), ∃ k : ℕ → ℕ,
       Tendsto k atTop atTop ∧
       Nonempty (Stable (p ∘ k) i A
         ((l.toReal * b.toReal / 2 + ξ) / c ^ (-(8 / 3 : ℝ))) K t u v) := by
-  obtain ⟨N, K, _, pk, built⟩ := f.samples pc pa px
+  obtain ⟨N, K, _, pk, built⟩ := f.samples pc tests pa px
   let α := fun j : ℕ => step (j + 1)
   let T := (l.toReal * b.toReal / 2 + ξ) / c ^ (-(8 / 3 : ℝ))
   have pos (j) : 0 < α j := step_pos _

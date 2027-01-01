@@ -26,10 +26,11 @@ Here $k$ is a positive integer. Growth estimates describe large $k$. Writing $f\
 | [What happens across the whole interval from $k$ to $k+1$?](#one-formula-across-the-row) | Uniformly for $0\le r\le1$, the leading waste at side $k+r$ is the smaller of $2kr$ and $F(r)k^{3/5}$, up to $o(k^{3/5})$. | [Lean](../SquarePacking/WastedSpace/Row.lean#L20) · [Paper](../papers/the-first-extra-square-and-the-waste-transition.pdf) |
 | [What is the leading coefficient at other fixed fractions?](#where-does-the-sharp-coefficient-come-from) | For each fixed $0<r<1$ the coefficient is $\frac{10}{3}(12\sqrt{2}(1-r))^{2/5}$. Four orientations attain it. | [Lean for both limits](../SquarePacking/WastedSpace.lean#L127) |
 | [What forces waste in a rectangle?](#why-the-distance-to-an-integer-appears) | For $p=\max\lbrace a\lVert b\rVert,b\lVert a\rVert\rbrace$, where $\lVert t\rVert$ is distance to the nearest integer, $W(a,b)\gtrsim\min\lbrace p,p^{3/5}\rbrace$. | [Lean](../SquarePacking/WastedSpace.lean#L22) |
+| [What if both sides must shrink?](#two-sided-rectangle-waste) | For all real $a,b>0$, the loss is at least a constant times $\min(T,T^{3/8})$, where $T$ is the larger of the two border areas. For sufficiently large sides the loss exceeds $\Delta(a)+\Delta(b)$. | [Lean](../SquarePacking/WastedSpace/TwoSided.lean#L107) · [Sum bound](../SquarePacking/WastedSpace/TwoSided.lean#L202) |
 | [How small can the waste be at half-integers?](#how-little-can-half-a-unit-cost) | For $k\ge6$ the minimum is $25/4$, attained at $k=6$. The same method gives [bounds for half-integer rectangles](#half-integer-rectangles). | [Lean](../SquarePacking/Finite/HalfIntegers.lean#L68) + [computation](verification.md#finite-squares-and-half-integer-rectangles) with [Brunn–Minkowski](../SquarePacking/Finite/Patches/Triangle.lean#L83) |
 | [When can the waste be at most five?](#when-can-a-packing-beat-the-grid) | For $6\le x<21$ or $x\ge610$, exactly when $x^2\le\lfloor x\rfloor^2+5$. The grid stays optimal through $x^2=\lfloor x\rfloor^2+6$. | [Lean](../SquarePacking/Finite/GridIntervals.lean#L63) with [checks and cited bounds](verification.md#five-units-above-the-area-bound) below 21. [Partial Lean](../SquarePacking/Finite/GridIntervals.lean#L87) + [computation](verification.md#five-units-above-the-area-bound) from 610. |
 | [What happens just above an integer?](#just-above-an-integer) | If $r\ge0$, $r\to0$ and $rk^{2/5}\to c$ (possibly infinite), then $W(k+r)/k^{3/5}\to 2\min(c,A)$, where $A=\frac{10}{3}3^{2/5}$. Four orientations suffice. | Lean for [finite $c$](../SquarePacking/WastedSpace/Transition.lean#L70) and [diverging scaled shifts](../SquarePacking/WastedSpace/Transition.lean#L115) |
-| [What happens just below an integer?](#approaching-an-integer-from-below) | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for $0<\delta\le1/2$, even though $W(k)=0$. | [Lean](../SquarePacking/WastedSpace/BelowInteger.lean#L126) |
+| [What happens just below an integer?](#approaching-an-integer-from-below) | $W(k-\delta)\gtrsim k^{3/8}$ uniformly for $0<\delta\le1/2$, even though $W(k)=0$. | [Lean](../SquarePacking/WastedSpace/BelowInteger.lean#L147) |
 | [How close to the next integer is the leading term sharp?](#relative-waste-near-the-next-integer) | For $(1-r)k^{3/7}\to\infty$, the smaller of $2kr+r^2$ and $F(r)k^{3/5}$ gives $W(k+r)$ to vanishing relative error. | [Lean](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L43) |
 
 <a id="why-half-integer-squares-waste-area"></a>
@@ -513,6 +514,48 @@ The strict waste bound comes from three arguments.
 
 **Inputs.** The [grid argument](../papers/how-little-can-half-a-unit-cost.pdf#page=7) uses [twelve local certificates](../SquarePacking/Finite/Endpoints.lean#L50) and [32 cited side bounds](../verification/external/square-packing/data/survey.csv) from the [original survey](../verification/external/square-packing/PROVENANCE.md). The [finite catalogue](finite-square-packing.md#results-by-count) records later improvements for 43, 58, 75 and 94 tiles. The [original fifteen measures](finite-square-packing.md#fifteen-strict-side-bounds) also include 104, 105 and 127. [All 47 inputs](../verification/external/square-packing/inputs.txt)
 
+## Two-sided rectangle waste
+
+How many tiles can we keep if **both** sides must decrease, however slightly? Write $\nu(a,b)$ for the [largest count](../SquarePacking/Deficiency/StrictRectangle.lean#L32) that fits in some rectangle of width $x<a$ and height $y<b$. For example, $P(3,3)=9$ while $\nu(3,3)=5$. We measure the loss $ab-\nu(a,b)$ in the original rectangle.
+
+The largest integer strictly below $t$ is $\lceil t\rceil-1$. An upright grid therefore leaves a strip of width $\Delta(a)$ and a strip of height $\Delta(b)$, where
+
+```math
+\Delta(t)=t+1-\lceil t\rceil,\qquad
+T=\max\lbrace b\Delta(a),a\Delta(b)\rbrace.
+```
+
+At an integer $k$ we have $\Delta(k)=1$. For **every** pair of positive real sides, with one absolute constant independent of the aspect ratio,
+
+```math
+\boxed{ab-\nu(a,b)\gtrsim\min\lbrace T,T^{3/8}\rbrace.}
+```
+
+**The sum bound.** For sufficiently large $a,b$ this answers [SquareMath Q-009](https://squaremath.org/asymptotics.html#Q-009) in the affirmative.
+
+```math
+\nu(a,b)<ab-\Delta(a)-\Delta(b).
+```
+
+In fact the loss exceeds [any fixed positive multiple](../SquarePacking/WastedSpace/TwoSided.lean#L158) of the sum once both sides are sufficiently large. Put $m=\min(a,b)\ge1$ and $s=\max(\Delta(a),\Delta(b))$. Since $T\ge ms$ and $0<s\le1$, both $T$ and $T^{3/8}$ are at least $m^{3/8}s$, whereas the sum is at most $2s$. The proof gives no numerical cutoff for the strict inequality and leaves its full range $a,b\ge2$ undecided.
+
+**Why the two estimates fit together.** First require only the width to decrease. For a packing of $N$ tiles in width $x<a$ and height at most $b$, put $t=b\Delta(a)$. The [one-direction bound](../SquarePacking/WastedSpace/TwoSided.lean#L65) gives $ab-N\gtrsim\min(t,t^{3/8})$.
+
+- If $\Delta(a)<1/2$, the nearest integer is the one immediately below $a$. The [closed rectangle estimate](#why-the-distance-to-an-integer-appears) at $a,b$ gives the stronger lower bound $\min(t,t^{3/5})$ up to a constant.
+- Otherwise enlarge the width to $w=\max(x,\lceil a\rceil-1/2)$. We still have $w\le a$ and $w<\lceil a\rceil$, even at an integer target. For $b\ge1$ the [chord estimate below an integer](#approaching-an-integer-from-below) gives $ab-N\ge W(w,b)\gtrsim b^{3/8}\ge t^{3/8}$. If $b<1$, no tile fits and $ab\ge t$.
+
+When both sides decrease, apply the same argument with the axes exchanged and take the larger bound.
+
+**Why both scales are sharp.** At [integer sides](../SquarePacking/WastedSpace/TwoSided.lean#L123) the lower bound grows as the three-eighths power of the longer side. On the diagonal, $k^2-\nu(k,k)=D(k)$ by the [strict count identity](../SquarePacking/Deficiency/StrictRectangle.lean#L70). The [four-orientation construction](../SquarePacking/Deficiency/Asymptotics.lean#L22) gives the matching upper order. If [shrinking either side suffices](grid-deficiency.md#rectangle-deficiency), the shorter side controls the cost.
+
+For $T\le1/2$ the two border strips together leave at most one unit of area. An extra tile would require the entire target area or more, so [the grid is optimal](../SquarePacking/WastedSpace/TwoSided.lean#L137) and the loss is exactly
+
+```math
+ab-\nu(a,b)=b\Delta(a)+a\Delta(b)-\Delta(a)\Delta(b).
+```
+
+For instance, at $a=b=k+k^{-2}$ with integer $k\ge3$, the grid holds $k^2$ tiles. Here $T=k^{-1}+k^{-4}$ and the loss is $2k^{-1}+k^{-4}\sim2T$.
+
 ## Approaching an integer from below
 
 At every integer $k$ the grid has zero waste. From the left the waste tends to the [first deletion count that permits compression](grid-deficiency.md#the-jump-in-wasted-space), $D(k)=c^\ast(k)+1$. The following bound holds over the **entire half-interval**, with one absolute constant $c>0$ for all sufficiently large $k$.
@@ -521,7 +564,15 @@ At every integer $k$ the grid has zero waste. From the left the waste tends to t
 W(k-\delta)\ge c k^{3/8},\qquad 0<\delta\le\tfrac12.
 ```
 
-A horizontal section of width $k-\delta$ can contain at most $k-1$ central chords of unit tiles. This leaves at least $1-\delta\ge\tfrac12$ to account for on each tested line. Measuring waste in the actual container preserves this half-unit even when $\delta$ depends on $k$. The proof also gives $W(a,b)\gtrsim\max\lbrace b^{3/8},b/a\rbrace$ for integer heights $b$ sufficiently large and widths $a\ge1$ within half a unit strictly below an integer. [Square and rectangle bounds](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Phase estimate on real sections](../SquarePacking/Transport/RealSectionDefect.lean)
+A horizontal section of width $k-\delta$ can contain at most $k-1$ central chords of unit tiles. This leaves at least $1-\delta\ge\tfrac12$ to account for on each tested line. Measuring waste in the actual container preserves this half-unit even when $\delta$ depends on $k$.
+
+For a rectangle of width $a=k-\delta$ and real height $b\ge1$, let $E$ denote the waste. The [chord count](../SquarePacking/WastedSpace/BelowInteger.lean#L24) keeps the factor $E$ from the row estimate even when $E<1$. It gives
+
+```math
+\lfloor b\rfloor\lesssim E\max(1,E)^{5/3}.
+```
+
+Since $\lfloor b\rfloor\ge b/2$, this proves $W(a,b)\gtrsim b^{3/8}$ for [every real height at least one](../SquarePacking/WastedSpace/BelowInteger.lean#L107). For positive integer heights and $a\ge1$, the [aspect ratio estimate](../SquarePacking/WastedSpace/BelowInteger.lean#L170) strengthens this to $W(a,b)\gtrsim\max\lbrace b^{3/8},b/a\rbrace$. [Phase estimate on real sections](../SquarePacking/Transport/RealSectionDefect.lean)
 
 <a id="strict-compression"></a><a id="noninteger-optima"></a>
 For a packing of $N$ tiles at side $k-\delta$, the deletion count in [strict compression](orientations.md#strict-compression) splits as $k^2-N=E+2k\delta-\delta^2$. Here $E$ is the waste in the smaller square and $2k\delta-\delta^2$ is the area removed. The distinction also enters the [two-orientation criterion for exact optima](orientations.md#noninteger-optima).
@@ -572,7 +623,7 @@ G(k,\delta)=\max\left\lbrace k^{3/8},\;k^{6/11}\delta^{3/11},\;k^{3/5}\delta^{2/
 | Area excess $s(n)^2-n$ for $n=k^2-m$, $1\le m\le k$ | $\min(m,c k^{3/8})$ for an absolute $c>0$ | $\min(m,\max(k^{3/8},(km)^{3/11},k^{1/5}m^{2/5}))$ |
 | Rectangle of large integer height $b$ and width $1\le a=k-\delta\le b$ | $W(a,b)\gtrsim\max(b^{3/8},b/a)$ | $\max(G(b,\delta),b/a,b\sqrt{\delta/a})$ |
 
-The three terms in $G$ exchange dominance at $\delta=k^{-5/8}$ and $\delta=k^{-3/7}$. The argument for the full profile uses a signed periodic test, a diagonal Fourier estimate on selected strips and a construction under sloping roofs. Lean proves the middle column. The full profiles in the last column remain under review. The [prescribed-count bound](../SquarePacking/WastedSpace/BelowInteger.lean#L192) also covers $m=0$.
+The three terms in $G$ exchange dominance at $\delta=k^{-5/8}$ and $\delta=k^{-3/7}$. The argument for the full profile uses a signed periodic test, a diagonal Fourier estimate on selected strips and a construction under sloping roofs. Lean proves the middle column. The full profiles in the last column remain under review. The [prescribed-count bound](../SquarePacking/WastedSpace/BelowInteger.lean#L213) also covers $m=0$.
 
 **Which parts are settled?** For $\delta k^{3/7}\to\infty$, the [relative waste law](#relative-waste-near-the-next-integer) gives the third term of $G$ with its sharp coefficient. Take the grid side to be $k-1$ and the offset to be $1-\delta$. For $m/k^{4/7}\to\infty$, multiplying the [side correction](adding-squares.md#relative-error-near-the-next-grid) by $s(n)+\sqrt n\sim 2k$ likewise gives the $k^{1/5}m^{2/5}$ term for area excess. Both arguments require the indicated ratios to diverge.
 
@@ -600,7 +651,8 @@ For example, at $m=\lfloor\sqrt k\rfloor$ the proposed order for prescribed coun
 | Common variation budget | **Lean** · [Slab selection](../SquarePacking/WastedSpace/SharpWaste/Charging/WindowSlabs.lean#L29) · [Smooth variation](../SquarePacking/WastedSpace/SharpWaste/Charging/SmoothPrice.lean#L74) · [Both directions](../SquarePacking/WastedSpace/SharpWaste/Charging/CommonCharge.lean#L56) · [Selected windows and limits](../SquarePacking/WastedSpace/SharpWaste/Charging/Stage.lean#L24) |
 | [Sharp coefficient at fixed fractional part](#where-does-the-sharp-coefficient-come-from) | **Lean** · [Both directions](../SquarePacking/WastedSpace/SharpWaste/Spans/AllSpans.lean#L83) · [Asymptotics](../SquarePacking/WastedSpace.lean#L105) · [Half-integer limit](../SquarePacking/WastedSpace.lean#L136) · [Numerical enclosure](../SquarePacking/WastedSpace/SharpWaste/Spans/Minimum.lean#L75) |
 | All rectangles and fixed fractional parts | **Lean** · [Rectangle and square lower bounds](../SquarePacking/WastedSpace.lean#L22) · [Fixed fraction](../SquarePacking/WastedSpace.lean#L68) · [General upper bound](../SquarePacking/WastedSpace/Orientations.lean#L154) · [Sharp order away from integers](../SquarePacking/WastedSpace/Orientations.lean#L160) |
-| Near integers | **Lean** · [Above](../SquarePacking/WastedSpace/AboveGridWaste.lean#L89) · [Exact grid count](../SquarePacking/WastedSpace/GridThreshold.lean#L62) · [Below](../SquarePacking/WastedSpace/BelowInteger.lean#L126) · [Rectangle height](../SquarePacking/WastedSpace/BelowInteger.lean#L107) and [aspect ratio](../SquarePacking/WastedSpace/BelowInteger.lean#L149) · [Prescribed counts](../SquarePacking/WastedSpace/BelowInteger.lean#L192). The [full proposed profile](#estimates-under-review) remains under review. |
+| Shrinking both sides | **Lean** · [Attainment](../SquarePacking/Deficiency/StrictRectangle.lean#L38) · [All positive sides](../SquarePacking/WastedSpace/TwoSided.lean#L107) · [Exact small losses](../SquarePacking/WastedSpace/TwoSided.lean#L137) · [Arbitrary multiple](../SquarePacking/WastedSpace/TwoSided.lean#L158) · [Sum bound](../SquarePacking/WastedSpace/TwoSided.lean#L202) |
+| Near integers | **Lean** · [Above](../SquarePacking/WastedSpace/AboveGridWaste.lean#L89) · [Exact grid count](../SquarePacking/WastedSpace/GridThreshold.lean#L62) · [Below](../SquarePacking/WastedSpace/BelowInteger.lean#L147) · [Rectangle height](../SquarePacking/WastedSpace/BelowInteger.lean#L107) and [aspect ratio](../SquarePacking/WastedSpace/BelowInteger.lean#L170) · [Prescribed counts](../SquarePacking/WastedSpace/BelowInteger.lean#L213). The [full proposed profile](#estimates-under-review) remains under review. |
 | Relative waste near the next integer | **Lean** · [Finite packing](../SquarePacking/WastedSpace/BelowInteger/Construction.lean#L84) · [Four span tests](../SquarePacking/WastedSpace/BelowInteger/AllSpans.lean#L28) · [Matching bounds](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L43) |
 | Whole row and all limiting values | **Lean** · [Uniform waste](../SquarePacking/WastedSpace/Row.lean#L20) · [Moving fraction](../SquarePacking/WastedSpace/Row.lean#L29) · [Unrestricted envelope](../SquarePacking/WastedSpace/Row.lean#L79) · [Four orientations](../SquarePacking/WastedSpace/Row.lean#L87) |
 | Critical scale above an integer | **Lean** · [Finite scaled shift](../SquarePacking/WastedSpace/Transition.lean#L70) · [Diverging scaled shift](../SquarePacking/WastedSpace/Transition.lean#L115) · [Uniform exact interval](../SquarePacking/WastedSpace/Transition.lean#L80) · [First extra square](../SquarePacking/WastedSpace/Transition.lean#L102) · [Slit estimate](../SquarePacking/WastedSpace/Transition/ClearedSlits.lean#L22) · [Joint angular bound](../SquarePacking/WastedSpace/Transition/AngularBoard.lean#L57) |

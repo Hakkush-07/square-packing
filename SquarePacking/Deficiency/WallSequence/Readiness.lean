@@ -35,24 +35,43 @@ namespace Limits
 
 open Price
 
-theorem count (f : Limits p i l b h) (pc : 0 < c) :
-    ∀ᶠ k in atTop, ((p k).n : ℝ) ≤ (p k).E ^ (11 / 2 : ℝ) := by
-  have big := ((tendsto_rpow_atTop (by norm_num : (0:ℝ) < 1 / 16)).comp
-    (tendsto_natCast_atTop_atTop.comp f.board_limit))
-  filter_upwards [big.eventually (eventually_ge_atTop (1 / c ^ (11 / 2 : ℝ))),
-    f.board_limit.eventually (eventually_gt_atTop 0)] with k bound large
-  let q := p k
-  have pk : 0 < (q.k : ℝ) := by exact_mod_cast large
-  have a := q.P.card_le_area pk.le pk.le
-  rw [Fintype.card_fin] at a
-  change 1 / c ^ (11 / 2 : ℝ) ≤ (q.k : ℝ) ^ (1 / 16 : ℝ) at bound
-  have le := (div_le_iff₀ (Real.rpow_pos_of_pos pc _)).mp bound
-  apply a.trans
-  change (q.k : ℝ) * q.k ≤ q.E ^ (11 / 2 : ℝ)
-  rw [q.scale, Real.mul_rpow pc.le (Real.rpow_nonneg pk.le _), ← Real.rpow_mul pk.le,
-    show (3 / 8 : ℝ) * (11 / 2) = 1 / 16 + 2 by norm_num, Real.rpow_add pk,
-    Real.rpow_two, ← mul_assoc, mul_comm (c ^ (11 / 2 : ℝ)), ← sq]
-  exact le_mul_of_one_le_left (sq_nonneg _) le
+/-- The cap in the jump estimate is paid on the entire plane. The cost
+of angles below the first band is absorbed using the original height. -/
+theorem energy (f : Limits p i l b h) (pc : 0 < c) :
+    ∀ᶠ k in atTop,
+      let q := p k
+      let δ := q.E ^ (-1 / 12 : ℝ)
+      let v := q.E ^ (-1 / 8 : ℝ)
+      (∫⁻ z, ENNReal.ofReal (min ‖capField q.P.pinwheelCompletion δ z‖ (v ^ 2) ^ 2)) ≤
+        ENNReal.ofReal (q.E ^ (1 / 24 : ℝ) * q.E ^ 2 * v) := by
+  obtain ⟨C, pcost, moment⟩ := Rectangle.lower_moments
+  have top := f.scale_limit pc
+  filter_upwards [top.eventually (eventually_ge_atTop 1), f.angle pc,
+    f.board_limit.eventually ((Rectangle.height_error pc).eventually (ge_mem_nhds zero_lt_one)),
+    top.eventually ((tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 24)).eventually
+      (eventually_ge_atTop (2 * C)))] with k large hs small cost
+  intro q δ v
+  have pe := q.positive
+  have hp : 0 < δ := Real.rpow_pos_of_pos pe _
+  have pv : 0 < v := Real.rpow_pos_of_pos pe _
+  have extra : q.E + Real.sqrt q.height ≤ q.E * Real.sqrt q.E := by
+    rw [← div_le_one (by positivity : 0 < q.E * Real.sqrt q.E), q.scale]
+    exact small
+  have absorb : q.E * Real.sqrt q.E ≤ q.E ^ 2 * v := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_two]
+    calc
+      _ = q.E ^ (1 + 1 / 2 : ℝ) := by rw [Real.rpow_add pe, Real.rpow_one]
+      _ ≤ q.E ^ (2 + -1 / 8 : ℝ) := Real.rpow_le_rpow_of_exponent_le large (by norm_num)
+      _ = _ := Real.rpow_add pe _ _
+  rw [(q.extension.fields hp hs).1]
+  have raw := (moment q.original q.fits (q.extension.waste.symm.le.trans q.waste)
+    pe hp hs pv).2 (fun z => min ‖capField q.original.pinwheelCompletion δ z‖ (v ^ 2))
+      (fun _ => ⟨le_min (norm_nonneg _) (sq_nonneg _), min_le_left ..⟩) (fun _ _ => min_le_right ..)
+  apply raw.trans
+  apply ENNReal.ofReal_le_ofReal
+  apply le_trans _ (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right cost (sq_nonneg q.E)) pv.le)
+  linarith only [mul_le_mul_of_nonneg_left (extra.trans absorb) pcost.le]
 
 private theorem small_scales {E ω : ℕ → ℝ} (px : ∀ k, 0 < E k)
     (top : Tendsto E atTop atTop) (shrink : Tendsto ω atTop (𝓝 0)) (K : ℝ) (j : ℕ) :
@@ -63,7 +82,7 @@ private theorem small_scales {E ω : ℕ → ℝ} (px : ∀ k, 0 < E k)
       let v := x ^ (-1 / 8 : ℝ)
       K * e ^ 2 ≤ x ^ (-1 / 12 : ℝ) ∧ 3 * (K * e ^ 2) ≤ x ^ (-1 / 2 : ℝ) ∧
         K * e ^ 2 ≤ H / 2 ∧ H ≤ 1 / 2 ∧
-        2 * (1 / step j ^ 2) * e + ω k * e ≤ v ^ 2 ∧ v ≤ 1 := by
+        2 * (1 / step j ^ 2) * e + ω k * e ≤ v ^ 2 := by
   have ps := step_pos j
   have e := At.power px (-48) (r := -1 / 3) (by norm_num)
   have δ := At.power px (-12) (r := -1 / 12) (by norm_num)
@@ -77,10 +96,9 @@ private theorem small_scales {E ω : ℕ → ℝ} (px : ∀ k, 0 < E k)
     kd.below (H.over 2) px top (by decide) (by positivity),
     H.below (At.const E (1 / 2)) px top (by decide) (by norm_num),
     cap.below (v.sq px) px top (by decide) (by norm_num),
-    v.below (At.const E 1) px top (by decide) zero_lt_one,
     shrink.eventually (ge_mem_nhds zero_lt_one)]
-    with k small high capped tiny gap one atMost
-  refine ⟨small, high, capped, tiny, le_trans ?_ gap, one⟩
+    with k small high capped tiny gap atMost
+  refine ⟨small, high, capped, tiny, le_trans ?_ gap⟩
   rw [add_mul]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right atMost (Real.rpow_pos_of_pos (px k) _).le)
 
@@ -91,9 +109,9 @@ theorem ready (f : Limits p i l b h) (pc : 0 < c) (K : ℝ) (j : ℕ) :
   let E := fun k => (p k).E
   have top : Tendsto E atTop atTop := f.scale_limit pc
   have px : ∀ k, 0 < E k := fun k => (p k).positive
-  filter_upwards [f.grows.eventually (eventually_ge_atTop j), f.bound j, f.count pc,
-    small_scales px top (step_limit.comp f.grows) K j] with k hj cheap cnt small
-  exact ⟨hj, cheap, cnt, (p k).flow pf bound j (across (direction i)), small⟩
+  filter_upwards [f.grows.eventually (eventually_ge_atTop j), f.bound j, f.energy pc,
+    small_scales px top (step_limit.comp f.grows) K j] with k hj cheap cap small
+  exact ⟨hj, cheap, cap, (p k).flow pf bound j (across (direction i)), small⟩
 
 /-- The entry buffer and the extra return heights fit in either of
 the two margins of size ρ²R/4. The physical interval also allows a

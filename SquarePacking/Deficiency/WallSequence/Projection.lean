@@ -81,7 +81,7 @@ theorem disjoint (k : ℕ) :
   exact cells_apart (p k).radius_pos (s.sample k).G ((s.labels k).cells a).property
     ((s.labels k).cells b).property (fun eq => ne ((s.labels k).cells.injective (Subtype.ext eq)))
 
-theorem inside (k : ℕ) (a : Fin t) : s.region k a ⊆ half (p k).k (far i) := by
+theorem inside (k : ℕ) (a : Fin t) : s.region k a ⊆ half (p k).height (far i) := by
   intro y hy
   have hit := (s.sample k).inside _ ((s.labels k).cells a).property
   apply (hit y ⟨hy.1, ?_⟩).1

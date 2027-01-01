@@ -30,7 +30,7 @@ def potential (x : ℝ) :=
   let e := x ^ (-1 / 3 : ℝ)
   let v := x ^ (-1 / 8 : ℝ)
   let U := x ^ (1 / 9 : ℝ)
-  (P * U * x + (P / e) * (16 * x ^ (11 / 2 : ℝ) / x ^ 4 + P * x ^ 2 * v)) /
+  (P * U * x + (P / e) * (P * x ^ 2 * v)) /
     (2 * depth x)
 
 include p grow in
@@ -39,13 +39,10 @@ theorem potential_limit : At E (fun k => potential (E k)) 240 0 := by
   have e := At.power p (-48) (r := -1 / 3) (by norm_num)
   have v := At.power p (-18) (r := -1 / 8) (by norm_num)
   have U := At.power p 16 (r := 1 / 9) (by norm_num)
-  have cnt := At.power p 792 (r := 11 / 2) (by norm_num)
   have dep := At.power p 93 (r := 31 / 48) (by norm_num)
   have tr := (slow.mul U p).mul (At.full p) p
-  have tile := (cnt.scale 16).div ((At.full p).four p) p (by norm_num)
   have bulk := (slow.mul ((At.full p).sq p) p).mul v p
-  have sum := (tile.raise grow 276 (by decide)).add bulk
-  have cost := (slow.div e p one_ne_zero).mul sum p
+  have cost := (slow.div e p one_ne_zero).mul bulk p
   have tot := (tr.raise grow 330 (by decide)).add cost
   exact (tot.div (dep.scale 2) p (by norm_num)).raise grow 240 (by decide)
 

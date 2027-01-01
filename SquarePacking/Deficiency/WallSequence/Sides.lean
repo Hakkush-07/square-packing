@@ -68,7 +68,7 @@ theorem data (d : TransportDirection) :
   · exact fun i => p.work (.inr i)
 
 theorem cut (d : TransportDirection) :
-    Cut d (p.tubes d) (p.jobs d) p.E (step p.r) (p.time d) := by
+    Cut p.height d (p.tubes d) (p.jobs d) p.E (step p.r) (p.time d) := by
   cases d
   · exact p.cutY
   · exact p.cutX
@@ -85,7 +85,7 @@ theorem span (d : TransportDirection) (i : ↥(p.ids d)) :
 theorem low_eq (i : Fin 4) :
     let d := direction i
     p.lowCost i = low (p.tubes d) (p.jobs d) (p.E ^ (1 / 8 : ℝ)) (p.E ^ (-5 / 6 : ℝ))
-      (-5) (p.k + 5) (half p.k (far i)) / ENNReal.ofReal p.E := by
+      (-5) (p.k + 5) (half p.height (far i)) / ENNReal.ofReal p.E := by
   fin_cases i <;> rfl
 
 theorem mid_eq (i : Fin 4) :
@@ -103,7 +103,7 @@ theorem high_eq (i : Fin 4) (j : ℕ) :
     let q := response (Sum.elim p.V p.H) (shortFamily p.F p.w U h p.B (step p.r) (e * U))
       (left e) (right p.k e) U p.M (2 * (1 / step j ^ 2) * e)
     p.highCost j i = remainder (p.tubes d) (p.jobs d) (p.E ^ (1 / 8 : ℝ))
-      (p.E ^ (-1 / 2 : ℝ)) (-5) (p.k + 5) h p.E (q (across d)) (half p.k (far i)) := by
+      (p.E ^ (-1 / 2 : ℝ)) (-5) (p.k + 5) h p.E (q (across d)) (half p.height (far i)) := by
   fin_cases i <;> rfl
 
 end Board

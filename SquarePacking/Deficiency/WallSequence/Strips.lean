@@ -56,7 +56,7 @@ theorem Limits.strips (f : Limits p i l b h) (pc : 0 < c) {ε : ℝ} (pe : 0 < �
           |traceLine q.P.pinwheelCompletion (q.E ^ (-1 / 12 : ℝ)) (across (direction i)) x t|) ∧
         (∫⁻ w in (Icc (0 : ℝ) q.k \ U) ×ˢ (Icc (-5 : ℝ) (q.k + 5) \ cells R F),
           ENNReal.ofReal (q.field i w ^ 2)) ≤ ENNReal.ofReal (2 * ε ^ 2 * X) := by
-  obtain ⟨A, B, _, pb, test⟩ := axis_energy
+  obtain ⟨A, B, _, pb, test⟩ := Rectangle.padded_energy
   obtain ⟨α, pa, sa, tail⟩ := choose_tilt pe A
   obtain ⟨C, pcost, cover⟩ := test pa sa
   obtain ⟨K, pk, width⟩ := width_scale pe pb
@@ -66,30 +66,31 @@ theorem Limits.strips (f : Limits p i l b h) (pc : 0 < c) {ε : ℝ} (pe : 0 < �
   have main : A * Real.sqrt (3 * α) + K ^ 2 * C * κ ≤ ε ^ 2 := by
     have rel : κ ≤ (ε ^ 2 - A * Real.sqrt (3 * α)) / (K ^ 2 * C) := min_le_right ..
     linarith [(le_div_iff₀ (by positivity : 0 < K ^ 2 * C)).mp rel]
-  let Y := c ^ (-(8 / 3 : ℝ))
   have loss := (small_power.const_mul (C / κ)).const_add (B / K)
-  have margins := small_power.const_mul (16 * Y ^ 2 + 10 * K ^ 2 * Y)
-  simp only [mul_zero, add_zero] at loss margins
+  have mass := f.mass_bound pc A α K C κ
+  have slack : A * Real.sqrt (3 * α) + K ^ 2 * C * κ < 2 * ε ^ 2 := by
+    linarith [sq_pos_of_pos pe]
+  simp only [mul_zero, add_zero] at loss
   refine ⟨C / κ, by positivity, ?_⟩
   have grow := f.scale_limit pc
   filter_upwards [grow.eventually (admissible pa pos C K),
     grow.eventually (loss.eventually (ge_mem_nhds width)),
-    grow.eventually (margins.eventually (ge_mem_nhds (sq_pos_of_pos pe)))]
+    mass.eventually (ge_mem_nhds slack)]
     with n good width margin
   intro q e R X
-  have pl : 0 ≤ (q.k : ℝ) := Nat.cast_nonneg _
-  obtain ⟨one, ep, se, big, cut, angle, small, large, tiny, fit⟩ := good
-  have pw : 0 ≤ X := div_nonneg q.positive.le (sq_nonneg _)
-  obtain ⟨F, U, card, mu, size, lines, energy⟩ := cover q.P pl q.waste one ep se big cut angle
+  obtain ⟨_, ep, se, big, cut, angle, small, large, tiny, fit⟩ := good
+  have pw : 0 < X := div_pos q.positive (sq_pos_of_pos ep)
+  obtain ⟨F, U, card, mu, size, lines, energy⟩ := cover q.original q.P q.fits
+    q.extension q.waste q.positive ep se big cut angle
     small (min_le_left ..) large pk tiny fit (across (direction i))
   refine ⟨F, U, (le_div_iff₀ pos).mpr card, mu, size.trans (ENNReal.ofReal_le_ofReal ?_),
-    fun x out t => ((lines x out).2 t).1, energy.trans (ENNReal.ofReal_le_ofReal ?_)⟩
+    fun x out t => ((lines x out).2 t).1, ?_⟩
   · have rx : R = e * X := (units q.positive).1
     change B * X / K + C / κ * R ≤ ε * X
     rw [rx]
     exact (show B * X / K + C / κ * (e * X) = (B / K + C / κ * e) * X by ring).le.trans
-      (mul_le_mul_of_nonneg_right width pw)
-  · refine (mass_bound q pc A α K C κ).trans (mul_le_mul_of_nonneg_right ?_ pw)
-    exact (add_le_add main margin).trans_eq (two_mul _).symm
+      (mul_le_mul_of_nonneg_right width pw.le)
+  · apply le_trans _ (energy.trans (ENNReal.ofReal_le_ofReal ((div_le_iff₀ pw).mp margin)))
+    exact lintegral_mono_set (fun _ h => ⟨h.1, h.2.2⟩)
 
 end SquarePacking.Deficiency.WallSequence

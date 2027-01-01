@@ -23,13 +23,11 @@ open WallEndpoints (left right)
 is exact on every board. -/
 theorem scale_identity {c : ℝ} (p : Board c) (pc : 0 < c) (L : ℝ) :
     let X := p.E / (p.E ^ (-1 / 3 : ℝ)) ^ 2
-    c ^ (-(8 / 3 : ℝ)) * (p.E / p.k * L) * X = L := by
+    c ^ (-(8 / 3 : ℝ)) * (p.E / p.height * L) * X = L := by
   intro X
   have pe := p.positive
-  have pk : 0 < (p.k : ℝ) := by
-    obtain ⟨a, pa, ak, _⟩ := p.strict
-    exact pa.trans ak
-  have eq : p.E * X = c ^ (8 / 3 : ℝ) * p.k := by
+  have pk := p.height_pos
+  have eq : p.E * X = c ^ (8 / 3 : ℝ) * p.height := by
     calc
       _ = p.E ^ (2 : ℕ) / (p.E ^ (-1 / 3 : ℝ)) ^ 2 := by unfold X; ring
       _ = p.E ^ (8 / 3 : ℝ) := by

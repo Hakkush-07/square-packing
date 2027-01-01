@@ -87,11 +87,11 @@ theorem height_tests {δ ν W p H ε τ z : ℝ} {dir : TransportDirection}
 
 /-- Take the O1 exclusion, the W17 exclusion and any other
 restrictions on the numerical label before choosing a mesh. -/
-theorem common_height {l r W U Y e α β K J A ρ ξ D b γ p H E ε η τ : ℝ}
+theorem common_height {height : ℕ} {l r W U Y e α β K J A ρ ξ D b γ p H E ε η τ : ℝ}
     {dir : TransportDirection} {I : Finset ℤ} (pE : 0 < E)
     (hs : E ^ (-1 / 12 : ℝ) ≤ Real.pi / 8) (pw : 0 < W) (sg : γ ≤ 1 / 10)
     (nf : 0 ≤ ξ) (np : 0 ≤ p) (nh : 0 ≤ H)
-    (pass : Passages (testLine P dir) k E η τ 1 (2 / ε)) :
+    (pass : PassagesOn (testLine P dir) k height E η τ 1 (2 / ε)) :
     let δ := E ^ (-1 / 12 : ℝ)
     let ν := E ^ (-5 / 6 : ℝ)
     let tile := P.pinwheelCompletion
@@ -99,18 +99,18 @@ theorem common_height {l r W U Y e α β K J A ρ ξ D b γ p H E ε η τ : ℝ
       {Q : ↥I → Tube tile δ} {R : ↥I → Work},
     Grid F r W U Y e α β K J A ρ ξ D b γ I Q →
     (∀ i, Icc (-5 : ℝ) (k + 5) ⊆ Icc (R i).first (R i).last) →
-    ∀ {G S : Set ℝ}, MeasurableSet G → G ⊆ S → G ⊆ Icc (0 : ℝ) k →
+    ∀ {G S : Set ℝ}, MeasurableSet G → G ⊆ S → G ⊆ Icc (0 : ℝ) height →
     (∀ z ∈ G, ∃ i : ↥I, z ∈ labels W i ∧
       pathLoss (magnitude tile δ dir) (Q i) (R i) (fun _ => z) ≤ ENNReal.ofReal H) →
     low Q R W ν (-5) (k + 5) S +
         2 * ENNReal.ofReal (2 * ξ * ((diskArea 200).toReal * P.waste)) <
-      ENNReal.ofReal (2 * p) * (volume G - ENNReal.ofReal (η * k)) →
+      ENNReal.ofReal (2 * p) * (volume G - ENNReal.ofReal (η * height)) →
     let μ := volume.restrict (Ioc (0 : ℝ) k)
     ∃ z ∈ G, ∃ j ≤ k, Coverage (μ.restrict (Iic (j : ℝ))) (phase P dir z) ε (τ + H) p ∧
       Coverage (μ.restrict (Iic (j : ℝ))ᶜ) (phase P dir z) ε (τ + H) p := by
   intro δ ν tile F Q R grid span G S mg sub board good room μ
   obtain ⟨Z, mz, vol, ok⟩ := pass
-  have width : volume G - ENNReal.ofReal (η * k) ≤ volume (G \ Z) := by
+  have width : volume G - ENNReal.ofReal (η * height) ≤ volume (G \ Z) := by
     apply tsub_le_iff_right.mpr
     rw [← measure_inter_add_sdiff G mz, add_comm]
     exact add_le_add le_rfl ((measure_mono inter_subset_right).trans vol)

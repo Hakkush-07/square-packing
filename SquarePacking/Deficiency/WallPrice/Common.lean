@@ -59,6 +59,17 @@ theorem common_limits (L B : ℕ → Fin 4 → ℝ≥0∞) (H : ℕ → ℕ → 
   exact ⟨pick, l, b, h, mono, low, mid, high, bound,
     four_walls (fun s => 2 * l s + 2 * b s) h bound⟩
 
+/-- At each fixed cutoff the limiting high cost of any one wall is at
+most four. The slack to five gives the eventual bound used in sampling. -/
+theorem high_eventually_le {l b h : Fin 4 → ℝ≥0∞}
+    (costs : ∑ s, (2 * l s + 2 * b s + h s) ≤ 4)
+    {s : Fin 4} {H : ℕ → ℝ≥0∞} (high : Tendsto H atTop (𝓝 (h s))) :
+    ∀ᶠ n in atTop, H n ≤ 5 := by
+  have step : 2 * l s + 2 * b s + h s ≤ 4 :=
+    (Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ s)).trans costs
+  have bound : h s < 5 := (le_add_self.trans step).trans_lt (by norm_num)
+  exact high.eventually (ge_mem_nhds bound)
+
 theorem real_budget {l b h : Fin 4 → ℝ≥0∞}
     (bound : ∑ s, (2 * l s + 2 * b s + h s) ≤ 4) :
     (∀ s, l s ≠ ∞ ∧ b s ≠ ∞ ∧ h s ≠ ∞) ∧

@@ -22,7 +22,7 @@ variable {c A T K : ℝ} {p : ℕ → Board c} {i : Fin 4} {l b : ℝ≥0∞} {h
     {m n t : ℕ} {u v : Fin m → Option (Fin n)}
 
 theorem Board.intervals {q : Board c} {j : ℕ} {ρ A y : ℝ} (pr : 0 < ρ) (sr : ρ ≤ 1)
-    (halfway : interval A q.radius ρ y ⊆ half q.k (far i))
+    (halfway : interval A q.radius ρ y ⊆ half q.height (far i))
     (room : ∀ z ∈ interval A q.radius ρ y, rowSpan z (1 / q.d) ⊆ Icc 0 q.k)
     (entry : q.E ^ (1 / 24 : ℝ) * q.E ≤ ρ ^ 2 / 4 * q.radius)
     (returns : ((⌈Price.depth q.E⌉₊ : ℝ) + 1) * q.shift j ≤ ρ ^ 2 / 4 * q.radius) :

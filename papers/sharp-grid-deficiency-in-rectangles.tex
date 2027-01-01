@@ -1,0 +1,986 @@
+% AI-assisted manuscript. See the provenance note and the repository LICENSE.
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Sharp grid deficiency in rectangles}
+  {The cost of shortening one side of an integer grid packed with unit squares}
+\allowdisplaybreaks[2]
+\widowpenalty=8000
+\clubpenalty=8000
+
+\newcommand{\dx}{D_x}
+\newcommand{\dr}{D_{\mathrm{rect}}}
+\newcommand{\crr}{\cstar_{\mathrm{rect}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\price}{\mathcal G}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\prooflink}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Deficiency/Rectangle/#1.lean}{#2}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many unit squares must we remove from an integer grid before we
+can shorten one side without increasing the other?
+If the shorter side is $m$, the answer is asymptotic to
+$\kappa m^{3/8}$, uniformly in the longer side, where
+$\kappa=32/18^{3/8}=10.824872479\ldots$.
+Even on a square this is only half the cost of shrinking both sides.
+We obtain the upper bound from one band of Hosono's construction.
+For the lower bound we show that a strict decrease of width forces two
+wall costs, each with the same sharp constant as in the square problem.
+The key point is to control the horizontal rows even when the number of
+columns grows arbitrarily fast.
+\end{abstract}
+
+\section{The two deletion thresholds}\label{sec:result}
+
+Start with $nk$ unit squares. After deleting some of them we may rearrange
+and rotate the rest, keeping their interiors disjoint. For positive integers
+$n,k$, let $\dx(n,k)$ be the least number of deletions that permit a packing
+in $[0,u]\times[0,k]$ for some $0<u<n$. The amount of shortening can be
+arbitrarily small.
+
+Under Daniel's rectangle convention \cite[\S8]{Daniel}, we may shorten
+either side, provided neither side grows. Let $\dr(a,b)$ be the first
+successful deletion count and $\crr(a,b)$ the last count for which the
+grid is optimal. Then
+\begin{equation}\label{eq:minimum}
+  \crr(a,b)+1=\dr(a,b)=\min\{\dx(a,b),\dx(b,a)\}.
+\end{equation}
+Indeed, restore the untested side to its full length and interchange axes
+if needed. Area rules out zero deletions, the empty packing succeeds, and
+every success persists on removing more tiles.
+
+\begin{theorem}[Uniform rectangle deficiency]\label{thm:rect}
+Let $m=\min(a,b)$ and $\kappa=32/18^{3/8}$.
+As $m\to\infty$,
+\[
+  \dr(a,b)=(\kappa+o(1))m^{3/8},\qquad
+  \crr(a,b)=(\kappa+o(1))m^{3/8}.
+\]
+For every $\eps>0$ one threshold on $m$ makes both normalized errors
+less than $\eps$, with no restriction on the aspect ratio.
+\end{theorem}
+
+For comparison, write $D(k)=\cstar(k)+1$ for the first deletion count
+that permits a square of side strictly less than $k$. Requiring both sides
+of a $k\times k$ board to decrease gives exactly $D(k)$, since we may take
+the larger of the two reduced lengths as the new square side.
+Allowing just one side to decrease gives
+$d(k)=\dr(k,k)=\dx(k,k)$. We shall see why $d(k)/D(k)\to 1/2$.
+
+\subsection{A stronger directional statement}
+
+Appending full columns preserves a strict decrease of width, with the
+same number of deletions. Thus
+\begin{equation}\label{eq:padding}
+  \dx(n+q,k)\le\dx(n,k)\qquad(q=0,1,\ldots).
+\end{equation}
+This gives a cheap way to handle long rectangles in a construction.
+For a lower bound it creates a difficulty. Even a sharp estimate at
+$n=k$ leaves open how much a very long row might save.
+
+\begin{theorem}[Shortening the width]\label{thm:dir}
+For every $c<\kappa$ and all sufficiently large $k$,
+\begin{equation}\label{eq:lower}
+  \dx(n,k)>c\,k^{3/8}\qquad\text{for every integer }n\ge1.
+\end{equation}
+There is a band width $p(k)\sim (18^{-1/8}/\sqrt2)\,k^{5/8}$, given in
+\eqref{eq:band}, such that
+\begin{equation}\label{eq:upper}
+  \dx(n,k)\le\kappa k^{3/8}+O(k^{7/20})\qquad(n\ge p(k)).
+\end{equation}
+In particular $\dx(n,k)/k^{3/8}\to\kappa$ uniformly for $n\ge p(k)$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect} from Theorem~\ref{thm:dir}]
+Take $0<c<\kappa$. Once $m$ is large, the two entries in the minimum
+in \eqref{eq:minimum} exceed $c\,b^{3/8}$ and $c\,a^{3/8}$, respectively.
+For the reverse bound orient the board with height $m$.
+Its width is at least $m\ge p(m)$, so \eqref{eq:upper} applies.
+Dividing by $m^{3/8}$ absorbs both the error and the difference of one
+between the two counts.
+\end{proof}
+
+\paragraph{Why two walls?}
+In a strictly shorter row only $n-1$ unit-length chords can fit.
+A nearly full packing must make up the deficit with the short chords
+near tile corners. As the row height varies, these corners must occur
+in a particular order. The resulting test of the tilts can be applied
+once near the bottom and once near the top. Shortening the height
+would supply two more tests by rotation. The four tests in the square
+problem \cite{Grid} share a single area bound. Here we retain the full
+area bound and need only two tests. On the construction side, two ends
+of one band replace the four ends of two bands.
+
+We first give the construction. Sections~\ref{sec:fields}--\ref{sec:cost}
+prove \eqref{eq:lower}, using the local estimates and wall inequalities
+of \cite{Grid}. We give the changes needed for arbitrary widths explicitly.
+Labels of the form (O1) or (W13) refer to equations in that paper.
+
+\section{One band suffices}\label{sec:band}
+
+Hosono's square packing \cite[\S3]{Hosono} has a top band and a right
+band bordering an upright grid. Keep the right band intact. In the
+remaining width we can now run upright columns all the way to height $k$
+(Figure~\ref{fig:band}). We may also take the band alone.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.94cm,draw=ink!80,line width=.55pt,
+    font=\small\sffamily,text=ink]
+  \colorlet{band}{flowgreen!16}
+  \colorlet{ends}{flowgreen!46}
+  \foreach \off/\high/\labeltext in {0/3/{Both sides shorten},8.1/4.5/{The width shortens}}{
+    \begin{scope}[shift={(\off,0)}]
+      \draw[dashed,ink!55] (0,0) rectangle (4.5,4.5);
+      \fill[softblue] (0,0) rectangle (3,\high);
+      \draw[step=.47cm,white,line width=.85pt] (0,0) grid (3,\high);
+      \draw (0,0) rectangle (3,\high);
+      \fill[band] (3,0) rectangle (4.31,4.31);
+      \fill[ends] (3,0)--(4.31,0)--(4.31,.93)--(3,.69)--cycle;
+      \fill[ends] (3,4.31)--(4.31,4.31)--(4.31,3.62)--(3,3.38)--cycle;
+      \draw[flowgreen] (3,0) rectangle (4.31,4.31)
+        (3,.69)--(4.31,.93) (3,3.38)--(4.31,3.62);
+      \node[rotate=90,text=flowgreen] at (3.655,2.155) {right band};
+      \node[font=\small\bfseries\sffamily] at (2.15,-.43) {\labeltext};
+      \node[fill=softblue,inner sep=2pt] at (1.5,1.5) {$k-p$};
+    \end{scope}}
+  \fill[band] (0,3) rectangle (3,4.31);
+  \fill[ends] (0,3)--(.6,3)--(.81,4.31)--(0,4.31)--cycle;
+  \fill[ends] (3,3)--(2.19,3)--(2.40,4.31)--(3,4.31)--cycle;
+  \draw[flowgreen] (0,3) rectangle (3,4.31)
+    (.6,3)--(.81,4.31) (2.19,3)--(2.40,4.31);
+  \node[text=flowgreen] at (1.5,3.66) {top band};
+  \draw[->,flowgreen,line width=1pt] (5,2)--(7.15,2);
+  \node[align=center,font=\footnotesize\sffamily] at (6.07,2.65) {extend\\the grid};
+  \begin{scope}[shift={(8.1,0)}]
+    \draw[<->] (-.32,0)--(-.32,4.5) node[midway,left] {$k$};
+    \draw[<->] (0,4.85)--(4.31,4.85) node[midway,above] {$k-\sigma$};
+    \node[font=\footnotesize\sffamily] at (3.65,.36) {end};
+    \node[font=\footnotesize\sffamily] at (3.65,3.94) {end};
+  \end{scope}
+\end{tikzpicture}
+\caption{The change on a square board. Darker regions mark band ends.
+The dashed outline is the original grid boundary and the shortening is
+exaggerated. For a board of width $n$, the second packing uses
+$n-p$ upright columns in place of $k-p$.}\label{fig:band}
+\end{figure}
+
+\paragraph{The geometric input.}
+With Hosono's parameters $K,b,m$ written as $k,p,j$, put
+\begin{equation}\label{eq:band}
+ \rho=18^{-1/8},\qquad
+ h=\left\lceil(\rho k^{1/8})^{1/10}\right\rceil^{10},\qquad
+ p=p(k)=\left\lceil h\sqrt{k/2}\right\rceil .
+\end{equation}
+For sufficiently large $k$, we have $2<p<k$. Set
+\[
+  t=p^{-1}+p^{-3},\qquad
+  \sigma=\frac{2t(pt-1)}{1+t^2}>0.
+\]
+We use the following two facts about the right band alone
+\cite[\S3, (5) and (7), \S9, (24), and \S10]{Hosono}.
+It fits in a $(p-\sigma)\times(k-\sigma)$ rectangle and contains
+$p(k-2j)$ tiles in its central block, with $2j<k$, and $N$ tiles in each
+of two congruent ends. At one end the loss satisfies
+\begin{equation}\label{eq:end}
+  jp-N\le \frac{k}{p}+\frac{2p}{h^2}+4h^3+O(h^{14/5}).
+\end{equation}
+The primary blocks, unused triangles and adjustment from the end area
+to $jp$ give the first two terms up to $O(h^{14/5})$. Each outside
+trapezoid adds at most $2h^3+O(h^{14/5})$. The middle region and the
+caps contribute $O(h^{14/5})$ altogether. Keeping this estimate per end
+is what allows us to use a single band.
+
+\paragraph{Counting and rounding.}
+The band alongside an $(n-p)\times k$ grid fits in width $n-\sigma$.
+Subtracting the actual count from the integer area gives exactly
+\[
+  nk-\big((n-p)k+p(k-2j)+2N\big)=2(jp-N).
+\]
+This already accounts for the narrow unoccupied strip above the band.
+Write $r=h/k^{1/8}$. Replacing $p$ by $h\sqrt{k/2}$ in $k/p$ gives an
+upper bound, and in $2p/h^2$ costs at most $2/h^2$. Hence
+\[
+  \dx(n,k)\le k^{3/8}\Psi(r)+O(k^{7/20}),\qquad
+  \Psi(r)=2\left(\frac{2\sqrt2}{r}+4r^3\right).
+\]
+The first ceiling in \eqref{eq:band} gives $r=\rho+O(k^{-1/80})$.
+The loss from this rounding is quadratic, since
+\[
+  \Psi(r)-\kappa
+   =\frac{8(r-\rho)^2}{r}\big(r^2+2\rho r+3\rho^2\big).
+\]
+Thus $k^{3/8}(\Psi(r)-\kappa)=O(k^{3/8-2/80})=O(k^{7/20})$.
+This proves \eqref{eq:upper} with an error independent of $n$.
+
+\section{Estimates independent of width}\label{sec:fields}
+
+Suppose there is a sequence of strict width compressions with $k\to\infty$
+and at most $E=Ck^{3/8}$ deletions for a fixed $C>0$. We will prove
+$C\ge\kappa$. By \eqref{eq:padding} we may first bring every width below
+$k$ up to $k$. Henceforth $n\ge k$.
+
+Place the packing on the original board $[0,n]\times[0,k]$. The uncovered
+area is exactly the deletion count. Tile the exterior by the integer grid.
+Equivalently, we can add $n-k$ complete rows above the board to form a
+packing in an $n\times n$ square and then tile the exterior of that square.
+This second description lets us use estimates for square packings with
+the same waste. The completed plane is identical in both descriptions.
+The added rows may use the full width, so we will apply strict compression
+only within the original board.
+
+\subsection{Angles, phases and projections}
+
+We use the scales of \cite{Grid},
+\begin{equation}\label{eq:scales}
+\begin{gathered}
+ e=E^{-1/3},\quad d=e^2,\quad \nu=E^{-5/6},\quad
+ \mu=E^{-1/2},\quad \delta=E^{-1/12},\\
+ R=E/e=d^{-2},\qquad X=E/d=E^{5/3},\qquad \lambda=X^{-1}.
+\end{gathered}
+\end{equation}
+In estimates $d$ without an argument is an angle scale.
+Write $\theta_Q\in[-\pi/4,\pi/4)$ for the signed inclination of a tile,
+and $\alpha_Q=|\theta_Q|$. Use these values on its interior and zero in
+holes. Let $w_j(z)$ be the uncovered area in the disk of radius $j$
+about $z$. On a tile with intrinsic coordinates $(\xi,\eta)\in[0,1]^2$
+along the rotated axes, define the phases in $\T=\R/\mathbb Z$ by
+\[
+ \phi_h=x-\xi,\qquad \phi_v=y-\eta .
+\]
+In holes use $x,y$ respectively. Both phases vanish on the exterior grid.
+
+We recall two smoothed fields from \cite[\S2]{Grid}. Encode a tile by
+a vector of length $\min(\alpha,\delta)$ pointing along the signed
+horizontal axis for $|\theta|\le\pi/8$. On the remaining arc of the
+orientation circle join $(\delta,0)$ to $(-\delta,0)$ at constant speed
+along the upper semicircle. Use zero in holes. Smooth with a radial
+probability kernel of fixed radius less than $1/100$, and denote the
+length of the resulting vector by $g$. For the horizontal flow smooth
+the velocity $\tan\theta$ on $|\theta|\le\delta/2$, tapered linearly to
+zero by $\delta$ and zero in holes, to obtain $f$.
+
+Two tiles meeting a disk of radius four differ in orientation modulo
+$\pi/2$ by $O(w_{10})$ at its center \cite[\S2.1]{Grid}. Consequently the
+derivatives of the smoothed fields are $O(w_{20})$. On a tile the error
+in approximating its capped inclination by $g$ is also $O(w_{20})$.
+Smoothing $\alpha$ at radius three and multiplying by a fixed constant
+gives a majorant $A_*$ of the nearby inclinations, $g$ and $|f|$, with
+$\int_{\R^2}|\nabla A_*|=O(E)$. Integrating from the exterior along lines
+gives
+\begin{equation}\label{eq:projection}
+ \int_{\R}\sup_y A_*(x,y)\dd x+
+ \int_{\R}\sup_x A_*(x,y)\dd y=O(E),\qquad
+ \int_{\R^2}\alpha=O(kE).
+\end{equation}
+For the last bound use the first projection and the support $0\le y\le k$.
+The product of the two projections also gives $\int g^2=O(E^2)$.
+
+\subsection{Small angles on a long board}
+
+A bound obtained by multiplying a uniform per-tile error by $nk$ can be
+arbitrarily large here. The first moment in \eqref{eq:projection} lets us
+stop a sum over angle scales before the number of tiles enters.
+
+\begin{lemma}\label{lem:energy}
+For every $s>0$,
+\[
+ \sum_Q\min(\alpha_Q,s^2)^2+\int_{\R^2}\min(g,s^2)^2
+ \ \lesssim\ E^2s+E+\sqrt{k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N(s)$ count tiles with $\alpha_Q\ge s^2$. Use the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/SharpWaste/FineTail.lean}{fine
+angle estimate} on the padded square. For waste at most $L$ and $Ls\ge1$
+it gives $s^3N(s)\lesssim L^2$. Taking $L=\max(E,1/s)$ yields
+\[
+ s^4N(s)\lesssim E^2s+1/s.
+\]
+For $s\le 1/\sqrt{k}$ the tile sum is bounded by
+$s^2\int\alpha=O(E)$. Doubling $s$ increases the sum by at most
+$16s^4N(s)$. Starting at $1/\sqrt{k}$ and summing the two geometric
+series gives the claimed bound for the tiles. Finally
+$\|g-\min(\alpha,\delta)\|_1=O(E)$ by the local comparison, including
+the holes. The squared truncation is uniformly Lipschitz on the bounded
+range of the fields. This proves the integral estimate on the whole
+plane, including the exterior.
+\end{proof}
+
+Since $E+\sqrt{k}=o(E^{3/2})$ and $E^2e=X$, we obtain, for fixed
+$\eta,K>0$,
+\begin{equation}\label{eq:cap}
+ \int\min(g,\eta d)^2=O(\sqrt{\eta}\,X)+o(X),
+ \qquad \int\min(g,Ke)^2=o(E^2).
+\end{equation}
+The first estimate makes the bottom of the angle range negligible as
+$\eta\downarrow0$. On the middle range $\eta d\le\alpha\le Kd$, the
+strip concentration proof of \cite[\S3.4]{Grid} uses the two projections,
+the local phase estimates and total variation. All are available on
+the completed plane. The exterior contribution to the truncated energy
+is $O(E)$ by Lemma~\ref{lem:energy}'s smoothing comparison, even along a
+margin of unbounded length. We use this observation again when sampling
+vertical lines.
+
+\section{A horizontal row must cover the phase circle twice}\label{sec:row}
+
+The following is the horizontal part of (O1). The order of the quantifiers
+will allow the same split to serve every test of a wall.
+
+\begin{proposition}[Ordered covering]\label{prop:cover}
+Outside a set of heights of length $o(k)$ there is an integer
+$j\in[0,n]$ such that for both $I=[0,j]$ and $I=[j,n]$,
+\begin{equation}\label{eq:cover}
+  \int_I \min(g(x,y),\nu)\,h(\phi_v(x,y))\dd x
+    \ \ge\ \int_{\T} h-o(1).
+\end{equation}
+The cut is chosen before $h$. The errors are uniform over nonnegative
+periodic tests with fixed bounds on their supremum and Lipschitz constant.
+\end{proposition}
+
+We prove the proposition in this and the next section. We follow
+\cite[\S5]{Grid}, replacing the estimates that use the length of a
+trajectory or the number of columns. We first find tall strips where
+the tiles can be read as columns. Each column will trace an arc of the
+phase circle. The gaps between consecutive arcs determine whether two
+ordered groups of columns can each cover almost all of the circle.
+
+\subsection{Averaging over a strip}
+
+Take
+\[
+ H=\lceil E^{7/6}\rceil,\qquad B=H\lambda\asymp E^{-1/2}.
+\]
+Let $Y_x=f(x,Y)$ with $Y(-5,u)=u$, and run the flow to $n+5$.
+The displacement is $O(E)=o(H)$ by \eqref{eq:projection}.
+Partition $[0,k]$ into label intervals of length $H$, discarding the
+remainder and intervals within $10H$ of a horizontal edge. For an
+interval with center $y_0$, retain it if the tube traced by
+$|u-y_0|\le6H$ has integral of $w_{200}$ at most $MB$. Here $M$ is
+large and fixed. Bounded overlap of the tubes and $\int w_{200}=O(E)$
+bound the total omitted length by
+\begin{equation}\label{eq:discard}
+ O\big(EH/(MB)\big)+O(H)=O_C(k/M)+o(k).
+\end{equation}
+Constants on a retained tube may depend on $M,C$ and the smoothing radius.
+
+For $U=\{u:|u-y_0|\le5H\}$ the Jacobian $Y_u$ is $1+O(B)$, and nearby
+inclinations are $O(B)$. Indeed $(Y_u)_x=f_yY_u$ bounds the change of
+length of any transverse interval by the integral of $|f_y|$ on the
+tube, hence by $O(B)$. This leaves a fixed buffer around every inner
+path. The integral of $w_{20}$ along each such path is then $O(B)$
+by enlargement of the disk and integration across the buffer. Integrate
+the Jacobian equation and the derivative of $A_*$ along the path from the
+exterior to get the assertions.
+
+Write $g_u(x)=g(x,Y(x,u))$ and
+\[
+ P(x,u)=\int_{-5}^x(\sec g_u(t)-1)\dd t,\qquad P_{\rm out}(u)=P(n+5,u).
+\]
+Write $\chi(v)=\exp(2\pi\mathrm i v)$. The corrected phase satisfies
+\[
+ \begin{gathered}
+ \mathcal R(u)=\int_{-5}^{n+5}w_{20}(x,Y(x,u))\dd x
+ +\operatorname{Var}_x\chi\big(\phi_h(x,Y(x,u))+P(x,u)\big),\\
+ \int_U\big(\mathcal R(u)+\sup_x A_*(x,Y(x,u))\big)\dd u=O(B).
+ \end{gathered}
+\]
+For the variation use the flux calculation in \cite[\S5.4]{Grid}.
+Since $B=o(\delta)$ the derivative of the corrected phase on tiles is
+$O(w_{20})$. Across the two faces transverse to motion the character
+agrees with the background. On the remaining faces the normal speed is
+$O(w_{20})$, so bounded local perimeter controls the integrated jumps.
+The gaps cost their area. The estimate for $A_*$ follows by integrating
+its derivative before averaging.
+
+Choose $|u_0-y_0|\le H/2$ for which both terms are $O(\lambda)$.
+Then $P_{\rm out}(u_0)=O(\lambda E)=o(1)$ by \eqref{eq:projection}. The exterior
+phases at both endpoints vanish, so the variation bound puts $P_{\rm out}(u_0)$
+within $O(\lambda)$ of an integer. That integer is zero, giving
+$\int g_{u_0}^2\dd x=O(\lambda)$.
+
+Let $V(x)$ be the integral of $|\partial_y g|$ across the tube at $x$.
+We have $\int V=O(B)$ and $|g_u(x)-g_{u_0}(x)|\le V(x)$. Thus
+\begin{align}
+ \int_U\!\int g_u^2\dd x\dd u
+ &\le |U|\int g_{u_0}^2\dd x
+    +\int V(x)\int_U(g_u(x)+g_{u_0}(x))\dd u\dd x \notag\\
+ &=O(H\lambda+B^2)=O(B).\label{eq:average}
+\end{align}
+In particular $\int_U P_{\rm out}(u)\dd u=O(B)$. The essential supremum of the
+circular distance of $\phi_h$ from zero along a path is
+$O(\mathcal R(u)+P_{\rm out}(u))$. Its integral over $U$ is therefore $O(B)$.
+The average in \eqref{eq:average} avoids a factor of $n$ in the energy
+estimate.
+
+\subsection{From tiles to columns}
+
+The inner tube contains $|y-y_0|\le4H$. A tile centered at $(x_Q,y_Q)$
+has $\phi_h=x_Q-1/2+O(\alpha_Q)$ modulo one. Integrate the preceding
+phase and angle estimates over a central patch of each tile. First this
+places $x_Q$ within $O(B)$ of a half-integer. Then sum over patches with
+the same half-integer. They are disjoint in a slab of bounded width,
+so changing variables from $y$ to $u$ gives, as in (O9),
+\begin{equation}\label{eq:columns}
+ x_Q=i-\tfrac12+\Delta_Q,\qquad
+ \sum_{\substack{Q\text{ in column }i\\ |y_Q-y_0|\le3H}}
+      (|\Delta_Q|+\alpha_Q)=O(B).
+\end{equation}
+Use interior columns $1,\ldots,n$ and exterior columns $0,n+1$.
+
+Let $B_i$ be the hole area within horizontal distance $50$ of $i-1/2$
+and vertical distance $3H$ of $y_0$. Within distance $2H$ of $y_0$
+in column $i$ let $q_i=\sum_Q\alpha_Q^2$ and
+$\tau_i=\max_Q\alpha_Q$, allowing a fixed number of extra rows for
+end effects. Then
+\begin{equation}\label{eq:local}
+ \sum_i B_i=O(B),\qquad \sum_i q_i=O(B),\qquad
+ \sum_i\tau_i=O(E).
+\end{equation}
+The first estimate uses bounded overlap. For the second integrate
+$\alpha^2\lesssim g^2+w_{20}$ on the tiles and use
+\eqref{eq:average}. For the third use the projection of $A_*$ on a
+fixed interval around each column center.
+
+Only tiles of column $i$ can meet its central half in this strip.
+Choose a vertical line $x=x_0$ there with uncovered length at most
+$2B_i$. The tiles form a consecutive stack. Summing local rigidity up
+the stack bounds the oscillation of the signed angles by $O(B_i)$.
+Comparing near $y_0$ also bounds differences across adjacent stacks by
+$O(B_i+B_{i+1})$.
+
+Choose a signed angle $\beta_i$ of magnitude $\tau_i$. Trim each vertical
+chord on the line to a unit interval starting at
+\[
+ a_Q=y_Q+(x_0-x_Q)\tan\theta_Q-\tfrac12.
+\]
+The total length removed is $O(q_i)$ by the secant excess. Thus the
+starts agree modulo one up to $O(B_i+q_i)$, with one start per step in
+the interior, since a missing step would leave a gap of order one.
+Subtract $(x_0-i+1/2)\beta_i+\beta_i/2$ from the common phase to obtain
+an entry phase $v_i$. The nominal exit is $v_i+\beta_i$. Replacing
+$x_Q$ by $i-1/2$ costs $O(B\tau_i)$ by \eqref{eq:columns}.
+
+At the interface of columns $i,i+1$ use a large fixed $K_0$ and set
+\begin{equation}\label{eq:allowance}
+ \eps_i=K_0\left(\frac{\lambda}{n+1}
+    +\sum_{j=i,i+1}(B_j+q_j+B\tau_j)\right).
+\end{equation}
+This covers the errors in the two face heights, their length loss
+$O(\tau_j^2)$, and the overlap margin in (O11)--(O12).
+If the exit is within $6\eps_i$ of $v_{i+1}$ on the circle, move it
+to that phase. Denote the resulting signed travel by $L_i$, so
+$|L_i-\beta_i|\le6\eps_i$. At the left exterior interface move the
+exterior phase alone. Exterior travels are zero. Write
+$p_i=\fr{v_i+L_i-v_{i+1}}$, with braces denoting fractional part.
+Every $\eps_i$ is $O(B)$ and
+\[
+ \sum_i |L_i|=O(E+B+BE)=o(H).
+\]
+The sum of the $\eps_i$ themselves need not tend to zero.
+
+\section{The cost of gaps between arcs}\label{sec:arcs}
+
+\subsection{Following the same tile across a column}
+
+Set $Y_0=Y_1=y_0-H$ and $Y_{i+1}=Y_i+L_i$. The total motion is $o(H)$,
+so a moving interval of length $2H$ stays within the available rows.
+Write
+\[
+ \varphi_i=\fr{v_i-Y_i},\qquad c_{ij}=\varphi_i+j-\tfrac12,\qquad
+ F_z(v)=\fr{v-z}-\tfrac12.
+\]
+For $0\le z<1$ and $0\le j<2H$, set $x=z+j$ and $s_i=F_z(\varphi_i)$.
+Then $x+s_i$ is either $c_{ij}$ or $c_{i,j+1}$. Select the tile with
+nominal entry center at height $Y_i+x+s_i$. Its nominal exit center is
+at $Y_{i+1}+x+s_i$. This selection keeps the tile and the offset $s_i$
+the same on both faces.
+
+Let $\bar x_L,\bar x_R$ be the abscissas of the two facing edge midpoints
+at interface $i$, with signed tile angles $\theta_L,\theta_R$.
+The face comparison (O12) gives
+\begin{equation}\label{eq:face}
+ \bar x_L+s_i\tan\theta_L\le
+ \bar x_R+s_{i+1}\tan\theta_R+
+ O\big(\eps_i(|\theta_L|+|\theta_R|)\big).
+\end{equation}
+Indeed the nominal intervals containing $Y_{i+1}+x$ overlap in length
+$p_i$ or $1-p_i$, both at least $6\eps_i$ when no adjustment was made.
+After adjustment the overlap has length one. Move the ordinate by
+$O(\eps_i)$ into both intervals with room for the face errors. Reversed
+order would force an interior intersection. Returning to the nominal
+ordinate costs the displacement times the sum of absolute slopes.
+
+Use the two weights
+\[
+ W(x)=\frac{(H-|x-H|)_+}{H^2},\qquad
+ \omega(c)=\big(W(c)-1/(2H^2)\big)_+.
+\]
+The full weights $W(z+j)$ sum to one. The lower weights
+$\omega(x+s_i)\le W(x)$ vanish on the possible end rows, so their sum
+against tile slopes is independent of $z$.
+
+With $\theta_{ij}$ the angle of the row centered at entry height
+$Y_i+c_{ij}$, define
+\[
+ A_i=\sum_{j=0}^{2H}\omega(c_{ij})\tan\theta_{ij},\qquad
+ m_i=H^{-1}\sum_{Q\text{ in stack }i}\alpha_Q .
+\]
+Use zero tilts for the exterior columns. By \eqref{eq:columns},
+\eqref{eq:local} and Cauchy--Schwarz \emph{within} each stack,
+\begin{equation}\label{eq:tilts}
+ |A_i|\lesssim m_i\lesssim\lambda,\qquad
+ \sum_i m_i^2\lesssim H^{-1}\sum_i q_i=O(\lambda),\qquad
+ \sum_i m_i=O(E).
+\end{equation}
+The last estimate uses $m_i=O(\tau_i)$.
+
+The lower weights sum to $1+O(1/H)$. The oscillation estimate and
+linearization of the tangent give
+$|\theta_{ij}-A_i|+|\beta_i-A_i|\lesssim B_i+q_i+\tau_i/H$.
+Let $r_i$ be a sufficiently large constant times
+\[
+ \frac{\lambda}{n+1}+\sum_{j=i,i+1}(B_j+q_j+\tau_j/H).
+\]
+Then $\sum_i r_i=O(\lambda+B+E/H)=o(1)$. The adjacent-stack comparison
+and \eqref{eq:allowance} give
+\begin{equation}\label{eq:relative}
+ \eps_i\lesssim r_i+B|A_j|\quad(j=i,i+1),\qquad
+ |L_i-A_i|\lesssim r_i+B|A_i|.
+\end{equation}
+Thus the weighted error in \eqref{eq:face} can be taken to be
+$R_i=K_1\eps_i(m_i+m_{i+1})$ for a fixed $K_1$. Each tile appears at
+most once on each face and every weight is at most $1/H$. In particular
+\begin{equation}\label{eq:trim}
+ \sum_i R_i\lesssim\lambda\sum_i r_i+B\sum_i m_i^2=o(\lambda).
+\end{equation}
+The factor $m_i$ makes the error small even for a very long row of
+nearly upright columns.
+
+\subsection{The price inequality}
+
+For consecutive arcs with exit $w$ and next entry $v$, put $p=\fr{w-v}$
+and $q=1-p$. The price from (O2) is
+\[
+ \price_p(a,b)=2\sup_z\big(aF_z(w)-bF_z(v)\big).
+\]
+It is $|a-b|$ for $p=0$. Otherwise the difference of the two sawtooth
+values is either $p$ or $-q$, giving
+\begin{equation}\label{eq:price}
+ \price_p(a,b)=\max\{q|a-b|+p(a+b),\ p|a-b|-q(a+b)\}.
+\end{equation}
+In particular $\price_p(a,b)\ge\big||a|-|b|\big|$. Replacing both
+arguments by $\operatorname{sgn}(a)(|a|-t)_+$ and
+$\operatorname{sgn}(b)(|b|-t)_+$ cannot increase the price. For equal
+signs this follows from the active branch of \eqref{eq:price}. For
+opposite signs $a+b$ stays fixed while $|a-b|$ decreases until one
+argument vanishes.
+
+Fix a small tolerance $\gamma>0$, independent of $k$. Set
+\[
+ t=\frac{6K_2\lambda}{\gamma H},\qquad
+ C_i=\operatorname{sgn}(A_i)(|A_i|-t)_+,\qquad
+ Q=\sum_i A_i^2,\qquad G=\sum_{i=0}^n\price_{p_i}(C_i,C_{i+1}).
+\]
+We choose $K_2$ large enough below. Crucially $tE=o(\lambda)$ for fixed
+$\gamma$. We claim
+\begin{equation}\label{eq:total}
+ (1-\gamma)G\le Q+o(\lambda),\qquad
+ \sum_{i=1}^n C_iL_i=Q+o(\lambda).
+\end{equation}
+
+For the first inequality let $g_i(z)$ be the full weighted sum of right
+minus left positions in \eqref{eq:face}. Subtract $i$ from both positions
+and let $b_i$ be the difference of midpoint offsets alone, each with its
+own lower weights. This is independent of $z$. Write
+$D_z=A_i s_i-A_{i+1}s_{i+1}$ and $\sigma_z=s_i-s_{i+1}$.
+
+Changing a lower weight between offsets costs at most
+$|\sigma_z|/H^2$ times the absolute offset and slope terms. Their sum
+is $O(B)$ by \eqref{eq:columns}. Thus for some $u=O(\lambda/H)$,
+the full, lower and complementary weights in \eqref{eq:face} give (O13),
+\[
+ g_i(z)\ge-R_i,\qquad
+ D_z\le b_i+u|\sigma_z|+R_i,\qquad
+ (b_i-D_z-u|\sigma_z|)_+\le g_i(z)+R_i .
+\]
+Here $p_i=\fr{\varphi_i-\varphi_{i+1}}$. With $p=p_i$ we have
+$\int_0^1 D_z\dd z=0$ and $\int_0^1|\sigma_z|\dd z=2pq$.
+Eliminating $b_i$ therefore bounds the two branches of \eqref{eq:price}
+for $A_i,A_{i+1}$ by
+\[
+ 2\int_0^1g_i(z)\dd z+4R_i
+ \quad\text{plus respectively }6pu\text{ and }6qu.
+\]
+At $p=0$ there is no weight error. For two nonnegative arguments the
+first branch is at least $p$ times the larger magnitude, and for two
+nonpositive arguments the second is at least $q$ times that magnitude.
+For opposite signs the price controls at least half the larger magnitude,
+by taking the convex combination with weights $q,p$. Choose $K_2$ so
+that $12u\le\gamma t$. Whenever the larger magnitude exceeds $t$, the
+error is at most $\gamma$ times the price. Otherwise the clipped price
+is zero. The common bound without the weight error is nonnegative.
+
+At each $z$ the sum of the $g_i(z)$ telescopes. Each selected tile
+contributes its entry offset minus its exit offset, $1-\cos\theta$,
+with the same weight on both faces. Twice this is at most $\theta^2$
+before weighting. The full weighted mean of $\theta^2$ in column $i$
+differs from $A_i^2$ by $O(r_i(m_i+|A_i|))$, by factoring the difference
+of squares before averaging. Summing and using \eqref{eq:trim} proves
+the first inequality in \eqref{eq:total}. For the second use
+\eqref{eq:relative} to obtain
+\[
+ \left|\sum_i C_iL_i-Q\right|
+ \lesssim\lambda\sum_i r_i+BQ+t\sum_i |A_i|=o(\lambda).
+\]
+
+\subsection{Where strict shortening enters}
+
+We need $M_*=\max_i|C_i|\gtrsim\lambda$. Choose a fixed nonzero
+nonnegative Lipschitz test $h_0$ supported away from zero on $\T$.
+For almost every $y$ the phase estimate (O15) gives
+\begin{equation}\label{eq:peakphase}
+ \int_0^n h_0(\phi_v(x,y))\dd x=O(X).
+\end{equation}
+Indeed the vertical predictor of \cite[\S2.2]{Grid} at cutoff $2d$ has
+integrated circular error $O(E/d)$ on the section. Its source costs
+$O(\int\min(g,d)^2)=O(X)$ by \eqref{eq:cap}, and the transverse term
+costs $O(dE^2)=o(X)$ by projection. These are estimates on the plane.
+
+On a generic line of the original packing, chords crossing opposite
+faces have length $\sec\alpha\ge1$. Strict shortening allows at most
+$n-1$ such chords. Consequently
+\[
+ 1\le\text{uncovered length}+
+       \sum_{\rm opposite}(\sec\alpha-1)+
+       \sum_{\rm corner}\text{chord length}.
+\]
+Integrate against $h_0(y)$ on $|y-y_0|\le H/2-2$. The holes and secant
+excess cost $O(B+\sum_i q_i)=O(B)$. The two corner regions of a tile
+have total area $\tan\alpha$. Their heights agree modulo one with
+$\phi_v$ throughout the tile to $O(\alpha)$, so their full weighted
+contribution is $\alpha\int_Q h_0(\phi_v)+O(\alpha^2)$. Enlarging to
+whole tiles stays in the strip. Replacing $\alpha$ by $|A_i|$ costs
+$O(H\sum_i r_i)=o(H)$. By \eqref{eq:peakphase},
+\[
+ H\int_{\T}h_0-o(H)\lesssim HX\max_i|A_i|.
+\]
+This proves the required peak since $t=o(\lambda)$.
+
+\newpage
+\subsection{One cut for all tests}
+
+Suppose a prefix and the complementary suffix miss points $z_-,z_+$
+at circular distance $\Delta$. On an arc missing $z$ the increase of
+$F_z$ equals the signed travel. Telescope with $z_-$ on the prefix and
+$z_+$ on the suffix. Each interface costs at most half its price and
+switching cuts costs at most $(1-\Delta)M_*$ by (O3). Thus
+\[
+ \sum_i C_iL_i\le G/2+(1-\Delta)M_*.
+\]
+The exterior tilts vanish, so summing the changes of $|C_i|$ gives
+$G\ge2M_*$. By \eqref{eq:total} and $Q=O(\lambda)$,
+\[
+ \Delta M_*\le G-\sum_i C_iL_i=O(\gamma\lambda)+o(\lambda).
+\]
+It follows that the smaller missed measure at every split is
+$O(\gamma)+o(1)$. If both missed sets are nonempty, fixing a point of
+one confines the other to an arc of that order. The two measures vary
+monotonically in opposite directions, by at most $\max_i|L_i|=o(1)$
+per step. At their first crossing both are $O(\gamma)+o(1)$.
+
+Fix this split. For either group $J$, integrate $h\ge0$ along its arcs
+with multiplicities. Replacing each arc integral by its length times
+$h(v_i)$ costs at most $\tfrac12\operatorname{Lip}(h)\sum_i L_i^2=o(1)$
+by \eqref{eq:tilts}--\eqref{eq:relative}. Hence
+\[
+ \int_{\T}h-O_h(\gamma)-o(1)
+ \le\sum_{i\in J}|L_i|h(v_i)
+ \le(1+O(B))\sum_{i\in J}|A_i|h(v_i)+o(1).
+\]
+
+For $|y-y_0|\le H/2$, keep a central interval of length $1-O(B)$ in
+each unit column. Only tiles of that column can meet it. Discard rows
+with total gap length greater than one, at a cost of $O(B)$ in height
+per strip. On the covered part the local smoothing and pitch bounds give
+\[
+ \min(g,\nu)\ge |A_i|-O(r_i),\qquad
+ \operatorname{dist}_{\T}(\phi_v,v_i)\lesssim\eps_i+\tau_i.
+\]
+Here $|A_i|=O(\lambda)=o(\nu)$, so clipping $g$ preserves the lower
+bound. The weighted phase error is at most a constant times
+$\sum_i |A_i|(\eps_i+\tau_i)\lesssim Q+\lambda\sum_i r_i=O(\lambda)$.
+The gaps lose $O_h(\lambda)$. Thus for the physical interval $I$
+corresponding to $J$,
+\[
+ \int_I\min(g,\nu)\,h(\phi_v)\dd x
+ \ge (1-O(B))\sum_{i\in J}|A_i|h(v_i)-o(1).
+\]
+Keeping the width loss relative avoids any need for $B\sum_i|A_i|$
+to tend to zero. Let $\gamma\downarrow0$ at fixed $M$, then let
+$M\to\infty$ in \eqref{eq:discard}. This proves Proposition~\ref{prop:cover}.
+
+\section{The bottom and top walls}\label{sec:cost}
+
+We now apply the simultaneous area comparison and sampling inequalities
+of \cite[\S\S6--13]{Grid}. The horizontal integrals run across the full
+width $n$, while the height averages use the original height $k$.
+
+\subsection{One budget and two test heights}
+
+Let $s$ denote the bottom or top wall. In the notation of (O17) let
+$\ell_s$ measure low horizontal variation, $b_s$ middle vertical
+variation, and $H_s$ the remaining cost of high horizontal variation
+and transverse changes. These are limiting costs along a common
+subsequence, taken before any sampling. They satisfy
+\begin{equation}\label{eq:budget}
+ w_s=2\ell_s+2b_s+H_s,\qquad w_{\rm bottom}+w_{\rm top}\le4.
+\end{equation}
+On the completed plane the local
+flux, window and contact estimates of \cite[\S\S6--10]{Grid} depend on
+total waste, transverse variation and truncated energy. The bounds
+\eqref{eq:projection} and \eqref{eq:cap} hold in both directions, and
+the displacement of either flow is $O(E)$ regardless of duration.
+In particular the simultaneous bound (W13) is still $4+o(1)$.
+Split horizontal low variation at label $k/2$. Split the high horizontal
+and transverse measures $2\mathcal T_h+\mathcal M_y$ at physical height
+$k/2$. Keep vertical middle variation on both sides of a common cut
+described below. The omitted terms for the other two walls are
+nonnegative. This gives \eqref{eq:budget} with the same limiting
+procedure as (O17).
+
+For clarity, let $P_0$ be the horizontal profile of
+\cite[\S11.1]{Grid} truncated at $\nu$. For either wall take the
+retained labels in its half at distance at least $2E^2$ from the middle.
+Their set $\mathcal Y_s$ has length $k/2-o(k)$. The two estimates
+in (O18) become
+\[
+ \int_{\mathcal Y_s}\sup_x P_0(x,y)\dd y
+       \le E\ell_s/2+o(E),\qquad
+ \int_{\mathcal Y_s}\!\int_0^n
+       |\min(g,\nu)-P_0|\dd x\dd y=o(k).
+\]
+The factor $1/2$ comes from variation out of and back to zero.
+The second bound uses (W17), whose error over the plane is
+$O(TE+E^2)=o(k)$ with window width $T=E^{1/8}$.
+
+For the vertical profiles choose a cut within $E^2$ of $k/2$ at which
+the integrated middle truncation is $o(E)$. This is possible since
+$\int g^2/\nu+O(E^2)=o(E^3)$. As in (O19), the variation of that
+truncation from the exterior up to the cut, plus its value at the cut,
+dominates twice its maximum. Divide by $2d$ and restore the profile
+floor as in \cite[\S11.1]{Grid}. This gives a nonnegative cap $a_s(x)$
+on retained columns with
+\begin{equation}\label{eq:capbudget}
+ \int a_s(x)\dd x\le Xb_s/2+o(X).
+\end{equation}
+For bounded $a_s$ the untruncated profile on the wall side is at most
+$\nu+d a_s$, since $\mu/d\to\infty$. Missing labels cost $o(R)=o(X)$
+in width. All sampled strips of height $R$ meeting the chosen half up
+to distance $2E^2$ from the middle stay on its side of the cut, since
+$R=o(E^2)$.
+
+Discard the $o(k)$ heights where the section error for $P_0$ is too
+large or Proposition~\ref{prop:cover} fails. Averaging the supremum on
+the remaining $k/2-o(k)$ heights gives a height with
+$\sup_x P_0(x,y)\le(E/k)(\ell_s+o(1))$. Apply \eqref{eq:cover} there.
+For both intervals of the same split,
+\begin{equation}\label{eq:test}
+ \int_{\T}h\le (E/k)(\ell_s+o(1))
+     \int_I h(\phi_v(x,y))\dd x+o(1).
+\end{equation}
+There is one such choice for each wall. The two heights may have
+different splits.
+
+\subsection{Testing a wall}
+
+In the sampling argument of (O20)--(O22) fix $\eps>0$. At the bottom, $-\phi_v(x,y)$ is approximated
+modulo one by $\tfrac12\int_{-\infty}^y g(x,t)^2\dd t$, and at the top
+use $\phi_v$ and integrate from $y$ to $+\infty$. On the restricted
+lines of \cite[\S4.2]{Grid} the integrated circular error is $o(X)$.
+The phase starts at zero at either exterior endpoint. At a fixed large cutoff $K'd$, projection discards width $O(X/K')$.
+For a larger auxiliary cutoff $Kd$, comparison with the straight primitive
+costs $O(X/K)+O_K(dE^2)$. Let $K\to\infty$ after the packing limit.
+
+Up to an additive $\eps$, either primitive is bounded above by
+$\tfrac12\sum_J\int_J g(x,t)^2\dd t$ on good columns, for finitely many
+horizontal strips $J$ of height $R$.
+Indeed \eqref{eq:cap} controls the small tilts, and the middle range
+is concentrated in the strips of \cite[\S\S3.4 and 4.2]{Grid}.
+The marked vertical strips cost $O_\eps(R)=o(X)$ in width.
+Choosing $K'$ and the tolerances gives total exceptional width
+$O(\eps X)+o(X)$.
+
+Fix $A>0$. For each $z_i=i/N$, $1\le i\le N$, restrict each side of
+the split to good columns with $a_s\le Az_i$.
+
+Sample each set within $\eps$ of its essential supremum of strip
+energy, using zero for null sets. Take the sample limits of
+\cite[\S4.3]{Grid} in spatial order. On each strip rescale height to
+$r\in[0,1]$ and signed tilt by $d$. By \eqref{eq:capbudget} and the
+profile comparison, the limiting tilt satisfies $|u|\le Az_i$. Its
+energy is $\tfrac12\int_0^1 |u|^2\dd r$ since $d^2R=1$.
+
+At each $J,r$ form two lists $p_\pm$ of the values $u/A$, ordered from
+each exterior edge toward the split, each starting with zero. For any
+such list write
+\[
+ M_p(z)=\max_{|p_j|\le z}|p_j|,\qquad
+ D_p=\sum_{j\ge1}\sqrt{|p_j-p_{j-1}|},\qquad
+ F_\pm(z)=\frac{A^2}{2}\sum_J\int_0^1 M_{p_\pm}(z)^2\dd r .
+\]
+The sampled energies are at most $F_\pm(z_i)$. In \eqref{eq:test} use
+a periodic test between zero and one, supported in
+$(F_\pm(z_i)+3\eps,1)$ for the appropriate signed phase, with mean at
+least $1-F_\pm(z_i)-5\eps$. Linear ramps of width $\eps$ suffice,
+including the zero test if needed. Its integral on good columns with
+$a_s\le Az_i$ is $o(X)$ by the primitive comparison. On all remaining
+good columns the total weight of tests with $Az_i<a_s(x)$, each weighted
+by $A/N$, is at most $a_s(x)$.
+
+The intervals are disjoint up to one point. Thus \eqref{eq:capbudget}
+is paid once for both intervals. Summing \eqref{eq:test} gives, with
+$Y=k/(EX)=C^{-8/3}$,
+\begin{equation}\label{eq:mesh}
+ YA\left(2-\frac1N\sum_i(F_-(z_i)+F_+(z_i))\right)
+ \le\ell_s b_s/2+O_{A,C}(\eps).
+\end{equation}
+The right sums differ from the integrals by $O_{A,\eps}(1/N)$ since
+the envelopes are increasing and bounded for the fixed strips.
+
+By \cite[\S12]{Grid} the integrated sum of square roots of successive
+changes in $u$ is at most $H_s/(4\sqrt8)$. This estimate charges disjoint
+spans to the variation measures independently of their lengths. The
+lists start at the two exterior zeros and omit only the jump joining
+them. Their endpoints at the split are free. By the open-list
+inequality (O16), $\int_0^1 M_p^2\le c_0D_p$ with $c_0^2=108/3125$.
+Rescaling the jumps by $A^{-1/2}$ gives
+\[
+ \int_0^1(F_-+F_+)\dd z\le\frac{c_0 A^{3/2}H_s}{8\sqrt8}.
+\]
+Let $N\to\infty$ and then $\eps\downarrow0$ in \eqref{eq:mesh}. For
+each of the bottom and top walls this proves
+\begin{equation}\label{eq:wall}
+ \ell_s b_s\ge4YA\left(1-\frac{c_0A^{3/2}H_s}{16\sqrt8}\right)
+ \qquad(A>0).
+\end{equation}
+
+\subsection{Why the coefficient is halved}
+
+Large $A$ in \eqref{eq:wall} forces $H_s>0$. Take
+$A^{3/2}=32\sqrt8/(5c_0H_s)$ and cube the resulting bound. For the
+upper estimate apply the arithmetic--geometric mean inequality to three
+copies each of $2\ell_s/3$ and $2b_s/3$, and two copies of $H_s/2$.
+Together they give
+\[
+ 2^{17} C^{-8}\le(\ell_s b_s)^3H_s^2
+   \le\frac{3^6}{2^{28}}\,w_s^8,
+ \qquad Cw_s\ge\frac{64}{18^{3/8}}=2\kappa .
+\]
+Each tested wall costs the same amount as in the square problem.
+Here \eqref{eq:budget} gives
+\[
+ 4C\ \ge\ C(w_{\rm bottom}+w_{\rm top})\ \ge\ 4\kappa .
+\]
+This excludes every sequence with $0<C<\kappa$, proving
+\eqref{eq:lower} and Theorem~\ref{thm:dir}. If both sides of
+a square decrease, the rotated test is available as well. Four walls
+then share the same total budget of four, forcing $C\ge2\kappa$.
+
+\section{Consequences for the shape of the board}\label{sec:consequences}
+
+\begin{corollary}[One side versus both]\label{cor:half}
+On a square board,
+\[
+ d(k)\sim\crr(k,k)\sim\kappa k^{3/8},\qquad
+ \lim_{k\to\infty}\frac{d(k)}{D(k)}
+ =\lim_{k\to\infty}\frac{\crr(k,k)}{\cstar(k)}=\frac12 .
+\]
+\end{corollary}
+\begin{proof}
+The first assertion is Theorem~\ref{thm:rect}. The ordinary square
+limit $D(k)\sim2\kappa k^{3/8}$ uses the four-wall estimate
+\cite{Grid} and Hosono's full construction \cite[Theorem~2]{Hosono}.
+Subtracting one from each count preserves the limit of the ratio.
+\end{proof}
+
+\begin{corollary}[Which side shortens first?]
+Fix $\eta>0$. For all sufficiently large $b$ and every $a\ge(1+\eta)b$,
+at the first successful deletion count only the longer side can shorten.
+\end{corollary}
+\begin{proof}
+Choose $\kappa/(1+\eta)^{3/8}<c<\kappa$.
+By Theorem~\ref{thm:dir} and \eqref{eq:padding},
+\[
+ \dx(b,a)>c\,a^{3/8}\ge c(1+\eta)^{3/8}b^{3/8}
+     >d(b)\ge\dx(a,b)
+\]
+once $b$ is large. Even a simultaneous decrease would require at least
+$\dx(b,a)$ deletions.
+\end{proof}
+
+\begin{corollary}[Extending a rectangle]
+As $k\to\infty$,
+\[
+ \sup_{a\ge k}|\crr(a,k)-\crr(k,k)|=o(k^{3/8}).
+\]
+For each fixed $b\ge1$, $\crr(a,b)$ eventually equals
+$\min_{w\ge1}\dx(w,b)-1$ as $a\to\infty$.
+\end{corollary}
+\begin{proof}
+The same error bound from Theorem~\ref{thm:rect} applies at $(a,k)$
+and $(k,k)$ for every $a\ge k$, proving the first assertion. For fixed
+$b$ the positive integer sequence $\dx(a,b)$ is nonincreasing by
+\eqref{eq:padding}, hence eventually attains its minimum. Meanwhile
+$\dx(b,a)\to\infty$ by \eqref{eq:lower}. Now apply \eqref{eq:minimum}.
+\end{proof}
+
+\section*{Formal proof and sources}
+
+The Lean proof of the \prooflink{Directional}{directional lower bound}
+starts with arbitrary packings. It includes the
+\prooflink{SmallAngles}{small-angle estimate},
+\prooflink{Strips}{strip comparison},
+\prooflink{RowScale}{choice of clipping scale},
+\prooflink{Passages}{ordered covering} and
+\prooflink{TwoWalls}{two-wall calculation}.
+The \prooflink{Band}{hypothesis \texttt{HosonoBand}} supplies the band
+packing and the per-end estimate \eqref{eq:end}. Lean checks the
+\prooflink{Optimization}{optimization with rounding}, the
+\prooflink{Upper}{one-band bound}, the
+\prooflink{Uniform}{uniform theorem} and the
+\prooflink{Diagonal}{direction of first shortening} from that input.
+The \prooflink{Ratio}{two ratios} also take the ordinary square upper
+estimate as a hypothesis.
+
+\paragraph{Provenance.}
+AI assistance was used in developing and revising this manuscript and
+its Lean formalization. The argument adapts the square proof in
+\cite{Grid} to horizontal compression and unbounded aspect ratios.
+
+\begin{thebibliography}{9}
+\bibitem{Daniel}
+E. Daniel,
+\href{https://github.com/evand/square-packing/blob/4d03a03607ee4b4ba4a526bf8cca18f76c70be7d/lean/Sqpack/Conjectures.lean}{\emph{Conjectures.lean}},
+\S8, definition of \texttt{GridOptimalRect}.
+Revision \texttt{4d03a03607ee}.
+
+\bibitem{Grid}
+H. Karaku\c{s},
+\href{https://github.com/Hakkush-07/square-packing/blob/098ae007992d0569d616e00ca7e20a57f3987fcb/papers/the-limiting-grid-deficiency-in-square-packing.pdf}{\emph{The limiting grid deficiency in square packing}},
+working manuscript. Revision \texttt{098ae007992d}.
+
+\bibitem{Hosono}
+H. Hosono,
+\href{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}{\emph{Packing unit squares just below an integer side length}},
+working draft 1, 14 December 2026, \S\S3, 9--10 and Theorem~2.
+Revision \texttt{b4ed31570159}.
+\end{thebibliography}
+\end{document}

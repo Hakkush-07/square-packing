@@ -28,7 +28,7 @@ open WallPhase (Endpoint)
 
 /-- All admissible spans on either axis at one scale. The constants
 may depend on the fixed cutoff and grid parameters. -/
-def Priced (w : ℝ → ℝ) (γ s τ α Y err K D C B C₁ B₁ V E : ℝ) :=
+def Priced (w : ℝ → ℝ) (γ s τ α Y err K D C B C₁ V E : ℝ) :=
     let δ := E ^ (-1 / 12 : ℝ)
     let u := E ^ (-1 / 6 : ℝ)
     let e := E ^ (-1 / 3 : ℝ)
@@ -51,7 +51,9 @@ def Priced (w : ℝ → ℝ) (γ s τ α Y err K D C B C₁ B₁ V E : ℝ) :=
       Grid (F dir) r W U Y e α β K J A ρ ξ D b γ I Q →
       profiles Q R l r K ρ η →
       ∀ {ν μ M cap v B₀ : ℝ}, longitudinal Q R W ν μ ≠ ∞ →
-      22 ≤ γ * U → 0 < ξ → 0 < M → H ≤ cap → cap + ξ * e ≤ v ^ 2 → 0 < v → v ≤ 1 →
+      22 ≤ γ * U → 0 < ξ → 0 < M → H ≤ cap → cap + ξ * e ≤ v ^ 2 →
+      ∀ {energy : ℝ}, (∫⁻ z, ENNReal.ofReal (min ‖capField tile δ z‖ (v ^ 2) ^ 2)) ≤
+        ENNReal.ofReal energy →
       let axis := across dir
       let g := magnitude tile δ axis
       let resp := response (Sum.elim Q₁ Q₂) (shortFamily F w U h B₀ ξ (e * U)) l r U M cap axis
@@ -84,7 +86,7 @@ def Priced (w : ℝ → ℝ) (γ s τ α Y err K D C B C₁ B₁ V E : ℝ) :=
             2 * (bad + volume Z + 3 * volume T)) + ENNReal.ofReal (4 / d))
       let translation := ENNReal.ofReal (C₁ * U * P.waste)
       let total := translation +
-        ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal (16 * n / E ^ 4 + B₁ * E ^ 2 * v)
+        ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal energy
       let dist := (ENNReal.ofReal (2 * (2 * δ * h)) + ENNReal.ofReal (2 * (2 * (1 / d * u)))) *
         ENNReal.ofReal (V * P.waste)
       let rate := (2 * ξ + (1 / s ^ 2 + 1) / M + τ) / s ^ 2
@@ -101,19 +103,19 @@ Both signs pay the same response, on the same enlarged interval. -/
 theorem physical {w : ℝ → ℝ} {γ ε s τ : ℝ} (weight : Weight w γ ε)
     (ps : 0 < s) (small : 3 * s ≤ 1) (pt : 0 < τ) :
     ∃ α₀ > (0 : ℝ), ∀ {α Y err : ℝ}, 0 < α → α ≤ α₀ → 10 ≤ Y → 0 < err →
-    ∀ K D : ℝ, ∃ C B C₁ B₁ V : ℝ, 0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < B₁ ∧ 0 < V ∧
+    ∀ K D : ℝ, ∃ C B C₁ V : ℝ, 0 < C ∧ 0 < B ∧ 0 < C₁ ∧ 0 < V ∧
     ∀ᶠ E : ℝ in atTop,
-      Priced w γ s τ α Y err K D C B C₁ B₁ V E := by
+      Priced w γ s τ α Y err K D C B C₁ V E := by
   have sa : s ^ 2 ≤ 3 / 4 := by nlinarith
   have sl : s ^ 4 ≤ 1 := pow_le_one₀ ps.le (by linarith)
   obtain ⟨α₀, pa, sample⟩ := WallEndpoints.samples weight (sq_pos_of_pos ps) sa
     (by positivity : 0 ≤ 1 / s ^ 2) pt
-  obtain ⟨C₁, B₁, V, pc₁, pb₁, pv, jump⟩ := WallJump.w16
+  obtain ⟨C₁, V, pc₁, pv, jump⟩ := WallJump.w16
   obtain ⟨C₂, pc₂, moveBound⟩ := WallVariation.enlargement
   refine ⟨α₀, pa, ?_⟩
   intro α Y err pos tol big per K D
   obtain ⟨C, B, pc, pb, gain⟩ := WallGain.local_gain K D
-  refine ⟨C + C₂, B, C₁, B₁, V, by positivity, pb, pc₁, pb₁, pv, ?_⟩
+  refine ⟨C + C₂, B, C₁, V, by positivity, pb, pc₁, pv, ?_⟩
   have slow := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 6)).const_mul 2
   rw [mul_zero] at slow
   simp only [← neg_div] at slow
@@ -121,8 +123,8 @@ theorem physical {w : ℝ → ℝ} {γ ε s τ : ℝ} (weight : Weight w γ ε)
     slow.eventually (ge_mem_nhds (by positivity : 0 < s ^ 4))] with E gain sample scales slow
   unfold Priced
   intro δ u e d β W U lam h H n L P hl waste tile l r F dir ξ J A ρ b η I I₁ I₂ Q R Q₁ Q₂
-    grid₁ grid₂ grid data ν μ M cap v B₀ long wide px pM cover capSize pV sV axis g resp
-    f mf along lines finite Z T O y t p q k σ θ a c a' c' m order ns nt mz mt I₀ G J₀
+    grid₁ grid₂ grid data ν μ M cap v B₀ long wide px pM cover capSize energy moment
+    axis g resp f mf along lines finite Z T O y t p q k σ θ a c a' c' m order ns nt mz mt I₀ G J₀
     first last nk bound low tiny sh room pm inside board z lo hi D₀ len bad mass high pay
     floor joint travel phase translation total dist rate extra
   obtain ⟨one, hp, cut, pu, su, _, _, _, pe, _⟩ := scales
@@ -207,8 +209,8 @@ theorem physical {w : ℝ → ℝ} {γ ε s τ : ℝ} (weight : Weight w γ ε)
   have live' : ∀ z ∈ WallReturn.heights a' c' |shift₀| m, z ∈ Icc l r ∧ z + |shift₀| ∈ Icc l r := by
     rw [size]
     exact live
-  have w16 := jump P hl waste one hp pi weight pU wide px pe pM (ph.le.trans cover)
-    capSize pV sV (linked grid₁ grid₂ axis) budget (frame hy) (frame ht)
+  have w16 := jump P hl hp pi weight pU wide px pe pM (ph.le.trans cover)
+    capSize moment (linked grid₁ grid₂ axis) budget (frame hy) (frame ht)
     (Icc_subset_Icc (first.time hl).1 (last.time hl).2) pu su (one_div_pos.mpr pd)
     near (by positivity : 0 ≤ s ^ 2 * e) (by positivity : 0 ≤ rate) ms mn
     safePair ext top detect pm live' B₀

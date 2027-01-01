@@ -46,11 +46,8 @@ theorem coefficient {C : ℝ} (pc : 0 < C)
             (8 * Real.sqrt 8)) ≤ (l s).toReal * (b s).toReal / 2 + ξ) :
     Wall.critical ≤ C := by
   obtain ⟨pick, l, b, h, mono, low, mid, high, costs, total⟩ := common_limits L B H area
-  have later (j s) : ∀ᶠ n in atTop, H j (pick n) s ≤ 5 := by
-    have step : 2 * l s + 2 * b s + h j s ≤ 4 :=
-      (Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ s)).trans (costs j)
-    have bound : h j s < 5 := (le_add_self.trans step).trans_lt (by norm_num)
-    exact (high j s).eventually (ge_mem_nhds bound)
+  have later (j s) : ∀ᶠ n in atTop, H j (pick n) s ≤ 5 :=
+    high_eventually_le (costs j) (high j s)
   obtain ⟨finite, real⟩ := real_budget (h := fun s => liminf (fun j => h j s) atTop) total
   apply Wall.coefficient_of_mesh (l := fun s => (l s).toReal)
     (b := fun s => (b s).toReal) (h := fun s => (liminf (fun j => h j s) atTop).toReal)

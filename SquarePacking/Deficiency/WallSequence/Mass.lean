@@ -1,5 +1,6 @@
 module
 
+public import SquarePacking.Deficiency.Rectangle.Estimates
 public import SquarePacking.Deficiency.WallSequence.Payment
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
@@ -41,57 +42,29 @@ theorem units {E : ℝ} (pe : 0 < E) :
 
 theorem side {c : ℝ} (p : Board c) (pc : 0 < c) :
     let X := p.E / (p.E ^ (-1 / 3 : ℝ)) ^ 2
-    (p.k : ℝ) = c ^ (-(8 / 3 : ℝ)) * p.E * X := by
+    (p.height : ℝ) = c ^ (-(8 / 3 : ℝ)) * p.E * X := by
   intro X
-  have pk : 0 < (p.k : ℝ) := by
-    obtain ⟨a, pa, ak, _⟩ := p.strict
-    exact pa.trans ak
+  have pk := p.height_pos
   have eq := scale_identity p pc 1
-  change _ * (p.E / p.k * 1) * X = 1 at eq
+  change _ * (p.E / p.height * 1) * X = 1 at eq
   field_simp at eq
   linarith
 
-/-- In units of X the two ends and the tile-count error are both O(e).
-This estimate needs only the area bound on the number of tiles. -/
-theorem mass_bound {c : ℝ} (p : Board c) (pc : 0 < c) (A α K C κ : ℝ) :
-    let E := p.E
-    let e := E ^ (-1 / 3 : ℝ)
-    let d := e ^ 2
-    let X := E / d
-    let R := E / e
-    let Y := c ^ (-(8 / 3 : ℝ))
-    16 * p.n / E ^ 4 + A * E ^ 2 * (Real.sqrt (3 * α) * e) +
-      (K * d) ^ 2 * (C * κ * R * X + 10 * p.k) ≤
-    (A * Real.sqrt (3 * α) + K ^ 2 * C * κ + (16 * Y ^ 2 + 10 * K ^ 2 * Y) * e) * X := by
-  intro E e d X R Y
-  have pe : 0 < E := p.positive
-  have ep : 0 < e := Real.rpow_pos_of_pos pe _
-  have pr : 0 < R := div_pos pe ep
-  obtain ⟨rx, ex, dr⟩ := units pe
-  change R = e * X at rx
-  change E ^ 2 * e = X at ex
-  change d ^ 2 * R = 1 at dr
-  have k : (p.k : ℝ) = Y * E * X := side p pc
-  have nn : (p.n : ℝ) ≤ (p.k : ℝ) ^ 2 := by
-    simpa only [Fintype.card_fin, sq] using
-      p.P.card_le_area (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-  have first : 16 * p.n / E ^ 4 ≤ 16 * Y ^ 2 * e * X := by
-    apply (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left nn (by norm_num : (0 : ℝ) ≤ 16))
-      (by positivity : 0 ≤ E ^ 4)).trans_eq
-    rw [k, ← ex]
-    field_simp
-  have last : (K * d) ^ 2 * (C * κ * R * X + 10 * p.k) =
-      (K ^ 2 * C * κ + 10 * K ^ 2 * Y * e) * X := by
-    have ed : d ^ 2 * E = e := by
-      have rel : R * e = E := div_mul_cancel₀ _ ep.ne'
-      calc
-        _ = d ^ 2 * (R * e) := by rw [rel]
-        _ = e := by rw [← mul_assoc, dr, one_mul]
-    rw [k]
-    linear_combination K ^ 2 * C * κ * X * dr + 10 * K ^ 2 * Y * X * ed
-  rw [last, show A * E ^ 2 * (Real.sqrt (3 * α) * e) = A * Real.sqrt (3 * α) * X by
-      rw [← ex]; ring]
-  exact (add_le_add (add_le_add first le_rfl) le_rfl).trans_eq (by ring)
+/-- In units of X the low-angle remainder tends to zero at every width. -/
+theorem Limits.mass_bound {c : ℝ} {p : ℕ → Board c} {i : Fin 4} {l b : ℝ≥0∞}
+    {h : ℕ → ℝ≥0∞} (f : Limits p i l b h) (pc : 0 < c) (A α K C κ : ℝ) :
+    Tendsto (fun n =>
+      let q := p n
+      let E := q.E
+      let e := E ^ (-1 / 3 : ℝ)
+      let d := e ^ 2
+      let R := E / e
+      let X := E / d
+      (A * (E ^ 2 * (Real.sqrt (3 * α) * e) + E + Real.sqrt q.height) +
+        (K * d) ^ 2 * (C * κ * R * X)) / X)
+      atTop (𝓝 (A * Real.sqrt (3 * α) + K ^ 2 * C * κ)) := by
+  simpa only [Board.scale, Function.comp_def] using
+    (Rectangle.vertical_energy_limit pc A α K C κ).comp f.board_limit
 
 /-- A sufficiently small tolerance for the elementary power conditions
 exists for every fixed choice of constants. -/

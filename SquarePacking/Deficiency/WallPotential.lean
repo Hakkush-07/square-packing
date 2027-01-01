@@ -1,7 +1,6 @@
 module
 
 public import SquarePacking.Deficiency.WallPotential.Pointwise
-public import SquarePacking.Deficiency.LocalEstimates.Moments
 public import SquarePacking.Deficiency.PhysicalWindows.Uniform
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -10,7 +9,9 @@ import Mathlib.Tactic.Ring
 
 The translated average costs O(U times waste) in excess of the
 pointwise magnitude. The truncated second moment controls the
-remaining mass after division by the positive floor. -/
+remaining mass after division by the positive floor. Supplying that
+moment separately allows the same proof to use either an area estimate
+or a bound uniform in the width. -/
 
 @[expose] public section
 noncomputable section
@@ -34,11 +35,13 @@ private theorem line_budget {v : Point → ℝ≥0∞} (mv : Measurable v) {U : 
 /-- Use s² = cap + ξ e for the physical weights. No condition on the
 eligibility of a short step is needed anywhere in these integrals. -/
 theorem global_bounds :
-    ∃ C B : ℝ, 0 < C ∧ 0 < B ∧ ∀ {n : ℕ} {L δ E : ℝ} (P : Packing (Fin n) L L),
-      0 ≤ L → P.waste ≤ E → 1 ≤ E → 0 < δ → δ ≤ Real.pi / 8 →
+    ∃ C : ℝ, 0 < C ∧ ∀ {n : ℕ} {L δ : ℝ} (P : Packing (Fin n) L L),
+      0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
       ∀ {w : ℝ → ℝ} {γ ε U ξ e M cap s : ℝ}, Weight w γ ε →
         0 < U → 22 ≤ γ * U → 0 < ξ → 0 < e → 0 < M →
-        0 ≤ cap → cap + ξ * e ≤ s ^ 2 → 0 < s → s ≤ 1 →
+        0 ≤ cap → cap + ξ * e ≤ s ^ 2 →
+        ∀ {G : ℝ}, (∫⁻ z, ENNReal.ofReal (min ‖capField P.pinwheelCompletion δ z‖ (s ^ 2) ^ 2)) ≤
+          ENNReal.ofReal G →
         ∀ d : TransportDirection,
         let g := magnitude P.pinwheelCompletion δ d
         let f := endpoint P.pinwheelCompletion δ (fun x => w (x / U)) U (U - 12)
@@ -47,12 +50,11 @@ theorem global_bounds :
         Measurable f ∧ (∀ z, f z ∈ Icc 0 cap) ∧
           (∫⁻ z, ENNReal.ofReal (max (f z - g z) 0)) ≤ err ∧
           (∫⁻ z, ENNReal.ofReal (f z)) ≤ err +
-            ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal (16 * n / E ^ 4 + B * E ^ 2 * s) := by
+            ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal G := by
   obtain ⟨C,pc,lines⟩ := packing_lines
-  obtain ⟨B,pb,moment⟩ := LocalEstimates.lower_moments
-  refine ⟨2 * C,B,by positivity,pb,?_⟩
-  intro n L δ E P hl waste large hp hs w γ ε U ξ e M cap s weight pu wide px pe pM
-    nc scale ps ss d g f err
+  refine ⟨2 * C,by positivity,?_⟩
+  intro n L δ P hl hp hs w γ ε U ξ e M cap s weight pu wide px pe pM
+    nc scale G moment d g f err
   have pm : 0 < ∫ x, w x := by linarith [weight.mass,weight.narrow]
   obtain ⟨_,_,kernel⟩ := ShortSlope.rescale weight.smooth weight.range weight.support pm
   have wt := kernel (D := U - 12) pu (by linarith) (by linarith)
@@ -81,6 +83,6 @@ theorem global_bounds :
   have mm : Measurable (fun z => ENNReal.ofReal
       (min ‖capField P.pinwheelCompletion δ z‖ (s ^ 2) ^ 2)) :=
     (((field_regular hd hp hs).1.norm.min continuous_const).pow 2).measurable.ennreal_ofReal
-  exact ((physical_volume d).lintegral_comp mm).le.trans (moment P hl waste large hp hs ps ss).2
+  exact ((physical_volume d).lintegral_comp mm).le.trans moment
 
 end SquarePacking.Deficiency.WallPotential

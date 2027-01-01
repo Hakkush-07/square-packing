@@ -76,4 +76,21 @@ theorem critical_allocation (w : Budgets (critical ^ (-(8 / 3 : ℝ))) l b h) (s
   rw [scale critical_pos, critical_pow]
   norm_num
 
+/-- A single tested wall of cost at most W forces C ≥ critical / W.
+Dividing all three costs by W divides their product (L B)³ H² by W⁸. -/
+theorem Tests.critical_le_mul {L B H W : ℝ} (t : Tests L B H (C ^ (-(8 / 3 : ℝ))))
+    (hc : 0 < C) (hw : 0 < W) (hl : 0 ≤ L) (hb : 0 ≤ B) (hh : 0 ≤ H)
+    (cost : 2 * L + 2 * B + H ≤ W) : critical ≤ C * W := by
+  have lower := product_lower hl hb (Real.rpow_pos_of_pos hc _) t
+  rw [scale hc] at lower
+  have unit : 2 * (L / W) + 2 * (B / W) + H / W ≤ 1 := by
+    rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, ← add_div, div_le_one hw]
+    exact cost
+  have upper := product_upper (div_nonneg hl hw.le) (div_nonneg hb hw.le)
+    (div_nonneg hh hw.le) unit
+  apply (scale_iff (mul_pos hc hw)).mp
+  rw [scale (mul_pos hc hw), mul_pow, ← div_div]
+  exact (div_le_div_of_nonneg_right lower (pow_nonneg hw.le 8)).trans
+    (le_trans (le_of_eq (by ring)) upper)
+
 end SquarePacking.Deficiency.Wall

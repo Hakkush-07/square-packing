@@ -60,7 +60,7 @@ def fee (i : ℕ) := charge G.W (G.S i) (G.S (i + 1)) i G.u
 def difference (i : ℕ) (z : ℝ) :=
   (G.S (i + 1)).trace G.W i (-1) z - (G.S i).trace G.W i 1 z
 
-private theorem telescope (a b : ℕ → ℝ) (zero : b 0 = 0) (last : a k = 0) :
+theorem telescope (a b : ℕ → ℝ) (zero : b 0 = 0) (last : a k = 0) :
     (∑ i ∈ Finset.range (k + 1), (a i - b i)) =
       ∑ i ∈ Finset.range k, (a i - b (i + 1)) := by
   rw [Finset.sum_sub_distrib, Finset.sum_range_succ a, Finset.sum_range_succ' b,
@@ -89,19 +89,21 @@ private theorem local_bounds {t κ : ℝ} (nt : 0 ≤ t) (nk : 0 ≤ κ) (sk : �
 /-- A direct replacement for the area and midpoint estimates (O11)–(O14).
 The energy coefficient is one. The shift loss is absorbed at either end
 of the offset range, including the full overlap at zero. -/
-theorem price_bound {t κ : ℝ} (nt : 0 ≤ t) (nk : 0 ≤ κ) (sk : κ ≤ 1)
+theorem price_of_across {t κ P : ℝ}
+    (across : ∀ z, 2 * (∑ i ∈ Finset.range (k + 1), G.difference i z) ≤ P)
+    (nt : 0 ≤ t) (nk : 0 ≤ κ) (sk : κ ≤ 1)
     (budget : 6 * G.u ≤ κ * t) :
-    (1 - κ) * totalPrice c t k ≤ energy c k + projectionLoss c k e + 4 * G.trimming := by
+    (1 - κ) * totalPrice c t k ≤ P + 4 * G.trimming := by
   let I := Finset.range (k + 1)
   have int (i) (_ : i ∈ I) : Integrable (G.fee i) unitPeriod := charge_integrable ..
   have pt (z) : 2 * (∑ i ∈ I, G.fee i z) ≤
-      energy c k + projectionLoss c k e + 2 * G.trimming := by
+      P + 2 * G.trimming := by
     have b := Finset.sum_le_sum (s := I) fun i hi =>
       (G.local_bounds nt nk sk budget i hi).1 z
     rw [Finset.sum_add_distrib] at b
     unfold I at *
     unfold trimming
-    linarith only [G.across z, b]
+    linarith only [across z, b]
   have upper := integral_mono ((integrable_finsetSum I int).const_mul 2) (integrable_const _) pt
   rw [integral_const_mul, integral_finsetSum _ int, mean_const] at upper
   have cost := Finset.sum_le_sum (s := I) fun i hi =>
@@ -111,6 +113,11 @@ theorem price_bound {t κ : ℝ} (nt : 0 ≤ t) (nk : 0 ≤ κ) (sk : κ ≤ 1)
   unfold trimming at *
   unfold I at *
   linarith only [upper, cost]
+
+theorem price_bound {t κ : ℝ} (nt : 0 ≤ t) (nk : 0 ≤ κ) (sk : κ ≤ 1)
+    (budget : 6 * G.u ≤ κ * t) :
+    (1 - κ) * totalPrice c t k ≤ energy c k + projectionLoss c k e + 4 * G.trimming :=
+  G.price_of_across G.across nt nk sk budget
 
 end Scan
 

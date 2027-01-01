@@ -37,14 +37,14 @@ theorem twice {a : ℝ} {u : ℝ≥0∞} (ha : u ≤ ↑ₑ a) : 2 * u ≤ ↑�
 theorem thrice {a : ℝ} {u : ℝ≥0∞} (ha : u ≤ ↑ₑ a) : 3 * u ≤ ↑ₑ (3 * a) :=
   times (by norm_num) (by simp) ha
 
-theorem potential_bound {x ω w C B n : ℝ} {m : ℕ} (px : 0 < x)
+theorem potential_bound {x ω w C : ℝ} {m : ℕ} (px : 0 < x)
     (slow : 1 / ω ≤ x ^ (1 / 24 : ℝ)) (nw : 0 ≤ w) (waste : w ≤ x)
-    (cnt : n ≤ x ^ (11 / 2 : ℝ)) (hc : C ≤ x ^ (1 / 24 : ℝ))
-    (hb : B ≤ x ^ (1 / 24 : ℝ)) (steps : depth x ≤ m) :
+    (hc : C ≤ x ^ (1 / 24 : ℝ))
+    (steps : depth x ≤ m) :
     let e := x ^ (-1 / 3 : ℝ)
     let v := x ^ (-1 / 8 : ℝ)
     let U := x ^ (1 / 9 : ℝ)
-    (↑ₑ (C * U * w) + ↑ₑ ((ω * e)⁻¹) * ↑ₑ (16 * n / x ^ 4 + B * x ^ 2 * v)) /
+    (↑ₑ (C * U * w) + ↑ₑ ((ω * e)⁻¹) * ↑ₑ (x ^ (1 / 24 : ℝ) * x ^ 2 * v)) /
       (2 * m) ≤ ↑ₑ (potential x) := by
   intro e v U
   have d : 0 < depth x := by unfold depth; positivity
@@ -62,7 +62,7 @@ theorem potential_bound {x ω w C B n : ℝ} {m : ℕ} (px : 0 < x)
     · apply ENNReal.ofReal_le_ofReal
       rw [← one_div, ← div_div]
       exact div_le_div_of_nonneg_right slow ep.le
-    exact ENNReal.ofReal_le_ofReal (by gcongr)
+    exact le_rfl
   · apply mul_le_mul_right
     simpa using ENNReal.ofReal_le_ofReal steps
 

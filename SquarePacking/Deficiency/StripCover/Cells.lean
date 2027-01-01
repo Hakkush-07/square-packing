@@ -18,7 +18,7 @@ open scoped ENNReal
 
 namespace SquarePacking.Deficiency.StripCover
 
-private theorem cell_integral {j : ℕ} {m b e : ℝ} {F : ℝ → ℝ}
+theorem cell_integral {j : ℕ} {m b e : ℝ} {F : ℝ → ℝ}
     (nm : 0 ≤ m) (sm : m ≤ 1 / 2) (ne : 0 ≤ e)
     (nf : ∀ x, 0 ≤ F x) (hi : IntegrableOn F (Icc (j : ℝ) (j + 1)))
     (on_core : ∀ x ∈ core j m, b ≤ e + F x) :

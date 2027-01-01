@@ -2,12 +2,12 @@ module
 
 public import SquarePacking.CubePacking.Asymptotics.ShellBounds
 public import SquarePacking.CubePacking.Asymptotics.LocalConservation
+import SquarePacking.Geometry.Sqpack
 import Sqpack.RyuStairBound
 
 /-! # The cubic upper bound from Ryu's planar staircase
 
-Evan Daniel's packing certificate uses the image of the centered unit square under
-a rotation and translation. Its closed tiles coincide exactly with our tiles. -/
+Use the square case of `packsRect_iff` to read Evan Daniel's packing certificate. -/
 
 public section
 noncomputable section
@@ -16,27 +16,11 @@ open Filter Asymptotics Set MeasureTheory
 
 namespace SquarePacking
 
-private theorem certificate_tile_eq (q : UnitSquare) :
-    UnitSquarePacking.unitSq q.center q.angle = q.closedTile := by
-  rw [UnitSquarePacking.unitSq_eq_setOf]
-  ext p
-  simp only [UnitSquare.closedTile, mem_preimage, mem_prod, mem_Icc, mem_ofPred_eq, abs_le,
-    UnitSquare.coord]
-
-private theorem packing_of_staircase {n : ℕ} {s : ℝ} (h : UnitSquarePacking.Packs n s) :
-    Nonempty (Packing (Fin n) s s) := by
-  obtain ⟨c, a, hc, hd⟩ := h
-  let Q (i : Fin n) : UnitSquare := ⟨c i, a i⟩
-  have he (i) : UnitSquarePacking.unitSq (c i) (a i) = (Q i).closedTile := certificate_tile_eq (Q i)
-  refine ⟨⟨Q, fun i => ?_, fun i j hij => ?_⟩⟩
-  · simpa only [he, UnitSquarePacking.container, rect] using hc i
-  · simpa only [he, UnitSquare.interior_closedTile] using hd hij
-
 /-- A finite packing witness on any side strictly below k gives an upper bound
 on the deletion threshold. The witness is also meaningful when its count is zero. -/
 private theorem cStar_lt_of_staircase {k c : ℕ} (hk : 0 < k) {s : ℝ} (hsk : s < k)
     (h : UnitSquarePacking.Packs (k ^ 2 - c) s) : cStar k < c := by
-  obtain ⟨P⟩ := packing_of_staircase h
+  obtain ⟨P⟩ := packs_iff.mp h
   let t := max 0 s
   let P' : Packing (Fin (k ^ 2 - c)) t t :=
     { P with contained := fun i p hp =>

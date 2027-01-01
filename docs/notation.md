@@ -2,7 +2,7 @@
 
 [All results](../README.md#results) · [Lean library](lean.md) · [Notation in the papers](#notation-in-the-papers)
 
-For the quantities below, **a subscript gives the dimension** and **a parenthesized superscript limits the number of orientations**.
+In the table below, **a numeric subscript gives the dimension** and **a parenthesized superscript limits the number of orientations**. The [rectangle thresholds](#rectangle-deficiency) use $x$ for the width direction and $\mathrm{rect}$ when either side may shrink.
 
 For example, [eight unit cubes](finite-cube-packing.md#results-by-count) fill a cube of side two, so $s_3(8)=2$. [Eight unit squares](finite-square-packing.md#results-by-count) need side three even with unrestricted rotation. An upright grid attains it, so $s^{(3)}(8)=3$.
 
@@ -31,6 +31,8 @@ s(n)\le x\quad\Longleftrightarrow\quad n\le P(x),
 
 For example, $P(k)=k^2$ and $W(k)=0$. The [first extra square](adding-squares.md#the-first-extra-square) fits when the side reaches $k+\delta_k$, where $\delta_k=s(k^2+1)-k$.
 
+For [two-sided rectangle waste](wasted-space.md#two-sided-rectangle-waste), $\nu(a,b)$ is the [largest count](../SquarePacking/Deficiency/StrictRectangle.lean#L32) that fits with width strictly below $a$ and height strictly below $b$. In particular $\nu(k,k)=P(k^-)$ for positive integers. The [left fractional part](../SquarePacking/WastedSpace/TwoSided.lean#L26) $\Delta(t)=t+1-\lceil t\rceil$ equals the usual fractional part between integers and equals one at an integer.
+
 [`minimumSide`](../SquarePacking/Deficiency/Basic.lean#L77) · [Attainment](../SquarePacking/Deficiency/Basic.lean#L125) · [`packingNumber`](../SquarePacking/Geometry/Basic.lean#L236) · [`minimumWaste`](../SquarePacking/Geometry/Basic.lean#L255) · [`minimumRectWaste`](../SquarePacking/WastedSpace/UniformWaste.lean#L59)
 
 ## Grid deficiency
@@ -45,9 +47,26 @@ At side three, $P(3)=9$. [Five squares fit below three and six require three](gr
 
 For a fixed number $d$ of deletions, [$K(d)$](grid-deficiency.md#fixed-deletion-thresholds) is the least positive integer $K$ with $K^2>d$ such that $s(k^2-d)=k$ for **every** integer $k\ge K$. Thus $K(0)=1$. Write $c_{\min}(k)=\min_{n\ge k}c^\ast(n)$ for the minimum on the tail. For $k\ge1$ the [inverse law](grid-deficiency.md#the-last-failure) is $K(d)\le k\iff d\le c_{\min}(k)$, even if $c^\ast$ sometimes decreases.
 
-For a rectangle with positive integer sides $a,b$, [horizontal compression](../SquarePacking/Deficiency/Compression.lean#L22) reduces the width $a$ while keeping the height $b$ fixed. Its deletion cost is [`horizontalDeficiency`](../SquarePacking/Deficiency/Compression.lean#L41), written $D_x(a,b)$.
-
 [`strictPackingNumber`](../SquarePacking/Deficiency/Basic.lean#L152) · [`packingDeficiency`](../SquarePacking/Deficiency/Basic.lean#L158) · [`cStar`](../SquarePacking/Deficiency/Basic.lean#L162) · [Difference of one](../SquarePacking/Deficiency/Basic.lean#L189) · [Left limit of waste](../SquarePacking/Deficiency/Basic.lean#L226)
+
+### Rectangle deficiency
+
+Start with a positive integer $a\times b$ grid and allow the remaining squares to move and rotate. Write $x,y$ for the new width and height. The [deletion cost](grid-deficiency.md#rectangle-deficiency) depends on which inequalities must be strict.
+
+| Goal | Allowed dimensions | Fewest deletions | At $a=b=k$ |
+| --- | --- | --- | --- |
+| [Shorten the width](../SquarePacking/Deficiency/Compression.lean#L41) | $x<a$, $y\le b$ | $D_x(a,b)$ | $d(k)$ |
+| [Shorten either side](../SquarePacking/Deficiency/Rectangle/Basic.lean#L105) | $x\le a$, $y\le b$, with at least one strict | $D_{\mathrm{rect}}(a,b)$ | $d(k)$ |
+| [Shorten both sides](wasted-space.md#two-sided-rectangle-waste) | $x<a$, $y<b$ | $ab-\nu(a,b)$ | [$D(k)$](../SquarePacking/Deficiency/StrictRectangle.lean#L70) |
+
+Swapping axes gives the cost $D_x(b,a)$ of shortening the height. Under [Daniel’s convention](../SquarePacking/Deficiency/Rectangle/Daniel.lean#L14), $c_{\mathrm{rect}}^\ast(a,b)$ is the largest deletion count that still forces both original dimensions. Thus
+
+```math
+D_{\mathrm{rect}}(a,b)=\min\lbrace D_x(a,b),D_x(b,a)\rbrace
+=c_{\mathrm{rect}}^\ast(a,b)+1.
+```
+
+In [Sharp grid deficiency in rectangles](../papers/sharp-grid-deficiency-in-rectangles.pdf), $m=\min(a,b)$ is the shorter side and $\kappa=32/18^{3/8}$ is the leading coefficient for $D_{\mathrm{rect}}(a,b)$ in units of $m^{3/8}$. On a square, $d(k)=D_x(k,k)$ allows one side to stay at $k$. [Its ratio to $D(k)$ tends to $1/2$](grid-deficiency.md#shrinking-one-side-of-a-square).
 
 ## Orientations and tilt
 

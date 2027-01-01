@@ -31,10 +31,10 @@ appropriate half and lies on the correct side of the middle cut. -/
 def Located (q : Board c) (i : Fin 4) (G : Finset ℤ) :=
   let t := q.time (across (direction i))
   ∀ a ∈ G, ∀ x ∈ Icc (a * q.radius) (a * q.radius + q.radius),
-    x ∈ half q.k (far i) ∧
+    x ∈ half q.height (far i) ∧
       (x ∈ Icc (-5 : ℝ) (q.k + 5) → x ∈ Icc (first t (far i)) (last q.k t (far i)))
 
-private theorem locate {q : Board c} {F : Finset ℤ} {z : ℝ} (hz : z ∈ band q.k q.E (far i))
+private theorem locate {q : Board c} {F : Finset ℤ} {z : ℝ} (hz : z ∈ band q.height q.E (far i))
     (short : q.radius ≤ q.E ^ 2) :
     ∃ G ⊆ F, Located q i G ∧
       ∀ a ∈ F, (cell q.radius a ∩ Icc (first z (far i)) (last q.k z (far i))).Nonempty → a ∈ G := by
@@ -46,16 +46,16 @@ private theorem locate {q : Board c} {F : Finset ℤ} {z : ℝ} (hz : z ∈ band
   intro t a ha x ax
   obtain ⟨y, ay, jy⟩ := (Finset.mem_filter.mp ha).2
   have near := (q.cut (across (direction i))).near
-  change t ∈ Icc ((q.k : ℝ) / 2 - q.E ^ 2) ((q.k : ℝ) / 2 + q.E ^ 2) at near
+  change t ∈ Icc ((q.height : ℝ) / 2 - q.E ^ 2) ((q.height : ℝ) / 2 + q.E ^ 2) at near
   have left : x ≤ y + q.E ^ 2 := by linarith [ax.2, ay.1]
   have right : y < x + q.E ^ 2 := by linarith [ax.1, ay.2]
   cases side : far i
   · simp only [J, first, last, band, side, Bool.false_eq_true, ↓reduceIte] at jy hz
-    exact ⟨show x ≤ q.k / (2 : ℝ) by linarith [jy.2, hz.2, sq_nonneg q.E],
+    exact ⟨show x ≤ q.height / (2 : ℝ) by linarith [jy.2, hz.2, sq_nonneg q.E],
       fun hx => show x ∈ Icc (-5) t from
         ⟨by linarith [hx.1], by linarith [jy.2, hz.2, near.1]⟩⟩
   · simp only [J, first, last, band, side, ↓reduceIte] at jy hz
-    exact ⟨show ¬x ≤ q.k / (2 : ℝ) by linarith [jy.1, hz.1, sq_nonneg q.E],
+    exact ⟨show ¬x ≤ q.height / (2 : ℝ) by linarith [jy.1, hz.1, sq_nonneg q.E],
       fun hx => show x ∈ Icc t (q.k + 5) from
         ⟨by linarith [jy.1, hz.1, near.2], by linarith [hx.2]⟩⟩
 
@@ -78,12 +78,12 @@ structure Sample (q : Board c) (i : Fin 4) (A T K α : ℝ) (m : ℕ) where
 
 /-- No geometric hypotheses on the strips or exclusions remain.
 The number of strips and the tilt bound are fixed before α decreases. -/
-theorem Limits.samples (f : Limits p i l b h) (pc : 0 < c) {A ξ : ℝ}
-    (pa : 0 < A) (px : 0 < ξ) :
+theorem Limits.samples (f : Limits p i l b h) (pc : 0 < c)
+    (tests : HasPassages p (direction i)) {A ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) :
     ∃ N K : ℝ, 0 < N ∧ 0 < K ∧ ∀ {α : ℝ}, 0 < α → α ≤ 1 / 4 → ∀ᶠ n in atTop,
       ∀ m, ∃ s : Sample (p n) i A ((l.toReal * b.toReal / 2 + ξ) / c ^ (-(8 / 3 : ℝ))) K α m,
         (s.G.card : ℝ) ≤ N := by
-  obtain ⟨ε, pe, pick⟩ := f.selection pc pa px
+  obtain ⟨ε, pe, pick⟩ := f.selection pc tests pa px
   obtain ⟨N, pn, strips⟩ := f.strips pc pe
   obtain ⟨K, pk, traces⟩ := f.traces pc pe pn
   refine ⟨N, K, pn, pk, ?_⟩

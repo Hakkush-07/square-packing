@@ -4,10 +4,16 @@ module
 public import SquarePacking.WastedSpace
 public import SquarePacking.WastedSpace.BelowInteger
 public import SquarePacking.WastedSpace.BelowInteger.Deletions
+public import SquarePacking.WastedSpace.TwoSided
 public import SquarePacking.WastedSpace.Transition
 public import SquarePacking.WastedSpace.Row
 public import SquarePacking.Deficiency
 public import SquarePacking.Deficiency.Asymptotics
+public import SquarePacking.Deficiency.Rectangle
+public import SquarePacking.Deficiency.Rectangle.Daniel
+public import SquarePacking.Deficiency.Rectangle.Estimates
+public import SquarePacking.Deficiency.Rectangle.Ratio
+public import SquarePacking.Deficiency.Rectangle.Uniform
 public import SquarePacking.Deficiency.Coefficients
 public import SquarePacking.Deficiency.Effective.Bound
 public import SquarePacking.Deficiency.SharpLimit

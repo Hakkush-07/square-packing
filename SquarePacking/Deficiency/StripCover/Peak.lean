@@ -71,19 +71,29 @@ private theorem central_integrable (q : UnitSquare) {T : Set ℝ} (ft : volume T
     IntegrableOn (central q) T :=
   (integrableOn_const ft).indicator q.measurableSet_chordBand
 
-private theorem counted (hc : P.StrictlyCompressed) (S : Finset (Fin n)) (y : ℝ) :
+/-- Only the tiles meeting the tested rows have to fit in the shorter width. -/
+def ShortOn (P : Packing (Fin n) k k) (S : Finset (Fin n)) : Prop :=
+  1 ≤ P.waste ∧ ∃ x : ℝ, 0 < x ∧ x < k ∧ ∀ i ∈ S, (P.tile i).closedTile ⊆ rect x k
+
+theorem short_on (hk : 0 < k) (hc : P.StrictlyCompressed) (S : Finset (Fin n)) :
+    ShortOn P S := by
+  refine ⟨P.one_le_waste_of_strictlyCompressed hk hc, ?_⟩
+  obtain ⟨x, px, lt, sub⟩ := hc
+  exact ⟨x, px, lt, fun i _ => sub i⟩
+
+private theorem counted (S : Finset (Fin n)) (hc : ShortOn P S) (y : ℝ) :
     ∑ i ∈ S, central (P.tile i) y ≤ (k : ℝ) - 1 := by
   classical
-  obtain ⟨x, hx, hxk, sub⟩ := hc
-  let R : Packing (Fin n) x k := ⟨P.tile, sub, P.disjoint⟩
+  obtain ⟨x, hx, hxk, sub⟩ := hc.2
   let s := S.filter fun i => y ∈ (P.tile i).chordBand
   have lt : (s.card : ℝ) < k := calc
     _ = ∑ _ ∈ s, (1 : ℝ) := by simp
     _ ≤ ∑ i ∈ s, (P.tile i).chordLength y := Finset.sum_le_sum fun i h =>
       (P.tile i).one_le_chordLength_on_band (Finset.mem_filter.mp h).2
-    _ ≤ ∑ i, (R.tile i).chordLength y := Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.subset_univ s) fun i _ _ => (P.tile i).chordLength_nonneg y
-    _ < _ := (R.sum_chordLength_le_width hx.le y).trans_lt hxk
+    _ ≤ volume.real (Icc 0 x) := P.sum_chordLength_le_measure s y measure_Icc_lt_top.ne
+      (fun i hi _ hz => (sub i (Finset.mem_filter.mp hi).1
+        ((P.tile i).openTile_subset_closedTile (a := (_, y)) hz)).1)
+    _ < _ := by simpa [Real.volume_real_Icc, max_eq_left hx.le] using hxk
   have card : (s.card : ℝ) + 1 ≤ k := by
     exact_mod_cast Nat.succ_le_of_lt (show s.card < k by exact_mod_cast lt)
   simp only [central, Set.indicator, Finset.sum_boole]
@@ -132,9 +142,9 @@ private theorem tile_bound {T : Set ℝ} (ht : MeasurableSet T) (ft : volume T �
 /-- Any common upper bound M for the column magnitudes satisfies this estimate
 if e bounds the tile-to-column errors. The first two terms measure the area of
 the test rows left uncovered by the selection. No lower bound on shortening enters. -/
-theorem local_peak :
-    ∃ C > (0 : ℝ), ∀ {k n : ℕ} (P : Packing (Fin n) k k), 0 < k → P.StrictlyCompressed →
-      ∀ {S : Finset (Fin n)} {T A : Set ℝ} {M : ℝ} {e : Fin n → ℝ},
+theorem local_peak_on :
+    ∃ C > (0 : ℝ), ∀ {k n : ℕ} (P : Packing (Fin n) k k), ∀ {S : Finset (Fin n)}, ShortOn P S →
+      ∀ {T A : Set ℝ} {M : ℝ} {e : Fin n → ℝ},
       MeasurableSet T → volume T ≠ ⊤ → T ⊆ middleHeights k →
       MeasurableSet A → volume A ≠ ⊤ →
       (∀ i ∈ S, ∀ y, 0 < (P.tile i).chordLength y → y ∈ A) →
@@ -146,8 +156,8 @@ theorem local_peak :
   classical
   obtain ⟨C, pos, width⟩ := defect_width
   refine ⟨C, pos, ?_⟩
-  intro k n P hk hc S T A M e ht ft mt ha fa cover small hm ne bound
-  have hw := P.one_le_waste_of_strictlyCompressed hk hc
+  intro k n P S hc T A M e ht ft mt ha fa cover small hm ne bound
+  have hw := hc.1
   have card := charged_count ha fa cover (by positivity) (width P hw)
   have charge : ∑ i ∈ S, (P.tile i).chordWeight k ≤
       M * (volume.real A * (C * P.waste ^ (5 / 3 : ℝ))) + ∑ i ∈ S, e i := by
@@ -168,10 +178,24 @@ theorem local_peak :
     exact h.trans (add_le_add (mul_le_mul_of_nonneg_left card hm) le_rfl)
   have norm (i : Fin n) (_ : i ∈ S) := central_integrable (P.tile i) ft
   have total := setIntegral_mono_on (integrable_finsetSum S norm) (integrableOn_const ft)
-    ht (fun y _ => counted hc S y)
+    ht (fun y _ => counted S hc y)
   rw [integral_finsetSum _ norm, setIntegral_const, smul_eq_mul] at total
   have h := Finset.sum_le_sum fun i hi => tile_bound ht ft mt (P.tile i) (small i hi)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at h
   linarith only [h, charge, total]
+
+theorem local_peak :
+    ∃ C > (0 : ℝ), ∀ {k n : ℕ} (P : Packing (Fin n) k k), 0 < k → P.StrictlyCompressed →
+      ∀ {S : Finset (Fin n)} {T A : Set ℝ} {M : ℝ} {e : Fin n → ℝ},
+      MeasurableSet T → volume T ≠ ⊤ → T ⊆ middleHeights k →
+      MeasurableSet A → volume A ≠ ⊤ →
+      (∀ i ∈ S, ∀ y, 0 < (P.tile i).chordLength y → y ∈ A) →
+      (∀ i ∈ S, (P.tile i).inclination ≤ 1 / 16) →
+      0 ≤ M → (∀ i ∈ S, 0 ≤ e i) → (∀ i ∈ S, (P.tile i).inclination ≤ M + e i) →
+      volume.real T ≤ k * volume.real T - (∑ i ∈ S, ∫ y in T, (P.tile i).chordLength y) +
+        (∑ i ∈ S, (P.tile i).inclination ^ 2) + 2 * (∑ i ∈ S, e i) +
+        2 * M * volume.real A * (C * P.waste ^ (5 / 3 : ℝ)) := by
+  obtain ⟨C, pc, use⟩ := local_peak_on
+  exact ⟨C, pc, fun P hk hc => use P (short_on hk hc _)⟩
 
 end SquarePacking.Deficiency.StripCover

@@ -58,12 +58,14 @@ theorem cutoffs {c : ℝ} (pc : 0 < c) :
 
 /-- For each retained physical line the cut precedes the test. Both
 subintervals cover a period up to the same tolerance τ. -/
-def Passages (line : Line) (k : ℕ) (E ε τ B K : ℝ) : Prop :=
+def PassagesOn (line : Line) (n k : ℕ) (E ε τ B K : ℝ) : Prop :=
   let δ := E ^ (-1 / 12 : ℝ)
   let ν := E ^ (-5 / 6 : ℝ)
   ∃ U : Set ℝ, MeasurableSet U ∧ volume U ≤ ENNReal.ofReal (ε * k) ∧
-    ∀ y ∈ Icc (0 : ℝ) k, y ∉ U → ∃ j ≤ k, ∀ f : ℝ → ℝ, Test f B K →
-      (∫ z in (0 : ℝ)..1, f z) - τ ≤ min (line δ ν y f 0 j) (line δ ν y f j k)
+    ∀ y ∈ Icc (0 : ℝ) k, y ∉ U → ∃ j ≤ n, ∀ f : ℝ → ℝ, Test f B K →
+      (∫ z in (0 : ℝ)..1, f z) - τ ≤ min (line δ ν y f 0 j) (line δ ν y f j n)
+
+abbrev Passages (line : Line) (k : ℕ) := PassagesOn line k k
 
 theorem Covers.passages {line : Line} {k : ℕ} {E ε τ B K D : ℝ}
     (h : Covers line k ε (loss D k))

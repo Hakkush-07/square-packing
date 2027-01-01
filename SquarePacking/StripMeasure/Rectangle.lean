@@ -1,6 +1,7 @@
 module
 
 public import SquarePacking.StripMeasure.Measure
+import SquarePacking.Deficiency.StrictRectangle
 
 /-! # The rectangle obstruction by the strip measure
 
@@ -90,16 +91,8 @@ Here `Δ(x) = x + 1 - ⌈x⌉`. -/
 theorem rectangle_bound_symmetric {n : ℕ} {a b a' b' : ℝ} (P : Packing (Fin n) a' b')
     (ha : 3 ≤ a) (hb : 3 ≤ b) (ha' : a' < a) (hb' : b' < b) :
     (n : ℝ) < a * b - max (a + 1 - ⌈a⌉₊) (b + 1 - ⌈b⌉₊) := by
-  let swapped : Packing (Fin n) b' a' := {
-    tile := fun i => (P.tile i).swapAxes
-    contained := fun i p hp => by
-      rw [UnitSquare.closedTile_swapAxes] at hp
-      exact ⟨(P.contained i hp).2, (P.contained i hp).1⟩
-    disjoint := fun i j hij => by
-      simp only [UnitSquare.openTile_swapAxes]
-      exact Set.disjoint_left.mpr fun _ hi hj => Set.disjoint_left.mp (P.disjoint hij) hi hj }
   have h₁ := rectangle_bound P (by linarith : 2 ≤ a) hb ha' hb'
-  have h₂ := rectangle_bound swapped (by linarith : 2 ≤ b) ha hb' ha'
+  have h₂ := rectangle_bound P.swapAxes (by linarith : 2 ≤ b) ha hb' ha'
   rw [Nat.cast_sub (Nat.one_le_ceil_iff.mpr (by linarith : 0 < a)), Nat.cast_one] at h₁
   rw [Nat.cast_sub (Nat.one_le_ceil_iff.mpr (by linarith : 0 < b)), Nat.cast_one] at h₂
   rcases le_total (a + 1 - (⌈a⌉₊ : ℝ)) (b + 1 - (⌈b⌉₊ : ℝ)) with h | h

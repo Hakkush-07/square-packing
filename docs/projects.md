@@ -23,11 +23,14 @@ Version 275 includes the [688-square packing](goebel-packings.md#changing-the-ou
 | Original work | How it is used here |
 | --- | --- |
 | [Bounds just above an integer](https://github.com/jlevy/squares/issues/1245) | The proof of the [sharp $k^{-2/5}$ bound](adding-squares.md#the-first-extra-square) uses Daniel’s [signed tile inequality](../vendor/evand/above-int/AboveInt/SignedTileBound.lean#L1869) and his [bound on tilt energy in terms of waste outside the slits](../vendor/evand/above-int/AboveInt/SlitEnergy.lean#L739). |
-| [Ryu’s planar staircase, formalized by Daniel](https://evand.github.io/square-packing/k2c/) | The planar exponent $2/5$ gives the earlier [cubic upper bound with exponent $7/5$](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73). The [bound with exponent $11/8$](cubic-asymptotics.md#the-shell-construction-and-strict-compression) uses the four-orientation construction. |
+| [Ryu’s planar staircase, formalized by Daniel](https://evand.github.io/square-packing/k2c/) | The planar exponent $2/5$ gives the earlier [cubic upper bound with exponent $7/5$](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L57). The [bound with exponent $11/8$](cubic-asymptotics.md#the-shell-construction-and-strict-compression) uses the four-orientation construction. |
+| [Daniel’s rectangle convention](../vendor/evand/Sqpack/Conjectures.lean#L214) | The [packing definitions agree](../SquarePacking/Geometry/Sqpack.lean#L26). Lean identifies [exactly which deletions preserve optimality](../SquarePacking/Deficiency/Rectangle/Daniel.lean#L14) in terms of [rectangle deficiency](grid-deficiency.md#rectangle-deficiency). |
 
 [Daniel’s source revisions, local changes and license](../vendor/evand/README.md)
 
 **[Hiroaki Hosono](https://github.com/wand125/square-packing)** developed covering measures and periodic walls used in the [sharp half-integer minimum](wasted-space.md#how-little-can-half-a-unit-cost). The [certificate notes](../verification/external/square-packing/PROVENANCE.md#periodic-fields-and-verifier) describe how these ideas combine with Joost de Winter’s repeated strips. His [Theorem 2 and §10](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md) give the upper estimate used in the [grid deficiency limit](grid-deficiency.md#the-limiting-grid-deficiency).
+
+The [rectangle upper bound](grid-deficiency.md#one-band-for-an-upper-bound) uses the right band from the same construction. The [verification guide](verification.md#the-right-band-estimate) identifies the count and estimates for each end before Hosono sums over both bands.
 
 In higher dimensions Hosono’s centre criterion handles two hypercubes through dimension six. The [extension to dimension seven](hypercube-packing.md#two-cubes-through-dimension-seven) uses separate certificates. [Source and checks](../verification/external/dimension-seven/README.md) · [License](../verification/external/dimension-seven/Hosono-MIT-LICENSE)
 

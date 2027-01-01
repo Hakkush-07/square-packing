@@ -25,12 +25,14 @@ open Spans Charging PhysicalWindows WallReturn
 /-- W16 for either order. The integer m counts the height steps
 available for cancellation inside the enlarged rectangle. -/
 theorem w16 :
-    ∃ C B V : ℝ, 0 < C ∧ 0 < B ∧ 0 < V ∧
-    ∀ {n : ℕ} {L δ E : ℝ} (P : Packing (Fin n) L L),
-      0 ≤ L → P.waste ≤ E → 1 ≤ E → 0 < δ → δ ≤ Real.pi / 8 →
+    ∃ C V : ℝ, 0 < C ∧ 0 < V ∧
+    ∀ {n : ℕ} {L δ : ℝ} (P : Packing (Fin n) L L),
+      0 ≤ L → 0 < δ → δ ≤ Real.pi / 8 →
       ∀ {w : ℝ → ℝ} {γ ε U ξ e M cap s : ℝ}, Weight w γ ε →
         0 < U → 22 ≤ γ * U → 0 < ξ → 0 < e → 0 < M →
-        0 ≤ cap → cap + ξ * e ≤ s ^ 2 → 0 < s → s ≤ 1 →
+        0 ≤ cap → cap + ξ * e ≤ s ^ 2 →
+        ∀ {G : ℝ}, (∫⁻ z, ENNReal.ofReal (min ‖capField P.pinwheelCompletion δ z‖ (s ^ 2) ^ 2)) ≤
+          ENNReal.ofReal G →
       let tile := P.pinwheelCompletion
       ∀ {l r : ℝ} {F : Flows tile δ l} {d : TransportDirection}
         {α : Type} [Countable α] {T : α → Tube tile δ}
@@ -58,7 +60,7 @@ theorem w16 :
       let q := response T (shortFamily F w U |h| B₀ ξ (e * U)) l r U M cap dir
       let translation := ENNReal.ofReal (C * U * P.waste)
       let total := translation +
-        ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal (16 * n / E ^ 4 + B * E ^ 2 * s)
+        ENNReal.ofReal ((ξ * e)⁻¹) * ENNReal.ofReal G
       let dist := (ENNReal.ofReal (2 * (2 * δ * |h|)) + ENNReal.ofReal (2 * (2 * (p * u)))) *
         ENNReal.ofReal (V * P.waste)
       pairMass (Icc y t) S (g ∘ Z) (g ∘ Z') (jumpPart b) ≤
@@ -68,17 +70,17 @@ theorem w16 :
           ((translation + ENNReal.ofReal cap * flux F dir h) + dist)) +
         (ENNReal.ofReal rate * pairMass (Icc y t) S (g ∘ Z) (g ∘ Z') Spans.difference +
           ENNReal.ofReal H * (volume R + ENNReal.ofReal 10 * volume S)) := by
-  obtain ⟨C,B,pc,pb,estimate⟩ := WallPotential.global_bounds
+  obtain ⟨C,pc,estimate⟩ := WallPotential.global_bounds
   obtain ⟨V,pv,lines⟩ := packing_lines
-  refine ⟨C,B,V,pc,pb,pv,?_⟩
-  intro n L δ E P hl waste large hp hs w γ ε U ξ e M cap s weight pu wide px pe pM nc
-    scale ps ss tile l r F d α _ T cost y t h H b p u a c rate S R dir g Z Z' φ link
+  refine ⟨C,V,pc,pv,?_⟩
+  intro n L δ P hl hp hs w γ ε U ξ e M cap s weight pu wide px pe pM nc
+    scale G moment tile l r F d α _ T cost y t h H b p u a c rate S R dir g Z Z' φ link
     budget hy ht span pos small pp near nb nr ms mr safe room top read m pm J inside B₀
     q translation total dist
   have hd := P.pinwheelCompletion_disjoint hl hl
   obtain ⟨v,mv,sum,hor,vert⟩ := lines P hl hp hs dir
-  obtain ⟨mf,range,excess,all⟩ := estimate P hl waste large hp hs weight pu wide px pe pM
-    nc scale ps ss dir
+  obtain ⟨mf,range,excess,all⟩ := estimate P hl hp hs weight pu wide px pe pM
+    nc scale moment dir
   have fin : (∫⁻ z, ENNReal.ofReal (φ z)) ≠ ∞ :=
     ne_top_of_le_ne_top (by finiteness) all
   have pay := masked_bill (B := B₀) (weight := w) (U := U) (M := M) (cap := cap)

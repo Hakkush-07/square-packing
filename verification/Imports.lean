@@ -83,6 +83,43 @@ def main : IO Unit := do
       -- path, middle-angle or signed-block arguments.
       (`Deficiency.SharpLimit, [`Deficiency.Coefficients.Paths, `Deficiency.Coefficients.Charging,
         `Deficiency.Coefficients.Middle, `Deficiency.Coefficients.Blocks]),
+      -- Padding uses only packing geometry. The order bounds work independently
+      -- of the sharp coefficient and the translation to Daniel's predicate.
+      (`Deficiency.Rectangle.Padding, [`Deficiency.Asymptotics, `WastedSpace.TwoSided,
+        `Geometry.Sqpack]),
+      (`Deficiency.Rectangle, [`Deficiency.SharpLimit, `Deficiency.WallSequence,
+        `Deficiency.Rectangle.Band, `Geometry.Sqpack]),
+      -- The band argument uses packing and padding independently of the
+      -- lower bounds. The scale optimization is pure real arithmetic.
+      (`Deficiency.Rectangle.Upper, [`Deficiency.Rectangle, `Deficiency.SharpLimit,
+        `Deficiency.WallSequence, `Deficiency.Asymptotics, `WastedSpace.TwoSided]),
+      (`Deficiency.Rectangle.Optimization, [`Deficiency.Rectangle.Band, `Geometry.Basic]),
+      -- Choosing the horizontal witness uses the common board construction,
+      -- independently of both the band input and the four-wall conclusion.
+      (`Deficiency.Rectangle.Boards, [`Deficiency.Rectangle.Band, `Deficiency.WallSequence,
+        `Deficiency.SharpLimit]),
+      (`Deficiency.WallSequence, [`Deficiency.Rectangle.Band, `Deficiency.Rectangle.Boards]),
+      -- The two-wall argument is independent of the shape of the board.
+      -- Only the ratio to ordinary square compression imports the square limit.
+      (`Deficiency.Rectangle.TwoWalls, [`Deficiency.WallSequence.Board,
+        `Deficiency.Rectangle.Band, `Deficiency.Rectangle.Boards]),
+      (`Deficiency.Rectangle.Lower, [`Deficiency.Rectangle.Upper, `Deficiency.Rectangle.Band,
+        `Deficiency.Rectangle.Optimization, `Deficiency.SharpLimit, `Deficiency.WallSequence]),
+      (`Deficiency.Rectangle.Diagonal, [`Deficiency.SharpLimit, `Deficiency.WallSequence]),
+      -- Local estimates on wide rectangles use only the field and packing
+      -- estimates, independently of either limiting deficiency theorem.
+      (`Deficiency.Rectangle.Estimates, [`Deficiency.Rectangle.Band, `Deficiency.Rectangle.Lower,
+        `Deficiency.WallSequence.Board, `Deficiency.WallSequence, `Deficiency.SharpLimit]),
+      -- Strips and columns precede the cut, passage and wall arguments.
+      (`Deficiency.Rectangle.UniformBlocks, [`Deficiency.Rectangle.Band, `Deficiency.Rectangle.Lower,
+        `Deficiency.OrderedCover, `Deficiency.WallSequence, `Deficiency.SharpLimit]),
+      -- The full-width cut is chosen before the wall tests. The uniform
+      -- lower bounds use neither the single band nor the square limit.
+      (`Deficiency.Rectangle.Passages, [`Deficiency.WallSequence.Board, `Deficiency.Rectangle.Band,
+        `Deficiency.Rectangle.Lower, `Deficiency.WallSequence, `Deficiency.SharpLimit]),
+      (`Deficiency.Rectangle.Directional, [`Deficiency.Rectangle.Upper, `Deficiency.Rectangle.Band,
+        `Deficiency.Rectangle.Optimization, `Deficiency.SharpLimit, `Deficiency.WallSequence]),
+      (`Deficiency.Rectangle.Uniform, [`Deficiency.SharpLimit, `Deficiency.WallSequence]),
       -- The explicit cover only needs the elementary covering problem.
       (`SquareCovering.Construction.UpperBound, [`SquareCovering.Attainment,
         `SquareCovering.Enlargement, `SquareCovering.Lower.Transfer, `WastedSpace]),

@@ -18,7 +18,7 @@ namespace SquarePacking.Deficiency.Ordered
 
 variable {a : ℕ → Arc} {n : ℕ} {t M P R η : ℝ}
 
-private theorem column_error (b : Arc) (ht : 0 ≤ t) (hb : |b.tilt| ≤ M) :
+theorem column_error (b : Arc) (ht : 0 ≤ t) (hb : |b.tilt| ≤ M) :
     |b.coeff t * b.travel - b.tilt ^ 2| ≤
       M * |b.travel - b.tilt| + t * |b.tilt| := by
   rw [show b.coeff t * b.travel - b.tilt ^ 2 =

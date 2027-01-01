@@ -31,17 +31,20 @@ variable {q : Board c} {F ρ θ α : ℝ} {j : ℕ}
 structure Ready (q : Board c) (i : Fin 4) (j : ℕ) (K F : ℝ) : Prop where
   tested : j ≤ q.r
   cheap : q.highCost j i ≤ 5
-  count : (q.n : ℝ) ≤ q.E ^ (11 / 2 : ℝ)
+  energy : let δ := q.E ^ (-1 / 12 : ℝ)
+           let v := q.E ^ (-1 / 8 : ℝ)
+           (∫⁻ z, ↑ₑ (min ‖capField q.P.pinwheelCompletion δ z‖ (v ^ 2) ^ 2)) ≤
+             ↑ₑ (q.E ^ (1 / 24 : ℝ) * q.E ^ 2 * v)
   flux : WallReturn.flux q.F (across (direction i)) (q.shift j) ≤ ↑ₑ (q.shift j * (F * q.E))
   small : let e := q.E ^ (-1 / 3 : ℝ)
           let H := e / step j ^ 2
           let v := q.E ^ (-1 / 8 : ℝ)
           K * q.d ≤ q.E ^ (-1 / 12 : ℝ) ∧ 3 * (K * q.d) ≤ q.E ^ (-1 / 2 : ℝ) ∧
             K * q.d ≤ H / 2 ∧ H ≤ 1 / 2 ∧
-            2 * (1 / step j ^ 2) * e + step q.r * e ≤ v ^ 2 ∧ v ≤ 1
+            2 * (1 / step j ^ 2) * e + step q.r * e ≤ v ^ 2
 
 structure Interior (q : Board c) (i : Fin 4) (j : ℕ) (ρ a b l r : ℝ) (O : Set ℝ) : Prop where
-  half_plane : O ⊆ half q.k (far i)
+  half_plane : O ⊆ half q.height (far i)
   board : ∀ z ∈ O, rowSpan z (1 / q.d) ⊆ Icc 0 q.k
   volume_outer : volume O ≤ ↑ₑ q.radius
   short : volume (Icc a b) ≤ ↑ₑ (q.radius * ρ)
@@ -79,24 +82,23 @@ theorem Ready.compare (rq : q.Ready i j K F) (pk : 0 < K) (pf : 0 < F) (pr : 0 <
   have depth := Nat.le_ceil (Price.depth q.E)
   have count : 0 < ⌈Price.depth q.E⌉₊ :=
     Nat.ceil_pos.mpr (by unfold Price.depth; positivity)
-  obtain ⟨C, B, C₁, B₁, W, pc, pb, pc₁, pb₁, pw', sum, price⟩ := q.price j rq.tested
+  obtain ⟨C, B, C₁, W, pc, pb, pc₁, pw', sum, price⟩ := q.price j rq.tested
   have hc : C ≤ q.E ^ (1 / 24 : ℝ) := by linarith
   have hb : B ≤ q.E ^ (1 / 24 : ℝ) := by linarith
   have hc₁ : C₁ ≤ q.E ^ (1 / 24 : ℝ) := by linarith
-  have hb₁ : B₁ ≤ q.E ^ (1 / 24 : ℝ) := by linarith
   have hw : W ≤ q.E ^ (1 / 24 : ℝ) := by linarith
   have entry (y : ℝ) (hy : y ∈ Icc a b) : rowSpan y (C * q.E) ⊆ Icc l r := by
     have bound := mul_le_mul_of_nonneg_right hc pe.le
     exact (Icc_subset_Icc (sub_le_sub_left bound y) (add_le_add_right bound y)).trans
       (win.entry y hy)
-  obtain ⟨angle, high, capped, tiny, gap, one⟩ := rq.small
+  obtain ⟨angle, high, capped, tiny, gap⟩ := rq.small
   have cap : q.E ^ (-1 / 3 : ℝ) / step j ^ 2 ≤ 2 * (1 / step j ^ 2) * q.E ^ (-1 / 3 : ℝ) := by
     rw [show 2 * (1 / step j ^ 2) * q.E ^ (-1 / 3 : ℝ) =
       2 * (q.E ^ (-1 / 3 : ℝ) / step j ^ 2) by ring]
     exact le_mul_of_one_le_left (by positivity) (by norm_num)
   have paid := price q.P pl q.waste q.vertical q.horizontal (q.grid (direction i))
     (q.data (direction i)) (B₀ := q.B) (q.finite_long (direction i)) q.wide pw pm cap gap
-    (Real.rpow_pos_of_pos pe _) one meas along lines
+    rq.energy meas along lines
     (ne_top_of_le_ne_top ENNReal.ofReal_ne_top total)
     order pa.le pt ma mb leftEnd rightEnd (mul_nonneg pk.le q.d_pos.le) angle high capped tiny
     entry count win.returns win.board lo hi
@@ -107,7 +109,7 @@ theorem Ready.compare (rq : q.Ready i j K F) (pk : 0 < K) (pf : 0 < F) (pr : 0 <
   have mass := (setLIntegral_le_lintegral (μ := volume) (Icc x.1 z.1 ×ˢ Icc l r) f).trans total
   have side := Price.sides_bound ps pf pe
     ((measure_mono win.returns).trans win.volume_outer) rq.flux
-  have pot := Price.potential_bound pe q.slow nw q.waste rq.count hc₁ hb₁ depth
+  have pot := Price.potential_bound pe q.slow nw q.waste hc₁ depth
   have moved := Price.movement_bound ps pf pe nw q.waste hc₁ hw rq.flux
   have jump := Price.jump_bound ps pe pf pv pw q.steep mass win.length side pot moved
   have area : 0 ≤ (diskArea 200).toReal := ENNReal.toReal_nonneg

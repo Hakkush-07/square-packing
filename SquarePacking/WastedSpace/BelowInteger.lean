@@ -24,7 +24,7 @@ namespace SquarePacking.WastedSpace
 private theorem near_integer_height_bound :
     ∃ C > (0 : ℝ), ∀ {a b : ℝ} {k m n : ℕ}, 0 < a → 0 < b →
       (k : ℝ) - 1 / 2 ≤ a → a < k → (m : ℝ) ≤ b → ∀ P : Packing (Fin n) a b,
-      (m : ℝ) ≤ C * (max 1 P.waste) ^ (8 / 3 : ℝ) := by
+      (m : ℝ) ≤ C * (P.waste * (max 1 P.waste) ^ (5 / 3 : ℝ)) := by
   obtain ⟨D, K, δ, hD, hK, hδ, width⟩ := exists_real_phaseDefect_section_bound
   obtain ⟨L, hL, row⟩ := exists_lineInclination_budget.{0}
   obtain ⟨M, hM, coarse⟩ := exists_realPacking_angularEnergy_bound.{0}
@@ -85,21 +85,49 @@ private theorem near_integer_height_bound :
     (mul_nonneg hJ (Real.rpow_nonneg hpos.le _)) hwidth hsub hi
   have hrow' := (le_add_of_nonneg_left (integral_nonneg fun x =>
     lineInclination_nonneg P.pinwheelCompletion Prod.fst x)).trans hrow
-  obtain ⟨hpow, hsq⟩ := compression_height_powers hB
-  have hwgt : ∑ i, (P.tile i).chordWeight m ≤ L * J * B ^ (8 / 3 : ℝ) := calc
+  -- Keep the row factor E even when the cutoff uses B = 1.
+  have hwgt : ∑ i, (P.tile i).chordWeight m ≤ L * J * (E * B ^ (5 / 3 : ℝ)) := calc
     _ ≤ _ := hweights
-    _ ≤ (L * B) * (J * B ^ (5 / 3 : ℝ)) := mul_le_mul_of_nonneg_right
-      (hrow'.trans (mul_le_mul_of_nonneg_left hEB hL.le)) (by positivity)
-    _ = _ := by rw [← hpow]; ring
-  have htwo := (pow_le_pow_left₀ hE hEB 2).trans hsq
-  have hone : E ≤ B ^ (8 / 3 : ℝ) := hEB.trans (Real.self_le_rpow_of_one_le hB (by norm_num))
+    _ ≤ (L * E) * (J * B ^ (5 / 3 : ℝ)) := mul_le_mul_of_nonneg_right hrow' (by positivity)
+    _ = _ := by ring
+  have hpow : B ≤ B ^ (5 / 3 : ℝ) := Real.self_le_rpow_of_one_le hB (by norm_num)
+  have htwo : E ^ 2 ≤ E * B ^ (5 / 3 : ℝ) := by
+    rw [sq]; exact mul_le_mul_of_nonneg_left (hEB.trans hpow) hE
+  have hone := le_mul_of_one_le_right hE (hB.trans hpow)
   have hch := P.height_le_chordWeight_of_width ha.le hm
     (fun y => (P.sum_chordLength_le_width ha.le y).trans_lt hk)
   have hhalf : (m : ℝ) / 4 ≤ (m / 2 : ℝ) * (a - (k - 1 : ℝ)) := by
     nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) m) (sub_nonneg.mpr hak)]
   have hang := hcoarse.trans (mul_le_mul_of_nonneg_left htwo hM.le)
-  change (m : ℝ) ≤ _ * B ^ (8 / 3 : ℝ)
+  change (m : ℝ) ≤ _ * (E * B ^ (5 / 3 : ℝ))
   linarith [hhalf.trans hch]
+
+/-- Throughout the half-unit below an integer, the full real height controls the
+waste. For waste below one, the chord estimate is linear in the waste. -/
+theorem minimumRectWaste_below_integer_real :
+    ∃ c > (0 : ℝ), ∀ {k : ℕ} {a b : ℝ}, 0 < a → 1 ≤ b →
+      (k : ℝ) - 1 / 2 ≤ a → a < k →
+      c * b ^ (3 / 8 : ℝ) ≤ minimumRectWaste a b := by
+  obtain ⟨C, hC, bound⟩ := near_integer_height_bound
+  refine ⟨min (2 * C)⁻¹ ((2 * C) ^ (3 / 8 : ℝ))⁻¹, by positivity, ?_⟩
+  intro k a b ha hb hak hk
+  obtain ⟨P⟩ := packingNumber_attained a b
+  have pos := zero_lt_one.trans_le hb
+  have hE := P.waste_nonneg ha.le pos.le
+  have m : (1 : ℝ) ≤ ⌊b⌋₊ := by exact_mod_cast (Nat.one_le_floor_iff b).mpr hb
+  have h := bound ha pos hak hk (Nat.floor_le pos.le) P
+  have height : b ≤ 2 * C * (P.waste * (max 1 P.waste) ^ (5 / 3 : ℝ)) := by
+    linarith only [m, Nat.lt_floor_add_one b, h]
+  have eq : minimumRectWaste a b = P.waste := by simp [minimumRectWaste, Packing.waste]
+  rw [eq]
+  rcases le_total P.waste 1 with small | large
+  · rw [max_eq_left small, Real.one_rpow, mul_one] at height
+    refine (mul_le_mul_of_nonneg_right (min_le_left ..) (by positivity)).trans ?_
+    exact (inv_mul_le_iff₀ (by positivity : 0 < 2 * C)).mpr
+      ((Real.rpow_le_self_of_one_le hb (by norm_num)).trans height)
+  · rw [max_eq_right large, (compression_height_powers large).1] at height
+    exact (mul_le_mul_of_nonneg_right (min_le_right ..) (by positivity)).trans
+      (three_eighths_of_height_bound (by positivity) hE pos.le height)
 
 /-- In a rectangle with a width within half a unit strictly below an integer,
 the waste is at least a constant times the three-eighths power of its height,
@@ -108,19 +136,12 @@ theorem minimumRectWaste_below_integer_three_eighths :
     ∃ c > (0 : ℝ), ∀ᶠ m : ℕ in atTop, ∀ {k : ℕ} {a b : ℝ}, 0 < a →
       (k : ℝ) - 1 / 2 ≤ a → a < k → (m : ℝ) ≤ b →
       c * (m : ℝ) ^ (3 / 8 : ℝ) ≤ minimumRectWaste a b := by
-  obtain ⟨C, hC, bound⟩ := near_integer_height_bound
-  refine ⟨(C ^ (3 / 8 : ℝ))⁻¹, by positivity, ?_⟩
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually_gt_atTop C] with m hm
+  obtain ⟨c, hc, bound⟩ := minimumRectWaste_below_integer_real
+  refine ⟨c, hc, ?_⟩
+  filter_upwards [eventually_ge_atTop 1] with m hm
   intro k a b ha hak hk hb
-  obtain ⟨P⟩ := packingNumber_attained a b
-  have h := bound ha ((hC.trans hm).trans_le hb) hak hk hb P
-  have he : 1 ≤ P.waste := by
-    by_contra! hs
-    rw [max_eq_left hs.le, Real.one_rpow, mul_one] at h
-    exact hm.not_ge h
-  rw [max_eq_right he] at h
-  have hE := three_eighths_of_height_bound hC (zero_le_one.trans he) (Nat.cast_nonneg m) h
-  simpa only [Packing.waste, Fintype.card_fin, minimumRectWaste] using hE
+  exact (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (Nat.cast_nonneg _) hb (by norm_num))
+    hc.le).trans (bound ha ((show (1 : ℝ) ≤ m by exact_mod_cast hm).trans hb) hak hk)
 
 /-- The same absolute constant works for every shortfall in `(0, 1/2]`. -/
 theorem minimumWaste_below_integer_three_eighths :

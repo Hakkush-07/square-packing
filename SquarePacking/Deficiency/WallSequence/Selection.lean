@@ -55,14 +55,14 @@ def Paid (q : Board c) (i : Fin 4) (R A T : ℝ) (m : ℕ) (G : Finset ℤ) (U B
 /-- The input widths are fixed fractions of X. B is available for
 the endpoint tests and caps. U and F control the missing primitive.
 Every positive mesh size works with the same tolerance. -/
-theorem Limits.selection (f : Limits p i l b h) (pc : 0 < c) {A ξ : ℝ}
-    (pa : 0 < A) (px : 0 < ξ) :
+theorem Limits.selection (f : Limits p i l b h) (pc : 0 < c)
+    (tests : HasPassages p (direction i)) {A ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) :
     ∃ ε > (0 : ℝ), ∀ᶠ n in atTop,
       let q := p n
       let e := q.E ^ (-1 / 3 : ℝ)
       let R := q.E / e
       let X := q.E / e ^ 2
-      ∃ z ∈ band q.k q.E (far i), ∀ {U B : Set ℝ} {F G : Finset ℤ},
+      ∃ z ∈ band q.height q.E (far i), ∀ {U B : Set ℝ} {F G : Finset ℤ},
         MeasurableSet U → MeasurableSet B → volume U ≤ ENNReal.ofReal (ε * X) →
         volume B ≤ ENNReal.ofReal (ε * X) →
         (∫⁻ w in (Icc (0 : ℝ) q.k \ U) ×ˢ (Icc (-5 : ℝ) (q.k + 5) \ cells R F),
@@ -74,7 +74,7 @@ theorem Limits.selection (f : Limits p i l b h) (pc : 0 < c) {A ξ : ℝ}
   obtain ⟨ε, pe, pay⟩ := tolerance (l := l.toReal) (b := b.toReal) Y A px
   obtain ⟨C, pcost, select⟩ := joint_sample
   refine ⟨ε, pe, ?_⟩
-  filter_upwards [f.height pc pe (lt_add_of_pos_right l.toReal pe),
+  filter_upwards [f.height pc tests pe (lt_add_of_pos_right l.toReal pe),
     f.cap pc (lt_add_of_pos_right b.toReal pe), f.small pe,
     (f.scale_limit pc).eventually (primitive_small pe C),
     (f.scale_limit pc).eventually (WallEndpoints.label_scales zero_lt_one 1 1)]
@@ -88,8 +88,9 @@ theorem Limits.selection (f : Limits p i l b h) (pc : 0 < c) {A ξ : ℝ}
   have pr : 0 < R := div_pos pos ep
   have pw : 0 < X := div_pos pos (sq_pos_of_pos ep)
   have ps := step_pos q.r
-  have np : 0 ≤ q.E / q.k * (l.toReal + ε) := by positivity
-  have inside := (band_part pos (far i)).2.2 hz
+  have np : 0 ≤ q.E / q.height * (l.toReal + ε) := by positivity
+  have row := (band_part pos (far i)).2.2 hz
+  have inside : z ∈ Icc (0 : ℝ) q.k := ⟨row.1, row.2.trans (Nat.cast_le.mpr q.fits)⟩
   have retain : ∀ a ∈ F, (cell R a ∩ (if far i then Icc z (q.k + 5) else Icc (-5) z)).Nonempty →
       a ∈ G := by
     cases test : far i <;> simpa [first, last, test] using keep

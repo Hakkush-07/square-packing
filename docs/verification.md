@@ -27,6 +27,10 @@ The [finite cube results](finite-cube-packing.md) illustrate how the pieces fit 
 | Example | What Lean proves | Other evidence or inputs |
 |---|---|---|
 | [Half-integer growth](wasted-space.md#the-cost-of-half-a-unit-in-square-packing) | [Matching lower and upper bounds](../SquarePacking/WastedSpace.lean#L81) with exponent $3/5$, also for any fixed nonzero fractional part | The [three-orientation construction](../SquarePacking/WastedSpace/Orientations.lean#L160) supplies the upper bound in Lean. |
+| [Two-sided rectangle waste](wasted-space.md#two-sided-rectangle-waste) | [All positive sides](../SquarePacking/WastedSpace/TwoSided.lean#L107), [exact small losses](../SquarePacking/WastedSpace/TwoSided.lean#L137) and the [strict sum bound for large sides](../SquarePacking/WastedSpace/TwoSided.lean#L202) | No external inputs. Lean combines the boundary phase estimate with the [real-height chord bound](../SquarePacking/WastedSpace/BelowInteger.lean#L107). |
+| [Rectangle deficiency](grid-deficiency.md#rectangle-deficiency) | [Sharp lower coefficient](../SquarePacking/Deficiency/Rectangle/Directional.lean#L22) for every width, [uniform order](../SquarePacking/Deficiency/Rectangle.lean#L64) and [fixed-height stabilization](../SquarePacking/Deficiency/Rectangle.lean#L117) | [No external estimates for these results](#sharp-rectangle-deficiency). |
+| [Uniform rectangle limit](grid-deficiency.md#one-band-for-an-upper-bound) | [Exact loss](../SquarePacking/Deficiency/Rectangle/Band.lean#L68), [rounding](../SquarePacking/Deficiency/Rectangle/Optimization.lean#L139) and [both limits with one threshold](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L34) | [Hosono’s right band and per-end estimate](#the-right-band-estimate). The ordinary square limit alone gives no estimate for one band. |
+| [One side versus both on squares](grid-deficiency.md#shrinking-one-side-of-a-square) | The [one-sided limit](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L20) and [two ratios](../SquarePacking/Deficiency/Rectangle/Ratio.lean#L34) tending to $1/2$ | The limit uses the right band. The [ratios](#one-sided-square-deficiency) also use [Hosono’s Theorem 2](#the-limiting-grid-deficiency). |
 | [Square covering](square-covering.md) | The [three ranges of excess](../SquarePacking/SquareCovering/Profile/Order.lean), the [sharp coefficient](../SquarePacking/SquareCovering/Sharp/Limits.lean), grid thresholds and inverse estimates | [Proofs by claim](#square-covering) start from the geometry of closed unit squares. The [construction samples](#square-covering-constructions) are independent regression checks. |
 | [Energy on straight lines](wasted-space.md#how-much-tilt-must-a-straight-line-see) | [Exceptional width](../SquarePacking/WastedSpace/SharpWaste.lean#L76) for either direction with unrestricted tile orientations, including the [finite bound for capped inclinations](../SquarePacking/WastedSpace/SharpWaste/LineEnergy.lean#L110) | Lean proves the energy constraint independently of any proposed leading coefficient for waste. |
 | [Relative waste near the next integer](wasted-space.md#relative-waste-near-the-next-integer) | [Upper bound](../SquarePacking/WastedSpace/BelowInteger/Upper.lean#L114), [lower bound](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L26) and [relative asymptotic](../SquarePacking/WastedSpace/BelowInteger/Relative.lean#L43) | Lean proves both directions for $0\le r<1$ with $(1-r)k^{3/7}\to\infty$. The number of orientations may grow. The boundary scale is excluded. |
@@ -120,7 +124,7 @@ The [finite cube results](finite-cube-packing.md) illustrate how the pieces fit 
 | [17 cubes](../verification/external/side-three/proof.md#scope-of-verification) | Motion and cross-edge deductions, vertex interpolation, counting, resolution and the interval $17\le n\le27$ under the local checks | [Subdivisions](../verification/external/side-three-covers/README.md), [oblique coefficients](../verification/external/oblique/README.md), [real inequalities, incidence and orientation tests](../verification/external/side-three/README.md#continuous-reductions) |
 | [16 cubes](finite-cube-packing.md#sixteen-cubes-and-the-common-face) | Translation, mark budgets, owner maps, common face, 194 patterns, curve and rectangle contradictions, the [interval through 27](../SquarePacking/CubePacking/Sixteen.lean#L49) and the eleven-deletion bound under the normalized checks | Proposed proof using [shared side-three checks](../verification/external/side-three/README.md#continuous-reductions), [ownership and assignment reductions](../verification/external/sixteen/README.md#from-a-separated-packing-to-the-owner-maps), [point comparisons and interval searches](../verification/external/sixteen/README.md#local-point-lists) |
 | [Cubic waste](cubic-asymptotics.md#wasted-volume-at-real-side-lengths) | Upper bound with exponent $3/2$ at every real side $L\ge1$ | The matching lower estimate uses a boundary phase inequality still assumed in Lean. |
-| [Cubic deficiency](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [Upper bound with exponent $11/8$](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) from planar deficiency and shells, and the [earlier staircase bound](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L73) with exponent $7/5$ | Both upper bounds are unconditional. The [lower bound with exponent $13/12$](cubic-asymptotics.md#local-conservation-and-the-deletion-count) requires a counting estimate. |
+| [Cubic deficiency](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [Upper bound with exponent $11/8$](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) from planar deficiency and shells, and the [earlier staircase bound](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L57) with exponent $7/5$ | Both upper bounds are unconditional. The [lower bound with exponent $13/12$](cubic-asymptotics.md#local-conservation-and-the-deletion-count) requires a counting estimate. |
 | [Centered Hardy–Littlewood inequality](../byproducts/hardy-littlewood/README.md) | Grid refinement, recursive filling and exact normalization imply $c_2>1.78501457$ | [Two integer replays](#centered-square-averages) check the finite period |
 
 ## Lean proofs
@@ -150,7 +154,9 @@ For a smaller build, use `lake build SquarePacking.CubePacking.Finite` for the f
 ```sh
 lake build SquarePacking.Finite
 lake build SquarePacking.Deficiency.Asymptotics
+lake build SquarePacking.Deficiency.Rectangle.Uniform
 lake build SquarePacking.WastedSpace.GridThreshold
+lake build SquarePacking.WastedSpace.TwoSided
 lake build SquarePacking.Piercing.Eleven
 lake build SquarePacking.Piercing.Steps
 lake build SquarePacking.Piercing.Planar
@@ -171,7 +177,7 @@ lake build SquarePacking.SquareCovering.Profile.Order
 lake build SquarePacking.SquareCovering
 ```
 
-The [import check](../verification/Imports.lean#L52-L65) keeps the order proofs independent of the sharp coefficient. The [signature checks](../verification/Signatures.lean#L7583-L8503) test the advertised hypotheses and the [axiom audit](../verification/Axioms.lean#L14117-L15610) checks the proof dependencies.
+The [import check](../verification/Imports.lean#L52-L65) keeps the order proofs independent of the sharp coefficient. The [signature checks](../verification/Signatures.lean#L8143-L9063) test the advertised hypotheses and the [axiom audit](../verification/Axioms.lean#L14737-L16230) checks the proof dependencies.
 
 Write $\Delta=\lceil L\rceil-L$. In the inverse problem $q=\sqrt n$ and $r=q-\lfloor q\rfloor$.
 
@@ -202,16 +208,70 @@ Write $\Delta=\lceil L\rceil-L$. In the inverse problem $q=\sqrt n$ and $r=q-\lf
 lake build SquarePacking.Deficiency.SharpLimit
 ```
 
-The [paper](../papers/the-limiting-grid-deficiency-in-square-packing.pdf) and [Lean guide](lean.md#grid-deficiency) follow the geometric argument. The [signature checks](../verification/Signatures.lean#L5899-L5957) spell out the hypotheses, including the two rounded deletion counts. The [axiom audit](../verification/Axioms.lean#L3598-L3666) checks the Lean dependencies. A hypothesis in a theorem statement is an input even when the axiom audit passes.
+The [paper](../papers/the-limiting-grid-deficiency-in-square-packing.pdf) and [Lean guide](lean.md#grid-deficiency) follow the geometric argument. The [signature checks](../verification/Signatures.lean#L6378-L6519) spell out the hypotheses, including the two rounded deletion counts. The [axiom audit](../verification/Axioms.lean#L3648-L3716) checks the Lean dependencies. A hypothesis in a theorem statement is an input even when the axiom audit passes.
 
-The [four-wall argument](../SquarePacking/Deficiency/Wall/Budget.lean#L23) rescales an earlier [inequality for three nonnegative numbers](../SquarePacking/Deficiency/Coefficients/Budget.lean#L19). The [import check](../verification/Imports.lean#L67-L71) verifies that the sharp limit proof is independent of the earlier path, middle-angle and signed-block arguments.
+The [four-wall argument](../SquarePacking/Deficiency/Wall/Budget.lean#L23) rescales an earlier [inequality for three nonnegative numbers](../SquarePacking/Deficiency/Coefficients/Budget.lean#L19). The [import check](../verification/Imports.lean#L81-L85) verifies that the sharp limit proof is independent of the earlier path, middle-angle and signed-block arguments.
 
 | Claim | Inputs |
 | --- | --- |
-| $\liminf D(k)/k^{3/8}\ge C_\ast=64/18^{3/8}$ | [Lean proof from strict packings](../SquarePacking/Deficiency/WallSequence.lean#L66), including [ordered covering](../SquarePacking/Deficiency/OrderedCover.lean#L45), [simultaneous area comparison](../SquarePacking/Deficiency/PhysicalWindows.lean#L28) and [jump costs](../SquarePacking/Deficiency/WallSequence/Passage.lean#L32). No script or cited packing estimate. |
+| $\liminf D(k)/k^{3/8}\ge C_\ast=64/18^{3/8}$ | [Lean proof from strict packings](../SquarePacking/Deficiency/WallSequence.lean#L66), including [ordered covering](../SquarePacking/Deficiency/OrderedCover.lean#L70), [simultaneous area comparison](../SquarePacking/Deficiency/PhysicalWindows.lean#L28) and [jump costs](../SquarePacking/Deficiency/WallSequence/Passage.lean#L32). No script or cited packing estimate. |
 | Same lower bound for $c^\ast$, $\limsup K(d)/d^{8/3}\le9/32768$, eventual failure at $21$ | [One-sided bounds](../SquarePacking/Deficiency/SharpLimit/Bounds.lean#L25) and [rounding below the coefficient](../SquarePacking/Deficiency/SharpLimit.lean#L67) in Lean. |
 | $\limsup c^\ast(k)/k^{3/8}\le C_\ast$ | [Hosono, Theorem 2 and §10](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md) supplies the construction. [Lean](../SquarePacking/Deficiency/SharpLimit/Bounds.lean#L52) assumes the eventual inequality with error at most $B k^{7/20}$ for some fixed $B$ and proves that its normalized error tends to zero. |
 | [Limits for the grid and starting side](../SquarePacking/Deficiency/SharpLimit.lean#L27), [consecutive ratio and mean gap](../SquarePacking/Deficiency/SharpLimit.lean#L53), [eventual success at $22$](../SquarePacking/Deficiency/SharpLimit.lean#L77) | Lean deductions with the preceding limsup bound as the explicit hypothesis `upper`. |
+
+### Sharp rectangle deficiency
+
+[Sharp grid deficiency in rectangles](../papers/sharp-grid-deficiency-in-rectangles.pdf) treats the [integer grid problem](grid-deficiency.md#rectangle-deficiency) where **at least one side** decreases and neither grows. On a square this costs $d(k)$. Requiring **both sides** to decrease gives the [strict rectangle count](wasted-space.md#two-sided-rectangle-waste) and costs $D(k)$ on the diagonal.
+
+The [Lean examples](lean.md#rectangle-deficiency) display the hypotheses of the two main theorems. With $\kappa=32/18^{3/8}$, [Theorem 1](../papers/sharp-grid-deficiency-in-rectangles.pdf#page=1) gives the uniform limit for both rectangle thresholds. [Theorem 2](../papers/sharp-grid-deficiency-in-rectangles.pdf#page=2) gives the lower and upper bounds for shortening the width separately.
+
+| Build with `lake build` | What the target checks | Cited input |
+| --- | --- | --- |
+| `SquarePacking.Deficiency.Rectangle` | [Uniform order of growth](../SquarePacking/Deficiency/Rectangle.lean#L64) and [stabilization at fixed height](../SquarePacking/Deficiency/Rectangle.lean#L117). The separate [Daniel module](../SquarePacking/Deficiency/Rectangle/Daniel.lean#L14) relates the definition to `GridOptimalRect`. | None |
+| `SquarePacking.Deficiency.Rectangle.Passages` | For strict width compression with $n\ge k$ and waste $O(k^{3/8})$, [one cut per retained row](../SquarePacking/Deficiency/Rectangle/Passages.lean#L41) works for every admissible test. The exceptional height is at most $\varepsilon k$ for sufficiently large $k$, uniformly in $n$. | None |
+| `SquarePacking.Deficiency.Rectangle.Directional` | The [two horizontal wall tests](../SquarePacking/Deficiency/Rectangle/Lower.lean#L33) and padding give [$D_x(n,k)>ck^{3/8}$](../SquarePacking/Deficiency/Rectangle/Directional.lean#L22) eventually for each $c<\kappa$ and **all** $n\ge1$. [Taking the minimum and subtracting one](../SquarePacking/Deficiency/Rectangle/Directional.lean#L43) gives the two rectangle lower bounds. | None |
+| `SquarePacking.Deficiency.Rectangle.Upper` | The [matching upper bound](../SquarePacking/Deficiency/Rectangle/Upper.lean#L24) with error $O(k^{7/20})$ holds for $n\ge p(k)$. | [`HosonoBand`](#the-right-band-estimate) |
+| `SquarePacking.Deficiency.Rectangle.Uniform` | The [directional limit](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L22) starts at $p(k)$. The [rectangle limits](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L34) use one threshold on $\min(a,b)$ for all aspect ratios. The [difference from the diagonal](../SquarePacking/Deficiency/Rectangle/Uniform.lean#L66) is $o(k^{3/8})$ uniformly in $a\ge k$. | [`HosonoBand`](#the-right-band-estimate) |
+
+The [ordered covering signature](../verification/Signatures.lean#L564-L576) chooses the cut before the test. The [lower-bound signatures](../verification/Signatures.lean#L578-L592) take no construction hypothesis. The [limit signatures](../verification/Signatures.lean#L594-L615) name the band explicitly. Only the [ratios comparing the two square problems](#one-sided-square-deficiency) also require the ordinary square upper estimate. The [axiom checks](../verification/Axioms.lean#L6227-L6340) cover the cut, wall estimates and final inequalities. The [import check](../verification/Imports.lean#L116-L122) keeps the lower bound independent of the band and the ordinary square limit.
+
+#### The right band estimate
+
+The [one-band argument](grid-deficiency.md#one-band-for-an-upper-bound) uses only the right part of the frame in [Figure 1](../papers/sharp-grid-deficiency-in-rectangles.pdf#page=2). The sole geometric input is [`HosonoBand`](../SquarePacking/Deficiency/Rectangle/Band.lean#L92). The [signature checks](../verification/Signatures.lean#L260-L324) expand this hypothesis and test the conclusions. The [import check](../verification/Imports.lean#L86-L101) separates the construction from the order bounds and the wall argument.
+
+**Cited geometry.** Use Hosono’s [pinned draft](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md) at revision `b4ed315`. Write $k,p,j$ for his $K,b,m$ in the right band, and $N$ for the number of tiles in one end. The [parameters in §10](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#10-the-leading-coefficient) are
+
+```math
+\rho=18^{-1/8},\qquad
+h=\left\lceil(\rho k^{1/8})^{1/10}\right\rceil^{10},\qquad
+p=\left\lceil h\sqrt{k/2}\right\rceil .
+```
+
+In [§3, the frame and (5)](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-frame), take $S=k$ and $\ell=k-\delta$ with $t=1/p+1/p^3$ and $\delta=2t(pt-1)/(1+t^2)$. In its own coordinates the right band lies in a $(p-\delta)\times(k-\delta)$ rectangle. Its center has $p(k-2j)$ tiles with $2j<k$. A half-turn interchanges the two ends. The count in [§3, (7)](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#why-the-second-block-gains-a-level) gives $N=jI+(j+1)J+N_l+N_r+N_m$ in the source’s notation.
+
+[Section 9, (24)](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-two-primary-blocks) accounts for losses at **one end**. With the scales of §10 the primary blocks, unused triangles and difference between the end area and $jp$ contribute at most $k/p+2p/h^2+O(h^{14/5})$. Each of the [two outside trapezoids](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-two-outside-trapezoids) adds at most $2h^3+O(h^{14/5})$. The [middle](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-middle-and-its-three-smaller-trapezoids) and [caps](https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md#the-two-caps) cost $O(h^{14/5})$ altogether. Thus the second part of the input is the following estimate with one constant $C$ for all sufficiently large $k$.
+
+```math
+jp-N\le \frac{k}{p}+\frac{2p}{h^2}+4h^3+C h^{14/5}.
+```
+
+**Lean deduction.** Lean proves [positive shortening](../SquarePacking/Deficiency/Rectangle/Band.lean#L31) and [adds a full-height grid](../SquarePacking/Deficiency/Rectangle/Band.lean#L53) for every $n\ge p$. The [exact loss](../SquarePacking/Deficiency/Rectangle/Band.lean#L68) is $nk-((n-p)k+p(k-2j)+2N)=2(jp-N)$. The [scale estimate](../SquarePacking/Deficiency/Rectangle/Scales.lean#L79) gives $r=h/k^{1/8}=\rho+O(k^{-1/80})$. The [quadratic identity](../SquarePacking/Deficiency/Rectangle/Optimization.lean#L38) makes the error in the leading term $O(k^{3/8-2/80})=O(k^{7/20})$. Lean also bounds the [second ceiling](../SquarePacking/Deficiency/Rectangle/Optimization.lean#L85) and derives the estimates for [all widths starting at $p$](../SquarePacking/Deficiency/Rectangle/Upper.lean#L24), [the diagonal](../SquarePacking/Deficiency/Rectangle/Upper.lean#L37) and [all aspect ratios](../SquarePacking/Deficiency/Rectangle/Upper.lean#L45).
+
+#### One-sided square deficiency
+
+The [diagonal theorem](grid-deficiency.md#shrinking-one-side-of-a-square) and [geometric consequences](../papers/sharp-grid-deficiency-in-rectangles.pdf#page=13) have three separate build targets. The [signature checks](../verification/Signatures.lean#L326-L388) specify the inputs and quantifiers. The [axiom audit](../verification/Axioms.lean#L5957-L6025) and [import check](../verification/Imports.lean#L102-L108) cover the lower proof and its separation from the upper estimates.
+
+| Build with `lake build` | What the result uses |
+| --- | --- |
+| `SquarePacking.Deficiency.Rectangle.Lower` | [Both lower bounds](../SquarePacking/Deficiency/Rectangle/Lower.lean#L44) follow from width compression, [one common subsequence](../SquarePacking/Deficiency/Rectangle/TwoWalls.lean#L38) and [the two horizontal wall tests](../SquarePacking/Deficiency/WallSequence/Passage.lean#L80). [Padding](../SquarePacking/Deficiency/Rectangle/Lower.lean#L83) extends the lower bound uniformly to $1\le n\le k$ at height $k$. No cited input. |
+| `SquarePacking.Deficiency.Rectangle.Diagonal` | [The limits](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L20) and [the longer-side conclusion](../SquarePacking/Deficiency/Rectangle/Diagonal.lean#L87) take [`HosonoBand`](#the-right-band-estimate). For each $\delta>0$, one threshold on $b$ works for every $a\ge(1+\delta)b$. |
+| `SquarePacking.Deficiency.Rectangle.Ratio` | The [ratios](../SquarePacking/Deficiency/Rectangle/Ratio.lean#L34) take both [`HosonoBand`](#the-right-band-estimate) and the [ordinary square limsup bound](#the-limiting-grid-deficiency). The [signatures](../verification/Signatures.lean#L376-L386) state the two limits for $d(k)/D(k)$ and $c_{\mathrm{rect}}^\ast(k,k)/c^\ast(k)$. |
+
+#### Wide rectangle estimates
+
+Build the [local estimates](../SquarePacking/Deficiency/Rectangle/Estimates.lean) with `lake build SquarePacking.Deficiency.Rectangle.Estimates`. The [signature checks](../verification/Signatures.lean#L390-L476) fix the order of the quantifiers, including a single energy constant for every integer width $n\ge k$. The [axiom audit](../verification/Axioms.lean#L6027-L6095) and [import check](../verification/Imports.lean#L109-L112) cover these estimates independently of the band construction and the limiting deficiency theorems.
+
+Build the [uniform strip theorem](../SquarePacking/Deficiency/Rectangle/UniformBlocks.lean#L82) with `lake build SquarePacking.Deficiency.Rectangle.UniformBlocks`. The [signature checks](../verification/Signatures.lean#L478-L557) require a height threshold independent of the width, a common exceptional set for energy and row selection, and the error bound on the scan itself. The [axiom audit](../verification/Axioms.lean#L6097-L6225) covers the proof through the [relative travel](../SquarePacking/Deficiency/Rectangle/Relative.lean#L34) and [trimming limits](../SquarePacking/Deficiency/Rectangle/Tall.lean#L115). The [import check](../verification/Imports.lean#L113-L115) keeps this construction independent of the ordered covering and wall conclusions.
 
 ### Fractional piercing at side three
 

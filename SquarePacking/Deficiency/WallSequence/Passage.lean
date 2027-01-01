@@ -60,4 +60,30 @@ theorem Fits.local_price (fit : s.Fits w) (f : Limits p i l b h) (pc : 0 < c) (p
 
 end Stable
 
+/-- Once the costs have converged, only ordered passages along the selected
+wall are needed. The variation estimate still uses both families of profiles. -/
+theorem Limits.mesh (f : Limits p i l b h) (pc : 0 < c)
+    (tests : HasPassages p (direction i)) {ξ : ℝ} (pa : 0 < A) (px : 0 < ξ) (m : ℕ) :
+    c ^ (-(8 / 3 : ℝ)) * A * (2 * (m / (m + 1 : ℝ)) -
+      A * Real.sqrt A * OpenList.coefficient * (liminf h atTop).toReal /
+        (8 * Real.sqrt 8)) ≤ l.toReal * b.toReal / 2 + ξ := by
+  obtain ⟨K, pk, t, n, u, v, k, later, ⟨s⟩⟩ := f.stable pc tests pa px m
+  obtain ⟨j, grow, w, fit⟩ := s.profiles pk
+  have sub := (f.subseq later).subseq grow
+  obtain ⟨control⟩ := variation ((p ∘ k) ∘ j) i
+  have test := fit.local_price sub pc pk control
+  apply fit.mesh pc pa sub test
+  rw [mul_div_cancel₀ _ (Real.rpow_pos_of_pos pc _).ne']
+
+/-- On a board shortened in width, the bottom (0) and top (1) each
+satisfy the cap inequalities with their original limiting costs. -/
+theorem Limits.horizontal_tests (f : Limits p i l b h) (pc : 0 < c)
+    (width : ∀ n, (p n).original.StrictlyCompressed) (wall : i = 0 ∨ i = 1) :
+    Wall.Tests l.toReal b.toReal (liminf h atTop).toReal (c ^ (-(8 / 3 : ℝ))) := by
+  have rows : HasPassages p (direction i) := by
+    rw [show direction i = .horizontal by rcases wall with rfl | rfl <;> rfl]
+    exact f.horizontal_passages pc width
+  intro A pa
+  exact Sampling.wall_inequality fun _ px => Eventually.of_forall (f.mesh pc rows pa px)
+
 end SquarePacking.Deficiency.WallSequence

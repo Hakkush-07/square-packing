@@ -78,17 +78,17 @@ theorem stripTiles_hit {P : Packing (Fin n) k k} {i : Fin n} {y : ℝ}
 
 /-- A visible inclination is necessary even when the shortening is arbitrarily small.
 The selection and the tested heights depend only on the block. -/
-theorem block_peak :
-    ∃ C > (0 : ℝ), ∀ {k n a h : ℕ} (P : Packing (Fin n) k k), 0 < k →
-      P.StrictlyCompressed → a + h ≤ k → ∀ {M : ℝ} {e : Fin n → ℝ},
+theorem block_peak_on :
+    ∃ C > (0 : ℝ), ∀ {k n a h : ℕ} (P : Packing (Fin n) k k),
+      ShortOn P (stripTiles P a h) → a + h ≤ k → ∀ {M : ℝ} {e : Fin n → ℝ},
       let S := stripTiles P a h
       (∀ i ∈ S, (P.tile i).inclination ≤ 1 / 16) →
       0 ≤ M → (∀ i ∈ S, 0 ≤ e i) → (∀ i ∈ S, (P.tile i).inclination ≤ M + e i) →
       h / 2 ≤ holeArea P (rows a h) + (∑ i ∈ S, (P.tile i).inclination ^ 2) +
         2 * (∑ i ∈ S, e i) + 2 * M * (h + 4) * (C * P.waste ^ (5 / 3 : ℝ)) := by
-  obtain ⟨C, pos, bound⟩ := local_peak
+  obtain ⟨C, pos, bound⟩ := local_peak_on
   refine ⟨C, pos, ?_⟩
-  intro k n a h P pk hc le M e S small nm ne hi
+  intro k n a h P hc le M e S small nm ne hi
   obtain ⟨T, mt, mid, sub, exact_size⟩ := test_rows a h
   have inside := mid.trans (middle_mono le)
   have ft : volume T ≠ ∞ := ne_top_of_le_ne_top measure_Icc_lt_top.ne (measure_mono sub)
@@ -96,7 +96,7 @@ theorem block_peak :
     obtain ⟨l, r⟩ := (Finset.mem_filter.mp si).2
     obtain ⟨u, v⟩ := abs_lt.mp (height hy)
     exact ⟨by linarith, by linarith⟩
-  have lower := bound P pk hc mt ft inside (show MeasurableSet (padded a h) from measurableSet_Icc)
+  have lower := bound P hc mt ft inside (show MeasurableSet (padded a h) from measurableSet_Icc)
     measure_Icc_lt_top.ne sup small nm ne hi
   have size : volume.real (padded a h) = h + 4 := by
     rw [padded, Real.volume_real_Icc, max_eq_left (by linarith [Nat.cast_nonneg (α := ℝ) h])]
@@ -105,5 +105,16 @@ theorem block_peak :
   rw [chord_deficit P mt (inside.trans (middleHeights_subset _))
     (fun _ _ hy => stripTiles_hit (sub hy)), size, exact_size] at lower
   linarith only [lower, holeArea_mono P sub]
+
+theorem block_peak :
+    ∃ C > (0 : ℝ), ∀ {k n a h : ℕ} (P : Packing (Fin n) k k), 0 < k →
+      P.StrictlyCompressed → a + h ≤ k → ∀ {M : ℝ} {e : Fin n → ℝ},
+      let S := stripTiles P a h
+      (∀ i ∈ S, (P.tile i).inclination ≤ 1 / 16) →
+      0 ≤ M → (∀ i ∈ S, 0 ≤ e i) → (∀ i ∈ S, (P.tile i).inclination ≤ M + e i) →
+      h / 2 ≤ holeArea P (rows a h) + (∑ i ∈ S, (P.tile i).inclination ^ 2) +
+        2 * (∑ i ∈ S, e i) + 2 * M * (h + 4) * (C * P.waste ^ (5 / 3 : ℝ)) := by
+  obtain ⟨C, pc, use⟩ := block_peak_on
+  exact ⟨C, pc, fun P hk hc => use P (short_on hk hc _)⟩
 
 end SquarePacking.Deficiency.StripCover

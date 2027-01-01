@@ -46,7 +46,7 @@ private theorem pointwise (a : ℕ → Arc) (s : Finset ℕ) (z : ℝ) :
     obtain ⟨i, hi, hit⟩ := hz
     simpa only [indicator_of_mem hit] using Finset.single_le_sum nn hi
 
-private theorem count_hits (a : ℕ → Arc) (s : Finset ℕ) :
+theorem count_hits (a : ℕ → Arc) (s : Finset ℕ) :
     (∫ z in (0 : ℝ)..1, h z) ≤ unitPeriod.real (missed a s) * B +
       ∑ i ∈ s, ∫ z, (a (i + 1)).cuts.indicator h z ∂unitPeriod := by
   have ih : Integrable h unitPeriod :=
