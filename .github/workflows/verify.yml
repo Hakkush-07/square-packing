@@ -244,11 +244,43 @@ jobs:
         if: matrix.side >= 19
         run: python3 -IBu verification/external/eight-deletions/verify.py --side "${{ matrix.side }}" --cc gcc --all
 
+  nine-deletions:
+    name: Nine deletions (sides ${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: "17", data: "17" }
+          - { group: "18", data: "18" }
+          - { group: "19", data: "19" }
+          - { group: "20", data: "20" }
+          # The inherited corner requires the preceding replay in this job.
+          - { group: "21-23", data: "2[123]" }
+          # Both neighbouring measures are constructed from side 25.
+          - { group: "24-26", data: "25" }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/external/nine-deletions/verify.*
+            /verification/external/nine-deletions/SHA256SUMS
+            /verification/external/nine-deletions/inputs.txt
+            /verification/external/nine-deletions/data/${{ matrix.data }}/
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Replay both subdivisions and check the selector and point masses
+        run: python3 -IBu verification/external/nine-deletions/verify.py --group "${{ matrix.group }}" --cxx g++
+
   weighted-planes:
     name: Weighted planes (external C++ check)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/weighted-planes
       - name: Reproduce all five subdivisions
         run: bash verification/external/weighted-planes/verify.sh
 
@@ -257,6 +289,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/square-sections
       - name: Reproduce the 114-cube certificate with both checkers
         run: sh verification/external/square-sections/verify.sh
 
@@ -265,6 +299,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/twenty-marks
       - name: Replay the lower and upper bounds for twenty marks
         run: bash verification/external/twenty-marks/verify.sh
 
@@ -273,6 +309,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/dimension-seven
       - name: Check the allocation intervals and six starting simplices
         run: bash verification/external/dimension-seven/verify.sh
 
@@ -285,6 +323,8 @@ jobs:
         group: [motion, cross, assignment, propagation]
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/side-three
       - name: Reproduce the interval searches
         run: bash verification/external/side-three/verify.sh "${{ matrix.group }}"
 
@@ -297,6 +337,10 @@ jobs:
         group: [midpoints, forced-points, grouped, patches, new]
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            verification/external/sixteen
+            SquarePacking/CubePacking/Sixteen
       - name: Check the ownership reductions and common-face cases
         run: bash verification/external/sixteen/verify.sh "${{ matrix.group }}"
 
@@ -316,7 +360,7 @@ jobs:
           python3 -IB verification/external/covering/sparse.py
       - name: Check Markdown math formatting
         run: python3 -IB verification/markdown_math.py
-      - name: Test Markdown checks and Lean replay tooling
+      - name: Test Markdown checks, nine-deletion accounting and Lean replay tooling
         run: python3 -IB -m unittest discover -s verification -p 'test_*.py'
       - name: Check local Markdown links and Lean source references
         run: python3 -IB verification/markdown_links.py
@@ -360,6 +404,11 @@ jobs:
           lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Evaluate all five eight-deletion certificate masses in Lean
         run: lake env lean --run verification/external/eight-deletions/Check.lean
+      - name: Compare the ten nine-deletion budgets with Lean
+        shell: bash
+        run: |
+          dir=verification/external/nine-deletions
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
       - name: Check the fine-grid masses and wall envelopes on the Lean cells
         run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean
       - name: Compare the centered square certificate with the Lean statement

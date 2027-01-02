@@ -16,7 +16,7 @@ public import SquarePacking.CubePacking.WastedVolume
 * `SevenDeletions` applies the half-strip transfer from side nine and uses the
   weighted-plane covers to extend the cubic interval down to side five.
 * `NineDeletions`, `TenDeletions` and `ElevenDeletions` use the full half-strip
-  bound with seven, eight and nine planar deletions from sides 11, 16 and 32.
+  bound with seven, eight and nine planar deletions from sides 11, 13 and 17.
 
 The transfer proofs take finite inputs checked by `lake exe checkTwoFace` and
 `lake exe checkSixFace`. The growth theorems are in `HypercubePacking` for every fixed dimension.

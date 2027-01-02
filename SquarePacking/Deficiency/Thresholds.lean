@@ -1,5 +1,6 @@
 module
 
+public import SquarePacking.Deficiency.Thresholds.Deletions
 public import SquarePacking.Deficiency.Thresholds.Example
 public import SquarePacking.Deficiency.Thresholds.Explicit
 public import SquarePacking.Deficiency.Thresholds.Finite
@@ -13,6 +14,7 @@ public import SquarePacking.Deficiency.Thresholds.Three
 `deletionThreshold d` is the first side from which d deletions always leave
 the minimum side unchanged. The results in `Deficiency.Thresholds` include
 
+* `eight_le_thirteen` and `nine_le_seventeen` for certified finite bounds,
 * `inverse` and `last_failure` for the exact relation with `cStar`,
 * `superadditive` and `block_bound` for combining finite examples,
 * `deletionThreshold_theta` for the order d^(8/3),

@@ -26,6 +26,7 @@ public import SquarePacking.Finite.SixDeletions
 public import SquarePacking.Finite.SixDeletions.Shortened
 public import SquarePacking.Finite.SevenDeletions
 public import SquarePacking.Finite.EightDeletions
+public import SquarePacking.Finite.NineDeletions
 
 /-! # Finite square packing
 
@@ -47,7 +48,9 @@ The eight seven-deletion boards use one-sided boundary
 charges, projection selectors and compensation at side eleven.
 Eight deletions use directional selectors and point credits at sides 17 and 18,
 then reflected area and line measures at 19 through 21. The combined range
-keeps the results at 16 and from 22 onward as inputs.
+keeps the results at 13–16 and from 22 onward as inputs.
+Nine deletions use eight selector replays, two transfers from side 25
+and a cited range from 27 onwards.
 The local obstruction for Göbel packings is a separate geometric proof.
 Two tilted bands and an upright grid give side bounds for every tile count.
 Finite strip layouts extend the half-unit estimate down to 1,948 tiles.

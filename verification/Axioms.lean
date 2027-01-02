@@ -75,6 +75,21 @@ import SquarePacking
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_189
 
+/-- info: 'SquarePacking.Finite.Directional.mem_of_disk' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.Directional.mem_of_disk
+
+/-- info: 'SquarePacking.Finite.Directional.sum_le_one' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.Directional.sum_le_one
+
+/-- info: 'SquarePacking.Finite.Directional.exact_side' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.Directional.exact_side
+
 /-- info: 'SquarePacking.Finite.EightDeletions.point_claim' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -154,6 +169,71 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Finite.minimumSide_eight_deletions
+
+/-- info: 'SquarePacking.Finite.minimumSide_eight_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_eight_deletions_interval
+
+/-- info: 'SquarePacking.Finite.NineDeletions.Row.point_charge' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.Row.point_charge
+
+/-- info: 'SquarePacking.Finite.NineDeletions.sum_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.sum_le
+
+/-- info: 'SquarePacking.Finite.NineDeletions.exact_side' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.exact_side
+
+/-- info: 'SquarePacking.Finite.NineDeletions.score_corner' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.score_corner
+
+/-- info: 'SquarePacking.Finite.NineDeletions.Copies.score_le' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.Copies.score_le
+
+/-- info: 'SquarePacking.Finite.NineDeletions.transfer' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.transfer
+
+/-- info: 'SquarePacking.Finite.NineDeletions.extend' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.extend
+
+/-- info: 'SquarePacking.Finite.NineDeletions.strict_cost' depends on axioms:
+    [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.strict_cost
+
+/-- info: 'SquarePacking.Finite.NineDeletions.Replay.covers' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.Replay.covers
+
+/-- info: 'SquarePacking.Finite.NineDeletions.Replay.exact' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.NineDeletions.Replay.exact
+
+/-- info: 'SquarePacking.Finite.minimumSide_nine_deletions' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_nine_deletions
+
+/-- info: 'SquarePacking.Finite.minimumSide_nine_deletions_interval' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Finite.minimumSide_nine_deletions_interval
 
 /-- info: 'SquarePacking.Finite.SevenDeletions.Lines.ordinary_claim' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -3934,6 +4014,16 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.Deficiency.Thresholds.six_le_nine
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.eight_le_thirteen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.eight_le_thirteen
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.nine_le_seventeen' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.nine_le_seventeen
 
 /-- info: 'SquarePacking.Deficiency.Thresholds.two' depends on axioms:
     [propext, Classical.choice, Quot.sound] -/
@@ -16248,3 +16338,23 @@ import SquarePacking
     [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms SquarePacking.HardyLittlewood.square_decimal
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.six_eq_six' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.six_eq_six
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.seven_le_ten' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.seven_le_ten
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.nine_ge_ten' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.nine_ge_ten
+
+/-- info: 'SquarePacking.Deficiency.Thresholds.ten_le_forty' depends on axioms:
+    [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SquarePacking.Deficiency.Thresholds.ten_le_forty

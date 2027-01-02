@@ -35,7 +35,7 @@ How many tiles must leave a $k\times k$ grid before it fits below side $k$? In t
 | [Kearney and Shiu (2002)](https://doi.org/10.37236/1631) and [Bentz (2010)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1r126/pdf/) | Their proofs give $s(6)=3$ and $s(13)=4$, respectively. Both grids still need their full side after three deletions. | [How planar results force cubic side lengths](cubic-asymptotics.md#what-the-transfer-gives-at-side-three) |
 | [Evan Daniel, *Squares in Rectangles*](https://evand.github.io/square-packing/rect/) | Daniel determines which rectangles hold three, four or five squares and uses separating lines to study longer rows. | [The height formula for any count at width below two](square-packing.md#narrow-rectangles) |
 
-For the finite checks behind [six, seven and eight deletions](grid-deficiency.md#fixed-deletion-thresholds), see the [certificate sources](projects.md#finite-certificates).
+For the finite checks behind [six through ten deletions](grid-deficiency.md#fixed-deletion-thresholds), see the [certificate sources](projects.md#finite-certificates).
 
 ## Square covering
 

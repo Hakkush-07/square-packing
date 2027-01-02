@@ -4832,44 +4832,60 @@ example {w17 : Witness 17} {w18 : Witness 18}
     (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
     (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
     (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
-    (side16 : minimumSide 248 = 16)
+    (side13 : minimumSide 161 = 13) (side14 : minimumSide 188 = 14)
+    (side15 : minimumSide 217 = 15) (side16 : minimumSide 248 = 16)
     (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
     (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
-    {k : ℕ} (hk : 16 ≤ k) : minimumSide (k ^ 2 - 8) = k :=
-  Finite.minimumSide_eight_deletions mass17 cover17 mass18 cover18 mass19 cover19
-    mass20 cover20 mass21 cover21 side16 side22 side23 large hk
+    {k n : ℕ} (hk : 13 ≤ k) (lo : k ^ 2 - 8 ≤ n) (hi : n ≤ k ^ 2) :
+    minimumSide (k ^ 2 - 8) = k ∧ minimumSide n = k ∧ Deficiency.deletionThreshold 8 ≤ 13 := by
+  have checks : ExactChecks := ⟨⟨w17, mass17, cover17⟩, ⟨w18, mass18, cover18⟩,
+    ⟨w19, mass19, cover19⟩, ⟨w20, mass20, cover20⟩, ⟨w21, mass21, cover21⟩⟩
+  have cited : Cited := ⟨side13, side14, side15, side16, side22, side23, large⟩
+  exact ⟨Finite.minimumSide_eight_deletions checks cited hk,
+    Finite.minimumSide_eight_deletions_interval checks cited hk lo hi,
+    Deficiency.Thresholds.eight_le_thirteen checks cited⟩
 
-example (half : CubePacking.SixFace.Replay .halfStrip)
-    {w17 : Witness 17} {w18 : Witness 18}
-    {w19 : Table 19 48} {w20 : Table 20 24} {w21 : Table 21 24}
-    (mass17 : w17.mass = 280378745800) (cover17 : w17.Covers)
-    (mass18 : w18.mass = 315326047760) (cover18 : w18.Covers)
-    (mass19 : w19.mass = 3493142014025008) (cover19 : w19.Covers)
-    (mass20 : w20.mass = 969767858077376) (cover20 : w20.Covers)
-    (mass21 : w21.mass = 1071195987314708) (cover21 : w21.Covers)
-    (side16 : minimumSide 248 = 16)
-    (side22 : minimumSide 476 = 22) (side23 : minimumSide 521 = 23)
-    (large : ∀ k : ℕ, 24 ≤ k → minimumSide (k ^ 2 - 8) = k)
-    {k n : ℕ} (hk : 16 ≤ k) (lo : k ^ 3 - 10 ≤ n) (hi : n ≤ k ^ 3) :
+example (half : CubePacking.SixFace.Replay .halfStrip) (checks : ExactChecks) (cited : Cited)
+    {k n : ℕ} (hk : 13 ≤ k) (lo : k ^ 3 - 10 ≤ n) (hi : n ≤ k ^ 3) :
     CubePacking.minimumSide (k ^ 3 - 10) = k ∧ CubePacking.minimumSide n = k ∧
       11 ≤ CubePacking.packingDeficiency k :=
-  ⟨CubePacking.minimumSide_ten_deletions half mass17 cover17 mass18 cover18
-      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk,
-    CubePacking.minimumSide_ten_deletions_interval half mass17 cover17 mass18 cover18
-      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk lo hi,
-    CubePacking.eleven_le_packingDeficiency half mass17 cover17 mass18 cover18
-      mass19 cover19 mass20 cover20 mass21 cover21 side16 side22 side23 large hk⟩
+  ⟨CubePacking.minimumSide_ten_deletions half checks cited hk,
+    CubePacking.minimumSide_ten_deletions_interval half checks cited hk lo hi,
+    CubePacking.eleven_le_packingDeficiency half checks cited hk⟩
 
 end EightDeletions
 
-example (half : CubePacking.SixFace.Replay .halfStrip)
-    (planar : ∀ k : ℕ, 32 ≤ k → minimumSide (k ^ 2 - 9) = k)
-    {k n : ℕ} (hk : 32 ≤ k) (lo : k ^ 3 - 11 ≤ n) (hi : n ≤ k ^ 3) :
+section NineDeletions
+
+open Finite.NineDeletions
+
+example {F : ℕ → Rows}
+    (total : ∀ k, 17 ≤ k → k ≤ 26 → mass (F k) = (budget k).cost)
+    (direct : ∀ k, k ∈ [17, 18, 19, 20, 21, 25] → Covers (F k) k (budget k).target)
+    (outside : ∀ k, k ∈ [22, 23] → Outside (F k) k (budget k).target (19 / 2))
+    (corner : ∀ k, k ∈ [22, 23] → ∀ i j, Copies (F (k-1)) (F k) (19 / 2) k i j)
+    (images : ∀ k, k ∈ [24, 26] → ∀ i j, Copies (F 25) (F k) (k / 2 + 3 / 4 : ℝ) k i j)
+    {k : ℕ} (lo : 17 ≤ k) (hi : k ≤ 26) : minimumSide (k ^ 2 - 9) = k :=
+  Replay.exact (F := F) ⟨total, direct, outside, corner, images⟩ lo hi
+
+example {F : ℕ → Rows} (replay : Replay F)
+    (large : ∀ k : ℕ, 27 ≤ k → minimumSide (k ^ 2 - 9) = k)
+    {k n : ℕ} (hk : 17 ≤ k) (lo : k ^ 2 - 9 ≤ n) (hi : n ≤ k ^ 2) :
+    minimumSide (k ^ 2 - 9) = k ∧ minimumSide n = k ∧ Deficiency.deletionThreshold 9 ≤ 17 :=
+  ⟨Finite.minimumSide_nine_deletions replay large hk,
+    Finite.minimumSide_nine_deletions_interval replay large hk lo hi,
+    Deficiency.Thresholds.nine_le_seventeen replay large⟩
+
+example (half : CubePacking.SixFace.Replay .halfStrip) {F : ℕ → Rows} (replay : Replay F)
+    (large : ∀ k : ℕ, 27 ≤ k → minimumSide (k ^ 2 - 9) = k)
+    {k n : ℕ} (hk : 17 ≤ k) (lo : k ^ 3 - 11 ≤ n) (hi : n ≤ k ^ 3) :
     CubePacking.minimumSide (k ^ 3 - 11) = k ∧ CubePacking.minimumSide n = k ∧
       12 ≤ CubePacking.packingDeficiency k :=
-  ⟨CubePacking.minimumSide_eleven_deletions half planar hk,
-    CubePacking.minimumSide_eleven_deletions_interval half planar hk lo hi,
-    CubePacking.twelve_le_packingDeficiency half planar hk⟩
+  ⟨CubePacking.minimumSide_eleven_deletions half replay large hk,
+    CubePacking.minimumSide_eleven_deletions_interval half replay large hk lo hi,
+    CubePacking.twelve_le_packingDeficiency half replay large hk⟩
+
+end NineDeletions
 
 section PeriodicFields
 
@@ -9079,3 +9095,47 @@ example (hc : Certificate) :
   square_decimal hc
 
 end SquarePacking.HardyLittlewood
+
+namespace SquarePacking
+
+section ReportedDeletions
+
+open Deficiency
+
+example (fit : minimumSide 19 < 5) (s30 : minimumSide 30 = 6)
+    (s43 : minimumSide 43 = 7) (s58 : minimumSide 58 = 8)
+    (uniform : Finite.SixDeletions.Uniform) (small : Finite.SixDeletions.FiniteChecks) :
+    deletionThreshold 6 = 6 :=
+  Thresholds.six_eq_six fit s30 s43 s58 uniform small
+
+example (fit : minimumSide 72 < 9) : 10 ≤ deletionThreshold 9 :=
+  Thresholds.nine_ge_ten fit
+
+example (s93 : minimumSide 93 = 10) (checks : Finite.SevenDeletions.ExactChecks)
+    (middle : ∀ k : ℕ, 15 ≤ k → k ≤ 18 → minimumSide (k ^ 2 - 7) = k)
+    (large : ∀ k : ℕ, 19 ≤ k → minimumSide (k ^ 2 - 7) = k) :
+    deletionThreshold 7 ≤ 10 :=
+  Thresholds.seven_le_ten s93 checks middle large
+
+example (s1590 : minimumSide 1590 = 40) (s1671 : minimumSide 1671 = 41)
+    (large : ∀ k : ℕ, 42 ≤ k → minimumSide (k ^ 2 - 10) = k) : deletionThreshold 10 ≤ 40 :=
+  Thresholds.ten_le_forty s1590 s1671 large
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (bound : deletionThreshold 7 ≤ 10)
+    {k n : ℕ} (hk : 10 ≤ k) (lo : k ^ 3 - 9 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide n = k :=
+  CubePacking.minimumSide_interval_of_le_cStar (by omega)
+    (CubePacking.nine_le_cStar_of_planar_seven half (by omega)
+      (((Thresholds.le_iff_minimumSide (by decide)).mp bound).2 k hk)) lo hi
+
+example (half : CubePacking.SixFace.Replay .halfStrip) (bound : deletionThreshold 10 ≤ 40)
+    {k n : ℕ} (hk : 40 ≤ k) (lo : k ^ 3 - 12 ≤ n) (hi : n ≤ k ^ 3) :
+    CubePacking.minimumSide n = k := by
+  obtain ⟨valid, planar⟩ := (Thresholds.le_iff_minimumSide (by decide)).mp bound
+  exact CubePacking.minimumSide_interval_of_le_cStar (by omega)
+    (CubePacking.le_cStar_of_planar half (by omega)
+      (valid.le.trans (Nat.pow_le_pow_left hk 2)) (planar k hk) (by decide)) lo hi
+
+end ReportedDeletions
+
+end SquarePacking

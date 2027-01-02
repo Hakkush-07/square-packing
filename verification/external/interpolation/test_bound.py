@@ -171,10 +171,15 @@ class Combined(unittest.TestCase):
             return subprocess.check_output(
                 [sys.executable, "-IB", str(lower.HERE / "lower.py"), *args], text=True
             ).splitlines()
-        self.assertEqual(run("37", "38", "42", "58"), [
+        self.assertEqual(run("--no-reports", "37", "38", "42", "58"), [
             "s(37) > 6.5000000000", "s(38) >= 6.5779000000",
             "s(42) > 6.8750000000", "s(58) >= 7.9804000000"])
-        counts = ["12", "30", "43", "248"]
+        self.assertEqual(run("42", "57", "74"), [
+            "s(42) >= 6.9500000000  reported lower bound at 42 tiles",
+            "s(57) >= 7.9375000000  reported lower bound at 57 tiles",
+            "s(74) >= 8.9570312500  reported lower bound at 74 tiles"])
+        counts = ["12", "30", "43", "58", "93", "161", "188", "217", "248",
+                  "720", "775", "1015", "1590", "1671", "1754"]
         for line in run(*counts):
             self.assertIn("reported equality", line)
         independent = run("--no-reports", *counts)
@@ -188,7 +193,7 @@ class Combined(unittest.TestCase):
         # Compare all affected grid sizes with the old uniform 23/2 multiplier.
         count = 0
         for d, first in enumerate((5300, 6800, 8400, 10500), start=10):
-            self.assertIsNone(lower.grid_reason(first-1, d))
+            self.assertIsNone(lower.grid_reason(first-1, d, reports=False))
             K = first
             while (2*K)**3 < 23**3*d**8:
                 self.assertEqual(lower.lower(K*K-d)[0], K)
@@ -200,7 +205,7 @@ class Combined(unittest.TestCase):
             D = 23 if d <= 15 else 20 if d <= 17 else 19
             self.assertLessEqual((2*first)**3, D**3*d**8)
             self.assertLess(D**3*d**8, (2*(first+1))**3)
-            self.assertIsNone(lower.grid_reason(first-1, d))
+            self.assertIsNone(lower.grid_reason(first-1, d, reports=False))
             self.assertEqual(lower.lower(first*first-d)[0], first)
 
     def test_comparison_table(self):
@@ -293,17 +298,26 @@ class Combined(unittest.TestCase):
             lower.lower(-1)
 
     def test_deletions(self):
-        for n in (12, 30, 43, 248):
-            self.assertIn("reported", lower.lower(n)[1])
+        for k in range(17, 27):
+            self.assertEqual(lower.lower(k*k-9, reports=False),
+                             (k, "nine-deletion certificate"))
+            self.assertIsNone(lower.grid_reason(k, 10))
+        for d, start in [(6, 6), (7, 10), (8, 13), (9, 17), (10, 40)]:
+            self.assertIsNone(lower.grid_reason(start-1, d))
+            for k in range(start, 43):
+                self.assertEqual(lower.lower(k*k-d)[0], k)
+        for k, d in lower.REPORTED:
+            self.assertNotIn("reported", lower.lower(k*k-d+1)[1])
+        for d in (9, 10):
+            self.assertIn("reported", lower.grid_reason(lower.DIRECT[d]-1, d))
+            self.assertNotIn("reported", lower.grid_reason(lower.DIRECT[d], d))
         self.assertGreater(five.SIGMA, F("7.033"))
-        self.assertIsNone(lower.grid_reason(31, 9))
-        self.assertEqual(lower.lower(1015)[0], 32)
-        self.assertIn("de Winter", lower.lower(1000**2-10)[1])
+        self.assertIn("de Winter", lower.lower(1000**2-10, reports=False)[1])
         for d, D in [(10, 23), (101, 19)]:
             K = 1
             while (2*K)**3 < D**3*d**8:
                 K *= 2
-            self.assertIsNone(lower.grid_reason(K//2, d))
+            self.assertIsNone(lower.grid_reason(K//2, d, reports=False))
             self.assertEqual(lower.lower(K*K-d)[0], K)
 
 

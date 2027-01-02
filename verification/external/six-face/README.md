@@ -18,7 +18,7 @@ verification/external/six-face/one-plane.txt passed (10408 leaves)
 
 | Input | Maximum depth | Lean hypothesis | Transfer |
 | --- | ---: | --- | --- |
-| [Half-strip tree](half-strip.txt) | 9 | `SixFace.Replay .halfStrip` | `cStar_transfer_halfStrip`, the [factor $7/6$](../../../SquarePacking/CubePacking/SixFace.lean#L138) and [offset](../../../SquarePacking/CubePacking/SixFace.lean#L148) for $c_2^\ast(k)\ge2$, and the [full integer bound](../../../SquarePacking/CubePacking/SixFace.lean#L98) for [nine, ten and eleven cubic deletions](../../../docs/cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) |
+| [Half-strip tree](half-strip.txt) | 9 | `SixFace.Replay .halfStrip` | `cStar_transfer_halfStrip`, the [factor $7/6$](../../../SquarePacking/CubePacking/SixFace.lean#L138) and [offset](../../../SquarePacking/CubePacking/SixFace.lean#L148) for $c_2^\ast(k)\ge2$, and the [full integer bound](../../../SquarePacking/CubePacking/SixFace.lean#L98) for [nine through twelve cubic deletions](../../../docs/cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) |
 | [One-plane tree](one-plane.txt) | 12 | `SixFace.Replay .onePlane` | `cStar_transfer_onePlane` and, with the planar lower bound, the [cubic lower limit](../../../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L53) |
 
 ## What the executable checks

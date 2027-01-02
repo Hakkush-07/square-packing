@@ -58,11 +58,12 @@ Hakan Karakuş licenses the manuscripts in `papers/` and their included sources,
 - MIT notices accompany [Evan Daniel’s Lean proofs](vendor/evand/README.md) and [H. Hosono’s work on two hypercubes](verification/external/dimension-seven/Hosono-MIT-LICENSE).
 - [Yongxi Lin’s Lean files](vendor/lin/README.md) for the centered maximal inequality retain the [Apache 2.0 license](vendor/lin/LICENSE).
 - The [square certificate sources and notices](verification/external/square-packing/PROVENANCE.md) cover Hosono’s measures, Joost de Winter’s checker and constructions, and the Squares Project data.
-- The [grid deficiency certificates](verification/external/grid-deficiency/README.md#sources-and-reconstruction) credit the original packings and the Squares Project atlas data under CC BY 4.0.
+- The [grid deficiency certificates](verification/external/grid-deficiency/README.md#sources-and-reconstruction) credit the original packings, the Squares Project atlas data under CC BY 4.0 and [Ender Bailey’s MIT-licensed certificate for 72 squares](verification/external/grid-deficiency/LICENSE-bailey).
 - The [Göbel packing credits](verification/external/goebel/README.md#sources-and-licenses) document the 688-square certificate, the adapted 972-square layout and 38 other comparison layouts under CC BY 4.0.
 - The [square covering credits](docs/projects.md#from-packing-to-covering) identify the packing arguments adapted for overlap and overhang under CC BY 4.0.
 - The [six-deletion verifier](verification/external/six-deletions/README.md#sources-and-licenses) includes Poojan Vachharajani’s line data and de Winter’s finite certificates.
 - The [seven-deletion checks](verification/external/seven-deletions/README.md#sources-and-licenses) adapt de Winter’s MIT-licensed verifier.
 - The eight-deletion checks include [MIT notices for asa.jp and Joost de Winter](verification/external/eight-deletions/README.md#sources) and [credits for the selector fields derived from Vachharajani’s table](verification/external/eight-deletions/selectors/NOTICE).
+- The [nine-deletion checks](verification/external/nine-deletions/README.md#attribution) adapt de Winter’s selector verifier and data under the [MIT license](verification/external/nine-deletions/LICENSE).
 
 </details>

@@ -37,7 +37,7 @@ The line measures of Vachharajani~\cite{lines} and finite calculations
 of de Winter~\cite{winter} are starting points for this work. Each of
 the eight bounds in Theorem~\ref{thm:main} has its own finite data.
 
-\paragraph{The full range from side eleven.}
+\paragraph{The combined range.}
 Combining the first four equalities with
 \href{https://squaremath.org/result/t-439.html}{de Winter's bounds for $15\le k\le18$}
 and Vachharajani's certificates for $k\ge19$~\cite{family} gives
@@ -46,6 +46,8 @@ and Vachharajani's certificates for $k\ge19$~\cite{family} gives
 \]
 The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/SevenDeletions.lean}{Lean deduction}
 takes the two larger ranges as separate inputs.
+De Winter's \href{https://github.com/jlevy/squares/issues/1486}{reported equality $s(93)=10$}
+extends this range to $k\ge10$. The strict bound at $93$ above is independent of that report.
 
 \paragraph{Where the difficulty lies.}
 Give each tile a charge in units called ticks, with target $T$. On the side-eleven board the field costs $113\,753\,598\,372$ ticks and $114T$ exceeds that cost by just $3\,068\,628$. A tile can fall short by as much as $422\,893$ in our estimates. Budgeting this amount separately in each of eight symmetric positions would already use up the available difference. Instead we look just outside the tile. A short segment there carries at least $427\,777$ ticks. If another tile reaches that segment, it has a surplus of at least $600\,000$ ticks.

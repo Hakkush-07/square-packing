@@ -1,6 +1,6 @@
 """Combine the three-term formula, interpolation, area and deletion bounds for s(n).
 
-The result is rounded down to ten decimal places. Reported equalities are
+The result is rounded down to ten decimal places. Reported bounds are
 always marked. Use --details for sources or --no-reports to omit those inputs.
 """
 
@@ -24,9 +24,13 @@ from growth_tail import SCALES
 SCALE = bound.SCALE
 POWER_START = 1024
 DIRECT = finite_cutoffs()
-REPORTED = frozenset({(4, 4), (6, 6), (7, 6), (16, 8)})
+REPORTED = frozenset({(4, 4), (6, 6), (7, 6), (8, 6), (10, 7),
+                      (13, 8), (14, 8), (15, 8), (16, 8)})
+# The three noninteger seven-deletion bounds in the catalogue. These
+# are lower bounds only and cannot be used by the grid equality test.
+REPORTED_LOWER = {42: F("6.95"), 57: F(8128, 1024), 74: F(9172, 1024)}
 # Lower endpoints from docs/grid-deficiency.md, indexed by the next side.
-# The four reported endpoints are handled separately.
+# The reported endpoints are handled separately.
 SMALL_GRID = (0, 0, 2, 3, 3, 5, 5, 5, 5)
 
 
@@ -60,10 +64,15 @@ def grid_reason(K, d, *, reports=True):
     if K < len(SMALL_GRID):
         if d <= SMALL_GRID[K]:
             return "small-grid deletion bound"
-    elif d <= (9 if K >= 32 else 8 if K >= 17 else 7 if K >= 11 else 6):
+    elif 17 <= K <= 26 and d == 9:
+        return "nine-deletion certificate"
+    elif d <= (8 if K >= 17 else 7 if K >= 11 else 6):
         return "fixed deletion bound"
     if d in DIRECT and K >= DIRECT[d]:
         return "direct deletion bound"
+    # Independent bounds above take precedence, even on a reported range.
+    if reports and ((K >= 27 and d == 9) or (K >= 40 and d == 10)):
+        return f"reported equality at {K*K-d} tiles"
     if d >= 101 and (2*K)**3 >= 19**3 * d**8:
         return "effective grid deficiency"
     return None
@@ -134,6 +143,8 @@ def lower(n, *, reports=True):
     if side is not None:
         y, source, _ = side
         candidates.append((int(SCALE*y), source))
+    if reports and n in REPORTED_LOWER:
+        candidates.append((int(SCALE*REPORTED_LOWER[n]), f"reported lower bound at {n} tiles"))
     if K >= 32 and 9 <= d <= 7+(K-14)//6:
         z = K-(d-five.SIGMA)/(2*(K-14))
         candidates.append((int(SCALE*z), "de Winter T-458"))
@@ -164,7 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("n", nargs="+", type=int, help="nonnegative tile count")
     parser.add_argument("--details", action="store_true", help="show the winning estimate")
-    parser.add_argument("--no-reports", action="store_true", help="exclude reported equalities")
+    parser.add_argument("--no-reports", action="store_true", help="exclude reported bounds")
     parser.add_argument("--simple", action="store_true", help="only the three-term formula (n >= 36)")
     args = parser.parse_args()
     if min(args.n) < 0:

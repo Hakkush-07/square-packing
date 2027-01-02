@@ -1,7 +1,6 @@
 module
 
-public import SquarePacking.Finite.SevenDeletions.Projection
-public import SquarePacking.Finite.SevenDeletions.Tilt
+public import SquarePacking.Finite.Directional
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -90,7 +89,7 @@ def Source.value (s : Source) (k : ℕ) (g : Image) (t : ℝ) (v : Point) : ℝ 
   coord v (imagePoint k g (s.anchor t)) + s.shift (pullNormal g v)
 
 def Source.claim (s : Source) (k : ℕ) (g : Image) (q : UnitSquare) : Set ℝ :=
-  Icc 0 1 ∩ {t | ∀ v, s.value k g t v ∈ Icc (lower q v) (upper q v)}
+  Directional.claim (s.value k g) q
 
 /-- The farthest coordinate in a cell of width two is one unit beyond the
 distance to its midpoint. Coordinates here are fortieths from (1/2,1/2). -/
@@ -114,39 +113,16 @@ theorem point_claim {q : UnitSquare} {x y : ℕ} {g : Image} {i j u v : ℝ}
   have disk : (p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2 ≤ 1 / 4 := by
     dsimp [p]
     linarith [cell_axis (u := u) hx, cell_axis (u := v) hy]
-  have rot : (q.coord p).1 ^ 2 + (q.coord p).2 ^ 2 =
-      (p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2 := by
-    unfold UnitSquare.coord
-    linear_combination ((p.1 - q.center.1) ^ 2 + (p.2 - q.center.2) ^ 2) *
-      Real.sin_sq_add_cos_sq q.angle
-  have inside : p ∈ q.closedTile := by
-    have half (a : ℝ) (ha : a ^ 2 ≤ 1 / 4) : a ∈ Icc (-(1 / 2)) (1 / 2) := by
-      constructor <;> nlinarith
-    exact ⟨half _ (by linarith [sq_nonneg (q.coord p).2]),
-      half _ (by linarith [sq_nonneg (q.coord p).1])⟩
+  have inside : p ∈ q.closedTile := Directional.mem_of_disk disk
   refine Subset.antisymm inter_subset_left fun t ht => ⟨ht, fun n => ?_⟩
   simp only [Source.value, Source.anchor, image, Source.shift, add_zero]
   exact SevenDeletions.Projection.mem inside n
 
-private theorem Source.measurable (s : Source) (k : ℕ) (g : Image) (q : UnitSquare) :
-    MeasurableSet (s.claim k g q) := by
-  apply MeasurableSet.inter measurableSet_Icc
-  simp only [ofPred_forall]
-  apply IsClosed.measurableSet
-  apply isClosed_iInter
-  intro v
-  have hc : Continuous (fun t => s.value k g t v) := by
-    rcases g with ⟨_ | _, _ | _, _ | _⟩ <;> cases s <;>
-      simp only [value, anchor, coord, imagePoint, swapAxes, Bool.false_eq_true, ↓reduceIte] <;>
-      fun_prop
-  exact isClosed_Icc.preimage hc
-
-private theorem Source.matches {s : Source} {g : Image} {q : UnitSquare} {t : ℝ}
-    (h : t ∈ s.claim k g q) : Selector.matchesProjections (s.value k g t) q := by
-  intro v
-  obtain ⟨p, hp, hl⟩ := (endpoints q v).1.1
-  obtain ⟨r, hr, hu⟩ := (endpoints q v).2.1
-  exact ⟨⟨p, hp, hl.le.trans (h.2 v).1⟩, r, hr, (h.2 v).2.trans hu.ge⟩
+private theorem Source.continuous (s : Source) (k : ℕ) (g : Image) (v : Point) :
+    Continuous fun t => s.value k g t v := by
+  rcases g with ⟨_ | _, _ | _, _ | _⟩ <;> cases s <;>
+    simp only [value, anchor, coord, imagePoint, swapAxes, Bool.false_eq_true, ↓reduceIte] <;>
+    fun_prop
 
 def Witness.score (w : Witness k) (q : UnitSquare) : ℝ :=
   ∑ i : Fin w.entries.size, (w.entries[i].weight : ℝ) *
@@ -163,14 +139,7 @@ theorem Witness.sum_le (w : Witness k) {tile : Fin n → UnitSquare}
     ∑ j, w.score (tile j) ≤ w.mass := by
   have one (s : Source) (g : Image) :
       ∑ j, volume.real (s.claim k g (tile j)) ≤ 1 := by
-    have fin : volume (Icc (0 : ℝ) 1) ≠ ⊤ := by simp [Real.volume_Icc]
-    have pair : Pairwise fun j l => Disjoint (s.claim k g (tile j)) (s.claim k g (tile l)) :=
-      fun _ _ h => disjoint_left.mpr fun _ hj hl =>
-        Selector.intersects_of_projections (Source.matches hj) (Source.matches hl) (hd h)
-    rw [← measureReal_iUnion_fintype pair (fun _ => s.measurable _ _ _)
-      (fun _ => measure_ne_top_of_subset inter_subset_left fin)]
-    exact (measureReal_mono (iUnion_subset fun _ => inter_subset_left) fin).trans_eq
-      (by simp [Real.volume_real_Icc])
+    exact Directional.sum_le_one (s.continuous k g) hd
   unfold score mass
   rw [Finset.sum_comm, Nat.cast_mul, Nat.cast_sum, mul_comm, Finset.sum_mul]
   refine Finset.sum_le_sum fun i _ => ?_
@@ -183,15 +152,7 @@ end
 
 theorem Witness.exact_side {w : Witness k} (cover : w.Covers)
     (cost : w.mass < n * target) (hn : n ≤ k ^ 2) : minimumSide n = k := by
-  refine le_antisymm ((minimumSide_mono hn).trans_eq (minimumSide_sq k)) ?_
-  by_contra! h
-  obtain ⟨hx, ⟨P⟩⟩ := minimumSide_attained n
-  obtain ⟨tile, inside, tilt, hd⟩ := SevenDeletions.exists_tilted P hx h
-  have bad : (n : ℝ) * target ≤ w.mass := calc
-    _ = ∑ _ : Fin n, (target : ℝ) := by simp
-    _ ≤ ∑ i, w.score (tile i) := Finset.sum_le_sum fun i _ => cover _ (inside i) (tilt i)
-    _ ≤ _ := w.sum_le hd
-  exact cost.not_ge (by exact_mod_cast bad)
+  exact Directional.exact_side cover (fun _ => w.sum_le) cost hn
 
 end EightDeletions
 

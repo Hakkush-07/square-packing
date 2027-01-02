@@ -31,14 +31,15 @@ Two shorter proofs use different ways of counting. The [19-cube proof](#why-19-c
 | $209\le n\le216$ | $s_3(n)=6$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
 | $335\le n\le343$ | $s_3(n)=7$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
 | $504\le n\le512$ | $s_3(n)=8$ | [Weighted planes](#weighted-parallel-planes) · [Lean + computation](verification.md#weighted-planes) |
-| $k^3-7\le n\le k^3$, integers $9\le k\le10$ | $s_3(n)=k$ | [Seven deletions](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/SevenDeletions.lean) |
-| $k^3-9\le n\le k^3$, integers $11\le k\le15$ | $s_3(n)=k$ | [Nine deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/NineDeletions.lean#L26) |
-| $k^3-10\le n\le k^3$, integers $16\le k\le31$ | $s_3(n)=k$ | [Ten deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/TenDeletions.lean#L39) |
-| $k^3-11\le n\le k^3$, integers $k\ge32$ | $s_3(n)=k$ | [Eleven deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) |
+| $722\le n\le729$ | $s_3(n)=9$ | [Seven deletions](cubic-asymptotics.md#seven-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/SevenDeletions.lean) |
+| $k^3-9\le n\le k^3$, integers $10\le k\le12$ | $s_3(n)=k$ | [Nine deletions](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) · [Lean interval](../verification/Signatures.lean#L9124-L9129) |
+| $k^3-10\le n\le k^3$, integers $13\le k\le16$ | $s_3(n)=k$ | [Ten deletions](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/TenDeletions.lean#L26) |
+| $k^3-11\le n\le k^3$, integers $17\le k\le39$ | $s_3(n)=k$ | [Eleven deletions](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) · [Lean interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L26) |
+| $k^3-12\le n\le k^3$, integers $k\ge40$ | $s_3(n)=k$ | [Twelve deletions](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) · [Lean interval](../verification/Signatures.lean#L9131-L9138) |
 
-Each guarantee in the last four rows continues at every larger grid size. The [Lean transfers](verification.md#finite-transfers-from-the-plane) use the same half-strip computation and [local or cited planar bounds](grid-deficiency.md#guarantees-for-larger-grids).
+Each guarantee in the last five rows continues at every larger grid size. The [Lean transfers](verification.md#finite-transfers-from-the-plane) use the same half-strip computation and [local or reported planar bounds](grid-deficiency.md#guarantees-for-larger-grids).
 
-The [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8 and the transfer from side nine give $s_3(k^3-7)=k$ for every $k\ge5$. The [half-strip bound](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) then gives $s_3(1322)=11$, $s_3(4086)=16$ and $s_3(32757)=32$ at the next three starting sides.
+The [weighted-plane bounds](#weighted-parallel-planes) at sides 5–8 and the transfer from side nine give $s_3(k^3-7)=k$ for every $k\ge5$. With the reported planar inputs, the [half-strip bound](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) gives $s_3(991)=10$, $s_3(2187)=13$, $s_3(4902)=17$ and $s_3(63988)=40$ at the next four starting sides.
 
 The thresholds above are the endpoints proved by these arguments. They need not be the first counts that force each side. The [planar transfer](cubic-asymptotics.md#what-the-transfer-gives-at-side-three) gives a different way to obtain exact sides from square packings. The [side-four point construction](unavoidable-sets.md#between-52-and-59-marks-at-side-four) is a separate working argument.
 

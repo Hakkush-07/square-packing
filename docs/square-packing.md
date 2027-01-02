@@ -101,16 +101,18 @@ How many angles must we test to keep this mass within $C$ of the board area? For
 
 ### Finite square packings
 
-Look up [bounds by tile count](finite-square-packing.md#results-by-count), [thresholds by grid size](grid-deficiency.md#values-and-bounds-by-grid-size) or [selected constructions](finite-square-packing.md#selected-constructions). For example, the [proof of $s(281)=17$](finite-square-packing.md#eight-deletions-from-a-square-grid) settles **every count from 281 to 289**. Any 281 tiles already require side 17, and all 289 fit in the grid. [Lean](../SquarePacking/Finite/EightDeletions/Selectors.lean#L204) + [computation](verification.md#eight-deletions)
+Look up [bounds by tile count](finite-square-packing.md#results-by-count), [thresholds by grid size](grid-deficiency.md#values-and-bounds-by-grid-size) or [selected constructions](finite-square-packing.md#selected-constructions). The [proof of $s(280)=17$](finite-square-packing.md#nine-deletions-from-a-square-grid) settles **every count from 280 to 289**. Any 280 tiles already require side 17, and all 289 fit in the grid. [Lean](../SquarePacking/Finite/NineDeletions.lean#L72) + [computation](verification.md#nine-deletions)
 
 | Deletions from a grid | When do the remaining tiles still need side $k$? | Proof and inputs |
 | --- | --- | --- |
 | [One](#minimum-side-lengths-from-the-strip-measure) | $s(k^2-1)=k$ for $k\ge2$. | [Lean](../SquarePacking/StripMeasure.lean#L71) |
-| <a id="six-deletions-from-a-square-grid"></a>[Six](finite-square-packing.md#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for $k\ge9$, starting with $s(75)=9$. | [Lean](../SquarePacking/Finite/SixDeletions.lean#L55) + [computation](verification.md#six-deletions) |
-| <a id="seven-deletions-from-a-square-grid"></a>[Seven](finite-square-packing.md#seven-deletions-from-a-square-grid) | $s(k^2-7)=k$ for $k\ge11$. | [Lean](../SquarePacking/Finite/SevenDeletions.lean#L77) + [computation](verification.md#seven-deletions) at 11–14, [cited results](grid-deficiency.md#guarantees-for-larger-grids) from 15 |
-| <a id="eight-deletions-from-a-square-grid"></a>[Eight](finite-square-packing.md#eight-deletions-from-a-square-grid) | $s(k^2-8)=k$ for $k\ge16$. | [Lean](../SquarePacking/Finite/EightDeletions.lean#L170) + [computation](verification.md#eight-deletions) at 17–21 with written rounding arguments, [cited results](finite-square-packing.md#combined-range) at 16 and from 22 |
+| <a id="six-deletions-from-a-square-grid"></a>[Six](finite-square-packing.md#six-deletions-from-a-square-grid) | $s(k^2-6)=k$ for $k\ge6$. | [Reports](grid-deficiency.md#reported-equalities) at 6–8, [Lean](../SquarePacking/Finite/SixDeletions.lean#L55) + [computation](verification.md#six-deletions) from 9 |
+| <a id="seven-deletions-from-a-square-grid"></a>[Seven](finite-square-packing.md#seven-deletions-from-a-square-grid) | $s(k^2-7)=k$ for $k\ge10$. | [Report at 10](https://github.com/jlevy/squares/issues/1486), [Lean](../SquarePacking/Finite/SevenDeletions.lean#L77) + [computation](verification.md#seven-deletions) at 11–14, [cited results](grid-deficiency.md#guarantees-for-larger-grids) from 15 |
+| <a id="eight-deletions-from-a-square-grid"></a>[Eight](finite-square-packing.md#eight-deletions-from-a-square-grid) | $s(k^2-8)=k$ for $k\ge13$. | [Lean](../SquarePacking/Finite/EightDeletions.lean#L190) + [computation](verification.md#eight-deletions) at 17–21, [cited results](finite-square-packing.md#combined-range) at 13–16 and from 22 |
+| [Nine](finite-square-packing.md#nine-deletions-from-a-square-grid) | $s(k^2-9)=k$ for $k\ge17$. | [Lean](../SquarePacking/Finite/NineDeletions.lean#L91) + [computation](verification.md#nine-deletions) at 17–26, [cited results](projects.md#nine-and-ten-deletions) from 27 |
+| [Ten](projects.md#nine-and-ten-deletions) | $s(k^2-10)=k$ for $k\ge40$. | [Lean deduction](../SquarePacking/Deficiency/Thresholds/Deletions.lean#L60) from [three cited inputs](projects.md#nine-and-ten-deletions) |
 
-<a id="lower-bounds-for-43-and-58-squares"></a>For smaller grids, the [six-deletion certificates](finite-square-packing.md#lower-bounds-for-43-and-58-squares) give $6.944\le s(43)\le7$ and $7.9804\le s(58)\le8$. The [seven-deletion bounds](finite-square-packing.md#seven-deletions-from-a-square-grid) for $7\le k\le10$ include $s(93)>9.975$.
+<a id="lower-bounds-for-43-and-58-squares"></a>The [grid table](grid-deficiency.md#reported-equalities) gives the bounds available without each report. Independent local certificates include [shortened boards for 43 and 58](finite-square-packing.md#lower-bounds-for-43-and-58-squares) and [the strict bound $s(93)>9.975$](finite-square-packing.md#seven-deletions-from-a-square-grid).
 
 #### Half-integer sides and small waste
 

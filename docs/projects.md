@@ -54,14 +54,26 @@ For the [five-unit bound](finite-square-packing.md#five-units-above-the-area-bou
 
 ### Where the eight-deletion result comes from
 
-The [combined theorem](finite-square-packing.md#combined-range) gives $s(k^2-8)=k$ for every $k\ge16$. Some sources supply an equality directly. Others supply data or code for a new proof.
+The [combined theorem](finite-square-packing.md#combined-range) gives $s(k^2-8)=k$ for every $k\ge13$. Some sources supply an equality directly. Others supply data or code for a new proof.
 
 | Side $k$ | Contribution |
 | --- | --- |
+| 13 through 15 | The proof cites de Winter’s reports for [161](https://github.com/jlevy/squares/issues/1561), [188](https://github.com/jlevy/squares/issues/1549) and [217](https://github.com/jlevy/squares/issues/1486) squares. |
 | 16 | The proof cites [Vachharajani’s $s(248)=16$](https://github.com/jlevy/squares/issues/1444). |
 | 17 and 18 | The [new certificates for 281 and 316 squares](../verification/external/eight-deletions/selectors/README.md#finding-the-fields) expand and reoptimize Vachharajani’s table for 248. [Source files and changes](../verification/external/eight-deletions/selectors/NOTICE) |
 | 19 through 21 | The [three proofs](finite-square-packing.md#eight-deletions-from-a-square-grid) refine de Winter’s side-22 measure. The verifier adapts code from [asa.jp](https://github.com/asa20261224/squares-k2-minus-8) and de Winter. [Versions and licenses](../verification/external/eight-deletions/README.md#sources) |
 | 22 and 23 | The proof cites [de Winter at 22](https://github.com/jlevy/squares/issues/1416) and [Tessera at 23](https://github.com/jlevy/squares/issues/1405). |
 | From 24 onward | The proof cites [asa.jp’s uniform result following Vachharajani](https://github.com/jlevy/squares/issues/1399). |
 
-[asa.jp’s separate nine-deletion proof](https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64) supplies the [guarantee from side 32](grid-deficiency.md#guarantees-for-larger-grids).
+### Nine and ten deletions
+
+The [nine-deletion certificates](../verification/external/nine-deletions/README.md#attribution) for sides 17–26 adapt de Winter’s selector method and verifier. The fit at side 20 starts from his table for 217 squares. The [opposite-wall chain argument](../verification/external/nine-deletions/CHAINS.md) extends his proof at side 27 to include shifted selectors and point masses.
+
+| Planar deletions | Sides covered by reports | Source |
+| --- | --- | --- |
+| 9 | 27–31 | De Winter at [27](https://github.com/jlevy/squares/issues/1512), [28–29](https://github.com/jlevy/squares/issues/1498), [30](https://github.com/jlevy/squares/issues/1496) and [31](https://github.com/jlevy/squares/issues/1490) |
+| 9 | From 32 | [asa.jp, T-548](https://squaremath.org/result/t-548.html) · [Proof and code](https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64) |
+| 10 | 40–41 | De Winter at [40](https://github.com/jlevy/squares/issues/1500) and [41](https://github.com/jlevy/squares/issues/1496) |
+| 10 | From 42 | [asa.jp, T-555](https://squaremath.org/result/t-555.html) |
+
+The [threshold deductions](../SquarePacking/Deficiency/Thresholds/Deletions.lean#L54) take these results as hypotheses. The [grid tables](grid-deficiency.md#fixed-deletion-thresholds) mark where a reported input changes the bound.

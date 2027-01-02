@@ -18,7 +18,7 @@ At a given grid side $k$, abbreviate $c_i^{\ast}(k)$ to $c_i$ for dimensions $i=
 | [What would the counting estimate imply?](#local-conservation-and-the-deletion-count) | The selected-line counting estimate would give $c_3\gtrsim k^{13/12}$. | Lean verifies the deduction in Theorem 1.2. The derivation of its counting estimate in Section 7 is under review. |
 | [What do the newer estimates give?](#further-draft-bounds) | $k^{8/7}\lesssim c_3\lesssim k^{14/11}$ | Separate draft arguments. The lower bound uses local conservation. The upper construction is independent of it. |
 | [What transfers from the plane?](#packing-cubes-in-three-dimensions) | $W_3(L)\ge W_2(L)/3$ for $L\ge1$. A planar obstruction with $j\ge2$ deletions gives a cubic obstruction with $j+1$ deletions. | Lean reductions with [external orientation checks](verification.md#finite-transfers-from-the-plane). |
-| [How many cubes can we remove and still force side $k$?](#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [Seven](#seven-deletions-from-a-cubic-grid) from $k=5$, nine from $11$, ten from $16$ and eleven from $32$. | [Lean + computation](verification.md#finite-transfers-from-the-plane) with [local and cited planar bounds](grid-deficiency.md#guarantees-for-larger-grids). Sides 5–8 use [weighted planes](verification.md#weighted-planes). |
+| [How many cubes can we remove and still force side $k$?](#nine-through-twelve-deletions-from-a-cubic-grid) | [Seven](#seven-deletions-from-a-cubic-grid) from $k=5$, nine from $10$, ten from $13$, eleven from $17$ and twelve from $40$. | [Lean + computation](verification.md#finite-transfers-from-the-plane) with [local and cited planar bounds](grid-deficiency.md#guarantees-for-larger-grids). Sides 5–8 use [weighted planes](verification.md#weighted-planes). |
 
 The [transfer paper](../papers/from-square-packing-to-cube-packing.pdf) gives the finite bounds and the lower limit. The [working manuscript on cubic asymptotics](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf) contains the direct construction and the analytic arguments under review. [Transfer source](../papers/from-square-packing-to-cube-packing.tex) · [Asymptotics source](../papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.tex)
 
@@ -184,7 +184,9 @@ Monotonicity and the full grid now give $s_3(n)=k$ for $k^3-7\le n\le k^3$ throu
 
 <a id="ten-deletions-from-a-cubic-grid"></a>
 
-### Nine, ten and eleven deletions from a cubic grid
+<a id="nine-ten-and-eleven-deletions-from-a-cubic-grid"></a>
+
+### Nine through twelve deletions from a cubic grid
 
 At side 11, the planar result $s(114)=11$ gives $c_2\ge7$. The half-strip bound then gives $c_3\ge\lfloor569/62\rfloor=9$. This proves $s_3(1322)=11$, and the same side is optimal through $11^3=1331$ cubes.
 
@@ -196,13 +198,14 @@ c_3\ge d=\left\lfloor\frac{75j+44}{62}\right\rfloor,
 \qquad s_3(n)=k\quad(k^3-d\le n\le k^3).
 ```
 
-| Grid sides | Planar deletions $j$ | Cubic deletions $d$ | First cube interval | Lean proof for the full range |
+| Grid sides | Planar deletions $j$ | Cubic deletions $d$ | First cube interval | Lean deduction |
 | --- | ---: | ---: | --- | --- |
-| $k\ge11$ | [7](finite-square-packing.md#seven-deletions-from-a-square-grid) | $\lfloor569/62\rfloor=9$ | $1322\le n\le1331$ | [Interval](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [Deletion cost](../SquarePacking/CubePacking/NineDeletions.lean#L33) |
-| $k\ge16$ | [8](finite-square-packing.md#combined-range) | $\lfloor644/62\rfloor=10$ | $4086\le n\le4096$ | [Interval](../SquarePacking/CubePacking/TenDeletions.lean#L39) · [Deletion cost](../SquarePacking/CubePacking/TenDeletions.lean#L48) |
-| $k\ge32$ | [9](grid-deficiency.md#guarantees-for-larger-grids) | $\lfloor719/62\rfloor=11$ | $32757\le n\le32768$ | [Interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) · [Deletion cost](../SquarePacking/CubePacking/ElevenDeletions.lean#L30) |
+| $k\ge10$ | [7](finite-square-packing.md#seven-deletions-from-a-square-grid) | $\lfloor569/62\rfloor=9$ | $991\le n\le1000$ | [From the threshold](../verification/Signatures.lean#L9124-L9129) · [From 11 without the report at 93](../SquarePacking/CubePacking/NineDeletions.lean#L26) |
+| $k\ge13$ | [8](finite-square-packing.md#combined-range) | $\lfloor644/62\rfloor=10$ | $2187\le n\le2197$ | [Interval](../SquarePacking/CubePacking/TenDeletions.lean#L26) · [Deletion cost](../SquarePacking/CubePacking/TenDeletions.lean#L33) |
+| $k\ge17$ | [9](finite-square-packing.md#nine-deletions-from-a-square-grid) | $\lfloor719/62\rfloor=11$ | $4902\le n\le4913$ | [Interval](../SquarePacking/CubePacking/ElevenDeletions.lean#L26) · [Deletion cost](../SquarePacking/CubePacking/ElevenDeletions.lean#L33) |
+| $k\ge40$ | [10](projects.md#nine-and-ten-deletions) | $\lfloor794/62\rfloor=12$ | $63988\le n\le64000$ | [From the threshold](../verification/Signatures.lean#L9131-L9138) |
 
-**Verification.** At a single side the proof needs the corresponding planar equality and the [half-strip check](verification.md#finite-transfers-from-the-plane). The [seven-deletion proof](../SquarePacking/Finite/SevenDeletions.lean#L77) combines the local cases at 11–14 with de Winter’s results at 15–18 and Vachharajani’s from 19. The [eight-deletion proof](../SquarePacking/Finite/EightDeletions.lean#L170) uses local cases at 17–21 and [cited results](finite-square-packing.md#combined-range) at 16 and from 22. For nine planar deletions, Lean takes [asa.jp’s theorem from side 32](https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64) as an explicit input.
+**Verification.** These ranges use the [reported planar inputs](grid-deficiency.md#guarantees-for-larger-grids) and the [half-strip check](verification.md#finite-transfers-from-the-plane). At a single side only the corresponding planar equality is needed. For example, the [local nine-deletion certificates](verification.md#nine-deletions) give the eleven-deletion interval at sides 17–26 independently of the reports from 27.
 
 ### How the six faces enter the proof
 

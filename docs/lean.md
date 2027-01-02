@@ -466,7 +466,7 @@ The [weighted estimates](../SquarePacking/Covering/Bounded.lean#L31) are an expl
 
 [`Simple.lower`](../SquarePacking/Finite/Simple.lean#L100) computes the row and offset from $n\ge36$ and proves the [three-term formula](finite-square-packing.md#a-three-term-lower-bound) given the [packing inputs](../SquarePacking/Finite/Simple.lean#L52). [`Simple.remaining`](../SquarePacking/Finite/Simple/Flux.lean#L50) reduces the small offsets to one finite set. Independently, [`Simple.comparison`](../SquarePacking/Finite/Simple/Comparison.lean#L29) compares the formula to a supremum given two affine upper bounds on the saving. See the [verification guide](verification.md#three-term-bound) for the external checks.
 
-The [finite square packing catalogue](finite-square-packing.md#results-by-count) links each tile count to the argument and its inputs. The [eight-deletion table](finite-square-packing.md#eight-deletions-from-a-square-grid) pairs each certificate with the Lean theorem for the whole interval.
+The [finite square packing catalogue](finite-square-packing.md#results-by-count) links each tile count to the argument and its inputs. The [eight-deletion table](finite-square-packing.md#eight-deletions-from-a-square-grid) pairs each certificate with the Lean theorem for the whole interval. The [nine-deletion table](../verification/external/nine-deletions/README.md) gives the mass test and replay group at each side.
 
 The [interpolation module](../SquarePacking/Finite/Interpolation.lean) treats the tile count as a parameter. `Board.linear` gives the affine formula, `Board.iterative` proves the bound after any finite number of steps and `Board.iterate_gain` proves strict improvement at each step. The [verification guide](verification.md#tapered-interpolation) explains the geometric hypotheses and the independent checks.
 
@@ -482,12 +482,22 @@ Given the [four additional Fourier estimates](../SquarePacking/Finite/Growth/Ref
 
 [`Board.correction_ceiling`](../SquarePacking/Finite/Interpolation/Ceiling.lean#L18) bounds the saving of any trial by the saving before contraction. The [affine rule](../SquarePacking/Finite/Interpolation/Ceiling.lean#L43) obeys the same bound. The [extension identity](../SquarePacking/Finite/Interpolation/Ceiling.lean#L58) reduces each profile comparison to its slope and one value.
 
-Compare $s(433)=21$ with the full result $s(k^2-8)=k$ for $k\ge16$. The first theorem needs the mass and coverage of the same table. The second combines checks at sides 17–21 with [cited results](verification.md#eight-deletions) at 16 and from 22 onward.
+Compare $s(433)=21$ with the full result $s(k^2-8)=k$ for $k\ge13$. The first theorem needs the mass and coverage of the same table. The second combines checks at sides 17–21 with [cited results](verification.md#eight-deletions) at 13–16 and from 22 onward.
 
 ```lean
 import SquarePacking.Finite.EightDeletions
+import SquarePacking.Finite.NineDeletions
+import SquarePacking.Deficiency.Thresholds.Deletions
 #check SquarePacking.Finite.minimumSide_433
 #check SquarePacking.Finite.minimumSide_eight_deletions
+#check SquarePacking.Finite.NineDeletions.Replay.exact
+#check SquarePacking.Finite.minimumSide_nine_deletions_interval
+#check SquarePacking.Deficiency.Thresholds.six_eq_six
+#check SquarePacking.Deficiency.Thresholds.seven_le_ten
+#check SquarePacking.Deficiency.Thresholds.eight_le_thirteen
+#check SquarePacking.Deficiency.Thresholds.nine_ge_ten
+#check SquarePacking.Deficiency.Thresholds.nine_le_seventeen
+#check SquarePacking.Deficiency.Thresholds.ten_le_forty
 ```
 
 <details>
@@ -497,7 +507,9 @@ import SquarePacking.Finite.EightDeletions
 | --- | --- | --- |
 | Can six deletions suffice? | [SixDeletions](../SquarePacking/Finite/SixDeletions.lean) | [Closed-tile counting](../SquarePacking/Finite/StrictCover.lean), [uniform rectangle proof](../SquarePacking/Finite/SixDeletions/) and [seven cubic deletions](../SquarePacking/CubePacking/SevenDeletions.lean) |
 | What happens after seven deletions at sides 7–14? | [SevenDeletions](../SquarePacking/Finite/SevenDeletions.lean) | [One-sided limits](../SquarePacking/Finite/SevenDeletions/Boundary.lean), [selector contacts](../SquarePacking/Finite/SevenDeletions/Contact.lean), [charges](../SquarePacking/Finite/SevenDeletions/Charge.lean), [rotation after enlargement](../SquarePacking/Finite/SevenDeletions/Tilt.lean) and [neighbor compensation](../SquarePacking/Finite/SevenDeletions/Compensation.lean) |
-| Can eight deletions save space for $k\ge16$? | [EightDeletions](../SquarePacking/Finite/EightDeletions.lean#L170) | [Selectors and points at 17–18](../SquarePacking/Finite/EightDeletions/Selectors.lean#L107), [integrated counting](../SquarePacking/Finite/EightDeletions/Selectors.lean#L161), [cell and segment charges at 19–21](../SquarePacking/Finite/EightDeletions.lean#L63), [disjoint counting](../SquarePacking/Finite/EightDeletions.lean#L99), [external inputs](verification.md#eight-deletions). |
+| Can eight deletions save space for $k\ge13$? | [EightDeletions](../SquarePacking/Finite/EightDeletions.lean#L190) | [Selectors and points at 17–18](../SquarePacking/Finite/EightDeletions/Selectors.lean#L106), [integrated counting](../SquarePacking/Finite/EightDeletions/Selectors.lean#L137), [cell and segment charges at 19–21](../SquarePacking/Finite/EightDeletions.lean#L63), [disjoint counting](../SquarePacking/Finite/EightDeletions.lean#L99), [external inputs](verification.md#eight-deletions). |
+| Can nine deletions save space for $k\ge17$? | [NineDeletions](../SquarePacking/Finite/NineDeletions.lean#L91) | [Point charges](../SquarePacking/Finite/NineDeletions/Selectors.lean#L44), [transfers from side 25](../SquarePacking/Finite/NineDeletions/Transfer.lean#L60), [corner reuse](../SquarePacking/Finite/NineDeletions/Transfer.lean#L71) and [replay inputs](verification.md#nine-deletions). |
+| Which thresholds depend on reported equalities? | [Thresholds.Deletions](../SquarePacking/Deficiency/Thresholds/Deletions.lean) | [The finite reports](grid-deficiency.md#reported-equalities), [ranges](grid-deficiency.md#guarantees-for-larger-grids) and strict packings are explicit hypotheses. |
 | What does the strip measure imply? | [StripMeasure](../SquarePacking/StripMeasure.lean) | [Rectangle estimate](../SquarePacking/StripMeasure/Rectangle.lean) and a separate [counterexample to the original score](../SquarePacking/StripMeasure/Contact.lean). |
 
 Run `lake build SquarePacking.Finite` to build the [finite results](../SquarePacking/Finite.lean) together. For a single family, use the corresponding module above, such as `SquarePacking.Finite.SixDeletions`.
@@ -814,7 +826,7 @@ Import [`SquarePacking.SquareCovering`](../SquarePacking/SquareCovering.lean) fo
 
 ## Cube packing
 
-The half-strip check transfers six, seven, eight and nine planar deletions to seven, nine, ten and eleven cubic deletions, respectively. Opening `SquarePacking.CubePacking` makes `minimumSide` refer to cubes. Each planar hypothesis keeps its full name.
+The half-strip check transfers six planar deletions to seven cubic deletions. For seven through ten planar deletions it adds two. Opening `SquarePacking.CubePacking` makes `minimumSide` refer to cubes. Each planar hypothesis keeps its full name.
 
 ```lean
 import SquarePacking.CubePacking.SixFace
@@ -825,19 +837,25 @@ example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 75 =
   minimumSide_cube_sub_succ_of_planar (k := 9) (j := 6) h
     (by decide) (by decide) (by decide) planar
 
-example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 114 = 11) :
-    minimumSide 1322 = 11 :=
-  minimumSide_interval_of_le_cStar (k := 11) (by decide)
+example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 93 = 10) :
+    minimumSide 991 = 10 :=
+  minimumSide_interval_of_le_cStar (k := 10) (by decide)
     (nine_le_cStar_of_planar_seven h (by decide) planar) (by decide) (by decide)
 
-example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 248 = 16) :
-    minimumSide 4086 = 16 :=
-  minimumSide_cube_sub_ten_of_planar (k := 16) h (by decide) planar
+example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 161 = 13) :
+    minimumSide 2187 = 13 :=
+  minimumSide_cube_sub_ten_of_planar (k := 13) h (by decide) planar
 
-example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 1015 = 32) :
-    minimumSide 32757 = 32 :=
-  minimumSide_interval_of_le_cStar (k := 32) (by decide)
+example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 280 = 17) :
+    minimumSide 4902 = 17 :=
+  minimumSide_interval_of_le_cStar (k := 17) (by decide)
     (eleven_le_cStar_of_planar_nine h (by decide) planar) (by decide) (by decide)
+
+example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 1590 = 40) :
+    minimumSide 63988 = 40 :=
+  minimumSide_interval_of_le_cStar (k := 40) (d := 12) (by decide)
+    (le_cStar_of_planar h (j := 10) (by decide) (by decide) planar (by decide))
+    (by decide) (by decide)
 ```
 
 <details>
@@ -847,7 +865,7 @@ example (h : SixFace.Replay .halfStrip) (planar : SquarePacking.minimumSide 1015
 | --- | --- | --- |
 | Which cube counts force a given side? | [CubePacking.Finite](../SquarePacking/CubePacking/Finite.lean) | [Common geometry](../SquarePacking/CubePacking/Geometry/), [side-three estimates](../SquarePacking/CubePacking/SideThree/), [weighted planes](../SquarePacking/CubePacking/GridCover.lean) and [square-containing sections](../SquarePacking/CubePacking/SquareSections.lean). Each side-three count has its own [build target](verification.md#checking-a-side-three-result-on-its-own). |
 | How do planar bounds transfer to cubes? | [CubePacking](../SquarePacking/CubePacking.lean) | [Two opposite faces and six faces](#following-the-two-cube-transfers) give independent bounds. |
-| [When do nine to eleven deletions still force side $k$?](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid) | [NineDeletions](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [TenDeletions](../SquarePacking/CubePacking/TenDeletions.lean#L39) · [ElevenDeletions](../SquarePacking/CubePacking/ElevenDeletions.lean#L23) | The [half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L98) and the [whole-interval deduction](../SquarePacking/CubePacking/SixFace.lean#L106) apply to each of the [three planar ranges](grid-deficiency.md#guarantees-for-larger-grids). |
+| [When do nine to twelve deletions still force side $k$?](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid) | [NineDeletions](../SquarePacking/CubePacking/NineDeletions.lean#L26) · [TenDeletions](../SquarePacking/CubePacking/TenDeletions.lean#L26) · [ElevenDeletions](../SquarePacking/CubePacking/ElevenDeletions.lean#L26) · [Twelve from the planar threshold](../verification/Signatures.lean#L9131-L9138) | The [half-strip bound](../SquarePacking/CubePacking/SixFace.lean#L98) and the [whole-interval deduction](../SquarePacking/CubePacking/SixFace.lean#L106) apply to each of the [four planar ranges](grid-deficiency.md#guarantees-for-larger-grids). |
 | How many cubes force side three? | [Finite cube packings](../SquarePacking/CubePacking/Finite.lean) | The [16-cube proof](../SquarePacking/CubePacking/Sixteen.lean) uses shared side-three checks and [three groups of local inputs](../verification/external/sixteen/README.md#what-lean-proves). Each of the [earlier results](verification.md#checking-a-side-three-result-on-its-own) also has a separate import. |
 | [How many cubic deletions are necessary?](cubic-asymptotics.md#a-lower-bound-from-the-planar-coefficient) | [DeletionLower](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L53) | The [one-plane inequality](../SquarePacking/CubePacking/SixFace.lean#L65) and the [planar lower limit](../SquarePacking/Deficiency/WallSequence.lean#L66) give every coefficient below $(39/28)C_\ast$ [eventually](../SquarePacking/CubePacking/Asymptotics/DeletionLower.lean#L24). |
 | [How many deletions suffice to shrink a cubic grid?](cubic-asymptotics.md#the-shell-construction-and-strict-compression) | [DeletionUpper](../SquarePacking/CubePacking/Asymptotics/DeletionUpper.lean#L20) | [ShellBounds](../SquarePacking/CubePacking/Asymptotics/ShellBounds.lean) sums the [shell recurrence](../SquarePacking/CubePacking/Asymptotics/Shell.lean#L194). The [planar theorem](../SquarePacking/Deficiency/Asymptotics.lean#L33) gives exponent $11/8$ for cubes, and the [staircase proof](../SquarePacking/CubePacking/Asymptotics/Staircase.lean#L57) independently gives $7/5$. |

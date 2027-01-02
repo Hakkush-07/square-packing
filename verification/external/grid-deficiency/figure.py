@@ -31,14 +31,14 @@ def grids(text):
         if k != len(rows) + 1 or not 0 <= a < b <= k*k or bounds(interval) != (lo, hi):
             raise ValueError(f"Side {k}: check the counts {a}, {b} and range {interval}")
         rows[k] = (lo, hi, interval.endswith("†"))
-    if len(rows) != 25:
-        raise ValueError("Expected one row for each side from 1 to 25")
+    if len(rows) != 26:
+        raise ValueError("Expected one row for each side from 1 to 26")
     return rows
 
 
 def certificates(rows):
-    """Read the required counts from the table and reuse the side-21 witness."""
-    for k in range(19, 26):
+    """Atlas reconstructions, including the existing side-21 witness."""
+    for k in range(19, 27):
         count = k*k - rows[k][1] - 1
         base = STEPS if count == 423 else HERE
         yield k, count, base / "data" / f"{count}.txt"
@@ -46,15 +46,40 @@ def certificates(rows):
 
 def check_packings(rows):
     verify = runpy.run_path(str(STEPS / "verify.py"))["verify"]
+    for k in (9, 13, 18):
+        count = k*k - rows[k][1] - 1
+        base = HERE if k == 9 else STEPS
+        verify(k, count, (base / "data" / f"{count}.txt").read_text(encoding="ascii"))
     for k, count, path in certificates(rows):
         verify(k, count, path.read_text(encoding="ascii"))
 
 
 def check_thresholds(text, rows):
+    calculator = runpy.run_path(str(HERE.parent / "interpolation/lower.py"))
+    reason = calculator["grid_reason"]
+    for k, (lo, hi, flag) in rows.items():
+        if k == 1:  # The calculator handles perfect squares separately.
+            continue
+        if not reason(k, lo) or reason(k, lo+1):
+            raise ValueError(f"Side {k}: inconsistent calculator cutoff")
+        if flag != (reason(k, lo, reports=False) is None):
+            raise ValueError(f"Side {k}: inconsistent report marker")
     starts = []
+    marked = set()
     for sides, bound, _ in table(text, "Grid sides"):
-        k = int(re.fullmatch(r"\$k\\ge(\d+)\$", sides)[1])
+        k = int(re.fullmatch(r"\$k\\ge(\d+)\$", sides.removesuffix("†"))[1])
         d = int(re.fullmatch(r"\$c\^\\ast\(k\)\\ge(\d+)\$", bound)[1])
+        # Follow every side through the finite exceptions or the point
+        # where the independent two-angle test takes over.
+        end = calculator["DIRECT"].get(d, len(rows))
+        sides_to_check = range(k, end+1)
+        if k > end or any(not reason(i, d) for i in sides_to_check) or (d, k) in starts:
+            raise ValueError(f"Check the range for {d} deletions from side {k}")
+        needs_report = any(not reason(i, d, reports=False) for i in sides_to_check)
+        if needs_report != sides.endswith("†"):
+            raise ValueError(f"Check the report marker for {d} deletions from side {k}")
+        if needs_report:
+            marked.add(d)
         starts.append((d, k))
     for d, start, sufficient in table(text, "Deletions $d$ | First $k$ from the floor"):
         d, start = int(d), int(start)
@@ -79,7 +104,8 @@ def check_thresholds(text, rows):
                 start -= 1
             if upper != start or any(lo < d for k, (lo, _, _) in rows.items() if k >= start):
                 raise ValueError(f"Check the sufficient start for {d} deletions")
-            dependency = any(flag and lo == d for k, (lo, _, flag) in rows.items() if k >= start)
+            dependency = d in marked or any(
+                flag and lo == d for k, (lo, _, flag) in rows.items() if k >= start)
             if dependency != interval.endswith("†"):
                 raise ValueError(f"Check the reported inputs for {d} deletions")
     if seen != list(range(1, 14)):
@@ -120,7 +146,7 @@ def check_inverse_bounds(text):
 
 def render(rows):
     out = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" role="img" aria-labelledby="title desc">
-<title id="title">Grid deficiency for sides 1 through 25</title>
+<title id="title">Grid deficiency for sides 1 through 26</title>
 <desc id="desc">Dots show exact values and capped vertical lines show intervals. Marked sides use the reported equalities listed in the table.</desc>
 <style>
   .paper { fill: #f7fafc }
@@ -155,7 +181,7 @@ def render(rows):
         out.append(f'<text x="40" y="{y(d)+6}" text-anchor="end">{d}</text>')
         out.append(f'<path class="guide" d="M53 {y(d)}H939"/>')
     for k, (lo, hi, reported) in rows.items():
-        x = 70 + (k-1)*35.5
+        x = 70 + (k-1)*34
         if lo == hi:
             out.append(f'<circle class="exact" cx="{x}" cy="{y(lo)}" r="6"/>')
         else:
@@ -183,4 +209,4 @@ if __name__ == "__main__":
             raise SystemExit("Grid figure is stale. Run figure.py without --check.")
     else:
         FIGURE.write_text(svg, encoding="utf-8")
-    print("Checked 25 grid intervals, 13 deletion thresholds, 4 examples of bounds and the deficiency plot.")
+    print("Checked 26 grid intervals, 13 deletion thresholds, 4 examples of bounds and the deficiency plot.")

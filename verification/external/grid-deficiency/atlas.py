@@ -1,4 +1,4 @@
-"""Reconstruct strict packings at sides 19–25 from a local Squares Project atlas.
+"""Reconstruct strict packings at sides 19–26 from a local Squares Project atlas.
 
 The drawing suggests angles and separating axes. A linear program proposes
 centers. Only the integer checks in steps/verify.py establish feasibility.
@@ -102,6 +102,6 @@ def replay(directory, output=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="directory with meta.json and poses-325-1024.bin")
-    parser.add_argument("--output", type=Path, help="write the six new verified certificates here")
+    parser.add_argument("--output", type=Path, help="write the seven adapted certificates here")
     args = parser.parse_args()
     replay(args.directory, args.output)

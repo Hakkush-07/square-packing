@@ -22,8 +22,8 @@ The [lower bound](#the-limiting-grid-deficiency) is proved in Lean. The matching
 
 | Question | Answer | Proof and inputs |
 | --- | --- | --- |
-| [What happens on small grids?](#values-and-bounds-by-grid-size) | The first 25 grids give exact values and intervals. For example, $c^\ast(5)=5$ and $6\le c^\ast(9)\le9$. | [Packing checks](verification.md#grid-deficiency-tables) and [reported results](#reported-equalities) |
-| [When do fixed deletions stop helping?](#fixed-deletion-thresholds) | Six deletions still force side $k$ from $k=9$, seven from $11$ and eight from $16$. These are sufficient starting sides. | [Lean + computation and cited cases](#guarantees-for-larger-grids) |
+| [What happens on small grids?](#values-and-bounds-by-grid-size) | The table covers sides 1–26. For example, $c^\ast(5)=5$ and $6\le c^\ast(9)\le8$. | [Packing checks](verification.md#grid-deficiency-tables) and [reported results](#reported-equalities) |
+| [When do fixed deletions stop helping?](#fixed-deletion-thresholds) | Including reported cases, $K(6)=6$ and $K(7),K(8),K(9),K(10)$ are at most $10,13,17,40$, respectively. | [Lean + computation and cited cases](#guarantees-for-larger-grids) |
 | [How do the starting sides combine?](#combining-last-failures) | The least starting sides satisfy $K(d+e)\ge K(d)+K(e)-2$ for $d,e\ge1$. The loss of two is sharp. | [Lean](../SquarePacking/Deficiency/Thresholds/Propagation.lean#L58) + [corner check and inputs for sharpness](verification.md#fixed-deletion-thresholds) |
 | [How fast does the starting side grow?](#growth-and-limits-of-the-starting-side) | $K(d)\sim(9/32768)d^{8/3}$. Consecutive starting sides have ratio tending to one. | [Lean](../SquarePacking/Deficiency/SharpLimit.lean#L42) with [Hosono’s upper bound](verification.md#the-limiting-grid-deficiency) |
 | [How much waste is there just below an integer?](#the-jump-in-wasted-space) | It tends to $D(k)$ as the side approaches $k$ from below, then drops to zero at $k$. | [Lean](../SquarePacking/Deficiency.lean#L32) |
@@ -43,11 +43,11 @@ Write $s(n)$ for the least square side that holds $n$ tiles. The [finite square 
 k^2-b\le c^\ast(k)\le k^2-a-1.
 ```
 
-Consecutive counts give an exact answer. At side five, 19 tiles fit below five and 20 require five, so $c^\ast(5)=5$. Below side nine we can fit 71 tiles and rule out 75. The three intermediate counts, 72, 73 and 74, account for the gap.
+Consecutive counts give an exact answer. At side five, 19 tiles fit below five and 20 require five, so $c^\ast(5)=5$. At side nine, [72 tiles fit below nine](../verification/external/grid-deficiency/data/72.txt) and [75 require nine](finite-square-packing.md#six-deletions-from-a-square-grid). Only 73 and 74 lie between them, giving $6\le c^\ast(9)\le8$.
 
-![Grid deficiency for sides 1 through 25. The first six rows give single values under the cited inputs. The intervals widen to 8 through 20 at side 25. The table gives both endpoints.](assets/grid-deficiency.svg)
+![Grid deficiency for sides 1 through 26. The first six values are exact with the marked reports. The lower endpoint reaches nine at side 17 and stays there through side 26.](assets/grid-deficiency.svg)
 
-Each range includes both endpoints. **†** marks a bound that uses one of the four [reported equalities](#reported-equalities) below. The table and figure show what follows from the linked constructions and proofs.
+Each range includes both endpoints. **†** marks a lower endpoint that uses a [reported equality](#reported-equalities). The last two columns give the witnesses for the upper and lower endpoints, respectively.
 
 | Grid side $k$ | $c^\ast(k)$ | Tiles fitting below $k$ | Tiles requiring $k$ |
 | ---: | ---: | ---: | ---: |
@@ -58,43 +58,53 @@ Each range includes both endpoints. **†** marks a bound that uses one of the f
 | 5 | **5** | [19](https://squaremath.org/cases/19.html) | [20](https://squaremath.org/cases/20.html) |
 | 6 | **6**† | [29](https://squaremath.org/cases/29.html) | [30](https://github.com/jlevy/squares/issues/1368) |
 | 7 | 6–7† | [41](https://squaremath.org/cases/41.html) | [43](https://github.com/jlevy/squares/issues/1444) |
-| 8 | 5–8 | [55](https://squaremath.org/cases/55.html) | [59](https://squaremath.org/cases/59.html) |
-| 9 | 6–9 | [71](https://squaremath.org/cases/71.html) | [75](finite-square-packing.md#six-deletions-from-a-square-grid) |
-| 10 | 6–9 | [90](https://squaremath.org/cases/90.html) | [94](https://squaremath.org/cases/94.html) |
+| 8 | 6–8† | [55](https://squaremath.org/cases/55.html) | [58](https://github.com/jlevy/squares/issues/1485) |
+| 9 | 6–8 | [72](https://squaremath.org/cases/72.html) · [Certificate](../verification/external/grid-deficiency/data/72.txt) | [75](finite-square-packing.md#six-deletions-from-a-square-grid) |
+| 10 | 7–9† | [90](https://squaremath.org/cases/90.html) | [93](https://github.com/jlevy/squares/issues/1486) |
 | 11 | 7–10 | [110](https://squaremath.org/cases/110.html) | [114](finite-square-packing.md#seven-deletions-from-a-square-grid) |
 | 12 | 7–11 | [132](https://squaremath.org/cases/132.html) | [137](finite-square-packing.md#seven-deletions-from-a-square-grid) |
-| 13 | 7–11 | [157](https://squaremath.org/cases/157.html) · [Certificate](../verification/external/steps/data/157.txt) | [162](finite-square-packing.md#seven-deletions-from-a-square-grid) |
-| 14 | 7–12 | [183](https://squaremath.org/cases/183.html) | [189](finite-square-packing.md#seven-deletions-from-a-square-grid) |
-| 15 | 7–13 | [211](https://squaremath.org/cases/211.html) | [218](https://squaremath.org/result/t-439.html) |
+| 13 | 8–11† | [157](https://squaremath.org/cases/157.html) · [Certificate](../verification/external/steps/data/157.txt) | [161](https://github.com/jlevy/squares/issues/1561) |
+| 14 | 8–12† | [183](https://squaremath.org/cases/183.html) | [188](https://github.com/jlevy/squares/issues/1549) |
+| 15 | 8–13† | [211](https://squaremath.org/cases/211.html) | [217](https://github.com/jlevy/squares/issues/1486) |
 | 16 | 8–14† | [241](https://squaremath.org/cases/241.html) | [248](https://github.com/jlevy/squares/issues/1444) |
-| 17 | 8–15 | [273](https://squaremath.org/cases/273.html) | [281](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 18 | 8–15 | [308](https://squaremath.org/cases/308.html) · [Certificate](../verification/external/steps/data/308.txt) | [316](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 19 | 8–16 | [344](https://squaremath.org/cases/344.html) · [Certificate](../verification/external/grid-deficiency/data/344.txt) | [353](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 20 | 8–17 | [382](https://squaremath.org/cases/382.html) · [Certificate](../verification/external/grid-deficiency/data/382.txt) | [392](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 21 | 8–17 | [423](https://squaremath.org/cases/423.html) · [Certificate](../verification/external/steps/data/423.txt) | [433](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 22 | 8–18 | [465](https://squaremath.org/cases/465.html) · [Certificate](../verification/external/grid-deficiency/data/465.txt) | [476](https://github.com/jlevy/squares/issues/1416) |
-| 23 | 8–18 | [510](https://squaremath.org/cases/510.html) · [Certificate](../verification/external/grid-deficiency/data/510.txt) | [521](https://github.com/jlevy/squares/issues/1405) |
-| 24 | 8–19 | [556](https://squaremath.org/cases/556.html) · [Certificate](../verification/external/grid-deficiency/data/556.txt) | [568](https://github.com/jlevy/squares/issues/1399) |
-| 25 | 8–20 | [604](https://squaremath.org/cases/604.html) · [Certificate](../verification/external/grid-deficiency/data/604.txt) | [617](https://github.com/jlevy/squares/issues/1399) |
+| 17 | 9–15 | [273](https://squaremath.org/cases/273.html) | [280](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 18 | 9–15 | [308](https://squaremath.org/cases/308.html) · [Certificate](../verification/external/steps/data/308.txt) | [315](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 19 | 9–16 | [344](https://squaremath.org/cases/344.html) · [Certificate](../verification/external/grid-deficiency/data/344.txt) | [352](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 20 | 9–17 | [382](https://squaremath.org/cases/382.html) · [Certificate](../verification/external/grid-deficiency/data/382.txt) | [391](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 21 | 9–17 | [423](https://squaremath.org/cases/423.html) · [Certificate](../verification/external/steps/data/423.txt) | [432](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 22 | 9–18 | [465](https://squaremath.org/cases/465.html) · [Certificate](../verification/external/grid-deficiency/data/465.txt) | [475](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 23 | 9–18 | [510](https://squaremath.org/cases/510.html) · [Certificate](../verification/external/grid-deficiency/data/510.txt) | [520](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 24 | 9–19 | [556](https://squaremath.org/cases/556.html) · [Certificate](../verification/external/grid-deficiency/data/556.txt) | [567](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 25 | 9–20 | [604](https://squaremath.org/cases/604.html) · [Certificate](../verification/external/grid-deficiency/data/604.txt) | [616](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 26 | 9–20 | [655](https://squaremath.org/atlas-data/meta.json) · [Certificate](../verification/external/grid-deficiency/data/655.txt) | [667](finite-square-packing.md#nine-deletions-from-a-square-grid) |
 
 ### Reported equalities
 
-The four marked rows use [Juneyoung Lee’s HOL Light proof for 12](https://github.com/jlevy/squares/issues/1142), [Joost de Winter’s result for 30](https://github.com/jlevy/squares/issues/1368) and [Poojan Vachharajani’s results for 43 and 248](https://github.com/jlevy/squares/issues/1444). Without those inputs, [13](https://squaremath.org/cases/13.html), [31](https://squaremath.org/cases/31.html), [44](https://squaremath.org/cases/44.html) and [249](https://squaremath.org/result/t-439.html) tiles still force the corresponding side. In each marked row this lowers the left endpoint by one and leaves the right endpoint unchanged.
+The [SquareMath staircase](https://squaremath.org/asymptotics.html) separates verified lower bounds from constructions. The table here also includes the reports below. The dagger tracks which results the bounds depend on, regardless of the project’s review status. In a marked row, omitting the report raises the forcing count by one and lowers the left endpoint by one. The strict packing stays the same.
 
-**Verification.** The two counts in each row link to the arguments or constructions. The [table check](verification.md#grid-deficiency-tables) recomputes the intervals and the figure. The [Squares Project survey](https://github.com/jlevy/squares/blob/64160cf45196af29a7600d96760cb3df11ac0ef7/packing/frontier/STATUS.md) covers counts through 324. The [saved rational packings](../verification/external/grid-deficiency/README.md) verify the upper endpoints at sides 19–25 offline. The [increment bounds](#twelve-steps-and-a-reusable-corner) also use the certificates at sides 13, 18, 21 and 23.
+| Grid side | Report used | Count that suffices independently |
+| --- | --- | --- |
+| 4 | [Juneyoung Lee, 12 tiles](https://github.com/jlevy/squares/issues/1142) | [13](https://squaremath.org/cases/13.html) |
+| 6 | [Joost de Winter, 30](https://squaremath.org/result/t-464.html) | [31](https://squaremath.org/cases/31.html) |
+| 7, 16 | [Poojan Vachharajani, 43 and 248](https://github.com/jlevy/squares/issues/1444) | [44](https://squaremath.org/cases/44.html) and [249](https://squaremath.org/result/t-439.html) |
+| 8, 10 | De Winter, [58](https://squaremath.org/result/t-576.html) and [93](https://squaremath.org/result/t-577.html) | [59](https://squaremath.org/cases/59.html) and [94](https://squaremath.org/cases/94.html) |
+| 13–15 | De Winter, [161](https://github.com/jlevy/squares/issues/1561), [188](https://github.com/jlevy/squares/issues/1549) and [217](https://squaremath.org/result/t-578.html) | [162 and 189](finite-square-packing.md#seven-deletions-from-a-square-grid), [218](https://squaremath.org/result/t-439.html) |
+
+**Verification.** The [table check](verification.md#grid-deficiency-tables) recomputes the intervals and the figure. The [saved rational packings](../verification/external/grid-deficiency/README.md) certify the upper endpoints at sides 9, 13 and 18–26 offline. In particular, [Ender Bailey’s construction](https://github.com/jlevy/squares/issues/1467) of 72 squares proves $D(9)\le9$. It rules out $K(9)=9$.
 
 ### Guarantees for larger grids
 
-These guarantees hold at **every** side in the indicated range. A smaller lower bound on one row of the preceding table does not show that the actual deficiency decreases.
+Each row applies at **every** side from its starting side onward. The dagger marks a range that uses reported results, including any [external results beyond the table](projects.md#nine-and-ten-deletions). The unmarked local cases use Lean and external checks. No step assumes that $c^\ast(k)$ is nondecreasing.
 
 | Grid sides | Guaranteed lower bound | How the range is covered |
 | --- | --- | --- |
-| $k\ge9$ | $c^\ast(k)\ge6$ | [Six deletions](finite-square-packing.md#six-deletions-from-a-square-grid), beginning with $s(75)=9$ |
-| $k\ge11$ | $c^\ast(k)\ge7$ | [Sides 11–14](finite-square-packing.md#seven-deletions-from-a-square-grid), [de Winter at 15–18](https://squaremath.org/result/t-439.html) and [Vachharajani from 19](https://github.com/jlevy/squares/issues/1331) |
-| $k\ge16$ | $c^\ast(k)\ge8$ | [Eight deletions](finite-square-packing.md#eight-deletions-from-a-square-grid) at sides 17–21, [cited cases](finite-square-packing.md#combined-range) for 248 at side 16 and from side 22 |
-| $k\ge32$ | $c^\ast(k)\ge9$ | [asa.jp’s nine-deletion result](https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64), beginning with $s(1015)=32$ |
+| $k\ge6$† | $c^\ast(k)\ge6$ | [30, 43 and 58](#reported-equalities) at sides 6–8, then [six deletions from 9](finite-square-packing.md#six-deletions-from-a-square-grid) |
+| $k\ge10$† | $c^\ast(k)\ge7$ | [93](https://github.com/jlevy/squares/issues/1486) at side 10, [local certificates at 11–14](finite-square-packing.md#seven-deletions-from-a-square-grid), [de Winter at 15–18](https://squaremath.org/result/t-439.html) and [Vachharajani from 19](https://github.com/jlevy/squares/issues/1331) |
+| $k\ge13$† | $c^\ast(k)\ge8$ | [161, 188, 217 and 248](#reported-equalities) at sides 13–16, [local certificates at 17–21](finite-square-packing.md#eight-deletions-from-a-square-grid) and [cited results from 22](finite-square-packing.md#combined-range) |
+| $k\ge17$† | $c^\ast(k)\ge9$ | [Local certificates at 17–26](finite-square-packing.md#nine-deletions-from-a-square-grid), [de Winter at 27–31](https://github.com/jlevy/squares/issues/1512) and [asa.jp from 32](https://squaremath.org/result/t-548.html) |
+| $k\ge40$† | $c^\ast(k)\ge10$ | De Winter at [40](https://github.com/jlevy/squares/issues/1500) and [41](https://github.com/jlevy/squares/issues/1496), then [asa.jp from 42](https://squaremath.org/result/t-555.html) |
 
-The local cases use [Lean + computation](finite-square-packing.md#verification). The [combined seven-deletion proof](../SquarePacking/Finite/SevenDeletions.lean#L77) takes both cited ranges as inputs. The last three rows also yield [nine, ten and eleven cubic deletions](cubic-asymptotics.md#nine-ten-and-eleven-deletions-from-a-cubic-grid), respectively.
+The last four rows also give [nine through twelve cubic deletions](cubic-asymptotics.md#nine-through-twelve-deletions-from-a-cubic-grid). An individual planar equality gives the cubic interval at that side independently of the rest of the range.
 
 For an upper bound, start at $c^\ast(1)=0$ and apply the [22-step bound](#twelve-steps-and-a-reusable-corner) with $r=k-1$. This gives $c^\ast(k)\le k-4$ for $k\ge23$. The [423-tile](../verification/external/steps/data/423.txt) and [465-tile](../verification/external/grid-deficiency/data/465.txt) packings give the same inequality at sides 21 and 22, respectively.
 
@@ -107,7 +117,7 @@ c^\ast(k)\le\min\left\lbrace k-4,\;\left\lfloor4\sqrt{2k}+1\right\rfloor,\;\left
 
 At $k=1000$ the three terms are $996$, $179$ and $332$. The middle term gives the smallest bound here. Hosono’s bound eventually wins because $3/8<1/2$.
 
-**Verification.** The lower bounds combine the linked results. The [Lean deduction for eight](../SquarePacking/Finite/EightDeletions.lean#L170) takes four cited cases or ranges as inputs. The [nine-deletion proof](https://github.com/asa20261224/squares-k2-minus-9/blob/fe374ed5898eb224bfd5237345328c46210ced64/README.md) is an external Lean project with compiled certificate checks. The [linear upper bound](../SquarePacking/Deficiency/Steps/Envelope.lean#L119) uses [Lean and computation](verification.md#twelve-steps). The [square-root upper bound](../SquarePacking/Finite/Goebel/Compression.lean#L114) is entirely in Lean. Hosono’s bound is a cited theorem valid from $k=2$.
+**Verification.** [Lean](../SquarePacking/Deficiency/Thresholds/Deletions.lean) proves the threshold deductions with explicit inputs for the cited results and the [local checks](finite-square-packing.md#verification). The [linear upper bound](../SquarePacking/Deficiency/Steps/Envelope.lean#L119) uses [Lean and computation](verification.md#twelve-steps). The [square-root upper bound](../SquarePacking/Finite/Goebel/Compression.lean#L114) is entirely in Lean. Hosono’s bound is a cited theorem valid from $k=2$.
 
 ## Fixed deletion thresholds
 
@@ -125,18 +135,20 @@ For $k^2>d$ we have $s(k^2-d)=k$ exactly when $d\le c^\ast(k)$. A single packing
 | 3 | **3** | $s(1)<2$ | [Six squares at side three](https://doi.org/10.37236/1631), [13 at four](https://squaremath.org/cases/13.html), then use the five-deletion result |
 | 4 | **4**† | [5 fit below 3](https://squaremath.org/cases/5.html) | [12 at side four](#reported-equalities), then the next row |
 | 5 | **5** | [11 fit below 4](https://squaremath.org/cases/11.html) | [20](https://squaremath.org/cases/20.html), [31](https://squaremath.org/cases/31.html), [44](https://squaremath.org/cases/44.html) and [59](https://squaremath.org/cases/59.html) force sides 5–8, then [six deletions](#guarantees-for-larger-grids) |
-| 6 | 6–9 | [19 fit below 5](https://squaremath.org/cases/19.html) | [All sides from 9](finite-square-packing.md#six-deletions-from-a-square-grid) |
-| 7 | 7–11 | [29 fit below 6](https://squaremath.org/cases/29.html) | [All sides from 11](#guarantees-for-larger-grids) |
-| 8 | 8–16† | [41 fit below 7](https://squaremath.org/cases/41.html) | [All sides from 16](finite-square-packing.md#eight-deletions-from-a-square-grid) |
-| 9 | 9–32 | [55 fit below 8](https://squaremath.org/cases/55.html) | [asa.jp from 32](#guarantees-for-larger-grids) |
-| 10 | 11–5300 | [90 fit below 10](https://squaremath.org/cases/90.html) | [Two-angle argument](#an-explicit-deletion-bound-for-every-grid) |
+| 6 | **6**† | [19 fit below 5](https://squaremath.org/cases/19.html) | [All sides from 6](#guarantees-for-larger-grids) |
+| 7 | 7–10† | [29 fit below 6](https://squaremath.org/cases/29.html) | [All sides from 10](#guarantees-for-larger-grids) |
+| 8 | 8–13† | [41 fit below 7](https://squaremath.org/cases/41.html) | [All sides from 13](finite-square-packing.md#combined-range) |
+| 9 | 10–17† | [72 fit below 9](../verification/external/grid-deficiency/data/72.txt) | [All sides from 17](finite-square-packing.md#nine-deletions-from-a-square-grid) |
+| 10 | 11–40† | [90 fit below 10](https://squaremath.org/cases/90.html) | [All sides from 40](#guarantees-for-larger-grids) |
 | 11 | 12–6800 | [110 fit below 11](https://squaremath.org/cases/110.html) | [Two-angle argument](#an-explicit-deletion-bound-for-every-grid) |
 | 12 | 14–8400 | [157 fit below 13](../verification/external/steps/README.md#finite-inputs) | [Two-angle argument](#an-explicit-deletion-bound-for-every-grid) |
 | 13 | 15–10500 | [183 fit below 14](https://squaremath.org/cases/183.html) | [Two-angle argument](#an-explicit-deletion-bound-for-every-grid) |
 
-**Why 58 squares matter.** With the [reported results for 30 and 43](#reported-equalities), six deletions still force the grid at sides six and seven. Only side eight remains between these cases and the theorem from nine onward. Thus $K(6)=6$ if $s(58)=8$, and $K(6)=9$ if $s(58)<8$. The [local certificate](finite-square-packing.md#lower-bounds-for-43-and-58-squares) gives $7.9804\le s(58)\le8$.
+**Why six is exact.** Deleting six cells from the side-five grid leaves 19 squares, which fit below five. The [three reports](#reported-equalities) for 30, 43 and 58 supply sides six through eight. The independent theorem from side nine covers every later grid. This proves [both directions of $K(6)=6$](../SquarePacking/Deficiency/Thresholds/Deletions.lean#L24) under those inputs.
 
-**Verification.** The table uses monotonicity in the [number of tiles](../SquarePacking/Deficiency/Basic.lean#L135). The † entries use the same reports as above. Without the 12-square result we have $4\le K(4)\le5$, and without the 248-square result we have $K(8)\le17$. The upper bounds for 10–13 use the [partially formalized reductions](verification.md#effective-deficiency).
+**What would settle the upper endpoint for nine?** The [72-square packing](https://squaremath.org/cases/72.html) gives [the lower bound $K(9)\ge10$](../SquarePacking/Deficiency/Thresholds/Deletions.lean#L51). Given the range from side 17, $K(9)=17$ exactly when $s(247)<16$. If $s(247)=16$, the guarantee also holds from side 16.
+
+**Without the marked reports.** The independent upper bounds for $K(4),K(6),K(7),K(8)$ are $5,9,11,17$, respectively. The local nine-deletion proof covers 17–26. For the infinite ranges, the [two-angle test](#an-explicit-deletion-bound-for-every-grid) gives $K(9)\le4030$ and $K(10)\le5300$ independently of the reports. The same test gives the bounds for 11–13 in the table.
 
 ### The last failure
 
@@ -210,7 +222,7 @@ K(d)\ge d+1+\max\bigl(2\lfloor d/18\rfloor,3\lfloor d/19\rfloor\bigr)
 
 The [proof](../SquarePacking/Deficiency/Thresholds/Finite.lean#L85) starts with the 157-square packing for $12\le d<18$. The table also gives the displayed inequality for $d=10,11$.
 
-**A test for 58 squares.** If 58 fit below side eight, then $D(8)\le6$. Moving one, two or three steps gives $D(9)\le8$, $D(10)\le9$ and $D(11)\le10$. So proving **any one** of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would [prove $s(58)=8$](../SquarePacking/Deficiency/Thresholds/Finite.lean#L109). Likewise, [if $K(9)=9$](../SquarePacking/Deficiency/Thresholds/Finite.lean#L117), then $K(7)\le8$ and $K(6)\le7$. These implications leave the cases open.
+**A second route to 58 squares.** If 58 fit below side eight, then $D(8)\le6$. Moving one, two or three steps gives $D(9)\le8$, $D(10)\le9$ and $D(11)\le10$. Thus any one of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would [imply $s(58)=8$](../SquarePacking/Deficiency/Thresholds/Finite.lean#L109) independently of [de Winter’s report](https://github.com/jlevy/squares/issues/1485).
 
 ### Growth and limits of the starting side
 
@@ -415,7 +427,7 @@ For an integer $d\ge1$, the first floor guarantees $s(k^2-d)=k$ whenever $23^3d^
 
 For $14\le d\le100$ the [direct checks](../verification/external/effective/README.md) apply from $k=\lfloor Fd^{8/3}\rfloor$ inclusive. The multiplier $F$ is $11.5$ for $14$–$15$, $10$ for $16$–$17$ and $9.5$ for $18$–$100$. The [side calculator](../verification/external/interpolation/README.md#calculate-a-lower-bound) uses these same cutoffs.
 
-These starting sides describe this particular argument. For nine deletions the [specialized proof](#guarantees-for-larger-grids) starts at 32. Neither calculation establishes the least possible starting side.
+These starting sides describe this particular argument. For nine and ten deletions the [specialized arguments](#guarantees-for-larger-grids) give sufficient sides 17 and 40 with the cited reports.
 
 **For very large grids**, the [growing area correction](finite-square-packing.md#a-growing-area-correction) gives another explicit bound. Write $k=K-1$. When the correction reaches the number of deletions, the grid cap forces side $K$. In particular, the [last Fourier estimate](../papers/a-growing-area-correction-for-square-packing.pdf#page=18) gives
 
@@ -594,7 +606,7 @@ The issue is whether a tile edge can pay for two different changes of tilt. The 
 
 ## Open questions
 
-- [Can 58 unit squares fit below side eight?](#fixed-deletion-thresholds)
+- [Can 247 squares fit below side 16?](#fixed-deletion-thresholds) This decides whether $K(9)=17$ given the cited range.
 - At the [critical coefficient](#the-limiting-grid-deficiency), does deleting $\lfloor C_\ast k^{3/8}\rfloor$ tiles eventually allow strict compression?
 - Can we give effective starting sides for the asymptotic statements with coefficients $21$ and $22$?
 - Do the [individual gaps](#gaps-between-starting-sides) satisfy $\Delta_d/d^{5/3}\to3/4096$?

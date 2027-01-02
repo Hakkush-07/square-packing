@@ -385,18 +385,19 @@ The quadratic bound is strongest at $1\,000$ deletions. At $10\,000$
 the three-orientation bound more than doubles it, and Hosono's gives
 the largest lower bound.
 
-\subsection*{The first unresolved sides}
-For nine deletions the uniform test starts at $4031$, and a direct
-calculation in the two-angle paper starts at $4030$.
-The \href{https://github.com/asa20261224/squares-k2-minus-9/tree/fe374ed5898eb224bfd5237345328c46210ced64}{specialized proof of asa.jp}
-starts at $32$. Since \href{https://squaremath.org/cases/55.html}{55 squares fit below side eight},
-we have $9\le K(9)\le32$. Equality $K(9)=9$ would give $K(7)\le8$
-and $K(6)\le7$ by \eqref{move} and \eqref{extend}.
+\subsection*{Nine deletions}
+The uniform test starts at $4031$, and a direct calculation in the
+two-angle paper starts at $4030$. Individual boards give much smaller bounds.
+\href{https://github.com/jlevy/squares/issues/1467}{Ender Bailey's packing}
+of $72=9^2-9$ tiles fits below side nine, so $K(9)\ge10$.
+The \href{\repo/verification/external/nine-deletions/README.md}{selector certificates}
+cover sides $17$ through $26$. With the
+\href{https://github.com/jlevy/squares/issues/1512}{reported results of de Winter and asa.jp}
+from side $27$, this gives $10\le K(9)\le17$.
 
-There is also a test involving individual boards. If $s(58)<8$, then
-$D(8)\le6$. By \eqref{extend}, $D(9)\le8$, $D(10)\le9$ and $D(11)\le10$.
-Consequently any one of $s(73)=9$, $s(91)=10$ or $s(111)=11$ would
-prove $s(58)=8$.
+Only one count decides whether the upper endpoint is attained.
+If $247=16^2-9$ tiles fit below side $16$, then $16$ is the last
+failure and $K(9)=17$. If they require side $16$, then $K(9)\le16$.
 
 \newpage
 \section{The sharp constant and the mean gap}\label{sharp}
